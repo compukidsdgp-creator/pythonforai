@@ -1,0 +1,575 @@
+{
+ "added": "2026-12-25",
+ "source_files": [
+  "Python_for_AI_Project_Ideas_Updated.pdf",
+  "Pythonforai_Expanded_Project_Ideas_Catalogue.pdf"
+ ],
+ "new_topics": [
+  {
+   "playlist": "12 Phone camera vision with alerts",
+   "title": "Night Guard Mode",
+   "what": "Person alerts only after sunset or in low light",
+   "learn": "Time + brightness logic",
+   "source": "Ideas Pool #1",
+   "note": ""
+  },
+  {
+   "playlist": "12 Phone camera vision with alerts",
+   "title": "Package Delivery Detector",
+   "what": "Someone near the door for more than 15 s → 'possible delivery' alert",
+   "learn": "Duration tracking",
+   "source": "Ideas Pool #2",
+   "note": ""
+  },
+  {
+   "playlist": "12 Phone camera vision with alerts",
+   "title": "Pet Detector",
+   "what": "Different alerts for a dog, a cat or a person",
+   "learn": "Multi-class YOLO",
+   "source": "Ideas Pool #3",
+   "note": ""
+  },
+  {
+   "playlist": "12 Phone camera vision with alerts",
+   "title": "Unknown Face Alert",
+   "what": "Learns the household's faces, alerts only for unknown people",
+   "learn": "face_recognition",
+   "source": "Ideas Pool #4",
+   "note": "Consent of everyone enrolled; own home only"
+  },
+  {
+   "playlist": "12 Phone camera vision with alerts",
+   "title": "Zone Intrusion Alert",
+   "what": "Draw a restricted zone; alert only when a person enters it",
+   "learn": "Region of interest",
+   "source": "Ideas Pool #5",
+   "note": ""
+  },
+  {
+   "playlist": "12 Phone camera vision with alerts",
+   "title": "Loitering Detector",
+   "what": "Alerts if the same person stays in view longer than X minutes",
+   "learn": "Tracking + timer",
+   "source": "Ideas Pool #6",
+   "note": ""
+  },
+  {
+   "playlist": "12 Phone camera vision with alerts",
+   "title": "Visitor Log System",
+   "what": "Every visitor saved as photo + time to Excel/CSV (also covers the hostel-room entry log idea)",
+   "learn": "Automatic logging",
+   "source": "Ideas Pool #19 + #25",
+   "note": "Own room/home; tell residents"
+  },
+  {
+   "playlist": "12 Phone camera vision with alerts",
+   "title": "Parking Slot Free/Occupied",
+   "what": "Live slot status in Streamlit",
+   "learn": "Multiple boxes + counting",
+   "source": "Ideas Pool #20",
+   "note": ""
+  },
+  {
+   "playlist": "12 Phone camera vision with alerts",
+   "title": "Clothes Hanging Detector",
+   "what": "Clothes still outside at rain time → reminder",
+   "learn": "Custom object + time logic",
+   "source": "Ideas Pool #21",
+   "note": ""
+  },
+  {
+   "playlist": "12 Phone camera vision with alerts",
+   "title": "Lab Equipment Monitor",
+   "what": "Alert if expensive equipment is moved",
+   "learn": "Object tracking",
+   "source": "Ideas Pool #23",
+   "note": ""
+  },
+  {
+   "playlist": "12 Phone camera vision with alerts",
+   "title": "Library Quiet Zone Monitor",
+   "what": "Alert when more than X people gather",
+   "learn": "Person counting",
+   "source": "Ideas Pool #24",
+   "note": ""
+  },
+  {
+   "playlist": "12 Phone camera vision with alerts",
+   "title": "Pet Feeder Log",
+   "what": "Cat/dog at the bowl → feeding time logged",
+   "learn": "Multi-class + logging",
+   "source": "Ideas Pool #15",
+   "note": ""
+  },
+  {
+   "playlist": "12 Phone camera vision with alerts",
+   "title": "Multi-Camera Switcher",
+   "what": "2–3 phones in one Streamlit dashboard with tabs",
+   "learn": "Multi-stream handling",
+   "source": "Ideas Pool #26",
+   "note": ""
+  },
+  {
+   "playlist": "12 Phone camera vision with alerts",
+   "title": "Alert with Voice Message",
+   "what": "Photo + spoken voice note on Telegram",
+   "learn": "gTTS + Telegram voice",
+   "source": "Ideas Pool #27",
+   "note": ""
+  },
+  {
+   "playlist": "12 Phone camera vision with alerts",
+   "title": "Smart Doorbell",
+   "what": "Person → photo; you reply from Telegram",
+   "learn": "Two-way Telegram bot",
+   "source": "Ideas Pool #28",
+   "note": ""
+  },
+  {
+   "playlist": "12 Phone camera vision with alerts",
+   "title": "Activity Timeline",
+   "what": "Daily timeline of camera events in Streamlit",
+   "learn": "Event logging + charts",
+   "source": "Ideas Pool #29",
+   "note": ""
+  },
+  {
+   "playlist": "12 Phone camera vision with alerts",
+   "title": "Custom Object Trainer",
+   "what": "Train YOLO on your own items (bag, laptop, keys)",
+   "learn": "Full training pipeline",
+   "source": "Ideas Pool #30",
+   "note": ""
+  },
+  {
+   "playlist": "12 Phone camera vision with alerts",
+   "title": "Number Plate Recognition & Parking Log",
+   "what": "Read plates from sample footage, log entries to a parking dashboard",
+   "learn": "YOLO + OCR + SQLite",
+   "source": "Catalogue A",
+   "note": "Sample/own footage only"
+  },
+  {
+   "playlist": "12 Phone camera vision with alerts",
+   "title": "Traffic Intelligence System",
+   "what": "Count vehicles, estimate density, chart congestion",
+   "learn": "YOLO + Plotly",
+   "source": "Catalogue A",
+   "note": ""
+  },
+  {
+   "playlist": "12 Phone camera vision with alerts",
+   "title": "AI Waste Segregation Assistant",
+   "what": "Sort waste photos into paper, plastic, metal, glass",
+   "learn": "Image classification",
+   "source": "Catalogue A",
+   "note": ""
+  },
+  {
+   "playlist": "12 Phone camera vision with alerts",
+   "title": "Camera-Based Object Measurement",
+   "what": "Measure objects using a known reference object",
+   "learn": "Camera calibration",
+   "source": "Catalogue A",
+   "note": ""
+  },
+  {
+   "playlist": "12 Phone camera vision with alerts",
+   "title": "Phone Distraction Detector",
+   "what": "Phone on the study desk → 'put the phone away' alert",
+   "learn": "Phone class detection",
+   "source": "Ideas Pool #7",
+   "note": "Recommended next video"
+  },
+  {
+   "playlist": "12 Phone camera vision with alerts",
+   "title": "Focus Score Dashboard",
+   "what": "Counts look-aways and phone pick-ups → daily focus score",
+   "learn": "Logging + Streamlit charts",
+   "source": "Ideas Pool #8",
+   "note": ""
+  },
+  {
+   "playlist": "12 Phone camera vision with alerts",
+   "title": "Study Buddy Timer",
+   "what": "Timer runs while you sit, pauses when you leave",
+   "learn": "Presence detection",
+   "source": "Ideas Pool #9",
+   "note": ""
+  },
+  {
+   "playlist": "12 Phone camera vision with alerts",
+   "title": "Notebook Open/Closed Tracker",
+   "what": "Tracks study sessions from an open notebook",
+   "learn": "Custom object detection",
+   "source": "Ideas Pool #11",
+   "note": ""
+  },
+  {
+   "playlist": "14 Final-year and college project builds",
+   "title": "Smart Examination Hall",
+   "what": "QR attendance + room occupancy count + exam report (merges the exam-hall ideas from both files)",
+   "learn": "YOLO + QR + SQLite + Streamlit",
+   "source": "Ideas Pool #10 + Catalogue E + capstone",
+   "note": "Room management only — no automatic cheating judgements"
+  },
+  {
+   "playlist": "14 Final-year and college project builds",
+   "title": "Smart Classroom Attendance",
+   "what": "Head count from one camera, with voluntary QR check-in",
+   "learn": "Counting + QR",
+   "source": "Ideas Pool #22 + Catalogue A",
+   "note": "No face recognition without consent"
+  },
+  {
+   "playlist": "17 Pose, face & gesture (MediaPipe) — new",
+   "title": "Hand Gesture Remote",
+   "what": "Open palm / swipe controls music, slides, scroll and volume",
+   "learn": "MediaPipe Hands + PyAutoGUI",
+   "source": "Ideas Pool #14 + Catalogue A",
+   "note": ""
+  },
+  {
+   "playlist": "17 Pose, face & gesture (MediaPipe) — new",
+   "title": "Dance Move Counter",
+   "what": "Counts jumps and hand raises",
+   "learn": "Pose estimation",
+   "source": "Ideas Pool #12",
+   "note": ""
+  },
+  {
+   "playlist": "17 Pose, face & gesture (MediaPipe) — new",
+   "title": "Smile Counter & Expression Demo",
+   "what": "Counts smiles in a session; classifies sample expressions",
+   "learn": "Emotion classification",
+   "source": "Ideas Pool #13 + Catalogue A",
+   "note": "Own face / consenting friends"
+  },
+  {
+   "playlist": "17 Pose, face & gesture (MediaPipe) — new",
+   "title": "Selfie Auto-Capture",
+   "what": "Takes the photo when you smile at the camera",
+   "learn": "Smile + face detection",
+   "source": "Ideas Pool #16",
+   "note": ""
+  },
+  {
+   "playlist": "17 Pose, face & gesture (MediaPipe) — new",
+   "title": "Elderly Fall Detection",
+   "what": "Standing → lying suddenly → alert",
+   "learn": "Pose + logic",
+   "source": "Ideas Pool #18",
+   "note": "Say clearly it is a demo, not a medical device"
+  },
+  {
+   "playlist": "17 Pose, face & gesture (MediaPipe) — new",
+   "title": "AI Posture Coach",
+   "what": "Flags basic posture errors during exercises",
+   "learn": "Body landmarks",
+   "source": "Catalogue A",
+   "note": "Not medical advice"
+  },
+  {
+   "playlist": "17 Pose, face & gesture (MediaPipe) — new",
+   "title": "Sign Language Recognition Assistant",
+   "what": "Recognises a small trained set of signs",
+   "learn": "MediaPipe + TensorFlow",
+   "source": "Catalogue A",
+   "note": ""
+  },
+  {
+   "playlist": "8 Streamlit apps",
+   "title": "Smart Inventory with QR Scanning",
+   "what": "Phone scans QR codes, stock updates, low-stock alerts (merges the two inventory ideas)",
+   "learn": "QR + SQLite + Streamlit",
+   "source": "Catalogue B + E",
+   "note": ""
+  },
+  {
+   "playlist": "8 Streamlit apps",
+   "title": "QR Event Entry System",
+   "what": "Unique QR passes, scan at entry, live attendance",
+   "learn": "QR + SQLite",
+   "source": "Catalogue B",
+   "note": ""
+  },
+  {
+   "playlist": "8 Streamlit apps",
+   "title": "Phone Motion Analytics",
+   "what": "Phone accelerometer data → movement events",
+   "learn": "Sensor data + Plotly",
+   "source": "Catalogue B",
+   "note": ""
+  },
+  {
+   "playlist": "8 Streamlit apps",
+   "title": "Personal Journey Analytics",
+   "what": "Your own GPS trips: distance and time",
+   "learn": "GPS data + maps",
+   "source": "Catalogue B",
+   "note": "Own data only"
+  },
+  {
+   "playlist": "8 Streamlit apps",
+   "title": "Phone as a Computer Remote",
+   "what": "Control slides or media from the phone browser",
+   "learn": "Local web app / websockets",
+   "source": "Catalogue B",
+   "note": ""
+  },
+  {
+   "playlist": "8 Streamlit apps",
+   "title": "Mini Smart City Dashboard",
+   "what": "Weather, air quality, traffic and utility data for one city",
+   "learn": "Public APIs + maps",
+   "source": "Catalogue E + capstone",
+   "note": ""
+  },
+  {
+   "playlist": "8 Streamlit apps",
+   "title": "No-Code Data Analytics Tool",
+   "what": "Upload CSV/Excel → automatic summaries and charts",
+   "learn": "Pandas + Plotly",
+   "source": "Catalogue E",
+   "note": ""
+  },
+  {
+   "playlist": "10 Generative AI projects",
+   "title": "Research Paper Explainer",
+   "what": "Objective, method, results and key terms of any paper",
+   "learn": "PDF parsing + LLM",
+   "source": "Catalogue C",
+   "note": ""
+  },
+  {
+   "playlist": "10 Generative AI projects",
+   "title": "AI Mock Interview Simulator",
+   "what": "Asks questions, gives structured feedback",
+   "learn": "Speech-to-text + LLM",
+   "source": "Catalogue C",
+   "note": ""
+  },
+  {
+   "playlist": "10 Generative AI projects",
+   "title": "AI Quiz Generator",
+   "what": "Study material → MCQs with explanations, timed",
+   "learn": "Document parsing + LLM",
+   "source": "Catalogue C",
+   "note": ""
+  },
+  {
+   "playlist": "10 Generative AI projects",
+   "title": "AI Learning Planner",
+   "what": "Study schedule from goals and progress (merges the two planner ideas)",
+   "learn": "Recommendation logic + SQLite",
+   "source": "Catalogue C + E",
+   "note": ""
+  },
+  {
+   "playlist": "10 Generative AI projects",
+   "title": "Automated Meeting Minutes",
+   "what": "Audio → transcript, summary, action list",
+   "learn": "Speech-to-text + LLM",
+   "source": "Catalogue D",
+   "note": ""
+  },
+  {
+   "playlist": "10 Generative AI projects",
+   "title": "Automated Presentation Builder",
+   "what": "Structured content → formatted slide deck",
+   "learn": "python-pptx + LLM",
+   "source": "Catalogue D",
+   "note": ""
+  },
+  {
+   "playlist": "10 Generative AI projects",
+   "title": "AI Invoice Reader & Expense Manager",
+   "what": "Invoice fields extracted and filed",
+   "learn": "OCR + SQLite",
+   "source": "Catalogue D",
+   "note": ""
+  },
+  {
+   "playlist": "13 AI agents and automation",
+   "title": "AI Desktop Operating Assistant",
+   "what": "Voice/text assistant: searches documents, organises files, runs approved tasks (merges the voice-assistant idea)",
+   "learn": "LLM + RAG + PyAutoGUI",
+   "source": "Catalogue A + capstone",
+   "note": ""
+  },
+  {
+   "playlist": "5 Python automation",
+   "title": "Website Quality Auditor",
+   "what": "Checks links, headings, metadata, accessibility basics",
+   "learn": "requests + BeautifulSoup",
+   "source": "Catalogue C",
+   "note": ""
+  },
+  {
+   "playlist": "5 Python automation",
+   "title": "Website Change Monitor",
+   "what": "Watches chosen pages, alerts on change",
+   "learn": "requests + Telegram + schedule",
+   "source": "Catalogue D",
+   "note": "Follow site terms"
+  },
+  {
+   "playlist": "5 Python automation",
+   "title": "Automated Price Comparison Dashboard",
+   "what": "Price trends from permitted sources",
+   "learn": "Approved APIs + Plotly",
+   "source": "Catalogue D",
+   "note": "Permitted sources/APIs only"
+  },
+  {
+   "playlist": "5 Python automation",
+   "title": "Automated Certificate Generator",
+   "what": "Bulk personalised certificates from a sheet",
+   "learn": "Excel + PDF generation",
+   "source": "Catalogue D",
+   "note": ""
+  },
+  {
+   "playlist": "5 Python automation",
+   "title": "Social Media Content Planner",
+   "what": "Content calendar with drafts and assets",
+   "learn": "Streamlit + permitted APIs",
+   "source": "Catalogue D",
+   "note": ""
+  },
+  {
+   "playlist": "5 Python automation",
+   "title": "Personal Desktop Activity Dashboard",
+   "what": "Summary of your own app usage",
+   "learn": "Local logging + Streamlit",
+   "source": "Catalogue D",
+   "note": "Own computer only"
+  },
+  {
+   "playlist": "9 Machine learning projects",
+   "title": "Customer Segmentation Engine",
+   "what": "Groups customers by buying patterns",
+   "learn": "Clustering + Power BI",
+   "source": "Catalogue F",
+   "note": ""
+  },
+  {
+   "playlist": "9 Machine learning projects",
+   "title": "AI Sales Forecasting",
+   "what": "Forecasts sales from history",
+   "learn": "Time-series models",
+   "source": "Catalogue F",
+   "note": ""
+  },
+  {
+   "playlist": "9 Machine learning projects",
+   "title": "Financial Anomaly Detector",
+   "what": "Flags unusual transactions in sample data",
+   "learn": "Anomaly detection",
+   "source": "Catalogue F",
+   "note": ""
+  },
+  {
+   "playlist": "9 Machine learning projects",
+   "title": "Product Demand Predictor",
+   "what": "Demand estimates and stock scenarios",
+   "learn": "Forecasting",
+   "source": "Catalogue F",
+   "note": ""
+  },
+  {
+   "playlist": "4 Power BI / 3 Tableau / 1 Excel",
+   "title": "Live Business KPI Dashboard",
+   "what": "Connects data sources, tracks KPIs live",
+   "learn": "APIs + Streamlit + Plotly",
+   "source": "Catalogue F",
+   "note": ""
+  },
+  {
+   "playlist": "4 Power BI / 3 Tableau / 1 Excel",
+   "title": "Portfolio Analytics Studio",
+   "what": "Sample portfolio returns, allocation, risk",
+   "learn": "Pandas + Plotly",
+   "source": "Catalogue F",
+   "note": "Educational, not financial advice"
+  },
+  {
+   "playlist": "11 Neural networks",
+   "title": "Satellite Image Land-Use Classifier",
+   "what": "Urban, water, vegetation, farmland from imagery",
+   "learn": "CNN + geospatial",
+   "source": "Catalogue A",
+   "note": ""
+  }
+ ],
+ "left_out_as_duplicates": [
+  {
+   "title": "Kitchen Fire / Smoke Alert",
+   "why": "already in our pool: 'Smoke and fire alert demo'"
+  },
+  {
+   "title": "AI Smart Object Detection & Alert System",
+   "why": "already made / in pool: Person Alert video + 'Phone camera to Streamlit: recognise objects live'"
+  },
+  {
+   "title": "AI Notes Scanner & Summariser",
+   "why": "in pool: 'Photo of a page to summary notes'"
+  },
+  {
+   "title": "Plant Disease Classification Demo",
+   "why": "in pool: 'Plant disease detector from a leaf photo'"
+  },
+  {
+   "title": "Chat With Your Own Documents",
+   "why": "in pool: 'Chat with your PDF (RAG), free'"
+  },
+  {
+   "title": "AI Resume Analyzer",
+   "why": "in pool: 'Resume reviewer app'"
+  },
+  {
+   "title": "Student Performance Predictor",
+   "why": "in pool: 'Student marks predictor'"
+  },
+  {
+   "title": "Personal Finance Manager",
+   "why": "in pool: 'Personal expense tracker with charts'"
+  },
+  {
+   "title": "Intelligent Desktop File Manager / Smart Download Manager",
+   "why": "in pool: 'Rename and sort 1,000 files in seconds'"
+  },
+  {
+   "title": "Task Manager with Telegram Notifications",
+   "why": "in pool: 'Reminder bot on Telegram and WhatsApp'"
+  },
+  {
+   "title": "Smart Email Automation System",
+   "why": "in pool: 'An email-to-task assistant that drafts, you approve'"
+  },
+  {
+   "title": "Smart Backup Manager",
+   "why": "in pool: 'Encrypted automatic backup'"
+  },
+  {
+   "title": "One-Click Excel Report Generator",
+   "why": "in pool: 'Formatted Excel report built by Python'"
+  },
+  {
+   "title": "Automated Excel Reports Using Python and Power BI",
+   "why": "in pool: 'Excel to Power BI report that refreshes itself'"
+  },
+  {
+   "title": "Professional Excel Dashboard from Raw Data",
+   "why": "already made: the Excel dashboard video"
+  },
+  {
+   "title": "Power BI Business Intelligence Project",
+   "why": "in pool: 'Sales performance project for interviews'"
+  },
+  {
+   "title": "Tableau Data Storytelling Project",
+   "why": "in pool: 'Tableau Story: present data like a consultant'"
+  }
+ ]
+}

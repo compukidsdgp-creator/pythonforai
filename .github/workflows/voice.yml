@@ -1,0 +1,46 @@
+name: Voice — Rohit (Indic Parler)
+
+# Owner's request (19 Dec 2026): long videos with an Indian Hindi voice. Makes the narration clips for
+# studio/specs/<id>.json with Indic Parler-TTS — only lines that have no clip yet — and uploads them as a workflow
+# artifact (nothing is committed here; "Long video samples — save voice clips" saves them).
+run-name: "Rohit voice — ${{ inputs.spec }}"
+on:
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: "spec id"
+        default: "coord12"
+permissions:
+  contents: read
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            studio
+            tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          pip install --quiet git+https://github.com/huggingface/parler-tts.git soundfile
+          pip install --quiet --force-reinstall --no-deps torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu   # pinned: the Dec 2026 torch release breaks torch.jit for Parler
+          pip install --quiet -U "protobuf>=5.28" sentencepiece
+      - name: Voice
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python3 tools/longvid_voice.py ${{ inputs.spec }} ${{ matrix.shard }} 4
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('out/**') != ''
+        with:
+          name: voice-${{ inputs.spec }}-${{ matrix.shard }}
+          path: out/
+          retention-days: 7

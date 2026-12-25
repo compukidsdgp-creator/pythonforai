@@ -1,0 +1,70 @@
+# Python for AI: locked video standard
+
+Locked by the owner on 25 Dec 2026 ("lock it"). The reference video is `pfa_person_alert` (Person Detection Alert on Telegram, 7 min 49 s).
+Every new long video copies its structure, look, motion and sound. A change to this standard needs the owner's OK.
+
+## 1. Structure (in this order)
+
+| # | Part | Length | What it does |
+|---|---|---|---|
+| 1 | **3D cold open** | ~12 s | One moving 3D camera shot of the finished project working end to end (4 numbered shots), then a pull-back to all parts together with 3 chips naming what we use. The hook line is voiced over it. Never a logo first. |
+| 2 | **3D brand intro** | 4.2 s, silent scene | Light streaks → extruded logo swings in with light sweep → 8 tool tiles orbit → "Python for AI" letters rise → tagline → push-in and flash. Music + sound design only. |
+| 3 | The plan | ~20 s | "₹0 / all tools free", code on GitHub, the numbered parts as cards. |
+| 4 | How it works | ~25 s | One flow diagram of the whole system, drawn step by step. |
+| 5 | Setup + parts | most of the video | One scene per step, progress pills top right (current part yellow, done parts outlined). Code typed in an editor scene, explained with side cards that appear on the spoken word. |
+| 6 | The common mistake | ~25 s | Show the failure, then the fix. |
+| 7 | Use it responsibly | when the topic touches people, privacy or security | ✓ / ✗ cards. Defence-only for security topics. |
+| 8 | **Cinematic run-through** | ~30 s | Widescreen bars, 3D world, camera glides node to node, glowing data packet, numbered stage captions (01–05), film grain, vignette, sound on each move. |
+| 9 | GitHub + Secrets | ~60 s | `.gitignore`, git commands, repo page, clone-and-run, GitHub Secrets, workflow file, tests pass, Telegram "new version is live". |
+| 10 | Challenge | ~15 s | Two feature ideas; "post your GitHub link in the comments". No promises about featuring viewers. |
+| 11 | Outro | ~15 s | Teacher's tip in the owner's cloned voice (no name spoken), soft "coming up" line, subscribe. |
+
+## 2. Hook and script
+
+- First spoken line: at most 14 words, true, shows the result, no clickbait.
+- Hinglish narration written in Devanagari (English terms spelled the way they sound: गिटहब, स्ट्रीमलिट). Everything on screen, all code and titles: English.
+- No exam years, no invented statistics, no "most people", no firm promises about future videos.
+- Claims about tools are checked against the real tool (model names, ports, menu names, sizes).
+- Every script and project is reviewed by an independent checker before voicing.
+
+## 3. Look
+
+- Background `#13213a` with soft blue radial glows and a fine dot grid. Panels `#192c4b`, outline `#2c4570`.
+- Accent yellow `#ffd43b` (chapter kickers, numbers, active pill), Python blue `#3776ab`, alert red `#ef4444`, success green `#58c17c`, cyan `#22d3ff` (logo).
+- Fonts: Inter / Inter Display (headings 800–900), JetBrains Mono for all code, ligatures off.
+- Brand header top left on every scene: logo `assets/brand/logo_v2.png` + "Python for AI". The logo is one file: replacing it re-brands every video on re-render.
+- The "AI" in the video header, intro wordmark and thumbnail is yellow `#ffd43b` (owner's decision, 25 Dec 2026). The logo files keep their cyan.
+- Illustrations are our own (generic room, phones, routers). No real people, no copied app interfaces or third-party logos except the unaltered tool icons in the intro.
+
+## 4. Motion
+
+- Step effects (fade, pop, grow-typing, draw, mark, pulse) timed to the spoken word with `data-w`. Something must change on screen at least every 6 s.
+- 3D scenes use `data-live` functions driven by the frame clock: camera = translateZ(dist) rotateX(pitch) rotateY(yaw) translate3d(target). Ease in-out between keyframes, slight sway, blur on fast moves, depth-of-field blur on far objects.
+- Numbered captions bottom left in 3D sequences.
+
+## 5. Sound
+
+- Narrator: Rohit (Indic Parler). Owner's cloned voice only for the closing teacher's tip.
+- Music bed under the whole video; synthesized SFX (`render.py` `_sfx`): riser, whoosh, swish, impact, ding. Ding when a notification lands; whoosh/swish on each 3D camera move.
+- YouTube "altered or synthetic content" label always on.
+
+## 6. The project behind the video
+
+- A working project in its own public repo: code, `README.md`, `requirements.txt`, `.gitignore` (secrets file excluded), `secrets.toml.example`, `tests/` (pytest), `.github/workflows/check.yml` (test on push + Telegram message using GitHub Secrets), licence file.
+- Tested before the video is made. Errors never print tokens. Free tools and free API tiers only.
+- If the project cannot honestly run on Streamlit Cloud, the video does not show a cloud deploy.
+
+## 7. Thumbnail and SEO
+
+- Thumbnail 1280×720: logo + name top left, 2–3 big words, the result on a phone, one pill with the stack, "FREE CODE" stamp.
+- Title ≤ 70 characters, keyword first, "(Hindi)" at the end. Description lead = what you build + the steps. Chapters from scene labels.
+
+## 8. How to build one (commands)
+
+1. Write and test the project in its own folder.
+2. Spec `specs/<id>.json` (scenes, say lines, sfx, seo) → independent check.
+3. Voice: until the new repo has its own voice workflows, the CBSEMock voice workflows run on a temporary branch; clips are copied into `voice/<id>/`.
+4. Scenes: `make_tpl.py` (+ `scenes_v2.py` for the cold open, intro, cinematic and GitHub scenes) → `templates/<id>.html`.
+5. Preview stills: `python3 render.py <id> --preview t1,t2,...` and look at every scene.
+6. Render: `python3 render.py <id> --out <file>.mp4` (about 8 min of rendering for an 8-minute video).
+7. Owner reviews → approve or ask for changes.

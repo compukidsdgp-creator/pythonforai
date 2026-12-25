@@ -1,0 +1,8 @@
+studio/build/
+__pycache__/
+*.pyc
+out/
+ref/
+*.mp4
+projects/*/.streamlit/secrets.toml
+*.pt

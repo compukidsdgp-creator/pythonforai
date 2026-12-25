@@ -1,0 +1,53 @@
+name: Voice — owner's own voice (IndicF5)
+
+# Owner's decision (21 Dec 2026): the greeting and closing tip of each long video are in his own cloned voice
+# (IndicF5, recording set 2). The reference recording stays encrypted in the repo and is decrypted only inside this
+# run; the finished lines are saved to studio/voice/<spec>/ as Opus, like the Rohit clips. Needs LONGVID_VOICE_KEY.
+run-name: "Own voice — ${{ inputs.spec }}"
+on:
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: "spec id"
+        default: "pfa_person_alert"
+permissions:
+  contents: write
+jobs:
+  lines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Decrypt reference
+        env:
+          KEY: ${{ secrets.LONGVID_VOICE_KEY }}
+        run: |
+          test -n "$KEY" || { echo "secret LONGVID_VOICE_KEY is missing"; exit 1; }
+          mkdir -p ref && printf '%s' "$KEY" > /tmp/k
+          openssl enc -d -aes-256-cbc -pbkdf2 -in studio/myvoice/ref2.wav.enc -out ref/ref2.wav -pass file:/tmp/k
+          rm -f /tmp/k
+      - name: Install
+        run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install --quiet git+https://github.com/ai4bharat/IndicF5.git soundfile
+          pip install --quiet --force-reinstall --no-deps torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet "pyarrow==17.0.0" "datasets==2.21.0" "transformers==4.49.0" "triton==3.2.0"
+      - name: Generate
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python3 tools/myvoice_lines.py ${{ inputs.spec }}
+      - name: Save
+        run: |
+          rm -rf ref
+          for f in $(find out -name "*.wav" 2>/dev/null); do d=studio/voice/$(basename $(dirname $f)); mkdir -p $d; ffmpeg -loglevel error -y -i $f -c:a libopus -b:a 64k $d/$(basename ${f%.wav}).opus; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add studio/voice
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -q -m "voice: own-voice lines for ${{ inputs.spec }} [skip ci]"
+          for i in 1 2 3 4; do git pull -q --no-rebase origin main && git push -q && break; sleep 5; done
