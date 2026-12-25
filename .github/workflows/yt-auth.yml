@@ -1,0 +1,35 @@
+name: "YouTube one-time sign-in"
+on:
+  workflow_dispatch:
+    inputs:
+      redirect:
+        description: "Leave empty to get the sign-in link on Telegram. Then paste the localhost address here."
+        required: false
+        default: ""
+permissions:
+  contents: write
+jobs:
+  auth:
+    runs-on: ubuntu-latest
+    env:
+      CID: ${{ secrets.YT_CLIENT_ID }}
+      CSEC: ${{ secrets.YT_CLIENT_SECRET }}
+      TG: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+      REDIRECT: ${{ inputs.redirect }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check secrets
+        run: |
+          [ -n "$CID" ] && echo "YT_CLIENT_ID present" || { echo "YT_CLIENT_ID missing"; exit 1; }
+          [ -n "$CSEC" ] && echo "YT_CLIENT_SECRET present" || { echo "YT_CLIENT_SECRET missing"; exit 1; }
+      - name: Run
+        run: python3 tools/yt/auth.py
+      - name: Commit token
+        if: inputs.redirect != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/yt/yt_refresh.enc
+          git commit -m "YouTube sign-in saved (encrypted)" || echo "nothing to commit"
+          git push
