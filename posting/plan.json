@@ -1,23 +1,41 @@
 {
-  "launch_date": null,
-  "long_days": ["Tue", "Fri"],
-  "reel_offsets_days": [1, 2, 4],
+  "launch_date": "2027-02-02",
+  "long_days": [
+    "Tue",
+    "Fri"
+  ],
+  "reel_offsets_days": [
+    1,
+    2,
+    4
+  ],
   "facebook_full_video_offset_days": 7,
   "longs": [
     {"id": "pfa_person_alert", "title": "Person Detection Alert on Telegram", "playlist": "12 Phone camera vision", "finished": "2026-12-25"},
     {"id": "pfa_excel_dash", "title": "Excel Sales Dashboard from Raw Data", "playlist": "1 Advanced Excel", "finished": "2026-12-25"},
-    {"id": "pfa_phone_distraction", "title": "Phone Distraction Detector", "playlist": "12 Phone camera vision", "build_week": "2027-01-04"},
-    {"id": "pfa_weather_alert", "title": "Weather app with a Telegram rain alert", "playlist": "8 Streamlit apps", "build_week": "2027-01-11"},
-    {"id": "pfa_excel_auto", "title": "Excel report that updates itself every morning", "playlist": "6 Excel automation", "build_week": "2027-01-18"},
-    {"id": "pfa_python_daily", "title": "Run Python every day for free (GitHub Actions)", "playlist": "7 GitHub automations", "build_week": "2027-01-25"},
-    {"id": "pfa_chat_pdf", "title": "Chat with your PDF, free", "playlist": "10 Generative AI", "build_week": "2027-02-01"},
-    {"id": "pfa_xlookup", "title": "XLOOKUP vs VLOOKUP vs INDEX-MATCH", "playlist": "1 Advanced Excel", "build_week": "2027-02-08"},
-    {"id": "pfa_excel_merge", "title": "50 Excel files into one summary", "playlist": "6 Excel automation", "build_week": "2027-02-15"},
-    {"id": "pfa_streamlit_deploy", "title": "Deploy a Streamlit app free", "playlist": "8 Streamlit apps", "build_week": "2027-02-22"}
+    {"id": "pfa_phone_distraction", "title": "Phone Distraction Detector", "playlist": "12 Phone camera vision", "build_week": "2026-12-28"},
+    {"id": "pfa_weather_alert", "title": "Weather app with a Telegram rain alert", "playlist": "8 Streamlit apps", "build_week": "2026-12-28"},
+    {"id": "pfa_excel_auto", "title": "Excel report that updates itself every morning", "playlist": "6 Excel automation", "build_week": "2027-01-04"},
+    {"id": "pfa_python_daily", "title": "Run Python every day for free (GitHub Actions)", "playlist": "7 GitHub automations", "build_week": "2027-01-04"},
+    {"id": "pfa_chat_pdf", "title": "Chat with your PDF, free", "playlist": "10 Generative AI", "build_week": "2027-01-11"},
+    {"id": "pfa_xlookup", "title": "XLOOKUP vs VLOOKUP vs INDEX-MATCH", "playlist": "1 Advanced Excel", "build_week": "2027-01-11"},
+    {"id": "pfa_excel_merge", "title": "50 Excel files into one summary", "playlist": "6 Excel automation", "build_week": "2027-01-18"},
+    {"id": "pfa_claude_cronjob", "title": "Automate GitHub with Claude and cron-job.org", "playlist": "18 Gen AI automation with Claude", "build_week": "2027-01-18"}
   ],
-  "reels_per_long": ["The result", "The mistake", "The trick"],
+  "reels_per_long": [
+    "The result",
+    "The mistake",
+    "The trick"
+  ],
   "waiting_on": [
-    {"what": "YouTube API audit", "who": "Google", "since": "2026-12-25", "note": "Uploads stay private until it passes. Keep the private test video until Google replies."}
+    {
+      "what": "YouTube API audit",
+      "who": "Google",
+      "since": "2026-12-25",
+      "note": "Uploads stay private until it passes. Keep the private test video until Google replies."
+    }
   ],
-  "test_videos": ["kj_G-x3D2TE"]
+  "test_videos": [
+    "kj_G-x3D2TE"
+  ]
 }
