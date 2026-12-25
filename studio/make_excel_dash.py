@@ -58,9 +58,9 @@ def scope(css, pre=".xl"):
 
 
 XL = "<style>" + scope(XCSS) + """
-.xlf{position:absolute;left:192px;top:196px;width:1536px;height:864px;border-radius:22px;overflow:hidden;
+.xlf{position:absolute;left:240px;top:236px;width:1440px;height:810px;border-radius:22px;overflow:hidden;
   box-shadow:0 0 0 3px #4f8dff55,0 40px 90px #000a}
-.xl{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scale(.8);transform-origin:0 0;background:#e9eeeb;
+.xl{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scale(.75);transform-origin:0 0;background:#e9eeeb;
   font-family:Carlito,'Liberation Sans',sans-serif;color:#1d2b24;overflow:hidden}
 .xcard{position:absolute;background:#fff;color:#1d2b24;border-radius:22px;overflow:hidden;box-shadow:0 0 0 3px #4f8dff55,0 60px 120px #000c;font-family:Inter}
 .xcard .hd{height:64px;background:#1e6e48;color:#fff;display:flex;align-items:center;padding:0 26px;font:700 26px Inter;gap:14px}
@@ -144,7 +144,7 @@ for block in XS:
     if sid not in PART:
         continue
     on, done = PART[sid]
-    S.append(f'<section class="scene" data-scene="{sid}">{prog(on, done)}{ch(f"PART {on}", LABEL[sid])}<div class="xlf"><div class="xl">{body}</div></div></section>')
+    S.append(f'<section class="scene" data-scene="{sid}">{prog(on, done)}{ch(f"PART {on}", LABEL[sid])}<div class="xlf" data-live="kb"><div class="xl">{body}</div></div></section>')
 
 # ---------------- 6. common mistake ----------------
 S.append(f'''<section class="scene" data-scene="mistake">{prog(2, (1,))}{ch("COMMON MISTAKE", "SUMIFS ranges of different sizes")}{XL}
@@ -229,6 +229,7 @@ const inr=(n)=>{n=Math.round(n);const s=String(n);if(s.length<=3)return s;let h=
 const T0=""" + f"{TOTAL0},T1={TOTAL1},U0={UNITS0},U1={UNITS1},N0={NORTH0},N1={NORTH1},MX={mx}" + """;
 const cam=(K,t)=>{let c=K[0][1];for(let i=0;i<K.length-1;i++){if(t>=K[i][0]&&t<K[i+1][0]){const u=io((t-K[i][0])/(K[i+1][0]-K[i][0])),A=K[i][1],B=K[i+1][1];c={};for(const k in A)c[k]=A[k]+(B[k]-A[k])*u;break;}} if(t>=K[K.length-1][0])c=K[K.length-1][1]; return c;};
 const place=(w,c,t)=>{const sw=Math.sin(t*0.8)*0.8; w.style.transform=`translateZ(${-c.d}px) rotateX(${c.pitch+sw*0.3}deg) rotateY(${c.yaw+sw}deg) translate3d(${-c.x}px,${-c.y}px,${-c.z}px)`;};
+window.LIVE.kb=function(el,t,s){const u=Math.min(1,t/Math.max(1,s.dur)); el.style.transformOrigin="50% 100%"; el.style.transform=`scale(${(1+0.03*u).toFixed(4)}) translateX(${(-8*u).toFixed(2)}px)`;};
 window.LIVE.xhook=function(el,t,s){
  const st=s.steps,L=s.lens,s1=st[1],tA=2.2,tB=st[0]+L[0]+0.2,tC=s1+2.4,tD=s1+4.4;
  const DSH={x:0,y:0,z:0},TB={x:-1600,y:0,z:-420},FM={x:1550,y:-20,z:-380};
