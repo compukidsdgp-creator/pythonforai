@@ -6,10 +6,11 @@ account by itself, so no IDs have to be stored by hand.
 Run with --quiet to send a Telegram message only when something is wrong.
 """
 import json, os, sys, time, urllib.error, urllib.parse, urllib.request
+from pathlib import Path
 
 GRAPH = "https://graph.facebook.com/"
-PAGE_NAME = "python for ai"
-IG_HANDLE = "pythonforaidotin"
+ACCOUNT = json.loads((Path(__file__).resolve().parents[2] / "posting/meta.json").read_text(encoding="utf-8"))
+PAGE_IDS, IG_HANDLE = ACCOUNT["page_ids"], ACCOUNT["instagram"]     # matched by ID, so renaming the Page is safe
 NEEDED = ["pages_show_list", "pages_read_engagement", "pages_manage_posts",
           "instagram_basic", "instagram_content_publish"]
 LATER = ["pages_manage_engagement", "instagram_manage_comments"]
@@ -60,7 +61,7 @@ def check(token, fetch=get, now=None):
 
     pages = fetch("me/accounts", token, limit=100,
                   fields="id,name,tasks,instagram_business_account{id,username}").get("data", [])
-    page = next((p for p in pages if p["name"].strip().lower() == PAGE_NAME), None)
+    page = next((p for p in pages if p["id"] in PAGE_IDS), None)
     if not page:
         problems.append("The Python for AI Page is not assigned to the system user.")
         return problems, notes

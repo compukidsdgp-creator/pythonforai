@@ -77,11 +77,12 @@ def fake(monkeypatch, routes):
 
 def test_meta_views_and_missing_insights(monkeypatch):
     monkeypatch.setenv("META_PAGE_TOKEN", "T")
-    page = {"data": [{"id": "1", "name": "Python for AI", "access_token": "P", "instagram_business_account": {"id": "9"}}]}
+    pid = json.loads((b.ROOT / "posting/meta.json").read_text())["page_ids"][0]
+    page = {"data": [{"id": pid, "name": "Any name", "access_token": "P", "instagram_business_account": {"id": "9"}}]}
     series = {"data": [{"values": [{"end_time": "2026-12-24T08:00:00+0000", "value": 5}, {"end_time": "2026-12-25T08:00:00+0000", "value": 7}]}]}
     base = [("me/accounts", ("", page))]
-    info = [("/9", ("", {"username": "pythonforaidotin", "followers_count": 3, "media_count": 0})), ("com/1", ("", {"followers_count": 12}))]
-    fake(monkeypatch, base + [("/1/insights", ("page_media_view", series)), ("/9/insights", ("reach", series)),
+    info = [("/9", ("", {"username": "pythonforaidotin", "followers_count": 3, "media_count": 0})), ("com/" + pid, ("", {"followers_count": 12}))]
+    fake(monkeypatch, base + [(f"/{pid}/insights", ("page_media_view", series)), ("/9/insights", ("reach", series)),
                               ("insights", ("", None)), ("/media", ("", {"data": []})), ("published_posts", ("", {"data": []}))] + info)
     fb, ig = b.meta()
     assert fb["status"] == ig["status"] == "ok" and fb["kpis"][1][1] == 12 and ig["daily"][1] == ["2026-12-25", 7]

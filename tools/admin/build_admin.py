@@ -200,7 +200,8 @@ def meta():
         return off(n), off(n)
     pages = call(GRAPH + "me/accounts", tok, limit=100,
                  fields="id,name,access_token,instagram_business_account{id}")["data"]
-    page = next((p for p in pages if p["name"].strip().lower() == "python for ai"), None)
+    ids = json.loads((ROOT / "posting/meta.json").read_text(encoding="utf-8"))["page_ids"]
+    page = next((p for p in pages if p["id"] in ids), None)      # matched by ID, so renaming the Page is safe
     if not page:
         n = "The token cannot see the Python for AI Page."
         return dict(off(n), status="error"), dict(off(n), status="error")

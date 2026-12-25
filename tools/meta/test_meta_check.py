@@ -4,7 +4,7 @@ import meta_check as m
 
 GOOD = {
     "debug_token": {"data": {"is_valid": True, "expires_at": 0, "scopes": m.NEEDED + m.LATER}},
-    "me/accounts": {"data": [{"id": "1", "name": "Python for AI", "tasks": ["CREATE_CONTENT"],
+    "me/accounts": {"data": [{"id": m.PAGE_IDS[0], "name": "Any name", "tasks": ["CREATE_CONTENT"],
                               "instagram_business_account": {"id": "9", "username": m.IG_HANDLE}}]},
     "9/content_publishing_limit": {"data": [{"quota_usage": 0, "config": {"quota_total": 100}}]},
 }
