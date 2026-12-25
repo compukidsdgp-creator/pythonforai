@@ -1,4 +1,4 @@
-name: Project — Person Alert: test and notify
+name: "Project — Person Alert: test and notify"
 
 on:
   push:

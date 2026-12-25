@@ -1,4 +1,4 @@
-name: Project — Excel dashboard: build and test
+name: "Project — Excel dashboard: build and test"
 
 on:
   push:
