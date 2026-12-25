@@ -58,7 +58,7 @@ def wait(run):
 
 def main():
     sid = sys.argv[1]
-    subprocess.run(["git", "-C", str(ROOT), "pull", "-q", "--rebase"], check=True)
+    subprocess.run(["git", "-C", str(ROOT), "pull", "-q", "--rebase", "--autostash"], check=True)
     todo = missing(sid)
     if not todo:
         print("[voice] every line already has a clip"); return
@@ -73,7 +73,7 @@ def main():
         save = dispatch("voice-fetch.yml", f"Save voice clips — run {rohit}", run_id=rohit)
         ok &= wait(save)
     time.sleep(5)
-    subprocess.run(["git", "-C", str(ROOT), "pull", "-q", "--rebase"], check=True)
+    subprocess.run(["git", "-C", str(ROOT), "pull", "-q", "--rebase", "--autostash"], check=True)
     left = missing(sid)
     if left or not ok:
         sys.exit(f"[voice] still missing {len(left)} clip(s): {left[:6]}")
