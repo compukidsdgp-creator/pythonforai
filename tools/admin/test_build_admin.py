@@ -1,0 +1,90 @@
+import json, sys
+from datetime import date, timedelta
+from pathlib import Path
+import pytest
+sys.path.insert(0, str(Path(__file__).parent))
+import build_admin as b
+
+PLAN = json.loads((b.ROOT / "posting/plan.json").read_text(encoding="utf-8"))
+EMPTY = {"approved": {}, "reels_built": {}, "posts": []}
+
+
+def test_plan_ids_unique_and_ledger_valid():
+    ids = [v["id"] for v in PLAN["longs"]]
+    assert len(ids) == len(set(ids))
+    for p in json.loads((b.ROOT / "posting/ledger.json").read_text())["posts"]:
+        assert p["id"] in ids and p["kind"] in ("long", "reel")
+        assert p["platform"] in (b.LONG_PLATFORMS if p["kind"] == "long" else b.REEL_PLATFORMS)
+        assert p["status"] in ("scheduled", "posted", "failed")
+
+
+def test_seal_roundtrip_and_wrong_password():
+    v = b.seal({"x": "नमस्ते"}, "a-long-password-1")
+    assert b.unseal(v, "a-long-password-1") == {"x": "नमस्ते"}
+    with pytest.raises(Exception):
+        b.unseal(v, "another-password-2")
+
+
+def test_password(monkeypatch):
+    monkeypatch.delenv("ADMIN_PASSWORD", raising=False)
+    monkeypatch.setenv("YT_CLIENT_SECRET", "s1")
+    p = b.password()
+    assert len(p) == 29 and "s1" not in p and p == b.password()
+    monkeypatch.setenv("ADMIN_PASSWORD", "short")
+    with pytest.raises(SystemExit):
+        b.password()
+
+
+def test_no_dates_before_launch_is_set():
+    t = b.tracker(dict(PLAN, launch_date=None), EMPTY)
+    assert all(c["date"] is None for v in t["longs"] + t["reels"] for c in v["cells"].values())
+
+
+def test_dates_and_stages():
+    vid = PLAN["longs"][0]["id"]
+    post = {"id": vid, "kind": "long", "platform": "youtube", "status": "posted", "date": "2027-04-06", "url": "https://youtu.be/x"}
+    t = b.tracker(dict(PLAN, launch_date="2027-04-06"), dict(EMPTY, posts=[post]))
+    assert t["longs"][0]["cells"]["blog"]["date"] == "2027-04-06"
+    assert t["longs"][1]["cells"]["youtube"]["date"] == "2027-04-09"
+    assert t["longs"][0]["stage"] == "Posting" and t["longs"][1]["stage"] == "Your approval"
+    assert len(t["reels"]) == 3 * len(PLAN["longs"]) and t["recent"][0]["title"]
+
+
+def test_guard_hides_details():
+    def boom():
+        raise ValueError("SECRET")
+    assert "SECRET" not in json.dumps(b.guard(boom))
+
+
+def test_leak_scan(tmp_path):
+    import subprocess
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path)
+    (tmp_path / "a.txt").write_text("ghp_" + "a" * 36)
+    subprocess.run(["git", "add", "."], cwd=tmp_path)
+    assert b.scan_files(tmp_path)["leaks"] == [["a.txt", "GitHub token"]]
+
+
+def fake(monkeypatch, routes):
+    def call(url, token=None, data=None, headers=None, **p):
+        for key, val in routes:
+            if key in url and (p.get("metric", "") or "").startswith(val[0]):
+                if val[1] is None:
+                    raise b.ApiError("HTTP 400")
+                return val[1]
+        raise b.ApiError("HTTP 404")
+    monkeypatch.setattr(b, "call", call)
+
+
+def test_meta_views_and_missing_insights(monkeypatch):
+    monkeypatch.setenv("META_PAGE_TOKEN", "T")
+    page = {"data": [{"id": "1", "name": "Python for AI", "access_token": "P", "instagram_business_account": {"id": "9"}}]}
+    series = {"data": [{"values": [{"end_time": "2026-12-24T08:00:00+0000", "value": 5}, {"end_time": "2026-12-25T08:00:00+0000", "value": 7}]}]}
+    base = [("me/accounts", ("", page))]
+    info = [("/9", ("", {"username": "pythonforaidotin", "followers_count": 3, "media_count": 0})), ("com/1", ("", {"followers_count": 12}))]
+    fake(monkeypatch, base + [("/1/insights", ("page_media_view", series)), ("/9/insights", ("reach", series)),
+                              ("insights", ("", None)), ("/media", ("", {"data": []})), ("published_posts", ("", {"data": []}))] + info)
+    fb, ig = b.meta()
+    assert fb["status"] == ig["status"] == "ok" and fb["kpis"][1][1] == 12 and ig["daily"][1] == ["2026-12-25", 7]
+    fake(monkeypatch, base + [("insights", ("", None)), ("/media", ("", {"data": []})), ("published_posts", ("", {"data": []}))] + info)
+    fb, ig = b.meta()
+    assert fb["status"] == ig["status"] == "limited" and "read_insights" in fb["note"]

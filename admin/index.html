@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Python for AI Admin</title>
+<link rel="icon" href="logo.svg">
+<style>
+:root{--bg:#13213a;--panel:#192c4b;--line:#2c4570;--text:#eef4ff;--soft:#a9bbd9;--yellow:#ffd43b;--mark:#4a90cf;--green:#58c17c;--red:#ff7b7b;--amber:#ffb454}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,"Segoe UI",system-ui,sans-serif}
+[hidden]{display:none!important}
+a{color:#9ccbff}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;white-space:nowrap}
+.brand img{height:32px;width:auto}
+.brand b{color:var(--yellow)}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+#login form{width:min(380px,100%);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px}
+#login label{display:block;margin:22px 0 6px;font-weight:600}
+#login input{width:100%;font:inherit;padding:11px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+#login button{width:100%;margin-top:14px;padding:11px;border:0;border-radius:8px;background:var(--yellow);color:#13213a;font-weight:700}
+#err{color:var(--red);min-height:1.5em;margin:10px 0 0}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar,main{max-width:1240px;margin:auto;padding:0 20px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding-top:12px}
+.when{margin-left:auto;color:var(--soft);font-size:13px}
+nav{display:flex;gap:4px;overflow-x:auto;width:100%}
+nav button{background:none;border:0;border-bottom:3px solid transparent;color:var(--soft);padding:10px 12px;font-weight:600;white-space:nowrap}
+nav button[aria-selected=true]{color:var(--text);border-color:var(--yellow)}
+main{padding-top:22px;padding-bottom:60px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 10px}
+.sub{color:var(--soft);margin:0 0 18px;max-width:75ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.stats>div{padding:14px 16px;box-shadow:1px 1px 0 var(--line)}
+.stats strong{display:block;font-size:24px;line-height:1.25}
+.stats span{color:var(--soft);font-size:13px}
+.list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.list li{display:flex;gap:12px;align-items:baseline;padding:10px 14px;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.list button{margin-left:auto;background:none;border:0;color:#9ccbff;padding:4px;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;white-space:nowrap;border:1px solid currentColor}
+.red{color:var(--red)}.amber{color:var(--amber)}.green{color:var(--green)}.you{color:var(--yellow)}.wait{color:var(--soft)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{color:var(--soft);font-weight:600;font-size:13px;text-align:left;white-space:nowrap}
+th,td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td:first-child{min-width:150px}
+td small{color:var(--soft);display:block}
+td.c{white-space:nowrap}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.filters select,.filters input{font:inherit;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px;align-items:start}
+.pf{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:16px}
+.pf h2{margin:0 0 2px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pf .nums{display:flex;flex-wrap:wrap;gap:12px 26px;margin:12px 0}
+.pf .nums strong{display:block;font-size:20px}.pf .nums span{font-size:13px;color:var(--soft)}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{fill:var(--soft);font-size:12px}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:13px;white-space:nowrap;transform:translate(-50%,-110%)}
+.goal{margin:12px 0}
+.goal div{height:10px;border-radius:5px;background:#24395f;overflow:hidden;margin-top:4px}
+.goal i{display:block;height:100%;background:var(--mark);border-radius:5px}
+.empty{color:var(--soft);padding:14px 16px;margin:0}
+@media(max-width:600px){.when{margin-left:0;width:100%}h1{font-size:21px}.list li{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div id="login" hidden><form>
+  <div class="brand"><img src="logo.svg" alt=""><span>Python for <b>AI</b> Admin</span></div>
+  <label for="pw">Admin password</label>
+  <input id="pw" type="password" autocomplete="current-password" required>
+  <button>Open admin</button>
+  <p id="err" role="alert"></p>
+</form></div>
+<div id="app" hidden>
+  <header><div class="bar">
+    <div class="brand"><img src="logo.svg" alt=""><span>Python for <b>AI</b> Admin</span></div>
+    <div class="when" id="when"></div>
+    <nav role="tablist" id="nav"></nav>
+  </div></header>
+  <main id="main"></main>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const link=(u,t)=>/^https:\/\//.test(u||'')?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t);
+const num=v=>v==null?'–':Number(v).toLocaleString('en-IN');
+const day=s=>s?new Date(s.slice(0,10)+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'';
+const NAMES={youtube:'YouTube',instagram:'Instagram',facebook:'Facebook',pinterest:'Pinterest',blog:'Blog'};
+const TABS={overview:'Overview',tracker:'Posting tracker',analytics:'Analytics',health:'Repo health',topics:'Topic pool'};
+let D,tab='overview',F={q:'',stage:'',pl:''};
+
+async function unlock(pw){
+  const r=await fetch('vault.json',{cache:'no-store'}); if(!r.ok) throw Error('nodata');
+  const v=await r.json(), b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(v.salt),iterations:v.iter,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b(v.iv)},k,b(v.data))));
+}
+const stats=a=>`<div class="stats">${a.map(([l,v])=>`<div><strong>${esc(v)}</strong><span>${esc(l)}</span></div>`).join('')}</div>`;
+
+function overview(){
+  const T=D.tracker,y=D.analytics.youtube,g=y.goal,posted=l=>l.reduce((n,r)=>n+Object.values(r.cells).filter(c=>c.status==='posted').length,0);
+  const word={red:'Fix',you:'You',amber:'Check',wait:'Waiting'};
+  let h='<h1>Overview</h1><p class="sub">What needs you, and where the channel stands.</p>'+stats([
+    ['Long videos finished',`${T.longs.filter(v=>v.finished).length} of ${T.longs.length}`],
+    ['Long posts live',posted(T.longs)],['Reels posts live',posted(T.reels)],
+    ['Followers, all platforms',Object.values(D.analytics).some(a=>a.followers!=null)?num(Object.values(D.analytics).reduce((n,a)=>n+(a.followers||0),0)):'–'],
+    ['Launch date',T.launch_date?day(T.launch_date):'Not set']]);
+  h+='<h2>Needs attention</h2>'+(D.attention.length?`<ul class="list">${D.attention.map(a=>`<li><span class="tag ${a.level}">${word[a.level]}</span><span>${esc(a.text)}</span>${a.tab!=='overview'?`<button data-go="${a.tab}">Open</button>`:''}</li>`).join('')}</ul>`:'<p class="empty">Nothing right now.</p>');
+  h+='<h2>Road to YouTube earnings</h2>';
+  const bar=(l,v,m)=>`<div class="goal">${l}: ${num(v)} of ${num(m)}<div><i style="width:${Math.min(100,100*v/m)}%"></i></div></div>`;
+  h+=g?`<div class="pf">${bar('Subscribers',g.subs,1000)}${bar('Watch hours from long videos, 12 months',g.hours,8000)}<p class="sub" style="margin:0">Or ${num(g.shorts)} of 2,00,00,000 Shorts views in 90 days. This is an estimate and can include private views; YouTube Studio has the official count.</p></div>`:'<p class="empty">Appears once YouTube data is loaded.</p>';
+  return h;
+}
+function cell(c){
+  if(c.status==='posted') return `<span class="green">✓</span> ${link(c.url,day(c.date)||'Posted')}`;
+  if(c.status==='failed') return '<span class="red">✗ Failed</span>';
+  if(c.status==='scheduled') return `<span class="you">◷</span> ${day(c.date)}`;
+  return c.date?`<span class="wait">○ ${day(c.date)}</span>`:'<span class="wait">○</span>';
+}
+const COL={'Your approval':'you',Approved:'green',Posted:'green',Posting:'green',Built:'you'};
+function tracker(){
+  const T=D.tracker,table=(rows,pf,reel)=>{
+    rows=rows.filter(r=>(!F.stage||r.stage===F.stage)&&(r.title+' '+(r.name||'')).toLowerCase().includes(F.q.toLowerCase()));
+    return rows.length?`<div class="scroll"><table><thead><tr><th>Video</th><th>Stage</th>${reel?'':'<th>Build week</th>'}${pf.map(p=>`<th>${reel&&p==='youtube'?'YouTube Shorts':NAMES[p]}</th>`).join('')}</tr></thead><tbody>${
+      rows.map(r=>`<tr><td>${reel?esc(r.name):esc(r.title)}<small>${esc(reel?r.title:r.playlist)}</small></td><td class="c"><span class="tag ${COL[r.stage]||'wait'}">${esc(r.stage)}</span></td>${reel?'':`<td class="c">${r.finished?'Done '+day(r.finished):day(r.build_week)}</td>`}${pf.map(p=>`<td class="c">${cell(r.cells[p])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<p class="empty">No matching videos.</p>'};
+  const st=[...new Set([...T.longs,...T.reels].map(r=>r.stage))];
+  return `<h1>Posting tracker</h1><p class="sub">${T.launch_date?'Dates are planned until a post goes live.':'Posting dates fill in once the launch date is decided.'} Nothing is posted before you approve the video.</p>
+  <div class="filters"><input id="q" type="search" placeholder="Search videos" aria-label="Search videos" value="${esc(F.q)}"><select id="stage" aria-label="Stage"><option value="">All stages</option>${st.map(s=>`<option${s===F.stage?' selected':''}>${esc(s)}</option>`).join('')}</select></div>
+  <p class="sub" style="font-size:13px;margin-bottom:0">✓ posted &nbsp; ◷ scheduled &nbsp; ○ waiting &nbsp; ✗ failed</p>
+  <h2>Long videos</h2>${table(T.longs,['youtube','blog','facebook','pinterest'])}
+  <h2>Reels and Shorts</h2>${table(T.reels,['youtube','instagram','facebook','pinterest'],1)}
+  <h2>Recent posts</h2>${T.recent.length?`<div class="scroll"><table><thead><tr><th>Date</th><th>Type</th><th>Video</th><th>Where</th></tr></thead><tbody>${T.recent.map(p=>`<tr><td class="c">${day(p.date)}</td><td>${p.kind==='reel'?'Reel '+p.n:'Long'}</td><td>${esc(p.title)}</td><td>${link(p.url,NAMES[p.platform]||p.platform)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Nothing has been posted yet.</p>'}`;
+}
+function chart(a){
+  const d=a.daily; if(d.length<2) return '';
+  const W=560,H=170,L=44,B=24,T=10,raw=Math.max(...d.map(x=>x[1]),1),p=10**Math.floor(Math.log10(raw)),max=Math.max(4,[1,2,4,5,10].map(m=>m*p).find(m=>m>=raw));
+  const w=(W-L)/d.length,y=v=>T+(H-T-B)*(1-v/max),bw=Math.min(24,Math.max(2,w-2));
+  return `<div class="chart"><p style="margin:0 0 4px;font-size:13px;color:var(--soft)">${esc(a.daily_label)} per day</p><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(a.daily_label)} per day, ${d.length} days, highest ${raw}">${
+    [0,max/2,max].map(v=>`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#2c4570"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${num(v)}</text>`).join('')}${
+    d.map(([t,v],i)=>{const x=L+i*w+(w-bw)/2,h=y(0)-y(v),r=Math.min(4,bw/2,h);return `${v?`<path d="M${x} ${y(0)}v${-(h-r)}q0 ${-r} ${r} ${-r}h${bw-2*r}q${r} 0 ${r} ${r}v${h-r}z" fill="var(--mark)"/>`:''}<rect x="${L+i*w}" y="${T}" width="${w}" height="${H-T-B}" fill="transparent" data-tip="${day(t)}: ${num(v)}" data-x="${(L+(i+.5)*w)/W*100}" data-y="${y(v)/H*100}"/>`}).join('')}
+    <text x="${L}" y="${H-6}">${day(d[0][0])}</text><text x="${W}" y="${H-6}" text-anchor="end">${day(d[d.length-1][0])}</text></svg><div class="tip" hidden></div></div>`;
+}
+function analytics(){
+  const word={ok:['green','Connected'],limited:['amber','Partly connected'],off:['wait','Not connected'],error:['red','Error']};
+  let h='<h1>Analytics</h1><p class="sub">The last 28 days on each platform. Newest days can still change, because platforms report late.</p><div class="two">';
+  for(const k of ['youtube','instagram','facebook','pinterest']){const a=D.analytics[k],[c,t]=word[a.status];
+    h+=`<section class="pf"><h2>${NAMES[k]} <span class="tag ${c}">${t}</span></h2><p style="margin:0;color:var(--soft)">${esc(a.note)}</p>${a.kpis.length?`<div class="nums">${a.kpis.map(([l,v])=>`<div><strong>${num(v)}</strong><span>${esc(l)}</span></div>`).join('')}</div>`:''}${chart(a)}</section>`}
+  h+='</div>';
+  const H=Object.entries(D.history).slice(-12).reverse();
+  if(H.length) h+=`<h2>Follower history</h2><div class="scroll"><table><thead><tr><th>Date</th>${['youtube','instagram','facebook','pinterest'].map(k=>`<th class="n">${NAMES[k]}</th>`).join('')}</tr></thead><tbody>${H.map(([d,v])=>`<tr><td class="c">${day(d)}</td>${['youtube','instagram','facebook','pinterest'].map(k=>`<td class="n">${num(v[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const items=Object.entries(D.analytics).flatMap(([k,a])=>a.items.map(i=>({...i,k}))).sort((a,b)=>(b.views??-1)-(a.views??-1));
+  if(items.length) h+=`<h2>Posts by views</h2><div class="scroll"><table><thead><tr><th>Post</th><th>Platform</th><th>Date</th><th class="n">Views</th><th class="n">Likes</th><th class="n">Comments</th></tr></thead><tbody>${items.map(i=>`<tr><td>${link(i.url,i.title)}${i.state&&i.state!=='public'?` <small>${i.state==='test'?'private test video':esc(i.state)}</small>`:''}</td><td>${NAMES[i.k]}</td><td class="c">${day(i.date)}</td><td class="n">${num(i.views)}</td><td class="n">${num(i.likes)}</td><td class="n">${num(i.comments)}</td></tr>`).join('')}</tbody></table></div>`;
+  return h;
+}
+const mark={green:'✓ OK',amber:'! Check',red:'✗ Fix'};
+function health(){
+  const h=D.health; if(h.status!=='ok') return `<h1>Repo health</h1><p class="empty">${esc(h.note)}</p>`;
+  const max=Math.max(...h.files.folders.map(f=>f[1]),.01);
+  return `<h1>Repo health</h1><p class="sub">${h.week[0]} of ${h.week[1]} automation runs passed in the last 7 days (up to the latest 100 runs).</p>
+  <ul class="list">${h.checks.map(([n,t,l])=>`<li><span class="tag ${l}">${mark[l]}</span><span><b>${esc(n)}</b>: ${esc(t)}</span></li>`).join('')}${h.files.leaks.map(([f,k])=>`<li><span class="tag red">✗ Fix</span><span>${esc(k)} in ${esc(f)}</span></li>`).join('')}</ul>
+  <h2>Workflows</h2><div class="scroll"><table><thead><tr><th>Workflow</th><th>Last result</th><th>Last run</th></tr></thead><tbody>${h.workflows.map(w=>`<tr><td>${link(w.url,w.name)}</td><td class="c"><span class="${w.result?w.level:'wait'}">${w.state!=='active'?'Switched off':w.result==='success'?'✓ Passed':w.result?'✗ '+esc(w.result):'No recent run'}</span></td><td class="c">${day(w.at)}</td></tr>`).join('')}</tbody></table></div>
+  <div class="two"><div><h2>Space by folder</h2><div class="pf">${h.files.folders.map(([n,m])=>`<div class="goal">${esc(n)}: ${m} MB<div><i style="width:${100*m/max}%"></i></div></div>`).join('')}</div></div>
+  <div>${h.secrets.length?`<h2>Keys saved in GitHub</h2><ul class="list">${h.secrets.map(([s,ok])=>`<li><span class="${ok?'green':'wait'}">${ok?'✓':'○'}</span><span>${esc(s)}${ok?'':' <span class="wait">not added yet</span>'}</span></li>`).join('')}</ul>`:''}
+  <h2>Latest changes</h2><ul class="list">${h.commits.map(([m,d,u])=>`<li><span class="wait" style="white-space:nowrap">${day(d)}</span><span>${link(u,m)}</span></li>`).join('')}</ul></div></div>`;
+}
+function topics(){
+  const pls=[...new Set(D.topics.map(t=>t.playlist))].sort((a,b)=>parseInt(a)-parseInt(b)),rows=D.topics.filter(t=>(!F.pl||t.playlist===F.pl)&&(t.title+t.what).toLowerCase().includes(F.q.toLowerCase()));
+  return `<h1>Topic pool</h1><p class="sub">${rows.length} of ${D.topics.length} project ideas ready to pick from.</p><div class="filters"><input id="q" type="search" placeholder="Search topics" aria-label="Search topics" value="${esc(F.q)}"><select id="pl" aria-label="Playlist"><option value="">All playlists</option>${pls.map(p=>`<option${p===F.pl?' selected':''}>${esc(p)}</option>`).join('')}</select></div>
+  ${rows.length?`<div class="scroll"><table><thead><tr><th>Project</th><th>New skill</th><th>Playlist</th></tr></thead><tbody>${rows.map(t=>`<tr><td>${esc(t.title)}<small>${esc(t.what)}</small></td><td>${esc(t.learn)}</td><td>${esc(t.playlist)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No matching topics.</p>'}`;
+}
+const VIEW={overview,tracker,analytics,health,topics};
+function draw(){
+  $('#nav').innerHTML=Object.entries(TABS).map(([k,t])=>`<button role="tab" aria-selected="${k===tab}" data-go="${k}">${t}</button>`).join('');
+  $('#main').innerHTML=VIEW[tab]();
+}
+function start(d){
+  D=d; $('#login').hidden=true; $('#app').hidden=false;
+  $('#when').innerHTML=`Updated ${new Date(D.built).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})} · ${link(`https://github.com/${D.repo}/actions/workflows/admin.yml`,'Refresh on GitHub')}`;
+  const h=location.hash.slice(1); if(VIEW[h]) tab=h; draw();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){tab=b.dataset.go;F={q:'',stage:'',pl:''};try{history.replaceState(null,'','#'+tab)}catch(e){}draw();scrollTo(0,0)}});
+document.addEventListener('input',e=>{const i=e.target;if(['q','stage','pl'].includes(i.id)){F[i.id]=i.value;const p=i.selectionStart;draw();const n=$('#'+i.id);n.focus();if(i.id==='q')n.setSelectionRange(p,p)}});
+document.addEventListener('pointerover',e=>{const r=e.target.closest?.('[data-tip]');document.querySelectorAll('.tip').forEach(t=>t.hidden=true);if(r){const c=r.closest('.chart'),t=c.querySelector('.tip'),s=c.querySelector('svg');t.textContent=r.dataset.tip;t.style.left=Math.min(90,Math.max(12,r.dataset.x))+'%';t.style.top=s.offsetTop+s.getBoundingClientRect().height*r.dataset.y/100+'px';t.hidden=false}});
+$('#login form').addEventListener('submit',async e=>{e.preventDefault();$('#err').textContent='';const b=$('#login button');b.disabled=true;try{start(await unlock($('#pw').value.trim()))}catch(x){$('#err').textContent=x.message==='nodata'?'The admin data has not been built yet.':x.name==='OperationError'?'That password is not right. Try again.':'Could not load the admin data. Check your connection and try again.'}b.disabled=false});
+window.PREVIEW?start(window.PREVIEW):$('#login').hidden=false;
+</script>
+</body>
+</html>
