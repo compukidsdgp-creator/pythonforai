@@ -1,0 +1,147 @@
+{
+ "id": "excel_dash",
+ "channel": "tech",
+ "title": "Excel Sales Dashboard Kaise Banaye | SUMIFS, XLOOKUP, Charts (Hindi Tutorial)",
+ "voice": "rohit",
+ "scenes": [
+  {
+   "id": "intro",
+   "say": [
+    "नमस्ते! आज हम एक्सेल में एक प्रोफ़ेशनल सेल्स डैशबोर्ड बनाएँगे — शुरू से आख़िर तक, सिर्फ़ फ़ॉर्मूलों से।",
+    "इसमें आप सीखेंगे — टेबल बनाना, सम-इफ़्स, एक्स-लुकअप, और चार्ट से डैशबोर्ड सजाना। चलिए शुरू करते हैं।"
+   ],
+   "label": "Intro"
+  },
+  {
+   "id": "data",
+   "say": [
+    "यह हमारा कच्चा डेटा है — एक कंपनी की पूरे साल की बिक्री। हर पंक्ति में तारीख़, रीजन, प्रोडक्ट, यूनिट्स और प्राइस है।",
+    "कुल एक सौ चवालीस पंक्तियाँ हैं — चार रीजन, तीन प्रोडक्ट, और बारह महीने।",
+    "डैशबोर्ड बनाने से पहले एक नियम याद रखिए — डेटा में कोई ख़ाली पंक्ति न हो, और हर कॉलम का एक साफ़ हेडर हो।"
+   ],
+   "label": "The raw sales data"
+  },
+  {
+   "id": "revenue",
+   "say": [
+    "पहले रेवेन्यू का कॉलम जोड़ते हैं। एफ़-टू सेल में लिखिए — बराबर, डी-टू गुणा ई-टू, और एंटर दबाइए।",
+    "पहली पंक्ति में चौबीस प्रिंटर, नौ हज़ार आठ सौ रुपये के भाव पर — यानी दो लाख पैंतीस हज़ार दो सौ रुपये।",
+    "अब फ़िल हैंडल पर डबल-क्लिक कीजिए। फ़ॉर्मूला पूरे कॉलम में अपने आप भर जाएगा।"
+   ],
+   "label": "Revenue column with a formula"
+  },
+  {
+   "id": "table",
+   "say": [
+    "अब पूरे डेटा को एक्सेल टेबल में बदलिए — कंट्रोल और टी दबाइए, और टेबल का नाम रखिए — सेल्स।",
+    "इसका बड़ा फ़ायदा है। नई पंक्ति जोड़ते ही सारे फ़ॉर्मूले और चार्ट अपने आप अपडेट हो जाते हैं।",
+    "और फ़ॉर्मूलों में सेल रेंज की जगह कॉलम के नाम आ जाते हैं, जिससे उन्हें पढ़ना आसान हो जाता है।"
+   ],
+   "label": "Convert to an Excel table (Ctrl + T)"
+  },
+  {
+   "id": "sumifs",
+   "say": [
+    "अब सारांश। हर रीजन की कुल बिक्री के लिए हम सम-इफ़्स फ़ॉर्मूला इस्तेमाल करेंगे।",
+    "पहले वह कॉलम जिसका जोड़ चाहिए — रेवेन्यू। फिर शर्त वाला कॉलम — रीजन। और आख़िर में, कौन-सा रीजन — जो बगल के सेल में लिखा है।",
+    "फ़ॉर्मूले को नीचे खींचिए, और चारों रीजन की बिक्री तैयार है। नॉर्थ सबसे आगे है — लगभग दो करोड़ पैंतीस लाख रुपये।"
+   ],
+   "label": "SUMIFS: revenue by region"
+  },
+  {
+   "id": "month",
+   "say": [
+    "अब महीनेवार बिक्री। इसके लिए पहले टेबल में एक मंथ कॉलम जोड़िए — टेक्स्ट फ़ंक्शन से तारीख़ को महीने के नाम में बदलिए।",
+    "फिर वही सम-इफ़्स, बस शर्त अब महीने पर है। बारह महीने, बारह जोड़।",
+    "देखिए, साल के आख़िरी महीनों में बिक्री सबसे ज़्यादा है। नवंबर सबसे ऊपर है — लगभग सत्तासी लाख रुपये।"
+   ],
+   "label": "TEXT + SUMIFS: revenue by month"
+  },
+  {
+   "id": "kpi",
+   "say": [
+    "डैशबोर्ड का सबसे ऊपरी हिस्सा होता है केपीआई कार्ड्स। कुल रेवेन्यू के लिए एक सीधा सम फ़ॉर्मूला।",
+    "पूरे साल की बिक्री आती है — आठ करोड़ तेईस लाख सत्तर हज़ार छह सौ रुपये। और कुल यूनिट्स — चार हज़ार एक सौ चौंतीस।",
+    "अब सबसे अच्छा रीजन कौन-सा है? एक्स-लुकअप से — पहले मैक्स से सबसे बड़ी बिक्री ढूँढिए, फिर उसके सामने वाला रीजन का नाम लौटाइए।",
+    "जवाब आता है — नॉर्थ। अब यह कार्ड हमेशा सही रीजन दिखाएगा, डेटा चाहे कितना भी बदले।"
+   ],
+   "label": "KPI cards with SUM and XLOOKUP"
+  },
+  {
+   "id": "charts",
+   "say": [
+    "अब चार्ट। रीजन वाली सारांश टेबल चुनिए, इन्सर्ट में जाइए, और क्लस्टर्ड कॉलम चार्ट लगाइए।",
+    "महीनों के लिए लाइन चार्ट बेहतर रहता है, क्योंकि इसमें ट्रेंड साफ़ दिखता है — सितंबर से बिक्री तेज़ी से बढ़ती है।"
+   ],
+   "label": "Column and line charts"
+  },
+  {
+   "id": "dashboard",
+   "say": [
+    "अब सबको एक शीट पर सजाइए। ऊपर केपीआई कार्ड्स, नीचे दोनों चार्ट।",
+    "ग्रिडलाइन्स हटा दीजिए, और पूरे डैशबोर्ड में एक ही रंग-योजना रखिए। इससे यह साफ़ और प्रोफ़ेशनल दिखता है।",
+    "बस, आपका डैशबोर्ड तैयार है। अब जब भी सेल्स टेबल में नई पंक्ति जोड़ेंगे, सारे नंबर और चार्ट अपने आप बदल जाएँगे।"
+   ],
+   "label": "Final dashboard layout"
+  },
+  {
+   "id": "outro",
+   "say": [
+    "अगले वीडियो में हम इसमें स्लाइसर जोड़कर इसे इंटरैक्टिव बनाएँगे, ताकि एक क्लिक में रीजन या प्रोडक्ट बदल सकें।",
+    "वीडियो पसंद आया हो तो चैनल सब्सक्राइब कीजिए। धन्यवाद!"
+   ],
+   "label": "Next: slicers"
+  }
+ ],
+ "thumb": {
+  "pill": "EXCEL · HINDI TUTORIAL",
+  "class": "",
+  "subject": "Excel",
+  "theme": "excel",
+  "big": [
+   "SALES",
+   "DASHBOARD"
+  ],
+  "tag": "SUMIFS + XLOOKUP",
+  "stamp": "STEP BY STEP",
+  "visual": "<svg viewBox=\"0 0 560 560\"><rect x=\"30\" y=\"70\" width=\"500\" height=\"420\" rx=\"28\" fill=\"#ffffff\"/><rect x=\"30\" y=\"70\" width=\"500\" height=\"56\" rx=\"28\" fill=\"#1e7b4f\"/><rect x=\"30\" y=\"100\" width=\"500\" height=\"26\" fill=\"#1e7b4f\"/>\n<g font-family=\"Inter Display\" font-weight=\"900\"><rect x=\"56\" y=\"148\" width=\"140\" height=\"82\" rx=\"12\" fill=\"#123c2a\"/><text x=\"70\" y=\"182\" font-size=\"18\" fill=\"#cfe5d8\">REVENUE</text><text x=\"70\" y=\"216\" font-size=\"32\" fill=\"#fff\">₹8.2Cr</text>\n<rect x=\"210\" y=\"148\" width=\"140\" height=\"82\" rx=\"12\" fill=\"#123c2a\"/><text x=\"224\" y=\"182\" font-size=\"18\" fill=\"#cfe5d8\">UNITS</text><text x=\"224\" y=\"216\" font-size=\"32\" fill=\"#fff\">4,134</text>\n<rect x=\"364\" y=\"148\" width=\"140\" height=\"82\" rx=\"12\" fill=\"#f2b544\"/><text x=\"378\" y=\"182\" font-size=\"18\" fill=\"#3a2600\">TOP</text><text x=\"378\" y=\"216\" font-size=\"32\" fill=\"#13281e\">North</text></g>\n<g><rect x=\"70\" y=\"330\" width=\"44\" height=\"130\" rx=\"6\" fill=\"#f2b544\"/><rect x=\"128\" y=\"360\" width=\"44\" height=\"100\" rx=\"6\" fill=\"#2f9e6a\"/><rect x=\"186\" y=\"392\" width=\"44\" height=\"68\" rx=\"6\" fill=\"#2f9e6a\"/><rect x=\"244\" y=\"350\" width=\"44\" height=\"110\" rx=\"6\" fill=\"#2f9e6a\"/></g>\n<path d=\"M310 440 L340 425 L370 430 L400 400 L430 405 L460 360 L490 300\" fill=\"none\" stroke=\"#1e7b4f\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"490\" cy=\"300\" r=\"11\" fill=\"#f2b544\"/>\n<text x=\"56\" y=\"296\" font-family=\"Inter Display\" font-weight=\"900\" font-size=\"26\" fill=\"#13281e\">=SUMIFS( )</text></svg>",
+  "brand": "Excel in <i>Hindi</i>"
+ },
+ "seo": {
+  "keyword": "Excel Sales Dashboard",
+  "title": "Excel Sales Dashboard in Hindi | SUMIFS, XLOOKUP, Charts — Step by Step",
+  "lead": [
+   "Excel sales dashboard in Hindi, built step by step from raw data using only formulas.",
+   "Learn Excel tables, SUMIFS, the TEXT function, XLOOKUP with MAX, KPI cards and charts, on a real 144-row sales dataset.",
+   "Every number on screen is calculated from the data, so you can follow along and get the same results."
+  ],
+  "related": [
+   "excel dashboard kaise banaye",
+   "sumifs in excel hindi",
+   "xlookup in excel",
+   "excel charts tutorial"
+  ],
+  "links": [],
+  "hashtags": [
+   "#Excel",
+   "#ExcelInHindi",
+   "#ExcelDashboard"
+  ],
+  "tags": [
+   "excel dashboard",
+   "excel sales dashboard",
+   "excel dashboard in hindi",
+   "sumifs excel",
+   "xlookup excel",
+   "excel table",
+   "excel charts",
+   "excel kpi dashboard",
+   "excel tutorial hindi"
+  ]
+ },
+ "built": {
+  "at": "2026-12-22T04:13",
+  "questions": [],
+  "backfill": true
+ }
+}

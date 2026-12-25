@@ -1,0 +1,1328 @@
+{
+ "rows": [
+  {
+   "date": "2026-01-05",
+   "region": "East",
+   "product": "Printer",
+   "units": 24,
+   "price": 9800,
+   "revenue": 235200,
+   "month": "Jan"
+  },
+  {
+   "date": "2026-01-08",
+   "region": "South",
+   "product": "Laptop",
+   "units": 12,
+   "price": 52000,
+   "revenue": 624000,
+   "month": "Jan"
+  },
+  {
+   "date": "2026-01-08",
+   "region": "West",
+   "product": "Printer",
+   "units": 34,
+   "price": 9800,
+   "revenue": 333200,
+   "month": "Jan"
+  },
+  {
+   "date": "2026-01-11",
+   "region": "South",
+   "product": "Printer",
+   "units": 33,
+   "price": 9800,
+   "revenue": 323400,
+   "month": "Jan"
+  },
+  {
+   "date": "2026-01-14",
+   "region": "South",
+   "product": "Tablet",
+   "units": 23,
+   "price": 18500,
+   "revenue": 425500,
+   "month": "Jan"
+  },
+  {
+   "date": "2026-01-15",
+   "region": "North",
+   "product": "Printer",
+   "units": 34,
+   "price": 9800,
+   "revenue": 333200,
+   "month": "Jan"
+  },
+  {
+   "date": "2026-01-16",
+   "region": "West",
+   "product": "Tablet",
+   "units": 29,
+   "price": 18500,
+   "revenue": 536500,
+   "month": "Jan"
+  },
+  {
+   "date": "2026-01-17",
+   "region": "North",
+   "product": "Laptop",
+   "units": 11,
+   "price": 52000,
+   "revenue": 572000,
+   "month": "Jan"
+  },
+  {
+   "date": "2026-01-22",
+   "region": "East",
+   "product": "Laptop",
+   "units": 8,
+   "price": 52000,
+   "revenue": 416000,
+   "month": "Jan"
+  },
+  {
+   "date": "2026-01-23",
+   "region": "North",
+   "product": "Tablet",
+   "units": 23,
+   "price": 18500,
+   "revenue": 425500,
+   "month": "Jan"
+  },
+  {
+   "date": "2026-01-23",
+   "region": "West",
+   "product": "Laptop",
+   "units": 11,
+   "price": 52000,
+   "revenue": 572000,
+   "month": "Jan"
+  },
+  {
+   "date": "2026-01-24",
+   "region": "East",
+   "product": "Tablet",
+   "units": 16,
+   "price": 18500,
+   "revenue": 296000,
+   "month": "Jan"
+  },
+  {
+   "date": "2026-02-04",
+   "region": "East",
+   "product": "Tablet",
+   "units": 23,
+   "price": 18500,
+   "revenue": 425500,
+   "month": "Feb"
+  },
+  {
+   "date": "2026-02-05",
+   "region": "West",
+   "product": "Printer",
+   "units": 34,
+   "price": 9800,
+   "revenue": 333200,
+   "month": "Feb"
+  },
+  {
+   "date": "2026-02-09",
+   "region": "East",
+   "product": "Laptop",
+   "units": 11,
+   "price": 52000,
+   "revenue": 572000,
+   "month": "Feb"
+  },
+  {
+   "date": "2026-02-10",
+   "region": "North",
+   "product": "Tablet",
+   "units": 33,
+   "price": 18500,
+   "revenue": 610500,
+   "month": "Feb"
+  },
+  {
+   "date": "2026-02-11",
+   "region": "East",
+   "product": "Printer",
+   "units": 25,
+   "price": 9800,
+   "revenue": 245000,
+   "month": "Feb"
+  },
+  {
+   "date": "2026-02-11",
+   "region": "West",
+   "product": "Laptop",
+   "units": 13,
+   "price": 52000,
+   "revenue": 676000,
+   "month": "Feb"
+  },
+  {
+   "date": "2026-02-13",
+   "region": "North",
+   "product": "Laptop",
+   "units": 15,
+   "price": 52000,
+   "revenue": 780000,
+   "month": "Feb"
+  },
+  {
+   "date": "2026-02-15",
+   "region": "North",
+   "product": "Printer",
+   "units": 38,
+   "price": 9800,
+   "revenue": 372400,
+   "month": "Feb"
+  },
+  {
+   "date": "2026-02-16",
+   "region": "West",
+   "product": "Tablet",
+   "units": 32,
+   "price": 18500,
+   "revenue": 592000,
+   "month": "Feb"
+  },
+  {
+   "date": "2026-02-17",
+   "region": "South",
+   "product": "Laptop",
+   "units": 10,
+   "price": 52000,
+   "revenue": 520000,
+   "month": "Feb"
+  },
+  {
+   "date": "2026-02-22",
+   "region": "South",
+   "product": "Printer",
+   "units": 38,
+   "price": 9800,
+   "revenue": 372400,
+   "month": "Feb"
+  },
+  {
+   "date": "2026-02-26",
+   "region": "South",
+   "product": "Tablet",
+   "units": 24,
+   "price": 18500,
+   "revenue": 444000,
+   "month": "Feb"
+  },
+  {
+   "date": "2026-03-03",
+   "region": "West",
+   "product": "Printer",
+   "units": 39,
+   "price": 9800,
+   "revenue": 382200,
+   "month": "Mar"
+  },
+  {
+   "date": "2026-03-04",
+   "region": "South",
+   "product": "Printer",
+   "units": 36,
+   "price": 9800,
+   "revenue": 352800,
+   "month": "Mar"
+  },
+  {
+   "date": "2026-03-05",
+   "region": "North",
+   "product": "Tablet",
+   "units": 36,
+   "price": 18500,
+   "revenue": 666000,
+   "month": "Mar"
+  },
+  {
+   "date": "2026-03-07",
+   "region": "West",
+   "product": "Tablet",
+   "units": 27,
+   "price": 18500,
+   "revenue": 499500,
+   "month": "Mar"
+  },
+  {
+   "date": "2026-03-11",
+   "region": "North",
+   "product": "Laptop",
+   "units": 18,
+   "price": 52000,
+   "revenue": 936000,
+   "month": "Mar"
+  },
+  {
+   "date": "2026-03-18",
+   "region": "South",
+   "product": "Tablet",
+   "units": 29,
+   "price": 18500,
+   "revenue": 536500,
+   "month": "Mar"
+  },
+  {
+   "date": "2026-03-19",
+   "region": "South",
+   "product": "Laptop",
+   "units": 14,
+   "price": 52000,
+   "revenue": 728000,
+   "month": "Mar"
+  },
+  {
+   "date": "2026-03-19",
+   "region": "East",
+   "product": "Tablet",
+   "units": 25,
+   "price": 18500,
+   "revenue": 462500,
+   "month": "Mar"
+  },
+  {
+   "date": "2026-03-20",
+   "region": "East",
+   "product": "Printer",
+   "units": 34,
+   "price": 9800,
+   "revenue": 333200,
+   "month": "Mar"
+  },
+  {
+   "date": "2026-03-21",
+   "region": "East",
+   "product": "Laptop",
+   "units": 9,
+   "price": 52000,
+   "revenue": 468000,
+   "month": "Mar"
+  },
+  {
+   "date": "2026-03-22",
+   "region": "North",
+   "product": "Printer",
+   "units": 52,
+   "price": 9800,
+   "revenue": 509600,
+   "month": "Mar"
+  },
+  {
+   "date": "2026-03-23",
+   "region": "West",
+   "product": "Laptop",
+   "units": 12,
+   "price": 52000,
+   "revenue": 624000,
+   "month": "Mar"
+  },
+  {
+   "date": "2026-04-03",
+   "region": "North",
+   "product": "Laptop",
+   "units": 14,
+   "price": 52000,
+   "revenue": 728000,
+   "month": "Apr"
+  },
+  {
+   "date": "2026-04-12",
+   "region": "North",
+   "product": "Printer",
+   "units": 46,
+   "price": 9800,
+   "revenue": 450800,
+   "month": "Apr"
+  },
+  {
+   "date": "2026-04-14",
+   "region": "West",
+   "product": "Tablet",
+   "units": 28,
+   "price": 18500,
+   "revenue": 518000,
+   "month": "Apr"
+  },
+  {
+   "date": "2026-04-15",
+   "region": "South",
+   "product": "Tablet",
+   "units": 31,
+   "price": 18500,
+   "revenue": 573500,
+   "month": "Apr"
+  },
+  {
+   "date": "2026-04-18",
+   "region": "South",
+   "product": "Laptop",
+   "units": 15,
+   "price": 52000,
+   "revenue": 780000,
+   "month": "Apr"
+  },
+  {
+   "date": "2026-04-18",
+   "region": "South",
+   "product": "Printer",
+   "units": 41,
+   "price": 9800,
+   "revenue": 401800,
+   "month": "Apr"
+  },
+  {
+   "date": "2026-04-20",
+   "region": "West",
+   "product": "Laptop",
+   "units": 16,
+   "price": 52000,
+   "revenue": 832000,
+   "month": "Apr"
+  },
+  {
+   "date": "2026-04-22",
+   "region": "East",
+   "product": "Laptop",
+   "units": 11,
+   "price": 52000,
+   "revenue": 572000,
+   "month": "Apr"
+  },
+  {
+   "date": "2026-04-23",
+   "region": "North",
+   "product": "Tablet",
+   "units": 38,
+   "price": 18500,
+   "revenue": 703000,
+   "month": "Apr"
+  },
+  {
+   "date": "2026-04-23",
+   "region": "East",
+   "product": "Printer",
+   "units": 37,
+   "price": 9800,
+   "revenue": 362600,
+   "month": "Apr"
+  },
+  {
+   "date": "2026-04-24",
+   "region": "West",
+   "product": "Printer",
+   "units": 48,
+   "price": 9800,
+   "revenue": 470400,
+   "month": "Apr"
+  },
+  {
+   "date": "2026-04-25",
+   "region": "East",
+   "product": "Tablet",
+   "units": 20,
+   "price": 18500,
+   "revenue": 370000,
+   "month": "Apr"
+  },
+  {
+   "date": "2026-05-03",
+   "region": "West",
+   "product": "Laptop",
+   "units": 14,
+   "price": 52000,
+   "revenue": 728000,
+   "month": "May"
+  },
+  {
+   "date": "2026-05-05",
+   "region": "North",
+   "product": "Laptop",
+   "units": 14,
+   "price": 52000,
+   "revenue": 728000,
+   "month": "May"
+  },
+  {
+   "date": "2026-05-07",
+   "region": "South",
+   "product": "Laptop",
+   "units": 13,
+   "price": 52000,
+   "revenue": 676000,
+   "month": "May"
+  },
+  {
+   "date": "2026-05-10",
+   "region": "East",
+   "product": "Laptop",
+   "units": 13,
+   "price": 52000,
+   "revenue": 676000,
+   "month": "May"
+  },
+  {
+   "date": "2026-05-11",
+   "region": "North",
+   "product": "Printer",
+   "units": 37,
+   "price": 9800,
+   "revenue": 362600,
+   "month": "May"
+  },
+  {
+   "date": "2026-05-11",
+   "region": "South",
+   "product": "Printer",
+   "units": 40,
+   "price": 9800,
+   "revenue": 392000,
+   "month": "May"
+  },
+  {
+   "date": "2026-05-12",
+   "region": "West",
+   "product": "Printer",
+   "units": 34,
+   "price": 9800,
+   "revenue": 333200,
+   "month": "May"
+  },
+  {
+   "date": "2026-05-16",
+   "region": "North",
+   "product": "Tablet",
+   "units": 30,
+   "price": 18500,
+   "revenue": 555000,
+   "month": "May"
+  },
+  {
+   "date": "2026-05-17",
+   "region": "West",
+   "product": "Tablet",
+   "units": 33,
+   "price": 18500,
+   "revenue": 610500,
+   "month": "May"
+  },
+  {
+   "date": "2026-05-19",
+   "region": "East",
+   "product": "Tablet",
+   "units": 27,
+   "price": 18500,
+   "revenue": 499500,
+   "month": "May"
+  },
+  {
+   "date": "2026-05-23",
+   "region": "East",
+   "product": "Printer",
+   "units": 29,
+   "price": 9800,
+   "revenue": 284200,
+   "month": "May"
+  },
+  {
+   "date": "2026-05-25",
+   "region": "South",
+   "product": "Tablet",
+   "units": 34,
+   "price": 18500,
+   "revenue": 629000,
+   "month": "May"
+  },
+  {
+   "date": "2026-06-03",
+   "region": "East",
+   "product": "Printer",
+   "units": 28,
+   "price": 9800,
+   "revenue": 274400,
+   "month": "Jun"
+  },
+  {
+   "date": "2026-06-06",
+   "region": "East",
+   "product": "Laptop",
+   "units": 9,
+   "price": 52000,
+   "revenue": 468000,
+   "month": "Jun"
+  },
+  {
+   "date": "2026-06-07",
+   "region": "North",
+   "product": "Laptop",
+   "units": 17,
+   "price": 52000,
+   "revenue": 884000,
+   "month": "Jun"
+  },
+  {
+   "date": "2026-06-09",
+   "region": "South",
+   "product": "Laptop",
+   "units": 14,
+   "price": 52000,
+   "revenue": 728000,
+   "month": "Jun"
+  },
+  {
+   "date": "2026-06-09",
+   "region": "West",
+   "product": "Printer",
+   "units": 40,
+   "price": 9800,
+   "revenue": 392000,
+   "month": "Jun"
+  },
+  {
+   "date": "2026-06-11",
+   "region": "South",
+   "product": "Tablet",
+   "units": 28,
+   "price": 18500,
+   "revenue": 518000,
+   "month": "Jun"
+  },
+  {
+   "date": "2026-06-11",
+   "region": "South",
+   "product": "Printer",
+   "units": 39,
+   "price": 9800,
+   "revenue": 382200,
+   "month": "Jun"
+  },
+  {
+   "date": "2026-06-11",
+   "region": "East",
+   "product": "Tablet",
+   "units": 18,
+   "price": 18500,
+   "revenue": 333000,
+   "month": "Jun"
+  },
+  {
+   "date": "2026-06-12",
+   "region": "North",
+   "product": "Tablet",
+   "units": 30,
+   "price": 18500,
+   "revenue": 555000,
+   "month": "Jun"
+  },
+  {
+   "date": "2026-06-14",
+   "region": "North",
+   "product": "Printer",
+   "units": 37,
+   "price": 9800,
+   "revenue": 362600,
+   "month": "Jun"
+  },
+  {
+   "date": "2026-06-15",
+   "region": "West",
+   "product": "Tablet",
+   "units": 24,
+   "price": 18500,
+   "revenue": 444000,
+   "month": "Jun"
+  },
+  {
+   "date": "2026-06-26",
+   "region": "West",
+   "product": "Laptop",
+   "units": 13,
+   "price": 52000,
+   "revenue": 676000,
+   "month": "Jun"
+  },
+  {
+   "date": "2026-07-05",
+   "region": "East",
+   "product": "Tablet",
+   "units": 20,
+   "price": 18500,
+   "revenue": 370000,
+   "month": "Jul"
+  },
+  {
+   "date": "2026-07-06",
+   "region": "North",
+   "product": "Tablet",
+   "units": 33,
+   "price": 18500,
+   "revenue": 610500,
+   "month": "Jul"
+  },
+  {
+   "date": "2026-07-07",
+   "region": "West",
+   "product": "Printer",
+   "units": 43,
+   "price": 9800,
+   "revenue": 421400,
+   "month": "Jul"
+  },
+  {
+   "date": "2026-07-09",
+   "region": "South",
+   "product": "Tablet",
+   "units": 33,
+   "price": 18500,
+   "revenue": 610500,
+   "month": "Jul"
+  },
+  {
+   "date": "2026-07-11",
+   "region": "North",
+   "product": "Laptop",
+   "units": 14,
+   "price": 52000,
+   "revenue": 728000,
+   "month": "Jul"
+  },
+  {
+   "date": "2026-07-11",
+   "region": "South",
+   "product": "Laptop",
+   "units": 16,
+   "price": 52000,
+   "revenue": 832000,
+   "month": "Jul"
+  },
+  {
+   "date": "2026-07-13",
+   "region": "West",
+   "product": "Laptop",
+   "units": 17,
+   "price": 52000,
+   "revenue": 884000,
+   "month": "Jul"
+  },
+  {
+   "date": "2026-07-15",
+   "region": "West",
+   "product": "Tablet",
+   "units": 34,
+   "price": 18500,
+   "revenue": 629000,
+   "month": "Jul"
+  },
+  {
+   "date": "2026-07-19",
+   "region": "South",
+   "product": "Printer",
+   "units": 44,
+   "price": 9800,
+   "revenue": 431200,
+   "month": "Jul"
+  },
+  {
+   "date": "2026-07-20",
+   "region": "North",
+   "product": "Printer",
+   "units": 46,
+   "price": 9800,
+   "revenue": 450800,
+   "month": "Jul"
+  },
+  {
+   "date": "2026-07-23",
+   "region": "East",
+   "product": "Laptop",
+   "units": 11,
+   "price": 52000,
+   "revenue": 572000,
+   "month": "Jul"
+  },
+  {
+   "date": "2026-07-23",
+   "region": "East",
+   "product": "Printer",
+   "units": 32,
+   "price": 9800,
+   "revenue": 313600,
+   "month": "Jul"
+  },
+  {
+   "date": "2026-08-05",
+   "region": "East",
+   "product": "Laptop",
+   "units": 12,
+   "price": 52000,
+   "revenue": 624000,
+   "month": "Aug"
+  },
+  {
+   "date": "2026-08-06",
+   "region": "South",
+   "product": "Tablet",
+   "units": 33,
+   "price": 18500,
+   "revenue": 610500,
+   "month": "Aug"
+  },
+  {
+   "date": "2026-08-06",
+   "region": "East",
+   "product": "Tablet",
+   "units": 22,
+   "price": 18500,
+   "revenue": 407000,
+   "month": "Aug"
+  },
+  {
+   "date": "2026-08-08",
+   "region": "North",
+   "product": "Laptop",
+   "units": 17,
+   "price": 52000,
+   "revenue": 884000,
+   "month": "Aug"
+  },
+  {
+   "date": "2026-08-08",
+   "region": "South",
+   "product": "Laptop",
+   "units": 13,
+   "price": 52000,
+   "revenue": 676000,
+   "month": "Aug"
+  },
+  {
+   "date": "2026-08-09",
+   "region": "South",
+   "product": "Printer",
+   "units": 35,
+   "price": 9800,
+   "revenue": 343000,
+   "month": "Aug"
+  },
+  {
+   "date": "2026-08-10",
+   "region": "West",
+   "product": "Printer",
+   "units": 35,
+   "price": 9800,
+   "revenue": 343000,
+   "month": "Aug"
+  },
+  {
+   "date": "2026-08-17",
+   "region": "North",
+   "product": "Tablet",
+   "units": 28,
+   "price": 18500,
+   "revenue": 518000,
+   "month": "Aug"
+  },
+  {
+   "date": "2026-08-18",
+   "region": "West",
+   "product": "Tablet",
+   "units": 32,
+   "price": 18500,
+   "revenue": 592000,
+   "month": "Aug"
+  },
+  {
+   "date": "2026-08-19",
+   "region": "North",
+   "product": "Printer",
+   "units": 54,
+   "price": 9800,
+   "revenue": 529200,
+   "month": "Aug"
+  },
+  {
+   "date": "2026-08-21",
+   "region": "East",
+   "product": "Printer",
+   "units": 28,
+   "price": 9800,
+   "revenue": 274400,
+   "month": "Aug"
+  },
+  {
+   "date": "2026-08-25",
+   "region": "West",
+   "product": "Laptop",
+   "units": 13,
+   "price": 52000,
+   "revenue": 676000,
+   "month": "Aug"
+  },
+  {
+   "date": "2026-09-03",
+   "region": "West",
+   "product": "Tablet",
+   "units": 37,
+   "price": 18500,
+   "revenue": 684500,
+   "month": "Sep"
+  },
+  {
+   "date": "2026-09-04",
+   "region": "North",
+   "product": "Tablet",
+   "units": 40,
+   "price": 18500,
+   "revenue": 740000,
+   "month": "Sep"
+  },
+  {
+   "date": "2026-09-05",
+   "region": "South",
+   "product": "Printer",
+   "units": 47,
+   "price": 9800,
+   "revenue": 460600,
+   "month": "Sep"
+  },
+  {
+   "date": "2026-09-08",
+   "region": "South",
+   "product": "Laptop",
+   "units": 18,
+   "price": 52000,
+   "revenue": 936000,
+   "month": "Sep"
+  },
+  {
+   "date": "2026-09-09",
+   "region": "South",
+   "product": "Tablet",
+   "units": 32,
+   "price": 18500,
+   "revenue": 592000,
+   "month": "Sep"
+  },
+  {
+   "date": "2026-09-10",
+   "region": "East",
+   "product": "Printer",
+   "units": 42,
+   "price": 9800,
+   "revenue": 411600,
+   "month": "Sep"
+  },
+  {
+   "date": "2026-09-15",
+   "region": "West",
+   "product": "Printer",
+   "units": 53,
+   "price": 9800,
+   "revenue": 519400,
+   "month": "Sep"
+  },
+  {
+   "date": "2026-09-17",
+   "region": "North",
+   "product": "Printer",
+   "units": 58,
+   "price": 9800,
+   "revenue": 568400,
+   "month": "Sep"
+  },
+  {
+   "date": "2026-09-19",
+   "region": "North",
+   "product": "Laptop",
+   "units": 21,
+   "price": 52000,
+   "revenue": 1092000,
+   "month": "Sep"
+  },
+  {
+   "date": "2026-09-19",
+   "region": "East",
+   "product": "Tablet",
+   "units": 28,
+   "price": 18500,
+   "revenue": 518000,
+   "month": "Sep"
+  },
+  {
+   "date": "2026-09-21",
+   "region": "East",
+   "product": "Laptop",
+   "units": 11,
+   "price": 52000,
+   "revenue": 572000,
+   "month": "Sep"
+  },
+  {
+   "date": "2026-09-21",
+   "region": "West",
+   "product": "Laptop",
+   "units": 19,
+   "price": 52000,
+   "revenue": 988000,
+   "month": "Sep"
+  },
+  {
+   "date": "2026-10-03",
+   "region": "West",
+   "product": "Printer",
+   "units": 56,
+   "price": 9800,
+   "revenue": 548800,
+   "month": "Oct"
+  },
+  {
+   "date": "2026-10-04",
+   "region": "North",
+   "product": "Tablet",
+   "units": 40,
+   "price": 18500,
+   "revenue": 740000,
+   "month": "Oct"
+  },
+  {
+   "date": "2026-10-04",
+   "region": "South",
+   "product": "Printer",
+   "units": 42,
+   "price": 9800,
+   "revenue": 411600,
+   "month": "Oct"
+  },
+  {
+   "date": "2026-10-07",
+   "region": "West",
+   "product": "Laptop",
+   "units": 16,
+   "price": 52000,
+   "revenue": 832000,
+   "month": "Oct"
+  },
+  {
+   "date": "2026-10-11",
+   "region": "South",
+   "product": "Tablet",
+   "units": 39,
+   "price": 18500,
+   "revenue": 721500,
+   "month": "Oct"
+  },
+  {
+   "date": "2026-10-12",
+   "region": "East",
+   "product": "Printer",
+   "units": 42,
+   "price": 9800,
+   "revenue": 411600,
+   "month": "Oct"
+  },
+  {
+   "date": "2026-10-15",
+   "region": "North",
+   "product": "Printer",
+   "units": 62,
+   "price": 9800,
+   "revenue": 607600,
+   "month": "Oct"
+  },
+  {
+   "date": "2026-10-16",
+   "region": "East",
+   "product": "Tablet",
+   "units": 27,
+   "price": 18500,
+   "revenue": 499500,
+   "month": "Oct"
+  },
+  {
+   "date": "2026-10-21",
+   "region": "North",
+   "product": "Laptop",
+   "units": 22,
+   "price": 52000,
+   "revenue": 1144000,
+   "month": "Oct"
+  },
+  {
+   "date": "2026-10-21",
+   "region": "South",
+   "product": "Laptop",
+   "units": 18,
+   "price": 52000,
+   "revenue": 936000,
+   "month": "Oct"
+  },
+  {
+   "date": "2026-10-22",
+   "region": "East",
+   "product": "Laptop",
+   "units": 14,
+   "price": 52000,
+   "revenue": 728000,
+   "month": "Oct"
+  },
+  {
+   "date": "2026-10-23",
+   "region": "West",
+   "product": "Tablet",
+   "units": 45,
+   "price": 18500,
+   "revenue": 832500,
+   "month": "Oct"
+  },
+  {
+   "date": "2026-11-04",
+   "region": "West",
+   "product": "Printer",
+   "units": 54,
+   "price": 9800,
+   "revenue": 529200,
+   "month": "Nov"
+  },
+  {
+   "date": "2026-11-06",
+   "region": "South",
+   "product": "Laptop",
+   "units": 21,
+   "price": 52000,
+   "revenue": 1092000,
+   "month": "Nov"
+  },
+  {
+   "date": "2026-11-07",
+   "region": "South",
+   "product": "Tablet",
+   "units": 39,
+   "price": 18500,
+   "revenue": 721500,
+   "month": "Nov"
+  },
+  {
+   "date": "2026-11-08",
+   "region": "North",
+   "product": "Laptop",
+   "units": 17,
+   "price": 52000,
+   "revenue": 884000,
+   "month": "Nov"
+  },
+  {
+   "date": "2026-11-08",
+   "region": "South",
+   "product": "Printer",
+   "units": 47,
+   "price": 9800,
+   "revenue": 460600,
+   "month": "Nov"
+  },
+  {
+   "date": "2026-11-09",
+   "region": "East",
+   "product": "Tablet",
+   "units": 34,
+   "price": 18500,
+   "revenue": 629000,
+   "month": "Nov"
+  },
+  {
+   "date": "2026-11-12",
+   "region": "West",
+   "product": "Laptop",
+   "units": 17,
+   "price": 52000,
+   "revenue": 884000,
+   "month": "Nov"
+  },
+  {
+   "date": "2026-11-14",
+   "region": "East",
+   "product": "Laptop",
+   "units": 15,
+   "price": 52000,
+   "revenue": 780000,
+   "month": "Nov"
+  },
+  {
+   "date": "2026-11-19",
+   "region": "North",
+   "product": "Printer",
+   "units": 67,
+   "price": 9800,
+   "revenue": 656600,
+   "month": "Nov"
+  },
+  {
+   "date": "2026-11-20",
+   "region": "North",
+   "product": "Tablet",
+   "units": 48,
+   "price": 18500,
+   "revenue": 888000,
+   "month": "Nov"
+  },
+  {
+   "date": "2026-11-25",
+   "region": "West",
+   "product": "Tablet",
+   "units": 45,
+   "price": 18500,
+   "revenue": 832500,
+   "month": "Nov"
+  },
+  {
+   "date": "2026-11-26",
+   "region": "East",
+   "product": "Printer",
+   "units": 39,
+   "price": 9800,
+   "revenue": 382200,
+   "month": "Nov"
+  },
+  {
+   "date": "2026-12-04",
+   "region": "West",
+   "product": "Laptop",
+   "units": 18,
+   "price": 52000,
+   "revenue": 936000,
+   "month": "Dec"
+  },
+  {
+   "date": "2026-12-06",
+   "region": "East",
+   "product": "Printer",
+   "units": 34,
+   "price": 9800,
+   "revenue": 333200,
+   "month": "Dec"
+  },
+  {
+   "date": "2026-12-06",
+   "region": "West",
+   "product": "Tablet",
+   "units": 30,
+   "price": 18500,
+   "revenue": 555000,
+   "month": "Dec"
+  },
+  {
+   "date": "2026-12-11",
+   "region": "North",
+   "product": "Laptop",
+   "units": 15,
+   "price": 52000,
+   "revenue": 780000,
+   "month": "Dec"
+  },
+  {
+   "date": "2026-12-14",
+   "region": "East",
+   "product": "Tablet",
+   "units": 25,
+   "price": 18500,
+   "revenue": 462500,
+   "month": "Dec"
+  },
+  {
+   "date": "2026-12-16",
+   "region": "South",
+   "product": "Printer",
+   "units": 45,
+   "price": 9800,
+   "revenue": 441000,
+   "month": "Dec"
+  },
+  {
+   "date": "2026-12-17",
+   "region": "North",
+   "product": "Tablet",
+   "units": 39,
+   "price": 18500,
+   "revenue": 721500,
+   "month": "Dec"
+  },
+  {
+   "date": "2026-12-17",
+   "region": "East",
+   "product": "Laptop",
+   "units": 12,
+   "price": 52000,
+   "revenue": 624000,
+   "month": "Dec"
+  },
+  {
+   "date": "2026-12-17",
+   "region": "West",
+   "product": "Printer",
+   "units": 47,
+   "price": 9800,
+   "revenue": 460600,
+   "month": "Dec"
+  },
+  {
+   "date": "2026-12-19",
+   "region": "South",
+   "product": "Laptop",
+   "units": 14,
+   "price": 52000,
+   "revenue": 728000,
+   "month": "Dec"
+  },
+  {
+   "date": "2026-12-22",
+   "region": "South",
+   "product": "Tablet",
+   "units": 30,
+   "price": 18500,
+   "revenue": 555000,
+   "month": "Dec"
+  },
+  {
+   "date": "2026-12-26",
+   "region": "North",
+   "product": "Printer",
+   "units": 43,
+   "price": 9800,
+   "revenue": 421400,
+   "month": "Dec"
+  }
+ ],
+ "region": {
+  "North": 23498200,
+  "South": 20966100,
+  "East": 16205700,
+  "West": 21700600
+ },
+ "month": {
+  "Jan": 5092500,
+  "Feb": 5943000,
+  "Mar": 6498300,
+  "Apr": 6762100,
+  "May": 6474000,
+  "Jun": 6017200,
+  "Jul": 6853000,
+  "Aug": 6477100,
+  "Sep": 8082500,
+  "Oct": 8413100,
+  "Nov": 8739600,
+  "Dec": 7018200
+ },
+ "total": 82370600,
+ "units": 4134,
+ "product": {
+  "Laptop": 35776000,
+  "Tablet": 27269000,
+  "Printer": 19325600
+ },
+ "top": "North"
+}
