@@ -1,0 +1,7 @@
+# CPU-only PyTorch keeps the install small and fast (no GPU libraries)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+torchvision
+ultralytics>=8.4
+streamlit>=1.40
+requests
