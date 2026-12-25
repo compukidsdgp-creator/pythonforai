@@ -1,0 +1,33 @@
+name: "YouTube token check"
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      TG: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh and read channel
+        run: |
+          cd tools/yt && python3 - <<'PY'
+          import json, os, urllib.request, urllib.parse
+          from yt_token import access_token
+          try:
+              t = access_token()
+              r = urllib.request.Request("https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&mine=true",
+                                         headers={"Authorization": "Bearer " + t})
+              c = json.load(urllib.request.urlopen(r, timeout=30))["items"][0]
+              print("OK:", c["snippet"]["title"], c["snippet"].get("customUrl", ""), "videos:", c["statistics"].get("videoCount"))
+          except Exception as e:
+              print("FAILED:", type(e).__name__)
+              if os.environ.get("TG"):
+                  urllib.request.urlopen(f"https://api.telegram.org/bot{os.environ['TG']}/sendMessage",
+                      urllib.parse.urlencode({"chat_id": os.environ["CHAT"], "text": "Python for AI: YouTube sign-in stopped working. Ask Claude to redo the one-time sign-in."}).encode(), timeout=30)
+              raise SystemExit(1)
+          PY
