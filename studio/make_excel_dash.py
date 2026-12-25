@@ -202,8 +202,8 @@ S.append(f'''<section class="scene" data-scene="python">{prog(5, (1, 2, 3, 4))}{
 <div class="body" style="font-size:25px;line-height:1.5"><span class="cl" {typed(2, w="टेस्ट", n=10)}><span class="ps">$</span> pytest -q</span><span class="cl" {g(2, w="लिब्रे-ऑफ़िस")}><span class="mut">recalculate with LibreOffice → compare every total</span></span><span class="cl ok" {g(2, w="जाँचता")}>4 passed</span></div></div>
 <div class="gh" style="left:1270px;top:270px;width:580px;height:250px" {g(3, fx="pop")}><div class="hd">{icon("githubactions", 30)} Actions</div>
 <div class="row" style="font-family:Inter"><span><span style="color:#3fb950">✓</span> Build and test the dashboard</span><span>main</span></div><div class="row" style="font-family:Inter"><span>📦 sales_dashboard.xlsx</span><span>artifact</span></div></div>
-<div class="gh" style="left:1270px;top:560px;width:580px;height:380px" {g(4, fx="pop")}><div class="hd">{icon("github", 30, "e6edf3")} pythonforai / excel-sales-dashboard</div>
-''' + "".join(f'<div class="row"><span>{n}</span><span>{d}</span></div>' for n, d in [("data/sales.csv", "your data here"), ("build_dashboard.py", "builds the file"), ("tests/", "checks every total"), ("README.md", "how to use")]) + f'''</div>
+<div class="gh" style="left:1270px;top:560px;width:580px;height:380px" {g(4, fx="pop")}><div class="hd">{icon("github", 30, "e6edf3")} pythonforai / projects / excel-sales-dashboard</div>
+''' + "".join(f'<div class="row"><span>{n}</span><span>{d}</span></div>' for n, d in [("data/sales.csv", "your data here"), ("build_dashboard.py", "builds the file"), ("tests/", "checks every total"), ("sales_dashboard.xlsx", "ready to download"), ("README.md", "how to use")]) + f'''</div>
 <div class="tag g" style="left:1270px;top:970px;font-size:24px" {g(4, w="एक कमांड", fx="pop")}>python build_dashboard.py</div>
 </section>''')
 

@@ -21,7 +21,6 @@ jobs:
           name: sales_dashboard
           path: sales_dashboard.xlsx
       - name: Tell me on Telegram
-        if: env.BOT_TOKEN != ''
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           CHAT_ID: ${{ secrets.CHAT_ID }}

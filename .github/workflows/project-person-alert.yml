@@ -1,0 +1,30 @@
+name: Project — Person Alert: test and notify
+
+on:
+  push:
+    branches: [main]
+    paths: ["projects/person-alert/**", ".github/workflows/project-person-alert.yml"]
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: projects/person-alert
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pytest
+      - run: pytest -q
+      - name: Tell me on Telegram
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          curl -s -o /dev/null "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${CHAT_ID}" \
+            --data-urlencode "text=✅ Person Alert: tests passed, new version is live — ${MSG}"
