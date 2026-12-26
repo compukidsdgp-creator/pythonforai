@@ -6,6 +6,7 @@
  "dek": "Turn 144 rows of raw sales into a one-page dashboard with seven short formulas. Then let Python build the same file for you.",
  "description": "Build a live Excel sales dashboard from raw data with SUMIFS, XLOOKUP and an Excel table. Copy the formulas, download the workbook, or let Python build it.",
  "card": "Raw sales data to a one-page dashboard that updates itself.",
+ "thumb_alt": "Excel Sales Dashboard thumbnail: three total cards above a bar chart of sales in four regions",
  "category": "Projects",
  "tech": "Excel",
  "stack": [

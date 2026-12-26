@@ -3,7 +3,8 @@
 python3 blog/build_blog.py                 -> blog/dist: only posts whose video is approved AND public on YouTube
 python3 blog/build_blog.py --preview DIR   -> every post as one self-contained private file, plus the cards
 Each post is a folder in blog/posts: post.json, run.py, hero.html (interactive opening), demo.html (optional),
-before.html (optional, a section shown before the code)."""
+before.html (optional, a section shown before the code).
+When a live guide's text changes, set "updated": "YYYY-MM-DD" in its post.json; Google then sees the new date."""
 import base64, html, io, json, re, shutil, sys
 from pathlib import Path
 from PIL import Image
@@ -58,25 +59,28 @@ def page(slug, p, yt, asset, others):
     src = {Path(f).name: (ROOT / p["project"] / f).read_text(encoding="utf-8").rstrip("\n") for f in p["files"]}
     first, url = next(iter(src)), f"{SITE}/blog/{slug}.html"
     part = lambda n: (ROOT / "blog/posts" / slug / n).read_text(encoding="utf-8") if (ROOT / "blog/posts" / slug / n).exists() else ""
-    panes = "".join(f'<pre class="pane" data-f="{k}" tabindex="0" aria-label="{k}"{"" if k == first else " hidden"}><code>' + "".join(
-        f'<span class="ln" data-n="{n}">{l or " "}</span>' for n, l in enumerate(highlight(v, k), 1)) + "</code></pre>" for k, v in src.items())
+    panes = "".join(f'<pre class="pane" id="pane-{i}" role="tabpanel" aria-labelledby="tab-{i}" data-f="{k}" tabindex="0"{"" if k == first else " hidden"}><code>' + "".join(
+        f'<span class="ln" data-n="{n}">{l or " "}</span>' for n, l in enumerate(highlight(v, k), 1)) + "</code></pre>" for i, (k, v) in enumerate(src.items()))
     steps = ""
     for i, s in enumerate(p["steps"]):
         a, b = lines(src[s["file"]], *s["lines"])
         steps += f'<li class="step{" on" if not i else ""}" data-f="{s["file"]}" data-r="{a},{b}"><h3>{s["title"]}</h3><p>{s["text"]}</p></li>'
     img = f"{SITE}/blog/assets/{slug}.jpg"
-    ld = [{"@context": "https://schema.org", "@type": "TechArticle", "headline": p["title"], "description": p["description"], "image": img, "url": url,
-           "author": {"@type": "Person", "name": "Biswarup Mukherjee"}, "publisher": {"@type": "Organization", "name": "Python for AI"}, "dependencies": p["needs"]}]
+    ld = [{"@context": "https://schema.org", "@type": ["BlogPosting", "TechArticle"], "headline": p["title"], "description": p["description"], "image": img, "url": url,
+           "mainEntityOfPage": {"@type": "WebPage", "@id": url}, "inLanguage": "en",
+           "author": {"@type": "Person", "name": "Biswarup Mukherjee"}, "publisher": {"@type": "Organization", "name": "Python for AI", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/logo.png", "width": 512, "height": 512}}, "dependencies": p["needs"]}]
     if yt:
-        ld[0]["datePublished"] = yt["date"]
+        ld[0]["datePublished"] = yt["date"]; ld[0]["dateModified"] = max(yt["date"], p.get("updated", ""))
         ld.append({"@context": "https://schema.org", "@type": "VideoObject", "name": p["title"], "description": p["description"], "thumbnailUrl": img,
                    "uploadDate": yt["date"], "duration": f"PT{p['seconds']}S", "embedUrl": "https://www.youtube.com/embed/" + yt["id"]})
-    meta = f'<meta name="description" content="{esc(p["description"])}"><link rel="canonical" href="{url}"><meta property="og:type" content="article"><meta property="og:title" content="{esc(p["title"])}"><meta property="og:description" content="{esc(p["description"])}"><meta property="og:url" content="{url}"><meta property="og:image" content="{img}"><meta name="twitter:card" content="summary_large_image">' + ("" if yt else '<meta name="robots" content="noindex">')
+    meta = f'<meta name="description" content="{esc(p["description"])}"><link rel="canonical" href="{url}"><meta property="og:site_name" content="Python for AI"><meta property="og:type" content="article"><meta property="og:title" content="{esc(p["title"])}"><meta property="og:description" content="{esc(p["description"])}"><meta property="og:url" content="{url}"><meta property="og:image" content="{img}"><meta property="og:image:alt" content="{esc(p["thumb_alt"])}"><meta name="twitter:card" content="summary_large_image">' + ("" if yt else '<meta name="robots" content="noindex">')
+    inter = asset("inter.woff2", None)
+    if not inter.startswith("data:"): meta += f'<link rel="preload" href="{inter}" as="font" type="font/woff2" crossorigin>'
     js = lambda x: json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
     v = dict(TITLE=esc(p["title"]), META=meta, H1=esc(p["h1"]), DEK=esc(p["dek"]), LEVEL=esc(p["level"]), NAME=esc(p["name"]), MINS=str(round(p["seconds"] / 60)), HERO=part("hero.html"), DEMO=part("demo.html"), BEFORE=part("before.html"),
-             THUMB=asset(slug + ".webp", webp(thumb(p), 1280)), LOGO=asset("logo.webp", LOGO), INTER=asset("inter.woff2", None), JB=asset("jetbrains-mono.woff2", None),
-             TABS="".join(f'<button role="tab" data-f="{k}" aria-selected="{str(k == first).lower()}">{k}</button>' for k in src), PANES=panes, STEPS=steps,
-             CHAPS="".join(f'<li><button data-t="{t}"><b>{t // 60}:{t % 60:02d}</b>{esc(n)}</button></li>' for t, n in p["chapters"]), RUNLEAD=esc(p["run_lead"]), RUNNER=esc(part("run.py").rstrip("\n")),
+             THUMB=asset(slug + ".webp", webp(thumb(p), 1280)), LOGO=asset("logo.webp", LOGO), INTER=inter, THUMBALT=esc(p["thumb_alt"]), JB=asset("jetbrains-mono.woff2", None),
+             TABS="".join(f'<button role="tab" id="tab-{i}" aria-controls="pane-{i}" data-f="{k}" aria-selected="{str(k == first).lower()}" tabindex="{0 if k == first else -1}">{k}</button>' for i, k in enumerate(src)), PANES=panes, STEPS=steps,
+             CHAPS="".join(f'<li><button data-t="{t}" aria-label="Play from {t // 60}:{t % 60:02d}, {esc(n)}"><b>{t // 60}:{t % 60:02d}</b>{esc(n)}</button></li>' for t, n in p["chapters"]), RUNLEAD=esc(p["run_lead"]), RUNNER=esc(part("run.py").rstrip("\n")),
              SETUP=p["setup"], KNOW=p["know"], GITTEXT=esc(p["github"]), TURN=p["turn"], GH=REPO + p["project"], VER=PYODIDE, LD=js(ld), SRC=js(src), PAGEJS=js(url), YTJS=js(yt["id"] if yt else ""), SHAREJS=js(p["share"]),
              CARDS="".join(f'<a class="next" href="{s}.html"><img src="{asset(s + "-card.webp", webp(thumb(o), 640))}" alt="" width="640" height="360" loading="lazy"><b>{esc(o["name"])}</b><span>{esc(o["card"])}</span></a>' for s, o in others[:2]))
     t = (ROOT / "blog/template.html").read_text(encoding="utf-8")
@@ -100,7 +104,7 @@ def cards(posts, kind, asset, base="blog/"):
         art = f'<a class="p" href="{base}{slug}.html">Read the guide</a>'
         links = art if kind == "blog" else art + (f'<a href="https://youtu.be/{yt["id"]}">Video</a>' if yt else "") + f'<a href="{REPO + p["project"]}">Code</a>'
         top = p["category"] if kind == "blog" else ", ".join(p["stack"])
-        out.append(f'<article class="pfa-card" data-category="{esc(p["category"] if kind == "blog" else p["tech"])}"><img src="{asset(slug + "-card.webp", webp(thumb(p), 640))}" alt="{esc(p["name"])}" width="640" height="360" loading="lazy">'
+        out.append(f'<article class="pfa-card" data-category="{esc(p["category"] if kind == "blog" else p["tech"])}"><img src="{asset(slug + "-card.webp", webp(thumb(p), 640))}" alt="{esc(p["thumb_alt"])}" width="640" height="360" loading="lazy">'
                    f'<div><small>{esc(top)}</small><h3>{esc(p["title"] if kind == "blog" else p["name"])}</h3><p>{esc(p["card"])}</p><nav>{links}</nav></div></article>')
     return CARD_CSS + '<div class="pfa-cards">' + "".join(out) + "</div>"
 

@@ -6,6 +6,7 @@
  "dek": "An old Android phone becomes the camera, YOLO finds the person, and your own Telegram bot sends you the picture. Every tool is free.",
  "description": "Build a free person detection alert with Python, YOLO, OpenCV and a Telegram bot. An old phone is the camera. Full code, explained step by step.",
  "card": "An old phone spots a person, and Telegram sends you the photo.",
+ "thumb_alt": "Person Detection Alert thumbnail: a phone shows a Telegram photo alert with a box around a person",
  "category": "Deep Learning",
  "tech": "Computer vision",
  "stack": [

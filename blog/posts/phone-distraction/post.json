@@ -6,6 +6,7 @@
  "dek": "Study in front of your webcam. Pick up your phone for too long, and that same phone gets a message: put me down.",
  "description": "Build a free phone distraction detector with Python, YOLO, OpenCV and Telegram. Get a focus score for every study session. Full code, explained.",
  "card": "Your webcam spots the phone, and Telegram tells you to put it down.",
+ "thumb_alt": "Phone Distraction Detector thumbnail: YOLO draws boxes around a person and the phone in their hand, and Telegram says Put me down",
  "category": "Deep Learning",
  "tech": "Computer vision",
  "stack": [

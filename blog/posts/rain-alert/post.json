@@ -6,6 +6,7 @@
  "dek": "Three short Python files, a free weather service and a Telegram bot. GitHub runs it every morning, so your laptop can stay off.",
  "description": "Build a free rain alert with Python, Open-Meteo, GitHub Actions and Telegram. Full code, explained step by step.",
  "card": "A Telegram message before you leave home, only when rain is likely.",
+ "thumb_alt": "Rain Alert thumbnail: an hourly chance of rain chart above a Telegram message that says Rain, 2 to 5 PM",
  "category": "Projects",
  "tech": "Automation",
  "stack": [
