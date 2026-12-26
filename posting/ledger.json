@@ -6,7 +6,11 @@
     "pfa_excel_dash": "2026-12-26"
   },
   "reels_built": {
-    "pfa_phone_distraction": []
+    "pfa_phone_distraction": [
+      1,
+      2,
+      3
+    ]
   },
   "reels_approved": {},
   "paused": false,
