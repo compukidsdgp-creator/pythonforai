@@ -48,5 +48,5 @@ jobs:
         env:
           BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          TEXT: ${{ failure() && 'Python for AI website, new post NOT published. The site was left or put back as it was.' || 'Python for AI website, new post published. https://pythonforai.in/blog.html' }}
+          TEXT: ${{ job.status != 'success' && 'Python for AI website, new post NOT published. The site was left or put back as it was.' || 'Python for AI website, new post published. https://pythonforai.in/blog.html' }}
         run: curl -s -o /dev/null "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" --data-urlencode "chat_id=${CHAT_ID}" --data-urlencode "text=${TEXT}" || true
