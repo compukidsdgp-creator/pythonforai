@@ -20,7 +20,11 @@
     {"id": "pfa_chat_pdf", "title": "Chat with your PDF, free", "playlist": "10 Generative AI", "build_week": "2027-01-11"},
     {"id": "pfa_xlookup", "title": "XLOOKUP vs VLOOKUP vs INDEX-MATCH", "playlist": "1 Advanced Excel", "build_week": "2027-01-11"},
     {"id": "pfa_excel_merge", "title": "50 Excel files into one summary", "playlist": "6 Excel automation", "build_week": "2027-01-18"},
-    {"id": "pfa_claude_cronjob", "title": "Automate GitHub with Claude and cron-job.org", "playlist": "18 Gen AI automation with Claude", "build_week": "2027-01-18"}
+    {"id": "pfa_claude_cronjob", "title": "Automate GitHub with Claude and cron-job.org", "playlist": "18 Gen AI automation with Claude", "build_week": "2027-01-18"},
+    {"id": "pfa_site_bugs", "title": "AI found every bug on my website", "playlist": "19 AI Website Lab", "build_week": "2027-01-25"},
+    {"id": "pfa_free_website", "title": "Free website in one evening: Claude + GitHub Pages", "playlist": "19 AI Website Lab", "build_week": "2027-01-25"},
+    {"id": "pfa_excel_website", "title": "Update Excel, and your website changes", "playlist": "19 AI Website Lab", "build_week": "2027-02-01"},
+    {"id": "pfa_godaddy_auto", "title": "I gave AI my GoDaddy website, safely", "playlist": "19 AI Website Lab", "build_week": "2027-02-01"}
   ],
   "reels_per_long": [
     "The result",

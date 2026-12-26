@@ -53,6 +53,7 @@ Every new long video copies its structure, look, motion and sound. A change to t
 - A working project in its own public repo: code, `README.md`, `requirements.txt`, `.gitignore` (secrets file excluded), `secrets.toml.example`, `tests/` (pytest), `.github/workflows/check.yml` (test on push + Telegram message using GitHub Secrets), licence file.
 - Tested before the video is made. Errors never print tokens. Free tools and free API tiers only.
 - Exception (owner's OK, 25 Dec 2026): playlist 18, Gen AI automation with Claude, may use a paid Claude plan or API key. Every such video carries the paid-tool disclaimer on screen and in the voiceover within the first minute, at the top of the description and in the README. The exact wording is in the strategy doc under playlist 18.
+- Same exception for playlist 19, AI Website Lab (owner's OK, 26 Dec 2026): videos 2, 3, 6, 9 and 17 use a paid Claude plan and carry the same disclaimer; videos 15 and 16 also say that the AI API has free limits or costs money. GitHub Pages is never shown for an online shop, real customer or sales data is never shown, and logins stay in GitHub Secrets. The full list is in the strategy doc under playlist 19.
 - If the project cannot honestly run on Streamlit Cloud, the video does not show a cloud deploy.
 
 ## 7. Thumbnail and SEO
