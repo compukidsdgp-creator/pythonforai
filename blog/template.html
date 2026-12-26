@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}} | Python for AI</title>
+{{META}}
+<script type="application/ld+json">{{LD}}</script>
+<style>
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url({{INTER}}) format("woff2")}
+@font-face{font-family:JB;font-weight:100 800;font-display:swap;src:url({{JB}}) format("woff2")}
+:root{--bg:#0e1b31;--deep:#091424;--panel:#172944;--line:#2b426a;--ink:#edf3fc;--soft:#adbdd6;--blue:#6aa5ff;--rain:#25a9f3;--dry:#46618f;--sun:#ffd43b;--sunink:#ffd43b;--ok:#5fd08a;--bad:#ff7a7a}
+[data-theme=light]{--bg:#f3f7fd;--deep:#e3ebf7;--panel:#fff;--line:#c5d3e8;--ink:#10213d;--soft:#475b7c;--blue:#1c5fd0;--rain:#0b86d0;--dry:#a3b6d4;--sunink:#8a6500;--ok:#187a43;--bad:#c22f2f}
+*{box-sizing:border-box;margin:0}pre,code,textarea,.cmd,.sw button{font-variant-ligatures:none}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:4px}
+h1,h2,h3{line-height:1.12;letter-spacing:-.022em;text-wrap:balance}h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;margin-bottom:14px}h3{font-size:22px;font-weight:700}
+.w{width:min(1180px,100% - 40px);margin-inline:auto}.lead{color:var(--soft);max-width:62ch}section{padding:clamp(52px,7vw,92px) 0 0}
+code{font-family:JB,monospace;font-size:.88em}p code,li code{background:var(--deep);padding:2px 6px;border-radius:5px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:26px;height:66px}.brand{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}.brand img{height:32px}.brand i{font-style:normal;color:var(--sun)}[data-theme=light] .brand i{background:var(--sun);color:#14223a;border-radius:5px;padding:0 6px}
+nav{display:flex;gap:22px;margin-left:auto;font-size:16px}nav a{color:var(--soft);text-decoration:none}nav a:hover{color:var(--ink)}
+.th{background:none;border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-size:15px;white-space:nowrap}#bar{position:absolute;left:0;bottom:-2px;height:3px;width:100%;background:var(--sun);transform-origin:0 0;transform:scaleX(0)}
+.hero{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(30px,5vw,72px);align-items:center;padding-top:clamp(36px,5vw,68px)}
+h1{font-size:clamp(38px,5vw,62px);font-weight:850;letter-spacing:-.038em;line-height:1.03}.hero .lead{font-size:20px;margin:20px 0 26px}.by{color:var(--soft);font-size:16px}.by b{color:var(--ink)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 24px}.btn{display:inline-flex;gap:9px;align-items:center;padding:12px 20px;border-radius:10px;font-weight:650;font-size:17px;text-decoration:none;border:1px solid var(--line);background:none;color:var(--ink)}.btn.p{background:var(--sun);border-color:var(--sun);color:#14223a}.btn svg{width:20px;height:20px;fill:currentColor}
+.vid{display:grid;grid-template-columns:1.75fr 1fr;gap:30px;margin-top:28px}.play{position:relative;border:0;padding:0;background:none;border-radius:16px;overflow:hidden;display:block;width:100%;aspect-ratio:16/9}.play img{width:100%;height:100%;object-fit:cover;display:block}.play svg{position:absolute;inset:0;margin:auto;width:88px;height:88px;filter:drop-shadow(0 6px 18px #0009)}
+.note{position:absolute;inset:auto 0 0;background:#091424ee;color:#edf3fc;padding:12px 18px;font-size:16px;text-align:left}.chap{list-style:none;padding:0;display:flex;flex-direction:column;justify-content:space-between}.chap button{display:flex;gap:16px;width:100%;background:none;border:0;text-align:left;padding:5px 10px;border-radius:7px;font-size:16.5px;line-height:1.4}.chap b{color:var(--sunink);font-variant-numeric:tabular-nums;min-width:38px}.chap button:hover,.chap .on{background:var(--panel)}
+.walk{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);margin-top:16px}.walk ol{list-style:none;padding:0 0 26vh}.step{min-height:46vh;display:flex;flex-direction:column;justify-content:center;gap:12px;color:var(--soft);opacity:.42;transition:opacity .25s;border-left:3px solid var(--line);padding-left:24px}.step h3{color:var(--ink);font-size:26px}.step.on{opacity:1;border-color:var(--sun)}
+.code{position:sticky;top:90px;height:min(640px,calc(100vh - 116px));background:#091424;color:#e4ecf8;border-radius:16px;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line)}.tabs{display:flex;align-items:stretch;border-bottom:1px solid #2b426a;font:500 14.5px JB,monospace}.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 18px;color:#adbdd6}.tabs [aria-selected=true]{color:#fff;border-color:#ffd43b}.cp{margin-left:auto;font-family:Inter!important}
+.pane{flex:1;overflow:auto;padding:14px 0;font:450 14.5px/1.72 JB,monospace;scroll-behavior:smooth}.pane code{font-size:inherit;display:block;min-width:max-content}.ln{display:block;padding:0 22px 0 58px;position:relative;opacity:.5;transition:opacity .2s;white-space:pre}.ln::before{content:attr(data-n);position:absolute;left:0;width:40px;text-align:right;color:#6d83a8}.ln.hi{opacity:1;background:#1a3158;box-shadow:inset 4px 0 #ffd43b}
+i{font-style:normal}.c,.d{color:#8ba0c2}.s{color:#a9dd8d}.k{color:#d5a4f7}.f{color:#74b3ff}.n{color:#ffae7a}.b{color:#6fd5e8}
+.run{background:#091424;color:#e4ecf8;border-radius:16px;border:1px solid var(--line);margin-top:26px;overflow:hidden;display:grid;grid-template-columns:1.6fr 1fr}.run textarea{width:100%;height:500px;background:none;color:inherit;border:0;padding:20px 22px;font:450 14.5px/1.65 JB,monospace;resize:vertical;tab-size:4;white-space:pre;overflow:auto}.out{border-left:1px solid #2b426a;padding:20px 22px;display:flex;flex-direction:column;gap:16px;min-width:0}.out pre{font:450 15px/1.6 JB,monospace;white-space:pre-wrap;overflow-wrap:anywhere;flex:1}.out .btn{color:#14223a;justify-content:center}.out .rs{background:none;border:0;color:#adbdd6;font-size:15px;text-decoration:underline}
+.set{counter-reset:s;list-style:none;padding:0;margin-top:22px;max-width:860px}.set li{counter-increment:s;padding:20px 0 20px 62px;position:relative;border-top:1px solid var(--line)}.set li::before{content:counter(s);position:absolute;left:0;top:14px;font-size:34px;font-weight:850;color:var(--sunink)}.set b{display:block}.cmd{display:flex;justify-content:space-between;gap:14px;align-items:center;background:#091424;color:#e4ecf8;border-radius:9px;padding:10px 10px 10px 16px;margin-top:10px;font:450 14.5px JB,monospace;overflow:auto;border:1px solid var(--line)}.cmd button{background:#24395f;border:0;border-radius:6px;padding:5px 12px;font:600 14px Inter}
+.know{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:22px}.know p{color:var(--soft);margin-top:8px;font-size:17px}
+.git{display:flex;align-items:center;gap:26px;background:var(--sun);color:#14223a;border-radius:22px;padding:34px 38px;margin-top:clamp(52px,7vw,92px)}.git svg{width:62px;height:62px;flex:none;fill:currentColor}.git h2{margin:0 0 4px;font-size:30px}.git .btn{margin-left:auto;background:#14223a;border-color:#14223a;color:#fff;white-space:nowrap}
+.nexts{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:24px}.next{text-decoration:none;color:var(--ink)}.next img{width:100%;height:auto;border-radius:14px;display:block;margin-bottom:14px}.next b{font-size:22px;display:block}.next span{color:var(--soft)}.share{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:22px}
+footer{margin-top:90px;border-top:1px solid var(--line);padding:30px 0 50px;color:var(--soft);font-size:16px}
+@media(max-width:860px){body{font-size:17px}nav{display:none}.th{margin-left:auto}.hero,.vid,.run,.know,.nexts{grid-template-columns:minmax(0,1fr)}
+.walk{display:flex;flex-direction:column-reverse;gap:0}.code{top:66px;height:44vh;z-index:5;border-radius:0 0 14px 14px;margin-inline:-20px}.pane{font-size:12.5px}.ln{padding-left:44px}.ln::before{width:30px}.tabs button{padding:10px 11px;font-size:13px}.walk ol{padding-bottom:20px}.step{min-height:44vh;padding-left:18px}.step h3{font-size:22px}.out{border-left:0;border-top:1px solid #2b426a}.run textarea{height:360px;font-size:13px}.git{flex-direction:column;align-items:flex-start;padding:28px 24px}.git .btn{margin:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><div class="w"><a class="brand" href="https://pythonforai.in/"><img src="{{LOGO}}" alt="">Python for <i>AI</i></a><nav><a href="#video">Video</a><a href="#code">Code</a><a href="#run">Run it</a><a href="#setup">Set up</a><a href="https://pythonforai.in/blog.html">All posts</a></nav><button class="th" id="th">Light mode</button></div><div id="bar"></div></header>
+<main>
+<div class="w hero"><div><h1>{{H1}}</h1><p class="lead">{{DEK}}</p>
+<div class="acts"><a class="btn p" href="#video">Watch the build</a><a class="btn" href="{{GH}}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>Get the code</a></div>
+<p class="by">By <b>Biswarup Mukherjee</b>. {{LEVEL}}</p></div>
+{{HERO}}</div>
+
+<section id="video"><div class="w"><h2>Watch the full build in {{MINS}} minutes</h2><p class="lead">The video is in Hindi and English, with all on-screen text in English. Pick a chapter to jump straight to it.</p>
+<div class="vid"><button class="play" id="play" aria-label="Play the video"><img src="{{THUMB}}" alt="{{NAME}} video thumbnail"><svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="44" fill="#ffd43b"/><path d="M35 27l28 17-28 17z" fill="#14223a"/></svg></button><ol class="chap" id="chap">{{CHAPS}}</ol></div></div></section>
+
+<section id="code"><div class="w"><h2>How the code works</h2><p class="lead">Scroll to walk through the real project files. The lines being explained light up as you go.</p>
+<div class="walk"><ol id="steps">{{STEPS}}</ol><div class="code"><div class="tabs" role="tablist">{{TABS}}<button class="cp" id="cp">Copy file</button></div>{{PANES}}</div></div></div></section>
+
+{{DEMO}}
+
+<section id="run"><div class="w"><h2>Run the idea right here</h2><p class="lead">{{RUNLEAD}}</p>
+<div class="run"><textarea id="src" spellcheck="false" aria-label="Python code you can edit">{{RUNNER}}</textarea><div class="out"><button class="btn p" id="go">Run Python</button><pre id="res" aria-live="polite">The first run downloads Python into this page (about 13 MB), so give it a moment.</pre><button class="rs" id="rs">Reset the code</button></div></div></div></section>
+
+<section id="setup"><div class="w"><h2>Set up your own</h2><ol class="set">
+{{SETUP}}</ol></div></section>
+
+<section><div class="w"><h2>Before you rely on it</h2><div class="know">{{KNOW}}</div>
+<div class="git"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg><div><h2>Take the whole project</h2><p>{{GITTEXT}}</p></div><a class="btn" href="{{GH}}">Open on GitHub</a></div></div></section>
+
+<section><div class="w"><h2>Your turn</h2><p class="lead">{{TURN}}</p><div class="share"><a class="btn" id="wa" href="#">Share on WhatsApp</a><a class="btn" id="li" href="#">Share on LinkedIn</a><button class="btn" id="cl">Copy link</button></div></div></section>
+<section id="more"><div class="w"><h2>Build this next</h2><div class="nexts">{{CARDS}}</div></div></section>
+</main><footer><div class="w">Python for AI, by Biswarup Mukherjee. <a href="https://pythonforai.in/privacy.html">Privacy</a></div></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],SRC={{SRC}},PAGE={{PAGEJS}};
+const copy=async(b,t)=>{const o=b.dataset.o||(b.dataset.o=b.textContent);try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Copy blocked'}setTimeout(()=>b.textContent=o,1600)};
+let file='weather.py';function show(f,a,b){file=f;$$('.pane').forEach(p=>p.hidden=p.dataset.f!==f);$$('.tabs [role=tab]').forEach(t=>t.setAttribute('aria-selected',t.dataset.f===f));const p=$(`.pane[data-f="${f}"]`);
+ [...p.querySelectorAll('.ln')].forEach((l,i)=>l.classList.toggle('hi',!a||i+1>=a&&i+1<=b));if(a){const x=p.querySelectorAll('.ln')[a-1],y=p.querySelectorAll('.ln')[b-1],h=y.offsetTop+y.offsetHeight-x.offsetTop;p.scrollTop=x.offsetTop-p.offsetTop-Math.max(16,(p.clientHeight-h)/2)}}
+const act=s=>{if(s.classList.contains('cur'))return;$$('.step').forEach(x=>{x.classList.toggle('on',x===s);x.classList.toggle('cur',x===s)});show(s.dataset.f,...s.dataset.r.split(',').map(Number))};
+const mob=matchMedia('(max-width:860px)');function pick(){const y=innerHeight*(mob.matches?.74:.5);let c=$$('.step').find(s=>{const b=s.getBoundingClientRect();return b.top<=y&&b.bottom>y});if(c)act(c)}
+act($('.step'));$$('.tabs [role=tab]').forEach(t=>t.onclick=()=>{$$('.step').forEach(x=>x.classList.remove('cur'));show(t.dataset.f)});$('#cp').onclick=e=>copy(e.target,SRC[file]);
+addEventListener('scroll',()=>{const d=document.documentElement;$('#bar').style.transform=`scaleX(${d.scrollTop/(d.scrollHeight-innerHeight)})`;pick()},{passive:true});
+$$('.cmd button').forEach(b=>b.onclick=()=>copy(b,b.previousElementSibling.textContent));
+// The live page puts the YouTube id here; the player loads only when someone presses play.
+const YT={{YTJS}};function play(t){if(YT){$('#play').outerHTML=`<iframe class="play" src="https://www.youtube-nocookie.com/embed/${YT}?autoplay=1&start=${t}" allow="autoplay;fullscreen" title="{{NAME}} video"></iframe>`;return}let n=$('.note');if(!n){n=document.createElement('span');n.className='note';$('#play').append(n)}n.textContent=`Sample page: the video will start at ${Math.floor(t/60)}:${String(t%60).padStart(2,'0')} here once it is public.`}
+$('#play').onclick=()=>play(0);$$('#chap button').forEach(b=>b.onclick=()=>{$$('#chap button').forEach(x=>x.classList.toggle('on',x===b));play(+b.dataset.t)});
+const src0=$('#src').value;$('#rs').onclick=()=>{$('#src').value=src0};let wk;const CDN='https://cdn.jsdelivr.net/npm/pyodide@{{VER}}/';
+const mk=()=>new Worker(URL.createObjectURL(new Blob([`import{loadPyodide}from"${CDN}pyodide.mjs";let py;try{py=await loadPyodide({indexURL:"${CDN}"});postMessage({ready:1})}catch(e){postMessage({fail:1})}
+onmessage=e=>{let o=[];py.setStdout({batched:s=>o.push(s)});py.setStderr({batched:s=>o.push(s)});try{const g=py.toPy({__name__:"__main__"});py.runPython(e.data,{globals:g});g.destroy()}catch(x){o.push(String(x.message).trim().split("\\n").slice(-1)[0])}postMessage({out:o.join("\\n")})}`],{type:'text/javascript'})),{type:'module'});
+$('#go').onclick=()=>{const b=$('#go'),o=$('#res');b.disabled=true;let tm;const end=t=>{clearTimeout(tm);o.textContent=t;b.disabled=false;b.textContent='Run Python'};const go=()=>{b.textContent='Running';tm=setTimeout(()=>{wk.terminate();wk=null;end('Stopped after 10 seconds. Check your code for a loop that never ends.')},10000);wk.postMessage($('#src').value)};
+ const lost=()=>{wk&&wk.terminate();wk=null;end('Python could not be downloaded. Check your internet connection and run it again.')};const on=e=>{if(e.data.ready)go();else if(e.data.fail)lost();else end(e.data.out||'Finished. Nothing was printed.')};if(wk){wk.onmessage=on;go()}else{b.textContent='Loading Python';try{wk=mk();wk.onmessage=on;wk.onerror=lost}catch{lost()}}};
+$('#src').onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();$('#go').click()}};
+$('#wa').href='https://wa.me/?text='+encodeURIComponent({{SHAREJS}}+PAGE);$('#li').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(PAGE);$('#cl').onclick=e=>copy(e.target,PAGE);
+$('#th').onclick=e=>{const d=document.documentElement,l=d.dataset.theme==='dark';d.dataset.theme=l?'light':'dark';e.target.textContent=l?'Dark mode':'Light mode'};
+</script></body></html>

@@ -9,11 +9,11 @@ nothing here ever changes sharing. IDs and links are not printed, because this r
 import json, os, sys, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
-FOLDER = "Python for AI videos"
+FOLDER = os.environ.get("DRIVE_FOLDER") or "Python for AI videos"
 API = "https://www.googleapis.com/drive/v3/files"
 UPLOAD = "https://www.googleapis.com/upload/drive/v3/files"
 KEYS = ("DRIVE_CLIENT_ID", "DRIVE_CLIENT_SECRET", "DRIVE_REFRESH_TOKEN")
-MIME = {".mp4": "video/mp4", ".jpg": "image/jpeg"}
+MIME = {".mp4": "video/mp4", ".jpg": "image/jpeg", ".zip": "application/zip"}
 
 
 class DriveError(Exception):

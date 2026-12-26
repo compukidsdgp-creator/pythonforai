@@ -6,3 +6,4 @@ ref/
 *.mp4
 projects/*/.streamlit/secrets.toml
 *.pt
+blog/dist/

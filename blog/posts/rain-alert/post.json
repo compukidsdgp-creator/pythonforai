@@ -1,0 +1,147 @@
+{
+ "video": "pfa_weather_alert",
+ "name": "Rain Alert",
+ "title": "Build a rain alert that messages you on Telegram",
+ "h1": "Build a rain alert that messages you before you leave home",
+ "dek": "Three short Python files, a free weather service and a Telegram bot. GitHub runs it every morning, so your laptop can stay off.",
+ "description": "Build a free rain alert with Python, Open-Meteo, GitHub Actions and Telegram. Full code, explained step by step.",
+ "card": "A Telegram message before you leave home, only when rain is likely.",
+ "category": "Projects",
+ "tech": "Automation",
+ "stack": [
+  "Python",
+  "GitHub Actions",
+  "Telegram"
+ ],
+ "level": "For beginners who know basic Python.",
+ "project": "projects/rain-alert",
+ "files": [
+  "weather.py",
+  "check.py",
+  ".github/workflows/rain.yml"
+ ],
+ "steps": [
+  {
+   "file": "weather.py",
+   "lines": [
+    "def find_city",
+    "return results"
+   ],
+   "title": "Turn a city name into a place",
+   "text": "The weather service works with latitude and longitude, not names. <code>find_city</code> asks for the best match and returns <code>None</code> if there is no such place, so a typo never crashes the program."
+  },
+  {
+   "file": "weather.py",
+   "lines": [
+    "def get_forecast",
+    "return r.json()"
+   ],
+   "title": "Ask for the forecast",
+   "text": "One request brings back the temperature now and the chance of rain for every hour of today and tomorrow. Open-Meteo needs no sign-up and no key."
+  },
+  {
+   "file": "weather.py",
+   "lines": [
+    "def rain_windows",
+    "start = end"
+   ],
+   "title": "Read the hours correctly",
+   "text": "Each value covers the hour <em>before</em> its label. The number marked 3 PM is the chance of rain from 2 PM to 3 PM, so we subtract one hour to get the start."
+  },
+  {
+   "file": "weather.py",
+   "lines": [
+    "if end <= now",
+    "windows.append"
+   ],
+   "title": "Join rainy hours together",
+   "text": "Three rainy hours in a row should be one message, not three. If an hour starts exactly where the last period ended, we stretch that period and keep the highest chance."
+  },
+  {
+   "file": "check.py",
+   "lines": [
+    "def send_text",
+    "        return False"
+   ],
+   "title": "Send it to Telegram",
+   "text": "A single request sends the message. If it fails, we return <code>False</code> and never print the error, because the error text would contain your secret bot token."
+  },
+  {
+   "file": "check.py",
+   "lines": [
+    "testing =",
+    "return None"
+   ],
+   "title": "Stay quiet on dry days",
+   "text": "No rain means no message. The one exception is when you press the test button yourself: then it always replies, so you know it works."
+  },
+  {
+   "file": "rain.yml",
+   "lines": [
+    "schedule:",
+    "workflow_dispatch"
+   ],
+   "title": "Run it every morning",
+   "text": "GitHub reads this time in UTC. 01:17 UTC is 6:47 AM in India. The odd minute is deliberate: on-the-hour times are the busiest."
+  },
+  {
+   "file": "rain.yml",
+   "lines": [
+    "env:",
+    "CHAT_ID"
+   ],
+   "title": "Keep the secrets secret",
+   "text": "Your token and chat ID live in GitHub Secrets and reach the program only while it runs. They never appear in your code."
+  }
+ ],
+ "chapters": [
+  [
+   0,
+   "The result"
+  ],
+  [
+   23,
+   "What we will build"
+  ],
+  [
+   90,
+   "Get the weather"
+  ],
+  [
+   119,
+   "The time zone mistake"
+  ],
+  [
+   153,
+   "Find the rainy hours"
+  ],
+  [
+   187,
+   "Streamlit dashboard"
+  ],
+  [
+   218,
+   "Telegram message"
+  ],
+  [
+   305,
+   "Put it on GitHub"
+  ],
+  [
+   342,
+   "Run it every morning"
+  ],
+  [
+   384,
+   "Your challenge"
+  ]
+ ],
+ "run_lead": "This is the rain-finding logic with sample numbers. Change the limit or the chances, then run it. Nothing to install.",
+ "setup": "<li><b>Copy the project and install two libraries</b>Try the dashboard on your laptop first.<div class=\"cmd\"><span>pip install requests streamlit</span><button>Copy</button></div><div class=\"cmd\"><span>streamlit run app.py</span><button>Copy</button></div></li>\n<li><b>Make your Telegram bot</b>Open @BotFather, send <code>/newbot</code> and copy the token. Send your new bot any message, then open this address with your token to find your chat ID.<div class=\"cmd\"><span>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</span><button>Copy</button></div></li>\n<li><b>Put it in your own GitHub repo</b>Open Settings, then Secrets and variables, then Actions. Add <code>BOT_TOKEN</code> and <code>CHAT_ID</code>. Never paste them into your code.</li>\n<li><b>Choose your city and test it</b>Change <code>CITY</code> in <code>rain.yml</code>. Then open Actions, choose Morning rain check and press Run workflow. Your phone should get a message even on a dry day.</li>",
+ "know": "<div><h3>A forecast is a chance</h3><p>Times can also be up to half an hour off, because the service works in whole GMT hours.</p></div><div><h3>GitHub can run late</h3><p>It also pauses schedules in public repos after 60 days without activity.</p></div><div><h3>Free for personal use</h3><p>If your app earns money, look at Open-Meteo's paid plans. Weather data by <a href=\"https://open-meteo.com/\">Open-Meteo.com</a>, CC BY 4.0.</p></div>",
+ "github": "Code, tests and both workflows, under the MIT licence.",
+ "turn": "Add a heat alert: ask for the hourly <code>temperature_2m</code> and send a message above a limit you choose. Then share what you built.",
+ "share": "Build a rain alert with Python: ",
+ "needs": "Python 3, requests, streamlit",
+ "seconds": 418
+}
