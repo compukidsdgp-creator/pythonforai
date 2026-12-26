@@ -9,6 +9,7 @@ import ftplib, io, os, posixpath, socket, ssl, sys, zipfile
 
 KEYS = ("SITE_FTP_HOST", "SITE_FTP_USER", "SITE_FTP_PASSWORD")
 HOSTING = ".secureserver.net"          # GoDaddy's own servers present this name instead of the website's
+SITE = "pythonforai.in"
 LIMIT = 500 * 1024 * 1024
 
 
@@ -30,12 +31,16 @@ def name_ok(cert, host):
     return any(fits(n) or n.endswith(HOSTING) for n in names)
 
 
-def connect(env=os.environ, context=None, port=21):
+def connect(env=os.environ, context=None, port=21, tries=3):
     miss = [k for k in KEYS if not env.get(k, "").strip()]
     if miss:
         raise SiteError("these secrets are missing: " + ", ".join(miss))
     host, user, pw = (env[k].strip() for k in KEYS)
     host = host.lower().removeprefix("ftp://").removeprefix("ftps://").strip("/")
+    try:
+        socket.getaddrinfo(host, port)
+    except socket.gaierror:                      # cPanel suggests ftp.<domain>, which has no DNS entry here
+        host = SITE
     ctx = context or ssl.create_default_context()
     ctx.check_hostname = False                   # the name is checked just below, so GoDaddy's own server name is accepted too
     f = FTPS(context=ctx, timeout=60)
@@ -46,7 +51,9 @@ def connect(env=os.environ, context=None, port=21):
         raise SiteError("the server's security certificate could not be verified, so the login was not sent") from None
     except socket.gaierror:
         raise SiteError("the address in SITE_FTP_HOST does not exist") from None
-    except TimeoutError:
+    except TimeoutError:                         # GoDaddy sometimes ignores the first try from a new address
+        if tries > 1:
+            return connect(env, context, port, tries - 1)
         raise SiteError("the server did not answer in 60 seconds: it may be blocking this computer") from None
     except (OSError, EOFError, ftplib.Error) as e:
         raise SiteError(f"could not open an encrypted connection ({type(e).__name__})") from None

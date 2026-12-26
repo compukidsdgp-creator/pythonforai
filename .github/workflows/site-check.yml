@@ -6,19 +6,6 @@ permissions:
 concurrency:
   group: site
 jobs:
-  reach:                      # three different kinds of GitHub computer, so three different addresses
-    strategy:
-      fail-fast: false
-      matrix: {os: [ubuntu-latest, macos-latest, windows-latest]}
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
-      - run: python tools/site/site.py reach
-        env:
-          SITE_FTP_HOST: ${{ secrets.SITE_FTP_HOST }}
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -41,6 +28,6 @@ jobs:
         if: always()
         run: |
           for p in index blog portfolio; do
-            curl -fsSL --max-time 60 -A "Mozilla/5.0" "https://pythonforai.in/$p.html" -o "$RUNNER_TEMP/$p.html" || { echo "$p could not be opened"; continue; }
+            curl -fsSL --retry 3 --retry-all-errors --connect-timeout 25 --max-time 60 -A "Mozilla/5.0" "https://pythonforai.in/$p.html" -o "$RUNNER_TEMP/$p.html" || { echo "$p could not be opened"; continue; }
             echo "PAGE $p $(gzip -9c "$RUNNER_TEMP/$p.html" | base64 -w0)"
           done
