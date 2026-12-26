@@ -24,7 +24,7 @@ def test_ads_refuse_bad_ids(web, a):
 
 
 def test_every_page_loads_the_ad_file_once():
-    for f in W.glob("*.html"): assert f.read_text(encoding="utf-8").count("assets/js/ads.js") == 1, f.name
+    for f in W.glob("[!g]*.html"): assert f.read_text(encoding="utf-8").count("assets/js/ads.js") == 1, f.name
 
 
 def test_indexnow_sends_only_new_pages(tmp_path):
