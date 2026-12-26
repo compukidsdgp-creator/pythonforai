@@ -1,6 +1,7 @@
 """Read-only connection to the website on GoDaddy, over encrypted FTP. Standard library only.
 
     python3 tools/site/site.py reach                 can this computer reach the server? (no login)
+    python3 tools/site/site.py originals <folder>    download the public pages, styles and scripts
     python3 tools/site/site.py backup <file.zip>     download every website file into one zip
 
 Needs env SITE_FTP_HOST, SITE_FTP_USER, SITE_FTP_PASSWORD. It only lists and downloads: it never uploads, renames or deletes.
@@ -107,9 +108,28 @@ def backup(f, out):
     return files, total
 
 
+PUBLIC = """index blog post portfolio cheatsheet demo interview privacy python-vs roadmap salary sandbox terms tools""".split()
+FILES = [p + ".html" for p in PUBLIC] + ["sitemap.xml", "robots.txt", "assets/css/main.css", "assets/css/shared.css", "assets/js/main.js", "assets/js/nav.js", "assets/data/blogs.json"]
+
+
+def originals(f, folder):
+    """The pages, styles and scripts every visitor already receives, as the owner uploaded them."""
+    for name in FILES:
+        b = io.BytesIO()
+        try:
+            f.retrbinary("RETR " + name, b.write)
+        except ftplib.error_perm:
+            print(name, "is not there"); continue
+        out = os.path.join(folder, name); os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+        with open(out, "wb") as o:
+            o.write(b.getvalue())
+
+
 def main(argv):
     if argv == ["reach"]:
         return reach()
+    if len(argv) == 2 and argv[0] == "originals":
+        f = connect(); originals(f, argv[1]); f.quit(); return
     if len(argv) != 2 or argv[0] != "backup":
         raise SiteError("usage: site.py backup <file.zip>")
     f = connect()
