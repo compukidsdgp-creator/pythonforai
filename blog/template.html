@@ -48,6 +48,8 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:30px 0 50px;colo
 <section id="video"><div class="w"><h2>Watch the full build in {{MINS}} minutes</h2><p class="lead">The video is in Hindi and English, with all on-screen text in English. Pick a chapter to jump straight to it.</p>
 <div class="vid"><button class="play" id="play" aria-label="Play the video"><img src="{{THUMB}}" alt="{{NAME}} video thumbnail"><svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="44" fill="#ffd43b"/><path d="M35 27l28 17-28 17z" fill="#14223a"/></svg></button><ol class="chap" id="chap">{{CHAPS}}</ol></div></div></section>
 
+{{BEFORE}}
+
 <section id="code"><div class="w"><h2>How the code works</h2><p class="lead">Scroll to walk through the real project files. The lines being explained light up as you go.</p>
 <div class="walk"><ol id="steps">{{STEPS}}</ol><div class="code"><div class="tabs" role="tablist">{{TABS}}<button class="cp" id="cp">Copy file</button></div>{{PANES}}</div></div></div></section>
 
@@ -68,7 +70,7 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:30px 0 50px;colo
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],SRC={{SRC}},PAGE={{PAGEJS}};
 const copy=async(b,t)=>{const o=b.dataset.o||(b.dataset.o=b.textContent);try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Copy blocked'}setTimeout(()=>b.textContent=o,1600)};
-let file='weather.py';function show(f,a,b){file=f;$$('.pane').forEach(p=>p.hidden=p.dataset.f!==f);$$('.tabs [role=tab]').forEach(t=>t.setAttribute('aria-selected',t.dataset.f===f));const p=$(`.pane[data-f="${f}"]`);
+let file='';function show(f,a,b){file=f;$$('.pane').forEach(p=>p.hidden=p.dataset.f!==f);$$('.tabs [role=tab]').forEach(t=>t.setAttribute('aria-selected',t.dataset.f===f));const p=$(`.pane[data-f="${f}"]`);
  [...p.querySelectorAll('.ln')].forEach((l,i)=>l.classList.toggle('hi',!a||i+1>=a&&i+1<=b));if(a){const x=p.querySelectorAll('.ln')[a-1],y=p.querySelectorAll('.ln')[b-1],h=y.offsetTop+y.offsetHeight-x.offsetTop;p.scrollTop=x.offsetTop-p.offsetTop-Math.max(16,(p.clientHeight-h)/2)}}
 const act=s=>{if(s.classList.contains('cur'))return;$$('.step').forEach(x=>{x.classList.toggle('on',x===s);x.classList.toggle('cur',x===s)});show(s.dataset.f,...s.dataset.r.split(',').map(Number))};
 const mob=matchMedia('(max-width:860px)');function pick(){const y=innerHeight*(mob.matches?.74:.5);let c=$$('.step').find(s=>{const b=s.getBoundingClientRect();return b.top<=y&&b.bottom>y});if(c)act(c)}

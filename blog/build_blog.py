@@ -2,7 +2,8 @@
 
 python3 blog/build_blog.py                 -> blog/dist: only posts whose video is approved AND public on YouTube
 python3 blog/build_blog.py --preview DIR   -> every post as one self-contained private file, plus the cards
-Each post is a folder in blog/posts: post.json, run.py, hero.html (interactive opening), demo.html (optional)."""
+Each post is a folder in blog/posts: post.json, run.py, hero.html (interactive opening), demo.html (optional),
+before.html (optional, a section shown before the code)."""
 import base64, html, io, json, re, shutil, sys
 from pathlib import Path
 from PIL import Image
@@ -72,7 +73,7 @@ def page(slug, p, yt, asset, others):
                    "uploadDate": yt["date"], "duration": f"PT{p['seconds']}S", "embedUrl": "https://www.youtube.com/embed/" + yt["id"]})
     meta = f'<meta name="description" content="{esc(p["description"])}"><link rel="canonical" href="{url}"><meta property="og:type" content="article"><meta property="og:title" content="{esc(p["title"])}"><meta property="og:description" content="{esc(p["description"])}"><meta property="og:url" content="{url}"><meta property="og:image" content="{img}"><meta name="twitter:card" content="summary_large_image">' + ("" if yt else '<meta name="robots" content="noindex">')
     js = lambda x: json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
-    v = dict(TITLE=esc(p["title"]), META=meta, H1=esc(p["h1"]), DEK=esc(p["dek"]), LEVEL=esc(p["level"]), NAME=esc(p["name"]), MINS=str(round(p["seconds"] / 60)), HERO=part("hero.html"), DEMO=part("demo.html"),
+    v = dict(TITLE=esc(p["title"]), META=meta, H1=esc(p["h1"]), DEK=esc(p["dek"]), LEVEL=esc(p["level"]), NAME=esc(p["name"]), MINS=str(round(p["seconds"] / 60)), HERO=part("hero.html"), DEMO=part("demo.html"), BEFORE=part("before.html"),
              THUMB=asset(slug + ".webp", webp(thumb(p), 1280)), LOGO=asset("logo.webp", LOGO), INTER=asset("inter.woff2", None), JB=asset("jetbrains-mono.woff2", None),
              TABS="".join(f'<button role="tab" data-f="{k}" aria-selected="{str(k == first).lower()}">{k}</button>' for k in src), PANES=panes, STEPS=steps,
              CHAPS="".join(f'<li><button data-t="{t}"><b>{t // 60}:{t % 60:02d}</b>{esc(n)}</button></li>' for t, n in p["chapters"]), RUNLEAD=esc(p["run_lead"]), RUNNER=esc(part("run.py").rstrip("\n")),

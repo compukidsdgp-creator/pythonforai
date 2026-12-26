@@ -1,0 +1,138 @@
+{
+ "video": "pfa_person_alert",
+ "name": "Person Detection Alert",
+ "title": "Build a person detection alert with Python and YOLO",
+ "h1": "Get a photo on Telegram the moment someone walks in",
+ "dek": "An old Android phone becomes the camera, YOLO finds the person, and your own Telegram bot sends you the picture. Every tool is free.",
+ "description": "Build a free person detection alert with Python, YOLO, OpenCV and a Telegram bot. An old phone is the camera. Full code, explained step by step.",
+ "card": "An old phone spots a person, and Telegram sends you the photo.",
+ "category": "Deep Learning",
+ "tech": "Computer vision",
+ "stack": [
+  "Python",
+  "YOLO",
+  "Telegram"
+ ],
+ "level": "For beginners who know basic Python.",
+ "project": "projects/person-alert",
+ "files": [
+  "detector.py",
+  "alert.py",
+  "app.py"
+ ],
+ "steps": [
+  {
+   "file": "detector.py",
+   "lines": [
+    "model = YOLO",
+    null
+   ],
+   "title": "Load a small, fast model",
+   "text": "The letter <code>n</code> means nano. The file is only about 5 MB, downloads once, and runs on an ordinary laptop without a graphics card."
+  },
+  {
+   "file": "detector.py",
+   "lines": [
+    "def find_people",
+    "return result.plot()"
+   ],
+   "title": "Look only for people",
+   "text": "YOLO knows 80 kinds of object. <code>classes=[0]</code> keeps just one of them, a person, so a cat or a chair never triggers an alert. <code>plot()</code> draws the boxes for you."
+  },
+  {
+   "file": "detector.py",
+   "lines": [
+    "class Cooldown",
+    "        return False"
+   ],
+   "title": "Say it once, then stay quiet",
+   "text": "The camera sees the same person in every frame. This class allows one alert, notes the time, and says no until enough seconds have passed."
+  },
+  {
+   "file": "alert.py",
+   "lines": [
+    "def send_photo",
+    "return r.ok"
+   ],
+   "title": "Send the photo",
+   "text": "One request to Telegram carries your chat ID, the caption and the picture. <code>timeout=20</code> stops a weak connection from freezing the camera."
+  },
+  {
+   "file": "alert.py",
+   "lines": [
+    "except requests",
+    "        return False"
+   ],
+   "title": "Never print the error",
+   "text": "The text of a failed request contains your secret bot token. So we return <code>False</code> and let the dashboard say that the message failed."
+  },
+  {
+   "file": "app.py",
+   "lines": [
+    "cam = cv2.VideoCapture",
+    "CAP_PROP_BUFFERSIZE"
+   ],
+   "title": "Open the phone camera",
+   "text": "The IP Webcam app gives your phone a web address, and OpenCV reads it like any video. A buffer of one frame keeps the picture live instead of seconds behind."
+  },
+  {
+   "file": "app.py",
+   "lines": [
+    "boxed, people = find_people",
+    "log.write"
+   ],
+   "title": "Join the parts",
+   "text": "Find people, show the boxed picture, and send it only if the cooldown is ready. Every alert is written to the log with its time and whether it was sent."
+  }
+ ],
+ "chapters": [
+  [
+   0,
+   "The alert"
+  ],
+  [
+   42,
+   "How it works"
+  ],
+  [
+   89,
+   "Make the Telegram bot"
+  ],
+  [
+   123,
+   "Turn a phone into a camera"
+  ],
+  [
+   150,
+   "Find people with YOLO"
+  ],
+  [
+   194,
+   "Send the photo"
+  ],
+  [
+   219,
+   "The alert spam mistake"
+  ],
+  [
+   250,
+   "Streamlit dashboard"
+  ],
+  [
+   309,
+   "Inside the running system"
+  ],
+  [
+   382,
+   "GitHub Secrets and tests"
+  ]
+ ],
+ "run_lead": "This is the cooldown idea with a pretend clock, so three minutes pass in an instant. Change the seconds, then run it. Nothing to install.",
+ "setup": "<li><b>Install the libraries</b>Copy the project from GitHub, open a terminal in its folder and run this.<div class=\"cmd\"><span>pip install -r requirements.txt</span><button>Copy</button></div></li>\n<li><b>Make your Telegram bot</b>Open @BotFather, send <code>/newbot</code> and copy the token. Send your new bot any message, then open this address with your token to find your chat ID.<div class=\"cmd\"><span>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</span><button>Copy</button></div>Copy <code>.streamlit/secrets.toml.example</code> to <code>.streamlit/secrets.toml</code> and put both values there. Never paste them into your code.</li>\n<li><b>Turn your old phone into a camera</b>Install the free <b style=\"display:inline\">IP Webcam</b> app on Android. Set a login and password under Local broadcasting, then tap Start server. Keep the phone and laptop on the same Wi-Fi.</li>\n<li><b>Start watching</b>Paste your phone’s address into the dashboard and switch on Start watching.<div class=\"cmd\"><span>streamlit run app.py</span><button>Copy</button></div><div class=\"cmd\"><span>http://user:password@&lt;phone IP&gt;:8080/video</span><button>Copy</button></div></li>",
+ "know": "<div><h3>Watch only your own space</h3><p>Tell the people who live or work there. Never hide the camera, and never point it at a bathroom, a neighbour or strangers.</p></div><div><h3>It can be wrong</h3><p>A coat on a stand can look like a person, and a person in the dark can be missed. Don’t use it as your only security.</p></div><div><h3>Photos leave your home</h3><p>They travel through Telegram’s servers to reach you. The project is AGPL-3.0, the same licence as Ultralytics YOLO.</p></div>",
+ "github": "Code, tests and the GitHub workflow, under the AGPL-3.0 licence.",
+ "turn": "Send alerts only at night, or watch just one part of the picture, such as the door. Then share what you built.",
+ "share": "Build a person detection alert with Python: ",
+ "needs": "Python 3, ultralytics, opencv-python, streamlit, requests",
+ "seconds": 469
+}

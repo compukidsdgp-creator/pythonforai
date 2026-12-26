@@ -1,0 +1,9 @@
+<section id="hand"><div class="w"><h2>Build it by hand in Excel</h2><p class="lead">Start with one sheet that has Date, Region, Product, Units and Price in columns A to E. Keep one header row and no empty rows.</p><ol class="set">
+<li><b>Work out the revenue</b>In F1 type <code>Revenue</code>. Put this in F2, then double-click the small square at the corner of the cell to fill the column.<div class="cmd"><span>=D2*E2</span><button>Copy</button></div></li>
+<li><b>Add the month</b>In G1 type <code>Month</code>, and fill this down column G.<div class="cmd"><span>=TEXT(A2,"mmm")</span><button>Copy</button></div></li>
+<li><b>Turn it into a table</b>Click any cell and press Ctrl + T. On the Table Design tab, change the name to <code>Sales</code>. New rows now join in by themselves.</li>
+<li><b>Total each region</b>On a new sheet called Summary, type the four regions in A2 to A5. Put this in B2 and fill it down.<div class="cmd"><span>=SUMIFS(Sales[Revenue],Sales[Region],A2)</span><button>Copy</button></div></li>
+<li><b>Total each month</b>Type Jan to Dec in D2 to D13. Put this in E2 and fill it down.<div class="cmd"><span>=SUMIFS(Sales[Revenue],Sales[Month],D2)</span><button>Copy</button></div></li>
+<li><b>Make the three cards</b>On a sheet called Dashboard, use one formula for each card: total revenue, total units and the top region.<div class="cmd"><span>=SUM(Sales[Revenue])</span><button>Copy</button></div><div class="cmd"><span>=SUM(Sales[Units])</span><button>Copy</button></div><div class="cmd"><span>=XLOOKUP(MAX(Summary!B2:B5),Summary!B2:B5,Summary!A2:A5)</span><button>Copy</button></div></li>
+<li><b>Add the charts</b>Use a column chart for the regions and a line chart for the months. Move both under the cards, then hide the gridlines from the View tab.</li>
+</ol></div></section>

@@ -1,0 +1,139 @@
+{
+ "video": "pfa_phone_distraction",
+ "name": "Phone Distraction Detector",
+ "title": "Build a phone distraction detector with Python and YOLO",
+ "h1": "Your laptop notices you are on your phone, and tells it off",
+ "dek": "Study in front of your webcam. Pick up your phone for too long, and that same phone gets a message: put me down.",
+ "description": "Build a free phone distraction detector with Python, YOLO, OpenCV and Telegram. Get a focus score for every study session. Full code, explained.",
+ "card": "Your webcam spots the phone, and Telegram tells you to put it down.",
+ "category": "Deep Learning",
+ "tech": "Computer vision",
+ "stack": [
+  "Python",
+  "YOLO",
+  "Telegram"
+ ],
+ "level": "For beginners who know basic Python.",
+ "project": "projects/phone-distraction",
+ "files": [
+  "detector.py",
+  "timer.py",
+  "nudge.py",
+  "app.py"
+ ],
+ "steps": [
+  {
+   "file": "detector.py",
+   "lines": [
+    "PERSON, PHONE",
+    "model = YOLO"
+   ],
+   "title": "Pick the right model",
+   "text": "In our test on 76 photos, the nano model found 61% of the phones and this small one found 79%. It is a little slower, but a phone is a small thing to spot."
+  },
+  {
+   "file": "detector.py",
+   "lines": [
+    "def phone_in_use",
+    "return False"
+   ],
+   "title": "Is someone holding it?",
+   "text": "A phone on a shelf is not a distraction. We take the centre of the phone’s box and check whether it falls inside a person’s box."
+  },
+  {
+   "file": "detector.py",
+   "lines": [
+    "def look",
+    "return result.plot()"
+   ],
+   "title": "Check one frame",
+   "text": "YOLO returns every box with a class number. We sort them into people and phones, then ask one question: is a phone in use?"
+  },
+  {
+   "file": "timer.py",
+   "lines": [
+    "if self.start is not None and now",
+    "self.stop()"
+   ],
+   "title": "Forgive a missed frame",
+   "text": "YOLO loses the phone for a moment now and then. The session ends only when the phone has been gone for more than <code>grace</code> seconds."
+  },
+  {
+   "file": "timer.py",
+   "lines": [
+    "if seen:",
+    "return True"
+   ],
+   "title": "Nudge once per session",
+   "text": "The first sighting starts the clock. When the limit is reached, <code>update</code> returns <code>True</code> a single time, so you get one message and not a hundred."
+  },
+  {
+   "file": "nudge.py",
+   "lines": [
+    "def send_text",
+    "        return False"
+   ],
+   "title": "Send a text, never a photo",
+   "text": "Only a line of text goes to Telegram. If it fails we return <code>False</code> without printing the error, because that text contains your secret token."
+  },
+  {
+   "file": "app.py",
+   "lines": [
+    "def show(timer",
+    "pick_box.metric"
+   ],
+   "title": "Turn time into a focus score",
+   "text": "The score is the share of the session without the phone. Next to it are your total phone time and how often you picked it up."
+  }
+ ],
+ "chapters": [
+  [
+   0,
+   "The result"
+  ],
+  [
+   42,
+   "How it works"
+  ],
+  [
+   94,
+   "Make the Telegram bot"
+  ],
+  [
+   126,
+   "Find the phone with YOLO"
+  ],
+  [
+   149,
+   "Which model to use"
+  ],
+  [
+   173,
+   "Is the phone in use?"
+  ],
+  [
+   198,
+   "The missed frame mistake"
+  ],
+  [
+   226,
+   "The phone timer"
+  ],
+  [
+   252,
+   "Streamlit dashboard"
+  ],
+  [
+   301,
+   "Inside the running system"
+  ]
+ ],
+ "run_lead": "This is the project’s real timer with a short list of frames, two per second. Change the limit or the frames, then run it. Nothing to install.",
+ "setup": "<li><b>Install the libraries</b>Copy the project from GitHub, open a terminal in its folder and run this.<div class=\"cmd\"><span>pip install -r requirements.txt</span><button>Copy</button></div></li>\n<li><b>Make your Telegram bot</b>Open @BotFather, send <code>/newbot</code> and copy the token. Send your new bot any message, then open this address with your token to find your chat ID.<div class=\"cmd\"><span>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</span><button>Copy</button></div>Copy <code>.streamlit/secrets.toml.example</code> to <code>.streamlit/secrets.toml</code> and put both values there. Never paste them into your code.</li>\n<li><b>Start a study session</b>Switch on Start study session. Switch it off to see your report. It uses your laptop’s own webcam, so run it on your laptop and not on Streamlit Cloud.<div class=\"cmd\"><span>streamlit run app.py</span><button>Copy</button></div></li>\n<li><b>Choose your limit</b>Begin with 10 seconds to test it. For real study, 30 to 60 seconds lets you check the time without being told off.</li>",
+ "know": "<div><h3>It can be wrong</h3><p>In our test the model missed about one phone in five. A phone lying in front of you may count, and one hidden by your hand may not.</p></div><div><h3>Use it on yourself</h3><p>Or with the clear agreement of the person at the desk. It is a study helper, not a tool for watching people.</p></div><div><h3>Video stays on your laptop</h3><p>Nothing is saved, and only the text message goes to Telegram. The project is AGPL-3.0, the same licence as Ultralytics YOLO.</p></div>",
+ "github": "Code, tests and the GitHub workflow, under the AGPL-3.0 licence.",
+ "turn": "Save every session to a file and draw your focus score for the week. Then share what you built.",
+ "share": "Build a phone distraction detector with Python: ",
+ "needs": "Python 3, ultralytics, opencv-python, streamlit, requests",
+ "seconds": 434
+}

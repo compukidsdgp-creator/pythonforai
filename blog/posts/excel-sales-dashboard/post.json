@@ -1,0 +1,137 @@
+{
+ "video": "pfa_excel_dash",
+ "name": "Excel Sales Dashboard",
+ "title": "Build a live Excel sales dashboard from raw data",
+ "h1": "Add one sale, and the whole Excel dashboard updates",
+ "dek": "Turn 144 rows of raw sales into a one-page dashboard with seven short formulas. Then let Python build the same file for you.",
+ "description": "Build a live Excel sales dashboard from raw data with SUMIFS, XLOOKUP and an Excel table. Copy the formulas, download the workbook, or let Python build it.",
+ "card": "Raw sales data to a one-page dashboard that updates itself.",
+ "category": "Projects",
+ "tech": "Excel",
+ "stack": [
+  "Excel",
+  "Python"
+ ],
+ "level": "For anyone who uses Excel. The Python part is optional.",
+ "project": "projects/excel-sales-dashboard",
+ "files": [
+  "build_dashboard.py",
+  "tests/test_dashboard.py",
+  ".github/workflows/check.yml"
+ ],
+ "steps": [
+  {
+   "file": "build_dashboard.py",
+   "lines": [
+    "for i, r in enumerate(rows",
+    "cell(i, 6)"
+   ],
+   "title": "Write formulas, not answers",
+   "text": "For every sale, Python writes <code>=D2*E2</code> and lets Excel do the sum. The workbook stays live, exactly like the one you build by hand."
+  },
+  {
+   "file": "build_dashboard.py",
+   "lines": [
+    "t = Table(",
+    "ws.add_table"
+   ],
+   "title": "Make it a real Excel table",
+   "text": "The table is called <code>Sales</code>. That name is what lets every formula read like a sentence, and grow when you add a row."
+  },
+  {
+   "file": "build_dashboard.py",
+   "lines": [
+    "for i, reg in enumerate",
+    "number_format = INR"
+   ],
+   "title": "One total per region",
+   "text": "The same SUMIFS formula you would type yourself, written once for each of the four regions."
+  },
+  {
+   "file": "build_dashboard.py",
+   "lines": [
+    "cards = [",
+    "Top region"
+   ],
+   "title": "Three cards at the top",
+   "text": "Total revenue, total units and the top region. The small prefix before XLOOKUP is how newer functions are stored inside an Excel file."
+  },
+  {
+   "file": "build_dashboard.py",
+   "lines": [
+    "bar = BarChart()",
+    "line.set_categories"
+   ],
+   "title": "Two charts that follow the data",
+   "text": "Both charts point at the Summary sheet, not at fixed numbers. When a total changes, the bar changes with it."
+  },
+  {
+   "file": "test_dashboard.py",
+   "lines": [
+    "def test_summary_matches_python",
+    "mon[m]"
+   ],
+   "title": "Check every total",
+   "text": "LibreOffice recalculates the workbook, then Python adds up the raw data on its own. All 16 region and month totals must match."
+  },
+  {
+   "file": "check.yml",
+   "lines": [
+    "- run: pytest",
+    "path: sales_dashboard"
+   ],
+   "title": "Let GitHub do it",
+   "text": "On every change, GitHub runs the tests, builds the workbook and keeps the finished file ready to download."
+  }
+ ],
+ "chapters": [
+  [
+   0,
+   "The result"
+  ],
+  [
+   71,
+   "The raw sales data"
+  ],
+  [
+   96,
+   "Revenue column"
+  ],
+  [
+   118,
+   "Make it a table"
+  ],
+  [
+   141,
+   "SUMIFS by region"
+  ],
+  [
+   168,
+   "Revenue by month"
+  ],
+  [
+   194,
+   "KPI cards and XLOOKUP"
+  ],
+  [
+   228,
+   "The two charts"
+  ],
+  [
+   270,
+   "The range size mistake"
+  ],
+  [
+   339,
+   "Python builds the same file"
+  ]
+ ],
+ "run_lead": "This does what SUMIFS and XLOOKUP do, in plain Python, on eight sales from the file. Change a number, then run it. Nothing to install.",
+ "setup": "<li><b>Just want the file?</b><a href=\"https://github.com/compukidsdgp-creator/pythonforai/raw/main/projects/excel-sales-dashboard/sales_dashboard.xlsx\">Download the finished workbook</a> and open it in Excel. Add a row to the Data sheet and watch the dashboard change.</li>\n<li><b>Use your own sales</b>Replace <code>data/sales.csv</code>. Keep the same columns: Date, Region, Product, Units and Price. The regions are listed at the top of <code>build_dashboard.py</code>, so change them there too.</li>\n<li><b>Build it with Python</b>Copy the project from GitHub, open a terminal in its folder and run these.<div class=\"cmd\"><span>pip install -r requirements.txt</span><button>Copy</button></div><div class=\"cmd\"><span>python build_dashboard.py</span><button>Copy</button></div></li>\n<li><b>Let GitHub build it</b>Copy the project into its own repo. After each change, open Actions, choose the latest run and download <code>sales_dashboard</code>.</li>",
+ "know": "<div><h3>XLOOKUP needs a newer Excel</h3><p>Use Excel 2021, Microsoft 365 or the free Excel for the web. Older versions show #NAME? in the Top region card.</p></div><div><h3>One year at a time</h3><p>Months are matched by name, so January of two different years would be added together. Keep one year in the file.</p></div><div><h3>Keep real sales private</h3><p>This data is made up for teaching. Don’t put your customers’ data in a public GitHub repo.</p></div>",
+ "github": "The workbook, the sample data, the Python script and its tests.",
+ "turn": "Add a summary for each product, and a card that shows the best seller. Then share what you built.",
+ "share": "Build a live Excel sales dashboard: ",
+ "needs": "Excel 2021 or newer, or Excel for the web; Python 3 and openpyxl are optional",
+ "seconds": 420
+}
