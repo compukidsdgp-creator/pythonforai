@@ -9,7 +9,7 @@ permissions:
   contents: write
   actions: write
 concurrency:
-  group: approve
+  group: approve-${{ inputs.video }}   # one queue per video, so quick clicks on several videos never cancel each other
   cancel-in-progress: false
 jobs:
   record:
@@ -26,12 +26,18 @@ jobs:
           CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          title=$(python3 tools/admin/approve.py)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add posting/ledger.json
-          git diff --cached --quiet && { echo "Already recorded."; exit 0; }
-          git commit -q -m "Owner decision: $DECISION $VIDEO_ID"
-          git pull -q --rebase origin main && git push -q origin main
+          saved=""
+          for try in 1 2 3 4 5 6 7 8; do   # another approval may save first: start again from the newest list
+            git fetch -q origin main && git reset -q --hard origin/main
+            title=$(python3 tools/admin/approve.py)
+            git add posting/ledger.json
+            git diff --cached --quiet && { echo "Already recorded."; exit 0; }
+            git commit -q -m "Owner decision: $DECISION $VIDEO_ID"
+            if git push -q origin HEAD:main; then saved=1; break; fi
+            sleep $((RANDOM % 4 + try))
+          done
+          [ -n "$saved" ] || { echo "::error::Could not save the decision"; exit 1; }
           gh workflow run admin.yml
           curl -s -o /dev/null "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" --data-urlencode "chat_id=${CHAT_ID}" --data-urlencode "text=Python for AI: ${DECISION} recorded for ${title}" || true
