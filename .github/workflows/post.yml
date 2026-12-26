@@ -1,0 +1,49 @@
+name: "Post what is due"
+run-name: "Posting: ${{ inputs.mode || 'run' }}"
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: "What to do", type: choice, options: [plan, rehearse, run], default: plan}
+      video: {description: "Video id, only for rehearse", default: ""}
+  schedule:
+    - cron: "8 2-17 * * *"        # every hour, 7:38 AM to 10:38 PM in India
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: posting                  # one run at a time, so nothing is sent twice
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install and test
+        run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          pip install --quiet numpy scipy soundfile pytest
+          python3 -m pytest -q tools/posting
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Post
+        id: post
+        env:
+          MODE: ${{ inputs.mode || 'run' }}
+          VIDEO_ID: ${{ inputs.video }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          DRIVE_CLIENT_ID: ${{ secrets.DRIVE_CLIENT_ID }}
+          DRIVE_CLIENT_SECRET: ${{ secrets.DRIVE_CLIENT_SECRET }}
+          DRIVE_REFRESH_TOKEN: ${{ secrets.DRIVE_REFRESH_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 tools/posting/post.py "$MODE" $([[ "$MODE" == rehearse && "$VIDEO_ID" =~ ^[a-z0-9_]+$ ]] && echo "$VIDEO_ID")
+      - name: Update the website and the admin
+        if: always() && steps.post.outputs.changed == 'yes'
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh workflow run site-channel.yml; gh workflow run admin.yml

@@ -1,0 +1,171 @@
+{
+ "id": "pfa_person_alert",
+ "reels": [
+  {
+   "n": 1,
+   "title": "Old phone + Python = photo alert on Telegram #shorts",
+   "headline": "Your old phone can send photo alerts",
+   "text": "The phone camera sees a person, YOLO draws the box, and the photo reaches your Telegram. Use it only in your own space, and tell the people there.",
+   "tags": [
+    "python",
+    "yolo",
+    "telegrambot",
+    "computervision",
+    "pythonprojects"
+   ],
+   "lines": [
+    {
+     "scene": "hook",
+     "line": 0,
+     "crop": [
+      378,
+      130,
+      1164,
+      820
+     ],
+     "point": "Someone walks in"
+    },
+    {
+     "scene": "demo",
+     "line": 1,
+     "crop": [
+      478,
+      240,
+      964,
+      600
+     ],
+     "point": "The old phone sends video over Wi-Fi"
+    },
+    {
+     "scene": "demo",
+     "line": 2,
+     "crop": [
+      478,
+      240,
+      964,
+      600
+     ],
+     "point": "YOLO finds the person"
+    },
+    {
+     "scene": "demo",
+     "line": 3,
+     "crop": [
+      478,
+      240,
+      964,
+      600
+     ],
+     "point": "The photo goes to Telegram"
+    },
+    {
+     "scene": "demo",
+     "line": 4,
+     "crop": [
+      478,
+      240,
+      964,
+      600
+     ],
+     "point": "The alert is on your phone"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "One missing class = hundreds of alerts #shorts",
+   "headline": "This mistake floods your phone",
+   "text": "Without a cooldown, one person in front of the camera sends an alert on every frame. A small cooldown class sends one, then stays quiet for 60 seconds.",
+   "tags": [
+    "python",
+    "telegrambot",
+    "codingmistakes",
+    "yolo",
+    "pythonprojects"
+   ],
+   "lines": [
+    {
+     "scene": "mistake",
+     "line": 0,
+     "crop": [
+      90,
+      216,
+      870,
+      844
+     ],
+     "point": "One alert for every frame"
+    },
+    {
+     "scene": "mistake",
+     "line": 1,
+     "crop": [
+      90,
+      216,
+      1000,
+      844
+     ],
+     "point": "Telegram can block your bot for a while"
+    },
+    {
+     "scene": "mistake",
+     "line": 2,
+     "crop": [
+      590,
+      250,
+      1310,
+      770
+     ],
+     "point": "The fix: 1 alert, then 60 s quiet"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Turn an old Android phone into a Python camera #shorts",
+   "headline": "An old phone is a free camera",
+   "text": "Install the IP Webcam app, tap Start server, and add /video to the address. Python can now read the camera over your own Wi-Fi.",
+   "tags": [
+    "python",
+    "opencv",
+    "android",
+    "pythonprojects",
+    "techtips"
+   ],
+   "lines": [
+    {
+     "scene": "camera",
+     "line": 0,
+     "crop": [
+      130,
+      216,
+      1150,
+      844
+     ],
+     "point": "Install the IP Webcam app"
+    },
+    {
+     "scene": "camera",
+     "line": 1,
+     "crop": [
+      130,
+      216,
+      1400,
+      844
+     ],
+     "point": "Tap Start server, note the address"
+    },
+    {
+     "scene": "camera",
+     "line": 2,
+     "crop": [
+      680,
+      400,
+      1000,
+      520
+     ],
+     "point": "Add /video. Same Wi-Fi for both"
+    }
+   ]
+  }
+ ]
+}

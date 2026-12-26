@@ -135,16 +135,17 @@ def tracker(plan, ledger, root=ROOT):
                  "Script" if spec else "Planned")
         longs.append({"id": vid, "title": v["title"], "playlist": v["playlist"], "stage": stage,
                       "build_week": v.get("build_week"), "finished": v.get("finished"), "approved": approved, "cells": c})
-        built = ledger["reels_built"].get(vid, [])
+        built, ok = ledger["reels_built"].get(vid, []), vid in ledger.get("reels_approved", {})
+        longs[-1]["reels"] = "approved" if built and ok else "built" if built else ""
         for n, name in enumerate(plan["reels_per_long"], 1):
             rc = cells(vid, "reel", n, REEL_PLATFORMS, lambda pf: plus(plan["reel_offsets_days"][n - 1]))
             rd = sum(x["status"] == "posted" for x in rc.values())
             reels.append({"id": vid, "n": n, "name": name, "title": v["title"], "cells": rc,
-                          "stage": "Posted" if rd == len(rc) else "Posting" if rd else "Built" if n in built else "Not cut yet"})
+                          "stage": "Posted" if rd == len(rc) else "Posting" if rd else "Approved" if n in built and ok else "Your approval" if n in built else "Not cut yet"})
     titles = {v["id"]: v["title"] for v in plan["longs"]}
     recent = sorted((dict(p, title=titles.get(p["id"], p["id"])) for p in ledger["posts"] if p["status"] == "posted"),
                     key=lambda p: p.get("date") or "", reverse=True)[:40]
-    return {"launch_date": plan.get("launch_date"), "longs": longs, "reels": reels, "recent": recent}
+    return {"launch_date": plan.get("launch_date"), "longs": longs, "reels": reels, "recent": recent, "paused": bool(ledger.get("paused"))}
 
 
 # ── Analytics ────────────────────────────────────────────────────────────────
@@ -406,8 +407,17 @@ def attention(d, plan):
         if v["stage"] == "Your approval":
             add("you", f"“{v['title']}” is finished and waits for your approval", "tracker")
             out[-1]["video"] = v["id"]
+        elif v["reels"] == "built":
+            add("you", f"The reels of “{v['title']}” are ready to watch and approve", "tracker")
+            out[-1]["video"] = v["id"]
         elif v["stage"] == "Planned" and v["build_week"] and today() > date.fromisoformat(v["build_week"]) + timedelta(days=6):
             add("amber", f"“{v['title']}” is behind its build week", "tracker")
+    for r in d["tracker"]["longs"] + d["tracker"]["reels"]:
+        for pf, c in r["cells"].items():
+            if c["status"] == "failed":
+                add("red", f"“{r['title']}” was not posted on {pf.title()}", "tracker")
+    if d["tracker"]["paused"]:
+        add("you", "Posting is paused. Nothing goes out until you resume it", "tracker")
     if d.get("drive_note"):
         add("amber", d["drive_note"], "tracker")
     if not plan.get("launch_date"):
@@ -436,6 +446,8 @@ def build(previous=None):
     links, d["drive_note"] = drive_links()
     for v in d["tracker"]["longs"]:
         v["video"] = links.get(v["id"])
+    for r in d["tracker"]["reels"]:
+        r["video"] = links.get(f"{r['id']}_reel{r['n']}")
     d["approve_key"] = os.environ.get("ADMIN_GH_TOKEN", "").strip() or None      # only inside the encrypted data
     if d["health"]["status"] == "ok":
         d["health"]["checks"].append(website())

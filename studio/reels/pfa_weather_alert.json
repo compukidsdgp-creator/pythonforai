@@ -1,0 +1,172 @@
+{
+ "id": "pfa_weather_alert",
+ "reels": [
+  {
+   "n": 1,
+   "title": "Python tells me when to take an umbrella ☔ #shorts",
+   "headline": "Rain today? Python tells you first",
+   "text": "Every morning GitHub runs the code, checks the next 12 hours, and a Telegram bot tells you when rain is likely. Your laptop can stay off.",
+   "tags": [
+    "python",
+    "githubactions",
+    "telegrambot",
+    "automation",
+    "pythonprojects"
+   ],
+   "lines": [
+    {
+     "scene": "hook",
+     "line": 0,
+     "crop": [
+      378,
+      130,
+      1164,
+      820
+     ],
+     "point": "6:47 AM: a message arrives"
+    },
+    {
+     "scene": "demo",
+     "line": 1,
+     "crop": [
+      478,
+      240,
+      964,
+      600
+     ],
+     "point": "GitHub runs the code"
+    },
+    {
+     "scene": "demo",
+     "line": 2,
+     "crop": [
+      478,
+      240,
+      964,
+      600
+     ],
+     "point": "It asks a free weather API"
+    },
+    {
+     "scene": "demo",
+     "line": 3,
+     "crop": [
+      478,
+      240,
+      964,
+      600
+     ],
+     "point": "60% or more? That counts as rain"
+    },
+    {
+     "scene": "demo",
+     "line": 4,
+     "crop": [
+      478,
+      240,
+      964,
+      600
+     ],
+     "point": "“Rain from 2 to 5 PM”"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Rain at 2:30 PM, but the alert says 9 AM? #shorts",
+   "headline": "Why is this alert 5½ hours wrong?",
+   "text": "The weather API answers in GMT unless you ask for a time zone. One small setting, timezone = auto, gives the city's own time.",
+   "tags": [
+    "python",
+    "api",
+    "codingmistakes",
+    "pythontips",
+    "pythonprojects"
+   ],
+   "lines": [
+    {
+     "scene": "mistake",
+     "line": 0,
+     "crop": [
+      690,
+      290,
+      540,
+      300
+     ],
+     "point": "The API answers in GMT",
+     "hold": 1
+    },
+    {
+     "scene": "mistake",
+     "line": 1,
+     "crop": [
+      [
+       100,
+       265,
+       550,
+       285
+      ],
+      [
+       1260,
+       265,
+       550,
+       285
+      ]
+     ],
+     "point": "India is 5½ hours ahead",
+     "hold": 1
+    },
+    {
+     "scene": "mistake",
+     "line": 2,
+     "crop": [
+      100,
+      590,
+      830,
+      370
+     ],
+     "point": "The fix: timezone = auto",
+     "hold": 2
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Run Python every morning with your laptop off #shorts",
+   "headline": "Run Python while your laptop is off",
+   "text": "One cron line in a GitHub Actions file runs your code every morning. Cron uses UTC, so 1:17 UTC is 6:47 AM in India.",
+   "tags": [
+    "githubactions",
+    "python",
+    "automation",
+    "cron",
+    "pythonprojects"
+   ],
+   "lines": [
+    {
+     "scene": "schedule",
+     "line": 0,
+     "crop": [
+      60,
+      240,
+      900,
+      440
+     ],
+     "point": "One cron line in GitHub Actions",
+     "hold": 0
+    },
+    {
+     "scene": "schedule",
+     "line": 1,
+     "crop": [
+      1105,
+      245,
+      760,
+      330
+     ],
+     "point": "1:17 UTC = 6:47 AM in India"
+    }
+   ]
+  }
+ ]
+}

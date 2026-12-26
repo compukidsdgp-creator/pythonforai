@@ -1,0 +1,177 @@
+{
+ "id": "pfa_excel_dash",
+ "reels": [
+  {
+   "n": 1,
+   "title": "Add one row, and the whole Excel dashboard updates #shorts",
+   "headline": "One new row updates everything",
+   "text": "Add one sale to an Excel table and SUMIFS, the KPI cards and the chart all change by themselves. No macros, only formulas.",
+   "tags": [
+    "excel",
+    "exceltips",
+    "dashboard",
+    "sumifs",
+    "dataanalysis"
+   ],
+   "lines": [
+    {
+     "scene": "hook",
+     "line": 0,
+     "crop": [
+      378,
+      130,
+      1164,
+      820
+     ],
+     "point": "Add one row"
+    },
+    {
+     "scene": "cine",
+     "line": 1,
+     "crop": [
+      478,
+      240,
+      964,
+      600
+     ],
+     "point": "The table grows by itself"
+    },
+    {
+     "scene": "cine",
+     "line": 2,
+     "crop": [
+      478,
+      240,
+      964,
+      600
+     ],
+     "point": "SUMIFS counts the new sale"
+    },
+    {
+     "scene": "cine",
+     "line": 3,
+     "crop": [
+      478,
+      240,
+      964,
+      600
+     ],
+     "point": "KPI cards and XLOOKUP recheck"
+    },
+    {
+     "scene": "cine",
+     "line": 4,
+     "crop": [
+      478,
+      240,
+      964,
+      600
+     ],
+     "point": "The North column goes up"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "SUMIFS gives #VALUE!? Check this first #shorts",
+   "headline": "SUMIFS shows #VALUE! Here is why",
+   "text": "The sum range has 144 rows and the condition range has 139, so Excel refuses. Table column names are always the same size.",
+   "tags": [
+    "excel",
+    "exceltips",
+    "sumifs",
+    "excelformulas",
+    "dataanalysis"
+   ],
+   "lines": [
+    {
+     "scene": "mistake",
+     "line": 0,
+     "crop": [
+      110,
+      285,
+      900,
+      330
+     ],
+     "point": "Two ranges of different sizes",
+     "hold": 1
+    },
+    {
+     "scene": "mistake",
+     "line": 1,
+     "crop": [
+      [
+       110,
+       285,
+       900,
+       330
+      ],
+      [
+       1460,
+       400,
+       260,
+       130
+      ]
+     ],
+     "point": "144 rows and 139 rows: #VALUE!"
+    },
+    {
+     "scene": "mistake",
+     "line": 2,
+     "crop": [
+      [
+       110,
+       640,
+       1120,
+       280
+      ],
+      [
+       1420,
+       765,
+       330,
+       120
+      ]
+     ],
+     "point": "The fix: table column names"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Find the top region with one Excel formula #shorts",
+   "headline": "Find the best region with one formula",
+   "text": "MAX finds the biggest sale, and XLOOKUP returns the region beside it. The card stays right when the data changes.",
+   "tags": [
+    "excel",
+    "xlookup",
+    "exceltips",
+    "excelformulas",
+    "dataanalysis"
+   ],
+   "lines": [
+    {
+     "scene": "kpi",
+     "line": 2,
+     "crop": [
+      1130,
+      360,
+      500,
+      350
+     ],
+     "point": "MAX finds the biggest total"
+    },
+    {
+     "scene": "kpi",
+     "line": 3,
+     "crop": [
+      1130,
+      360,
+      500,
+      350
+     ],
+     "point": "XLOOKUP returns its region: North"
+    }
+   ]
+  }
+ ]
+}

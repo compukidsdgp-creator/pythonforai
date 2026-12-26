@@ -1,0 +1,172 @@
+{
+ "id": "pfa_phone_distraction",
+ "reels": [
+  {
+   "n": 1,
+   "title": "My phone tells me to put it down 📵 Python + YOLO #shorts",
+   "headline": "This phone tells you to put it down",
+   "text": "Pick up the phone while studying, and ten seconds later it gets a message: put me down. A laptop webcam, YOLO and a free Telegram bot do it.",
+   "tags": [
+    "python",
+    "yolo",
+    "telegrambot",
+    "pythonprojects",
+    "studytips"
+   ],
+   "lines": [
+    {
+     "scene": "hook",
+     "line": 0,
+     "crop": [
+      378,
+      130,
+      1164,
+      820
+     ],
+     "point": "You pick up your phone"
+    },
+    {
+     "scene": "demo",
+     "line": 1,
+     "crop": [
+      478,
+      240,
+      964,
+      600
+     ],
+     "point": "The laptop webcam sees it"
+    },
+    {
+     "scene": "demo",
+     "line": 2,
+     "crop": [
+      478,
+      240,
+      964,
+      600
+     ],
+     "point": "YOLO finds the person and the phone"
+    },
+    {
+     "scene": "demo",
+     "line": 3,
+     "crop": [
+      478,
+      240,
+      964,
+      600
+     ],
+     "point": "A timer starts counting"
+    },
+    {
+     "scene": "demo",
+     "line": 4,
+     "crop": [
+      478,
+      240,
+      964,
+      600
+     ],
+     "point": "10 seconds: “Put me down!”"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Why my YOLO timer kept going back to 0 #shorts",
+   "headline": "This bug resets your timer to 0",
+   "text": "The model misses the phone in some frames. If one missed frame resets the timer, the alert may never go out. Two seconds of grace time fixes it.",
+   "tags": [
+    "python",
+    "yolo",
+    "computervision",
+    "codingmistakes",
+    "pythonprojects"
+   ],
+   "lines": [
+    {
+     "scene": "mistake",
+     "line": 0,
+     "crop": [
+      95,
+      270,
+      1100,
+      570
+     ],
+     "point": "YOLO misses some frames"
+    },
+    {
+     "scene": "mistake",
+     "line": 1,
+     "crop": [
+      95,
+      270,
+      1100,
+      570
+     ],
+     "point": "Back to 0, so no message"
+    },
+    {
+     "scene": "mistake",
+     "line": 2,
+     "crop": [
+      110,
+      270,
+      1300,
+      570
+     ],
+     "point": "The fix: 2 seconds of grace time"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "YOLO nano, small or medium? We tested all three #shorts",
+   "headline": "Which YOLO model should you use?",
+   "text": "We ran three YOLO26 models on 76 photos with a person and a phone. Nano found the phone in 61%, small in 79% and medium in 83%.",
+   "tags": [
+    "yolo",
+    "python",
+    "computervision",
+    "machinelearning",
+    "objectdetection"
+   ],
+   "lines": [
+    {
+     "scene": "model",
+     "line": 0,
+     "crop": [
+      90,
+      285,
+      590,
+      375
+     ],
+     "point": "76 test photos",
+     "hold": 0
+    },
+    {
+     "scene": "model",
+     "line": 1,
+     "crop": [
+      690,
+      280,
+      980,
+      710
+     ],
+     "point": "Nano 61%, small 79%"
+    },
+    {
+     "scene": "model",
+     "line": 2,
+     "crop": [
+      690,
+      280,
+      980,
+      710
+     ],
+     "point": "Our pick: small (yolo26s)"
+    }
+   ]
+  }
+ ]
+}

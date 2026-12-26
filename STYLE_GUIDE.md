@@ -70,3 +70,10 @@ Every new long video copies its structure, look, motion and sound. A change to t
 5. Preview stills: `python3 render.py <id> --preview t1,t2,...` and look at every scene.
 6. Render: `python3 render.py <id> --out <file>.mp4` (about 8 min of rendering for an 8-minute video).
 7. Owner reviews → approve or ask for changes.
+
+## Reels (3 per long video)
+- Write `studio/reels/<id>.json` with every new video: the result, the mistake, the trick. Whole spoken lines only, 10 to 58 seconds.
+- English headline and one short English point per line. Crop close, so the text reads on a phone. Use `hold` where a line would open on an empty slide.
+- `render.yml` cuts them by itself after the long video. The owner approves both in the admin. A new cut or render needs a new approval.
+- For playlists 18 and 19, set `seo.cost` in the spec (`free`, `paid`, `paid_or_api`, `api_limits`). Without it nothing is posted.
+- The written guide in `blog/posts/` must exist before the video can be posted, because the description links to it.

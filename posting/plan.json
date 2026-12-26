@@ -7,9 +7,10 @@
   "reel_offsets_days": [
     1,
     2,
-    4
+    3
   ],
   "facebook_full_video_offset_days": 7,
+  "posting": {"youtube_audit_passed": false, "times": {"long": "18:00", "reel": "19:00"}},
   "longs": [
     {"id": "pfa_person_alert", "title": "Person Detection Alert on Telegram", "playlist": "12 Phone camera vision", "finished": "2026-12-25"},
     {"id": "pfa_excel_dash", "title": "Excel Sales Dashboard from Raw Data", "playlist": "1 Advanced Excel", "finished": "2026-12-25"},
