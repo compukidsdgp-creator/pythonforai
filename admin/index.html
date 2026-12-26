@@ -103,7 +103,7 @@ const link=(u,t)=>/^https:\/\//.test(u||'')?`<a href="${esc(u)}" target="_blank"
 const num=v=>v==null?'–':Number(v).toLocaleString('en-IN');
 const day=s=>s?new Date(s.slice(0,10)+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'';
 const NAMES={youtube:'YouTube',instagram:'Instagram',facebook:'Facebook',pinterest:'Pinterest',blog:'Blog'};
-const TABS={overview:'Overview',tracker:'Posting tracker',analytics:'Analytics',health:'Repo health',topics:'Topic pool'};
+const TABS={overview:'Overview',tracker:'Posting tracker',analytics:'Analytics',promote:'Promote',indexing:'Google indexing',ads:'Ads',health:'Repo health',topics:'Topic pool'};
 let D,tab='overview',F={q:'',stage:'',pl:''};
 
 async function unlock(pw){
@@ -209,7 +209,76 @@ function topics(){
   return `<h1>Topic pool</h1><p class="sub">${rows.length} of ${D.topics.length} project ideas ready to pick from.</p><div class="filters"><input id="q" type="search" placeholder="Search topics" aria-label="Search topics" value="${esc(F.q)}"><select id="pl" aria-label="Playlist"><option value="">All playlists</option>${pls.map(p=>`<option${p===F.pl?' selected':''}>${esc(p)}</option>`).join('')}</select></div>
   ${rows.length?`<div class="scroll"><table><thead><tr><th>Project</th><th>New skill</th><th>Playlist</th></tr></thead><tbody>${rows.map(t=>`<tr><td>${esc(t.title)}<small>${esc(t.what)}</small></td><td>${esc(t.learn)}</td><td>${esc(t.playlist)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No matching topics.</p>'}`;
 }
-const VIEW={overview,tracker,analytics,health,topics};
+// ── Promote, Google indexing, Ads ──
+const today=()=>new Date(Date.now()+198e5).toISOString().slice(0,10);
+let PR={mail:'',who:'',open:''};
+const kept=(()=>{try{return JSON.parse(localStorage.getItem('pfa-saved')||'{}')}catch(e){return {}}})();   // shows a click at once, until the refreshed data has it
+function merged(kind,base){const o={...base};for(const [k,v] of Object.entries(kept))if(k.startsWith(kind+'|')){const key=k.slice(kind.length+1);if(v.at<D.built)continue;v.s==='undo'?delete o[key]:o[key]={s:v.s,d:v.d}}return o}
+async function dispatch(file,inputs){
+  if(window.PREVIEW){say('Preview only: nothing was saved.');return true}
+  if(!D.approve_key){say('Add the one-time key first: a GitHub secret named ADMIN_GH_TOKEN. Then refresh the admin.');return false}
+  try{const r=await fetch(`https://api.github.com/repos/${D.repo}/actions/workflows/${file}/dispatches`,{method:'POST',headers:{Authorization:'Bearer '+D.approve_key,Accept:'application/vnd.github+json'},body:JSON.stringify({ref:'main',inputs})});
+    if(!r.ok) throw Error(r.status);return true}
+  catch(e){say(/^40[13]$/.test(e.message)?'GitHub refused the key. It may have expired; make a new one.':'Not saved. Check your connection and try again.');return false}
+}
+async function keep(kind,key,value){
+  const k=kind+'|'+key,old=kept[k];kept[k]={s:value,d:today(),at:new Date(Date.now()+198e5).toISOString().slice(0,16)+'+05:30'};draw();
+  if(!await dispatch('admin-save.yml',{kind,key,value})){old?kept[k]=old:delete kept[k];draw();return}
+  try{localStorage.setItem('pfa-saved',JSON.stringify(kept))}catch(e){}
+}
+function mails(){const P=D.promote,t=P.emails.find(m=>m.id==='guide');return [...P.emails.filter(m=>m.id!=='guide').map(m=>({...m,live:true})),...P.guides.map(g=>({id:'guide-'+g.id,name:g.name,live:g.live,subject:t.subject.replace('{name}',g.name),body:t.body.replace('{title}',g.title).replace('{link}',g.url).replace('{card}',g.card)}))]}
+const fill=(m,p)=>({subject:m.subject,body:m.body.replace('{to}',p.to).replace('{hook}',p.hook)});
+const TYPE={college:'College',ngo:'NGO',community:'Community'};
+function promote(){
+  const P=D.promote,S=merged('promote',P.status),M=mails(),m=M.find(x=>x.id===PR.mail)||M.find(x=>x.live)||M[0],DAY=10;PR.mail=m.id;
+  const stop=new Set(Object.entries(S).filter(([k,v])=>v.s==='stop').map(([k])=>k.split('/')[0])),done=Object.values(S).filter(v=>v.d===today()&&v.s==='sent').length;
+  const last={};for(const [k,v] of Object.entries(S)){const r=k.split('/')[0];if(!last[r]||v.d>last[r])last[r]=v.d}
+  const rows=P.people.filter(p=>!PR.who||p.type===PR.who),sent=P.people.filter(p=>S[p.id+'/'+m.id]).length;
+  let h=`<h1>Promote</h1><p class="sub">Email your free guides to colleges, NGOs and Python groups. Gmail opens with the message ready. You read it and press Send.</p>`+stats([['Sent today',`${done} of ${DAY}`],['Sent, this email',`${sent} of ${P.people.length}`],['Replies',Object.values(S).filter(v=>v.s==='replied').length],['Guides live',`${P.guides.filter(g=>g.live).length} of ${P.guides.length}`]]);
+  h+=`<h2>1. Choose the email</h2><div class="filters"><select id="pmail" aria-label="Email">${M.map(x=>`<option value="${esc(x.id)}"${x.id===m.id?' selected':''}>${esc(x.name)}${x.live?'':' (opens when the guide is live)'}</option>`).join('')}</select><select id="pwho" aria-label="Type of recipient"><option value="">Everyone</option>${Object.entries(TYPE).map(([k,t])=>`<option value="${k}"${PR.who===k?' selected':''}>${t}</option>`).join('')}</select></div>`;
+  const ex=fill(m,rows[0]||P.people[0]);h+=`<details class="pf"><summary>Read this email</summary><p><b>${esc(ex.subject)}</b></p><p style="white-space:pre-wrap;margin:0">${esc(ex.body)}</p></details>`;
+  if(!m.live)h+=`<p class="empty">This guide isn’t on the website yet. It goes live after its video is public, and the Gmail buttons open then.</p>`;
+  h+=`<h2>2. Send, up to ${DAY} a day</h2><div class="scroll"><table><thead><tr><th>Recipient</th><th>Email</th><th>Action</th></tr></thead><tbody>${rows.map(p=>{const k=p.id+'/'+m.id,s=S[k],e=fill(m,p),g='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to='+encodeURIComponent(p.email)+'&su='+encodeURIComponent(e.subject)+'&body='+encodeURIComponent(e.body);
+    const gap=last[p.id]&&!s?14-Math.round((new Date(today())-new Date(last[p.id]))/864e5):0;let a;
+    if(stop.has(p.id)&&(!s||s.s!=='stop'))a='<span class="wait">Asked not to be emailed</span>';
+    else if(s)a=`<span class="act"><span class="${s.s==='stop'?'wait':'green'}" style="font-weight:700">${{sent:'✓ Sent',replied:'✓ Replied',stop:'Don’t email'}[s.s]} ${day(s.d)}</span>${s.s==='sent'?`<button class="quiet" data-mk="promote" data-key="${k}" data-v="replied">Replied</button><button class="quiet" data-mk="promote" data-key="${k}" data-v="stop">Don’t email again</button>`:''}<button class="quiet" data-mk="promote" data-key="${k}" data-v="undo">Undo</button></span>`;
+    else if(!m.live)a='<span class="wait">Waiting for the guide</span>';
+    else if(gap>0)a=`<span class="wait">Emailed recently. Next in ${gap} day(s)</span>`;
+    else if(done>=DAY)a='<span class="wait">Today’s limit reached</span>';
+    else a=`<span class="act"><a href="${esc(g)}" target="_blank" rel="noopener">Open in Gmail</a><button data-mk="promote" data-key="${k}" data-v="sent">I sent it</button></span>`;
+    return `<tr><td>${esc(p.org)}<small>${TYPE[p.type]}, ${esc(p.place)}</small></td><td>${esc(p.email)}<small>${link(p.source,'Where it is published')}</small></td><td class="c">${a}</td></tr>`}).join('')}</tbody></table></div>`;
+  const G=P.guides.filter(g=>g.live);
+  h+=`<h2>Share a live guide</h2>${G.length?`<ul class="list">${G.map(g=>`<li><span>${link(g.url,g.name)}</span><span class="act"><a href="https://wa.me/?text=${encodeURIComponent(g.title+' '+g.url)}" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(g.url)}" target="_blank" rel="noopener">LinkedIn</a></span></li>`).join('')}</ul>`:'<p class="empty">Appears when the first guide is live.</p>'}
+  <h2>Places that accept links</h2><ul class="list">${P.places.map(p=>`<li><span>${link(p.url,p.name)}: ${esc(p.what)}</span></li>`).join('')}</ul>`;
+  return h;
+}
+function indexing(){
+  const X=D.indexing,A=merged('indexing',X.asked),on=X.google==='ok',ok=X.urls.filter(u=>X.pages[u]&&X.pages[u].ok).length;
+  const todo=X.urls.filter(u=>!(X.pages[u]&&X.pages[u].ok)&&!A[u]).slice(0,10),sc=X.property?'https://search.google.com/search-console?resource_id='+encodeURIComponent(X.property):'https://search.google.com/search-console',nm=u=>u.replace('https://pythonforai.in','')||'/';
+  let h=`<h1>Google indexing</h1><p class="sub">New pages join this list by themselves. The sitemap and other search engines are updated automatically. Google only lets a person press “Request indexing”, so those pages are listed for you.</p>`+stats([['Pages on the website',X.urls.length],['In Google’s index',on?`${ok} of ${X.urls.length}`:'–'],['Told to Bing and others',X.urls.filter(u=>X.pinged[u]).length],['Last Google check',X.checked?day(X.checked):'–']]);
+  if(X.note)h+=`<p class="empty"><span class="tag ${X.google==='error'?'red':'you'}">${X.google==='off'?'To connect':'Check'}</span> ${esc(X.note)}</p>`;
+  h+=`<h2>To request now</h2><p class="sub">Press “Copy and open”. Paste the address in the bar at the top of Search Console, press Enter, then “Request indexing”. Google allows only a small number each day.</p>${todo.length?`<ul class="list">${todo.map(u=>`<li><span>${esc(nm(u))}</span><span class="act"><button class="quiet" data-copy="${esc(u)}" data-open="${esc(sc)}">Copy and open</button><button data-mk="indexing" data-key="${esc(u)}" data-v="requested">Requested</button></span></li>`).join('')}</ul>`:'<p class="empty">Nothing to request.</p>'}`;
+  h+=`<h2>All pages</h2><div class="scroll"><table><thead><tr><th>Page</th><th>Google</th><th>Google’s last visit</th><th>Requested</th></tr></thead><tbody>${X.urls.map(u=>{const p=X.pages[u],a=A[u];return `<tr><td>${link(u,nm(u))}</td><td>${p?`<span class="${p.ok?'green':'amber'}">${p.ok?'✓ Indexed':esc(p.state||'Not indexed')}</span>`:'<span class="wait">Not checked yet</span>'}</td><td class="c">${p&&p.crawled?day(p.crawled):'–'}</td><td class="c">${a?`<span class="act">${day(a.d)}<button class="quiet" data-mk="indexing" data-key="${esc(u)}" data-v="undo">Undo</button></span>`:'–'}</td></tr>`}).join('')}</tbody></table></div>`;
+  return h;
+}
+let adsSent='';
+function ads(){
+  const a=D.ads,pv=u=>`<li><span>${link('https://pythonforai.in/'+u+(u.includes('?')?'&':'?')+'ads-preview=1',u==='index.html'?'Home page':u==='blog.html'?'Blog list':'Blog post')}</span></li>`;
+  return `<h1>Ads</h1><p class="sub">Google AdSense only. Save your publisher ID when you apply. Ads then appear by themselves once Google approves the website.</p>${stats([['Ads',a.on?'On':'Off'],['Publisher ID',a.client||'Not added'],['Ad unit',a.unit||'Automatic']])}
+  <h2>Settings</h2><form id="adf" class="pf"><label for="adc" style="font-weight:600">AdSense publisher ID</label><div class="filters" style="margin-top:6px"><input id="adc" value="${esc(a.client)}" placeholder="pub-1234567890123456" autocomplete="off" style="width:260px"></div>
+  <label for="adu" style="font-weight:600">Display ad unit ID (optional)</label><p class="sub" style="margin:2px 0 6px">With it, ads use the fixed places below. Without it, turn on Auto ads for this website in AdSense, and Google chooses the places.</p><div class="filters"><input id="adu" value="${esc(a.unit)}" placeholder="1234567890" inputmode="numeric" autocomplete="off" style="width:260px"></div>
+  <span class="act">${adsSent?`<span class="green" style="font-weight:700">${esc(adsSent)}</span>`:`<button type="button" data-ads="yes">${a.on?'Save changes':'Switch ads on'}</button>${a.on?'<button type="button" class="quiet" data-ads="no">Pause all ads</button>':''}`}</span></form>
+  <h2>See the ad places</h2><p class="sub">These links show marked boxes only to you. Visitors never see empty boxes. Blog posts have the most places. The privacy, terms and demo booking pages have none.</p><ul class="list">${['post.html?slug=python-basics-durgapur','blog.html','index.html'].map(pv).join('')}</ul>`;
+}
+async function saveAds(on){
+  const c=$('#adc').value.trim().replace(/^ca-/,''),u=$('#adu').value.trim();
+  if(on==='yes'&&!/^pub-\d{16}$/.test(c)){say('The publisher ID is pub- followed by 16 digits. AdSense shows it under Account.');return}
+  if(u&&!/^\d{10}$/.test(u)){say('The ad unit ID is 10 digits. Leave it empty if you don’t have one yet.');return}
+  adsSent='Saving…';draw();
+  if(await dispatch('site-ads.yml',{on,client:c||D.ads.client,unit:u})){adsSent='Sent. The website updates in a few minutes, and Telegram confirms it.'}else adsSent='';
+  draw();
+}
+const VIEW={overview,tracker,analytics,promote,indexing,ads,health,topics};
 function draw(){
   $('#nav').innerHTML=Object.entries(TABS).map(([k,t])=>`<button role="tab" aria-selected="${k===tab}" data-go="${k}">${t}</button>`).join('');
   $('#main').innerHTML=VIEW[tab]();
@@ -219,8 +288,10 @@ function start(d){
   $('#when').innerHTML=`Updated ${new Date(D.built).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})} · ${link(`https://github.com/${D.repo}/actions/workflows/admin.yml`,'Refresh on GitHub')}`;
   const h=location.hash.slice(1); if(VIEW[h]) tab=h; draw();
 }
-document.addEventListener('click',e=>{const a=e.target.closest('[data-do]');if(a){decide(a.dataset.id,a.dataset.do);return}const b=e.target.closest('[data-go]');if(b){tab=b.dataset.go;F={q:'',stage:'',pl:''};try{history.replaceState(null,'','#'+tab)}catch(e){}draw();scrollTo(0,0)}});
-document.addEventListener('input',e=>{const i=e.target;if(['q','stage','pl'].includes(i.id)){F[i.id]=i.value;const p=i.selectionStart;draw();const n=$('#'+i.id);n.focus();if(i.id==='q')n.setSelectionRange(p,p)}});
+document.addEventListener('click',async e=>{const k=e.target.closest('[data-mk]');if(k){keep(k.dataset.mk,k.dataset.key,k.dataset.v);return}const w=e.target.closest('[data-ads]');if(w){saveAds(w.dataset.ads);return}
+  const cp=e.target.closest('[data-copy]');if(cp){try{await navigator.clipboard.writeText(cp.dataset.copy);say('Copied: '+cp.dataset.copy)}catch(x){say('Copy this address: '+cp.dataset.copy)}window.open(cp.dataset.open,'_blank','noopener');return}
+  const a=e.target.closest('[data-do]');if(a){decide(a.dataset.id,a.dataset.do);return}const b=e.target.closest('[data-go]');if(b){tab=b.dataset.go;F={q:'',stage:'',pl:''};try{history.replaceState(null,'','#'+tab)}catch(e){}draw();scrollTo(0,0)}});
+document.addEventListener('input',e=>{const i=e.target;if(i.id==='pmail'||i.id==='pwho'){PR[i.id==='pmail'?'mail':'who']=i.value;draw();$('#'+i.id).focus();return}if(['q','stage','pl'].includes(i.id)){F[i.id]=i.value;const p=i.selectionStart;draw();const n=$('#'+i.id);n.focus();if(i.id==='q')n.setSelectionRange(p,p)}});
 document.addEventListener('pointerover',e=>{const r=e.target.closest?.('[data-tip]');document.querySelectorAll('.tip').forEach(t=>t.hidden=true);if(r){const c=r.closest('.chart'),t=c.querySelector('.tip'),s=c.querySelector('svg');t.textContent=r.dataset.tip;t.style.left=Math.min(90,Math.max(12,r.dataset.x))+'%';t.style.top=s.offsetTop+s.getBoundingClientRect().height*r.dataset.y/100+'px';t.hidden=false}});
 $('#login form').addEventListener('submit',async e=>{e.preventDefault();$('#err').textContent='';const b=$('#login button');b.disabled=true;try{start(await unlock($('#pw').value.trim()))}catch(x){$('#err').textContent=x.message==='nodata'?'The admin data has not been built yet.':x.name==='OperationError'?'That password is not right. Try again.':'Could not load the admin data. Check your connection and try again.'}b.disabled=false});
 window.PREVIEW?start(window.PREVIEW):$('#login').hidden=false;

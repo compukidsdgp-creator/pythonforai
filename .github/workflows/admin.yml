@@ -10,7 +10,7 @@ on:
     - cron: "41 1,7,13,19 * * *"
   push:
     branches: [main]
-    paths: ["admin/**", "posting/**", "tools/admin/**", "tools/drive/**", ".github/workflows/admin.yml"]
+    paths: ["admin/**", "posting/**", "promote/**", "seo/**", "blog/posts/**", "website/sitemap.xml", "tools/admin/**", "tools/drive/**", ".github/workflows/admin.yml"]
 permissions:
   contents: write
   actions: read
@@ -57,6 +57,7 @@ jobs:
           DRIVE_CLIENT_SECRET: ${{ secrets.DRIVE_CLIENT_SECRET }}
           DRIVE_REFRESH_TOKEN: ${{ secrets.DRIVE_REFRESH_TOKEN }}
           ADMIN_GH_TOKEN: ${{ secrets.ADMIN_GH_TOKEN }}
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
         run: python3 tools/admin/build_admin.py --out /tmp/data --previous /tmp/previous.json ${{ inputs.send_password && '--send-password' || '' }}
       - name: Keep the encrypted data on its own one-commit branch
         run: |

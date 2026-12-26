@@ -89,4 +89,4 @@ $('#go').onclick=()=>{const b=$('#go'),o=$('#res');b.disabled=true;let tm;const 
 $('#src').onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();$('#go').click()}};
 $('#wa').href='https://wa.me/?text='+encodeURIComponent({{SHAREJS}}+PAGE);$('#li').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(PAGE);$('#cl').onclick=e=>copy(e.target,PAGE);
 const mode=()=>{$('#th').textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'};mode();$('#th').onclick=()=>{const d=document.documentElement.dataset;d.theme=d.theme==='dark'?'light':'dark';try{localStorage.setItem('dm',d.theme)}catch(e){}mode()};
-</script></body></html>
+</script>{{ADS}}</body></html>

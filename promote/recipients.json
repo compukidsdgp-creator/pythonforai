@@ -1,0 +1,167 @@
+[
+ {
+  "id": "r001",
+  "org": "Kalyani Government Engineering College, CSE department",
+  "type": "college",
+  "place": "Kalyani, West Bengal",
+  "email": "hod.cse@kgec.edu.in",
+  "source": "https://www.kgec.ac.in/departments/cse",
+  "to": "Sir / Madam",
+  "hook": "Your department page says it has taught computer science since 1995.",
+  "added": "2026-12-26"
+ },
+ {
+  "id": "r002",
+  "org": "College of Engineering Trivandrum, CSE department",
+  "type": "college",
+  "place": "Thiruvananthapuram, Kerala",
+  "email": "hod.cs@cet.ac.in",
+  "source": "https://cse.cet.ac.in/contact/",
+  "to": "Sir / Madam",
+  "hook": "I am writing to you as the head of a computer science department whose students build projects every year.",
+  "added": "2026-12-26"
+ },
+ {
+  "id": "r003",
+  "org": "Mar Athanasius College of Engineering, CSE department",
+  "type": "college",
+  "place": "Kothamangalam, Kerala",
+  "email": "hodcs@mace.ac.in",
+  "source": "https://mace.ac.in/department/computer-science-engineering/contact/",
+  "to": "Sir / Madam",
+  "hook": "I am writing to you as the head of a computer science department whose students build projects every year.",
+  "added": "2026-12-26"
+ },
+ {
+  "id": "r004",
+  "org": "Loyola College, Computer Science department",
+  "type": "college",
+  "place": "Chennai, Tamil Nadu",
+  "email": "hodcompsci@loyolacollege.edu",
+  "source": "https://www.loyolacollege.edu/computerscience/home",
+  "to": "Sir / Madam",
+  "hook": "I saw that your department runs both Computer Science and BCA programmes.",
+  "added": "2026-12-26"
+ },
+ {
+  "id": "r005",
+  "org": "TKR Engineering College, CSE department",
+  "type": "college",
+  "place": "Hyderabad, Telangana",
+  "email": "hodcse@tkrec.ac.in",
+  "source": "https://tkrec.ac.in/department-cse/",
+  "to": "Sir / Madam",
+  "hook": "I am writing to you as the head of a computer science department whose students build projects every year.",
+  "added": "2026-12-26"
+ },
+ {
+  "id": "r006",
+  "org": "Bareilly College, BCA department",
+  "type": "college",
+  "place": "Bareilly, Uttar Pradesh",
+  "email": "bcabareillycollege@gmail.com",
+  "source": "https://www.bcbcs.ac.in/about.html",
+  "to": "Sir / Madam",
+  "hook": "Your page says you teach through live projects and coding practice, and names Python as a key skill.",
+  "added": "2026-12-26"
+ },
+ {
+  "id": "r007",
+  "org": "Prashik College of BCA and BCS",
+  "type": "college",
+  "place": "Chhatrapati Sambhajinagar, Maharashtra",
+  "email": "prashikcollegebcabcs@gmail.com",
+  "source": "https://www.prashikcollege.in/",
+  "to": "Sir / Madam",
+  "hook": "I saw that your website already shares free Python books and links with your students.",
+  "added": "2026-12-26"
+ },
+ {
+  "id": "r008",
+  "org": "Coding Club, KDK College of Engineering",
+  "type": "community",
+  "place": "Nagpur, Maharashtra",
+  "email": "codingclub_cse@kdkce.edu.in",
+  "source": "https://www.codingclubkdkce.in/",
+  "to": "Club team",
+  "hook": "I liked how your club puts building and shipping projects first.",
+  "added": "2026-12-26"
+ },
+ {
+  "id": "r009",
+  "org": "Kanyapur Polytechnic",
+  "type": "college",
+  "place": "Asansol, West Bengal",
+  "email": "principal_kanyapurpolytechnic@rediffmail.com",
+  "source": "https://polytechnic.wbtetsd.gov.in/kanyapurpoly",
+  "to": "Sir / Madam",
+  "hook": "I saw that your college offers a diploma in Computer Science and Technology.",
+  "added": "2026-12-26"
+ },
+ {
+  "id": "r010",
+  "org": "Uluberia Government Polytechnic",
+  "type": "college",
+  "place": "Uluberia, West Bengal",
+  "email": "uluberiagovpoly@gmail.com",
+  "source": "https://polytechnic.wbtetsd.gov.in/uluberia-government-polytechnic",
+  "to": "Sir / Madam",
+  "hook": "I saw that your college offers a diploma in Computer Science and Technology and has a large computer laboratory.",
+  "added": "2026-12-26"
+ },
+ {
+  "id": "r011",
+  "org": "Central Calcutta Polytechnic",
+  "type": "college",
+  "place": "Kolkata, West Bengal",
+  "email": "ccpkol14@gmail.com",
+  "source": "https://polytechnic.wbtetsd.gov.in/centralcalpoly",
+  "to": "Sir / Madam",
+  "hook": "I saw that your college offers a diploma in Computer Science and Technology.",
+  "added": "2026-12-26"
+ },
+ {
+  "id": "r012",
+  "org": "Canning Government Polytechnic",
+  "type": "college",
+  "place": "Canning, West Bengal",
+  "email": "canninggovpoly@gmail.com",
+  "source": "https://polytechnic.wbtetsd.gov.in/polytechnic/college/download_file/aa169b49b583a2b5af89203c2b78c67c",
+  "to": "Sir / Madam",
+  "hook": "I am writing because your polytechnic teaches science and technology students who may enjoy small, practical projects.",
+  "added": "2026-12-26"
+ },
+ {
+  "id": "r013",
+  "org": "SHUDDHI NGO, Coding and AI classes",
+  "type": "ngo",
+  "place": "New Delhi",
+  "email": "info@shuddhi.org",
+  "source": "https://shuddhi.org/school/coding",
+  "to": "Sir / Madam",
+  "hook": "I saw your free live coding and AI classes, taught by volunteers in small groups.",
+  "added": "2026-12-26"
+ },
+ {
+  "id": "r014",
+  "org": "Vigyanjyoti",
+  "type": "ngo",
+  "place": "Delhi",
+  "email": "info@vigyanjyoti.org",
+  "source": "https://vigyanjyoti.org/",
+  "to": "Sir / Madam",
+  "hook": "I saw that you give free or affordable computer education to young people.",
+  "added": "2026-12-26"
+ },
+ {
+  "id": "r015",
+  "org": "PythonPune user group",
+  "type": "community",
+  "place": "Pune, Maharashtra",
+  "email": "punepython@gmail.com",
+  "source": "https://github.com/pythonpune",
+  "to": "Organisers",
+  "hook": "I am writing because your group helps Python learners in Pune meet and share what they build.",
+  "added": "2026-12-26"
+ }
+]

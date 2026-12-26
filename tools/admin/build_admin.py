@@ -22,7 +22,7 @@ LONG_PLATFORMS = ["youtube", "blog", "facebook", "pinterest"]
 REEL_PLATFORMS = ["youtube", "instagram", "facebook", "pinterest"]
 SECRETS = ["YT_CLIENT_ID", "YT_CLIENT_SECRET", "META_PAGE_TOKEN", "PINTEREST_APP_ID", "PINTEREST_APP_SECRET",
            "PINTEREST_REFRESH_TOKEN", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "HF_TOKEN", "LONGVID_VOICE_KEY",
-           "DRIVE_CLIENT_ID", "DRIVE_CLIENT_SECRET", "DRIVE_REFRESH_TOKEN", "ADMIN_GH_TOKEN"]
+           "DRIVE_CLIENT_ID", "DRIVE_CLIENT_SECRET", "DRIVE_REFRESH_TOKEN", "ADMIN_GH_TOKEN", "GSC_SERVICE_ACCOUNT_JSON"]
 
 
 class ApiError(Exception):
@@ -355,6 +355,23 @@ def website():
         return ["Website pythonforai.in", "could not be reached from GitHub", "amber"]
 
 
+# ── Promote, indexing and ads ────────────────────────────────────────────────
+def growth(root=ROOT):
+    rd = lambda p, d: json.loads((root / p).read_text(encoding="utf-8")) if (root / p).exists() else d
+    web = root / "website"
+    guides = [{"id": f.parent.name, **{k: g[k] for k in ("name", "title", "card")}, "url": f"https://pythonforai.in/blog/{f.parent.name}.html",
+               "live": (web / f"blog/{f.parent.name}.html").exists()} for f in sorted((root / "blog/posts").glob("*/post.json"))
+              for g in [json.loads(f.read_text(encoding="utf-8"))]]
+    urls = re.findall(r"<loc>([^<]+)</loc>", (web / "sitemap.xml").read_text(encoding="utf-8"))
+    st = rd("seo/index_status.json", {"google": "off", "note": "Waiting for the first run.", "pages": {}})
+    ads = json.loads(re.search(r"/\*ADS\*/(.*?)/\*/ADS\*/", (web / "assets/js/ads.js").read_text(encoding="utf-8"), re.S).group(1))
+    return {"promote": {"guides": guides, "people": rd("promote/recipients.json", []), "emails": rd("promote/emails.json", []),
+                        "places": rd("promote/places.json", []), "status": rd("promote/status.json", {})},
+            "indexing": {"urls": urls, "google": st["google"], "note": st.get("note", ""), "property": st.get("property"), "checked": st.get("checked"),
+                         "pages": st.get("pages", {}), "asked": rd("seo/requests.json", {}), "pinged": rd("seo/indexnow.json", {})},
+            "ads": ads}
+
+
 # ── Put together ─────────────────────────────────────────────────────────────
 def drive_links():
     """{video id: private Drive link}. An empty answer only hides the View buttons."""
@@ -415,6 +432,7 @@ def build(previous=None):
          "analytics": {"youtube": yt, "instagram": ig, "facebook": fb, "pinterest": guard(pinterest)},
          "health": guard(health),
          "topics": json.loads((ROOT / "plan/project_pool_additions.json").read_text(encoding="utf-8"))["new_topics"]}
+    d.update(growth())
     links, d["drive_note"] = drive_links()
     for v in d["tracker"]["longs"]:
         v["video"] = links.get(v["id"])

@@ -1,0 +1,56 @@
+name: "Website: ads"
+run-name: "Ads: ${{ inputs.on }}"
+on:
+  workflow_dispatch:
+    inputs:
+      on: {description: "Show ads", type: choice, options: ["yes", "no"], required: true}
+      client: {description: "AdSense publisher ID, like pub-1234567890123456"}
+      unit: {description: "Display ad unit ID (optional, 10 digits)"}
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: site
+jobs:
+  ads:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - name: Save the settings
+        env:
+          ADS_ON: ${{ inputs.on }}
+          ADS_CLIENT: ${{ inputs.client }}
+          ADS_UNIT: ${{ inputs.unit }}
+        run: python3 tools/site/ads.py
+      - name: Back up, publish and check
+        env:
+          SITE_FTP_HOST: ${{ secrets.SITE_FTP_HOST }}
+          SITE_FTP_USER: ${{ secrets.SITE_FTP_USER }}
+          SITE_FTP_PASSWORD: ${{ secrets.SITE_FTP_PASSWORD }}
+          DRIVE_FOLDER: Python for AI website backups
+          DRIVE_CLIENT_ID: ${{ secrets.DRIVE_CLIENT_ID }}
+          DRIVE_CLIENT_SECRET: ${{ secrets.DRIVE_CLIENT_SECRET }}
+          DRIVE_REFRESH_TOKEN: ${{ secrets.DRIVE_REFRESH_TOKEN }}
+        run: |
+          python3 tools/site/publish.py check
+          python3 tools/site/site.py backup "$RUNNER_TEMP/site.zip"
+          python3 tools/drive/drive.py upload "$RUNNER_TEMP/site.zip" "pythonforai.in before publishing $(TZ=Asia/Kolkata date '+%F %H.%M').zip"
+          python3 tools/site/publish.py publish
+      - name: Remember what is live
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add website
+          git diff --cached --quiet || { git commit -q -m "Website: ad settings"; git pull -q --rebase origin main; git push -q origin HEAD:main; }
+          gh workflow run admin.yml --ref main
+      - name: Tell the owner
+        if: always()
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TEXT: ${{ job.status != 'success' && 'Python for AI website, ad settings NOT saved. The site was left or put back as it was.' || format('Python for AI website, ad settings saved. Ads on = {0}', inputs.on) }}
+        run: curl -s -o /dev/null "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" --data-urlencode "chat_id=${CHAT_ID}" --data-urlencode "text=${TEXT}" || true

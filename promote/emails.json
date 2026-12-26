@@ -1,0 +1,14 @@
+[
+ {
+  "id": "guide",
+  "name": "New project guide",
+  "subject": "Free project guide for your students: {name}",
+  "body": "Dear {to},\n\n{hook}\n\nI have been a teacher for 20 years, and I make free Python and AI learning material for students across India. My newest guide may suit your students: {title}.\n\n{link}\n\n{card} The page has the full video, every line of code explained, and a small part that runs in the browser. It is free and needs no sign-up.\n\nIf you find this useful, please share it with your students. If you would rather not hear from me again, just reply \"no\" and I will not write.\n\nThank you for your time.\n\nWarm regards,\nBiswarup Mukherjee\nPython for AI\nhttps://pythonforai.in"
+ },
+ {
+  "id": "tools",
+  "name": "Free Python tools",
+  "subject": "Free Python tools for your students, no sign-up",
+  "body": "Dear {to},\n\n{hook}\n\nI have been a teacher for 20 years, and I make free Python and AI learning material for students across India. These three pages may help your students between classes:\n\nPython cheat sheet: https://pythonforai.in/cheatsheet.html\nCode sandbox that runs Python in the browser: https://pythonforai.in/sandbox.html\nLearning roadmap from Python to AI: https://pythonforai.in/roadmap.html\n\nThey are free and need no sign-up.\n\nIf you find this useful, please share it with your students. If you would rather not hear from me again, just reply \"no\" and I will not write.\n\nThank you for your time.\n\nWarm regards,\nBiswarup Mukherjee\nPython for AI\nhttps://pythonforai.in"
+ }
+]

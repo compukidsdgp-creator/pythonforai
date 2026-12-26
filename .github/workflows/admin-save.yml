@@ -1,0 +1,42 @@
+name: "Admin: save"
+run-name: "Admin: ${{ inputs.kind }} ${{ inputs.value }}"
+on:
+  workflow_dispatch:
+    inputs:
+      kind: {description: "What to save", type: choice, options: [promote, indexing], required: true}
+      key: {description: "Recipient/email, or page address", required: true}
+      value: {description: "sent, replied, stop, requested or undo", required: true}
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: save-${{ inputs.kind }}-${{ inputs.key }}
+  cancel-in-progress: false
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - name: Save
+        env:
+          KIND: ${{ inputs.kind }}
+          KEY: ${{ inputs.key }}
+          VALUE: ${{ inputs.value }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          saved=""
+          for try in 1 2 3 4 5 6 7 8; do      # another click may save first: start again from the newest files
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 tools/admin/save.py
+            git add promote seo
+            git diff --cached --quiet && { echo "Already saved."; exit 0; }
+            git commit -q -m "Admin: $KIND $VALUE"
+            if git push -q origin HEAD:main; then saved=1; break; fi
+            sleep $((RANDOM % 4 + try))
+          done
+          [ -n "$saved" ] || { echo "::error::Could not save"; exit 1; }
+          gh workflow run admin.yml --ref main

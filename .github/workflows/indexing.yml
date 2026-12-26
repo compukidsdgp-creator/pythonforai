@@ -1,0 +1,37 @@
+name: "Website: search engine indexing"
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 5 * * *"      # 10:53 AM in India
+  workflow_run:
+    workflows: ["Website: publish", "Website: channel posts and projects"]
+    types: [completed]
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: indexing
+jobs:
+  index:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: pip install --quiet google-auth requests
+      - name: Tell the search engines, and read Google's answers
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+        run: python3 tools/site/indexing.py
+      - name: Save
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add seo
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Search indexing: daily status"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 4; done
+          gh workflow run admin.yml --ref main
