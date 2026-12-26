@@ -24,6 +24,7 @@ jobs:
       - name: Check the video id
         run: '[[ "$VIDEO_ID" =~ ^[a-z0-9_]+$ ]] && test -f "studio/reels/$VIDEO_ID.json"'
       - name: Install
+        timeout-minutes: 8
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter fonts-noto-color-emoji fonts-noto-core >/dev/null
           pip install --quiet playwright numpy scipy soundfile
@@ -41,3 +42,9 @@ jobs:
         run: |
           gh workflow run admin.yml
           curl -s -o /dev/null "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" --data-urlencode "chat_id=${CHAT_ID}" --data-urlencode "text=Python for AI: 3 reels of ${VIDEO_ID} are ready to watch and approve in the admin, in about 2 minutes. https://compukidsdgp-creator.github.io/pythonforai/admin/#tracker" || true
+      - name: Tell the owner if it failed
+        if: failure() || cancelled()
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: curl -s -o /dev/null "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" --data-urlencode "chat_id=${CHAT_ID}" --data-urlencode "text=Python for AI: the reels of ${VIDEO_ID} could not be made. Nothing was posted. Ask Claude to run it again." || true
