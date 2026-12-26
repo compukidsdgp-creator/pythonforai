@@ -1,10 +1,11 @@
 """Read-only connection to the website on GoDaddy, over encrypted FTP. Standard library only.
 
+    python3 tools/site/site.py reach                 can this computer reach the server? (no login)
     python3 tools/site/site.py backup <file.zip>     download every website file into one zip
 
 Needs env SITE_FTP_HOST, SITE_FTP_USER, SITE_FTP_PASSWORD. It only lists and downloads: it never uploads, renames or deletes.
 The login is sent only after the server's certificate is checked. File names are not printed, because this repo's logs are public."""
-import ftplib, io, os, posixpath, ssl, sys, zipfile
+import ftplib, io, os, posixpath, socket, ssl, sys, zipfile
 
 KEYS = ("SITE_FTP_HOST", "SITE_FTP_USER", "SITE_FTP_PASSWORD")
 HOSTING = ".secureserver.net"          # GoDaddy's own servers present this name instead of the website's
@@ -43,8 +44,12 @@ def connect(env=os.environ, context=None, port=21):
         f.auth()
     except ssl.SSLCertVerificationError:
         raise SiteError("the server's security certificate could not be verified, so the login was not sent") from None
-    except (OSError, EOFError, ftplib.Error):
-        raise SiteError("could not open an encrypted connection: check SITE_FTP_HOST") from None
+    except socket.gaierror:
+        raise SiteError("the address in SITE_FTP_HOST does not exist") from None
+    except TimeoutError:
+        raise SiteError("the server did not answer in 60 seconds: it may be blocking this computer") from None
+    except (OSError, EOFError, ftplib.Error) as e:
+        raise SiteError(f"could not open an encrypted connection ({type(e).__name__})") from None
     if not name_ok(f.sock.getpeercert(), host):
         raise SiteError("the server's certificate belongs to someone else, so the login was not sent")
     try:
@@ -53,6 +58,18 @@ def connect(env=os.environ, context=None, port=21):
     except ftplib.Error:
         raise SiteError("the login was refused: check SITE_FTP_USER and SITE_FTP_PASSWORD") from None
     return f
+
+
+def reach(env=os.environ):
+    """Can this computer reach the website and the FTP server at all? No login is sent."""
+    for label, host in (("website address", "pythonforai.in"), ("SITE_FTP_HOST", env.get("SITE_FTP_HOST", "").strip())):
+        for port in (443, 21):
+            try:
+                socket.create_connection((host, port), 20).close(); res = "answers"
+            except socket.gaierror: res = "address does not exist"
+            except TimeoutError: res = "no answer in 20 seconds"
+            except OSError as e: res = type(e).__name__
+            print(f"{label}, port {port}: {res}")
 
 
 def walk(f, folder=""):
@@ -84,6 +101,8 @@ def backup(f, out):
 
 
 def main(argv):
+    if argv == ["reach"]:
+        return reach()
     if len(argv) != 2 or argv[0] != "backup":
         raise SiteError("usage: site.py backup <file.zip>")
     f = connect()

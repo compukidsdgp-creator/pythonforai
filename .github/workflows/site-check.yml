@@ -6,6 +6,19 @@ permissions:
 concurrency:
   group: site
 jobs:
+  reach:                      # three different kinds of GitHub computer, so three different addresses
+    strategy:
+      fail-fast: false
+      matrix: {os: [ubuntu-latest, macos-latest, windows-latest]}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python tools/site/site.py reach
+        env:
+          SITE_FTP_HOST: ${{ secrets.SITE_FTP_HOST }}
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 30
