@@ -1,0 +1,17 @@
+name: "Voice: compare recordings with the script"
+on:
+  workflow_dispatch:
+    inputs:
+      videos: {description: "Video ids, separated by spaces", required: true}
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      VIDEOS: ${{ inputs.videos }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet faster-whisper
+      - run: '[[ "$VIDEOS" =~ ^[a-z0-9_\ ]+$ ]] && python3 tools/voice_check.py $VIDEOS'
