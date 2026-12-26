@@ -1,0 +1,37 @@
+name: "Approve a video"
+run-name: "${{ inputs.decision }}: ${{ inputs.video }}"
+on:
+  workflow_dispatch:
+    inputs:
+      video: {description: "Video id from posting/plan.json", required: true}
+      decision: {description: "Decision", type: choice, options: [approve, undo], default: approve}
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: approve
+  cancel-in-progress: false
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - name: Record the decision
+        env:
+          VIDEO_ID: ${{ inputs.video }}
+          DECISION: ${{ inputs.decision }}
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title=$(python3 tools/admin/approve.py)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add posting/ledger.json
+          git diff --cached --quiet && { echo "Already recorded."; exit 0; }
+          git commit -q -m "Owner decision: $DECISION $VIDEO_ID"
+          git pull -q --rebase origin main && git push -q origin main
+          gh workflow run admin.yml
+          curl -s -o /dev/null "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" --data-urlencode "chat_id=${CHAT_ID}" --data-urlencode "text=Python for AI: ${DECISION} recorded for ${title}" || true

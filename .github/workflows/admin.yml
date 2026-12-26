@@ -10,7 +10,7 @@ on:
     - cron: "41 1,7,13,19 * * *"
   push:
     branches: [main]
-    paths: ["admin/**", "posting/**", "tools/admin/**", ".github/workflows/admin.yml"]
+    paths: ["admin/**", "posting/**", "tools/admin/**", "tools/drive/**", ".github/workflows/admin.yml"]
 permissions:
   contents: write
   actions: read
@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install --quiet cryptography pytest
       - name: Test the builder
-        run: python3 -m pytest -q tools/admin
+        run: python3 -m pytest -q tools/admin tools/drive
       - name: Get the previous encrypted data
         run: |
           mkdir -p /tmp/data
@@ -53,6 +53,10 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           LONGVID_VOICE_KEY: ${{ secrets.LONGVID_VOICE_KEY }}
+          DRIVE_CLIENT_ID: ${{ secrets.DRIVE_CLIENT_ID }}
+          DRIVE_CLIENT_SECRET: ${{ secrets.DRIVE_CLIENT_SECRET }}
+          DRIVE_REFRESH_TOKEN: ${{ secrets.DRIVE_REFRESH_TOKEN }}
+          ADMIN_GH_TOKEN: ${{ secrets.ADMIN_GH_TOKEN }}
         run: python3 tools/admin/build_admin.py --out /tmp/data --previous /tmp/previous.json ${{ inputs.send_password && '--send-password' || '' }}
       - name: Keep the encrypted data on its own one-commit branch
         run: |
