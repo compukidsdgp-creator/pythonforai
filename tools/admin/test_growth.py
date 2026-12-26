@@ -41,3 +41,13 @@ def test_save_refuses_anything_unknown(root, a):
 
 def test_growth_data():
     g = b.growth(); assert g["ads"]["on"] in (True, False) and len(g["indexing"]["urls"]) >= 13 and len(g["promote"]["guides"]) >= 4
+
+
+def test_new_ideas_and_plan_agree():
+    pool = json.loads((b.ROOT / "plan/project_pool_additions.json").read_text(encoding="utf-8"))["new_topics"]
+    plan = {v["id"]: v for v in json.loads((b.ROOT / "posting/plan.json").read_text(encoding="utf-8"))["longs"]}
+    new = [t for t in pool if t.get("rank")]
+    assert sorted(t["rank"] for t in new) == list(range(1, len(new) + 1)) and len({t["title"] for t in pool}) == len(pool)
+    for t in new:
+        if t.get("planned"): assert plan[t["planned"]]["title"] == t["title"] and plan[t["planned"]]["playlist"] == t["playlist"]
+    d = json.loads((b.ROOT / "plan/new_ideas_2026-12-26.json").read_text(encoding="utf-8")); assert len(d["new"]) + len(d["already_in_pipeline"]) == d["ideas"] == 90

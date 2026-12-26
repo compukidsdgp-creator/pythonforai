@@ -1,3 +1,4 @@
+# One-time script of 25 Dec 2026. Do not run it again: it would erase the topics added later.
 import json
 # (title, what it does, extra learning / stack, playlist, source, note)
 P=[]

@@ -2,7 +2,8 @@
  "added": "2026-12-25",
  "source_files": [
   "Python_for_AI_Project_Ideas_Updated.pdf",
-  "Pythonforai_Expanded_Project_Ideas_Catalogue.pdf"
+  "Pythonforai_Expanded_Project_Ideas_Catalogue.pdf",
+  "new ideas.docx (26 Dec 2026)"
  ],
  "new_topics": [
   {
@@ -500,6 +501,287 @@
    "learn": "CNN + geospatial",
    "source": "Catalogue A",
    "note": ""
+  },
+  {
+   "playlist": "13 AI agents and automation",
+   "title": "MCP explained: connect AI to Python and Excel",
+   "what": "An AI assistant that reads an Excel file and runs a Python tool",
+   "learn": "Model Context Protocol, a small Python server",
+   "source": "New ideas file, 10.2",
+   "note": "",
+   "rank": 1,
+   "planned": "pfa_mcp"
+  },
+  {
+   "playlist": "8 Streamlit apps",
+   "title": "Your own AI chatbot in Streamlit",
+   "what": "A chat app with memory, live on the internet",
+   "learn": "Streamlit chat, a free AI API tier",
+   "source": "New ideas file, 16.2",
+   "note": "",
+   "rank": 2,
+   "planned": "pfa_ai_chatbot"
+  },
+  {
+   "playlist": "1 Advanced Excel",
+   "title": "Student marks analyser: ranks, toppers, weak subjects",
+   "what": "One marks file in, a full class report out",
+   "learn": "Excel formulas, then Python for many classes",
+   "source": "New ideas file, 5.2",
+   "note": "Made-up marks only",
+   "rank": 3,
+   "planned": "pfa_student_marks"
+  },
+  {
+   "playlist": "21 Offline AI (free, private)",
+   "title": "Run AI on your laptop without internet",
+   "what": "A private chat app that works offline",
+   "learn": "Ollama and Streamlit",
+   "source": "New ideas file, 6.1, 6.2",
+   "note": "State the RAM needed in the first minute",
+   "rank": 4,
+   "planned": "pfa_offline_ai"
+  },
+  {
+   "playlist": "1 Advanced Excel",
+   "title": "AI in Excel: what works free",
+   "what": "Clean data, formulas and a report with free AI help",
+   "learn": "Free AI chat with Excel for the web",
+   "source": "New ideas file, 13.4",
+   "note": "Copilot inside Excel needs a paid plan: say so on screen",
+   "rank": 5,
+   "planned": "pfa_ai_excel"
+  },
+  {
+   "playlist": "20 AI coding tools (free plans)",
+   "title": "Antigravity vs Codex vs GitHub Copilot: best free AI coding tool",
+   "what": "The same small project built three times and scored",
+   "learn": "Free plans of three AI coding tools",
+   "source": "New ideas file, 9.4, 9.3",
+   "note": "Changed from the file: Cursor's pricing page now leads to another product, and Claude Code has no free plan",
+   "rank": 6,
+   "planned": "pfa_ai_coding_tools"
+  },
+  {
+   "playlist": "21 Offline AI (free, private)",
+   "title": "Chat with your notes, fully offline",
+   "what": "Ask questions of your own notes and see the page used",
+   "learn": "Ollama and a local vector store (Chroma)",
+   "source": "New ideas file, 2.1",
+   "note": "",
+   "rank": 7,
+   "planned": "pfa_offline_notes"
+  },
+  {
+   "playlist": "13 AI agents and automation",
+   "title": "Build a research agent that searches and summarises",
+   "what": "Give a topic, get a short report with links",
+   "learn": "LangGraph and web search",
+   "source": "New ideas file, 1.1",
+   "note": "Free search quota is limited",
+   "rank": 8,
+   "planned": "pfa_research_agent"
+  },
+  {
+   "playlist": "20 AI coding tools (free plans)",
+   "title": "Build and test a Python app with OpenAI Codex",
+   "what": "A small tested app from plain instructions",
+   "learn": "Codex on the free ChatGPT plan",
+   "source": "New ideas file, 9.2",
+   "note": "Free use is light and still rolling out: check again before the build",
+   "rank": 9,
+   "planned": "pfa_codex_app"
+  },
+  {
+   "playlist": "5 Python automation",
+   "title": "Send 100 personal emails from an Excel list",
+   "what": "Each person gets their own name, message and file",
+   "learn": "Python email and Excel",
+   "source": "New ideas file, 11.4",
+   "note": "People who agreed to get mail; shown with test addresses",
+   "rank": 10,
+   "planned": "pfa_excel_emails"
+  },
+  {
+   "playlist": "13 AI agents and automation",
+   "title": "A team of AI agents: researcher, analyst, writer",
+   "what": "Three agents that check each other and write one report",
+   "learn": "Multi-agent design with LangGraph",
+   "source": "New ideas file, 10.5",
+   "note": "",
+   "rank": 11,
+   "planned": "pfa_multi_agent"
+  },
+  {
+   "playlist": "10 Generative AI projects",
+   "title": "Compare five PDFs side by side with AI",
+   "what": "One table that shows where the documents agree and differ",
+   "learn": "Document parsing and a free AI API tier",
+   "source": "New ideas file, 2.5, 12.4",
+   "note": "",
+   "rank": 12
+  },
+  {
+   "playlist": "8 Streamlit apps",
+   "title": "Small business app: billing, stock and customers",
+   "what": "A working shop system in the browser",
+   "learn": "Streamlit and SQLite",
+   "source": "New ideas file, 16.5",
+   "note": "Made-up data",
+   "rank": 13
+  },
+  {
+   "playlist": "5 Python automation",
+   "title": "A Telegram bot that answers your college group",
+   "what": "Answers common questions about dates, notes and rooms",
+   "learn": "Telegram bot and a question list",
+   "source": "New ideas file, 4.1",
+   "note": "Telegram only: no unofficial WhatsApp group bots",
+   "rank": 14
+  },
+  {
+   "playlist": "5 Python automation",
+   "title": "Automate boring browser tasks safely",
+   "what": "Fills a form many times from a sheet",
+   "learn": "Playwright and Excel",
+   "source": "New ideas file, 11.5, 4.2",
+   "note": "Own forms and allowed sites only; no automatic job applications",
+   "rank": 15
+  },
+  {
+   "playlist": "8 Streamlit apps",
+   "title": "Your YouTube channel dashboard with the official API",
+   "what": "Views, watch time and best videos on one page",
+   "learn": "YouTube Data and Analytics APIs",
+   "source": "New ideas file, 5.4",
+   "note": "",
+   "rank": 16
+  },
+  {
+   "playlist": "4 Power BI",
+   "title": "Connect an AI assistant to Power BI",
+   "what": "Ask in plain words, get measures and checks in your report",
+   "learn": "Power BI's local MCP server",
+   "source": "New ideas file, 14.5",
+   "note": "Still a preview: check again before the build",
+   "rank": 17
+  },
+  {
+   "playlist": "5 Python automation",
+   "title": "Stock price alert on Telegram",
+   "what": "A message when a price crosses your limit",
+   "learn": "Price data and a schedule",
+   "source": "New ideas file, 5.3",
+   "note": "For learning only, no buy or sell advice; check the data source's terms",
+   "rank": 18
+  },
+  {
+   "playlist": "10 Generative AI projects",
+   "title": "Let AI write the documentation for your project",
+   "what": "README, comments and a report section from your code",
+   "learn": "Code reading with an AI API",
+   "source": "New ideas file, 8.5",
+   "note": "",
+   "rank": 19
+  },
+  {
+   "playlist": "14 Final-year and college project builds",
+   "title": "AI career guide: skills to roadmap",
+   "what": "Enter your skills, get a plan with free resources",
+   "learn": "AI API and a checked resource list",
+   "source": "New ideas file, 7.1",
+   "note": "Guidance, not a promise of a job",
+   "rank": 20
+  },
+  {
+   "playlist": "14 Final-year and college project builds",
+   "title": "Campus lost and found with photo search",
+   "what": "Upload a photo, see similar found items",
+   "learn": "Image embeddings and Streamlit",
+   "source": "New ideas file, 7.3",
+   "note": "No photos of people",
+   "rank": 21
+  },
+  {
+   "playlist": "21 Offline AI (free, private)",
+   "title": "Offline code explainer and debugger",
+   "what": "Explains and fixes student code without internet",
+   "learn": "Ollama",
+   "source": "New ideas file, 6.5",
+   "note": "",
+   "rank": 22
+  },
+  {
+   "playlist": "9 Machine learning projects",
+   "title": "Fake news classifier, and why it can be wrong",
+   "what": "Scores a headline and shows the words that mattered",
+   "learn": "Text classification",
+   "source": "New ideas file, 7.5",
+   "note": "Neutral examples; it never decides what is true",
+   "rank": 23
+  },
+  {
+   "playlist": "21 Offline AI (free, private)",
+   "title": "Make AI images on your own computer",
+   "what": "A Streamlit page that creates pictures locally",
+   "learn": "Stable Diffusion",
+   "source": "New ideas file, 6.3",
+   "note": "Needs a graphics card or a free notebook; no real people",
+   "rank": 24
+  },
+  {
+   "playlist": "4 Power BI",
+   "title": "Power BI reports from plain language",
+   "what": "Build a page by describing it",
+   "learn": "Copilot in Power BI",
+   "source": "New ideas file, 14.4",
+   "note": "On hold until a free way exists",
+   "rank": 25
+  },
+  {
+   "playlist": "1 Advanced Excel",
+   "title": "Advanced Excel full course",
+   "what": "All Excel videos joined, with chapters",
+   "learn": "",
+   "source": "New ideas file, 13.1",
+   "note": "Joined from finished videos",
+   "rank": 26
+  },
+  {
+   "playlist": "8 Streamlit apps",
+   "title": "Streamlit full course",
+   "what": "All Streamlit videos joined, with chapters",
+   "learn": "",
+   "source": "New ideas file, 16.1",
+   "note": "Joined from finished videos",
+   "rank": 27
+  },
+  {
+   "playlist": "2 SQL for data analysis",
+   "title": "SQL full course for data analysts",
+   "what": "All SQL videos joined, with chapters",
+   "learn": "",
+   "source": "New ideas file, 15.1",
+   "note": "Joined from finished videos",
+   "rank": 28
+  },
+  {
+   "playlist": "4 Power BI",
+   "title": "Power BI full course",
+   "what": "All Power BI videos joined, with chapters",
+   "learn": "",
+   "source": "New ideas file, 14.1",
+   "note": "Joined from finished videos",
+   "rank": 29
+  },
+  {
+   "playlist": "3 Tableau",
+   "title": "Tableau full course",
+   "what": "All Tableau videos joined, with chapters",
+   "learn": "",
+   "source": "New ideas file, 17.1",
+   "note": "Joined from finished videos",
+   "rank": 30
   }
  ],
  "left_out_as_duplicates": [
