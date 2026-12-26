@@ -1,7 +1,93 @@
 {
- "checked": null,
- "google": "off",
- "note": "Waiting for the Search Console key (GSC_SERVICE_ACCOUNT_JSON).",
- "pages": {},
- "property": null
+ "checked": "2026-12-26",
+ "google": "ok",
+ "note": "",
+ "pages": {
+  "https://pythonforai.in/": {
+   "checked": "2026-12-26",
+   "crawled": "2026-12-25",
+   "ok": true,
+   "state": "Submitted and indexed"
+  },
+  "https://pythonforai.in/blog.html": {
+   "checked": "2026-12-26",
+   "crawled": "2026-11-28",
+   "ok": true,
+   "state": "Submitted and indexed"
+  },
+  "https://pythonforai.in/cheatsheet.html": {
+   "checked": "2026-12-26",
+   "crawled": "2026-12-04",
+   "ok": true,
+   "state": "Submitted and indexed"
+  },
+  "https://pythonforai.in/demo.html": {
+   "checked": "2026-12-26",
+   "crawled": "2026-12-14",
+   "ok": true,
+   "state": "Submitted and indexed"
+  },
+  "https://pythonforai.in/interview.html": {
+   "checked": "2026-12-26",
+   "crawled": "2026-12-05",
+   "ok": true,
+   "state": "Submitted and indexed"
+  },
+  "https://pythonforai.in/portfolio.html": {
+   "checked": "2026-12-26",
+   "crawled": "2026-12-08",
+   "ok": true,
+   "state": "Submitted and indexed"
+  },
+  "https://pythonforai.in/post.html": {
+   "checked": "2026-12-26",
+   "crawled": "",
+   "ok": false,
+   "state": "URL is unknown to Google"
+  },
+  "https://pythonforai.in/privacy.html": {
+   "checked": "2026-12-26",
+   "crawled": "2026-12-11",
+   "ok": true,
+   "state": "Submitted and indexed"
+  },
+  "https://pythonforai.in/python-vs.html": {
+   "checked": "2026-12-26",
+   "crawled": "2026-12-04",
+   "ok": true,
+   "state": "Submitted and indexed"
+  },
+  "https://pythonforai.in/roadmap.html": {
+   "checked": "2026-12-26",
+   "crawled": "2026-12-06",
+   "ok": true,
+   "state": "Submitted and indexed"
+  },
+  "https://pythonforai.in/salary.html": {
+   "checked": "2026-12-26",
+   "crawled": "2026-12-24",
+   "ok": true,
+   "state": "Submitted and indexed"
+  },
+  "https://pythonforai.in/sandbox.html": {
+   "checked": "2026-12-26",
+   "crawled": "2026-12-04",
+   "ok": true,
+   "state": "Submitted and indexed"
+  },
+  "https://pythonforai.in/terms.html": {
+   "checked": "2026-12-26",
+   "crawled": "",
+   "ok": false,
+   "state": "Discovered - currently not indexed"
+  },
+  "https://pythonforai.in/tools.html": {
+   "checked": "2026-12-26",
+   "crawled": "2026-12-04",
+   "ok": true,
+   "state": "Submitted and indexed"
+  }
+ },
+ "property": "https://pythonforai.in/",
+ "sitemap_sent": "2026-12-26"
 }
