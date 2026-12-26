@@ -3,7 +3,7 @@
     python3 tools/site/channel.py            add every post that is ready; prints what it did
 A post is ready only when the owner approved its video in the admin AND the video is posted AND anyone can open it on YouTube.
 Outside the PFA markers, the blog list and the sitemap, no existing page changes. A post that went live stays live."""
-import hashlib, json, sys, urllib.error, urllib.parse, urllib.request
+import hashlib, json, re, sys, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -12,6 +12,7 @@ import build_blog as blog  # noqa: E402
 
 HEAD = ('<div class="text-center" style="margin:{gap} auto 30px;max-width:640px"><h2 style="font-family:var(--fh);font-weight:700;font-size:clamp(1.5rem,3vw,2.1rem);color:var(--heading);margin-bottom:8px">From our YouTube channel</h2>'
         '<p style="color:var(--muted);margin:0">Projects built step by step on video, with free code.</p></div>')
+BUTTON = '<a href="https://www.youtube.com/@pythonforaidotin" target="_blank" rel="noopener noreferrer" class="btn-o">'
 sha = lambda b: hashlib.sha256(b).hexdigest()
 
 
@@ -44,6 +45,10 @@ def apply(web, posts, ledger, public=is_public):
     site = lambda n, d: asset(n, d, "blog/assets/")
     for name, items, gap in (("portfolio.html", live, "64px"), ("index.html", live[:3], "56px")):
         f = web / name; f.write_text(blog.inject(f.read_text(encoding="utf-8"), "project", HEAD.format(gap=gap) + blog.cards(items, "project", site)), encoding="utf-8")
+    # the tutorials page, and the home page button that opens it
+    plan = json.loads((ROOT / "posting/plan.json").read_text(encoding="utf-8"))
+    (web / "tutorials.html").write_text(blog.tutorials(live, posts, plan, site), encoding="utf-8"); made.add("tutorials.html")
+    f = web / "index.html"; f.write_text(f.read_text(encoding="utf-8").replace(BUTTON, '<a href="tutorials.html" class="btn-o">'), encoding="utf-8")
     f = web / "assets/data/blogs.json"; old = [x for x in json.loads(f.read_text(encoding="utf-8")) if not x.get("url")]
     f.write_text(json.dumps([{"id": s, "slug": s, "title": p["title"], "excerpt": p["card"], "content": "", "category": p["category"], "tags": p["stack"], "thumbnail": f"blog/assets/{s}.webp",
                               "author": "Biswarup Mukherjee", "date": y["date"], "read_time": f"{round(p['seconds'] / 60)} min video + code", "featured": False, "url": f"blog/{s}.html"} for s, p, y in live] + old,
@@ -52,6 +57,9 @@ def apply(web, posts, ledger, public=is_public):
     for s, _, y in live:
         if f"/blog/{s}.html<" not in x:
             x = x.replace("</urlset>", f"  <url><loc>https://pythonforai.in/blog/{s}.html</loc><lastmod>{y['date']}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n</urlset>")
+    if "/tutorials.html<" not in x:
+        x = x.replace("</urlset>", f"  <url><loc>https://pythonforai.in/tutorials.html</loc><lastmod>{live[0][2]['date']}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>\n</urlset>")
+    elif new: x = re.sub(r"(/tutorials\.html</loc><lastmod>)[^<]+", lambda m: m[1] + live[0][2]["date"], x)
     f.write_text(x, encoding="utf-8")
     for n in sorted(made | set(before)):
         k = known.setdefault(n, [])

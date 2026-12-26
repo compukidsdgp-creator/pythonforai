@@ -110,6 +110,24 @@ def cards(posts, kind, asset, base="blog/"):
     return CARD_CSS + '<div class="pfa-cards">' + "".join(out) + "</div>"
 
 
+def tutorials(live, posts, plan, asset):
+    """The cascading page of every public video, plus the next three as "Coming soon"."""
+    V = [dict(name=p["name"], card=p["card"], tech=", ".join(p["stack"]), min=round(p["seconds"] / 60), img=asset(s + "-card.webp", webp(thumb(p), 640)), alt=p["thumb_alt"],
+              video="https://youtu.be/" + yt["id"], guide=f"blog/{s}.html") for s, p, yt in live]
+    done, by = {p["video"] for _, p, _ in live}, {p["video"]: p for p in posts.values()}
+    for v in [v for v in plan["longs"] if v["id"] not in done][:3]:
+        p = by.get(v["id"]); V.append(dict(name=p["name"] if p else v["title"], card=p["card"] if p else "A new project video with the complete code.", tech=v["playlist"].split(" ", 1)[1], soon=1))
+    d = "Free Python, AI and Excel project videos in Hindi and English, each with a written guide and the complete code."
+    u = SITE + "/tutorials.html"; img = f"{SITE}/blog/assets/{live[0][0]}.jpg"
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Free video tutorials", "url": u, "description": d,
+          "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "url": f"{SITE}/blog/{s}.html", "name": p["title"]} for i, (s, p, _) in enumerate(live, 1)]}}
+    js = lambda x: json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
+    meta = (f'<meta name="description" content="{d}"><link rel="canonical" href="{u}"><meta property="og:site_name" content="Python for AI"><meta property="og:type" content="website"><meta property="og:title" content="Free video tutorials">'
+            f'<meta property="og:description" content="{d}"><meta property="og:url" content="{u}"><meta property="og:image" content="{img}"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{js(ld)}</script>')
+    v = {"META": meta, "FONT": asset("inter.woff2", None), "LOGO": asset("logo.webp", LOGO), "V": js(V), "LIST": "".join(f'<li><a href="blog/{s}.html">{esc(p["title"])}</a></li>' for s, p, _ in live)}
+    return re.sub(r"%(META|FONT|LOGO|V|LIST)%", lambda m: v[m.group(1)], (ROOT / "blog/tutorials.html").read_text(encoding="utf-8"))
+
+
 def inject(page_html, name, block):
     """Puts the cards between <!-- PFA:name --> and <!-- /PFA:name -->. Nothing else on the page can change."""
     a, b = f"<!-- PFA:{name} -->", f"<!-- /PFA:{name} -->"

@@ -28,7 +28,8 @@ def test_post_appears_in_all_places_and_nothing_else_changes(web):
     assert changed == {"portfolio.html", "index.html", "assets/data/blogs.json", "sitemap.xml", "known.json"}
     for n in ("portfolio.html", "index.html"):
         cut = lambda s: s[:s.index(b"<!-- PFA:project -->")] + s[s.index(b"<!-- /PFA:project -->"):]
-        assert cut(a[n]) == cut(b[n]) and b"blog/rain-alert.html" in b[n]
+        same = cut(a[n]).replace(ch.BUTTON.encode(), b'<a href="tutorials.html" class="btn-o">')      # only the tutorials button may differ
+        assert same == cut(b[n]) and b"blog/rain-alert.html" in b[n]
     posts = json.loads(b["assets/data/blogs.json"]); assert [x["slug"] for x in posts][0] == "rain-alert" and posts[1:] == json.loads(a["assets/data/blogs.json"])
     assert b"noindex" not in b["blog/rain-alert.html"] and b"/blog/rain-alert.html<" in b["sitemap.xml"]
     known = json.loads(b["known.json"]); assert all(pub.sha(v) in known[n] for n, v in b.items() if n in known) and set(n for n in b if n.startswith("blog/")) <= set(known)
@@ -38,3 +39,11 @@ def test_post_appears_in_all_places_and_nothing_else_changes(web):
 def test_new_posts_upload_before_the_lists_that_link_to_them():
     n = ["assets/data/blogs.json", "blog/x.html", "index.html", "blog/assets/x.webp", "sitemap.xml"]
     o = sorted(n, key=pub.order); assert o[:2] == ["blog/assets/x.webp", "blog/x.html"]
+
+
+def test_tutorials_page_and_home_button(web):
+    assert not (web / "tutorials.html").exists() and (web / "index.html").read_text().count(ch.BUTTON) == 1
+    ch.apply(web, {"rain-alert": P}, OK, lambda v: True); t = (web / "tutorials.html").read_text()
+    assert "https://youtu.be/abcdefghijk" in t and "blog/rain-alert.html" in t and t.count('"soon": 1') == 3 and "%" + "V%" not in t and "noindex" not in t
+    assert ch.BUTTON not in (web / "index.html").read_text() and "/tutorials.html<" in (web / "sitemap.xml").read_text()
+    assert pub.order("tutorials.html") < pub.order("index.html")
