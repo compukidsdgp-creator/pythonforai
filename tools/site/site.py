@@ -109,7 +109,8 @@ def backup(f, out):
 
 
 PUBLIC = """index blog post portfolio cheatsheet demo interview privacy python-vs roadmap salary sandbox terms tools""".split()
-FILES = [p + ".html" for p in PUBLIC] + ["sitemap.xml", "robots.txt", "assets/css/main.css", "assets/css/shared.css", "assets/js/main.js", "assets/js/nav.js", "assets/data/blogs.json"]
+FILES = [p + ".html" for p in PUBLIC] + ["sitemap.xml", "robots.txt", "assets/css/main.css", "assets/css/shared.css", "assets/js/main.js", "assets/js/nav.js", "assets/data/blogs.json",
+         "assets/images/og-cover.jpg", "logo.png", "favicon.ico", "favicon-32x32.png", "apple-touch-icon.png", "site.webmanifest"]
 
 
 def originals(f, folder):
