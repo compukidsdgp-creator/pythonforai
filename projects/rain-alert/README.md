@@ -1,0 +1,31 @@
+# Rain Alert: Open-Meteo → GitHub Actions → Telegram
+
+Every morning GitHub checks the forecast for your city. If rain is likely in the next 12 hours, your Telegram bot tells you when.
+Your laptop can stay off. There is also a small Streamlit dashboard.
+Free tools only: Python, the Open-Meteo weather API (no key), GitHub Actions and your own Telegram bot.
+
+## Get the morning alert
+1. Copy this repo to your own GitHub account.
+2. Telegram: open **@BotFather** → `/newbot` → copy the token. Send your bot any message, then open
+   `https://api.telegram.org/bot<TOKEN>/getUpdates` and copy `"chat":{"id": …}`.
+3. In your repo: **Settings → Secrets and variables → Actions** → add `BOT_TOKEN` and `CHAT_ID`.
+4. Change `CITY` in `.github/workflows/rain.yml`.
+5. **Actions → Morning rain check → Run workflow** to test it. No message means no rain is likely; the log says so.
+
+GitHub can start a scheduled run late, and it pauses schedules in a public repo after 60 days without activity.
+
+## Run the dashboard
+`pip install -r requirements.txt`, then `streamlit run app.py`. It needs no secrets, so you can also deploy it on Streamlit Community Cloud.
+
+## How it decides
+- Rain is "likely" when the chance is 60% or more in an hour. Rainy hours next to each other become one period.
+- Open-Meteo gives the chance for the hour *before* each time, so the 3 PM value means 2 PM to 3 PM.
+- `timezone=auto` gives times in the city's own time zone. Without it, they are in GMT.
+
+A forecast is a chance, not a promise.
+
+## Tests
+`pip install pytest`, then `pytest -q`. The tests need no internet.
+
+## Credits and licence
+Weather data by [Open-Meteo.com](https://open-meteo.com/), CC BY 4.0. The free service is for non-commercial use, under 10,000 calls a day. Code: MIT licence.

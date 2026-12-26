@@ -1,0 +1,25 @@
+name: "Project — Rain Alert: test"
+
+on:
+  push:
+    branches: [main]
+    paths: ["projects/rain-alert/**", ".github/workflows/project-rain-alert.yml"]
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: projects/rain-alert
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pytest
+      - run: pytest -q
+      - name: Try the real weather service (sends nothing)
+        run: |
+          for c in Kolkata Mumbai Singapore London; do echo "== $c"; CITY="$c" python check.py --dry-run; done
+          CITY="Zzqxyv" python check.py --dry-run && exit 1 || echo "Unknown city handled"
