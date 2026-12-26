@@ -22,6 +22,8 @@ GitHub can start a scheduled run late, and it pauses schedules in a public repo 
 - Open-Meteo gives the chance for the hour *before* each time, so the 3 PM value means 2 PM to 3 PM.
 - `timezone=auto` gives times in the city's own time zone. Without it, they are in GMT.
 
+- Forecast hours follow GMT. India is 5 hours 30 minutes ahead, so the times shown can be up to half an hour off.
+
 A forecast is a chance, not a promise.
 
 ## Tests
