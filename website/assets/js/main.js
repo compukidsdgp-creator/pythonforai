@@ -232,17 +232,15 @@ if (cf) {
 /* COUNTDOWN */
 /* DYNAMIC BATCH COUNTDOWN */
 (function(){
+  // New batches start at 10 AM India time on the 1st and 15th of every month
   function getNextBatchDate() {
-    var now = new Date();
-    var target = new Date(now);
-    var day = now.getDay();
-    var daysUntilSat = (6 - day + 7) % 7;
-    if (daysUntilSat === 0 && now.getHours() >= 10) {
-      daysUntilSat = 7;
-    }
-    target.setDate(now.getDate() + daysUntilSat);
-    target.setHours(10, 0, 0, 0);
-    return target;
+    var IST = 330 * 60000, now = Date.now(), ist = new Date(now + IST);
+    var y = ist.getUTCFullYear(), m = ist.getUTCMonth();
+    var next = [Date.UTC(y, m, 1, 10), Date.UTC(y, m, 15, 10), Date.UTC(y, m + 1, 1, 10)]
+      .map(function(t) { return t - IST; }).filter(function(t) { return t > now; })[0];
+    var lbl = document.getElementById('cd-date');
+    if (lbl) lbl.textContent = new Date(next).toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata'});
+    return new Date(next);
   }
   var target = getNextBatchDate();
   function tick() {
@@ -260,7 +258,7 @@ if (cf) {
     var ed = document.getElementById('cd-d'),
         eh = document.getElementById('cd-h'),
         em = document.getElementById('cd-m'),
-        es = document.getElementById('cd-sc');
+        es = document.getElementById('cd-s');
     if (ed) ed.textContent = f(d);
     if (eh) eh.textContent = f(h);
     if (em) em.textContent = f(m);
@@ -444,7 +442,7 @@ if(document.readyState==='loading'){
     "slug": "why-learn-python-durgapur",
     "title": "Why Python Is the #1 Skill to Learn in Durgapur in 2026",
     "excerpt": "The job market has shifted. Here's exactly why Python — specifically AI and ML skills — is the highest-ROI skill you can learn in the Asansol-Durgapur belt right now.",
-    "content": "<p>If you're a student or working professional in Durgapur or Asansol asking yourself <em>\"what skill should I learn in 2026?\"</em> — the answer is Python. Specifically Python for AI and data science. Here's why.</p>\n\n<h2>The Demand is Real and Local</h2>\n<p>Companies in Kolkata and beyond are actively hiring Python developers with AI skills. Many students from our Durgapur batches have secured data analyst and ML engineer roles within months of completing the course.</p>\n\n<h2>Python is Beginner Friendly</h2>\n<p>Unlike Java or C++, Python reads almost like English. Compare these two ways to print \"Hello World\":</p>\n<pre><code class=\"code-block\"># Java\nSystem.out.println(\"Hello World\");\n\n# Python\nprint(\"Hello World\")</code></pre>\n<p>Python's simplicity means you spend less time fighting syntax and more time solving real problems.</p>\n\n<h2>The AI Revolution is Here</h2>\n<p>ChatGPT, Gemini, image recognition systems, recommendation engines — all built with Python. Learning Python today means you're positioned to work with the technologies that are reshaping every industry.</p>\n\n<h2>The Salary Picture</h2>\n<p>Entry-level data analysts in India earn ₹3.5–6 LPA. ML engineers with deployment skills command ₹8–15 LPA within 2–3 years. That's the career trajectory our Full Program is designed to put you on.</p>\n\n<p><strong>Ready to start?</strong> Our next batch in Durgapur begins January 15. <a href=\"#contact\">Call us at +91 7001186689</a> to reserve your seat.</p>",
+    "content": "<p>If you're a student or working professional in Durgapur or Asansol asking yourself <em>\"what skill should I learn in 2026?\"</em> — the answer is Python. Specifically Python for AI and data science. Here's why.</p>\n\n<h2>The Demand is Real and Local</h2>\n<p>Companies in Kolkata and beyond are actively hiring Python developers with AI skills. Many students from our Durgapur batches have secured data analyst and ML engineer roles within months of completing the course.</p>\n\n<h2>Python is Beginner Friendly</h2>\n<p>Unlike Java or C++, Python reads almost like English. Compare these two ways to print \"Hello World\":</p>\n<pre><code class=\"code-block\"># Java\nSystem.out.println(\"Hello World\");\n\n# Python\nprint(\"Hello World\")</code></pre>\n<p>Python's simplicity means you spend less time fighting syntax and more time solving real problems.</p>\n\n<h2>The AI Revolution is Here</h2>\n<p>ChatGPT, Gemini, image recognition systems, recommendation engines — all built with Python. Learning Python today means you're positioned to work with the technologies that are reshaping every industry.</p>\n\n<h2>The Salary Picture</h2>\n<p>Entry-level data analysts in India earn ₹3.5–6 LPA. ML engineers with deployment skills command ₹8–15 LPA within 2–3 years. That's the career trajectory our Full Program is designed to put you on.</p>\n\n<p><strong>Ready to start?</strong> New batches in Durgapur start on the 1st and 15th of every month. <a href=\"#contact\">Call us at +91 7001186689</a> to reserve your seat.</p>",
     "category": "Career",
     "tags": [
       "Career",
