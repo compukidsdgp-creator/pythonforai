@@ -1,10 +1,246 @@
 {
  "id": "pfa_phone_distraction",
+ "views": {
+  "look": [
+   "hook+1.0",
+   [
+    410,
+    120,
+    900,
+    800
+   ]
+  ],
+  "msg": [
+   "hook+4.7",
+   [
+    675,
+    213,
+    600,
+    533
+   ]
+  ],
+  "allv": [
+   "hook+8.0",
+   [
+    460,
+    56,
+    1000,
+    889
+   ]
+  ],
+  "web": [
+   "demo+8.4",
+   [
+    620,
+    244,
+    620,
+    551
+   ]
+  ],
+  "det": [
+   "demo+16.6",
+   [
+    640,
+    217,
+    660,
+    587
+   ]
+  ],
+  "det2": [
+   "demo+18.6",
+   [
+    690,
+    261,
+    560,
+    498
+   ]
+  ],
+  "ring": [
+   "demo+23.0",
+   [
+    680,
+    230,
+    540,
+    480
+   ]
+  ],
+  "nud0": [
+   "demo+30.4",
+   [
+    685,
+    251,
+    560,
+    498
+   ]
+  ],
+  "nud": [
+   "demo+32.0",
+   [
+    700,
+    270,
+    540,
+    480
+   ]
+  ],
+  "boxes": [
+   "mistake+2.0",
+   [
+    95,
+    270,
+    640,
+    260
+   ]
+  ],
+  "boxes2": [
+   "mistake+6.5",
+   [
+    460,
+    270,
+    640,
+    260
+   ]
+  ],
+  "never": [
+   "mistake+14.2",
+   [
+    95,
+    270,
+    640,
+    300
+   ]
+  ],
+  "g1": [
+   "mistake+18.4",
+   [
+    95,
+    590,
+    680,
+    250
+   ]
+  ],
+  "g2": [
+   "mistake+21.4",
+   [
+    960,
+    590,
+    680,
+    250
+   ]
+  ],
+  "reach": [
+   "mistake+23.6",
+   [
+    95,
+    590,
+    690,
+    285
+   ]
+  ],
+  "tcode": [
+   "timer+13",
+   [
+    70,
+    230,
+    1130,
+    790
+   ]
+  ],
+  "gcard": [
+   "timer+9.6",
+   [
+    1295,
+    240,
+    580,
+    290
+   ]
+  ],
+  "b76": [
+   "model+6",
+   [
+    90,
+    285,
+    590,
+    375
+   ]
+  ],
+  "nano": [
+   "model+9.0",
+   [
+    690,
+    280,
+    980,
+    180
+   ]
+  ],
+  "small": [
+   "model+13.6",
+   [
+    690,
+    280,
+    980,
+    390
+   ]
+  ],
+  "bars": [
+   "model+17.0",
+   [
+    690,
+    280,
+    980,
+    560
+   ]
+  ],
+  "pick": [
+   "model+20.8",
+   [
+    690,
+    280,
+    980,
+    710
+   ]
+  ],
+  "use": [
+   "inuse+5",
+   [
+    60,
+    250,
+    820,
+    510
+   ]
+  ],
+  "live": [
+   "app+17.6",
+   [
+    1195,
+    338,
+    680,
+    604
+   ]
+  ],
+  "rep": [
+   "app+27.0",
+   [
+    1195,
+    338,
+    680,
+    604
+   ]
+  ],
+  "tog": [
+   "demo+4.4",
+   [
+    950,
+    280,
+    900,
+    340
+   ]
+  ]
+ },
  "reels": [
   {
    "n": 1,
+   "kind": "hook",
    "title": "My phone tells me to put it down 📵 Python + YOLO #shorts",
-   "headline": "This phone tells you to put it down",
    "text": "Pick up the phone while studying, and ten seconds later it gets a message: put me down. A laptop webcam, YOLO and a free Telegram bot do it.",
    "tags": [
     "python",
@@ -32,12 +268,45 @@
     "“Put me down!”",
     "But why does the timer reset?",
     "Full video + free code"
+   ],
+   "shots": [
+    [
+     "msg",
+     "look"
+    ],
+    [
+     "web",
+     "look"
+    ],
+    [
+     "allv",
+     "use"
+    ],
+    [
+     "det",
+     "det2"
+    ],
+    [
+     "ring"
+    ],
+    [
+     "nud0",
+     "nud"
+    ],
+    [
+     "boxes",
+     "never"
+    ],
+    [
+     "nud",
+     "det"
+    ]
    ]
   },
   {
    "n": 2,
+   "kind": "value",
    "title": "Why my YOLO timer kept going back to 0 #shorts",
-   "headline": "This bug resets your timer to 0",
    "text": "The model misses the phone in some frames. If one missed frame resets the timer, the alert may never go out. Two seconds of grace time fixes it.",
    "tags": [
     "python",
@@ -65,12 +334,48 @@
     "Now it reaches 10",
     "Want to see the full system?",
     "Full video + free code"
+   ],
+   "shots": [
+    [
+     "never",
+     "boxes2"
+    ],
+    [
+     "look",
+     "det"
+    ],
+    [
+     "boxes",
+     "boxes2",
+     "never"
+    ],
+    [
+     "gcard",
+     "g1"
+    ],
+    [
+     "g1",
+     "g2"
+    ],
+    [
+     "reach",
+     "g2"
+    ],
+    [
+     "ring",
+     "nud",
+     "allv"
+    ],
+    [
+     "nud",
+     "det"
+    ]
    ]
   },
   {
    "n": 3,
+   "kind": "teaser",
    "title": "YOLO nano, small or medium? We tested all three #shorts",
-   "headline": "Which YOLO model should you use?",
    "text": "We ran three YOLO26 models on 76 photos with a person and a phone. Nano found the phone in 61%, small in 79% and medium in 83%.",
    "tags": [
     "yolo",
@@ -98,6 +403,39 @@
     "Our pick: small (yolo26s)",
     "Now build the phone catcher",
     "Full video + free code"
+   ],
+   "shots": [
+    [
+     "web",
+     "nano"
+    ],
+    [
+     "look",
+     "nano"
+    ],
+    [
+     "b76",
+     "use"
+    ],
+    [
+     "nano"
+    ],
+    [
+     "small",
+     "bars"
+    ],
+    [
+     "pick"
+    ],
+    [
+     "det",
+     "ring",
+     "nud"
+    ],
+    [
+     "nud",
+     "det"
+    ]
    ]
   }
  ]

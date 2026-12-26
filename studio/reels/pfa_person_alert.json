@@ -1,10 +1,255 @@
 {
  "id": "pfa_person_alert",
+ "views": {
+  "walk": [
+   "hook+1.4",
+   [
+    450,
+    110,
+    900,
+    800
+   ]
+  ],
+  "scan": [
+   "hook+2.7",
+   [
+    450,
+    89,
+    880,
+    782
+   ]
+  ],
+  "box": [
+   "hook+4.0",
+   [
+    420,
+    62,
+    940,
+    836
+   ]
+  ],
+  "alert": [
+   "hook+6.6",
+   [
+    662,
+    223,
+    600,
+    533
+   ]
+  ],
+  "dash": [
+   "hook+8.9",
+   [
+    510,
+    136,
+    820,
+    729
+   ]
+  ],
+  "cam": [
+   "demo+12.4",
+   [
+    540,
+    229,
+    700,
+    622
+   ]
+  ],
+  "wifi": [
+   "demo+14.3",
+   [
+    580,
+    162,
+    760,
+    676
+   ]
+  ],
+  "det": [
+   "demo+21.0",
+   [
+    580,
+    191,
+    740,
+    658
+   ]
+  ],
+  "box2": [
+   "demo+23.8",
+   [
+    580,
+    209,
+    700,
+    622
+   ]
+  ],
+  "tg": [
+   "demo+29.6",
+   [
+    610,
+    189,
+    700,
+    622
+   ]
+  ],
+  "alert2": [
+   "demo+35.4",
+   [
+    645,
+    313,
+    600,
+    533
+   ]
+  ],
+  "spam": [
+   "mistake+13.9",
+   [
+    30,
+    549,
+    520,
+    462
+   ]
+  ],
+  "spam2": [
+   "mistake+17.0",
+   [
+    0,
+    433,
+    600,
+    533
+   ]
+  ],
+  "spamtag": [
+   "mistake+15.5",
+   [
+    90,
+    230,
+    870,
+    790
+   ]
+  ],
+  "b429": [
+   "mistake+20.6",
+   [
+    585,
+    330,
+    560,
+    110
+   ]
+  ],
+  "cool": [
+   "mistake+26.4",
+   [
+    590,
+    470,
+    840,
+    560
+   ]
+  ],
+  "cool2": [
+   "mistake+27.5",
+   [
+    590,
+    470,
+    840,
+    560
+   ]
+  ],
+  "quiet": [
+   "mistake+30.0",
+   [
+    1470,
+    262,
+    420,
+    90
+   ]
+  ],
+  "ipw": [
+   "camera+2.5",
+   [
+    55,
+    231,
+    560,
+    498
+   ]
+  ],
+  "server": [
+   "camera+8.6",
+   [
+    75,
+    589,
+    520,
+    462
+   ]
+  ],
+  "live": [
+   "camera+12.0",
+   [
+    5,
+    267,
+    660,
+    587
+   ]
+  ],
+  "url": [
+   "camera+14.6",
+   [
+    690,
+    430,
+    860,
+    170
+   ]
+  ],
+  "url2": [
+   "camera+17.0",
+   [
+    690,
+    430,
+    860,
+    170
+   ]
+  ],
+  "same": [
+   "camera+24.2",
+   [
+    690,
+    430,
+    1000,
+    500
+   ]
+  ],
+  "appd": [
+   "app+26.6",
+   [
+    1200,
+    338,
+    680,
+    604
+   ]
+  ],
+  "code": [
+   "send+19",
+   [
+    60,
+    255,
+    1240,
+    740
+   ]
+  ],
+  "res": [
+   "detect+42",
+   [
+    60,
+    755,
+    1010,
+    300
+   ]
+  ]
+ },
  "reels": [
   {
    "n": 1,
+   "kind": "hook",
    "title": "Old phone + Python = photo alert on Telegram #shorts",
-   "headline": "Your old phone can send photo alerts",
    "text": "The phone camera sees a person, YOLO draws the box, and the photo reaches your Telegram. Use it only in your own space, and tell the people there.",
    "tags": [
     "python",
@@ -32,12 +277,46 @@
     "Photo alert on your phone",
     "One mistake = hundreds of alerts",
     "Full video + free code"
+   ],
+   "shots": [
+    [
+     "alert",
+     "box"
+    ],
+    [
+     "walk",
+     "scan"
+    ],
+    [
+     "cam",
+     "wifi"
+    ],
+    [
+     "det",
+     "box2"
+    ],
+    [
+     "box2",
+     "tg"
+    ],
+    [
+     "alert2",
+     "alert"
+    ],
+    [
+     "spam",
+     "spam2"
+    ],
+    [
+     "alert",
+     "dash"
+    ]
    ]
   },
   {
    "n": 2,
+   "kind": "value",
    "title": "One missing class = hundreds of alerts #shorts",
-   "headline": "This mistake floods your phone",
    "text": "Without a cooldown, one person in front of the camera sends an alert on every frame. A small cooldown class sends one, then stays quiet for 60 seconds.",
    "tags": [
     "python",
@@ -65,12 +344,45 @@
     "1 alert, then 60 s quiet",
     "This is just one part of it",
     "Full video + free code"
+   ],
+   "shots": [
+    [
+     "spam",
+     "spam2"
+    ],
+    [
+     "box",
+     "spamtag"
+    ],
+    [
+     "b429",
+     "spam2"
+    ],
+    [
+     "cool"
+    ],
+    [
+     "cool",
+     "cool2"
+    ],
+    [
+     "quiet",
+     "alert2"
+    ],
+    [
+     "box2",
+     "appd"
+    ],
+    [
+     "box",
+     "alert"
+    ]
    ]
   },
   {
    "n": 3,
+   "kind": "teaser",
    "title": "Turn an old Android phone into a Python camera #shorts",
-   "headline": "An old phone is a free camera",
    "text": "Install the IP Webcam app, tap Start server, and add /video to the address. Python can now read the camera over your own Wi-Fi.",
    "tags": [
     "python",
@@ -98,6 +410,40 @@
     "Python can now read it live",
     "Now make it spot people",
     "Full video + free code"
+   ],
+   "shots": [
+    [
+     "ipw",
+     "live"
+    ],
+    [
+     "walk",
+     "scan"
+    ],
+    [
+     "live",
+     "ipw"
+    ],
+    [
+     "ipw",
+     "server"
+    ],
+    [
+     "url",
+     "url2"
+    ],
+    [
+     "live",
+     "same"
+    ],
+    [
+     "box",
+     "alert2"
+    ],
+    [
+     "alert2",
+     "box"
+    ]
    ]
   }
  ]

@@ -1,10 +1,245 @@
 {
  "id": "pfa_weather_alert",
+ "views": {
+  "msg": [
+   "hook+1.6",
+   [
+    655,
+    163,
+    600,
+    533
+   ]
+  ],
+  "msg2": [
+   "hook+3.6",
+   [
+    695,
+    199,
+    520,
+    462
+   ]
+  ],
+  "ch": [
+   "hook+7.6",
+   [
+    560,
+    200,
+    720,
+    640
+   ]
+  ],
+  "srv": [
+   "hook+11.9",
+   [
+    670,
+    236,
+    640,
+    569
+   ]
+  ],
+  "gh": [
+   "demo+4.6",
+   [
+    620,
+    244,
+    620,
+    551
+   ]
+  ],
+  "cloud": [
+   "demo+10.2",
+   [
+    655,
+    234,
+    620,
+    551
+   ]
+  ],
+  "find": [
+   "demo+16.2",
+   [
+    560,
+    163,
+    780,
+    693
+   ]
+  ],
+  "find2": [
+   "demo+18.4",
+   [
+    760,
+    221,
+    560,
+    498
+   ]
+  ],
+  "note": [
+   "demo+24.0",
+   [
+    675,
+    253,
+    600,
+    533
+   ]
+  ],
+  "cards": [
+   "mistake+19",
+   [
+    [
+     100,
+     265,
+     550,
+     285
+    ],
+    [
+     1260,
+     265,
+     550,
+     285
+    ]
+   ]
+  ],
+  "rain": [
+   "mistake+17.5",
+   [
+    100,
+    265,
+    550,
+    285
+   ]
+  ],
+  "wrong": [
+   "mistake+18.5",
+   [
+    1260,
+    265,
+    550,
+    285
+   ]
+  ],
+  "gmt": [
+   "mistake+12.5",
+   [
+    690,
+    285,
+    540,
+    310
+   ]
+  ],
+  "fix": [
+   "mistake+17.8",
+   [
+    100,
+    590,
+    830,
+    370
+   ]
+  ],
+  "fix2": [
+   "mistake+20.2",
+   [
+    100,
+    640,
+    780,
+    190
+   ]
+  ],
+  "tag": [
+   "mistake+23.6",
+   [
+    100,
+    590,
+    830,
+    370
+   ]
+  ],
+  "utc": [
+   "mistake+30.5",
+   [
+    980,
+    590,
+    860,
+    370
+   ]
+  ],
+  "cron": [
+   "schedule+10.2",
+   [
+    60,
+    240,
+    900,
+    440
+   ]
+  ],
+  "cron2": [
+   "schedule+13",
+   [
+    120,
+    350,
+    660,
+    170
+   ]
+  ],
+  "conv": [
+   "schedule+18.6",
+   [
+    1105,
+    245,
+    760,
+    330
+   ]
+  ],
+  "run": [
+   "schedule+35.6",
+   [
+    1100,
+    590,
+    560,
+    230
+   ]
+  ],
+  "yml": [
+   "schedule+26",
+   [
+    60,
+    240,
+    1020,
+    710
+   ]
+  ],
+  "appd": [
+   "app+25",
+   [
+    1185,
+    318,
+    680,
+    604
+   ]
+  ],
+  "win": [
+   "windows+28.6",
+   [
+    1010,
+    196,
+    820,
+    729
+   ]
+  ],
+  "laptop": [
+   "flow+27.6",
+   [
+    970,
+    725,
+    620,
+    140
+   ]
+  ]
+ },
  "reels": [
   {
    "n": 1,
+   "kind": "hook",
    "title": "Python tells me when to take an umbrella ☔ #shorts",
-   "headline": "Rain today? Python tells you first",
    "text": "Every morning GitHub runs the code, checks the next 12 hours, and a Telegram bot tells you when rain is likely. Your laptop can stay off.",
    "tags": [
     "python",
@@ -32,12 +267,46 @@
     "60% or more? You get a message",
     "Even with your laptop off",
     "Full video + free code"
+   ],
+   "shots": [
+    [
+     "msg2",
+     "msg"
+    ],
+    [
+     "ch",
+     "find"
+    ],
+    [
+     "cloud",
+     "appd"
+    ],
+    [
+     "gh",
+     "srv"
+    ],
+    [
+     "cloud",
+     "find2"
+    ],
+    [
+     "find",
+     "note"
+    ],
+    [
+     "laptop",
+     "srv"
+    ],
+    [
+     "msg2",
+     "note"
+    ]
    ]
   },
   {
    "n": 2,
+   "kind": "value",
    "title": "Rain at 2:30 PM, but the alert says 9 AM? #shorts",
-   "headline": "Why is this alert 5½ hours wrong?",
    "text": "The weather API answers in GMT unless you ask for a time zone. One small setting, timezone = auto, gives the city's own time.",
    "tags": [
     "python",
@@ -65,12 +334,44 @@
     "Now it uses the city's own time",
     "GitHub hides the same trap",
     "Full video + free code"
+   ],
+   "shots": [
+    [
+     "cards"
+    ],
+    [
+     "msg",
+     "cards"
+    ],
+    [
+     "gmt",
+     "cards"
+    ],
+    [
+     "fix2"
+    ],
+    [
+     "fix2",
+     "fix"
+    ],
+    [
+     "tag",
+     "rain"
+    ],
+    [
+     "utc",
+     "yml"
+    ],
+    [
+     "appd",
+     "msg2"
+    ]
    ]
   },
   {
    "n": 3,
+   "kind": "teaser",
    "title": "Run Python every morning with your laptop off #shorts",
-   "headline": "Run Python while your laptop is off",
    "text": "One cron line in a GitHub Actions file runs your code every morning. Cron uses UTC, so 1:17 UTC is 6:47 AM in India.",
    "tags": [
     "githubactions",
@@ -98,6 +399,41 @@
     "It now runs every morning",
     "We built a rain alert with it",
     "Full video + free code"
+   ],
+   "shots": [
+    [
+     "srv",
+     "gh"
+    ],
+    [
+     "yml",
+     "run"
+    ],
+    [
+     "gh",
+     "laptop"
+    ],
+    [
+     "cron",
+     "cron2"
+    ],
+    [
+     "cron2",
+     "conv"
+    ],
+    [
+     "run",
+     "note"
+    ],
+    [
+     "cloud",
+     "find",
+     "msg"
+    ],
+    [
+     "note",
+     "msg2"
+    ]
    ]
   }
  ]
