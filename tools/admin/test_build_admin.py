@@ -89,3 +89,22 @@ def test_meta_views_and_missing_insights(monkeypatch):
     fake(monkeypatch, base + [("insights", ("", None)), ("/media", ("", {"data": []})), ("published_posts", ("", {"data": []}))] + info)
     fb, ig = b.meta()
     assert fb["status"] == ig["status"] == "limited" and "read_insights" in fb["note"]
+
+
+def test_approve_rules():
+    import approve as a
+    plan = {"longs": [{"id": "done", "title": "D", "finished": "2026-12-25"}, {"id": "new", "title": "N"}]}
+    led = {"approved": {}, "posts": []}
+    assert a.decide(plan, led, "done", "approve", "2026-12-26") == "D" and led["approved"] == {"done": "2026-12-26"}
+    a.decide(plan, led, "done", "undo", "x")
+    assert led["approved"] == {}
+    led["posts"] = [{"id": "done", "status": "posted"}]
+    for vid, dec in (("new", "approve"), ("other", "approve"), ("done", "undo"), ("done", "x")):
+        with pytest.raises(ValueError):
+            a.decide(plan, led, vid, dec, "x")
+
+
+def test_no_drive_keys_is_not_an_error(monkeypatch):
+    for k in ("DRIVE_CLIENT_ID", "DRIVE_CLIENT_SECRET", "DRIVE_REFRESH_TOKEN"):
+        monkeypatch.delenv(k, raising=False)
+    assert b.drive_links()[0] == {}

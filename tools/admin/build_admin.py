@@ -21,7 +21,8 @@ RANK = {"green": 0, "amber": 1, "red": 2}
 LONG_PLATFORMS = ["youtube", "blog", "facebook", "pinterest"]
 REEL_PLATFORMS = ["youtube", "instagram", "facebook", "pinterest"]
 SECRETS = ["YT_CLIENT_ID", "YT_CLIENT_SECRET", "META_PAGE_TOKEN", "PINTEREST_APP_ID", "PINTEREST_APP_SECRET",
-           "PINTEREST_REFRESH_TOKEN", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "HF_TOKEN", "LONGVID_VOICE_KEY"]
+           "PINTEREST_REFRESH_TOKEN", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "HF_TOKEN", "LONGVID_VOICE_KEY",
+           "DRIVE_CLIENT_ID", "DRIVE_CLIENT_SECRET", "DRIVE_REFRESH_TOKEN", "ADMIN_GH_TOKEN"]
 
 
 class ApiError(Exception):
@@ -355,6 +356,18 @@ def website():
 
 
 # ── Put together ─────────────────────────────────────────────────────────────
+def drive_links():
+    """{video id: private Drive link}. An empty answer only hides the View buttons."""
+    sys.path.insert(0, str(ROOT / "tools/drive"))
+    import drive
+    if not drive.configured():
+        return {}, "Drive keys are not set, so there are no View video links."
+    try:
+        return {n[:-4]: u for n, u in drive.listing(drive.token()).items() if n.endswith(".mp4")}, None
+    except drive.DriveError as e:
+        return {}, f"View video links are missing: {e}"
+
+
 def attention(d, plan):
     out = []
     add = lambda level, text, tab: out.append({"level": level, "text": text, "tab": tab})
@@ -375,8 +388,11 @@ def attention(d, plan):
     for v in d["tracker"]["longs"]:
         if v["stage"] == "Your approval":
             add("you", f"“{v['title']}” is finished and waits for your approval", "tracker")
+            out[-1]["video"] = v["id"]
         elif v["stage"] == "Planned" and v["build_week"] and today() > date.fromisoformat(v["build_week"]) + timedelta(days=6):
             add("amber", f"“{v['title']}” is behind its build week", "tracker")
+    if d.get("drive_note"):
+        add("amber", d["drive_note"], "tracker")
     if not plan.get("launch_date"):
         add("you", "Launch date is not decided, so posting dates are empty", "tracker")
     for w in plan.get("waiting_on", []):
@@ -399,6 +415,10 @@ def build(previous=None):
          "analytics": {"youtube": yt, "instagram": ig, "facebook": fb, "pinterest": guard(pinterest)},
          "health": guard(health),
          "topics": json.loads((ROOT / "plan/project_pool_additions.json").read_text(encoding="utf-8"))["new_topics"]}
+    links, d["drive_note"] = drive_links()
+    for v in d["tracker"]["longs"]:
+        v["video"] = links.get(v["id"])
+    d["approve_key"] = os.environ.get("ADMIN_GH_TOKEN", "").strip() or None      # only inside the encrypted data
     if d["health"]["status"] == "ok":
         d["health"]["checks"].append(website())
     hist = (previous or {}).get("history", {})
@@ -453,6 +473,7 @@ def main():
     if a.send_password and pw:
         ok = telegram("Python for AI admin\nhttps://%s.github.io/%s/admin/\nPassword: %s\n\nKeep this message private." % (*REPO.split("/"), pw))
         print("Password sent to Telegram." if ok else "Password could not be sent.")
+    print("Drive:", d["drive_note"] or f"{sum(bool(v['video']) for v in d['tracker']['longs'])} video link(s)", "| approve key:", "set" if d["approve_key"] else "not set")
     print("Built:", {k: v["status"] for k, v in d["analytics"].items()}, "health:", d["health"]["status"])
 
 

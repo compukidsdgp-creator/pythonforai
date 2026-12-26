@@ -1,0 +1,42 @@
+name: "Render a video to Drive"
+run-name: "Render: ${{ inputs.video }}"
+on:
+  workflow_dispatch:
+    inputs:
+      video: {description: "Video id (studio/specs/<id>.json)", required: true}
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: render-${{ inputs.video }}
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      VIDEO_ID: ${{ inputs.video }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the video id
+        run: '[[ "$VIDEO_ID" =~ ^[a-z0-9_]+$ ]] && test -f "studio/specs/$VIDEO_ID.json" && test -f "studio/templates/$VIDEO_ID.html"'
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter fonts-noto-color-emoji fonts-noto-core >/dev/null
+          pip install --quiet playwright numpy scipy soundfile
+          playwright install --with-deps chromium >/dev/null
+      - name: Render
+        run: python3 studio/render.py "$VIDEO_ID" --out "$RUNNER_TEMP/video.mp4"
+      - name: Save to the private Drive folder
+        env:
+          DRIVE_CLIENT_ID: ${{ secrets.DRIVE_CLIENT_ID }}
+          DRIVE_CLIENT_SECRET: ${{ secrets.DRIVE_CLIENT_SECRET }}
+          DRIVE_REFRESH_TOKEN: ${{ secrets.DRIVE_REFRESH_TOKEN }}
+        run: python3 tools/drive/drive.py upload "$RUNNER_TEMP/video.mp4" "$VIDEO_ID.mp4"
+      - name: Refresh the admin and tell the owner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          gh workflow run admin.yml
+          curl -s -o /dev/null "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" --data-urlencode "chat_id=${CHAT_ID}" --data-urlencode "text=Python for AI: ${VIDEO_ID} is ready to watch in the admin, in about 2 minutes. https://compukidsdgp-creator.github.io/pythonforai/admin/#tracker" || true

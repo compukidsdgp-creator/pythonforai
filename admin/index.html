@@ -67,6 +67,14 @@ td.c{white-space:nowrap}
 .goal{margin:12px 0}
 .goal div{height:10px;border-radius:5px;background:#24395f;overflow:hidden;margin-top:4px}
 .goal i{display:block;height:100%;background:var(--mark);border-radius:5px}
+.act{display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center}
+.act a,.act button,.list .act button{font-weight:700;font-size:13px;border-radius:7px;padding:6px 12px;text-decoration:none;white-space:nowrap;margin:0}
+.act a{border:1px solid #9ccbff}
+.act button,.list .act button{border:1px solid var(--yellow);background:var(--yellow);color:#13213a}
+.act button.quiet{background:none;color:var(--soft);border-color:var(--line)}
+.act button:disabled{opacity:.6;cursor:default}
+.list .act{margin-left:auto}
+#say{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--yellow);border-radius:10px;padding:12px 18px;max-width:min(520px,92vw);z-index:9}
 .empty{color:var(--soft);padding:14px 16px;margin:0}
 @media(max-width:600px){.when{margin-left:0;width:100%}h1{font-size:21px}.list li{flex-wrap:wrap}}
 </style>
@@ -86,6 +94,7 @@ td.c{white-space:nowrap}
     <nav role="tablist" id="nav"></nav>
   </div></header>
   <main id="main"></main>
+  <div id="say" role="status" hidden></div>
 </div>
 <script>
 const $=s=>document.querySelector(s);
@@ -106,6 +115,29 @@ async function unlock(pw){
 }
 const stats=a=>`<div class="stats">${a.map(([l,v])=>`<div><strong>${esc(v)}</strong><span>${esc(l)}</span></div>`).join('')}</div>`;
 
+// Buttons for one video: view it in Drive, approve it, or take an approval back. "sent" holds decisions made on this screen.
+const sent={};
+function actions(v){
+  const view=/^https:\/\//.test(v.video||'')?`<a href="${esc(v.video)}" target="_blank" rel="noopener">▶ View video</a>`:v.finished?'<span class="wait" style="font-size:13px">Video link coming</span>':'';
+  const s=sent[v.id]; let b='';
+  if(s) b=`<span class="green" style="font-size:13px;font-weight:700">${s==='busy'?'Saving…':s==='approve'?'✓ Approved':'Approval removed'}</span>`;
+  else if(v.stage==='Your approval') b=`<button data-do="approve" data-id="${esc(v.id)}">Approve</button>`;
+  else if(v.stage==='Approved') b=`<button class="quiet" data-do="undo" data-id="${esc(v.id)}">Undo approval</button>`;
+  return `<span class="act">${view}${b}</span>`;
+}
+function say(t){const e=$('#say');e.textContent=t;e.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>e.hidden=true,9000)}
+async function decide(id,decision){
+  const v=D.tracker.longs.find(x=>x.id===id); if(!v||sent[id]) return;
+  if(window.PREVIEW){sent[id]=decision;draw();say('Preview only: nothing was saved.');return}
+  if(!D.approve_key){say('Add the one-time key first: a GitHub secret named ADMIN_GH_TOKEN. Then refresh the admin.');return}
+  sent[id]='busy';draw();
+  try{
+    const r=await fetch(`https://api.github.com/repos/${D.repo}/actions/workflows/approve.yml/dispatches`,{method:'POST',headers:{Authorization:'Bearer '+D.approve_key,Accept:'application/vnd.github+json'},body:JSON.stringify({ref:'main',inputs:{video:id,decision}})});
+    if(!r.ok) throw Error(r.status);
+    sent[id]=decision;say(`${decision==='approve'?'Approved':'Approval removed'}: ${v.title}. Telegram confirms it in about a minute.`);
+  }catch(e){delete sent[id];say(/^40[13]$/.test(e.message)?'GitHub refused the key. It may have expired; make a new one.':'Not saved. Check your connection and try again.')}
+  draw();
+}
 function overview(){
   const T=D.tracker,y=D.analytics.youtube,g=y.goal,posted=l=>l.reduce((n,r)=>n+Object.values(r.cells).filter(c=>c.status==='posted').length,0);
   const word={red:'Fix',you:'You',amber:'Check',wait:'Waiting'};
@@ -114,7 +146,7 @@ function overview(){
     ['Long posts live',posted(T.longs)],['Reels posts live',posted(T.reels)],
     ['Followers, all platforms',Object.values(D.analytics).some(a=>a.followers!=null)?num(Object.values(D.analytics).reduce((n,a)=>n+(a.followers||0),0)):'–'],
     ['Launch date',T.launch_date?day(T.launch_date):'Not set']]);
-  h+='<h2>Needs attention</h2>'+(D.attention.length?`<ul class="list">${D.attention.map(a=>`<li><span class="tag ${a.level}">${word[a.level]}</span><span>${esc(a.text)}</span>${a.tab!=='overview'?`<button data-go="${a.tab}">Open</button>`:''}</li>`).join('')}</ul>`:'<p class="empty">Nothing right now.</p>');
+  h+='<h2>Needs attention</h2>'+(D.attention.length?`<ul class="list">${D.attention.map(a=>`<li><span class="tag ${a.level}">${word[a.level]}</span><span>${esc(a.text)}</span>${a.video?actions(T.longs.find(v=>v.id===a.video)):a.tab!=='overview'?`<button data-go="${a.tab}">Open</button>`:''}</li>`).join('')}</ul>`:'<p class="empty">Nothing right now.</p>');
   h+='<h2>Road to YouTube earnings</h2>';
   const bar=(l,v,m)=>`<div class="goal">${l}: ${num(v)} of ${num(m)}<div><i style="width:${Math.min(100,100*v/m)}%"></i></div></div>`;
   h+=g?`<div class="pf">${bar('Subscribers',g.subs,1000)}${bar('Watch hours from long videos, 12 months',g.hours,8000)}<p class="sub" style="margin:0">Or ${num(g.shorts)} of 2,00,00,000 Shorts views in 90 days. This is an estimate and can include private views; YouTube Studio has the official count.</p></div>`:'<p class="empty">Appears once YouTube data is loaded.</p>';
@@ -130,8 +162,8 @@ const COL={'Your approval':'you',Approved:'green',Posted:'green',Posting:'green'
 function tracker(){
   const T=D.tracker,table=(rows,pf,reel)=>{
     rows=rows.filter(r=>(!F.stage||r.stage===F.stage)&&(r.title+' '+(r.name||'')).toLowerCase().includes(F.q.toLowerCase()));
-    return rows.length?`<div class="scroll"><table><thead><tr><th>Video</th><th>Stage</th>${reel?'':'<th>Build week</th>'}${pf.map(p=>`<th>${reel&&p==='youtube'?'YouTube Shorts':NAMES[p]}</th>`).join('')}</tr></thead><tbody>${
-      rows.map(r=>`<tr><td>${reel?esc(r.name):esc(r.title)}<small>${esc(reel?r.title:r.playlist)}</small></td><td class="c"><span class="tag ${COL[r.stage]||'wait'}">${esc(r.stage)}</span></td>${reel?'':`<td class="c">${r.finished?'Done '+day(r.finished):day(r.build_week)}</td>`}${pf.map(p=>`<td class="c">${cell(r.cells[p])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<p class="empty">No matching videos.</p>'};
+    return rows.length?`<div class="scroll"><table><thead><tr><th>Video</th><th>Stage</th>${reel?'':'<th>Review</th><th>Build week</th>'}${pf.map(p=>`<th>${reel&&p==='youtube'?'YouTube Shorts':NAMES[p]}</th>`).join('')}</tr></thead><tbody>${
+      rows.map(r=>`<tr><td>${reel?esc(r.name):esc(r.title)}<small>${esc(reel?r.title:r.playlist)}</small></td><td class="c"><span class="tag ${COL[r.stage]||'wait'}">${esc(r.stage)}</span></td>${reel?'':`<td class="c">${actions(r)}</td><td class="c">${r.finished?'Done '+day(r.finished):day(r.build_week)}</td>`}${pf.map(p=>`<td class="c">${cell(r.cells[p])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<p class="empty">No matching videos.</p>'};
   const st=[...new Set([...T.longs,...T.reels].map(r=>r.stage))];
   return `<h1>Posting tracker</h1><p class="sub">${T.launch_date?'Dates are planned until a post goes live.':'Posting dates fill in once the launch date is decided.'} Nothing is posted before you approve the video.</p>
   <div class="filters"><input id="q" type="search" placeholder="Search videos" aria-label="Search videos" value="${esc(F.q)}"><select id="stage" aria-label="Stage"><option value="">All stages</option>${st.map(s=>`<option${s===F.stage?' selected':''}>${esc(s)}</option>`).join('')}</select></div>
@@ -187,7 +219,7 @@ function start(d){
   $('#when').innerHTML=`Updated ${new Date(D.built).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})} · ${link(`https://github.com/${D.repo}/actions/workflows/admin.yml`,'Refresh on GitHub')}`;
   const h=location.hash.slice(1); if(VIEW[h]) tab=h; draw();
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){tab=b.dataset.go;F={q:'',stage:'',pl:''};try{history.replaceState(null,'','#'+tab)}catch(e){}draw();scrollTo(0,0)}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-do]');if(a){decide(a.dataset.id,a.dataset.do);return}const b=e.target.closest('[data-go]');if(b){tab=b.dataset.go;F={q:'',stage:'',pl:''};try{history.replaceState(null,'','#'+tab)}catch(e){}draw();scrollTo(0,0)}});
 document.addEventListener('input',e=>{const i=e.target;if(['q','stage','pl'].includes(i.id)){F[i.id]=i.value;const p=i.selectionStart;draw();const n=$('#'+i.id);n.focus();if(i.id==='q')n.setSelectionRange(p,p)}});
 document.addEventListener('pointerover',e=>{const r=e.target.closest?.('[data-tip]');document.querySelectorAll('.tip').forEach(t=>t.hidden=true);if(r){const c=r.closest('.chart'),t=c.querySelector('.tip'),s=c.querySelector('svg');t.textContent=r.dataset.tip;t.style.left=Math.min(90,Math.max(12,r.dataset.x))+'%';t.style.top=s.offsetTop+s.getBoundingClientRect().height*r.dataset.y/100+'px';t.hidden=false}});
 $('#login form').addEventListener('submit',async e=>{e.preventDefault();$('#err').textContent='';const b=$('#login button');b.disabled=true;try{start(await unlock($('#pw').value.trim()))}catch(x){$('#err').textContent=x.message==='nodata'?'The admin data has not been built yet.':x.name==='OperationError'?'That password is not right. Try again.':'Could not load the admin data. Check your connection and try again.'}b.disabled=false});
