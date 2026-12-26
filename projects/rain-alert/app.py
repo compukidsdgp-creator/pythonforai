@@ -15,7 +15,7 @@ def load(name):
 
 
 name = st.text_input("City", "Kolkata").strip()
-limit = st.slider("Tell me when the chance of rain is at least (%)", 30, 90, 60, 5)
+limit = st.slider("Count it as rain when the chance is at least (%)", 30, 90, 60, 5)
 if not name:
     st.stop()
 try:
@@ -35,6 +35,6 @@ right.metric("Next rain", windows[0][0].strftime("%I %p").lstrip("0") if windows
 
 hours = [(t, p) for t, p in zip(data["hourly"]["time"], data["hourly"]["precipitation_probability"])
          if t > now.isoformat()][:12]
-st.bar_chart({"Hour ending": [t[11:16] if t[:10] == hours[0][0][:10] else f"+1 {t[11:16]}" for t, _ in hours],
+st.bar_chart({"Hour ending": [t[11:16] if t[:10] == hours[0][0][:10] else f"Tomorrow {t[11:16]}" for t, _ in hours],
               "Chance of rain (%)": [p for _, p in hours]}, x="Hour ending", y="Chance of rain (%)")
 st.caption("Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0)")

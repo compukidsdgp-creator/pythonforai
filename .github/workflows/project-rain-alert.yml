@@ -23,3 +23,23 @@ jobs:
         run: |
           for c in Kolkata Mumbai Singapore London; do echo "== $c"; CITY="$c" python check.py --dry-run; done
           CITY="Zzqxyv" python check.py --dry-run && exit 1 || echo "Unknown city handled"
+      - name: Half-hour time zones (does 5:30 shift the hourly values?)
+        run: |
+          python - <<'E'
+          import requests
+          f = lambda tz: requests.get("https://api.open-meteo.com/v1/forecast", timeout=20, params={"latitude": 22.57, "longitude": 88.36, "hourly": "temperature_2m", "forecast_days": 3, "timezone": tz}).json()["hourly"]
+          g, a = f("GMT"), f("auto")
+          G, A = dict(zip(g["time"], g["temperature_2m"])), dict(zip(a["time"], a["temperature_2m"]))
+          day = g["time"][24][:10]
+          for h in range(5, 9):
+              print("SHIFT GMT", f"{h:02}:00", G[f"{day}T{h:02}:00"], "| IST", f"{h+5:02}:00", A[f"{day}T{h+5:02}:00"], f"{h+6:02}:00", A[f"{day}T{h+6:02}:00"])
+          E
+      - name: Tell me on Telegram
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          curl -s -o /dev/null "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${CHAT_ID}" \
+            --data-urlencode "text=✅ Rain Alert: tests passed, new version is live — ${MSG}"

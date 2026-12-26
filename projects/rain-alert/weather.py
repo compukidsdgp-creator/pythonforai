@@ -48,4 +48,4 @@ def rain_windows(data, now, hours=12, limit=60):
 def message(city, windows):
     clock = lambda t: t.strftime("%I %p").lstrip("0")
     lines = [f"{clock(a)} to {clock(b)}: {p}% chance" for a, b, p in windows]
-    return f"☔ Rain likely in {city} today\n" + "\n".join(lines) + "\nTake an umbrella!"
+    return f"☔ Rain likely in {city} in the next 12 hours\n" + "\n".join(lines) + "\nTake an umbrella!"

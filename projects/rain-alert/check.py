@@ -21,10 +21,11 @@ def main():
         return "City not found. Check the CITY value."
     data = get_forecast(city["latitude"], city["longitude"])
     windows = rain_windows(data, local_now(data))
-    if not windows:
+    testing = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"     # the "Run workflow" button
+    if not windows and not testing:
         print("No rain likely in the next 12 hours, so no message.")
         return None
-    text = message(city["name"], windows)
+    text = message(city["name"], windows) if windows else f"Test OK: no rain likely in {city['name']} in the next 12 hours."
     print(text)
     if "--dry-run" in sys.argv:
         return None

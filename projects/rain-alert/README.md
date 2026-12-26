@@ -5,12 +5,12 @@ Your laptop can stay off. There is also a small Streamlit dashboard.
 Free tools only: Python, the Open-Meteo weather API (no key), GitHub Actions and your own Telegram bot.
 
 ## Get the morning alert
-1. Copy this repo to your own GitHub account.
+1. Copy this repo to your own GitHub account. If you fork it, open the **Actions** tab and enable the workflows.
 2. Telegram: open **@BotFather** → `/newbot` → copy the token. Send your bot any message, then open
    `https://api.telegram.org/bot<TOKEN>/getUpdates` and copy `"chat":{"id": …}`.
 3. In your repo: **Settings → Secrets and variables → Actions** → add `BOT_TOKEN` and `CHAT_ID`.
 4. Change `CITY` in `.github/workflows/rain.yml`.
-5. **Actions → Morning rain check → Run workflow** to test it. No message means no rain is likely; the log says so.
+5. **Actions → Morning rain check → Run workflow** to test it. You get a message even if no rain is likely. If not, check the log.
 
 GitHub can start a scheduled run late, and it pauses schedules in a public repo after 60 days without activity.
 

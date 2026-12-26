@@ -38,6 +38,17 @@ def test_message_text():
     assert "2 PM to 5 PM: 85% chance" in m
 
 
+def test_button_sends_even_on_a_dry_day(monkeypatch):
+    sent = []
+    monkeypatch.setattr(check, "find_city", lambda n: {"name": n, "latitude": 1, "longitude": 1})
+    monkeypatch.setattr(check, "get_forecast", lambda a, b: dict(data([0] * 48), utc_offset_seconds=0))
+    monkeypatch.setattr(check, "send_text", lambda t, c, m: sent.append(m) or True)
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule")
+    assert check.main() is None and sent == []
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")
+    assert check.main() is None and sent[0].startswith("Test OK")
+
+
 def test_send_text_never_raises(monkeypatch):
     def boom(*a, **k):
         raise check.requests.ConnectionError("offline")
