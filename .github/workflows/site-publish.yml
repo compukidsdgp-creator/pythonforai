@@ -1,0 +1,35 @@
+name: "Website: publish"
+run-name: "Website: ${{ inputs.mode }}"
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: "check = trial, uploads nothing", type: choice, options: [check, publish], default: check}
+permissions:
+  contents: read
+concurrency:
+  group: site
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SITE_FTP_HOST: ${{ secrets.SITE_FTP_HOST }}
+      SITE_FTP_USER: ${{ secrets.SITE_FTP_USER }}
+      SITE_FTP_PASSWORD: ${{ secrets.SITE_FTP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trial run
+        run: python3 tools/site/publish.py check
+      - name: Full backup to private Drive
+        if: inputs.mode == 'publish'
+        env:
+          DRIVE_FOLDER: Python for AI website backups
+          DRIVE_CLIENT_ID: ${{ secrets.DRIVE_CLIENT_ID }}
+          DRIVE_CLIENT_SECRET: ${{ secrets.DRIVE_CLIENT_SECRET }}
+          DRIVE_REFRESH_TOKEN: ${{ secrets.DRIVE_REFRESH_TOKEN }}
+        run: |
+          python3 tools/site/site.py backup "$RUNNER_TEMP/site.zip"
+          python3 tools/drive/drive.py upload "$RUNNER_TEMP/site.zip" "pythonforai.in before publishing $(TZ=Asia/Kolkata date '+%F %H.%M').zip"
+      - name: Publish
+        if: inputs.mode == 'publish'
+        run: python3 tools/site/publish.py publish
