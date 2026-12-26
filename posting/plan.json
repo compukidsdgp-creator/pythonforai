@@ -14,7 +14,7 @@
     {"id": "pfa_person_alert", "title": "Person Detection Alert on Telegram", "playlist": "12 Phone camera vision", "finished": "2026-12-25"},
     {"id": "pfa_excel_dash", "title": "Excel Sales Dashboard from Raw Data", "playlist": "1 Advanced Excel", "finished": "2026-12-25"},
     {"id": "pfa_phone_distraction", "title": "Phone Distraction Detector", "playlist": "12 Phone camera vision", "finished": "2026-12-26"},
-    {"id": "pfa_weather_alert", "title": "Weather app with a Telegram rain alert", "playlist": "8 Streamlit apps", "build_week": "2026-12-28"},
+    {"id": "pfa_weather_alert", "title": "Weather app with a Telegram rain alert", "playlist": "8 Streamlit apps", "finished": "2026-12-26"},
     {"id": "pfa_excel_auto", "title": "Excel report that updates itself every morning", "playlist": "6 Excel automation", "build_week": "2027-01-04"},
     {"id": "pfa_python_daily", "title": "Run Python every day for free (GitHub Actions)", "playlist": "7 GitHub automations", "build_week": "2027-01-04"},
     {"id": "pfa_chat_pdf", "title": "Chat with your PDF, free", "playlist": "10 Generative AI", "build_week": "2027-01-11"},
