@@ -169,10 +169,10 @@ a{text-decoration:none;color:inherit}
 }
 
 </style>
-  <link rel="stylesheet" href="assets/css/shared.css?v=20261226c"/>
+  <link rel="stylesheet" href="assets/css/shared.css?v=20261226d"/>
 </head>
 <body data-page="post">
-  <script src="assets/js/nav.js?v=20261226c"></script>
+  <script src="assets/js/nav.js?v=20261226d"></script>
 <div id="read-progress"></div>
 
 <!-- NAV -->
@@ -316,6 +316,7 @@ var BLOG_DATA = [
 
 function loadPost(data){
   var post=data.find(function(p){return p.slug===slug;});
+    if(post&&post.url){window.location.replace(post.url);return;}
     if(!post){document.getElementById('skel-wrap').style.display='none';document.getElementById('not-found').style.display='block';return;}
 
     /* Update meta */
@@ -364,7 +365,7 @@ function loadPost(data){
       var imgHtml=p.thumbnail
         ?'<img src="'+p.thumbnail+'" alt="'+p.title+'" loading="lazy" onerror="this.parentElement.style.background=\''+gradients[i%gradients.length]+'\';this.remove()"/>'
         :'<div class="rel-card-ph" style="background:'+gradients[i%gradients.length]+'">'+catEmoji[p.category]+'</div>';
-      return '<div class="rel-card" onclick="window.location.href=\'post.html?slug='+p.slug+'\'">'+imgHtml+'<div class="rel-body"><div class="rel-title">'+p.title+'</div><div class="rel-meta">'+formatDate(p.date)+' · '+p.read_time+'</div></div></div>';
+      return '<div class="rel-card" onclick="window.location.href=\''+(p.url||'post.html?slug='+p.slug)+'\'">'+imgHtml+'<div class="rel-body"><div class="rel-title">'+p.title+'</div><div class="rel-meta">'+formatDate(p.date)+' · '+p.read_time+'</div></div></div>';
     }).join('');
 
     /* Show */

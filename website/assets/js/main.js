@@ -467,7 +467,7 @@ if(document.readyState==='loading'){
     scroll.innerHTML=posts.map(function(p,i){
       var bg=grads[i%grads.length];
 
-      return '<div class="bs-card" data-slug="'+p.slug+'" style="cursor:pointer">'
+      return '<div class="bs-card'+(p.url?' own-post':'')+'" data-url="'+(p.url||'post.html?slug='+p.slug)+'" style="cursor:pointer">'
         +'<div class="bs-thumb" style="background:'+bg+';">'+(p.thumbnail?'<img src="'+p.thumbnail+'" alt="'+p.title+'" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>':'')
         +'<span class="bs-cat" style="background:'+(catColors[p.category]||'rgba(99,102,241,.85)')+'">'+p.category+'</span>'
         +(p.featured?'<span style="position:absolute;top:10px;right:10px;background:#B45309;color:#fff;font-size:.6rem;font-weight:700;padding:3px 8px;border-radius:50px">⭐ Featured</span>':'')
@@ -482,7 +482,7 @@ if(document.readyState==='loading'){
     // Attach click handlers
     scroll.querySelectorAll('.bs-card').forEach(function(card){
       card.addEventListener('click',function(){
-        window.location.href='post.html?slug='+card.getAttribute('data-slug');
+        window.location.href=card.getAttribute('data-url');
       });
     });
 

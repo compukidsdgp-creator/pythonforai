@@ -86,10 +86,10 @@ def page(slug, p, yt, asset, others):
     return re.sub(r"\{\{([A-Z0-9]+)\}\}", lambda m: v[m.group(1)], t)      # one pass, so code that contains {{ }} is left alone
 
 
-CARD_CSS = """<style>.pfa-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:28px;font-family:Inter,system-ui,sans-serif;text-align:left}
-.pfa-card{background:#0e1b31;color:#edf3fc;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}.pfa-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
-.pfa-card div{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}.pfa-card h3{font-size:21px;line-height:1.2;letter-spacing:-.02em;margin:0;color:inherit}.pfa-card p{color:#adbdd6;font-size:16px;line-height:1.5;margin:0}.pfa-card small{color:#ffd43b;font-size:14.5px;font-weight:600}
-.pfa-card nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:12px}.pfa-card a{color:#edf3fc;font-weight:650;font-size:15.5px;text-decoration:none;border:1px solid #3a5585;border-radius:9px;padding:9px 15px}.pfa-card a.p{background:#ffd43b;border-color:#ffd43b;color:#14223a}.pfa-card a:focus-visible{outline:3px solid #6aa5ff;outline-offset:2px}</style>"""
+CARD_CSS = """<style>.pfa-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;font-family:Inter,system-ui,sans-serif;text-align:left}
+.pfa-card{width:min(100%,358px);background:#0e1b31;color:#edf3fc;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}.pfa-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.pfa-card div{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}.pfa-card h3{font-size:21px;line-height:1.2;letter-spacing:-.02em;margin:0;color:#edf3fc!important}.pfa-card p{color:#adbdd6;font-size:16px;line-height:1.5;margin:0}.pfa-card small{color:#ffd43b;font-size:14.5px;font-weight:600}
+.pfa-card nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:12px}.pfa-card a{color:#edf3fc;font-weight:650;font-size:15.5px;text-decoration:none;border:1px solid #3a5585;border-radius:9px;padding:9px 13px}.pfa-card a.p{background:#ffd43b;border-color:#ffd43b;color:#14223a}.pfa-card a:focus-visible{outline:3px solid #6aa5ff;outline-offset:2px}</style>"""
 
 
 def cards(posts, kind, asset, base="blog/"):

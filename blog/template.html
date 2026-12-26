@@ -3,6 +3,7 @@
 <title>{{TITLE}} | Python for AI</title>
 {{META}}
 <script type="application/ld+json">{{LD}}</script>
+<script>try{if(localStorage.getItem("dm")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 <style>
 @font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url({{INTER}}) format("woff2")}
 @font-face{font-family:JB;font-weight:100 800;font-display:swap;src:url({{JB}}) format("woff2")}
@@ -37,7 +38,7 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:30px 0 50px;colo
 .walk{display:flex;flex-direction:column-reverse;gap:0}.code{top:66px;height:44vh;z-index:5;border-radius:0 0 14px 14px;margin-inline:-20px}.pane{font-size:12.5px}.ln{padding-left:44px}.ln::before{width:30px}.tabs button{padding:10px 11px;font-size:13px}.walk ol{padding-bottom:20px}.step{min-height:44vh;padding-left:18px}.step h3{font-size:22px}.out{border-left:0;border-top:1px solid #2b426a}.run textarea{height:360px;font-size:13px}.git{flex-direction:column;align-items:flex-start;padding:28px 24px}.git .btn{margin:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
-<header><div class="w"><a class="brand" href="https://pythonforai.in/"><img src="{{LOGO}}" alt="">Python for <i>AI</i></a><nav><a href="#video">Video</a><a href="#code">Code</a><a href="#run">Run it</a><a href="#setup">Set up</a><a href="https://pythonforai.in/blog.html">All posts</a></nav><button class="th" id="th">Light mode</button></div><div id="bar"></div></header>
+<header><div class="w"><a class="brand" href="https://pythonforai.in/"><img src="{{LOGO}}" alt=""><span>Python for <i>AI</i></span></a><nav><a href="#video">Video</a><a href="#code">Code</a><a href="#run">Run it</a><a href="#setup">Set up</a><a href="https://pythonforai.in/blog.html">All posts</a></nav><button class="th" id="th">Light mode</button></div><div id="bar"></div></header>
 <main>
 <div class="w hero"><div><h1>{{H1}}</h1><p class="lead">{{DEK}}</p>
 <div class="acts"><a class="btn p" href="#video">Watch the build</a><a class="btn" href="{{GH}}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>Get the code</a></div>
@@ -84,5 +85,5 @@ $('#go').onclick=()=>{const b=$('#go'),o=$('#res');b.disabled=true;let tm;const 
  const lost=()=>{wk&&wk.terminate();wk=null;end('Python could not be downloaded. Check your internet connection and run it again.')};const on=e=>{if(e.data.ready)go();else if(e.data.fail)lost();else end(e.data.out||'Finished. Nothing was printed.')};if(wk){wk.onmessage=on;go()}else{b.textContent='Loading Python';try{wk=mk();wk.onmessage=on;wk.onerror=lost}catch{lost()}}};
 $('#src').onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();$('#go').click()}};
 $('#wa').href='https://wa.me/?text='+encodeURIComponent({{SHAREJS}}+PAGE);$('#li').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(PAGE);$('#cl').onclick=e=>copy(e.target,PAGE);
-$('#th').onclick=e=>{const d=document.documentElement,l=d.dataset.theme==='dark';d.dataset.theme=l?'light':'dark';e.target.textContent=l?'Dark mode':'Light mode'};
+const mode=()=>{$('#th').textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'};mode();$('#th').onclick=()=>{const d=document.documentElement.dataset;d.theme=d.theme==='dark'?'light':'dark';try{localStorage.setItem('dm',d.theme)}catch(e){}mode()};
 </script></body></html>

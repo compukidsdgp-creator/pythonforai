@@ -5,7 +5,7 @@
     <div class="sn-inner">
       <a href="index.html" class="sn-brand">
         <div class="sn-logo"></div>
-        <span>AI <span class="sn-amp">&amp;</span> Python</span>
+        <span>Python for <span class="pfa-ai">AI</span></span>
       </a>
 
       <div class="sn-links">
@@ -49,7 +49,7 @@
   <!-- Mobile -->
   <div class="sn-mob" id="snMob">
     <div class="sn-mob-top">
-      <a href="index.html" class="sn-brand"><div class="sn-logo"></div><span>AI &amp; Python</span></a>
+      <a href="index.html" class="sn-brand"><div class="sn-logo"></div><span>Python for <span class="pfa-ai">AI</span></span></a>
       <div style="display:flex;align-items:center;gap:8px">
         <button onclick="closeMob()" class="sn-mob-close"><i class="bi bi-x-lg"></i></button>
       </div>
@@ -87,7 +87,8 @@
 .sn-brand{font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:700;color:#fff;display:flex;align-items:center;gap:9px;text-decoration:none}
 .sn-logo{width:36px;height:36px;background:url(assets/images/pfa-mark-on-dark.svg) center/contain no-repeat;flex-shrink:0}
 [data-theme="light"] .sn-logo{background-image:url(assets/images/pfa-mark-on-light.svg)}
-.sn-amp{color:#60A5FA}
+.pfa-ai{color:#ffd43b}
+[data-theme="light"] .pfa-ai{background:#ffd43b;color:#14223a;border-radius:5px;padding:0 6px}
 .sn-links{display:flex;align-items:center;gap:6px;margin-left:auto}
 .sn-inner{gap:16px}
 @media(min-width:992px){.sn-mob-right{display:none!important}}

@@ -721,3 +721,7 @@ html{overflow-x:hidden}
 [data-theme="light"] :is(.nav-brand .ni,.fl-icon){background-image:url(../images/pfa-mark-on-light.svg)!important}
 @media(min-width:992px) and (max-width:1399px){.nav-inner{gap:8px}.nav-links{gap:0!important}.nav-link{padding:7px 6px;font-size:.79rem}}
 @media(max-width:1199px){.nav-links{display:none!important}#nav-tog{display:flex!important}}
+.pfa-ai{color:#ffd43b}
+[data-theme="light"] .pfa-ai{background:#ffd43b;color:#14223a;border-radius:5px;padding:0 6px}
+.nav-brand,.sn-brand{white-space:nowrap}
+.own-post .bs-cat{left:auto;right:10px}

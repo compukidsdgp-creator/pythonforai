@@ -199,3 +199,4 @@ html{overflow-x:hidden}
 /* Approved logo mark */
 .site-footer .sf-brand .sf-mark{width:32px;height:32px;background:url(../images/pfa-mark-on-dark.svg) center/contain no-repeat;flex-shrink:0}
 [data-theme="light"] .site-footer .sf-brand .sf-mark{background-image:url(../images/pfa-mark-on-light.svg)}
+.own-post .bc-cat{left:auto;right:12px}

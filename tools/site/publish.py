@@ -17,16 +17,29 @@ def get(f, name):
     b = io.BytesIO(); f.retrbinary("RETR " + name, b.write); return b.getvalue()
 
 
+def folder(f, name):
+    """Make the folder a new file goes into, one level at a time. An existing folder is fine."""
+    parts = name.split("/")[:-1]
+    for i in range(len(parts)):
+        try: f.mkd("/".join(parts[:i + 1]))
+        except ftplib.error_perm: pass
+
+
 def put(f, name, data):
     f.storbinary("STOR " + name, io.BytesIO(data))
     if get(f, name) != data:
         raise site.SiteError(f"{name} did not arrive correctly")
 
 
+def order(name):
+    """Styles, scripts and pictures first, then new posts, then the pages and lists that link to them."""
+    return (2 if name.endswith((".json", ".xml")) or (name.endswith(".html") and not name.startswith("blog/")) else 1 if name.endswith(".html") else 0), name
+
+
 def plan(f, web, known):
     """[(name, live bytes, new bytes)], styles and scripts before pages. Stops if a live file is unknown."""
     todo, unknown = [], []
-    for name in sorted(known, key=lambda n: (n.endswith(".html"), n)):
+    for name in sorted(known, key=order):
         new = (web / name).read_bytes()
         try: live = get(f, name)
         except ftplib.error_perm: live = None        # a new file, not on the website yet
@@ -55,6 +68,7 @@ def publish(f, todo, reconnect, check=opens):
     done = []
     try:
         for name, live, new in todo:
+            if live is None: folder(f, name)
             done.append((name, live)); put(f, name, new)
         for name, _, new in todo:
             if name.endswith(".html") and not check(name, new): raise site.SiteError(f"{name} did not open correctly for visitors")
