@@ -4,7 +4,7 @@
     python3 tools/site/publish.py publish      upload, verify, and restore the old files if anything fails
 Only files listed in website/known.json can be touched, and only while the live file is a version we know,
 so an edit the owner made on GoDaddy is never overwritten. Nothing is ever deleted."""
-import ftplib, hashlib, importlib.util, io, json, sys, time, urllib.request
+import ftplib, hashlib, importlib.util, io, json, sys, time, urllib.error, urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -55,12 +55,15 @@ def opens(name, new, fetch=None):
     """Can a visitor open the page, and is it the new one?"""
     fetch = fetch or (lambda u: urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=40).read())
     mark = new[-400:].decode("utf-8", "ignore").split("</body>")[0].strip()[-60:], b"?v=20" in new
-    for i in range(4):
+    for i in range(6):                                  # about 2 minutes, because GoDaddy sometimes turns GitHub away for a moment
         try:
             body = fetch(f"https://pythonforai.in/{name}?check={int(time.time())}").decode("utf-8", "ignore")
             if mark[0] in body and (not mark[1] or "?v=20" in body): return True
-        except Exception: pass
-        time.sleep(0 if fetch.__name__ == "fake" else 6)
+            why = f"an older or different page, {len(body)} characters"
+        except urllib.error.HTTPError as e: why = f"answer {e.code}"
+        except Exception as e: why = type(e).__name__
+        print(f"checking {name}, try {i + 1}: {why}", flush=True)
+        if i < 5: time.sleep(0 if fetch.__name__ == "fake" else 6 * (i + 1))
     return False
 
 
