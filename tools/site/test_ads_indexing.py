@@ -47,3 +47,12 @@ def test_google_states(tmp_path):
         return ""
     r = ix.google(tmp_path, u, "t", call); assert r["google"] == "ok" and r["pages"][ix.SITE + "/"]["ok"] and r["sitemap_sent"]
     assert ix.google(tmp_path, u, "t", lambda *a, **k: '{"siteEntry":[]}')["google"] == "error"
+
+
+def test_robot_account_proves_ownership(web):
+    own, calls = mod("gsc_owner"), []
+    def ask(m, u, t, body=None): calls.append((m, u)); return {"token": "google0123456789abcdef.html"}
+    n = own.proof(web, "t", ask); f = web / n; assert f.read_text() == "google-site-verification: " + n
+    assert pub.sha(f.read_bytes()) in json.loads((web / "known.json").read_text())[n]
+    own.confirm("t", ask); assert calls[1][1].endswith("webResource?verificationMethod=FILE") and calls[2] == ("PUT", "https://www.googleapis.com/webmasters/v3/sites/https%3A%2F%2Fpythonforai.in%2F")
+    with pytest.raises(own.Stop): own.proof(web, "t", lambda *a: {"token": "../index.html"})
