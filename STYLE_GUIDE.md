@@ -71,9 +71,19 @@ Every new long video copies its structure, look, motion and sound. A change to t
 6. Render: `python3 render.py <id> --out <file>.mp4` (about 8 min of rendering for an 8-minute video).
 7. Owner reviews → approve or ask for changes.
 
-## Reels (3 per long video)
-- Write `studio/reels/<id>.json` with every new video: the result, the mistake, the trick. Whole spoken lines only, 10 to 58 seconds.
-- English headline and one short English point per line. Crop close, so the text reads on a phone. Use `hold` where a line would open on an empty slide.
-- `render.yml` cuts them by itself after the long video. The owner approves both in the admin. A new cut or render needs a new approval.
+## Reels (3 per long video): the owner's structure, 27 Dec 2026
+| Time | Part | Lines in `say` |
+|---|---|---|
+| 0-3 s | Hook: finished result, shocking failure or bold claim. Never setup | 1 (about 38 letters) |
+| to 12 s | Problem | 2-3 |
+| to 28 s | Quick win: one idea only | 4-6 |
+| then | Cliffhanger, then the call to action: full video and free code | 7-8 |
+| last 2-3 s | End card | made by the builder |
+- Reel 1 = hook (the result), reel 2 = value (one technique, formula or snippet), reel 3 = teaser (strongest cliffhanger).
+- 25-45 s, a new shot at least every 2.5 s, no silence. `studio/cut_reels.py` refuses a reel that breaks any of this.
+- New short Hinglish voice lines for every reel, never reused long-video lines. Large English text for every line in `screen`. No invented numbers.
+- Never say "link in description" in the voice: links there do not open from Shorts or Instagram. Say the full video is on the YouTube channel.
+- Order: write `studio/reels/<id>.json`, run voice, save clips, run "Voice: compare recordings", look at `--stills`, then `reels.yml`.
+- `render.yml` starts the reels after the long video. The owner approves both in the admin. A new cut or render needs a new approval.
 - For playlists 18 and 19, set `seo.cost` in the spec (`free`, `paid`, `paid_or_api`, `api_limits`). Without it nothing is posted.
 - The written guide in `blog/posts/` must exist before the video can be posted, because the description links to it.

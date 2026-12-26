@@ -114,6 +114,16 @@ def test_new_cut_needs_new_approval_and_posted_reels_stay():
     with pytest.raises(SystemExit): reels.built(led, V, [1])
 
 
+def test_reels_follow_the_owners_structure():
+    import cut_reels as K, render
+    for v in ("pfa_person_alert", "pfa_excel_dash", "pfa_phone_distraction", "pfa_weather_alert"):
+        spec, d = render.load(v), K.load(v); scenes = render.timeline(spec)[0]; assert [r["kind"] for r in d["reels"]] == ["hook", "value", "teaser"]
+        for r in d["reels"]:
+            _, at, end, total = K.plan(spec, r); s = K.shots(r, d["views"], scenes, at, end); K.check(r, at, end, total, [x[0] for x in s])
+            assert len(r["say"]) == len(r["screen"]) == len(r["shots"]) == 8 and all(abs(a[1] - b[0]) < .01 for a, b in zip(s, s[1:])) and texts.srt(K.captions(spec, r["n"])).count("-->") >= 8
+    with pytest.raises(ValueError): K.check(r, [0, 5, 6, 7, 8, 9, 10, 11], 30, 32.6, [0])
+
+
 def test_errors_never_show_a_token(monkeypatch):
     import io, urllib.error
     def boom(*a, **k): raise urllib.error.HTTPError("https://graph.facebook.com/x?access_token=SECRET", 400, "SECRET", {}, io.BytesIO(b'{"error":{"code":190,"message":"SECRET"}}'))

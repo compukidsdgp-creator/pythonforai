@@ -144,7 +144,7 @@ class Poster:
             elif x["kind"] == "reel": e = entry(x, "posted", url=self.meta().fb_reel_publish(ready, t["text"]))
             else: e = entry(x, "posted", url=self.meta().fb_video(f, t["title"], t["text"]))
         self.store.put(e); self.changed = True
-        if pf == "youtube" and x["kind"] == "long": self.extras(x, e["url"][-11:])
+        if pf == "youtube": self.extras(x, e["url"][-11:])
         self.live.append(f"{NAMES[pf]}: {label(x)}, " + (f"goes public {x['go']:%d %b, %I:%M %p}" if e["status"] == "scheduled" else e["url"]))
 
     def stop(self, x, led): return allowed(x, load()[0], led)      # approval taken back, or paused, while the file was uploading
@@ -152,12 +152,17 @@ class Poster:
     def scheduled(self, x, vid): return entry(x, "scheduled", url="https://youtu.be/" + vid, at=x["go"].isoformat(timespec="minutes"))
 
     def extras(self, x, vid):
-        """Thumbnail and Hindi captions. A problem here is reported but does not stop the video."""
+        """Thumbnail (long videos) and exact Hindi captions. A problem here is reported but does not stop the video."""
         spec = json.loads((ROOT / "studio/specs" / f"{x['id']}.json").read_text(encoding="utf-8"))
         jpg = next((p for p in (ROOT / "studio/assets/thumbs" / f"{x['id']}_thumb.jpg", ROOT / "studio/assets" / f"{x['id']}_thumb.jpg") if p.exists()), None)
-        for name, fn in (("thumbnail", lambda: self.yt().thumbnail(vid, jpg)), ("captions", lambda: self.yt().captions(vid, texts.srt(texts.timing(spec)[0])))):
+        def lines():
+            if x["kind"] == "long": return texts.timing(spec)[0]
+            import cut_reels; return cut_reels.captions(spec, x["n"])
+        jobs = [("captions", lambda: self.yt().captions(vid, texts.srt(lines())))]
+        if x["kind"] == "long": jobs.insert(0, ("thumbnail", lambda: self.yt().thumbnail(vid, jpg)))
+        for name, fn in jobs:
             try: fn()
-            except (ApiError, OSError, TypeError) as err: self.say(f"{label(x)}: the YouTube {name} could not be added ({err}).")
+            except (ApiError, OSError, TypeError, ValueError) as err: self.say(f"{label(x)}: the YouTube {name} could not be added ({err}).")
 
     def fail(self, x, why, old=None):
         self.store.put(entry(x, "failed", tries=(old or {}).get("tries", 0))); self.changed = True; self.say(f"NOT posted on {NAMES[x['platform']]}: {label(x)}. Reason: {why}.")

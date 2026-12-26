@@ -126,7 +126,7 @@ def panel(raw, crops, z, big):
 def sound(v, at, end, total):
     n = int(total * SR); a = np.zeros(n, np.float32)
     for c, t in zip(v, at): i = int(t * SR); a[i:i + len(c)] += c[:n - i]
-    a = render.add_music(a, level=.2)
+    a = render.add_music(np.concatenate([a, np.zeros(3 * SR, np.float32)]), level=.2)[:n]          # so the music does not fade under the end card
     for t, kind, g in ((0, "impact", .55), (at[1] - .1, "swish", .8), (at[3] - .15, "whoosh", .8), (at[5], "ding", .7), (at[6] - .15, "whoosh", .8), (end - .1, "swish", .8), (end + .25, "ding", .8)):
         s = render._sfx(kind) * g; i = max(0, int(t * SR)); s = s[:n - i]; a[i:i + len(s)] += s          # the long videos' own sounds
     f = int(.25 * SR); a[-f:] *= np.linspace(1, 0, f); return np.clip(a, -.98, .98).astype(np.float32)

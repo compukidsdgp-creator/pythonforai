@@ -1,7 +1,7 @@
-"""reels.py get <id> <file> | save <id> <folder> | built <id>   Used by reels.yml."""
+"""reels.py check <id> | save <id> <folder> | built <id>   Used by reels.yml."""
 import sys
 from pathlib import Path
-import apis, post
+import post
 ROOT = post.ROOT; sys.path.insert(0, str(ROOT / "tools/drive")); import drive
 
 
@@ -13,9 +13,7 @@ def built(led, vid, ns):
 
 if __name__ == "__main__":
     what, vid = sys.argv[1:3]
-    if what == "get":
-        built(post.load()[1], vid, [])                       # stops here if a reel is already out
-        tok, ids = apis.drive_files(); apis.drive_get(tok, ids[f"{vid}.mp4"], sys.argv[3])
+    if what == "check": built(post.load()[1], vid, [])           # stops here if a reel is already out
     if what == "save":
         fs = sorted(Path(sys.argv[3]).glob(f"{vid}_reel*.mp4")); tok = drive.token(); store = post.Store()
         store.change(lambda led: built(led, vid, []), f"Reels: new cut of {vid}")      # old approval off first, then the files
