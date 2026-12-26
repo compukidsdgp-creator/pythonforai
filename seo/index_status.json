@@ -39,11 +39,23 @@
    "ok": true,
    "state": "Submitted and indexed"
   },
-  "https://pythonforai.in/post.html": {
+  "https://pythonforai.in/post.html?slug=machine-learning-diabetes-prediction": {
    "checked": "2026-12-26",
    "crawled": "",
    "ok": false,
    "state": "URL is unknown to Google"
+  },
+  "https://pythonforai.in/post.html?slug=python-basics-durgapur": {
+   "checked": "2026-12-26",
+   "crawled": "",
+   "ok": false,
+   "state": "URL is unknown to Google"
+  },
+  "https://pythonforai.in/post.html?slug=why-learn-python-durgapur": {
+   "checked": "2026-12-26",
+   "crawled": "2026-12-20",
+   "ok": true,
+   "state": "Submitted and indexed"
   },
   "https://pythonforai.in/privacy.html": {
    "checked": "2026-12-26",
@@ -79,7 +91,7 @@
    "checked": "2026-12-26",
    "crawled": "",
    "ok": false,
-   "state": "Discovered - currently not indexed"
+   "state": "URL is unknown to Google"
   },
   "https://pythonforai.in/tools.html": {
    "checked": "2026-12-26",
