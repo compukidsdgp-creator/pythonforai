@@ -47,4 +47,5 @@ jobs:
         env:
           BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: curl -s -o /dev/null "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" --data-urlencode "chat_id=${CHAT_ID}" --data-urlencode "text=Python for AI: the reels of ${VIDEO_ID} could not be made. Nothing was posted. Ask Claude to run it again." || true
+        run: |
+          curl -s -o /dev/null "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" --data-urlencode "chat_id=${CHAT_ID}" --data-urlencode "text=Python for AI: the reels of ${VIDEO_ID} could not be made. Nothing was posted. Ask Claude to run it again." || true
