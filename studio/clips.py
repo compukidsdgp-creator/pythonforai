@@ -3,7 +3,8 @@ needs that one line re-voiced; every unchanged line keeps its recording.
 
 A spec line is either a string (spoken by the spec's narrator voice, e.g. "rohit") or {"me": "text"} (the owner's own
 cloned voice, IndicF5 + recording set 2) — used for the greeting and the closing tip."""
-import hashlib
+import hashlib, json
+from pathlib import Path
 
 
 def line(item, default_voice):
@@ -25,7 +26,8 @@ def items(spec):
         for i, it in enumerate(sc["say"]):
             voice, text = line(it, v)
             yield sc["id"], i, voice, text, key(voice, text)
-    for sh in spec.get("shorts", []):            # spoken hooks of the Shorts cut from this video (shorts.py)
-        for i, it in enumerate(sh.get("say", [])):
+    f = Path(__file__).resolve().parent / "reels" / f"{spec['id']}.json"         # the reels have their own short lines
+    for r in json.loads(f.read_text(encoding="utf-8"))["reels"] if f.exists() else []:
+        for i, it in enumerate(r.get("say", [])):
             voice, text = line(it, v)
-            yield f"short-{sh['kind']}", i, voice, text, key(voice, text)
+            yield f"reel-{r['n']}", i, voice, text, key(voice, text)

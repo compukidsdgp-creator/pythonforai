@@ -17,7 +17,7 @@ DESC = ("Rohit speaks with a clear, confident and expressive tone at a moderate 
 sys.path.insert(0, str(ROOT / "studio"))
 import clips as C
 have = {f.stem for f in (ROOT / "studio" / "voice" / sid).glob("*.*")}
-items = [(k, t) for _, _, v, t, k in C.items(spec) if v == "rohit" and k not in have]
+items = list(dict.fromkeys((k, t) for _, _, v, t, k in C.items(spec) if v == "rohit" and k not in have))
 print(f"[voice] {sid}: {len(items)} new line(s) to voice", flush=True)
 items = items[shard::shards]
 mid = "ai4bharat/indic-parler-tts"

@@ -13,62 +13,25 @@
     "sumifs",
     "dataanalysis"
    ],
-   "lines": [
-    {
-     "scene": "hook",
-     "line": 0,
-     "crop": [
-      378,
-      130,
-      1164,
-      820
-     ],
-     "point": "Add one row"
-    },
-    {
-     "scene": "cine",
-     "line": 1,
-     "crop": [
-      478,
-      240,
-      964,
-      600
-     ],
-     "point": "The table grows by itself"
-    },
-    {
-     "scene": "cine",
-     "line": 2,
-     "crop": [
-      478,
-      240,
-      964,
-      600
-     ],
-     "point": "SUMIFS counts the new sale"
-    },
-    {
-     "scene": "cine",
-     "line": 3,
-     "crop": [
-      478,
-      240,
-      964,
-      600
-     ],
-     "point": "KPI cards and XLOOKUP recheck"
-    },
-    {
-     "scene": "cine",
-     "line": 4,
-     "crop": [
-      478,
-      240,
-      964,
-      600
-     ],
-     "point": "The North column goes up"
-    }
+   "say": [
+    "एक पंक्ति जोड़ी, पूरा डैशबोर्ड बदल गया!",
+    "हर महीने वही रिपोर्ट, वही कॉपी-पेस्ट, और हर चार्ट दोबारा?",
+    "एक्सेल यह काम खुद कर सकता है, बिना किसी मैक्रो के।",
+    "सेल्स टेबल में नई पंक्ति लिखिए, टेबल अपने आप बढ़ जाती है।",
+    "सम-इफ़्स नया जोड़ निकालता है, और केपीआई कार्ड बदल जाते हैं।",
+    "और चार्ट का कॉलम भी अपने आप ऊपर चला जाता है।",
+    "सब कुछ सिर्फ़ फ़ॉर्मूलों से जुड़ा है। पर शुरुआत एक शॉर्टकट से होती है।",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "1 new row updates everything",
+    "Same report, every month?",
+    "Excel can do it. No macros",
+    "Type one new sale",
+    "SUMIFS and KPI cards update",
+    "The chart grows by itself",
+    "It starts with one shortcut",
+    "Full video + free code"
    ]
   },
   {
@@ -83,57 +46,25 @@
     "excelformulas",
     "dataanalysis"
    ],
-   "lines": [
-    {
-     "scene": "mistake",
-     "line": 0,
-     "crop": [
-      110,
-      285,
-      900,
-      330
-     ],
-     "point": "Two ranges of different sizes",
-     "hold": 1
-    },
-    {
-     "scene": "mistake",
-     "line": 1,
-     "crop": [
-      [
-       110,
-       285,
-       900,
-       330
-      ],
-      [
-       1460,
-       400,
-       260,
-       130
-      ]
-     ],
-     "point": "144 rows and 139 rows: #VALUE!"
-    },
-    {
-     "scene": "mistake",
-     "line": 2,
-     "crop": [
-      [
-       110,
-       640,
-       1120,
-       280
-      ],
-      [
-       1420,
-       765,
-       330,
-       120
-      ]
-     ],
-     "point": "The fix: table column names"
-    }
+   "say": [
+    "सम-इफ़्स में वैल्यू एरर? वजह यह है!",
+    "फ़ॉर्मूला सही दिखता है, फिर भी एक्सेल जोड़ने से मना कर देता है।",
+    "एक रेंज में एक सौ चवालीस पंक्तियाँ हैं, और दूसरी में एक सौ उनतालीस।",
+    "इलाज आसान है। डेटा को टेबल बनाइए — कंट्रोल और टी।",
+    "अब सेल रेंज की जगह कॉलम का नाम लिखिए।",
+    "दोनों कॉलम हमेशा बराबर, और जवाब सही।",
+    "इसी टेबल से बनता है पूरा सेल्स डैशबोर्ड, बिल्कुल शुरू से।",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "SUMIFS shows #VALUE! Why?",
+    "The formula looks right",
+    "144 rows vs 139 rows",
+    "The fix: Ctrl + T",
+    "Use column names, not ranges",
+    "Always equal. Always right",
+    "This table builds a dashboard",
+    "Full video + free code"
    ]
   },
   {
@@ -148,29 +79,25 @@
     "excelformulas",
     "dataanalysis"
    ],
-   "lines": [
-    {
-     "scene": "kpi",
-     "line": 2,
-     "crop": [
-      1130,
-      360,
-      500,
-      350
-     ],
-     "point": "MAX finds the biggest total"
-    },
-    {
-     "scene": "kpi",
-     "line": 3,
-     "crop": [
-      1130,
-      360,
-      500,
-      350
-     ],
-     "point": "XLOOKUP returns its region: North"
-    }
+   "say": [
+    "सबसे आगे कौन? एक फ़ॉर्मूला बता देगा!",
+    "हर बार लिस्ट में आँखों से ढूँढना, और डेटा बदला तो फिर से।",
+    "यह कार्ड खुद बताता है कि किस रीजन की बिक्री सबसे ज़्यादा है।",
+    "मैक्स सबसे बड़ी बिक्री ढूँढता है।",
+    "एक्स-लुकअप उसके सामने वाला नाम लौटाता है — नॉर्थ।",
+    "डेटा बदला, तो जवाब भी अपने आप बदलेगा।",
+    "ऐसे कार्ड और दो चार्ट मिलकर बनाते हैं यह पूरा डैशबोर्ड।",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "Best region? One formula",
+    "Still searching by eye?",
+    "This card finds it for you",
+    "MAX finds the biggest sale",
+    "XLOOKUP returns its name",
+    "New data, new answer",
+    "Now build the full dashboard",
+    "Full video + free code"
    ]
   }
  ]

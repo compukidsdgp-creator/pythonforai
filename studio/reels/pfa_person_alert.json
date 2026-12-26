@@ -13,62 +13,25 @@
     "computervision",
     "pythonprojects"
    ],
-   "lines": [
-    {
-     "scene": "hook",
-     "line": 0,
-     "crop": [
-      378,
-      130,
-      1164,
-      820
-     ],
-     "point": "Someone walks in"
-    },
-    {
-     "scene": "demo",
-     "line": 1,
-     "crop": [
-      478,
-      240,
-      964,
-      600
-     ],
-     "point": "The old phone sends video over Wi-Fi"
-    },
-    {
-     "scene": "demo",
-     "line": 2,
-     "crop": [
-      478,
-      240,
-      964,
-      600
-     ],
-     "point": "YOLO finds the person"
-    },
-    {
-     "scene": "demo",
-     "line": 3,
-     "crop": [
-      478,
-      240,
-      964,
-      600
-     ],
-     "point": "The photo goes to Telegram"
-    },
-    {
-     "scene": "demo",
-     "line": 4,
-     "crop": [
-      478,
-      240,
-      964,
-      600
-     ],
-     "point": "The alert is on your phone"
-    }
+   "say": [
+    "पुराना फ़ोन, अब अलर्ट भेजने वाला कैमरा!",
+    "कैमरा तो सब कुछ देखता है, पर आप हर समय स्क्रीन नहीं देख सकते।",
+    "तो क्यों न फ़ोन खुद बता दे कि कोई आया है?",
+    "कोई फ़्रेम में आया, और योलो ने उसे पहचान लिया।",
+    "पाइथन ने फ़ोटो पर बॉक्स बनाया, और टेलीग्राम को भेज दिया।",
+    "कुछ ही पल में, फ़ोटो के साथ अलर्ट आपके फ़ोन पर।",
+    "पर एक ग़लती हुई, तो यही सिस्टम सैकड़ों अलर्ट भेज देगा।",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "This old phone sends alerts",
+    "You can't watch a camera all day",
+    "So let the phone tell you",
+    "YOLO finds the person",
+    "Python sends the photo to Telegram",
+    "Photo alert on your phone",
+    "One mistake = hundreds of alerts",
+    "Full video + free code"
    ]
   },
   {
@@ -83,40 +46,25 @@
     "yolo",
     "pythonprojects"
    ],
-   "lines": [
-    {
-     "scene": "mistake",
-     "line": 0,
-     "crop": [
-      90,
-      216,
-      870,
-      844
-     ],
-     "point": "One alert for every frame"
-    },
-    {
-     "scene": "mistake",
-     "line": 1,
-     "crop": [
-      90,
-      216,
-      1000,
-      844
-     ],
-     "point": "Telegram can block your bot for a while"
-    },
-    {
-     "scene": "mistake",
-     "line": 2,
-     "crop": [
-      590,
-      250,
-      1310,
-      770
-     ],
-     "point": "The fix: 1 alert, then 60 s quiet"
-    }
+   "say": [
+    "एक इंसान, और फ़ोन पर दर्जनों अलर्ट!",
+    "कैमरा हर फ़्रेम अलग देखता है, इसलिए हर फ़्रेम पर नया अलर्ट।",
+    "और ज़्यादा मैसेज हुए, तो टेलीग्राम आपके बॉट को कुछ देर रोक देता है।",
+    "इसका इलाज है एक छोटी-सी क्लास — कूलडाउन।",
+    "पिछला अलर्ट कब गया, यह याद रखती है, और साठ सेकंड तक चुप रहती है।",
+    "अब एक अलर्ट, फिर साठ सेकंड शांति।",
+    "यह तो एक छोटा हिस्सा था। पूरा सिस्टम इससे भी मज़ेदार है।",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "One person. Dozens of alerts!",
+    "Every frame sends a new alert",
+    "Telegram can block your bot",
+    "The fix: a Cooldown class",
+    "It remembers the last alert",
+    "1 alert, then 60 s quiet",
+    "This is just one part of it",
+    "Full video + free code"
    ]
   },
   {
@@ -131,40 +79,25 @@
     "pythonprojects",
     "techtips"
    ],
-   "lines": [
-    {
-     "scene": "camera",
-     "line": 0,
-     "crop": [
-      130,
-      216,
-      1150,
-      844
-     ],
-     "point": "Install the IP Webcam app"
-    },
-    {
-     "scene": "camera",
-     "line": 1,
-     "crop": [
-      130,
-      216,
-      1400,
-      844
-     ],
-     "point": "Tap Start server, note the address"
-    },
-    {
-     "scene": "camera",
-     "line": 2,
-     "crop": [
-      680,
-      400,
-      1000,
-      520
-     ],
-     "point": "Add /video. Same Wi-Fi for both"
-    }
+   "say": [
+    "पुराना फ़ोन फेंकिए मत, यह कैमरा है!",
+    "पाइथन से कैमरा चलाना है, पर अलग वेबकैम नहीं है?",
+    "दराज़ में पड़ा पुराना एंड्रॉयड फ़ोन काफ़ी है।",
+    "आईपी वेबकैम ऐप खोलिए, और स्टार्ट सर्वर दबाइए।",
+    "स्क्रीन पर एक पता आएगा। उसके आख़िर में स्लैश वीडियो जोड़िए।",
+    "बस, अब पाइथन इस फ़ोन से लाइव वीडियो पढ़ सकता है।",
+    "पर असली मज़ा तब है, जब यही कैमरा इंसान को पहचानकर फ़ोटो भेजे।",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "Don't throw away your old phone",
+    "No webcam for your project?",
+    "An old Android phone is enough",
+    "IP Webcam app: Start server",
+    "Add /video to the address",
+    "Python can now read it live",
+    "Now make it spot people",
+    "Full video + free code"
    ]
   }
  ]

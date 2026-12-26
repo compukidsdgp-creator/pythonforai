@@ -13,62 +13,25 @@
     "automation",
     "pythonprojects"
    ],
-   "lines": [
-    {
-     "scene": "hook",
-     "line": 0,
-     "crop": [
-      378,
-      130,
-      1164,
-      820
-     ],
-     "point": "6:47 AM: a message arrives"
-    },
-    {
-     "scene": "demo",
-     "line": 1,
-     "crop": [
-      478,
-      240,
-      964,
-      600
-     ],
-     "point": "GitHub runs the code"
-    },
-    {
-     "scene": "demo",
-     "line": 2,
-     "crop": [
-      478,
-      240,
-      964,
-      600
-     ],
-     "point": "It asks a free weather API"
-    },
-    {
-     "scene": "demo",
-     "line": 3,
-     "crop": [
-      478,
-      240,
-      964,
-      600
-     ],
-     "point": "60% or more? That counts as rain"
-    },
-    {
-     "scene": "demo",
-     "line": 4,
-     "crop": [
-      478,
-      240,
-      964,
-      600
-     ],
-     "point": "“Rain from 2 to 5 PM”"
-    }
+   "say": [
+    "बारिश से पहले, फ़ोन पर मैसेज!",
+    "सुबह धूप थी, छाता घर पर रह गया, और दोपहर में भीग गए?",
+    "अब मौसम देखने का काम पाइथन करेगा।",
+    "हर सुबह गिटहब हमारा कोड चलाता है।",
+    "कोड अगले बारह घंटे की बारिश जाँचता है।",
+    "और संभावना साठ प्रतिशत हुई, तो टेलीग्राम पर मैसेज — छाता ले जाना!",
+    "और यह सब तब भी चलता है, जब आपका लैपटॉप बंद हो। कैसे?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "A message before the rain",
+    "Umbrella at home. Again?",
+    "Let Python check the weather",
+    "GitHub runs it every morning",
+    "It checks the next 12 hours",
+    "60% or more? You get a message",
+    "Even with your laptop off",
+    "Full video + free code"
    ]
   },
   {
@@ -83,51 +46,25 @@
     "pythontips",
     "pythonprojects"
    ],
-   "lines": [
-    {
-     "scene": "mistake",
-     "line": 0,
-     "crop": [
-      690,
-      290,
-      540,
-      300
-     ],
-     "point": "The API answers in GMT",
-     "hold": 1
-    },
-    {
-     "scene": "mistake",
-     "line": 1,
-     "crop": [
-      [
-       100,
-       265,
-       550,
-       285
-      ],
-      [
-       1260,
-       265,
-       550,
-       285
-      ]
-     ],
-     "point": "India is 5½ hours ahead",
-     "hold": 1
-    },
-    {
-     "scene": "mistake",
-     "line": 2,
-     "crop": [
-      100,
-      590,
-      830,
-      370
-     ],
-     "point": "The fix: timezone = auto",
-     "hold": 2
-    }
+   "say": [
+    "बारिश ढाई बजे, अलर्ट कहे नौ बजे!",
+    "कोड में कोई एरर नहीं, फिर भी हर समय ग़लत।",
+    "वजह — एपीआई जीएमटी में जवाब देता है, और भारत साढ़े पाँच घंटे आगे है।",
+    "इलाज सिर्फ़ एक लाइन है।",
+    "टाइमज़ोन बराबर ऑटो।",
+    "अब हर समय उसी शहर की घड़ी से आएगा।",
+    "पर यही ग़लती गिटहब के शेड्यूल में भी छुपी है।",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "Rain at 2:30. Alert says 9:00",
+    "No error, but every time is wrong",
+    "The API answers in GMT",
+    "The fix is one line",
+    "timezone = auto",
+    "Now it uses the city's own time",
+    "GitHub hides the same trap",
+    "Full video + free code"
    ]
   },
   {
@@ -142,30 +79,25 @@
     "cron",
     "pythonprojects"
    ],
-   "lines": [
-    {
-     "scene": "schedule",
-     "line": 0,
-     "crop": [
-      60,
-      240,
-      900,
-      440
-     ],
-     "point": "One cron line in GitHub Actions",
-     "hold": 0
-    },
-    {
-     "scene": "schedule",
-     "line": 1,
-     "crop": [
-      1105,
-      245,
-      760,
-      330
-     ],
-     "point": "1:17 UTC = 6:47 AM in India"
-    }
+   "say": [
+    "लैपटॉप बंद, पर पाइथन चल रहा है!",
+    "रोज़ का काम रोज़ हाथ से चलाना पड़ता है?",
+    "गिटहब यह काम फ़्री में कर सकता है।",
+    "गिटहब ऐक्शन्स की फ़ाइल में एक क्रॉन लाइन लिखिए।",
+    "एक बजकर सत्रह मिनट यूटीसी, यानी भारत में सुबह छह सैंतालीस।",
+    "बस, अब कोड हर सुबह अपने आप चलेगा।",
+    "हमने इसी से बनाया वो अलर्ट, जो बारिश से पहले बताता है।",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "Laptop off. Python still runs",
+    "Running it by hand every day?",
+    "GitHub can do it, free",
+    "Write one cron line",
+    "1:17 UTC = 6:47 AM in India",
+    "It now runs every morning",
+    "We built a rain alert with it",
+    "Full video + free code"
    ]
   }
  ]
