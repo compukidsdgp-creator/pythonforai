@@ -6,7 +6,7 @@ The owner's structure (27 Dec 2026), checked for every reel; one that breaks it 
   0-3 s hook (result, failure or claim), to 12 s problem, to 28 s quick win, then cliffhanger and call to action,
   and an end card for the last 2-3 s. 25-45 s in all, a new shot at least every 2.5 s, no silence, English text always on.
 Lines: say[0] hook, [1:3] problem, [3:6] quick win, [6] cliffhanger, [7] call to action. The picture comes straight from
-the video's own scenes (studio/templates), so close-ups stay sharp. A view is [scene+seconds, crop x, y, w, h (or two crops)]."""
+the video's own scenes (studio/templates), so close-ups stay sharp. A view is [scene+seconds, crop x, y, w, h (or two crops), and maybe the seconds after which the picture stops moving]."""
 import base64, html, io, json, math, subprocess, sys
 from pathlib import Path
 import numpy as np
@@ -78,10 +78,10 @@ def shots(reel, views, scenes, at, end):
         a, b = at[k] if k else 0, at[k + 1]; n = max(math.ceil((b - a) / SHOT), min(len(reel["shots"][k]), int((b - a) / 1.3)), 1); d = (b - a) / n
         for j in range(n):
             name = reel["shots"][k][j % len(reel["shots"][k])]; t, c = views[name][0], views[name][1]; sc, off = t.split("+"); used = seen.get(name, 0); seen[name] = used + 1
-            out.append((round(a + j * d, 3), round(a + (j + 1) * d, 3), k, start[sc] + float(off), [c] if not isinstance(c[0], list) else c, used % 2 == 1))
+            out.append((round(a + j * d, 3), round(a + (j + 1) * d, 3), k, start[sc] + float(off), [c] if not isinstance(c[0], list) else c, used % 2 == 1, (views[name] + [99])[2]))
     a = at[7]; n = max(len(reel["shots"][7]) if end - a > 2 else 1, math.ceil((end - a) / SHOT)); d = (end - a) / n          # the call to action shows the finished result again
     for j in range(n if end - a > .4 else 0):
-        t, c = views[reel["shots"][7][j % len(reel["shots"][7])]]; sc, off = t.split("+"); out.append((round(a + j * d, 3), round(a + (j + 1) * d, 3), 7, start[sc] + float(off), [c] if not isinstance(c[0], list) else c, j % 2 == 1))
+        q = views[reel["shots"][7][j % len(reel["shots"][7])]]; t, c = q[:2]; sc, off = t.split("+"); out.append((round(a + j * d, 3), round(a + (j + 1) * d, 3), 7, start[sc] + float(off), [c] if not isinstance(c[0], list) else c, j % 2 == 1, (q + [99])[2]))
     if end - a <= .4: out[-1] = out[-1][:1] + (end,) + out[-1][2:]
     return out
 
@@ -144,8 +144,8 @@ def make(spec, reel, views, scenes, out, b, src, stills=False, estimate=False):
         return cache["im"]
     def frame(t):
         if t >= end: return base[-1]
-        i = max(j for j, s in enumerate(sh) if s[0] <= t + 1e-6 or j == 0); a, z, k, at0, crops, big = sh[i]; first = cache.get("shot") != i; cache["shot"] = i; e = t - a
-        im = base[k].copy(); im[PY:PY + PH] = panel(grab(at0 + e, crops, first), crops, 1 + .05 * e / max(.1, z - a), big); t0 = t - (at[k] if k else 0)
+        i = max(j for j, s in enumerate(sh) if s[0] <= t + 1e-6 or j == 0); a, z, k, at0, crops, big, stop = sh[i]; first = cache.get("shot") != i; cache["shot"] = i; e = t - a
+        im = base[k].copy(); im[PY:PY + PH] = panel(grab(at0 + min(e, stop), crops, first), crops, 1 + .05 * e / max(.1, z - a), big); t0 = t - (at[k] if k else 0)
         if 0 <= t0 < .16 and k: d = int(34 * (1 - t0 / .16)); im[200 + d:PY - 10, :] = base[k][200:PY - 10 - d, :]; im[200:200 + d] = base[k][195:196]
         return im
     if stills:
