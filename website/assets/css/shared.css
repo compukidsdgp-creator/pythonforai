@@ -196,3 +196,6 @@ html{overflow-x:hidden}
 [data-theme="light"] [class*="verdict"] :is([class*="title"],div:first-child){color:#0F172A!important}
 .cat-career{background:#B45309!important}
 .sec-title{font-family:var(--fh);font-weight:700}
+/* Approved logo mark */
+.site-footer .sf-brand .sf-mark{width:32px;height:32px;background:url(../images/pfa-mark-on-dark.svg) center/contain no-repeat;flex-shrink:0}
+[data-theme="light"] .site-footer .sf-brand .sf-mark{background-image:url(../images/pfa-mark-on-light.svg)}

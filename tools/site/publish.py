@@ -4,7 +4,7 @@
     python3 tools/site/publish.py publish      upload, verify, and restore the old files if anything fails
 Only files listed in website/known.json can be touched, and only while the live file is a version we know,
 so an edit the owner made on GoDaddy is never overwritten. Nothing is ever deleted."""
-import hashlib, importlib.util, io, json, sys, time, urllib.request
+import ftplib, hashlib, importlib.util, io, json, sys, time, urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -27,9 +27,11 @@ def plan(f, web, known):
     """[(name, live bytes, new bytes)], styles and scripts before pages. Stops if a live file is unknown."""
     todo, unknown = [], []
     for name in sorted(known, key=lambda n: (n.endswith(".html"), n)):
-        new, live = (web / name).read_bytes(), get(f, name)
+        new = (web / name).read_bytes()
+        try: live = get(f, name)
+        except ftplib.error_perm: live = None        # a new file, not on the website yet
         if live == new: continue
-        if sha(live) not in known[name]: unknown.append(name)
+        if live is not None and sha(live) not in known[name]: unknown.append(name)
         todo.append((name, live, new))
     if unknown:
         raise site.SiteError("these files were changed on GoDaddy since the last copy, so nothing was uploaded: " + ", ".join(unknown))
@@ -58,14 +60,15 @@ def publish(f, todo, reconnect, check=opens):
             if name.endswith(".html") and not check(name, new): raise site.SiteError(f"{name} did not open correctly for visitors")
     except Exception as e:
         f = reconnect()
-        for name, live in reversed(done): put(f, name, live)
+        for name, live in reversed(done):
+            if live is not None: put(f, name, live)      # a new file is left there unused, because nothing is ever deleted
         raise site.SiteError(f"{e if isinstance(e, site.SiteError) else type(e).__name__}. The old files were put back") from None
 
 
 def main(argv):
     if argv not in (["check"], ["publish"]): raise site.SiteError("usage: publish.py check | publish")
     known = json.loads((WEB / "known.json").read_text()); f = site.connect(); todo = plan(f, WEB, known)
-    for n, a, b in todo: print(f"{'will change' if argv == ['check'] else 'changing'}: {n} ({len(a)} to {len(b)} bytes)")
+    for n, a, b in todo: print(f"{'will change' if argv == ['check'] else 'changing'}: {n} ({len(a) if a is not None else 'new'} to {len(b)} bytes)")
     if argv == ["publish"] and todo: publish(f, todo, site.connect); print(f"Published {len(todo)} files; every page opens")
     elif not todo: print("The website already matches")
 

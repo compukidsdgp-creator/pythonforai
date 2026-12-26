@@ -4,7 +4,7 @@
   <div class="container">
     <div class="sn-inner">
       <a href="index.html" class="sn-brand">
-        <div class="sn-logo">🐍</div>
+        <div class="sn-logo"></div>
         <span>AI <span class="sn-amp">&amp;</span> Python</span>
       </a>
 
@@ -49,7 +49,7 @@
   <!-- Mobile -->
   <div class="sn-mob" id="snMob">
     <div class="sn-mob-top">
-      <a href="index.html" class="sn-brand"><div class="sn-logo">🐍</div><span>AI &amp; Python</span></a>
+      <a href="index.html" class="sn-brand"><div class="sn-logo"></div><span>AI &amp; Python</span></a>
       <div style="display:flex;align-items:center;gap:8px">
         <button onclick="closeMob()" class="sn-mob-close"><i class="bi bi-x-lg"></i></button>
       </div>
@@ -85,7 +85,8 @@
 #site-nav.scrolled{box-shadow:0 4px 24px rgba(0,0,0,.4)}
 .sn-inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .sn-brand{font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:700;color:#fff;display:flex;align-items:center;gap:9px;text-decoration:none}
-.sn-logo{width:32px;height:32px;background:linear-gradient(135deg,#3B82F6,#8B5CF6);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.sn-logo{width:36px;height:36px;background:url(assets/images/pfa-mark-on-dark.svg) center/contain no-repeat;flex-shrink:0}
+[data-theme="light"] .sn-logo{background-image:url(assets/images/pfa-mark-on-light.svg)}
 .sn-amp{color:#60A5FA}
 .sn-links{display:flex;align-items:center;gap:6px;margin-left:auto}
 .sn-inner{gap:16px}

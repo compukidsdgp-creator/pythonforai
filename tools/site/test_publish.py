@@ -6,7 +6,9 @@ spec = importlib.util.spec_from_file_location("pfa_publish", Path(__file__).with
 
 class FTP:
     def __init__(s, files, bad=None): s.files, s.bad = dict(files), bad
-    def retrbinary(s, c, w): w(s.files[c[5:]])
+    def retrbinary(s, c, w):
+        if c[5:] not in s.files: raise ftplib.error_perm("550")
+        w(s.files[c[5:]])
     def storbinary(s, c, b):
         n, d = c[5:], b.read()
         if n == s.bad: s.bad = None; s.files[n] = d[:3]; raise ftplib.error_temp("cut")
@@ -46,3 +48,11 @@ def test_visitor_check():
     assert p.opens("i.html", b"<p>new page</p></body>", fake)
     def fake(u): return b"error"
     assert not p.opens("i.html", b"<p>new page</p></body>", fake)
+
+
+def test_new_file_is_added_and_a_failure_still_restores_the_rest(web):
+    (web / "logo.svg").write_bytes(b"<svg/>"); known = dict(KNOWN, **{"logo.svg": []})
+    f = FTP(OLD); p.publish(f, p.plan(f, web, known), lambda: f, lambda n, b: True); assert f.files["logo.svg"] == b"<svg/>"
+    f = FTP(OLD, "i.html")
+    with pytest.raises(p.site.SiteError): p.publish(f, p.plan(f, web, known), lambda: f, lambda n, b: True)
+    assert {k: f.files[k] for k in OLD} == OLD

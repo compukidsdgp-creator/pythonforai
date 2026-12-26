@@ -716,3 +716,8 @@ html{overflow-x:hidden}
 [data-theme="light"] #nav-tog{color:#0F172A;background:#F1F5F9;border-color:rgba(148,163,184,.4)}
 @media(max-width:600px){#cd-bar{gap:9px;padding:0 10px}.cd-tmr>:nth-last-child(-n+2){display:none}.cd-bx{min-width:33px;padding:2px 5px}}
 @media(max-width:350px){.cd-seat{display:none}}
+/* Approved logo mark */
+.nav-brand .ni,.fl-icon{width:36px;height:36px;border-radius:0;background:url(../images/pfa-mark-on-dark.svg) center/contain no-repeat!important;box-shadow:none;flex-shrink:0}
+[data-theme="light"] :is(.nav-brand .ni,.fl-icon){background-image:url(../images/pfa-mark-on-light.svg)!important}
+@media(min-width:992px) and (max-width:1399px){.nav-inner{gap:8px}.nav-links{gap:0!important}.nav-link{padding:7px 6px;font-size:.79rem}}
+@media(max-width:1199px){.nav-links{display:none!important}#nav-tog{display:flex!important}}
