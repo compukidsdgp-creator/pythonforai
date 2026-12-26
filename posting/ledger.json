@@ -21,7 +21,11 @@
       2,
       3
     ],
-    "pfa_weather_alert": []
+    "pfa_weather_alert": [
+      1,
+      2,
+      3
+    ]
   },
   "reels_approved": {},
   "paused": false,
