@@ -3,7 +3,8 @@
     "pfa_phone_distraction": "2026-12-26",
     "pfa_person_alert": "2026-12-26",
     "pfa_weather_alert": "2026-12-26",
-    "pfa_excel_dash": "2026-12-26"
+    "pfa_excel_dash": "2026-12-26",
+    "pfa_excel_auto": "2026-12-27"
   },
   "reels_built": {
     "pfa_excel_dash": [
@@ -36,7 +37,8 @@
     "pfa_weather_alert": "2026-12-27",
     "pfa_phone_distraction": "2026-12-27",
     "pfa_excel_dash": "2026-12-27",
-    "pfa_person_alert": "2026-12-27"
+    "pfa_person_alert": "2026-12-27",
+    "pfa_excel_auto": "2026-12-27"
   },
   "paused": false,
   "posts": []
