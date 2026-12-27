@@ -1,6 +1,8 @@
 name: "Topics: measure YouTube demand"
 on:
   workflow_dispatch:
+    inputs:
+      words: {description: "Word list in plan/", default: "demand_words.txt"}
 permissions:
   contents: read
 jobs:
@@ -9,7 +11,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/seo/demand.py plan/demand_words.txt demand.json
+      - run: python3 tools/seo/demand.py "plan/$WORDS" demand.json
         env:
+          WORDS: ${{ inputs.words }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}

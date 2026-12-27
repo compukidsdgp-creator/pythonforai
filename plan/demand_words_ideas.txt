@@ -1,0 +1,12 @@
+n_hallucination|ai hallucination detection python
+n_ai50|chatgpt vs gemini vs claude test comparison
+n_video_qa|ai video question answering python project
+n_multimodal|real time voice vision ai assistant python
+n_lecture|ai lecture to notes and quiz
+n_flood|rainfall flood prediction machine learning project
+n_traffic|traffic prediction machine learning project
+n_rpi|raspberry pi ai camera object detection
+n_finance|financial statement analysis python ai
+n_churn|customer churn prediction project
+n_plant|plant disease detection project python
+n_answer|ai answer sheet evaluation project
