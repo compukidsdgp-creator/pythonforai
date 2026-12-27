@@ -26,6 +26,14 @@
    "title": "SQL Projects in Hindi: Data Analysis",
    "description": "Learn SQL in Hindi by analysing real-size data with free tools."
   },
+  "3": {
+   "title": "Tableau Projects in Hindi: Free Dashboards",
+   "description": "Build Tableau dashboards step by step in Hindi with the free Tableau Public."
+  },
+  "4": {
+   "title": "Power BI Projects in Hindi: From First Report to Dashboard",
+   "description": "Learn Power BI in Hindi by building real reports, one project at a time. Practice files are free."
+  },
   "5": {
    "title": "Python Automation Projects in Hindi",
    "description": "Python automation in Hindi: sort files, send emails and finish daily work with short scripts. Complete code is free."
@@ -42,9 +50,17 @@
    "title": "Streamlit Projects in Hindi",
    "description": "Build and deploy Python web apps with Streamlit: dashboards, alerts and chatbots. Step by step in Hindi, with free code."
   },
+  "9": {
+   "title": "Machine Learning Projects in Hindi",
+   "description": "Machine learning projects with Python in Hindi, from data to a working app. Complete code is free."
+  },
   "10": {
    "title": "Generative AI Projects in Hindi",
    "description": "Generative AI projects with Python in Hindi: chat with a PDF, review a resume and more. Complete code is free."
+  },
+  "11": {
+   "title": "Neural Network Projects in Hindi",
+   "description": "Neural networks explained and built in Python, step by step in Hindi, with free code."
   },
   "12": {
    "title": "YOLO and OpenCV Projects in Hindi",
@@ -53,6 +69,22 @@
   "13": {
    "title": "AI Agents in Hindi: Python Projects",
    "description": "Build AI agents with Python: MCP, research agents and agent teams. Explained step by step in Hindi."
+  },
+  "14": {
+   "title": "Final Year Projects in Hindi: AI and Python",
+   "description": "Final-year and college projects in Hindi with code, a report outline and viva questions."
+  },
+  "15": {
+   "title": "Cyber Safety in Hindi: Settings to Change Today",
+   "description": "Simple phone, browser and Wi-Fi settings that keep you safer online. Explained in Hindi."
+  },
+  "16": {
+   "title": "Python Cyber Defence Projects in Hindi",
+   "description": "Small Python tools that protect your own devices. Defence only, step by step in Hindi."
+  },
+  "17": {
+   "title": "Hand and Body Tracking Projects in Hindi: Python",
+   "description": "Control your computer with gestures and track movement using Python and a webcam. In Hindi, with free code."
   },
   "18": {
    "title": "Claude Automation Projects in Hindi",
