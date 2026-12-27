@@ -13,5 +13,3 @@ jobs:
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-      - uses: actions/upload-artifact@v4
-        with: {name: demand, path: demand.json, retention-days: 3}

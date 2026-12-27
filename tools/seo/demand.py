@@ -43,5 +43,5 @@ if __name__ == "__main__":
         except ApiError as e:
             d["error"] = str(e); out[k] = d
             if e.code in (403, 429): print("stopped:", e, "after", len(out)); break
-        out[k] = d; time.sleep(.2)
+        out[k] = d; print("ROW", json.dumps({"k": k, **d}, ensure_ascii=False)); time.sleep(.2)
     Path(sys.argv[2]).write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8"); print(len(out), "topics measured")
