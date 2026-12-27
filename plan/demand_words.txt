@@ -1,0 +1,85 @@
+pfa_person_alert|person detection yolo python project
+pfa_excel_dash|excel dashboard hindi
+pfa_phone_distraction|phone detection opencv python project
+pfa_weather_alert|weather app python project
+pfa_excel_auto|python excel automation hindi
+pfa_python_daily|github actions tutorial hindi
+pfa_chat_pdf|chat with pdf python project
+pfa_xlookup|xlookup vlookup hindi
+pfa_excel_merge|combine multiple excel files hindi
+pfa_claude_cronjob|claude ai automation hindi
+pfa_ai_faceoff|chatgpt vs gemini vs claude hindi
+pfa_jarvis|jarvis python project hindi
+pfa_site_bugs|claude code website hindi
+pfa_lead_form|lead generation automation hindi
+pfa_gold_alert|gold price python
+pfa_t20_predict|cricket match prediction machine learning
+pfa_free_website|free website kaise banaye ai
+pfa_seo_checker|seo automation ai hindi
+pfa_digital_arrest|digital arrest scam
+pfa_t20_matchup|cricket data analysis python
+pfa_mcp|mcp model context protocol hindi
+pfa_sales_tracker|sales tracker excel hindi
+pfa_ai_snake|ai learns to play snake
+pfa_t20_finisher|cricket data analysis project
+pfa_excel_website|excel to website
+pfa_expense_bot|expense tracker python project
+pfa_no_code_app|vibe coding hindi
+pfa_keyword_finder|google search console hindi
+pfa_voice_clone|ai voice clone scam hindi
+pfa_run_rate|net run rate calculation cricket
+pfa_godaddy_auto|godaddy website ai hindi
+pfa_gst_invoice|gst invoice excel hindi
+pfa_hand_car|hand gesture car game python
+pfa_gully_score|cricket scoring app python
+pfa_sort_files|python automation projects hindi
+pfa_price_drop|price tracker python project
+pfa_gold_bill|gold jewellery bill calculation hindi
+pfa_ai_chatbot|ai chatbot python project hindi
+pfa_index_pages|google indexing problem hindi
+pfa_jarvis_offline|offline ai assistant python
+pfa_student_marks|student marks result excel hindi
+pfa_support_desk|ai customer support agent hindi
+pfa_phone_app|mobile se app kaise banaye ai
+pfa_offline_ai|ollama hindi
+pfa_morning_brief|daily news automation ai agent
+pfa_upi_scams|upi scam hindi
+pfa_ai_excel|excel ai hindi
+pfa_seo_report|seo report automation
+pfa_ai_parking|ai learns to park car
+pfa_ai_coding_tools|best free ai coding tool hindi
+pfa_booking|appointment booking ai agent hindi
+pfa_receptionist|ai voice agent hindi
+pfa_power_query|power query hindi
+pfa_bill_reminder|telegram bot python hindi
+pfa_ai_security|ai generated code security vibe coding
+pfa_offline_notes|notebooklm hindi
+pfa_question_finder|quora traffic hindi
+pfa_first_hour|cyber crime complaint 1930 hindi
+pfa_streamlit_deploy|streamlit hindi
+pfa_low_stock|inventory management excel hindi
+pfa_hand_cricket|hand cricket python opencv
+pfa_research_agent|ai agent kaise banaye hindi
+pfa_duplicate_photos|duplicate photo delete kaise kare
+pfa_upi_spending|bank statement analysis excel python
+pfa_resume|ai resume hindi
+pfa_backlinks|backlinks kaise banaye
+pfa_ai_skill|claude skills hindi
+pfa_codex_app|openai codex hindi
+pfa_payment_reminders|whatsapp automation hindi
+pfa_excel_emails|send bulk email excel hindi
+pfa_expiry_reminder|document reminder excel hindi
+pfa_multi_agent|multi agent ai system hindi
+pfa_slow_pages|website speed optimization hindi
+pfa_sql_start|sql hindi project
+17.1|hand gesture control volume virtual mouse python
+17.6|ai gym trainer python pose
+9.4|movie recommendation system project hindi
+2.4|sql interview questions hindi
+4.1|power bi hindi
+14.1|final year project machine learning hindi
+13.3|claude code hindi
+10.4|photo to notes ai hindi
+26.2|jarvis laptop control python voice
+27.7|wedding invitation website ai hindi
+28.4|fake message detector python project
