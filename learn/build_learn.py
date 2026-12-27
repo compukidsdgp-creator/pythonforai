@@ -46,8 +46,9 @@ def check(L):
         if more and G(f"{k['start']}\nfor _ in [1]:\n    print({k['cases'][0]['out'].rstrip()!r})")["ok"]: raise ValueError(f"task {k['id']}: a fixed answer passes")
     n = len(L["programs"])
     if not 5 <= n <= 8 or len(L["tasks"]) != n or len(L["mistakes"]) != 3: raise ValueError(f"{L['slug']}: {n} programs, {len(L['tasks'])} tasks, {len(L['mistakes'])} mistakes")
+    if any(len(a.strip()) > 15 for a, _ in L["anatomy"]["parts"]): raise ValueError(f"{L['slug']}: a label in the explanation is too long to fit")
     def pairs(x, at=""):                                          # every text needs both languages
-        if isinstance(x, dict): [pairs(v, f"{at}.{k}") for k, v in x.items() if k not in ("trace", "heroTrace", "cases", "need", "must", "in", "inputs")]
+        if isinstance(x, dict): [pairs(v, f"{at}.{k}") for k, v in x.items() if k not in ("trace", "heroTrace", "cases", "need", "must", "in", "inputs", "pick")]
         elif isinstance(x, list):
             if len(x) == 2 and all(isinstance(i, str) for i in x):
                 if not all(i.strip() for i in x): raise ValueError(f"empty text at {at}")

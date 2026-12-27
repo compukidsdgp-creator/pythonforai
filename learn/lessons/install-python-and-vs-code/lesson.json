@@ -1,0 +1,630 @@
+{
+ "updated": "2026-12-27",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "20-minute lesson, then 5 challenges",
+  "20 minute का lesson, फिर 5 challenges"
+ ],
+ "play_input": "",
+ "slug": "install-python-and-vs-code",
+ "title": "Install Python and VS Code: Windows and Mac steps",
+ "name": "Install Python and VS Code",
+ "description": "Install Python and VS Code on Windows or Mac step by step, check the version, run your first file and fix common problems. Practise in the browser too. Free, in English and Hindi.",
+ "h1": [
+  "Set up Python on your own computer",
+  "अपने computer पर Python लगाइए"
+ ],
+ "dek": [
+  "Everything in this course runs in the browser. When you want your own files, install two free programs: Python and VS Code.",
+  "इस course में सब कुछ browser में चलता है। जब अपनी files बनानी हों, तो दो free programs लगाइए: Python और VS Code।"
+ ],
+ "need": [
+  "A Windows or Mac computer and internet. On a phone, skip this lesson and keep using the browser.",
+  "Windows या Mac computer और internet। phone पर हों तो यह lesson छोड़कर browser में ही सीखिए।"
+ ],
+ "explain": [
+  "What to install, step by step",
+  "क्या-क्या install करें, step by step"
+ ],
+ "intro": [
+  [
+   "Python reads and runs your code. VS Code is the notebook in which you write it. You need both, and an extension that connects them.",
+   "Python आपका code पढ़ता और चलाता है। VS Code वह copy है जिसमें आप code लिखते हैं। दोनों चाहिए, और उन्हें जोड़ने वाला एक extension भी।"
+  ],
+  [
+   "Windows, step 1: open python.org/downloads and get the Python install manager. You can also find it in the Microsoft Store. Open the file and choose Install.",
+   "Windows, step 1: python.org/downloads खोलिए और Python install manager लीजिए। यह Microsoft Store में भी मिलता है। file खोलिए और Install चुनिए।"
+  ],
+  [
+   "Windows, step 2: open a new Terminal window, type python and press Enter. The first time, it downloads the latest Python by itself. When you see >>>, Python is ready. Type exit() to leave.",
+   "Windows, step 2: नई Terminal window खोलिए, python लिखिए और Enter दबाइए। पहली बार यह सबसे नया Python अपने आप download करता है। >>> दिखे तो Python तैयार है। बाहर आने के लिए exit() लिखिए।"
+  ],
+  [
+   "Mac: download the macOS installer from python.org/downloads, open it and press Continue until it is installed. In Terminal, the command is python3.",
+   "Mac: python.org/downloads से macOS installer लीजिए, खोलिए और install होने तक Continue दबाइए। Terminal में command python3 है।"
+  ],
+  [
+   "VS Code: download it from code.visualstudio.com and install it. Open Extensions on the left side, search for Python and install the one by Microsoft.",
+   "VS Code: code.visualstudio.com से download करके install कीजिए। बाईं तरफ़ Extensions खोलिए, Python खोजिए और Microsoft वाला install कीजिए।"
+  ],
+  [
+   "Run a file: choose File, then New File, and save it as hello.py. Write your code and press the play button at the top right. The output appears in the Terminal below.",
+   "File चलाइए: File, फिर New File चुनिए और उसे hello.py नाम से save कीजिए। code लिखिए और ऊपर दाईं तरफ़ play button दबाइए। output नीचे Terminal में आता है।"
+  ]
+ ],
+ "anatomy": {
+  "code": "python hello.py",
+  "parts": [
+   [
+    "python",
+    [
+     "Starts Python. On a Mac, write python3.",
+     "Python को शुरू करता है। Mac पर python3 लिखिए।"
+    ]
+   ],
+   [
+    "hello",
+    [
+     "The name you gave your file. Avoid spaces in it.",
+     "आपकी file का नाम। नाम में space मत रखिए।"
+    ]
+   ],
+   [
+    ".py",
+    [
+     "The ending of every Python file. VS Code recognises the file by it.",
+     "हर Python file के नाम का अंत। VS Code इसी से file पहचानता है।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "Check in the Terminal",
+   "Terminal में जाँचिए"
+  ],
+  "text": [
+   "Type these in the Terminal, not inside a Python file. Your version number may be newer.",
+   "इन्हें Terminal में लिखिए, Python file के अंदर नहीं। आपका version number इससे नया हो सकता है।"
+  ],
+  "rows": [
+   [
+    "python --version",
+    [
+     "Python 3.14.11"
+    ]
+   ],
+   [
+    "py list",
+    [
+     "Windows: every Python you have"
+    ]
+   ],
+   [
+    "python3 --version",
+    [
+     "Mac: Python 3.14.11"
+    ]
+   ],
+   [
+    "python hello.py",
+    [
+     "runs your file"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "'python' is not recognized",
+   "good": "py --version",
+   "text": [
+    "On Windows, first close the Terminal and open a new one. If python still fails, try py. Then open Start, search for \"Manage app execution aliases\" and switch on the Python entries.",
+    "Windows पर पहले Terminal बंद करके नई खोलिए। python फिर भी न चले, तो py लिखकर देखिए। फिर Start में \"Manage app execution aliases\" खोजिए और Python वाली entries on कीजिए।"
+   ]
+  },
+  {
+   "bad": "hello.txt",
+   "good": "hello.py",
+   "text": [
+    "The file was saved as plain text, so there is no play button. Save it again with .py at the end.",
+    "file सादे text की तरह save हुई, इसलिए play button नहीं दिखता। नाम के अंत में .py लगाकर फिर save कीजिए।"
+   ]
+  },
+  {
+   "bad": ">>> python hello.py",
+   "good": "python hello.py",
+   "text": [
+    "At >>> you are already inside Python. Type exit() first, then run the file from the Terminal.",
+    "जहाँ >>> दिखे, वहाँ आप पहले से Python के अंदर हैं। पहले exit() लिखिए, फिर Terminal से file चलाइए।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "stage",
+  "look": "type",
+  "title": [
+   "Watch what happens when you press Run",
+   "Run दबाने पर क्या होता है, देखिए"
+  ],
+  "lead": [
+   "VS Code gives your file to Python. Python reads it from the top, and the output comes to the Terminal.",
+   "VS Code आपकी file Python को देता है। Python उसे ऊपर से पढ़ता है और output Terminal में आता है।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "hello.py",
+     "hello.py"
+    ],
+    "code": "print(\"Python works on my {a}\")\nprint(\"Saved by {b}\")",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "Computer",
+       "Computer"
+      ],
+      "value": "laptop",
+      "pick": [
+       [
+        "laptop",
+        "laptop"
+       ],
+       [
+        "desktop",
+        "desktop"
+       ],
+       [
+        "Mac",
+        "Mac"
+       ]
+      ]
+     },
+     {
+      "id": "b",
+      "label": [
+       "Your name",
+       "आपका नाम"
+      ],
+      "value": "Imran"
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "show the first line",
+       "पहली line दिखाओ"
+      ],
+      "say": [
+       "If you see this line in your own Terminal, Python is installed correctly.",
+       "अपने Terminal में यह line दिखे, तो Python ठीक से लग गया है।"
+      ],
+      "out": "Python works on my {a}\n"
+     },
+     {
+      "l": 2,
+      "do": [
+       "show the second line",
+       "दूसरी line दिखाओ"
+      ],
+      "say": [
+       "The file is finished. The Terminal waits for your next command.",
+       "file पूरी हुई। Terminal आपकी अगली command का इंतज़ार करता है।"
+      ],
+      "out": "Saved by {b}\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "A test sum",
+     "एक test हिसाब"
+    ],
+    "code": "print(\"Testing\")\nprint({a} + {b})",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "First",
+       "पहला"
+      ],
+      "value": 1500,
+      "num": 1
+     },
+     {
+      "id": "b",
+      "label": [
+       "Second",
+       "दूसरा"
+      ],
+      "value": 526,
+      "num": 1
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "show the text",
+       "text दिखाओ"
+      ],
+      "say": [
+       "The program has started.",
+       "program शुरू हो गया।"
+      ],
+      "out": "Testing\n"
+     },
+     {
+      "l": 2,
+      "do": [
+       "add and show",
+       "जोड़ो और दिखाओ"
+      ],
+      "say": [
+       "Python did the sum on your computer. No internet is needed for this.",
+       "यह हिसाब Python ने आपके computer पर किया। इसके लिए internet नहीं चाहिए।"
+      ],
+      "out": "{=pyn(a+b)}\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Command in a file",
+     "File में command"
+    ],
+    "code": "python {a}.py",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "File name",
+       "File का नाम"
+      ],
+      "value": "hello",
+      "pick": [
+       [
+        "hello",
+        "hello"
+       ],
+       [
+        "bill",
+        "bill"
+       ],
+       [
+        "test1",
+        "test1"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "cannot understand this line",
+       "यह line समझ नहीं आई"
+      ],
+      "say": [
+       "`python {a}.py` is a command for the *Terminal*. Inside a Python file it gives an error.",
+       "`python {a}.py` *Terminal* की command है। Python file के अंदर लिखने पर error आता है।"
+      ],
+      "bad": "SyntaxError: invalid syntax"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "check",
+   "level": 1,
+   "title": [
+    "The first test file",
+    "पहली test file"
+   ],
+   "goal": [
+    "Save this as hello.py and run it after installing.",
+    "install के बाद इसे hello.py नाम से save करके चलाइए।"
+   ],
+   "code": "print(\"Setup is complete!\")\nprint(\"My file is hello.py\")",
+   "lines": [
+    [
+     1,
+     [
+      "If this appears, Python and VS Code are working together.",
+      "यह दिखे, तो Python और VS Code साथ काम कर रहे हैं।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The second line of the file.",
+      "file की दूसरी line।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "steps",
+   "level": 1,
+   "title": [
+    "Your setup checklist",
+    "आपकी setup checklist"
+   ],
+   "goal": [
+    "Tick these off as you go.",
+    "एक-एक करके पूरा करते जाइए।"
+   ],
+   "code": "print(\"[x] Python installed\")\nprint(\"[x] VS Code installed\")\nprint(\"[x] Python extension added\")\nprint(\"[ ] First file saved\")",
+   "lines": [
+    [
+     1,
+     [
+      "Done.",
+      "पूरा।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Done.",
+      "पूरा।"
+     ]
+    ],
+    [
+     3,
+     [
+      "This one connects VS Code to Python.",
+      "यह VS Code को Python से जोड़ता है।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Still to do. Change the space to x when you finish.",
+      "अभी बाक़ी है। पूरा होने पर space की जगह x लिखिए।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "mbs",
+   "level": 2,
+   "title": [
+    "How big are the downloads?",
+    "Downloads कितने बड़े हैं?"
+   ],
+   "goal": [
+    "Example sizes in MB, added by Python.",
+    "MB में कुछ नमूना sizes, जिन्हें Python जोड़ता है।"
+   ],
+   "code": "print(\"Python and VS Code, in MB\")\nprint(45 + 110)\nprint(\"Twenty school computers, in MB\")\nprint((45 + 110) * 20)",
+   "lines": [
+    [
+     1,
+     [
+      "A heading.",
+      "शीर्षक।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Both downloads together: 155.",
+      "दोनों downloads मिलाकर: 155।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Another heading.",
+      "एक और शीर्षक।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Brackets first, then 20 times: 3100.",
+      "पहले bracket, फिर 20 गुना: 3100।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "folder",
+   "level": 2,
+   "title": [
+    "A neat folder",
+    "सलीके से रखा folder"
+   ],
+   "goal": [
+    "Keep all your files together, with clear names.",
+    "सारी files एक साथ, साफ़ नामों से रखिए।"
+   ],
+   "code": "print(\"python-course\")\nprint(\"    day1_hello.py\")\nprint(\"    day2_bill.py\")\nprint(\"    day3_marks.py\")",
+   "lines": [
+    [
+     1,
+     [
+      "The folder. In VS Code, open it with File, then Open Folder.",
+      "folder। VS Code में File, फिर Open Folder से खोलिए।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The spaces inside the quotes push the name to the right.",
+      "quotes के अंदर के spaces नाम को दाईं तरफ़ खिसकाते हैं।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Small letters and _ in place of a space.",
+      "small letters, और space की जगह _।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Every file ends with .py.",
+      "हर file .py पर ख़त्म होती है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "help",
+   "level": 3,
+   "title": [
+    "A help card for the class",
+    "class के लिए help card"
+   ],
+   "goal": [
+    "Show it on the lab computer.",
+    "इसे lab के computer पर दिखाइए।"
+   ],
+   "code": "print(\"PROBLEM: python is not recognized\")\nprint(\"TRY 1: open a new Terminal\")\nprint(\"TRY 2: type py\")\nprint(\"Minutes for both:\")\nprint(1 + 1)",
+   "lines": [
+    [
+     1,
+     [
+      "The message that students see on Windows.",
+      "Windows पर students को दिखने वाला message।"
+     ]
+    ],
+    [
+     2,
+     [
+      "An old Terminal does not know about the new Python.",
+      "पुराना Terminal नए Python को नहीं जानता।"
+     ]
+    ],
+    [
+     3,
+     [
+      "py also starts Python on Windows.",
+      "Windows पर py से भी Python शुरू होता है।"
+     ]
+    ],
+    [
+     4,
+     [
+      "A heading for the time.",
+      "समय का शीर्षक।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Both together take about 2 minutes.",
+      "दोनों में मिलाकर क़रीब 2 minute।"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# Try your code here first, then save it as a .py file on your computer.\nprint(\"Practice file\")\nprint(2027 - 1991)\nprint(\"years of Python in 2027\")",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "check",
+   "title": [
+    "Say that it works",
+    "बताइए कि सब चल रहा है"
+   ],
+   "text": [
+    "Show: Python is ready",
+    "दिखाइए: Python is ready"
+   ],
+   "start": "# write one print()\n",
+   "solution": "print(\"Python is ready\")",
+   "hint": [
+    "The text goes in quotes inside print().",
+    "text को print() के अंदर quotes में रखिए।"
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "steps",
+   "title": [
+    "Finish the checklist",
+    "Checklist पूरी कीजिए"
+   ],
+   "text": [
+    "You have saved the file. Mark the last line as done, with x.",
+    "आपने file save कर ली। आख़िरी line पर x लगाकर उसे पूरा दिखाइए।"
+   ],
+   "start": "print(\"[x] Terminal opened\")\nprint(\"[ ] hello.py saved\")\n",
+   "solution": "print(\"[x] Terminal opened\")\nprint(\"[x] hello.py saved\")",
+   "hint": [
+    "Replace the space between [ and ] with a small x.",
+    "[ और ] के बीच के space की जगह छोटा x लिखिए।"
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "mbs",
+   "title": [
+    "Space on the disk",
+    "Disk पर जगह"
+   ],
+   "text": [
+    "Python takes 120 MB and VS Code 380 MB on this computer. Show the total. Let Python add.",
+    "इस computer पर Python 120 MB और VS Code 380 MB लेता है। कुल दिखाइए। जोड़ना Python को है।"
+   ],
+   "start": "print(\"Space in MB\")\n# add the two sizes\n",
+   "solution": "print(\"Space in MB\")\nprint(120 + 380)",
+   "hint": [
+    "Write the sum without quotes: print(120 + 380).",
+    "हिसाब quotes के बिना लिखिए: print(120 + 380)।"
+   ],
+   "must": [
+    "120+380|380+120"
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "folder",
+   "title": [
+    "Correct the file names",
+    "File के नाम ठीक कीजिए"
+   ],
+   "text": [
+    "Python files must end with .py. Correct the two wrong names.",
+    "Python files का नाम .py पर ख़त्म होना चाहिए। दोनों ग़लत नाम ठीक कीजिए।"
+   ],
+   "start": "print(\"notes.py\")\nprint(\"fees.txt\")\nprint(\"result.python\")\n",
+   "solution": "print(\"notes.py\")\nprint(\"fees.py\")\nprint(\"result.py\")",
+   "hint": [
+    "Change only the part after the dot.",
+    "सिर्फ़ dot के बाद का हिस्सा बदलिए।"
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "help",
+   "title": [
+    "Clean up the file",
+    "File साफ़ कीजिए"
+   ],
+   "text": [
+    "Someone typed a Terminal command inside the file. Remove that line so that the program runs.",
+    "किसी ने file के अंदर Terminal की command लिख दी। वह line हटाइए ताकि program चले।"
+   ],
+   "start": "print(\"Lab computer 7\")\npython lab.py\nprint(\"Working well\")\n",
+   "solution": "print(\"Lab computer 7\")\nprint(\"Working well\")",
+   "hint": [
+    "The line without print() belongs in the Terminal. Delete it.",
+    "जिस line में print() नहीं है, वह Terminal की है। उसे हटा दीजिए।"
+   ]
+  }
+ ],
+ "hero": "print(\"Python is installed\")\nprint(\"VS Code is ready\")\nprint(\"Time to code!\")"
+}

@@ -1,0 +1,595 @@
+{
+ "updated": "2026-12-27",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "10-minute lesson, then 5 challenges",
+  "10 minute का lesson, फिर 5 challenges"
+ ],
+ "play_input": "",
+ "slug": "what-python-is-and-where-it-is-used",
+ "title": "What is Python? Uses, with programs you can run",
+ "name": "What Python is and where it is used",
+ "description": "What Python is, how a program works and where Python is used: websites, data, AI and automation. Run 5 small programs in your browser and solve 5 challenges. Free, in English and Hindi.",
+ "h1": [
+  "Meet Python, the language that reads like English",
+  "Python से मिलिए, जो English जैसी पढ़ी जाती है"
+ ],
+ "dek": [
+  "A computer does only what it is told. Python is a simple language for telling it.",
+  "Computer वही करता है जो उससे कहा जाए। Python उससे बात करने की एक आसान भाषा है।"
+ ],
+ "need": [
+  "This is the first lesson. You need only a browser.",
+  "यह पहला lesson है। आपको सिर्फ़ एक browser चाहिए।"
+ ],
+ "explain": [
+  "What a program is",
+  "Program क्या है"
+ ],
+ "intro": [
+  [
+   "Think of a recipe for tea. Boil water, add tea leaves, add milk. Each step is clear, and the order matters. A program is also a list of steps, written for a computer.",
+   "चाय की recipe सोचिए। पानी उबालिए, पत्ती डालिए, दूध डालिए। हर step साफ़ है और क्रम ज़रूरी है। Program भी steps की एक list है, जो computer के लिए लिखी जाती है।"
+  ],
+  [
+   "Python is a programming language. You write the steps in Python, and the Python software reads them one by one and carries them out. Guido van Rossum created it, and it was first released in 1991. It is free for everyone.",
+   "Python एक programming language है। आप steps को Python में लिखते हैं, और Python software उन्हें एक-एक करके पढ़ता और पूरा करता है। इसे Guido van Rossum ने बनाया और यह पहली बार 1991 में आया। यह सबके लिए free है।"
+  ],
+  [
+   "Beginners like it because the code is short and close to plain English. Large companies use it too, so what you learn here stays useful.",
+   "Beginners को यह पसंद है, क्योंकि code छोटा और आसान English जैसा होता है। बड़ी companies भी इसे इस्तेमाल करती हैं, इसलिए यहाँ सीखी बातें आगे भी काम आती हैं।"
+  ]
+ ],
+ "anatomy": {
+  "code": "print(\"Make tea\")",
+  "parts": [
+   [
+    "print",
+    [
+     "An order: show something on the screen. You will learn it fully in lesson 3.",
+     "एक आदेश: screen पर कुछ दिखाओ। इसे lesson 3 में पूरा सीखेंगे।"
+    ]
+   ],
+   [
+    "\"Make tea\"",
+    [
+     "What to show. The quotes mark the text.",
+     "क्या दिखाना है। quotes text को घेरते हैं।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "Where Python is used",
+   "Python कहाँ इस्तेमाल होता है"
+  ],
+  "text": [
+   "Python has ready-made tools for almost every kind of work. These are some well-known ones.",
+   "Python में लगभग हर काम के लिए बने-बनाए tools हैं। ये कुछ मशहूर नाम हैं।"
+  ],
+  "rows": [
+   [
+    "AI",
+    [
+     "PyTorch",
+     "scikit-learn"
+    ]
+   ],
+   [
+    "Data",
+    [
+     "pandas",
+     "Matplotlib"
+    ]
+   ],
+   [
+    "Websites",
+    [
+     "Django",
+     "Flask",
+     "FastAPI"
+    ]
+   ],
+   [
+    "Excel work",
+    [
+     "openpyxl"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "Boil the water",
+   "good": "print(\"Boil the water\")",
+   "text": [
+    "Python is close to English, but it is not English. A plain sentence gives SyntaxError.",
+    "Python English जैसी है, पर English नहीं है। सीधा वाक्य लिखने पर SyntaxError आता है।"
+   ]
+  },
+  {
+   "bad": "print(\"Drink tea\")\nprint(\"Make tea\")",
+   "good": "print(\"Make tea\")\nprint(\"Drink tea\")",
+   "text": [
+    "The code runs, but the steps are in the wrong order. Python never guesses what you meant.",
+    "Code चलता है, पर steps का क्रम ग़लत है। Python कभी अंदाज़ा नहीं लगाता कि आप क्या चाहते थे।"
+   ]
+  },
+  {
+   "bad": "print(\"Tea is ready)",
+   "good": "print(\"Tea is ready\")",
+   "text": [
+    "One quote is missing. Even one missing sign stops the program, so check the signs first.",
+    "एक quote छूट गया। एक भी निशान छूटे तो program रुक जाता है, इसलिए पहले निशान देखिए।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "stage",
+  "look": "type",
+  "title": [
+   "Watch Python follow your steps",
+   "Python को आपके steps पूरे करते देखिए"
+  ],
+  "lead": [
+   "Python does exactly what each line says, in the order you wrote. Change the values and play it again.",
+   "Python हर line का काम करता है, उसी क्रम में जिसमें आपने लिखा। values बदलिए और फिर चलाइए।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "A recipe",
+     "एक recipe"
+    ],
+    "code": "print(\"Boil the water\")\nprint(\"Add {a}\")\nprint(\"Pour it into a {b}\")",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "Add",
+       "क्या डालें"
+      ],
+      "value": "tea leaves"
+     },
+     {
+      "id": "b",
+      "label": [
+       "Pour into",
+       "किसमें डालें"
+      ],
+      "value": "cup"
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "do step 1",
+       "step 1 करो"
+      ],
+      "say": [
+       "Python reads line 1 and does it. Nothing else happens yet.",
+       "Python line 1 पढ़ता है और उसे पूरा करता है। अभी और कुछ नहीं होता।"
+      ],
+      "out": "Boil the water\n"
+     },
+     {
+      "l": 2,
+      "do": [
+       "do step 2",
+       "step 2 करो"
+      ],
+      "say": [
+       "Only when step 1 is finished does Python go to step 2.",
+       "step 1 पूरा होने के बाद ही Python step 2 पर जाता है।"
+      ],
+      "out": "Add {a}\n"
+     },
+     {
+      "l": 3,
+      "do": [
+       "do step 3",
+       "step 3 करो"
+      ],
+      "say": [
+       "The last step is done, so the *program ends*.",
+       "आख़िरी step पूरा, इसलिए *program ख़त्म*।"
+      ],
+      "out": "Pour it into a {b}\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Fast sums",
+     "तेज़ हिसाब"
+    ],
+    "code": "print({a} * {b})\nprint({a} * {b} * 12)",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "Rs for one day",
+       "एक दिन के Rs"
+      ],
+      "value": 60,
+      "num": 1
+     },
+     {
+      "id": "b",
+      "label": [
+       "Days in a month",
+       "महीने के दिन"
+      ],
+      "value": 30,
+      "num": 1
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "work out {a} x {b}",
+       "{a} x {b} का हिसाब करो"
+      ],
+      "say": [
+       "Computers are very good at sums. One month comes to *{=pyn(a*b)}*.",
+       "Computer हिसाब में बहुत तेज़ है। एक महीने का *{=pyn(a*b)}* हुआ।"
+      ],
+      "out": "{=pyn(a*b)}\n"
+     },
+     {
+      "l": 2,
+      "do": [
+       "multiply by 12 as well",
+       "12 से भी गुणा करो"
+      ],
+      "say": [
+       "A whole year: *{=pyn(a*b*12)}*. The star sign means multiply.",
+       "पूरे साल का: *{=pyn(a*b*12)}*। star का निशान गुणा के लिए है।"
+      ],
+      "out": "{=pyn(a*b*12)}\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "An unclear order",
+     "अधूरा आदेश"
+    ],
+    "code": "print(\"Step 1 is clear\")\n{a} the milk\nprint(\"Step 3\")",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "Verb",
+       "क्रिया"
+      ],
+      "value": "boil",
+      "pick": [
+       [
+        "boil",
+        "boil"
+       ],
+       [
+        "add",
+        "add"
+       ],
+       [
+        "pour",
+        "pour"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 2,
+      "do": [
+       "cannot understand this line",
+       "यह line समझ नहीं आई"
+      ],
+      "say": [
+       "Python checks the whole program *before* it starts. Line 2 is plain English, so nothing runs at all, not even line 1.",
+       "Python शुरू करने से *पहले* पूरा program जाँचता है। line 2 सीधी English है, इसलिए कुछ भी नहीं चलता, line 1 भी नहीं।"
+      ],
+      "bad": "SyntaxError: invalid syntax"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "recipe",
+   "level": 1,
+   "title": [
+    "A recipe for tea",
+    "चाय की recipe"
+   ],
+   "goal": [
+    "See the steps run in order.",
+    "steps को क्रम से चलते देखिए।"
+   ],
+   "code": "print(\"1. Boil water\")\nprint(\"2. Add tea leaves and milk\")\nprint(\"3. Serve hot\")",
+   "lines": [
+    [
+     1,
+     [
+      "The first step comes first on the screen too.",
+      "पहला step screen पर भी पहले आता है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Python moves down by one line.",
+      "Python एक line नीचे जाता है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "The last line, then the program ends.",
+      "आख़िरी line, फिर program ख़त्म।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "milk",
+   "level": 1,
+   "title": [
+    "Sums: the milk bill",
+    "हिसाब: दूध का बिल"
+   ],
+   "goal": [
+    "Shops and offices use Python for calculations like this.",
+    "दुकानें और offices ऐसे हिसाब के लिए Python इस्तेमाल करते हैं।"
+   ],
+   "code": "print(\"Milk bill for April\")\nprint(30 * 56)",
+   "lines": [
+    [
+     1,
+     [
+      "A heading for the bill.",
+      "बिल का शीर्षक।"
+     ]
+    ],
+    [
+     2,
+     [
+      "30 days at Rs 56 a day. The star means multiply, and Python finds 1680.",
+      "30 दिन, रोज़ Rs 56। star का मतलब गुणा है और Python 1680 निकालता है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "cricket",
+   "level": 2,
+   "title": [
+    "Data: runs in a series",
+    "Data: एक series के रन"
+   ],
+   "goal": [
+    "Data work means finding answers in numbers.",
+    "Data का काम यानी numbers में से जवाब निकालना।"
+   ],
+   "code": "print(\"Runs in three matches\")\nprint(45 + 62 + 38)\nprint(\"Average\")\nprint((45 + 62 + 38) / 3)",
+   "lines": [
+    [
+     1,
+     [
+      "What the next number means.",
+      "अगला number किसका है, यह बताता है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Python adds the runs: 145.",
+      "Python रन जोड़ता है: 145।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Another heading.",
+      "एक और शीर्षक।"
+     ]
+    ],
+    [
+     4,
+     [
+      "The brackets are worked out first, then divided by 3.",
+      "पहले bracket का हिसाब, फिर 3 से भाग।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "page",
+   "level": 2,
+   "title": [
+    "Websites: a piece of a web page",
+    "Websites: web page का एक हिस्सा"
+   ],
+   "goal": [
+    "Python programs can write the pages that a browser shows.",
+    "Python programs वे pages लिख सकते हैं जो browser दिखाता है।"
+   ],
+   "code": "print(\"<h1>Durga Puja 2027</h1>\")\nprint(\"<p>Welcome to our para!</p>\")",
+   "lines": [
+    [
+     1,
+     [
+      "<h1> is how a web page marks a big heading. For Python it is only text.",
+      "<h1> से web page में बड़ा शीर्षक बनता है। Python के लिए यह सिर्फ़ text है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "<p> marks a paragraph.",
+      "<p> एक paragraph बनाता है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "bot",
+   "level": 3,
+   "title": [
+    "Automation: a daily message",
+    "Automation: रोज़ का message"
+   ],
+   "goal": [
+    "A program can prepare the same kind of message every day without getting tired.",
+    "Program रोज़ वैसा ही message बना सकता है, बिना थके।"
+   ],
+   "code": "print(\"Good morning! Today's plan:\")\nprint(\"- 2 classes\")\nprint(\"- 1 test\")\nprint(\"Total hours:\")\nprint(2 * 1 + 1 * 2)",
+   "lines": [
+    [
+     1,
+     [
+      "The greeting.",
+      "नमस्ते वाला हिस्सा।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The first item of the plan.",
+      "plan की पहली चीज़।"
+     ]
+    ],
+    [
+     3,
+     [
+      "The second item.",
+      "दूसरी चीज़।"
+     ]
+    ],
+    [
+     4,
+     [
+      "A heading for the total.",
+      "total का शीर्षक।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Two classes of 1 hour and one test of 2 hours: 4.",
+      "1 घंटे की दो classes और 2 घंटे का एक test: 4।"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# Lines that start with # are notes for people.\nprint(\"I am learning Python\")\nprint(365 * 24)\nprint(\"hours in a year\")",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "recipe",
+   "title": [
+    "Put the steps in order",
+    "Steps को क्रम में रखिए"
+   ],
+   "text": [
+    "These steps for a sandwich are mixed up. Move the lines so that they are in order: 1, 2, 3.",
+    "sandwich के ये steps उलट-पुलट हैं। lines को सही क्रम में लगाइए: 1, 2, 3।"
+   ],
+   "start": "print(\"3. Eat it\")\nprint(\"1. Take two slices of bread\")\nprint(\"2. Put cucumber between them\")\n",
+   "solution": "print(\"1. Take two slices of bread\")\nprint(\"2. Put cucumber between them\")\nprint(\"3. Eat it\")",
+   "hint": [
+    "Cut the first line and paste it at the end.",
+    "पहली line को काटकर सबसे नीचे लगाइए।"
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "milk",
+   "title": [
+    "Newspaper bill",
+    "अख़बार का बिल"
+   ],
+   "text": [
+    "A newspaper costs Rs 6 a day. Show the bill for 31 days. Let Python multiply.",
+    "अख़बार Rs 6 रोज़ का है। 31 दिन का बिल दिखाइए। गुणा Python को करने दीजिए।"
+   ],
+   "start": "print(\"Newspaper bill\")\n# show 31 times 6\n",
+   "solution": "print(\"Newspaper bill\")\nprint(31 * 6)",
+   "hint": [
+    "Write print(31 * 6), without quotes.",
+    "print(31 * 6) लिखिए, quotes के बिना।"
+   ],
+   "must": [
+    "31*6|6*31"
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "cricket",
+   "title": [
+    "Total marks",
+    "कुल marks"
+   ],
+   "text": [
+    "Three tests gave 18, 22 and 25 marks. Show the total. Let Python add.",
+    "तीन tests में 18, 22 और 25 marks मिले। कुल दिखाइए। जोड़ना Python को है।"
+   ],
+   "start": "print(\"Total marks\")\n# add the three numbers\n",
+   "solution": "print(\"Total marks\")\nprint(18 + 22 + 25)",
+   "hint": [
+    "Put the sum inside print(), with + between the numbers.",
+    "print() के अंदर numbers के बीच + लगाकर लिखिए।"
+   ],
+   "must": [
+    "18+22+25|18+25+22|22+18+25|22+25+18|25+18+22|25+22+18"
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "page",
+   "title": [
+    "Your own heading",
+    "अपना शीर्षक"
+   ],
+   "text": [
+    "Show this piece of a web page: <h1>Science Fair</h1>",
+    "web page का यह हिस्सा दिखाइए: <h1>Science Fair</h1>"
+   ],
+   "start": "# write one print() here\n",
+   "solution": "print(\"<h1>Science Fair</h1>\")",
+   "hint": [
+    "Copy the text exactly, signs too, and put it in quotes inside print().",
+    "text को निशानों के साथ हूबहू लिखिए और print() में quotes के अंदर रखिए।"
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "bot",
+   "title": [
+    "Repair the reminder",
+    "Reminder ठीक कीजिए"
+   ],
+   "text": [
+    "This program does not start because of line 2. Correct it so that all three lines are shown.",
+    "line 2 की वजह से यह program शुरू नहीं होता। इसे ठीक कीजिए ताकि तीनों lines दिखें।"
+   ],
+   "start": "print(\"Reminder for today:\")\nBring your ID card\nprint(\"Thank you\")\n",
+   "solution": "print(\"Reminder for today:\")\nprint(\"Bring your ID card\")\nprint(\"Thank you\")",
+   "hint": [
+    "Python does not understand a plain sentence. Put it in quotes, inside print().",
+    "Python सीधा वाक्य नहीं समझता। उसे print() के अंदर quotes में रखिए।"
+   ]
+  }
+ ],
+ "hero": "print(\"Hello! I am Python.\")\nprint(\"I follow your steps.\")\nprint(25 * 4)"
+}

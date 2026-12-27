@@ -1,0 +1,703 @@
+{
+ "updated": "2026-12-27",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "12-minute lesson, then 5 challenges",
+  "12 minute का lesson, फिर 5 challenges"
+ ],
+ "play_input": "",
+ "slug": "print-with-sep-and-end",
+ "title": "Python print() sep and end, with animation",
+ "name": "print() with sep and end",
+ "description": "Use sep and end in Python print() to control the sign between values and the end of a line. Watch it work, step through 5 programs and solve 5 checked challenges. Free, in English and Hindi.",
+ "h1": [
+  "Decide what comes between, and what comes last",
+  "बीच में क्या आए और अंत में क्या, यह आप तय कीजिए"
+ ],
+ "dek": [
+  "print() puts a space between values and starts a new line at the end. sep and end change these two habits.",
+  "print() values के बीच space रखता है और अंत में नई line पर जाता है। sep और end से ये दोनों आदतें बदलती हैं।"
+ ],
+ "need": [
+  "You should know print() with text and numbers.",
+  "आपको text और numbers के साथ print() आना चाहिए।"
+ ],
+ "explain": [
+  "What sep and end do",
+  "sep और end क्या करते हैं"
+ ],
+ "intro": [
+  [
+   "Think of beads on a string. The beads are your values. sep is what you put between two beads, and end is what you tie after the last one.",
+   "माला के मोती सोचिए। मोती आपकी values हैं। sep वह है जो दो मोतियों के बीच आता है, और end वह जो आख़िरी मोती के बाद बाँधा जाता है।"
+  ],
+  [
+   "If you say nothing, sep is one space and end is a new line. That is why every print() so far started on its own line.",
+   "कुछ न लिखें, तो sep एक space होता है और end नई line। इसीलिए अब तक हर print() अपनी अलग line पर आया।"
+  ]
+ ],
+ "anatomy": {
+  "code": "print(\"27\", \"12\", sep=\"-\", end=\".\")",
+  "parts": [
+   [
+    "\"27\", \"12\"",
+    [
+     "Two values, with a comma between them.",
+     "दो values, बीच में comma।"
+    ]
+   ],
+   [
+    "sep=\"-\"",
+    [
+     "Goes between the values: 27-12.",
+     "values के बीच आता है: 27-12।"
+    ]
+   ],
+   [
+    "end=\".\"",
+    [
+     "Goes after the last value. No new line now, unless you ask for it.",
+     "आख़िरी value के बाद आता है। अब नई line नहीं बनती, जब तक आप न कहें।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "Four ways to use them",
+   "इस्तेमाल के चार तरीक़े"
+  ],
+  "text": [
+   "sep=\"\" joins the values with nothing between them. An empty print() gives a blank line.",
+   "sep=\"\" से values के बीच कुछ नहीं आता। ख़ाली print() से एक ख़ाली line बनती है।"
+  ],
+  "rows": [
+   [
+    "print(\"a\", \"b\")",
+    [
+     "a b"
+    ]
+   ],
+   [
+    "print(\"a\", \"b\", sep=\"\")",
+    [
+     "ab"
+    ]
+   ],
+   [
+    "print(\"a\", \"b\", sep=\", \")",
+    [
+     "a, b"
+    ]
+   ],
+   [
+    "print(\"a\", end=\"!\")",
+    [
+     "a!"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "print(\"a\", \"b\", \"-\")",
+   "good": "print(\"a\", \"b\", sep=\"-\")",
+   "text": [
+    "Without the word sep, the dash is only one more value. The output is: a b -",
+    "sep शब्द के बिना dash सिर्फ़ एक और value है। output होगा: a b -"
+   ]
+  },
+  {
+   "bad": "print(sep=\"-\", \"a\", \"b\")",
+   "good": "print(\"a\", \"b\", sep=\"-\")",
+   "text": [
+    "Values come first. sep and end come last. Python says: SyntaxError.",
+    "पहले values आती हैं, sep और end सबसे बाद में। Python कहेगा: SyntaxError।"
+   ]
+  },
+  {
+   "bad": "print(\"a\", \"b\", sep=1)",
+   "good": "print(\"a\", \"b\", sep=\"1\")",
+   "text": [
+    "sep and end must be text, so they need quotes. Python says: TypeError.",
+    "sep और end text होने चाहिए, इसलिए quotes ज़रूरी हैं। Python कहेगा: TypeError।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "stage",
+  "look": "type",
+  "title": [
+   "Watch the values being joined",
+   "values को जुड़ते देखिए"
+  ],
+  "lead": [
+   "Choose your own sign for sep and end. Look at where the next print() begins.",
+   "sep और end के लिए अपना निशान चुनिए। देखिए कि अगला print() कहाँ से शुरू होता है।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "sep",
+     "sep"
+    ],
+    "code": "print(\"{a}\", \"{b}\", \"{c}\")\nprint(\"{a}\", \"{b}\", \"{c}\", sep=\"{s}\")",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "1",
+       "1"
+      ],
+      "value": "Asha",
+      "max": 8
+     },
+     {
+      "id": "b",
+      "label": [
+       "2",
+       "2"
+      ],
+      "value": "Ravi",
+      "max": 8
+     },
+     {
+      "id": "c",
+      "label": [
+       "3",
+       "3"
+      ],
+      "value": "Meena",
+      "max": 8
+     },
+     {
+      "id": "s",
+      "label": [
+       "sep",
+       "sep"
+      ],
+      "value": " | ",
+      "pick": [
+       [
+        " | ",
+        " | "
+       ],
+       [
+        "-",
+        "-"
+       ],
+       [
+        ", ",
+        ", "
+       ],
+       [
+        "",
+        "nothing"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "join with a space",
+       "space से जोड़ो"
+      ],
+      "say": [
+       "There is no sep here, so Python uses its habit: *one space* between the values.",
+       "यहाँ sep नहीं है, इसलिए Python अपनी आदत से बीच में *एक space* रखता है।"
+      ],
+      "out": "{a} {b} {c}\n"
+     },
+     {
+      "l": 2,
+      "do": [
+       "join with your sep",
+       "आपके sep से जोड़ो"
+      ],
+      "say": [
+       "The same values, but your sign comes between them. It does not come after the last one.",
+       "वही values, पर बीच में आपका निशान है। आख़िरी value के बाद यह नहीं आता।"
+      ],
+      "out": "{a}{s}{b}{s}{c}\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "end",
+     "end"
+    ],
+    "code": "print(\"{a}\", end=\"{e}\")\nprint(\"{b}\")\nprint(\"Next line\")",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "First text",
+       "पहला text"
+      ],
+      "value": "Loading"
+     },
+     {
+      "id": "b",
+      "label": [
+       "Second text",
+       "दूसरा text"
+      ],
+      "value": "done"
+     },
+     {
+      "id": "e",
+      "label": [
+       "end",
+       "end"
+      ],
+      "value": "... ",
+      "pick": [
+       [
+        "... ",
+        "... "
+       ],
+       [
+        " ",
+        " (space)"
+       ],
+       [
+        ": ",
+        ": "
+       ],
+       [
+        "",
+        "nothing"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "show it, then add end",
+       "दिखाओ, फिर end लगाओ"
+      ],
+      "say": [
+       "After the text comes your end, not a new line. The cursor *waits on the same line*.",
+       "text के बाद आपका end आया, नई line नहीं। cursor *उसी line पर रुका* है।"
+      ],
+      "out": "{a}{e}"
+     },
+     {
+      "l": 2,
+      "do": [
+       "continue on the same line",
+       "उसी line पर आगे लिखो"
+      ],
+      "say": [
+       "This print() starts where the last one stopped. It has no end, so it finishes with a new line.",
+       "यह print() वहीं से शुरू हुआ जहाँ पिछला रुका था। इसमें end नहीं है, इसलिए यह नई line पर ख़त्म होता है।"
+      ],
+      "out": "{b}\n"
+     },
+     {
+      "l": 3,
+      "do": [
+       "show the text",
+       "text दिखाओ"
+      ],
+      "say": [
+       "Now we are on a new line again.",
+       "अब हम फिर नई line पर हैं।"
+      ],
+      "out": "Next line\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Both",
+     "दोनों"
+    ],
+    "code": "print({a}, {b}, {c}, sep=\" + \", end=\" = \")\nprint({a} + {b} + {c})",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "1",
+       "1"
+      ],
+      "value": 12,
+      "num": 1
+     },
+     {
+      "id": "b",
+      "label": [
+       "2",
+       "2"
+      ],
+      "value": 8,
+      "num": 1
+     },
+     {
+      "id": "c",
+      "label": [
+       "3",
+       "3"
+      ],
+      "value": 5,
+      "num": 1
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "join with +, finish with =",
+       "+ से जोड़ो, अंत में ="
+      ],
+      "say": [
+       "sep puts + between the numbers. end puts = after the last one.",
+       "sep numbers के बीच + रखता है। end आख़िरी के बाद = रखता है।"
+      ],
+      "out": "{a} + {b} + {c} = "
+     },
+     {
+      "l": 2,
+      "do": [
+       "work out the total",
+       "total निकालो"
+      ],
+      "say": [
+       "The answer lands on the same line, so it reads like a sum in your notebook.",
+       "जवाब उसी line पर आया, जैसे आपकी copy में लिखा हिसाब।"
+      ],
+      "out": "{=pyn(a+b+c)}\n"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "date",
+   "level": 1,
+   "title": [
+    "Write a date",
+    "तारीख़ लिखिए"
+   ],
+   "goal": [
+    "One set of values, three styles.",
+    "वही values, तीन तरीक़े।"
+   ],
+   "code": "print(15, 8, 1947)\nprint(15, 8, 1947, sep=\"/\")\nprint(15, 8, 1947, sep=\"-\")",
+   "lines": [
+    [
+     1,
+     [
+      "Spaces, because there is no sep.",
+      "sep नहीं है, इसलिए spaces।"
+     ]
+    ],
+    [
+     2,
+     [
+      "A slash between the values.",
+      "values के बीच slash।"
+     ]
+    ],
+    [
+     3,
+     [
+      "A dash between the values.",
+      "values के बीच dash।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "menu",
+   "level": 1,
+   "title": [
+    "A menu on one line",
+    "एक line में menu"
+   ],
+   "goal": [
+    "Join food names with a sign.",
+    "खाने के नाम एक निशान से जोड़िए।"
+   ],
+   "code": "print(\"Today:\", end=\" \")\nprint(\"Idli\", \"Dosa\", \"Upma\", sep=\" * \")\nprint(\"Open till 9 pm\")",
+   "lines": [
+    [
+     1,
+     [
+      "The end is a space, so the next print() stays on this line.",
+      "end एक space है, इसलिए अगला print() इसी line पर रहता है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The dishes, with a star between them.",
+      "पकवान, बीच में star।"
+     ]
+    ],
+    [
+     3,
+     [
+      "A new line, because the last print() had no end.",
+      "नई line, क्योंकि पिछले print() में end नहीं था।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "mail",
+   "level": 2,
+   "title": [
+    "Make an email address",
+    "Email address बनाइए"
+   ],
+   "goal": [
+    "Join two parts with nothing extra.",
+    "दो हिस्सों को जोड़िए, बीच में कोई space नहीं।"
+   ],
+   "code": "print(\"kavya\", \"school.example\", sep=\"@\")\nprint(\"roll\", 27, sep=\"\")\nprint(\"www\", \"school\", \"example\", sep=\".\")",
+   "lines": [
+    [
+     1,
+     [
+      "@ takes the place of the space.",
+      "space की जगह @ आता है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Empty quotes: nothing comes between, so you get roll27.",
+      "ख़ाली quotes: बीच में कुछ नहीं, इसलिए roll27 बनता है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "A dot between the three parts.",
+      "तीन हिस्सों के बीच dot।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "gap",
+   "level": 2,
+   "title": [
+    "Blank lines and a border",
+    "ख़ाली line और border"
+   ],
+   "goal": [
+    "Make the output easy to read.",
+    "output को पढ़ने में आसान बनाइए।"
+   ],
+   "code": "print(\"RESULT\")\nprint(\"=\" * 12)\nprint()\nprint(\"Maths\", 91, sep=\": \")\nprint(\"Hindi\", 84, sep=\": \")",
+   "lines": [
+    [
+     1,
+     [
+      "The heading.",
+      "शीर्षक।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Text times 12 repeats it 12 times.",
+      "text को 12 से गुणा करने पर वह 12 बार आता है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "An empty print() gives one blank line.",
+      "ख़ाली print() से एक ख़ाली line बनती है।"
+     ]
+    ],
+    [
+     4,
+     [
+      "A colon and a space between the subject and the marks.",
+      "subject और marks के बीच colon और space।"
+     ]
+    ],
+    [
+     5,
+     [
+      "The same style for the next subject.",
+      "अगले subject के लिए भी वही तरीक़ा।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "count",
+   "level": 3,
+   "title": [
+    "Countdown on one line",
+    "एक line में countdown"
+   ],
+   "goal": [
+    "Several print() calls, one line of output.",
+    "कई print(), पर output एक ही line में।"
+   ],
+   "code": "print(3, end=\" \")\nprint(2, end=\" \")\nprint(1, end=\" \")\nprint(\"Lift off!\")\nprint(\"ISRO\", \"Sriharikota\", sep=\", \", end=\".\")",
+   "lines": [
+    [
+     1,
+     [
+      "3 and a space. The line stays open.",
+      "3 और एक space। line खुली रहती है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "2 joins the same line.",
+      "2 उसी line में जुड़ता है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "1 too.",
+      "1 भी।"
+     ]
+    ],
+    [
+     4,
+     [
+      "No end here, so this closes the line.",
+      "यहाँ end नहीं है, इसलिए line यहीं पूरी होती है।"
+     ]
+    ],
+    [
+     5,
+     [
+      "sep and end together: a comma between, a full stop at the end.",
+      "sep और end साथ में: बीच में comma, अंत में full stop।"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# Change sep and end, then run it.\nprint(\"Red\", \"Green\", \"Blue\", sep=\" -> \")\nprint(\"Score:\", end=\" \")\nprint(48)",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "date",
+   "title": [
+    "Time with colons",
+    "Colon वाला समय"
+   ],
+   "text": [
+    "Show the time 10:45:30. Use the three numbers and sep.",
+    "समय 10:45:30 दिखाइए। तीनों numbers और sep इस्तेमाल कीजिए।"
+   ],
+   "start": "print(10, 45, 30)\n",
+   "solution": "print(10, 45, 30, sep=\":\")",
+   "hint": [
+    "Add sep=\":\" after the last number, with a comma before it.",
+    "आख़िरी number के बाद comma लगाकर sep=\":\" जोड़िए।"
+   ],
+   "must": [
+    "sep="
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "menu",
+   "title": [
+    "Stay on the same line",
+    "उसी line पर रहिए"
+   ],
+   "text": [
+    "Make both texts appear on one line: Next stop: Howrah",
+    "दोनों text एक ही line में दिखाइए: Next stop: Howrah"
+   ],
+   "start": "print(\"Next stop:\")\nprint(\"Howrah\")\n",
+   "solution": "print(\"Next stop:\", end=\" \")\nprint(\"Howrah\")",
+   "hint": [
+    "Add end=\" \" to the first print().",
+    "पहले print() में end=\" \" जोड़िए।"
+   ],
+   "must": [
+    "end="
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "mail",
+   "title": [
+    "Car number",
+    "गाड़ी का number"
+   ],
+   "text": [
+    "Show WB38AK4521 from the four parts, with nothing between them.",
+    "चारों हिस्सों से WB38AK4521 दिखाइए, बीच में कुछ न हो।"
+   ],
+   "start": "print(\"WB\", 38, \"AK\", 4521)\n",
+   "solution": "print(\"WB\", 38, \"AK\", 4521, sep=\"\")",
+   "hint": [
+    "Use empty quotes for sep.",
+    "sep के लिए ख़ाली quotes लगाइए।"
+   ],
+   "must": [
+    "sep="
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "gap",
+   "title": [
+    "Space it out",
+    "थोड़ी जगह दीजिए"
+   ],
+   "text": [
+    "Put one blank line between the two lines, and write the marks as Science = 76.",
+    "दोनों lines के बीच एक ख़ाली line रखिए, और marks को Science = 76 की तरह लिखिए।"
+   ],
+   "start": "print(\"Unit test 2\")\nprint(\"Science\", 76)\n",
+   "solution": "print(\"Unit test 2\")\nprint()\nprint(\"Science\", 76, sep=\" = \")",
+   "hint": [
+    "Write an empty print() in between, and sep=\" = \" in the last line.",
+    "बीच में ख़ाली print() लिखिए, और आख़िरी line में sep=\" = \"।"
+   ],
+   "must": [
+    "sep="
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "count",
+   "title": [
+    "Tables in a row",
+    "पहाड़ा एक line में"
+   ],
+   "text": [
+    "Show 9, 18, 27 done. The three numbers come from the first print(), the word done from the second.",
+    "9, 18, 27 done. दिखाइए। तीनों numbers पहले print() से आएँ, और done शब्द दूसरे से।"
+   ],
+   "start": "print(9, 18, 27)\nprint(\"done.\")\n",
+   "solution": "print(9, 18, 27, sep=\", \", end=\" \")\nprint(\"done.\")",
+   "hint": [
+    "The first print() needs both: sep=\", \" and end=\" \".",
+    "पहले print() में दोनों चाहिए: sep=\", \" और end=\" \"।"
+   ],
+   "must": [
+    "sep=",
+    "end="
+   ]
+  }
+ ],
+ "hero": "print(\"2\", \"4\", \"6\", sep=\" + \")\nprint(\"Total:\", end=\" \")\nprint(2 + 4 + 6)"
+}

@@ -1,5 +1,9 @@
 {
+ "escape-characters": "5c7e3e7f0bc1acf6",
  "for-loops": "72967bf5f42c2a5f",
+ "install-python-and-vs-code": "b813d6e24b9a3f9e",
+ "print-with-sep-and-end": "c5755f3f50cf78b3",
  "variables": "a223c4d0399f4578",
- "your-first-program-print": "e5064342a8bc9bdd"
+ "what-python-is-and-where-it-is-used": "8379b6c84eda9764",
+ "your-first-program-print": "3f96b149121960b9"
 }

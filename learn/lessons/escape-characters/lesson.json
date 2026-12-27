@@ -1,0 +1,587 @@
+{
+ "updated": "2026-12-27",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "12-minute lesson, then 5 challenges",
+  "12 minute का lesson, फिर 5 challenges"
+ ],
+ "play_input": "",
+ "slug": "escape-characters",
+ "title": "Python escape characters: \\n, \\t and quotes",
+ "name": "Escape characters",
+ "description": "Learn Python escape characters: \\n for a new line, \\t for a tab, quotes inside text and raw strings. Watch each one work, then try 5 programs and 5 checked challenges. Free, in English and Hindi.",
+ "h1": [
+  "New lines, tabs and quotes inside your text",
+  "text के अंदर नई line, tab और quotes"
+ ],
+ "dek": [
+  "Some things cannot be typed directly inside quotes. A backslash \\ tells Python that the next letter has a special meaning.",
+  "कुछ चीज़ें quotes के अंदर सीधे नहीं लिखी जा सकतीं। backslash \\ Python को बताता है कि अगले अक्षर का ख़ास मतलब है।"
+ ],
+ "need": [
+  "You should know print() and text in quotes.",
+  "आपको print() और quotes वाला text आना चाहिए।"
+ ],
+ "explain": [
+  "What a backslash does",
+  "Backslash क्या करता है"
+ ],
+ "intro": [
+  [
+   "Actors on a stage follow signs in the script, like \"pause\" or \"turn\". The audience never hears these words. It only sees what happens.",
+   "नाटक की script में \"रुको\" या \"मुड़ो\" जैसे इशारे लिखे होते हैं। दर्शक ये शब्द नहीं सुनते, सिर्फ़ उनका असर देखते हैं।"
+  ],
+  [
+   "An escape character is such a sign inside your text. You type two characters, for example \\n, and Python does one thing: it starts a new line.",
+   "Escape character आपके text के अंदर ऐसा ही एक इशारा है। आप दो अक्षर लिखते हैं, जैसे \\n, और Python एक काम करता है: नई line शुरू करता है।"
+  ]
+ ],
+ "anatomy": {
+  "code": "print(\"Name:\\tAsha\\nShe said \\\"Hi\\\"\")",
+  "parts": [
+   [
+    "\\t",
+    [
+     "Tab: jump to the next column.",
+     "Tab: अगले column तक जाओ।"
+    ]
+   ],
+   [
+    "\\n",
+    [
+     "New line: go down and start from the left.",
+     "नई line: नीचे जाओ और बाईं तरफ़ से शुरू करो।"
+    ]
+   ],
+   [
+    "\\\"",
+    [
+     "A quote that is shown and does not end the text.",
+     "ऐसा quote जो दिखता है और text को ख़त्म नहीं करता।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "The ones you will use",
+   "जो आपके काम आएँगे"
+  ],
+  "text": [
+   "Raw text starts with r before the quotes. In raw text, a backslash is only a backslash.",
+   "Raw text में quotes से पहले r लगता है। उसमें backslash सिर्फ़ backslash रहता है।"
+  ],
+  "rows": [
+   [
+    "\\n",
+    [
+     "new line"
+    ]
+   ],
+   [
+    "\\t",
+    [
+     "tab"
+    ]
+   ],
+   [
+    "\\\"",
+    [
+     "\""
+    ]
+   ],
+   [
+    "\\\\",
+    [
+     "\\"
+    ]
+   ],
+   [
+    "r\"C:\\new\"",
+    [
+     "C:\\new"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "print(\"One/nTwo\")",
+   "good": "print(\"One\\nTwo\")",
+   "text": [
+    "This is the wrong slash. The backslash \\ leans to the left. With / you see One/nTwo.",
+    "यह ग़लत slash है। backslash \\ बाईं तरफ़ झुका होता है। / लिखने पर One/nTwo दिखता है।"
+   ]
+  },
+  {
+   "bad": "print(\"She said \"Hi\"\")",
+   "good": "print(\"She said \\\"Hi\\\"\")",
+   "text": [
+    "The second quote ends the text too early. Python says: SyntaxError.",
+    "दूसरे quote पर text समय से पहले ख़त्म हो जाता है। Python कहेगा: SyntaxError।"
+   ]
+  },
+  {
+   "bad": "print(\"C:\\new\")",
+   "good": "print(r\"C:\\new\")",
+   "text": [
+    "Python takes \\n as a new line and breaks the folder name in two. Put r before the quotes, or write \\\\.",
+    "Python \\n को नई line समझता है और folder का नाम टूट जाता है। quotes से पहले r लगाइए, या \\\\ लिखिए।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "stage",
+  "look": "type",
+  "title": [
+   "Watch the backslash at work",
+   "Backslash को काम करते देखिए"
+  ],
+  "lead": [
+   "Compare the code with the screen. The backslash signs are never shown, only what they do.",
+   "code और screen को मिलाकर देखिए। backslash के इशारे नहीं दिखते, सिर्फ़ उनका असर दिखता है।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "New line",
+     "नई line"
+    ],
+    "code": "print(\"{a}\\n{b}\")\nprint(\"End\")",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "Line 1",
+       "Line 1"
+      ],
+      "value": "Kolkata"
+     },
+     {
+      "id": "b",
+      "label": [
+       "Line 2",
+       "Line 2"
+      ],
+      "value": "Digha"
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "show, break the line, show",
+       "दिखाओ, line बदलो, दिखाओ"
+      ],
+      "say": [
+       "One print(), two lines. At `\\n` Python goes *down to a new line* and carries on.",
+       "एक print(), दो lines। `\\n` पर Python *नई line पर* जाकर आगे लिखता है।"
+      ],
+      "out": "{a}\n{b}\n"
+     },
+     {
+      "l": 2,
+      "do": [
+       "show the text",
+       "text दिखाओ"
+      ],
+      "say": [
+       "print() still adds its own new line at the end, so End is below.",
+       "print() अंत में अपनी नई line फिर भी जोड़ता है, इसलिए End नीचे आता है।"
+      ],
+      "out": "End\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Tab",
+     "Tab"
+    ],
+    "code": "print(\"{a}\\tRs {p}\")\nprint(\"{b}\\tRs {q}\")",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "Item 1",
+       "चीज़ 1"
+      ],
+      "value": "Pen",
+      "max": 6
+     },
+     {
+      "id": "p",
+      "label": [
+       "Rs",
+       "Rs"
+      ],
+      "value": 10,
+      "num": 1
+     },
+     {
+      "id": "b",
+      "label": [
+       "Item 2",
+       "चीज़ 2"
+      ],
+      "value": "Bag",
+      "max": 6
+     },
+     {
+      "id": "q",
+      "label": [
+       "Rs",
+       "Rs"
+      ],
+      "value": 450,
+      "num": 1
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "show, jump to the next column",
+       "दिखाओ, अगले column पर जाओ"
+      ],
+      "say": [
+       "`\\t` moves to the next *column*, like the Tab key.",
+       "`\\t` अगले *column* पर ले जाता है, जैसे keyboard का Tab।"
+      ],
+      "out": "{a}\tRs {p}\n"
+     },
+     {
+      "l": 2,
+      "do": [
+       "same column again",
+       "फिर वही column"
+      ],
+      "say": [
+       "The prices line up, though the names may have different lengths.",
+       "नाम छोटे-बड़े हों, तब भी क़ीमतें एक सीध में आती हैं।"
+      ],
+      "out": "{b}\tRs {q}\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Quotes",
+     "Quotes"
+    ],
+    "code": "print(\"Sir said, \\\"{a}\\\"\")\nprint('It is \"{a}\" again')",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "He said",
+       "उन्होंने कहा"
+      ],
+      "value": "Well done"
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "show the quotes too",
+       "quotes भी दिखाओ"
+      ],
+      "say": [
+       "`\\\"` is shown as a quote. The text *does not end* there.",
+       "`\\\"` एक quote की तरह दिखता है। text *वहाँ ख़त्म नहीं* होता।"
+      ],
+      "out": "Sir said, \"{a}\"\n"
+     },
+     {
+      "l": 2,
+      "do": [
+       "single quotes outside",
+       "बाहर single quotes"
+      ],
+      "say": [
+       "Another way: put single quotes outside. Then double quotes inside need no backslash.",
+       "दूसरा तरीक़ा: बाहर single quotes लगाइए। तब अंदर के double quotes को backslash नहीं चाहिए।"
+      ],
+      "out": "It is \"{a}\" again\n"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "address",
+   "level": 1,
+   "title": [
+    "An address in one print()",
+    "एक print() में पता"
+   ],
+   "goal": [
+    "Three lines from one text.",
+    "एक ही text से तीन lines।"
+   ],
+   "code": "print(\"Sunita Rao\\n12 Lake Road\\nPune 411001\")",
+   "lines": [
+    [
+     1,
+     [
+      "Each \\n starts a new line, so one print() shows three lines.",
+      "हर \\n नई line शुरू करता है, इसलिए एक print() तीन lines दिखाता है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "table",
+   "level": 2,
+   "title": [
+    "A small price table",
+    "छोटी price table"
+   ],
+   "goal": [
+    "Use \\t to make columns.",
+    "\\t से columns बनाइए।"
+   ],
+   "code": "print(\"Fruit\\tRs\\tKg\")\nprint(\"Mango\\t120\\t2\")\nprint(\"Guava\\t60\\t3\")",
+   "lines": [
+    [
+     1,
+     [
+      "The headings, with a tab between them.",
+      "शीर्षक, बीच में tab।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The same number of tabs, so the columns match.",
+      "उतने ही tabs, इसलिए columns मिलते हैं।"
+     ]
+    ],
+    [
+     3,
+     [
+      "The next row.",
+      "अगली row।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "dialog",
+   "level": 2,
+   "title": [
+    "A conversation",
+    "बातचीत"
+   ],
+   "goal": [
+    "Show quotes and an apostrophe.",
+    "quotes और apostrophe दिखाइए।"
+   ],
+   "code": "print(\"Teacher: \\\"Who can answer?\\\"\")\nprint('Farhan: \"I can!\"')\nprint(\"It's correct.\")",
+   "lines": [
+    [
+     1,
+     [
+      "\\\" shows a quote inside double quotes.",
+      "double quotes के अंदर \\\" एक quote दिखाता है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "With single quotes outside, no backslash is needed.",
+      "बाहर single quotes हों, तो backslash नहीं चाहिए।"
+     ]
+    ],
+    [
+     3,
+     [
+      "An apostrophe is safe inside double quotes.",
+      "double quotes के अंदर apostrophe से कोई परेशानी नहीं।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "path",
+   "level": 3,
+   "title": [
+    "Windows folder names",
+    "Windows के folder नाम"
+   ],
+   "goal": [
+    "Three ways to write a path. One goes wrong.",
+    "path लिखने के तीन तरीक़े। एक ग़लत है।"
+   ],
+   "code": "print(\"D:\\notes\")\nprint(\"D:\\\\notes\")\nprint(r\"D:\\notes\")",
+   "lines": [
+    [
+     1,
+     [
+      "Wrong: \\n breaks the name after D: into two lines.",
+      "ग़लत: \\n की वजह से D: के बाद नाम दो lines में टूट जाता है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Two backslashes show one backslash.",
+      "दो backslash मिलकर एक backslash दिखाते हैं।"
+     ]
+    ],
+    [
+     3,
+     [
+      "r makes the text raw, so nothing is special.",
+      "r से text raw बन जाता है, कुछ भी ख़ास नहीं रहता।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "ticket",
+   "level": 4,
+   "title": [
+    "A bus ticket",
+    "बस का ticket"
+   ],
+   "goal": [
+    "Tabs, new lines and quotes together.",
+    "tab, नई line और quotes एक साथ।"
+   ],
+   "code": "print(\"BUS TICKET\\n\" + \"-\" * 20)\nprint(\"From:\\tAsansol\\nTo:\\tBankura\")\nprint(\"Seat:\\t14\\nType:\\t\\\"Window\\\"\")",
+   "lines": [
+    [
+     1,
+     [
+      "The heading, a new line, then 20 dashes. The + joins two texts.",
+      "शीर्षक, नई line, फिर 20 dash। + दो texts को जोड़ता है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Two rows from one print(). The tab lines up the names.",
+      "एक print() से दो rows। tab नामों को सीध में रखता है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "The quotes around Window are shown.",
+      "Window के दोनों तरफ़ quotes दिखते हैं।"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# Add your own \\n and \\t, then run it.\nprint(\"Mon\\tMaths\\nTue\\tScience\")\nprint(\"I said, \\\"Python is easy!\\\"\")",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "address",
+   "title": [
+    "Two lines, one print()",
+    "दो lines, एक print()"
+   ],
+   "text": [
+    "Show Happy and Diwali on two lines, with only one print().",
+    "Happy और Diwali को दो lines में दिखाइए, सिर्फ़ एक print() से।"
+   ],
+   "start": "print(\"Happy Diwali\")\n",
+   "solution": "print(\"Happy\\nDiwali\")",
+   "hint": [
+    "Put \\n in place of the space.",
+    "space की जगह \\n लिखिए।"
+   ],
+   "must": [
+    "\\n"
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "table",
+   "title": [
+    "Marks in columns",
+    "Columns में marks"
+   ],
+   "text": [
+    "Put a tab between each name and its marks, in both lines.",
+    "दोनों lines में नाम और marks के बीच tab लगाइए।"
+   ],
+   "start": "print(\"Anu 88\")\nprint(\"Raj 79\")\n",
+   "solution": "print(\"Anu\\t88\")\nprint(\"Raj\\t79\")",
+   "hint": [
+    "Replace the space with \\t.",
+    "space की जगह \\t लिखिए।"
+   ],
+   "must": [
+    "\\t"
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "dialog",
+   "title": [
+    "Show the quotes",
+    "Quotes दिखाइए"
+   ],
+   "text": [
+    "This line stops with an error. Repair it so that it shows: The sign says \"No Horn\"",
+    "यह line error देकर रुकती है। इसे ठीक कीजिए ताकि यह दिखे: The sign says \"No Horn\""
+   ],
+   "start": "print(\"The sign says \"No Horn\"\")\n",
+   "solution": "print(\"The sign says \\\"No Horn\\\"\")",
+   "hint": [
+    "Write \\\" for the two inner quotes, or use single quotes outside.",
+    "अंदर के दोनों quotes के लिए \\\" लिखिए, या बाहर single quotes लगाइए।"
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "path",
+   "title": [
+    "Repair the path",
+    "Path ठीक कीजिए"
+   ],
+   "text": [
+    "The folder name breaks at \\t. Make it show C:\\tests on one line.",
+    "folder का नाम \\t पर टूट जाता है। इसे एक line में C:\\tests दिखाइए।"
+   ],
+   "start": "print(\"C:\\tests\")\n",
+   "solution": "print(r\"C:\\tests\")",
+   "hint": [
+    "Put r before the first quote, or write two backslashes.",
+    "पहले quote से पहले r लगाइए, या दो backslash लिखिए।"
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "ticket",
+   "title": [
+    "A shop board",
+    "दुकान का board"
+   ],
+   "text": [
+    "With one print(), show three lines: TEA STALL, then Tea and Rs 10 with a tab between, then Bun and Rs 15 with a tab.",
+    "एक print() से तीन lines दिखाइए: TEA STALL, फिर Tea और Rs 10 बीच में tab के साथ, फिर Bun और Rs 15 tab के साथ।"
+   ],
+   "start": "print(\"TEA STALL\")\n",
+   "solution": "print(\"TEA STALL\\nTea\\tRs 10\\nBun\\tRs 15\")",
+   "hint": [
+    "Use \\n to go down and \\t to make the gap: TEA STALL\\nTea\\tRs 10 and so on.",
+    "नीचे जाने के लिए \\n और जगह के लिए \\t: TEA STALL\\nTea\\tRs 10, इसी तरह आगे।"
+   ],
+   "must": [
+    "\\n",
+    "\\t"
+   ]
+  }
+ ],
+ "hero": "print(\"Ready\\nSteady\\nGo!\")\nprint(\"Tea\\tRs 10\")"
+}
