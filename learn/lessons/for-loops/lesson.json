@@ -137,7 +137,8 @@
       "आगे spaces नहीं हैं, इसलिए यह loop ख़त्म होने के बाद सिर्फ़ एक बार चलती है।"
      ]
     ]
-   ]
+   ],
+   "level": 1
   },
   {
    "id": "count",
@@ -165,7 +166,8 @@
       "इस round का number print कीजिए।"
      ]
     ]
-   ]
+   ],
+   "level": 1
   },
   {
    "id": "total",
@@ -214,7 +216,8 @@
       "loop ख़त्म हो गया, अब total में सारी prices का जोड़ है।"
      ]
     ]
-   ]
+   ],
+   "level": 2
   },
   {
    "id": "table",
@@ -249,7 +252,8 @@
       "number 7 ही रहता है, i हर round में बदलता है, इसलिए जवाब भी बदलता है।"
      ]
     ]
-   ]
+   ],
+   "level": 2
   },
   {
    "id": "vowels",
@@ -305,7 +309,8 @@
       "आख़िरी गिनती एक बार print कीजिए।"
      ]
     ]
-   ]
+   ],
+   "level": 2
   },
   {
    "id": "biggest",
@@ -361,7 +366,8 @@
       "आख़िरी round के बाद best ही जवाब है।"
      ]
     ]
-   ]
+   ],
+   "level": 3
   },
   {
    "id": "search",
@@ -424,7 +430,8 @@
       "break loop को तुरंत रोक देता है, इसलिए 23 और 9 check ही नहीं होते।"
      ]
     ]
-   ]
+   ],
+   "level": 3
   },
   {
    "id": "stars",
@@ -466,7 +473,8 @@
       "row पूरी होने पर ख़ाली print() अगली line पर ले जाता है।"
      ]
     ]
-   ]
+   ],
+   "level": 4
   }
  ],
  "play": "# Change anything and run it.\ncity = input(\"Your city? \")\nfor letter in city:\n    print(letter)\nprint(city, \"has\", len(city), \"letters\")",
@@ -659,5 +667,14 @@
     }
    ]
   }
+ ],
+ "hero": "for name in [\"Asha\", \"Ravi\", \"Meena\"]:\n    print(name)",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "20-minute lesson, then 8 challenges",
+  "20 minute का lesson, फिर 8 challenges"
  ]
 }
