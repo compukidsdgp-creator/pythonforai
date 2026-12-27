@@ -46,7 +46,7 @@
    "group": "Data skills",
    "playlist": "Advanced Excel",
    "id": "pfa_power_query",
-   "date": "2027-05-25",
+   "date": "2027-08-03",
    "status": "Scheduled"
   },
   {
@@ -106,7 +106,7 @@
    "group": "Data skills",
    "playlist": "SQL for data analysis",
    "id": "pfa_sql_start",
-   "date": "2027-07-20",
+   "date": "2027-10-15",
    "status": "Scheduled"
   },
   {
@@ -322,7 +322,7 @@
    "group": "Automation",
    "playlist": "Python automation",
    "id": "pfa_sort_files",
-   "date": "2027-04-13",
+   "date": "2027-06-01",
    "status": "Scheduled"
   },
   {
@@ -574,7 +574,7 @@
    "group": "Automation",
    "playlist": "Streamlit apps",
    "id": "pfa_streamlit_deploy",
-   "date": "2027-06-08",
+   "date": "2027-08-24",
    "status": "Scheduled"
   },
   {
@@ -694,7 +694,7 @@
    "group": "AI projects",
    "playlist": "Generative AI projects",
    "id": "pfa_resume",
-   "date": "2027-06-22",
+   "date": "2027-09-14",
    "status": "Scheduled"
   },
   {
@@ -1150,7 +1150,7 @@
    "group": "Websites",
    "playlist": "AI Website Lab",
    "id": "pfa_free_website",
-   "date": "2027-03-16",
+   "date": "2027-03-30",
    "status": "Scheduled"
   },
   {
@@ -1174,7 +1174,7 @@
    "group": "Websites",
    "playlist": "AI Website Lab",
    "id": "pfa_godaddy_auto",
-   "date": "2027-03-30",
+   "date": "2027-05-18",
    "status": "Scheduled"
   },
   {
@@ -1210,7 +1210,7 @@
    "group": "Websites",
    "playlist": "AI Website Lab",
    "id": "pfa_site_bugs",
-   "date": "2027-03-09",
+   "date": "2027-03-16",
    "status": "Scheduled"
   },
   {
@@ -1222,7 +1222,7 @@
    "group": "Websites",
    "playlist": "AI Website Lab",
    "id": "pfa_excel_website",
-   "date": "2027-03-23",
+   "date": "2027-04-27",
    "status": "Scheduled"
   },
   {
@@ -2093,13 +2093,13 @@
    "pl": 13,
    "topic": "AI Desktop Operating Assistant",
    "what": "Voice/text assistant: searches documents, organises files, runs approved tasks (merges the voice-assistant idea)",
-   "note": "",
+   "note": "Now part of 26.1",
    "no": "13.7",
    "group": "AI projects",
    "playlist": "AI agents and automation",
    "id": "",
    "date": "",
-   "status": "In the pool"
+   "status": "Merged"
   },
   {
    "pl": 5,
@@ -2266,7 +2266,7 @@
    "group": "AI projects",
    "playlist": "AI agents and automation",
    "id": "pfa_mcp",
-   "date": "2027-04-06",
+   "date": "2027-04-13",
    "status": "Scheduled"
   },
   {
@@ -2278,7 +2278,7 @@
    "group": "Automation",
    "playlist": "Streamlit apps",
    "id": "pfa_ai_chatbot",
-   "date": "2027-04-20",
+   "date": "2027-06-11",
    "status": "Scheduled"
   },
   {
@@ -2290,7 +2290,7 @@
    "group": "Data skills",
    "playlist": "Advanced Excel",
    "id": "pfa_student_marks",
-   "date": "2027-04-27",
+   "date": "2027-06-22",
    "status": "Scheduled"
   },
   {
@@ -2302,7 +2302,7 @@
    "group": "AI projects",
    "playlist": "Offline AI (free, private)",
    "id": "pfa_offline_ai",
-   "date": "2027-05-04",
+   "date": "2027-07-02",
    "status": "Scheduled"
   },
   {
@@ -2314,7 +2314,7 @@
    "group": "Data skills",
    "playlist": "Advanced Excel",
    "id": "pfa_ai_excel",
-   "date": "2027-05-11",
+   "date": "2027-07-13",
    "status": "Scheduled"
   },
   {
@@ -2326,7 +2326,7 @@
    "group": "AI projects",
    "playlist": "AI coding tools (free plans)",
    "id": "pfa_ai_coding_tools",
-   "date": "2027-05-18",
+   "date": "2027-07-23",
    "status": "Scheduled"
   },
   {
@@ -2338,7 +2338,7 @@
    "group": "AI projects",
    "playlist": "Offline AI (free, private)",
    "id": "pfa_offline_notes",
-   "date": "2027-06-01",
+   "date": "2027-08-13",
    "status": "Scheduled"
   },
   {
@@ -2350,7 +2350,7 @@
    "group": "AI projects",
    "playlist": "AI agents and automation",
    "id": "pfa_research_agent",
-   "date": "2027-06-15",
+   "date": "2027-09-03",
    "status": "Scheduled"
   },
   {
@@ -2362,7 +2362,7 @@
    "group": "AI projects",
    "playlist": "AI coding tools (free plans)",
    "id": "pfa_codex_app",
-   "date": "2027-06-29",
+   "date": "2027-09-24",
    "status": "Scheduled"
   },
   {
@@ -2374,7 +2374,7 @@
    "group": "Automation",
    "playlist": "Python automation",
    "id": "pfa_excel_emails",
-   "date": "2027-07-06",
+   "date": "2027-10-01",
    "status": "Scheduled"
   },
   {
@@ -2386,7 +2386,7 @@
    "group": "AI projects",
    "playlist": "AI agents and automation",
    "id": "pfa_multi_agent",
-   "date": "2027-07-13",
+   "date": "2027-10-08",
    "status": "Scheduled"
   },
   {
@@ -2626,7 +2626,7 @@
    "no": "22.1",
    "group": "Work and life",
    "playlist": "Digital marketing automation",
-   "date": "2027-03-19",
+   "date": "2027-04-02",
    "status": "Scheduled"
   },
   {
@@ -2638,7 +2638,7 @@
    "no": "22.2",
    "group": "Work and life",
    "playlist": "Digital marketing automation",
-   "date": "2027-04-09",
+   "date": "2027-05-07",
    "status": "Scheduled"
   },
   {
@@ -2650,7 +2650,7 @@
    "no": "22.3",
    "group": "Work and life",
    "playlist": "Digital marketing automation",
-   "date": "2027-04-30",
+   "date": "2027-06-15",
    "status": "Scheduled"
   },
   {
@@ -2662,7 +2662,7 @@
    "no": "22.4",
    "group": "Work and life",
    "playlist": "Digital marketing automation",
-   "date": "2027-06-11",
+   "date": "2027-08-17",
    "status": "Scheduled"
   },
   {
@@ -2674,7 +2674,7 @@
    "no": "22.5",
    "group": "Work and life",
    "playlist": "Digital marketing automation",
-   "date": "2027-07-02",
+   "date": "2027-09-17",
    "status": "Scheduled"
   },
   {
@@ -2686,7 +2686,7 @@
    "no": "22.6",
    "group": "Work and life",
    "playlist": "Digital marketing automation",
-   "date": "2027-03-12",
+   "date": "2027-03-19",
    "status": "Scheduled"
   },
   {
@@ -2698,7 +2698,7 @@
    "no": "22.7",
    "group": "Work and life",
    "playlist": "Digital marketing automation",
-   "date": "2027-07-23",
+   "date": "2027-10-12",
    "status": "Scheduled"
   },
   {
@@ -2722,7 +2722,7 @@
    "no": "22.9",
    "group": "Work and life",
    "playlist": "Digital marketing automation",
-   "date": "2027-05-21",
+   "date": "2027-07-16",
    "status": "Scheduled"
   },
   {
@@ -2746,7 +2746,7 @@
    "no": "23.1",
    "group": "Work and life",
    "playlist": "Business automation",
-   "date": "2027-03-26",
+   "date": "2027-04-16",
    "status": "Scheduled"
   },
   {
@@ -2758,7 +2758,7 @@
    "no": "23.2",
    "group": "Work and life",
    "playlist": "Business automation",
-   "date": "2027-05-07",
+   "date": "2027-06-25",
    "status": "Scheduled"
   },
   {
@@ -2770,7 +2770,7 @@
    "no": "23.3",
    "group": "Work and life",
    "playlist": "Business automation",
-   "date": "2027-04-16",
+   "date": "2027-05-21",
    "status": "Scheduled"
   },
   {
@@ -2782,7 +2782,7 @@
    "no": "23.4",
    "group": "Work and life",
    "playlist": "Business automation",
-   "date": "2027-07-09",
+   "date": "2027-09-28",
    "status": "Scheduled"
   },
   {
@@ -2794,7 +2794,7 @@
    "no": "23.5",
    "group": "Work and life",
    "playlist": "Business automation",
-   "date": "2027-06-18",
+   "date": "2027-08-27",
    "status": "Scheduled"
   },
   {
@@ -2818,7 +2818,7 @@
    "no": "23.7",
    "group": "Work and life",
    "playlist": "Business automation",
-   "date": "2027-05-28",
+   "date": "2027-07-27",
    "status": "Scheduled"
   },
   {
@@ -2866,7 +2866,7 @@
    "no": "24.1",
    "group": "Work and life",
    "playlist": "Everyday life automation",
-   "date": "2027-06-04",
+   "date": "2027-08-06",
    "status": "Scheduled"
   },
   {
@@ -2878,7 +2878,7 @@
    "no": "24.2",
    "group": "Work and life",
    "playlist": "Everyday life automation",
-   "date": "2027-04-02",
+   "date": "2027-04-30",
    "status": "Scheduled"
   },
   {
@@ -2890,7 +2890,7 @@
    "no": "24.3",
    "group": "Work and life",
    "playlist": "Everyday life automation",
-   "date": "2027-04-23",
+   "date": "2027-06-04",
    "status": "Scheduled"
   },
   {
@@ -2902,7 +2902,7 @@
    "no": "24.4",
    "group": "Work and life",
    "playlist": "Everyday life automation",
-   "date": "2027-07-16",
+   "date": "2027-10-05",
    "status": "Scheduled"
   },
   {
@@ -2938,7 +2938,7 @@
    "no": "24.7",
    "group": "Work and life",
    "playlist": "Everyday life automation",
-   "date": "2027-06-25",
+   "date": "2027-09-07",
    "status": "Scheduled"
   },
   {
@@ -2962,7 +2962,7 @@
    "no": "24.9",
    "group": "Work and life",
    "playlist": "Everyday life automation",
-   "date": "2027-05-14",
+   "date": "2027-07-06",
    "status": "Scheduled"
   },
   {
@@ -2974,6 +2974,486 @@
    "no": "24.10",
    "group": "Work and life",
    "playlist": "Everyday life automation",
+   "date": "",
+   "status": "In the pool"
+  },
+  {
+   "pl": 25,
+   "topic": "Gold and silver rate alert on Telegram",
+   "what": "Today's rate every morning, and a message when it crosses your limit",
+   "note": "Free rate API: check its terms. No buying advice",
+   "id": "pfa_gold_alert",
+   "no": "25.1",
+   "group": "Trending",
+   "playlist": "Trending India projects",
+   "date": "2027-03-23",
+   "status": "Scheduled"
+  },
+  {
+   "pl": 25,
+   "topic": "Gold bill checker: is the jeweller's bill right?",
+   "what": "Weight, rate, making charge and GST worked out line by line",
+   "note": "Current GST rate checked before the build",
+   "id": "pfa_gold_bill",
+   "no": "25.2",
+   "group": "Trending",
+   "playlist": "Trending India projects",
+   "date": "2027-06-08",
+   "status": "Scheduled"
+  },
+  {
+   "pl": 25,
+   "topic": "Can Python predict a T20 match? Tested on past games",
+   "what": "A model trained on old matches, scored on matches that are already over",
+   "note": "Neutral T20 name, invented team names on screen. No upcoming match, no betting",
+   "id": "pfa_t20_predict",
+   "no": "25.3",
+   "group": "Trending",
+   "playlist": "Trending India projects",
+   "date": "2027-03-26",
+   "status": "Scheduled"
+  },
+  {
+   "pl": 25,
+   "topic": "Batter vs bowler: a T20 match-up dashboard",
+   "what": "Pick two players, see every ball between them",
+   "note": "Open data with credit. No photos, logos or league name",
+   "id": "pfa_t20_matchup",
+   "no": "25.4",
+   "group": "Trending",
+   "playlist": "Trending India projects",
+   "date": "2027-04-09",
+   "status": "Scheduled"
+  },
+  {
+   "pl": 25,
+   "topic": "Who is the best finisher? Ranking T20 batters with data",
+   "what": "A fair ranking for the last five overs, with the code to check it",
+   "note": "Open data with credit. No photos, logos or league name",
+   "id": "pfa_t20_finisher",
+   "no": "25.5",
+   "group": "Trending",
+   "playlist": "Trending India projects",
+   "date": "2027-04-23",
+   "status": "Scheduled"
+  },
+  {
+   "pl": 25,
+   "topic": "Net run rate calculator: what does a team need?",
+   "what": "Enter the match, get the exact overs or runs needed",
+   "note": "Invented teams on screen",
+   "id": "pfa_run_rate",
+   "no": "25.6",
+   "group": "Trending",
+   "playlist": "Trending India projects",
+   "date": "2027-05-14",
+   "status": "Scheduled"
+  },
+  {
+   "pl": 25,
+   "topic": "Your UPI spending, from your own statement",
+   "what": "Upload a statement, see where the money goes",
+   "note": "Runs on the viewer's laptop. Made-up data on screen",
+   "id": "pfa_upi_spending",
+   "no": "25.7",
+   "group": "Trending",
+   "playlist": "Trending India projects",
+   "date": "2027-09-10",
+   "status": "Scheduled"
+  },
+  {
+   "pl": 25,
+   "topic": "Score your own gully cricket match, with charts",
+   "what": "A scoring app for your own games",
+   "note": "No scraping of score sites",
+   "id": "pfa_gully_score",
+   "no": "25.8",
+   "group": "Trending",
+   "playlist": "Trending India projects",
+   "date": "2027-05-28",
+   "status": "Scheduled"
+  },
+  {
+   "pl": 26,
+   "topic": "Build your own Jarvis in Hindi, free",
+   "what": "Speak in Hindi, it answers and does the job",
+   "note": "Joins the pool topic AI Desktop Operating Assistant",
+   "id": "pfa_jarvis",
+   "no": "26.1",
+   "group": "Trending",
+   "playlist": "Jarvis: your own voice assistant",
+   "date": "2027-03-12",
+   "status": "Scheduled"
+  },
+  {
+   "pl": 26,
+   "topic": "Jarvis opens apps, files and songs",
+   "what": "Voice commands that control your laptop",
+   "note": "Only a fixed list of safe actions",
+   "id": "pfa_jarvis_control",
+   "no": "26.2",
+   "group": "Trending",
+   "playlist": "Jarvis: your own voice assistant",
+   "date": "",
+   "status": "In the pool"
+  },
+  {
+   "pl": 26,
+   "topic": "Offline Jarvis: no internet, no API key",
+   "what": "The same assistant with local models",
+   "note": "State the RAM needed",
+   "id": "pfa_jarvis_offline",
+   "no": "26.3",
+   "group": "Trending",
+   "playlist": "Jarvis: your own voice assistant",
+   "date": "2027-06-18",
+   "status": "Scheduled"
+  },
+  {
+   "pl": 26,
+   "topic": "Hindi voice note to clean text",
+   "what": "Speak for two minutes, get neat notes",
+   "note": "",
+   "id": "pfa_voice_notes",
+   "no": "26.4",
+   "group": "Trending",
+   "playlist": "Jarvis: your own voice assistant",
+   "date": "",
+   "status": "In the pool"
+  },
+  {
+   "pl": 26,
+   "topic": "AI receptionist that takes bookings by voice",
+   "what": "A caller speaks, the slot is booked",
+   "note": "Browser demo. It says that it is an AI",
+   "id": "pfa_receptionist",
+   "no": "26.5",
+   "group": "Trending",
+   "playlist": "Jarvis: your own voice assistant",
+   "date": "2027-07-30",
+   "status": "Scheduled"
+  },
+  {
+   "pl": 26,
+   "topic": "Voice order taker for a kirana shop",
+   "what": "Say the list, get the bill",
+   "note": "Links to playlist 23",
+   "id": "pfa_voice_orders",
+   "no": "26.6",
+   "group": "Trending",
+   "playlist": "Jarvis: your own voice assistant",
+   "date": "",
+   "status": "In the pool"
+  },
+  {
+   "pl": 26,
+   "topic": "Talk in Hindi, hear it in English",
+   "what": "A live translator for two people",
+   "note": "",
+   "id": "pfa_translator",
+   "no": "26.7",
+   "group": "Trending",
+   "playlist": "Jarvis: your own voice assistant",
+   "date": "",
+   "status": "In the pool"
+  },
+  {
+   "pl": 26,
+   "topic": "Your PDF reads itself aloud in Hindi",
+   "what": "Any chapter becomes an audio lesson",
+   "note": "Own or free-to-use files",
+   "id": "pfa_pdf_reader",
+   "no": "26.8",
+   "group": "Trending",
+   "playlist": "Jarvis: your own voice assistant",
+   "date": "",
+   "status": "In the pool"
+  },
+  {
+   "pl": 27,
+   "topic": "Gemini vs ChatGPT vs Claude: same app, one prompt",
+   "what": "Three AIs, one task, scored in the open",
+   "note": "Same prompt and free plans. Date shown on screen",
+   "id": "pfa_ai_faceoff",
+   "no": "27.1",
+   "group": "Trending",
+   "playlist": "Vibe coding and AI face-offs",
+   "date": "2027-03-09",
+   "status": "Scheduled"
+  },
+  {
+   "pl": 27,
+   "topic": "I built an app without writing code",
+   "what": "From one sentence to a live link",
+   "note": "",
+   "id": "pfa_no_code_app",
+   "no": "27.2",
+   "group": "Trending",
+   "playlist": "Vibe coding and AI face-offs",
+   "date": "2027-05-04",
+   "status": "Scheduled"
+  },
+  {
+   "pl": 27,
+   "topic": "Build an app using only your phone",
+   "what": "Prompt, fix and publish from a phone",
+   "note": "",
+   "id": "pfa_phone_app",
+   "no": "27.3",
+   "group": "Trending",
+   "playlist": "Vibe coding and AI face-offs",
+   "date": "2027-06-29",
+   "status": "Scheduled"
+  },
+  {
+   "pl": 27,
+   "topic": "AI wrote this app. Now find its 5 security holes",
+   "what": "Common mistakes, and the fixes",
+   "note": "Our own app only",
+   "id": "pfa_ai_security",
+   "no": "27.4",
+   "group": "Trending",
+   "playlist": "Vibe coding and AI face-offs",
+   "date": "2027-08-10",
+   "status": "Scheduled"
+  },
+  {
+   "pl": 27,
+   "topic": "AI code broke? The 4-step rescue",
+   "what": "A repeatable way to fix what AI made",
+   "note": "",
+   "id": "pfa_ai_rescue",
+   "no": "27.5",
+   "group": "Trending",
+   "playlist": "Vibe coding and AI face-offs",
+   "date": "",
+   "status": "In the pool"
+  },
+  {
+   "pl": 27,
+   "topic": "Make your own AI skill",
+   "what": "Teach an assistant a job once, reuse it every day",
+   "note": "Check which plan is needed before the build",
+   "id": "pfa_ai_skill",
+   "no": "27.6",
+   "group": "Trending",
+   "playlist": "Vibe coding and AI face-offs",
+   "date": "2027-09-21",
+   "status": "Scheduled"
+  },
+  {
+   "pl": 27,
+   "topic": "Wedding or birthday invite site in 20 minutes",
+   "what": "A page with map, countdown and RSVP",
+   "note": "No real guest data",
+   "id": "pfa_invite_site",
+   "no": "27.7",
+   "group": "Trending",
+   "playlist": "Vibe coding and AI face-offs",
+   "date": "",
+   "status": "In the pool"
+  },
+  {
+   "pl": 27,
+   "topic": "Can free AI pass a Python interview?",
+   "what": "Ten questions, scored by running the code",
+   "note": "All questions and answers shown in full",
+   "id": "pfa_ai_interview",
+   "no": "27.8",
+   "group": "Trending",
+   "playlist": "Vibe coding and AI face-offs",
+   "date": "",
+   "status": "In the pool"
+  },
+  {
+   "pl": 28,
+   "topic": "Digital arrest: how the scam works, and 5 signs",
+   "what": "A simulated call, stopped at each trick",
+   "note": "Defence only. Sources: I4C and MeitY",
+   "id": "pfa_digital_arrest",
+   "no": "28.1",
+   "group": "Trending",
+   "playlist": "Scam Shield: spot it, stop it",
+   "date": "2027-04-06",
+   "status": "Scheduled"
+  },
+  {
+   "pl": 28,
+   "topic": "That voice is your son? AI voice clone scams",
+   "what": "What a clone can do, and a family safe word",
+   "note": "Only our own voice is used. No how-to",
+   "id": "pfa_voice_clone",
+   "no": "28.2",
+   "group": "Trending",
+   "playlist": "Scam Shield: spot it, stop it",
+   "date": "2027-05-11",
+   "status": "Scheduled"
+  },
+  {
+   "pl": 28,
+   "topic": "UPI scams: collect requests, QR codes and fake screenshots",
+   "what": "What each one looks like before you pay",
+   "note": "Generic screens only",
+   "id": "pfa_upi_scams",
+   "no": "28.3",
+   "group": "Trending",
+   "playlist": "Scam Shield: spot it, stop it",
+   "date": "2027-07-09",
+   "status": "Scheduled"
+  },
+  {
+   "pl": 28,
+   "topic": "Scam message checker in Python",
+   "what": "Paste a message, see the warning signs",
+   "note": "Can be wrong: say so",
+   "id": "pfa_scam_checker",
+   "no": "28.4",
+   "group": "Trending",
+   "playlist": "Scam Shield: spot it, stop it",
+   "date": "",
+   "status": "In the pool"
+  },
+  {
+   "pl": 28,
+   "topic": "The first hour after a fraud",
+   "what": "Who to call and what to save",
+   "note": "1930 and cybercrime.gov.in, checked before the build",
+   "id": "pfa_first_hour",
+   "no": "28.5",
+   "group": "Trending",
+   "playlist": "Scam Shield: spot it, stop it",
+   "date": "2027-08-20",
+   "status": "Scheduled"
+  },
+  {
+   "pl": 28,
+   "topic": "Fake loan and investment apps: check before you install",
+   "what": "A short checklist with a score",
+   "note": "",
+   "id": "pfa_fake_apps",
+   "no": "28.6",
+   "group": "Trending",
+   "playlist": "Scam Shield: spot it, stop it",
+   "date": "",
+   "status": "In the pool"
+  },
+  {
+   "pl": 28,
+   "topic": "Deepfake or real? Why detectors fail",
+   "what": "A fair test of free detectors",
+   "note": "No real people",
+   "id": "pfa_deepfake",
+   "no": "28.7",
+   "group": "Trending",
+   "playlist": "Scam Shield: spot it, stop it",
+   "date": "",
+   "status": "In the pool"
+  },
+  {
+   "pl": 28,
+   "topic": "A Telegram bot that warns your parents",
+   "what": "Forward a doubtful message, get a simple answer",
+   "note": "Does not store messages",
+   "id": "pfa_parent_bot",
+   "no": "28.8",
+   "group": "Trending",
+   "playlist": "Scam Shield: spot it, stop it",
+   "date": "",
+   "status": "In the pool"
+  },
+  {
+   "pl": 29,
+   "topic": "AI learns to play Snake from zero",
+   "what": "Watch it fail, then beat you",
+   "note": "",
+   "id": "pfa_ai_snake",
+   "no": "29.1",
+   "group": "Trending",
+   "playlist": "Python games and AI that plays them",
+   "date": "2027-04-20",
+   "status": "Scheduled"
+  },
+  {
+   "pl": 29,
+   "topic": "Control a car game with your hands",
+   "what": "A webcam and your fingers replace the keyboard",
+   "note": "Own artwork, no copied games",
+   "id": "pfa_hand_car",
+   "no": "29.2",
+   "group": "Trending",
+   "playlist": "Python games and AI that plays them",
+   "date": "2027-05-25",
+   "status": "Scheduled"
+  },
+  {
+   "pl": 29,
+   "topic": "AI learns to park a car",
+   "what": "Hundreds of tries in one minute",
+   "note": "",
+   "id": "pfa_ai_parking",
+   "no": "29.3",
+   "group": "Trending",
+   "playlist": "Python games and AI that plays them",
+   "date": "2027-07-20",
+   "status": "Scheduled"
+  },
+  {
+   "pl": 29,
+   "topic": "Hand cricket against AI",
+   "what": "Show a number with your fingers, AI bowls",
+   "note": "",
+   "id": "pfa_hand_cricket",
+   "no": "29.4",
+   "group": "Trending",
+   "playlist": "Python games and AI that plays them",
+   "date": "2027-08-31",
+   "status": "Scheduled"
+  },
+  {
+   "pl": 29,
+   "topic": "How open-world game characters think",
+   "what": "A small town where characters decide for themselves",
+   "note": "Own characters and names",
+   "id": "pfa_game_people",
+   "no": "29.5",
+   "group": "Trending",
+   "playlist": "Python games and AI that plays them",
+   "date": "",
+   "status": "In the pool"
+  },
+  {
+   "pl": 29,
+   "topic": "Balloon pop with your nose",
+   "what": "A camera game for a break at your desk",
+   "note": "General audience, not made for children",
+   "id": "pfa_nose_balloon",
+   "no": "29.6",
+   "group": "Trending",
+   "playlist": "Python games and AI that plays them",
+   "date": "",
+   "status": "In the pool"
+  },
+  {
+   "pl": 29,
+   "topic": "Chess coach that explains your mistake",
+   "what": "Your move, the better move and the reason",
+   "note": "Free chess engine with credit",
+   "id": "pfa_chess_coach",
+   "no": "29.7",
+   "group": "Trending",
+   "playlist": "Python games and AI that plays them",
+   "date": "",
+   "status": "In the pool"
+  },
+  {
+   "pl": 29,
+   "topic": "Multiplayer quiz game on Telegram",
+   "what": "Play with your class group",
+   "note": "",
+   "id": "pfa_quiz_game",
+   "no": "29.8",
+   "group": "Trending",
+   "playlist": "Python games and AI that plays them",
    "date": "",
    "status": "In the pool"
   }

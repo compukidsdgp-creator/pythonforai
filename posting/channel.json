@@ -81,6 +81,26 @@
   "24": {
    "title": "Everyday Life Automation in Hindi: Python Projects",
    "description": "Bill reminders, an expense tracker, a morning briefing and other small daily jobs done by Python. Step by step in Hindi, with free code."
+  },
+  "25": {
+   "title": "Trending India Projects in Hindi: Gold, Cricket, UPI",
+   "description": "Python projects on what India follows: gold rates, T20 cricket data and UPI spending. For learning only: not for betting, and no buying advice."
+  },
+  "26": {
+   "title": "Jarvis in Hindi: Python Voice Assistant Projects",
+   "description": "Build your own voice assistant in Hindi with Python: online, offline and for a small business. Step by step, with free code."
+  },
+  "27": {
+   "title": "Vibe Coding in Hindi: Build Apps with AI",
+   "description": "Make apps by describing them, compare free AI tools on the same job, and fix what AI gets wrong. In Hindi."
+  },
+  "28": {
+   "title": "Scam Shield in Hindi: Online Safety Projects",
+   "description": "How common online scams work, how to spot them, and small Python tools that help. Defence only."
+  },
+  "29": {
+   "title": "Python Games in Hindi: AI Learns to Play",
+   "description": "Games made in Python, played with your hands or by an AI that learns. Step by step in Hindi, with free code."
   }
  }
 }

@@ -1,5 +1,5 @@
 {
- "status": "Suggested on 28 Dec 2026, waiting for the owner",
+ "status": "Approved by the owner on 28 Dec 2026",
  "playlists": [
   {
    "no": 25,
@@ -17,24 +17,24 @@
      "note": "Current GST rate checked before the build"
     },
     {
-     "topic": "Who wins today? An IPL predictor, and why it goes wrong",
-     "what": "A model trained on past matches, scored on real results",
-     "note": "No betting. Cricsheet data with credit"
+     "topic": "Can Python predict a T20 match? Tested on past games",
+     "what": "A model trained on old matches, scored on matches that are already over",
+     "note": "Neutral T20 name, invented team names on screen. No upcoming match, no betting"
     },
     {
-     "topic": "Batter vs bowler: the match-up dashboard",
+     "topic": "Batter vs bowler: a T20 match-up dashboard",
      "what": "Pick two players, see every ball between them",
-     "note": "No player photos or team logos"
+     "note": "Open data with credit. No photos, logos or league name"
     },
     {
-     "topic": "Which IPL auction buy was worth the money?",
-     "what": "Price against runs and wickets in one chart",
-     "note": "Open auction dataset with credit"
+     "topic": "Who is the best finisher? Ranking T20 batters with data",
+     "what": "A fair ranking for the last five overs, with the code to check it",
+     "note": "Open data with credit. No photos, logos or league name"
     },
     {
-     "topic": "Net run rate calculator: what does your team need?",
+     "topic": "Net run rate calculator: what does a team need?",
      "what": "Enter the match, get the exact overs or runs needed",
-     "note": "Best during the last league week"
+     "note": "Invented teams on screen"
     },
     {
      "topic": "Your UPI spending, from your own statement",
@@ -42,8 +42,8 @@
      "note": "Runs on the viewer's laptop. Made-up data on screen"
     },
     {
-     "topic": "Live scoreboard on your desktop for your own match",
-     "what": "A gully cricket scoring app with charts",
+     "topic": "Score your own gully cricket match, with charts",
+     "what": "A scoring app for your own games",
      "note": "No scraping of score sites"
     }
    ]
@@ -221,8 +221,8 @@
     },
     {
      "topic": "Balloon pop with your nose",
-     "what": "A camera game for children",
-     "note": "Shown with drawings, not real children"
+     "what": "A camera game for a break at your desk",
+     "note": "General audience, not made for children"
     },
     {
      "topic": "Chess coach that explains your mistake",

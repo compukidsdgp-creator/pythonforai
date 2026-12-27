@@ -7,6 +7,8 @@ ROOT = Path(__file__).resolve().parents[2]
 SITE = "https://pythonforai.in"
 CODE = "https://github.com/compukidsdgp-creator/pythonforai/tree/main/"
 CHANNEL = "https://www.youtube.com/@pythonforaidotin"
+# Monetisation and trademark safety (28 Dec 2026): league names, betting and money-game words never go out in a text
+RISKY = re.compile(r"\bipl\b|indian premier league|आईपीएल|\bwpl\b|dream ?11|\bsatta\b|सट्टा|betting tips?|fantasy (?:team|league|cricket)|sure ?shot|guaranteed (?:win|profit|return)", re.I)
 BANNED = re.compile(r"durgapur|asansol|admission|board exam|20\d\d board", re.I)
 PAID = {"paid": "Disclaimer: this project needs a paid Claude plan, which is not free. Prices and limits can change, so check claude.com/pricing before you start.",
         "paid_or_api": "Disclaimer: this project needs a paid Claude plan or a pay-as-you-go API key, which are not free. Prices and limits can change, so check claude.com/pricing before you start.",
@@ -45,6 +47,7 @@ def guide(vid, root=ROOT):
 
 
 def check(text, limit, what):
+    if RISKY.search(text): raise NotReady(f"{what} has a word that is not safe for ads or trademarks: {RISKY.search(text).group(0)}")
     if BANNED.search(text): raise NotReady(f"{what} mentions something the owner does not allow: {BANNED.search(text).group(0)}")
     if len(text) > limit: raise NotReady(f"{what} is too long ({len(text)} of {limit})")
     return text

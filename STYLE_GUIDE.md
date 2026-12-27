@@ -94,6 +94,14 @@ Every new long video copies its structure, look, motion and sound. A change to t
 - A new title for a public video goes into `seo/changes.json` as `{id, video, old, new, why}`. Only the owner's Approve button makes it live.
 - Reply drafts use only the video's written guide, so the guide must answer the usual questions: cost, what is needed, does it work on a phone, common errors.
 
+## Safe for ads and trademarks (28 Dec 2026)
+- **Cricket:** say "T20 cricket". Never use a league or team name, logo, jersey colours, player photo, match clip or commentary, in the video, thumbnail, title, tags or repo name. BCCI treats a monetised video as commercial use. On screen use invented teams; real past matches only as plain data from an open source, with credit.
+- **Predictions:** test the model on matches that are already over. Never predict an upcoming match, give tips or odds, or name or link a betting or fantasy app. India's online gaming law (in force since 1 May 2026) punishes advertising money games. Say on screen and in the voice: "For learning only. Not for betting."
+- **Money:** no buying advice on gold or shares, no promised returns.
+- **Scam videos:** show how to spot and stop a scam, never how to run one. Generic screens and our own voice only.
+- **Games:** our own art, names and sounds. Made for a general audience, not for children.
+- `tools/posting/texts.py` stops a title, description or tag that has a risky word.
+
 ## "Learn with ease" lessons (LOCKED, approved by the owner on 27 Dec 2026)
 
 The approved sample is `learn/lessons/for-loops` built with `learn/template.html`. Every lesson keeps this design. Do not change it unless the owner asks.

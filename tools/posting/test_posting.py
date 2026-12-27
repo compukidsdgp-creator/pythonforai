@@ -103,6 +103,9 @@ def test_every_ready_text_is_allowed():
 
 
 def test_banned_words_and_paid_tools():
+    for bad in ("IPL match predictor", "Dream11 team", "satta tips", "guaranteed profit"):
+        with pytest.raises(texts.NotReady): texts.check(bad, 99, "x")
+    texts.check("Can Python predict a T20 match?", 99, "x")
     with pytest.raises(texts.NotReady): texts.check("Classes in Durgapur", 99, "x")
     with pytest.raises(texts.NotReady): texts.cost_line({"playlist": "19 AI Website Lab"}, {})
     assert "not free" in texts.cost_line({"playlist": "18 Gen"}, {"cost": "paid"})
