@@ -1,0 +1,240 @@
+{
+ "status": "Suggested on 28 Dec 2026, waiting for the owner",
+ "playlists": [
+  {
+   "no": 25,
+   "title": "Trending India projects",
+   "why": "Gold, silver and cricket: what India searched most in 2026",
+   "topics": [
+    {
+     "topic": "Gold and silver rate alert on Telegram",
+     "what": "Today's rate every morning, and a message when it crosses your limit",
+     "note": "Free rate API: check its terms. No buying advice"
+    },
+    {
+     "topic": "Gold bill checker: is the jeweller's bill right?",
+     "what": "Weight, rate, making charge and GST worked out line by line",
+     "note": "Current GST rate checked before the build"
+    },
+    {
+     "topic": "Who wins today? An IPL predictor, and why it goes wrong",
+     "what": "A model trained on past matches, scored on real results",
+     "note": "No betting. Cricsheet data with credit"
+    },
+    {
+     "topic": "Batter vs bowler: the match-up dashboard",
+     "what": "Pick two players, see every ball between them",
+     "note": "No player photos or team logos"
+    },
+    {
+     "topic": "Which IPL auction buy was worth the money?",
+     "what": "Price against runs and wickets in one chart",
+     "note": "Open auction dataset with credit"
+    },
+    {
+     "topic": "Net run rate calculator: what does your team need?",
+     "what": "Enter the match, get the exact overs or runs needed",
+     "note": "Best during the last league week"
+    },
+    {
+     "topic": "Your UPI spending, from your own statement",
+     "what": "Upload a statement, see where the money goes",
+     "note": "Runs on the viewer's laptop. Made-up data on screen"
+    },
+    {
+     "topic": "Live scoreboard on your desktop for your own match",
+     "what": "A gully cricket scoring app with charts",
+     "note": "No scraping of score sites"
+    }
+   ]
+  },
+  {
+   "no": 26,
+   "title": "Jarvis: your own voice assistant",
+   "why": "The classic Python project, in Hindi and with today's AI",
+   "topics": [
+    {
+     "topic": "Build your own Jarvis in Hindi, free",
+     "what": "Speak in Hindi, it answers and does the job",
+     "note": "Joins the pool topic AI Desktop Operating Assistant"
+    },
+    {
+     "topic": "Jarvis opens apps, files and songs",
+     "what": "Voice commands that control your laptop",
+     "note": "Only a fixed list of safe actions"
+    },
+    {
+     "topic": "Offline Jarvis: no internet, no API key",
+     "what": "The same assistant with local models",
+     "note": "State the RAM needed"
+    },
+    {
+     "topic": "Hindi voice note to clean text",
+     "what": "Speak for two minutes, get neat notes",
+     "note": ""
+    },
+    {
+     "topic": "AI receptionist that takes bookings by voice",
+     "what": "A caller speaks, the slot is booked",
+     "note": "Browser demo. It says that it is an AI"
+    },
+    {
+     "topic": "Voice order taker for a kirana shop",
+     "what": "Say the list, get the bill",
+     "note": "Links to playlist 23"
+    },
+    {
+     "topic": "Talk in Hindi, hear it in English",
+     "what": "A live translator for two people",
+     "note": ""
+    },
+    {
+     "topic": "Your PDF reads itself aloud in Hindi",
+     "what": "Any chapter becomes an audio lesson",
+     "note": "Own or free-to-use files"
+    }
+   ]
+  },
+  {
+   "no": 27,
+   "title": "Vibe coding and AI face-offs",
+   "why": "Apps made by describing them, and AIs compared on the same job",
+   "topics": [
+    {
+     "topic": "Gemini vs ChatGPT vs Claude: same app, one prompt",
+     "what": "Three AIs, one task, scored in the open",
+     "note": "Same prompt and free plans. Date shown on screen"
+    },
+    {
+     "topic": "I built an app without writing code",
+     "what": "From one sentence to a live link",
+     "note": ""
+    },
+    {
+     "topic": "Build an app using only your phone",
+     "what": "Prompt, fix and publish from a phone",
+     "note": ""
+    },
+    {
+     "topic": "AI wrote this app. Now find its 5 security holes",
+     "what": "Common mistakes, and the fixes",
+     "note": "Our own app only"
+    },
+    {
+     "topic": "AI code broke? The 4-step rescue",
+     "what": "A repeatable way to fix what AI made",
+     "note": ""
+    },
+    {
+     "topic": "Make your own AI skill",
+     "what": "Teach an assistant a job once, reuse it every day",
+     "note": "Check which plan is needed before the build"
+    },
+    {
+     "topic": "Wedding or birthday invite site in 20 minutes",
+     "what": "A page with map, countdown and RSVP",
+     "note": "No real guest data"
+    },
+    {
+     "topic": "Can free AI pass a Python interview?",
+     "what": "Ten questions, scored by running the code",
+     "note": "All questions and answers shown in full"
+    }
+   ]
+  },
+  {
+   "no": 28,
+   "title": "Scam Shield: spot it, stop it",
+   "why": "Safety videos that families forward, with a small Python tool in each",
+   "topics": [
+    {
+     "topic": "Digital arrest: how the scam works, and 5 signs",
+     "what": "A simulated call, stopped at each trick",
+     "note": "Defence only. Sources: I4C and MeitY"
+    },
+    {
+     "topic": "That voice is your son? AI voice clone scams",
+     "what": "What a clone can do, and a family safe word",
+     "note": "Only our own voice is used. No how-to"
+    },
+    {
+     "topic": "UPI scams: collect requests, QR codes and fake screenshots",
+     "what": "What each one looks like before you pay",
+     "note": "Generic screens only"
+    },
+    {
+     "topic": "Scam message checker in Python",
+     "what": "Paste a message, see the warning signs",
+     "note": "Can be wrong: say so"
+    },
+    {
+     "topic": "The first hour after a fraud",
+     "what": "Who to call and what to save",
+     "note": "1930 and cybercrime.gov.in, checked before the build"
+    },
+    {
+     "topic": "Fake loan and investment apps: check before you install",
+     "what": "A short checklist with a score",
+     "note": ""
+    },
+    {
+     "topic": "Deepfake or real? Why detectors fail",
+     "what": "A fair test of free detectors",
+     "note": "No real people"
+    },
+    {
+     "topic": "A Telegram bot that warns your parents",
+     "what": "Forward a doubtful message, get a simple answer",
+     "note": "Does not store messages"
+    }
+   ]
+  },
+  {
+   "no": 29,
+   "title": "Python games and AI that plays them",
+   "why": "Very visual, so strong for reels",
+   "topics": [
+    {
+     "topic": "AI learns to play Snake from zero",
+     "what": "Watch it fail, then beat you",
+     "note": ""
+    },
+    {
+     "topic": "Control a car game with your hands",
+     "what": "A webcam and your fingers replace the keyboard",
+     "note": "Own artwork, no copied games"
+    },
+    {
+     "topic": "AI learns to park a car",
+     "what": "Hundreds of tries in one minute",
+     "note": ""
+    },
+    {
+     "topic": "Hand cricket against AI",
+     "what": "Show a number with your fingers, AI bowls",
+     "note": ""
+    },
+    {
+     "topic": "How open-world game characters think",
+     "what": "A small town where characters decide for themselves",
+     "note": "Own characters and names"
+    },
+    {
+     "topic": "Balloon pop with your nose",
+     "what": "A camera game for children",
+     "note": "Shown with drawings, not real children"
+    },
+    {
+     "topic": "Chess coach that explains your mistake",
+     "what": "Your move, the better move and the reason",
+     "note": "Free chess engine with credit"
+    },
+    {
+     "topic": "Multiplayer quiz game on Telegram",
+     "what": "Play with your class group",
+     "note": ""
+    }
+   ]
+  }
+ ]
+}
