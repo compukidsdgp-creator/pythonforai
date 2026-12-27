@@ -1,0 +1,45 @@
+name: "Project — Morning Excel Report: test"
+
+on:
+  push:
+    branches: [main]
+    paths: ["projects/morning-excel-report/**", ".github/workflows/project-morning-excel-report.yml"]
+  workflow_dispatch:
+  schedule:                         # a monthly check that the project still works
+    - cron: "13 7 3 * *"
+      timezone: "Asia/Kolkata"
+
+defaults:
+  run:
+    working-directory: projects/morning-excel-report
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pytest
+      - run: pytest -q
+      - name: Make the sample report (sends nothing)
+        run: python main.py --dry-run
+      - name: Read a real public Google Sheet, and a private one
+        run: |
+          python - <<'E'
+          import sales
+          U = "https://docs.google.com/spreadsheets/d/%s/edit#gid=0"
+          print("public sheet:", len(sales.requests.get(sales.csv_link(U % "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms"), timeout=30).content) > 200)
+          for s in ("1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms", "1" * 44):
+              try: sales.read_sheet(U % s)
+              except sales.ReportError as e: print("clear message:", e)
+          E
+      - name: Tell me on Telegram
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          curl -s -o /dev/null "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${CHAT_ID}" \
+            --data-urlencode "text=✅ Morning Excel Report: tests passed, new version is live — ${MSG}"
