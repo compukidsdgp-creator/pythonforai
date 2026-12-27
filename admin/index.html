@@ -304,7 +304,7 @@ function seo(){
   h+=`<h2>SEO score before posting</h2><div class="scroll"><table><thead><tr><th>Video</th><th class="n">Score</th><th>To fix</th></tr></thead><tbody>${S.score.map(v=>`<tr><td>${esc(v.title)}<small>${esc(v.hi)}</small><small>Search words: ${esc(v.keyword)}</small></td><td class="n"><b class="${c(v.score)}">${v.score}</b></td><td>${v.fix.length?v.fix.map(([a,b])=>`${esc(a)}<small>${esc(b)}</small>`).join(''):'<span class="green">✓ All 10 checks passed</span>'}</td></tr>`).join('')}</tbody></table></div><p class="sub" style="margin-top:8px">Checks the title, first lines, chapters, tags, thumbnail, links, Hindi texts and reels. A high score doesn’t promise a high place on YouTube.</p>`;
   h+=`<h2>Videos that need work</h2>${S.videos.length?bad.length?`<ul class="list">${bad.map(v=>`<li><span class="tag amber">Check</span><span>${link(v.url,v.title)}${v.why.map(w=>`<br><span class="wait">${esc(w)}</span>`).join('')}</span></li>`).join('')}</ul>`:`<p class="empty">No weak videos. A video is judged after it has been shown ${num(S.min)} times.</p>`:'<p class="empty">Appears after launch.</p>'}`;
   h+=`<h2>What people search on YouTube</h2>${tbl(Y)}<h2>What people search on Google</h2>${tbl(G,1)}`;
-  if(S.notes.length) h+=`<p class="empty">${S.notes.map(esc).join('<br>')}</p>`;
+  if(S.notes.length) h+=`<p class="empty">${S.notes.map(n=>{const m=n.match(/^(.*?)(https:\/\/\S+)$/);return m?esc(m[1])+link(m[2],'Open the switch'):esc(n)}).join('<br>')}</p>`;
   return h;
 }
 function comments(){

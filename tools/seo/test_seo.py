@@ -65,4 +65,4 @@ def test_click_numbers_add_up_and_the_job_starts_once():
         return {"reports": [{"startTime": "1", "createTime": "a", "downloadUrl": "old"}, {"startTime": "1", "createTime": "b", "downloadUrl": "d1"}, {"startTime": "2", "createTime": "c", "downloadUrl": "d2"}]}
     H = "date,video_id,video_thumbnail_impressions,video_thumbnail_impressions_ctr\n"; raw = {"d1": H + "1,v,100,0.10\n", "d2": H + "2,v,300,0.02\n"}
     assert seo.clicks("t", call) is None and made == [1]
-    n = seo.clicks("t", call, raw.__getitem__); assert n["v"][0] == 400 and seo.rate(*n["v"]) == 4.0 and made == [1] and seo.rate(400, 1600) == 4.0 and seo.rate(None, 0) is None
+    n = seo.clicks("t", call, raw.__getitem__); assert n["v"][0] == 400 and seo.rate(*n["v"]) == 4.0 and made == [1] and seo.rate(None, 0) is None

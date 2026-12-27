@@ -87,3 +87,9 @@ Every new long video copies its structure, look, motion and sound. A change to t
 - `render.yml` starts the reels after the long video. The owner approves both in the admin. A new cut or render needs a new approval.
 - For playlists 18 and 19, set `seo.cost` in the spec (`free`, `paid`, `paid_or_api`, `api_limits`). Without it nothing is posted.
 - The written guide in `blog/posts/` must exist before the video can be posted, because the description links to it.
+
+## SEO (checked in the admin's SEO tab)
+- Every spec needs `seo`: `keyword` (what people type), `title` (all search words, up to 70 letters, ends with "(Hindi)"), `lead` (first line holds all search words), `tags`, and `hi` with a Hindi `title` and `lead`.
+- Run `python3 tools/seo/seo.py score` before a video is offered for approval. It must reach 90.
+- A new title for a public video goes into `seo/changes.json` as `{id, video, old, new, why}`. Only the owner's Approve button makes it live.
+- Reply drafts use only the video's written guide, so the guide must answer the usual questions: cost, what is needed, does it work on a phone, common errors.

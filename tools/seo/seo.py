@@ -79,14 +79,13 @@ def clicks(tok, call, raw=None, days=28):
     since = (date.today() - timedelta(days=days)).isoformat() + "T00:00:00Z"; newest = {}
     for x in call(f"{api}jobs/{job['id']}/reports", tok, startTimeAtOrAfter=since, pageSize=100).get("reports", []):
         if x["createTime"] > newest.get(x["startTime"], {"createTime": ""})["createTime"]: newest[x["startTime"]] = x       # YouTube sometimes corrects a day
-    out = {}
-    for x in newest.values():
-        for row in csv.DictReader(io.StringIO(raw(x["downloadUrl"]))):
-            n = int(float(row.get("video_thumbnail_impressions") or 0)); a = out.setdefault(row["video_id"], [0, 0]); a[0] += n; a[1] += n * float(row.get("video_thumbnail_impressions_ctr") or 0)
+    rows = [(r["video_id"], int(float(r.get("video_thumbnail_impressions") or 0)), float(r.get("video_thumbnail_impressions_ctr") or 0)) for x in newest.values() for r in csv.DictReader(io.StringIO(raw(x["downloadUrl"])))]
+    out, scale = {}, 100 if any(c > 1 for _, _, c in rows) else 1          # the rate may come as 0.05 or as 5
+    for v, n, c in rows: a = out.setdefault(v, [0, 0]); a[0] += n; a[1] += n * c / scale
     return out
 
 
-def rate(shown, clicked): return round(clicked / shown * (1 if clicked > shown else 100), 1) if shown else None        # the report's rate may be 0.05 or 5
+def rate(shown, clicked): return round(100 * clicked / shown, 1) if shown else None
 
 
 def live(yt, plan, topics, call, token=None):
@@ -101,7 +100,8 @@ def live(yt, plan, topics, call, token=None):
 
     def part(name, fn):
         try: return fn()
-        except ApiError as e: notes.append(f"{name}: {e}"); return []
+        except ApiError as e:
+            notes.append("Click numbers are off. Switch on “YouTube Reporting API” once in Google Cloud: https://console.cloud.google.com/apis/library/youtubereporting.googleapis.com" if name == "Click numbers" and "403" in str(e) else f"{name}: {e}"); return []
     found = [{"words": r["insightTrafficSourceDetail"], "where": "YouTube", "n": r["views"], "unit": "views"} for r in
              part("YouTube search words", lambda: report("views", dimensions="insightTrafficSourceDetail", filters="insightTrafficSourceType==YT_SEARCH", sort="-views", maxResults=25))]
     pub = {i["id"]: i for i in yt.get("items", []) if i["state"] == "public"}; rows = []
