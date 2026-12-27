@@ -18,4 +18,4 @@ for vid in sys.argv[1:]:
         rows.append((difflib.SequenceMatcher(None, plain(text), plain(got)).ratio(), sc, i + 1, text, got))
     print(f"## {vid}: {len(rows)} lines")
     for r, sc, i, t, g in sorted(rows):
-        if r < .9 or sc.startswith("reel-"): print(f"{r:.2f} {sc} line {i}\n   script: {t}\n   heard:  {g}")
+        if ONLY or r < .9 or sc.startswith("reel-"): print(f"{r:.2f} {sc} line {i}\n   script: {t}\n   heard:  {g}")

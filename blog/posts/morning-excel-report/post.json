@@ -147,7 +147,7 @@
    "Run it every morning"
   ],
   [
-   401,
+   402,
    "Your challenge"
   ]
  ],
@@ -158,5 +158,5 @@
  "turn": "Send a weekly report every Monday, or start the message with a warning when yesterday's sales are below a limit you choose. Then share what you built.",
  "share": "An Excel report that makes itself, with Python: ",
  "needs": "Python 3, pandas, openpyxl, requests",
- "seconds": 436
+ "seconds": 437
 }
