@@ -1,13 +1,4 @@
 {
- "done": {
-  "testcomment0001": {
-   "d": "2026-12-27",
-   "s": "skipped"
-  },
-  "testcomment0002": {
-   "d": "2026-12-27",
-   "s": "skipped"
-  }
- },
+ "done": {},
  "first": {}
 }
