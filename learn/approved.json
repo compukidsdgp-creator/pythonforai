@@ -1,14 +1,30 @@
 {
+ "escape-characters": {
+  "day": "2026-12-28",
+  "mark": "5c7e3e7f0bc1acf6"
+ },
  "for-loops": {
   "day": "2026-12-27",
   "mark": "72967bf5f42c2a5f"
+ },
+ "install-python-and-vs-code": {
+  "day": "2026-12-28",
+  "mark": "b813d6e24b9a3f9e"
+ },
+ "print-with-sep-and-end": {
+  "day": "2026-12-28",
+  "mark": "c5755f3f50cf78b3"
  },
  "variables": {
   "day": "2026-12-27",
   "mark": "a223c4d0399f4578"
  },
+ "what-python-is-and-where-it-is-used": {
+  "day": "2026-12-28",
+  "mark": "8379b6c84eda9764"
+ },
  "your-first-program-print": {
-  "day": "2026-12-27",
-  "mark": "e5064342a8bc9bdd"
+  "day": "2026-12-28",
+  "mark": "3f96b149121960b9"
  }
 }
