@@ -15,6 +15,7 @@ def sheet(*rows):
 
 
 GOOD = sheet(("2027-02-10", "Pen", "10", "20"), ("11/02/2027", "Pen", "5", "20"), ("11-02-2027", "Bag", "1", "₹1,200"))
+SAME_DAY = ["11/02/2027", "11-02-27", "11.02.2027", "11 Feb 2027", "11-Feb-2027", "2027-02-11", "11/02/2027 09:30", "2027-02-11 09:30:00"]
 
 
 def test_google_link_becomes_a_csv_link():
@@ -33,6 +34,8 @@ def test_day_first_dates_and_rupee_signs():
 def test_pandas_alone_reads_our_dates_month_first():
     assert pd.to_datetime(pd.Series(["11/02/2027"]))[0].month == 11     # November! That is why to_date() exists
     assert clean(sheet(("11/02/2027", "Pen", "1", "1")))[0]["Date"].iloc[0].month == 2
+    df, bad = clean(sheet(*[(d, "Pen", "1", "1") for d in SAME_DAY]))
+    assert bad == [] and set(df["Date"].dt.date) == {date(2027, 2, 11)}
 
 
 def test_bad_rows_are_skipped_and_named():
@@ -52,7 +55,7 @@ def test_a_day_without_sales_says_so():
 
 
 def test_rupees():
-    assert [rupees(x) for x in (0, 950, 20800, 125000, 12345678)] == ["₹0", "₹950", "₹20,800", "₹1,25,000", "₹1,23,45,678"]
+    assert [rupees(x) for x in (0, -500, 950, 20800, 125000, 12345678)] == ["₹0", "-₹500", "₹950", "₹20,800", "₹1,25,000", "₹1,23,45,678"]
 
 
 def test_excel_holds_numbers_and_a_chart(tmp_path):

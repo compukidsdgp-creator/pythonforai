@@ -1,0 +1,105 @@
+{
+ "id": "pfa_excel_auto",
+ "views": {},
+ "reels": [
+  {
+   "n": 1,
+   "kind": "hook",
+   "title": "This Excel report makes itself every morning 📊 #shorts",
+   "text": "Python reads the sales sheet, makes the Excel file with a chart, and a Telegram bot sends it every morning. Your laptop can stay off.",
+   "tags": [
+    "python",
+    "excel",
+    "automation",
+    "telegrambot",
+    "pythonprojects"
+   ],
+   "say": [
+    "यह एक्सेल रिपोर्ट किसी ने नहीं बनाई!",
+    "रोज़ वही कॉपी, वही पेस्ट, वही चार्ट — और हर सुबह फिर से।",
+    "अब यह काम पाइथन करेगा।",
+    "आप दिन भर गूगल शीट में सेल्स लिखिए।",
+    "सुबह पाइथन वो शीट पढ़ता है, और चार्ट वाली एक्सेल फ़ाइल बनाता है।",
+    "फिर टेलीग्राम बॉट फ़ाइल सीधे आपके फ़ोन पर भेज देता है।",
+    "और यह सब तब भी होता है, जब आपका लैपटॉप बंद हो। कैसे?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "Nobody made this Excel report",
+    "Copy, paste, chart. Every day?",
+    "Let Python do it",
+    "You only fill the sheet",
+    "Python makes the Excel file",
+    "It lands on your phone",
+    "Even with your laptop off",
+    "Full video + free code"
+   ]
+  },
+  {
+   "n": 2,
+   "kind": "value",
+   "title": "11 February became 2 November 😱 pandas date mistake #shorts",
+   "text": "pandas can read 11/02/2027 as 2 November, with no error. Give the format yourself: day first, then month, then year.",
+   "tags": [
+    "python",
+    "pandas",
+    "excel",
+    "codingmistakes",
+    "pythontips"
+   ],
+   "say": [
+    "ग्यारह फ़रवरी की सेल, नवंबर में!",
+    "कोड में कोई एरर नहीं, फिर भी रिपोर्ट कहती है — कल कोई सेल नहीं।",
+    "वजह — पांडा ऐसी तारीख़ में महीना पहले पढ़ता है।",
+    "इलाज सिर्फ़ एक चीज़ है — फ़ॉर्मेट ख़ुद बताइए।",
+    "पहले दिन, फिर महीना, फिर साल।",
+    "अब ग्यारह, दो का मतलब ग्यारह फ़रवरी ही रहेगा।",
+    "और पाइथन से लिखे एक्सेल फ़ॉर्मूले फ़ोन पर ख़ाली क्यों दिख सकते हैं?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "11 February became November!",
+    "No error. Wrong report",
+    "pandas reads the month first",
+    "Give the format yourself",
+    "Day, month, year",
+    "11/02 is 11 February again",
+    "Python's formula. Why empty?",
+    "Full video + free code"
+   ]
+  },
+  {
+   "n": 3,
+   "kind": "teaser",
+   "title": "GitHub cron in Indian time: one new line #shorts",
+   "text": "GitHub's schedule uses UTC. Add timezone: Asia/Kolkata under the cron line and 13 7 means 7:13 AM in India.",
+   "tags": [
+    "githubactions",
+    "python",
+    "cron",
+    "automation",
+    "pythonprojects"
+   ],
+   "say": [
+    "सुबह सात का काम, साढ़े बारह बजे चला!",
+    "गिटहब पर कोड का समय रखा सात, और वो चला दोपहर में।",
+    "क्योंकि गिटहब का क्रॉन यूटीसी में चलता है।",
+    "इलाज अब बस एक लाइन है।",
+    "क्रॉन के नीचे लिखिए — टाइमज़ोन, एशिया स्लैश कोलकाता।",
+    "अब सात बजकर तेरह मिनट का मतलब, भारत का सात बजकर तेरह मिनट।",
+    "इसी से हमने बनाई वो एक्सेल रिपोर्ट, जो हर सुबह खुद फ़ोन पर आती है।",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "Set for 7 AM. Ran at 12:30",
+    "Why did it run at noon?",
+    "GitHub cron uses UTC",
+    "The fix is one line",
+    "timezone: Asia/Kolkata",
+    "7:13 is now Indian time",
+    "We built a daily Excel report",
+    "Full video + free code"
+   ]
+  }
+ ]
+}

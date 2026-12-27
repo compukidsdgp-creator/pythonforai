@@ -9,11 +9,11 @@ DARK, GOLD, WHITE = "123C2A", "F2B544", "FFFFFF"
 
 def rupees(n):
     """125000 → ₹1,25,000"""
-    s = str(int(round(n)))
+    sign, s = "-" if round(n) < 0 else "", str(abs(int(round(n))))
     head, tail = s[:-3], s[-3:]
     while len(head) > 2:
         head, tail = head[:-2], head[-2:] + "," + tail
-    return "₹" + (head + "," if head else "") + tail
+    return sign + "₹" + (head + "," if head else "") + tail
 
 
 def percent(change):
@@ -75,7 +75,7 @@ def make_excel(n, df, path="sales_report.xlsx"):
 def message(n, bad_rows=()):
     lines = [f"📊 Sales report: {n['day']:%d %b %Y}"]
     if n["total"]:
-        lines += [f"Total: {rupees(n['total'])} ({percent(n['change'])})", f"Top product: {n['products'].index[0]}"]
+        lines += [f"Total: {rupees(n['total'])} ({percent(n['change'])})", f"Top product: {n['products'].index[0][:60]}"]
     else:
         lines += ["No sales in the sheet for this day. Was it filled in?"]
     lines += [f"This month: {rupees(n['month'])}"]

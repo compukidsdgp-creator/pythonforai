@@ -29,16 +29,20 @@ def read_sheet(url):
         sheet = pd.read_csv(io.BytesIO(r.content), dtype=str)
     except (requests.RequestException, ValueError):             # never print the error: it contains your private link
         raise ReportError("The sheet did not open. Share it as: Anyone with the link, Viewer.") from None
+    sheet.columns = sheet.columns.str.strip().str.capitalize()
     if not set(COLUMNS) <= set(sheet.columns):
         raise ReportError("The first row must have: Date, Product, Units, Price. If it does, check the sharing setting.")
     return sheet
 
 
 def to_date(col):
-    """2027-02-11, 11/02/2027 and 11-02-2027 are all the 11th of February."""
-    text = col.fillna("").str.strip().str.replace("-", "/")
-    return pd.to_datetime(text, format="%Y/%m/%d", errors="coerce").fillna(
-        pd.to_datetime(text, format="%d/%m/%Y", errors="coerce"))
+    """11/02/2027, 11-02-27, 11 Feb 2027 and 2027-02-11 are all the 11th of February."""
+    text = col.fillna("").str.strip().str.replace(r"[T\s]+\d{1,2}:.*$", "", regex=True)      # drop the time, if any
+    text = text.str.replace(r"[-.\s]+", "/", regex=True)
+    dates = pd.to_datetime(text, format="%d/%m/%Y", errors="coerce")                         # day first
+    for style in ("%Y/%m/%d", "%d/%m/%y", "%d/%b/%Y"):
+        dates = dates.fillna(pd.to_datetime(text, format=style, errors="coerce"))
+    return dates
 
 
 def to_number(col):
@@ -48,7 +52,7 @@ def to_number(col):
 def clean(sheet):
     """→ (good rows with a Revenue column, row numbers of the bad ones as you see them in the sheet)."""
     sheet = sheet[COLUMNS]
-    df = pd.DataFrame({"Date": to_date(sheet["Date"]), "Product": sheet["Product"].fillna("").str.strip(),
+    df = pd.DataFrame({"Date": to_date(sheet["Date"]), "Product": sheet["Product"].fillna("").str.replace(r"[\x00-\x1f]", " ", regex=True).str.strip(),
                        "Units": to_number(sheet["Units"]), "Price": to_number(sheet["Price"])})
     empty = sheet.isna().all(axis=1)
     bad = (df.isna().any(axis=1) | (df["Product"] == "")) & ~empty
