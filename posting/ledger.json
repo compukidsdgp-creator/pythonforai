@@ -28,7 +28,8 @@
     ]
   },
   "reels_approved": {
-    "pfa_weather_alert": "2026-12-27"
+    "pfa_weather_alert": "2026-12-27",
+    "pfa_phone_distraction": "2026-12-27"
   },
   "paused": false,
   "posts": []
