@@ -3,7 +3,7 @@
 python3 learn/build_learn.py --preview DIR   -> every lesson as one private file
 Each lesson is learn/lessons/<slug>/lesson.json, with [English, Hindi] texts. Every program is really run and recorded
 here, and every assignment answer is checked, so a wrong lesson cannot be built."""
-import base64, html, json, re, sys
+import base64, hashlib, html, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -79,7 +79,14 @@ def page(L, asset, preview):
 def lessons(): return [json.loads(f.read_text(encoding="utf-8")) for f in sorted((ROOT / "learn/lessons").glob("*/lesson.json"))]
 
 
+def locked():
+    """The owner approved this design. Only after the owner approves a change is learn/locked.json updated."""
+    want = json.loads((ROOT / "learn/locked.json").read_text())["template.html"]
+    if hashlib.sha256((ROOT / "learn/template.html").read_bytes()).hexdigest() != want: sys.exit("learn/template.html is locked and has changed. See STYLE_GUIDE.md.")
+
+
 def main(a):
+    locked()
     if a[:1] != ["--preview"]: sys.exit(__doc__)
     out = Path(a[1]); out.mkdir(parents=True, exist_ok=True)
     asset = lambda n, data=None: f"data:{'font/woff2' if n.endswith('woff2') else 'image/webp'};base64," + base64.b64encode(data or (ROOT / "blog/assets" / n).read_bytes()).decode()

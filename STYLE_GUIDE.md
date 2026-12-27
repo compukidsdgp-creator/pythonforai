@@ -93,3 +93,16 @@ Every new long video copies its structure, look, motion and sound. A change to t
 - Run `python3 tools/seo/seo.py score` before a video is offered for approval. It must reach 90.
 - A new title for a public video goes into `seo/changes.json` as `{id, video, old, new, why}`. Only the owner's Approve button makes it live.
 - Reply drafts use only the video's written guide, so the guide must answer the usual questions: cost, what is needed, does it work on a phone, common errors.
+
+## "Learn with ease" lessons (LOCKED, approved by the owner on 27 Dec 2026)
+
+The approved sample is `learn/lessons/for-loops` built with `learn/template.html`. Every lesson keeps this design. Do not change it unless the owner asks.
+
+- **Order:** opening screen with a small live animation, then Explain, Watch, Programs, Run, Assignment.
+- **Content:** 8 programs and 8 challenges, each challenge like one program. Levels go 1, 1, 2, 2, 2, 3, 3, 4 (Easy, Medium, Hard, Challenge). Simple English, with a Hindi switch for every explanation; code stays in English.
+- **Only the "Watch" animation changes with the topic.** It must show how the idea works, with values the student can change.
+- **Colours:** navy page, blue buttons, green success, red errors. Yellow is for what Python is doing now, the stars, and "AI" in the brand.
+- **Points:** solved 10 XP, first Check +5, without the hint +5, all 8 +50. Reset always lets a student win the missing stars.
+- **Score card** is called a "Self-practice score card", never a certificate.
+- **Not used:** accounts or logins, fade-in on scroll, pop-up tours, endless animation.
+- Every lesson must pass `learn/test_lesson.py` before it is shown. Nothing goes on the website without the owner's approval.
