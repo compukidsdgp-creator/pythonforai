@@ -110,6 +110,44 @@ def slots(launch, days, n):
     return out
 
 
+STEPS = ["Script", "Voices", "Scenes", "Thumbnail", "Reels plan", "Written guide", "Video file", "Your approval", "Posted"]
+
+
+def steps(vid, v, ledger, guides, root=ROOT):
+    """The build steps of one video, read from the files that exist. True = done."""
+    st = root / "studio"
+    return [(st / f"specs/{vid}.json").exists(), any((st / "voice" / vid).glob("*.opus")), (st / f"templates/{vid}.html").exists(),
+            any((st / p).exists() for p in (f"assets/thumbs/{vid}_thumb.jpg", f"assets/{vid}_thumb.jpg")),
+            (st / f"reels/{vid}.json").exists(), vid in guides, bool(v.get("finished")), bool(ledger["approved"].get(vid)),
+            any(p["id"] == vid and p["kind"] == "long" and p["platform"] == "youtube" and p["status"] == "posted" for p in ledger["posts"])]
+
+
+def development(v, done, publish, now):
+    """Finished, In work, Behind, Today, This week or Planned; and the spare days between ready and publish."""
+    if v.get("finished"):
+        return "Finished"
+    on = v.get("build_on") and date.fromisoformat(v["build_on"])
+    if on and now > on:
+        return "Behind"
+    return "In work" if any(done) else "Today" if on == now else "This week" if on and (on - now).days <= 7 else "Planned"
+
+
+def playlists(longs, root=ROOT):
+    """Every playlist with all its topics, from plan/pipeline.json. Dates and stages come from the tracker, so they cannot disagree."""
+    f, c = root / "plan/pipeline.json", root / "posting/channel.json"
+    if not f.exists():
+        return []
+    names = json.loads(c.read_text(encoding="utf-8"))["playlists"] if c.exists() else {}
+    by, out = {v["id"]: v for v in longs}, {}
+    for t in json.loads(f.read_text(encoding="utf-8"))["topics"]:
+        if t["status"] == "Merged":
+            continue
+        p = out.setdefault(t["pl"], {"no": t["pl"], "name": t["playlist"], "group": t["group"], "youtube": names.get(str(t["pl"]), {}).get("title", ""), "topics": []})
+        v = by.get(t["id"]) if t["id"] else None
+        p["topics"].append({"no": t["no"], "title": t["topic"], "what": t.get("what", ""), "note": t.get("note", ""), "demand": t.get("demand", ""), "id": v["id"] if v else ""})
+    return [out[k] for k in sorted(out)]
+
+
 def tracker(plan, ledger, root=ROOT):
     posts = {(p["id"], p["kind"], p.get("n", 0), p["platform"]): p for p in ledger["posts"]}
     dates = slots(plan["launch_date"], plan["long_days"], len(plan["longs"])) if plan.get("launch_date") else []
@@ -122,7 +160,10 @@ def tracker(plan, ledger, root=ROOT):
                 {"status": "waiting", "date": due(pf)}
         return out
 
-    longs, reels = [], []
+    guides = {json.loads(f.read_text(encoding="utf-8")).get("video") for f in (root / "blog/posts").glob("*/post.json")}
+    pipe = root / "plan/pipeline.json"
+    info = {t["id"]: t for t in json.loads(pipe.read_text(encoding="utf-8"))["topics"] if t["id"]} if pipe.exists() else {}
+    longs, reels, now = [], [], today()
     for i, v in enumerate(plan["longs"]):
         vid, day = v["id"], dates[i] if dates else None
         spec = (root / "studio/specs" / f"{vid}.json").exists()
@@ -137,7 +178,12 @@ def tracker(plan, ledger, root=ROOT):
                  "Your approval" if v.get("finished") else "Scenes" if scenes else "Voice" if voice else
                  "Script" if spec else "Planned")
         longs.append({"id": vid, "title": v["title"], "playlist": v["playlist"], "stage": stage,
-                      "build_week": v.get("build_week"), "finished": v.get("finished"), "approved": approved, "cells": c})
+                      "build_on": v.get("build_on"), "finished": v.get("finished"), "approved": approved, "cells": c})
+        done_steps, t = steps(vid, v, ledger, guides, root), info.get(vid, {})
+        longs[-1].update(order=i + 1, publish=day.isoformat() if day else None, steps=done_steps, dev=development(v, done_steps, day, now),
+                         spare=(day - date.fromisoformat(v.get("finished") or v["build_on"])).days if day and (v.get("finished") or v.get("build_on")) else None,
+                         reel_dates=[plus(k) for k in plan["reel_offsets_days"]], angle=v.get("angle", ""), care=v.get("must_include", ""),
+                         demand=t.get("demand", ""), why=t.get("why", ""))
         built, ok = ledger["reels_built"].get(vid, []), vid in ledger.get("reels_approved", {})
         longs[-1]["reels"] = "approved" if built and ok else "built" if built else ""
         for n, name in enumerate(plan["reels_per_long"], 1):
@@ -148,7 +194,7 @@ def tracker(plan, ledger, root=ROOT):
     titles = {v["id"]: v["title"] for v in plan["longs"]}
     recent = sorted((dict(p, title=titles.get(p["id"], p["id"])) for p in ledger["posts"] if p["status"] == "posted"),
                     key=lambda p: p.get("date") or "", reverse=True)[:40]
-    return {"launch_date": plan.get("launch_date"), "longs": longs, "reels": reels, "recent": recent, "paused": bool(ledger.get("paused"))}
+    return {"launch_date": plan.get("launch_date"), "longs": longs, "reels": reels, "recent": recent, "step_names": STEPS, "playlists": playlists(longs, root), "paused": bool(ledger.get("paused"))}
 
 
 # ── Analytics ────────────────────────────────────────────────────────────────
@@ -448,8 +494,8 @@ def attention(d, plan):
         elif v["reels"] == "built":
             add("you", f"The reels of “{v['title']}” are ready to watch and approve", "tracker")
             out[-1]["video"] = v["id"]
-        elif v["stage"] == "Planned" and v["build_week"] and today() > date.fromisoformat(v["build_week"]) + timedelta(days=6):
-            add("amber", f"“{v['title']}” is behind its build week", "tracker")
+        elif v["dev"] == "Behind" and today() > date.fromisoformat(v["build_on"]) + timedelta(days=1):
+            add("amber", f"“{v['title']}” was due to be built on {v['build_on']}", "tracker")
     for r in d["tracker"]["longs"] + d["tracker"]["reels"]:
         for pf, c in r["cells"].items():
             if c["status"] == "failed":

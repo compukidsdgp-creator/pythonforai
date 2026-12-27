@@ -110,3 +110,26 @@ def test_no_drive_keys_is_not_an_error(monkeypatch):
     for k in ("DRIVE_CLIENT_ID", "DRIVE_CLIENT_SECRET", "DRIVE_REFRESH_TOKEN"):
         monkeypatch.delenv(k, raising=False)
     assert b.drive_links()[0] == {}
+
+
+def test_plan_and_pipeline_agree():
+    plan = json.loads((b.ROOT / "posting/plan.json").read_text(encoding="utf-8"))
+    topics = {t["id"]: t for t in json.loads((b.ROOT / "plan/pipeline.json").read_text(encoding="utf-8"))["topics"] if t["id"]}
+    days = b.slots(plan["launch_date"], plan["long_days"], len(plan["longs"]))
+    for v, d in zip(plan["longs"], days):
+        assert topics[v["id"]]["date"] == d.isoformat(), v["id"]
+        assert v.get("finished") or date.fromisoformat(v["build_on"]) < d - timedelta(days=7), v["id"]
+
+
+def test_development_view(monkeypatch):
+    monkeypatch.setattr(b, "today", lambda: date(2027, 1, 26))
+    t = b.tracker(PLAN, dict(EMPTY, approved={"pfa_person_alert": "2026-12-26"}))
+    by = {v["id"]: v for v in t["longs"]}
+    done, plan = by["pfa_person_alert"], {v["id"]: v for v in PLAN["longs"]}
+    assert done["dev"] == "Finished" and done["steps"] == [True] * 8 + [False] and len(t["step_names"]) == 9
+    assert b.development({"build_on": "2027-01-25"}, [False], None, b.today()) == "Behind"
+    assert b.development({"build_on": "2027-01-26"}, [False], None, b.today()) == "Today"
+    assert b.development({"build_on": "2027-01-28"}, [False], None, b.today()) == "This week"
+    assert b.development({"build_on": "2027-01-28"}, [True], None, b.today()) == "In work"
+    shown = [x["id"] for p in t["playlists"] for x in p["topics"] if x["id"]]
+    assert sorted(shown) == sorted(plan) and all(p["youtube"] for p in t["playlists"])

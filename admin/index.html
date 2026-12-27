@@ -77,6 +77,15 @@ td.c{white-space:nowrap}
 #say{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--yellow);border-radius:10px;padding:12px 18px;max-width:min(520px,92vw);z-index:9}
 .talk{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 16px;margin-bottom:12px}.talk blockquote{margin:6px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
 .talk textarea,.old{width:100%;font:inherit;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 0 10px;resize:vertical}.old{white-space:pre-wrap;overflow-wrap:anywhere}
+.subs{display:inline-flex;flex-wrap:wrap;gap:4px;margin:20px 0 16px;padding:4px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.subs button{background:none;border:0;border-radius:7px;color:var(--soft);font-weight:600;padding:8px 14px}.subs button[aria-selected=true]{background:var(--yellow);color:#13213a}
+.count{color:var(--soft);font-weight:400;font-size:14px;margin-left:6px}
+.steps{display:inline-flex;gap:3px}.steps i{width:13px;height:13px;border-radius:3px;border:1px solid #5b77a6}.steps i.on{background:var(--green);border-color:var(--green)}
+.fix td{overflow-wrap:break-word}.fix td:nth-child(2){min-width:260px}.fix td:first-child{min-width:112px}.pl .fix td:first-child{min-width:260px}.pl .fix td:nth-child(2){min-width:0}
+.pl{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:10px;overflow:hidden}.pl .scroll{border-width:1px 0 0;border-radius:0}
+.pl summary{cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 160px;gap:6px 20px;align-items:center;padding:12px 16px;list-style:none}.pl summary::-webkit-details-marker{display:none}
+.pl summary small{display:block;color:var(--soft)}.plnum{color:var(--soft);font-size:13px}.plbar{display:flex;height:10px;border-radius:5px;background:#24395f;overflow:hidden}.plbar i{background:var(--mark)}
+@media(max-width:700px){.pl summary{grid-template-columns:1fr}}
 .empty{color:var(--soft);padding:14px 16px;margin:0}
 @media(max-width:600px){.when{margin-left:0;width:100%}h1{font-size:21px}.list li{flex-wrap:wrap}}
 </style>
@@ -106,7 +115,7 @@ const num=v=>v==null?'–':Number(v).toLocaleString('en-IN');
 const day=s=>s?new Date(s.slice(0,10)+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'';
 const NAMES={youtube:'YouTube',instagram:'Instagram',facebook:'Facebook',pinterest:'Pinterest',blog:'Blog'};
 const TABS={overview:'Overview',tracker:'Posting tracker',lessons:'Lessons',analytics:'Analytics',seo:'SEO',comments:'Comments',promote:'Promote',indexing:'Google indexing',ads:'Ads',health:'Repo health',topics:'Topic pool'};
-let D,tab='overview',F={q:'',stage:'',pl:''};
+let D,tab='overview',F={q:'',stage:'',pl:''},SUB='schedule',OPEN=new Set();
 
 async function unlock(pw){
   const r=await fetch('vault.json',{cache:'no-store'}); if(!r.ok) throw Error('nodata');
@@ -163,18 +172,64 @@ function cell(c){
   return c.date?`<span class="wait">○ ${day(c.date)}</span>`:'<span class="wait">○</span>';
 }
 const COL={'Your approval':'you',Approved:'green',Posted:'green',Posting:'green',Built:'you'};
-function tracker(){
+function posting(){
   const T=D.tracker,table=(rows,pf,reel)=>{
-    rows=rows.filter(r=>(!F.stage||r.stage===F.stage)&&(r.title+' '+(r.name||'')).toLowerCase().includes(F.q.toLowerCase()));
-    return rows.length?`<div class="scroll"><table><thead><tr><th>Video</th><th>Stage</th>${reel?'':'<th>Review</th><th>Build week</th>'}${pf.map(p=>`<th>${reel&&p==='youtube'?'YouTube Shorts':NAMES[p]}</th>`).join('')}</tr></thead><tbody>${
-      rows.map(r=>`<tr><td>${reel?esc(r.name):esc(r.title)}<small>${esc(reel?r.title:r.playlist)}</small>${reel&&r.video?`<small>${link(r.video,'▶ View reel')}</small>`:''}</td><td class="c"><span class="tag ${COL[r.stage]||'wait'}">${esc(r.stage)}</span></td>${reel?'':`<td class="c">${actions(r)}</td><td class="c">${r.finished?'Done '+day(r.finished):day(r.build_week)}</td>`}${pf.map(p=>`<td class="c">${cell(r.cells[p])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<p class="empty">No matching videos.</p>'};
+    rows=rows.filter(r=>(!F.stage||r.stage===F.stage)&&(!F.pl||(r.playlist||D.tracker.longs.find(v=>v.id===r.id).playlist)===F.pl)&&(r.title+' '+(r.name||'')).toLowerCase().includes(F.q.toLowerCase()));
+    return rows.length?`<div class="scroll"><table><thead><tr><th>Video</th><th>Stage</th>${reel?'':'<th>Review</th>'}${pf.map(p=>`<th>${reel&&p==='youtube'?'YouTube Shorts':NAMES[p]}</th>`).join('')}</tr></thead><tbody>${
+      rows.map(r=>`<tr><td>${reel?esc(r.name):esc(r.title)}<small>${esc(reel?r.title:r.playlist)}</small>${reel&&r.video?`<small>${link(r.video,'▶ View reel')}</small>`:''}</td><td class="c"><span class="tag ${COL[r.stage]||'wait'}">${esc(r.stage)}</span></td>${reel?'':`<td class="c">${actions(r)}</td>`}${pf.map(p=>`<td class="c">${cell(r.cells[p])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<p class="empty">No matching videos.</p>'};
   const st=[...new Set([...T.longs,...T.reels].map(r=>r.stage))];
-  return `<h1>Posting tracker</h1><p class="sub">${T.launch_date?'Dates are planned until a post goes live.':'Posting dates fill in once the launch date is decided.'} Approved videos and reels then post by themselves. ${T.paused?'<b>Posting is paused.</b>':''} ${sent.posting?'<span class="green">Saved</span>':`<span class="act"><button class="quiet" data-do="${T.paused?'resume':'pause'}" data-id="posting">${T.paused?'Resume posting':'Pause all posting'}</button></span>`}</p>
-  <div class="filters"><input id="q" type="search" placeholder="Search videos" aria-label="Search videos" value="${esc(F.q)}"><select id="stage" aria-label="Stage"><option value="">All stages</option>${st.map(s=>`<option${s===F.stage?' selected':''}>${esc(s)}</option>`).join('')}</select></div>
+  return `<div class="filters">${search()}${plSelect()}<select id="stage" aria-label="Stage"><option value="">All stages</option>${st.map(s=>`<option${s===F.stage?' selected':''}>${esc(s)}</option>`).join('')}</select></div>
   <p class="sub" style="font-size:13px;margin-bottom:0">✓ posted &nbsp; ◷ scheduled &nbsp; ○ waiting &nbsp; ✗ failed</p>
   <h2>Long videos</h2>${table(T.longs,['youtube','blog','facebook','pinterest'])}
   <h2>Reels and Shorts</h2>${table(T.reels,['youtube','instagram','facebook','pinterest'],1)}
   <h2>Recent posts</h2>${T.recent.length?`<div class="scroll"><table><thead><tr><th>Date</th><th>Type</th><th>Video</th><th>Where</th></tr></thead><tbody>${T.recent.map(p=>`<tr><td class="c">${day(p.date)}</td><td>${p.kind==='reel'?'Reel '+p.n:'Long'}</td><td>${esc(p.title)}</td><td>${link(p.url,NAMES[p.platform]||p.platform)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Nothing has been posted yet.</p>'}`;
+}
+// ── Posting tracker: schedule, development, playlists, posts on each platform ──
+const SUBS={schedule:'Schedule',development:'Development',playlists:'Playlists',posting:'Posts by platform'};
+const DEV={Finished:'green','In work':'you',Today:'you','This week':'amber',Behind:'red',Planned:'wait'};
+const wday=s=>s?new Date(s+'T00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}):'–';
+const month=s=>new Date(s+'T00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+const search=()=>`<input id="q" type="search" placeholder="Search videos" aria-label="Search videos" value="${esc(F.q)}">`;
+const plSelect=()=>`<select id="pl" aria-label="Playlist"><option value="">All playlists</option>${[...new Set(D.tracker.longs.map(v=>v.playlist))].sort((a,b)=>parseInt(a)-parseInt(b)).map(p=>`<option${p===F.pl?' selected':''}>${esc(p)}</option>`).join('')}</select>`;
+const pick=l=>l.filter(v=>(!F.pl||v.playlist===F.pl)&&(v.title+' '+v.angle).toLowerCase().includes(F.q.toLowerCase()));
+const devTag=v=>`<span class="tag ${DEV[v.dev]}">${esc(v.dev)}</span>`;
+const stepBar=v=>{const n=v.steps.filter(Boolean).length,N=D.tracker.step_names;return `<span class="steps" role="img" aria-label="${n} of ${N.length} steps done: ${esc(N.filter((_,i)=>v.steps[i]).join(', ')||'none')}">${N.map((s,i)=>`<i class="${v.steps[i]?'on':''}" title="${esc(s)}: ${v.steps[i]?'done':'to do'}"></i>`).join('')}</span><small>${n} of ${N.length} steps</small>`};
+const nextStep=v=>D.tracker.step_names[v.steps.findIndex(x=>!x)]||'All done';
+const group=(l,key)=>l.reduce((m,v)=>{const k=key(v);(m.get(k)||m.set(k,[]).get(k)).push(v);return m},new Map());
+function schedule(){
+  const l=pick(D.tracker.longs); let h=`<div class="filters">${search()}${plSelect()}</div>`;
+  if(!l.length) return h+'<p class="empty">No matching videos.</p>';
+  for(const [m,r] of group(l,v=>v.publish?month(v.publish):'No date yet'))
+    h+=`<h2>${esc(m)} <small class="count">${r.length} videos</small></h2><div class="scroll"><table class="fix"><thead><tr><th>Goes live</th><th>Video</th><th>Reels</th><th>Build day</th><th>Development</th><th>Stage</th></tr></thead><tbody>${r.map(v=>`<tr><td class="c">${wday(v.publish)}</td><td>${esc(v.title)}<small>${esc(v.playlist)}${v.why?'. '+esc(v.why):''}</small></td><td class="c">${v.reel_dates[0]?`${day(v.reel_dates[0])} – ${day(v.reel_dates.at(-1))}`:'–'}</td><td class="c">${v.finished?'<span class="green">✓</span> '+day(v.finished):wday(v.build_on)}</td><td class="c">${devTag(v)}</td><td class="c"><span class="tag ${COL[v.stage]||'wait'}">${esc(v.stage)}</span></td></tr>`).join('')}</tbody></table></div>`;
+  return h;
+}
+function development(){
+  const T=D.tracker,l=pick(T.longs),todo=l.filter(v=>!v.finished).sort((a,b)=>(a.build_on||'9')<(b.build_on||'9')?-1:1),ready=l.filter(v=>v.finished);
+  const row=v=>`<tr><td class="c">${v.finished?'<span class="green">✓</span> '+day(v.finished):wday(v.build_on)}</td><td>${esc(v.title)}<small>${v.care?'Must do: '+esc(v.care):esc(v.playlist)}</small></td><td class="c">${stepBar(v)}</td><td>${esc(nextStep(v))}</td><td class="c">${devTag(v)}</td><td class="c">${wday(v.publish)}<small>${v.spare==null?'':v.spare+' spare days'}</small></td></tr>`;
+  const table=r=>`<div class="scroll"><table class="fix"><thead><tr><th>Build day</th><th>Video</th><th>Progress</th><th>Next step</th><th>Status</th><th>Goes live</th></tr></thead><tbody>${r.map(row).join('')}</tbody></table></div>`;
+  let h=`<div class="filters">${search()}${plSelect()}</div><p class="sub" style="font-size:13px;margin-bottom:0">Steps in order: ${T.step_names.map(esc).join(', ')}. Spare days are the days between the build and the posting date.</p>`;
+  for(const [m,r] of group(todo,v=>v.build_on?month(v.build_on):'No build day yet')) h+=`<h2>To build in ${esc(m)} <small class="count">${r.length} videos</small></h2>${table(r)}`;
+  if(ready.length) h+=`<h2>Finished <small class="count">${ready.length} videos</small></h2>${table(ready)}`;
+  return h+(l.length?'':'<p class="empty">No matching videos.</p>');
+}
+function playlistView(){
+  const T=D.tracker,by=Object.fromEntries(T.longs.map(v=>[v.id,v])),q=F.q.toLowerCase();
+  const P=T.playlists.map(p=>({...p,topics:p.topics.map(t=>({...t,v:by[t.id]}))})).filter(p=>!q||(p.name+p.topics.map(t=>t.title).join(' ')).toLowerCase().includes(q));
+  let h=`<div class="filters">${search()}</div><p class="sub" style="font-size:13px">Open a playlist to see every topic in it. The bar shows finished (green) and scheduled (blue) topics.</p>`;
+  for(const p of P){
+    const n=p.topics.length,dated=p.topics.filter(t=>t.v),fin=dated.filter(t=>t.v.finished).length,live=dated.filter(t=>t.v.cells.youtube.status==='posted').length,next=dated.map(t=>t.v).filter(v=>v.cells.youtube.status!=='posted'&&v.publish).sort((a,b)=>a.publish<b.publish?-1:1)[0];
+    const ts=[...p.topics].sort((a,b)=>(a.v?.publish||'9')<(b.v?.publish||'9')?-1:(a.v?.publish||'9')>(b.v?.publish||'9')?1:0).filter(t=>!q||(p.name+t.title).toLowerCase().includes(q));
+    h+=`<details class="pl" data-pl="${p.no}"${OPEN.has(String(p.no))||q?' open':''}><summary><span class="plname"><b>${p.no}. ${esc(p.name)}</b><small>${next?`Next: ${esc(next.title)}, ${wday(next.publish)}`:'No date yet'}</small></span><span class="plnum">${n} topics, ${dated.length} dated, ${fin} finished, ${live} live</span><span class="plbar"><i style="width:${100*fin/n}%;background:var(--green)"></i><i style="width:${100*(dated.length-fin)/n}%"></i></span></summary>
+    <p class="sub" style="margin:0 16px 10px;font-size:13px">On YouTube: ${esc(p.youtube||'title not written yet')}</p><div class="scroll"><table class="fix"><thead><tr><th>Topic</th><th>Goes live</th><th>Build day</th><th>Development</th><th>YouTube demand</th></tr></thead><tbody>${ts.map(t=>`<tr><td>${esc(t.title)}<small>${esc(t.what||t.note)}</small></td><td class="c">${t.v?wday(t.v.publish):'<span class="wait">In the pool</span>'}</td><td class="c">${t.v?(t.v.finished?'<span class="green">✓</span> '+day(t.v.finished):wday(t.v.build_on)):'–'}</td><td class="c">${t.v?devTag(t.v):'–'}</td><td class="c">${esc(t.demand||'Not measured')}</td></tr>`).join('')}</tbody></table></div></details>`;
+  }
+  return h+(P.length?'':'<p class="empty">No matching playlists.</p>');
+}
+function tracker(){
+  const T=D.tracker,L=T.longs,left=L.filter(v=>v.cells.youtube.status!=='posted'),next=left[0],build=L.filter(v=>!v.finished).sort((a,b)=>(a.build_on||'9')<(b.build_on||'9')?-1:1)[0],late=L.filter(v=>v.dev==='Behind').length;
+  return `<h1>Posting tracker</h1><p class="sub">${T.launch_date?'Dates are planned until a post goes live.':'Posting dates fill in once the launch date is decided.'} Approved videos and reels then post by themselves. ${T.paused?'<b>Posting is paused.</b>':''} ${sent.posting?'<span class="green">Saved</span>':`<span class="act"><button class="quiet" data-do="${T.paused?'resume':'pause'}" data-id="posting">${T.paused?'Resume posting':'Pause all posting'}</button></span>`}</p>`
+  +stats([['Finished videos',`${L.filter(v=>v.finished).length} of ${L.length}`],['Next to go live',next?wday(next.publish):'–'],['Next build day',build?wday(build.build_on):'–'],['Behind the build plan',late],['Topics, all playlists',T.playlists.reduce((n,p)=>n+p.topics.length,0)]])
+  +`<div class="subs" role="tablist" aria-label="Tracker views">${Object.entries(SUBS).map(([k,t])=>`<button role="tab" aria-selected="${k===SUB}" data-sub="${k}">${t}</button>`).join('')}</div>`
+  +{schedule,development,playlists:playlistView,posting}[SUB]();
 }
 function chart(a){
   const d=a.daily; if(d.length<2) return '';
@@ -217,9 +272,9 @@ function lessons(){
   return h;
 }
 function topics(){
-  const pls=[...new Set(D.topics.map(t=>t.playlist))].sort((a,b)=>parseInt(a)-parseInt(b)),rows=D.topics.filter(t=>(!F.pl||t.playlist===F.pl)&&(t.title+t.what).toLowerCase().includes(F.q.toLowerCase())).sort((a,b)=>(a.rank||999)-(b.rank||999)),when=t=>{const v=D.tracker.longs.find(x=>x.id===t.planned);return v?`<span class="tag green">${v.cells.youtube.date?'Planned '+day(v.cells.youtube.date):'Planned'}</span>`:t.rank?`<span class="tag you">Priority ${t.rank}</span>`:'<span class="wait">In the pool</span>'};
-  return `<h1>Topic pool</h1><p class="sub">${rows.length} of ${D.topics.length} project ideas ready to pick from. New ideas come first, in priority order.</p><div class="filters"><input id="q" type="search" placeholder="Search topics" aria-label="Search topics" value="${esc(F.q)}"><select id="pl" aria-label="Playlist"><option value="">All playlists</option>${pls.map(p=>`<option${p===F.pl?' selected':''}>${esc(p)}</option>`).join('')}</select></div>
-  ${rows.length?`<div class="scroll"><table><thead><tr><th>Project</th><th>Order</th><th>New skill</th><th>Playlist</th></tr></thead><tbody>${rows.map(t=>`<tr><td>${esc(t.title)}<small>${esc(t.what)}${t.note?'. '+esc(t.note):''}</small></td><td class="c">${when(t)}</td><td>${esc(t.learn)}</td><td>${esc(t.playlist)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No matching topics.</p>'}`;
+  const all=D.tracker.playlists.flatMap(p=>p.topics.filter(t=>!t.id).map(t=>({...t,playlist:p.no+' '+p.name}))),pls=[...new Set(all.map(t=>t.playlist))],rows=all.filter(t=>(!F.pl||t.playlist===F.pl)&&(t.title+t.what).toLowerCase().includes(F.q.toLowerCase()));
+  return `<h1>Topic pool</h1><p class="sub">${rows.length} of ${all.length} topics without a date, ready to pick from. Topics with a date are in the posting tracker.</p><div class="filters"><input id="q" type="search" placeholder="Search topics" aria-label="Search topics" value="${esc(F.q)}"><select id="pl" aria-label="Playlist"><option value="">All playlists</option>${pls.map(p=>`<option${p===F.pl?' selected':''}>${esc(p)}</option>`).join('')}</select></div>
+  ${rows.length?`<div class="scroll"><table><thead><tr><th>Topic</th><th>Playlist</th><th>YouTube demand</th></tr></thead><tbody>${rows.map(t=>`<tr><td>${esc(t.title)}<small>${esc(t.what)}${t.note?(t.what?'. ':'')+esc(t.note):''}</small></td><td>${esc(t.playlist)}</td><td class="c">${esc(t.demand||'Not measured')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No matching topics.</p>'}`;
 }
 // ── Promote, Google indexing, Ads ──
 const today=()=>new Date(Date.now()+198e5).toISOString().slice(0,10);
@@ -335,7 +390,8 @@ function start(d){
   $('#when').innerHTML=`Updated ${new Date(D.built).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})} · ${link(`https://github.com/${D.repo}/actions/workflows/admin.yml`,'Refresh on GitHub')}`;
   const h=location.hash.slice(1); if(VIEW[h]) tab=h; draw();
 }
-document.addEventListener('click',async e=>{const cm=e.target.closest('[data-cm]');if(cm){comment(cm.dataset.cm,cm.dataset.id);return}const ch=e.target.closest('[data-ch]');if(ch){change(ch.dataset.ch,ch.dataset.key);return}const k=e.target.closest('[data-mk]');if(k){keep(k.dataset.mk,k.dataset.key,k.dataset.v);return}const w=e.target.closest('[data-ads]');if(w){saveAds(w.dataset.ads);return}
+document.addEventListener('toggle',e=>{const p=e.target.dataset?.pl;if(p&&!F.q)e.target.open?OPEN.add(p):OPEN.delete(p)},true);
+document.addEventListener('click',async e=>{const sb=e.target.closest('[data-sub]');if(sb){SUB=sb.dataset.sub;F={q:'',stage:'',pl:''};draw();return}const cm=e.target.closest('[data-cm]');if(cm){comment(cm.dataset.cm,cm.dataset.id);return}const ch=e.target.closest('[data-ch]');if(ch){change(ch.dataset.ch,ch.dataset.key);return}const k=e.target.closest('[data-mk]');if(k){keep(k.dataset.mk,k.dataset.key,k.dataset.v);return}const w=e.target.closest('[data-ads]');if(w){saveAds(w.dataset.ads);return}
   const cp=e.target.closest('[data-copy]');if(cp){try{await navigator.clipboard.writeText(cp.dataset.copy);say('Copied: '+cp.dataset.copy)}catch(x){say('Copy this address: '+cp.dataset.copy)}window.open(cp.dataset.open,'_blank','noopener');return}
   const a=e.target.closest('[data-do]');if(a){decide(a.dataset.id,a.dataset.do);return}const b=e.target.closest('[data-go]');if(b){tab=b.dataset.go;F={q:'',stage:'',pl:''};try{history.replaceState(null,'','#'+tab)}catch(e){}draw();scrollTo(0,0)}});
 document.addEventListener('input',e=>{const i=e.target;if(i.dataset.ct){CT[i.dataset.ct]=i.value;return}if(i.id==='pmail'||i.id==='pwho'){PR[i.id==='pmail'?'mail':'who']=i.value;draw();$('#'+i.id).focus();return}if(['q','stage','pl'].includes(i.id)){F[i.id]=i.value;const p=i.selectionStart;draw();const n=$('#'+i.id);n.focus();if(i.id==='q')n.setSelectionRange(p,p)}});
