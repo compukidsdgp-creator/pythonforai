@@ -373,6 +373,36 @@ def growth(root=ROOT):
             "ads": ads}
 
 
+# ── SEO and comments ─────────────────────────────────────────────────────────
+def _tool(folder, name):
+    sys.path.insert(0, str(ROOT / "tools" / folder))
+    return __import__(name)
+
+
+def seo(yt, plan, ledger, topics):
+    s = _tool("seo", "seo")
+    out = {"status": "ok", "score": s.score(plan), "words": [], "videos": [], "notes": [], "min": s.MIN_SHOWN}
+    got = guard(s.live, yt, plan, topics, call) if yt["status"] == "ok" else off("YouTube is not connected here.")
+    out.update({k: v for k, v in got.items() if k in ("words", "videos", "notes")})
+    if got["status"] != "ok":
+        out["notes"] = [got["note"]]
+    out["changes"] = s.changes(plan, ledger, got.get("channel"))
+    return out
+
+
+def comments(plan, ledger, prev):
+    """Open comments with reply drafts. Nothing is sent from here."""
+    c = _tool("comments", "comments")
+    from yt_token import access_token
+    tok = access_token()
+    get = lambda path, **p: call("https://www.googleapis.com/youtube/v3/" + path, tok, **p)
+    state = c.rd(ROOT, c.STATE, {})
+    items = c.collect(get, get("channels", part="id", mine="true")["items"][0]["id"], c.videos(plan, ledger), state, prev)
+    if os.environ.get("GITHUB_ACTIONS"):
+        c.draft(items)
+    return {"status": "ok", "note": "", "items": items, "first": c.firsts(plan, ledger, state), "answered": sum(v["s"] == "replied" for v in state.get("done", {}).values())}
+
+
 # ── Put together ─────────────────────────────────────────────────────────────
 def drive_links():
     """{video id: private Drive link}. An empty answer only hides the View buttons."""
@@ -420,6 +450,22 @@ def attention(d, plan):
         add("you", "Posting is paused. Nothing goes out until you resume it", "tracker")
     if d.get("drive_note"):
         add("amber", d["drive_note"], "tracker")
+    for c in d["seo"]["changes"]:
+        add("you", f"{c['what']} waits for your approval", "seo")
+    for v in d["seo"]["videos"]:
+        if v["why"]:
+            add("amber", f"“{v['title']}”: {v['why'][0]}", "seo")
+    for v in d["seo"]["score"]:
+        if v["score"] < 80:
+            add("amber", f"SEO score of “{v['title']}” is {v['score']}", "seo")
+    c = d["comments"]
+    if c["status"] == "error":
+        add("amber", f"Comments: {c['note']}", "comments")
+    n = sum(not x["spam"] for x in c["items"])
+    if n:
+        add("you", f"{n} comment(s) wait for your reply", "comments")
+    for f in c.get("first", []):
+        add("you", f"{'Pin' if f['posted'] else 'Post'} the first comment of “{f['title']}”", "comments")
     if not plan.get("launch_date"):
         add("you", "Launch date is not decided, so posting dates are empty", "tracker")
     for w in plan.get("waiting_on", []):
@@ -443,6 +489,8 @@ def build(previous=None):
          "health": guard(health),
          "topics": json.loads((ROOT / "plan/project_pool_additions.json").read_text(encoding="utf-8"))["new_topics"]}
     d.update(growth())
+    d["seo"] = seo(yt, plan, ledger, d["topics"])
+    d["comments"] = guard(comments, plan, ledger, ((previous or {}).get("comments") or {}).get("items", []))
     links, d["drive_note"] = drive_links()
     for v in d["tracker"]["longs"]:
         v["video"] = links.get(v["id"])
@@ -500,11 +548,16 @@ def main():
     new = [x["text"] for x in d["attention"] if x["level"] == "red" and x["text"] not in old]
     if new:
         telegram("Python for AI admin: needs attention\n" + "\n".join("✗ " + t for t in new))
+    known = {c["id"] for c in ((prev or {}).get("comments") or {}).get("items", [])}
+    fresh = [c for c in d["comments"]["items"] if c["id"] not in known and not c.get("spam")]
+    if fresh:
+        telegram(f"Python for AI: {len(fresh)} new YouTube comment(s). Drafts are ready to check and send: https://%s.github.io/%s/admin/#comments" % tuple(REPO.split("/")))
     if a.send_password and pw:
         ok = telegram("Python for AI admin\nhttps://%s.github.io/%s/admin/\nPassword: %s\n\nKeep this message private." % (*REPO.split("/"), pw))
         print("Password sent to Telegram." if ok else "Password could not be sent.")
     print("Drive:", d["drive_note"] or f"{sum(bool(v['video']) for v in d['tracker']['longs'])} video link(s)", "| approve key:", "set" if d["approve_key"] else "not set")
     print("Built:", {k: v["status"] for k, v in d["analytics"].items()}, "health:", d["health"]["status"])
+    print("SEO:", {k: len(d["seo"][k]) for k in ("score", "words", "videos", "changes")}, d["seo"]["notes"], "| comments:", d["comments"]["status"], len(d["comments"]["items"]))
 
 
 if __name__ == "__main__":

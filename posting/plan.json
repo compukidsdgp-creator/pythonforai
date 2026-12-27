@@ -18,7 +18,7 @@
     {"id": "pfa_weather_alert", "title": "Weather app with a Telegram rain alert", "playlist": "8 Streamlit apps", "finished": "2026-12-26"},
     {"id": "pfa_excel_auto", "title": "Excel report that updates itself every morning", "playlist": "6 Excel automation", "build_week": "2027-01-04"},
     {"id": "pfa_python_daily", "title": "Run Python every day for free (GitHub Actions)", "playlist": "7 GitHub automations", "build_week": "2027-01-04"},
-    {"id": "pfa_chat_pdf", "title": "Chat with your PDF, free", "playlist": "10 Generative AI", "build_week": "2027-01-11", "must_include": "Show the page number behind each answer (owner's ideas file, 26 Dec 2026)"},
+    {"id": "pfa_chat_pdf", "title": "Chat with your PDF, free", "playlist": "10 Generative AI projects", "build_week": "2027-01-11", "must_include": "Show the page number behind each answer (owner's ideas file, 26 Dec 2026)"},
     {"id": "pfa_xlookup", "title": "XLOOKUP vs VLOOKUP vs INDEX-MATCH", "playlist": "1 Advanced Excel", "build_week": "2027-01-11"},
     {"id": "pfa_excel_merge", "title": "50 Excel files into one summary", "playlist": "6 Excel automation", "build_week": "2027-01-18"},
     {"id": "pfa_claude_cronjob", "title": "Automate GitHub with Claude and cron-job.org", "playlist": "18 Gen AI automation with Claude", "build_week": "2027-01-18"},

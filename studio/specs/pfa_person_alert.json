@@ -244,7 +244,7 @@
   "keyword": "person detection alert telegram python",
   "title": "Person Detection Alert on Telegram | Python YOLO Project (Hindi)",
   "lead": [
-   "Build a free person-detection alarm: an old Android phone streams video, YOLO finds people, and your Telegram bot sends you the photo.",
+   "Build a free person detection alert in Python: an old Android phone streams video, YOLO finds people, and your Telegram bot sends you the photo.",
    "Step by step in Hindi: Telegram bot and chat ID, IP Webcam stream, YOLO26 nano with OpenCV, sendPhoto API, a cooldown to stop alert spam, a Streamlit dashboard, then GitHub with Secrets and an Action that tests every push."
   ],
   "tags": [
@@ -260,6 +260,13 @@
    "telegram bot python hindi",
    "github actions secrets",
    "github actions python"
-  ]
+  ],
+  "hi": {
+   "title": "पुराने फ़ोन से Person Detection Alert | Python + YOLO + Telegram",
+   "lead": [
+    "पुराने एंड्रॉयड फ़ोन को कैमरा बनाइए। YOLO इंसान को पहचानेगा, और फ़ोटो आपके टेलीग्राम पर आ जाएगी। पूरा प्रोजेक्ट फ़्री टूल्स से।",
+    "स्टेप-बाय-स्टेप: टेलीग्राम बॉट, IP Webcam, OpenCV के साथ YOLO26, फ़ोटो भेजना, बार-बार अलर्ट रोकने का कूलडाउन, Streamlit डैशबोर्ड और GitHub।"
+   ]
+  }
  }
 }

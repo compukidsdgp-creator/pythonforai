@@ -1,0 +1,74 @@
+{
+ "description": "Python and AI projects in Hindi, built step by step with complete free code.\n\nEvery video builds one useful thing: a Telegram alert, an Excel dashboard, a YOLO camera project, a Streamlit app, an AI agent or a GitHub automation. You see the finished result first, then every step, the common mistakes and how to fix them.\n\nNew videos every Tuesday and Friday.\n\nFree code and written guides: https://pythonforai.in\n\nThe voice in our videos is AI-generated.",
+ "keywords": [
+  "python projects",
+  "python project hindi",
+  "python for ai",
+  "python hindi",
+  "ai projects hindi",
+  "yolo project hindi",
+  "opencv python",
+  "telegram bot python",
+  "streamlit project",
+  "github actions python",
+  "excel dashboard hindi",
+  "advanced excel hindi",
+  "excel automation python",
+  "generative ai hindi",
+  "ai agents python"
+ ],
+ "playlists": {
+  "1": {
+   "title": "Excel Projects in Hindi: Dashboards, Formulas, Power Query",
+   "description": "Advanced Excel projects in Hindi, built step by step: dashboards, XLOOKUP, SUMIFS, charts, Power Query and AI in Excel. Practice files are free."
+  },
+  "2": {
+   "title": "SQL Projects in Hindi: Data Analysis",
+   "description": "Learn SQL in Hindi by analysing real-size data with free tools."
+  },
+  "5": {
+   "title": "Python Automation Projects in Hindi",
+   "description": "Python automation in Hindi: sort files, send emails and finish daily work with short scripts. Complete code is free."
+  },
+  "6": {
+   "title": "Excel Automation with Python in Hindi",
+   "description": "Make Excel reports build themselves with Python: merge files, format sheets and update reports. Step by step in Hindi, with free code."
+  },
+  "7": {
+   "title": "GitHub Actions Projects in Hindi",
+   "description": "Run Python every day for free with GitHub Actions, even when your laptop is off. Step by step in Hindi."
+  },
+  "8": {
+   "title": "Streamlit Projects in Hindi",
+   "description": "Build and deploy Python web apps with Streamlit: dashboards, alerts and chatbots. Step by step in Hindi, with free code."
+  },
+  "10": {
+   "title": "Generative AI Projects in Hindi",
+   "description": "Generative AI projects with Python in Hindi: chat with a PDF, review a resume and more. Complete code is free."
+  },
+  "12": {
+   "title": "YOLO and OpenCV Projects in Hindi",
+   "description": "Computer vision projects with Python, YOLO and OpenCV, using a webcam or an old phone. Step by step in Hindi, with free code."
+  },
+  "13": {
+   "title": "AI Agents in Hindi: Python Projects",
+   "description": "Build AI agents with Python: MCP, research agents and agent teams. Explained step by step in Hindi."
+  },
+  "18": {
+   "title": "Claude Automation Projects in Hindi",
+   "description": "Automate real work with Claude, GitHub and Python. Some projects need a paid plan, and each video says so at the start."
+  },
+  "19": {
+   "title": "AI Website Projects in Hindi",
+   "description": "Build, check and update websites with AI help. Some projects need a paid plan, and each video says so at the start."
+  },
+  "20": {
+   "title": "AI Coding Tools in Hindi: Free Plans Compared",
+   "description": "Codex, GitHub Copilot, Antigravity and other AI coding tools, tested on the same Python project. In Hindi."
+  },
+  "21": {
+   "title": "Offline AI Projects in Hindi: Run AI on Your Laptop",
+   "description": "Run AI models on your own laptop, free and without internet. Step by step in Hindi."
+  }
+ }
+}

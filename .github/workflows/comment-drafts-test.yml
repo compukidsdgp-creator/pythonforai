@@ -1,0 +1,11 @@
+name: "YouTube: test the reply drafts"
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/comments/comments.py sample

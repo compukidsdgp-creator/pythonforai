@@ -75,6 +75,8 @@ td.c{white-space:nowrap}
 .act button:disabled{opacity:.6;cursor:default}
 .list .act{margin-left:auto}
 #say{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--yellow);border-radius:10px;padding:12px 18px;max-width:min(520px,92vw);z-index:9}
+.talk{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 16px;margin-bottom:12px}.talk blockquote{margin:6px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.talk textarea,.old{width:100%;font:inherit;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 0 10px;resize:vertical}.old{white-space:pre-wrap;overflow-wrap:anywhere}
 .empty{color:var(--soft);padding:14px 16px;margin:0}
 @media(max-width:600px){.when{margin-left:0;width:100%}h1{font-size:21px}.list li{flex-wrap:wrap}}
 </style>
@@ -103,7 +105,7 @@ const link=(u,t)=>/^https:\/\//.test(u||'')?`<a href="${esc(u)}" target="_blank"
 const num=v=>v==null?'–':Number(v).toLocaleString('en-IN');
 const day=s=>s?new Date(s.slice(0,10)+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'';
 const NAMES={youtube:'YouTube',instagram:'Instagram',facebook:'Facebook',pinterest:'Pinterest',blog:'Blog'};
-const TABS={overview:'Overview',tracker:'Posting tracker',analytics:'Analytics',promote:'Promote',indexing:'Google indexing',ads:'Ads',health:'Repo health',topics:'Topic pool'};
+const TABS={overview:'Overview',tracker:'Posting tracker',analytics:'Analytics',seo:'SEO',comments:'Comments',promote:'Promote',indexing:'Google indexing',ads:'Ads',health:'Repo health',topics:'Topic pool'};
 let D,tab='overview',F={q:'',stage:'',pl:''};
 
 async function unlock(pw){
@@ -280,7 +282,42 @@ async function saveAds(on){
   if(await dispatch('site-ads.yml',{on,client:c||D.ads.client,unit:u})){adsSent='Sent. The website updates in a few minutes, and Telegram confirms it.'}else adsSent='';
   draw();
 }
-const VIEW={overview,tracker,analytics,promote,indexing,ads,health,topics};
+// ── SEO and comments ──
+const CT={};
+const done=k=>kept[k]&&kept[k].at>=D.built;
+async function send(file,inputs,k){
+  if(done(k)) return; kept[k]={s:'sent',d:today(),at:new Date(Date.now()+198e5).toISOString().slice(0,16)+'+05:30'};draw();
+  if(!await dispatch(file,inputs)){delete kept[k];draw();return}
+  try{localStorage.setItem('pfa-saved',JSON.stringify(kept))}catch(e){}
+}
+function change(kind,key){send('channel-change.yml',{kind,key},'ch|'+kind+'/'+key)}
+function comment(action,id){
+  const C=D.comments,c=(action==='first'||action==='pinned'?C.first:C.items).find(x=>x.id===id),t=(CT[id]??(action==='first'?c.text:c.draft)??'').trim();
+  if((action==='reply'||action==='first')&&!t){say('Write a reply first.');return}
+  send('comment-reply.yml',{action,id,text:action==='reply'||action==='first'?t:''},'cm|'+action+'/'+id);
+}
+function seo(){
+  const S=D.seo,c=n=>n>=90?'green':n>=70?'amber':'red',Y=S.words.filter(w=>w.where==='YouTube'),G=S.words.filter(w=>w.where==='Google'),bad=S.videos.filter(v=>v.why.length);
+  const tbl=(l,g)=>l.length?`<div class="scroll"><table><thead><tr><th>People typed</th><th class="n">${g?'Times shown':'Views'}</th>${g?'<th class="n">Clicks</th><th class="n">Place</th>':''}<th>Idea</th></tr></thead><tbody>${l.map(w=>`<tr><td>${esc(w.words)}</td><td class="n">${num(w.n)}</td>${g?`<td class="n">${num(w.clicks)}</td><td class="n">${w.place}</td>`:''}<td class="c">${w.new?'<span class="tag you">No video on this yet</span>':'<span class="wait">Covered</span>'}</td></tr>`).join('')}</tbody></table></div>`:`<p class="empty">${g?'Google has no search words for the website yet.':'Appears after launch, when people find the videos by searching.'}</p>`;
+  let h=`<h1>SEO</h1><p class="sub">Helps people find the videos. Public texts change only when you press Approve.</p>`+stats([['Average SEO score',S.score.length?Math.round(S.score.reduce((a,v)=>a+v.score,0)/S.score.length):'–'],['Videos checked',S.score.length],['Waiting for you',S.changes.length],['Weak videos',S.videos.length?bad.length:'–']]);
+  h+=`<h2>Waiting for your approval</h2>${S.changes.length?S.changes.map(x=>`<div class="talk"><b>${esc(x.what)}</b>${x.why?`<p style="margin:4px 0">${esc(x.why)}</p>`:''}${x.old?`<p class="wait" style="margin:10px 0 4px">Now</p><div class="old">${esc(x.old)}</div>`:''}<p class="wait" style="margin:10px 0 4px">New</p><div class="old">${esc(x.new)}</div><span class="act">${done('ch|'+x.kind+'/'+x.key)?'<span class="green" style="font-weight:700">✓ Approved. Telegram confirms it in about a minute.</span>':`<button data-ch="${x.kind}" data-key="${esc(x.key)}">Approve</button>`}</span></div>`).join(''):'<p class="empty">Nothing is waiting.</p>'}`;
+  h+=`<h2>SEO score before posting</h2><div class="scroll"><table><thead><tr><th>Video</th><th class="n">Score</th><th>To fix</th></tr></thead><tbody>${S.score.map(v=>`<tr><td>${esc(v.title)}<small>${esc(v.hi)}</small><small>Search words: ${esc(v.keyword)}</small></td><td class="n"><b class="${c(v.score)}">${v.score}</b></td><td>${v.fix.length?v.fix.map(([a,b])=>`${esc(a)}<small>${esc(b)}</small>`).join(''):'<span class="green">✓ All 10 checks passed</span>'}</td></tr>`).join('')}</tbody></table></div><p class="sub" style="margin-top:8px">Checks the title, first lines, chapters, tags, thumbnail, links, Hindi texts and reels. A high score doesn’t promise a high place on YouTube.</p>`;
+  h+=`<h2>Videos that need work</h2>${S.videos.length?bad.length?`<ul class="list">${bad.map(v=>`<li><span class="tag amber">Check</span><span>${link(v.url,v.title)}${v.why.map(w=>`<br><span class="wait">${esc(w)}</span>`).join('')}</span></li>`).join('')}</ul>`:`<p class="empty">No weak videos. A video is judged after it has been shown ${num(S.min)} times.</p>`:'<p class="empty">Appears after launch.</p>'}`;
+  h+=`<h2>What people search on YouTube</h2>${tbl(Y)}<h2>What people search on Google</h2>${tbl(G,1)}`;
+  if(S.notes.length) h+=`<p class="empty">${S.notes.map(esc).join('<br>')}</p>`;
+  return h;
+}
+function comments(){
+  const C=D.comments,open=C.items.filter(c=>!done('cm|reply/'+c.id)&&!done('cm|skip/'+c.id)),good=open.filter(c=>!c.spam),spam=open.filter(c=>c.spam);
+  const card=c=>`<div class="talk"><div><b>${esc(c.who)}</b> <span class="wait">${day(c.at)}, on ${esc(c.video)}${c.pinned?', under your comment':''}</span> ${c.ask?'<span class="tag you">Read carefully</span>':''}${c.spam?'<span class="tag amber">May be spam</span>':''}</div><blockquote>${esc(c.text)}</blockquote><textarea rows="3" data-ct="${esc(c.id)}" aria-label="Reply to ${esc(c.who)}" placeholder="Write a reply">${esc(CT[c.id]??c.draft)}</textarea><span class="act"><button data-cm="reply" data-id="${esc(c.id)}">Send reply</button><button class="quiet" data-cm="skip" data-id="${esc(c.id)}">Skip</button>${link(c.url,'Open on YouTube')}</span></div>`;
+  let h=`<h1>Comments</h1><p class="sub">New YouTube comments with a draft reply. Change it if you like, then press Send reply. Nothing is sent without you.</p>`+stats([['Waiting',good.length],['Answered here',C.answered||0],['May be spam',spam.length]]);
+  if(C.status!=='ok') h+=`<p class="empty">${esc(C.note)}</p>`;
+  if((C.first||[]).length) h+=`<h2>First comment to pin</h2>${C.first.map(f=>done('cm|pinned/'+f.id)?'':`<div class="talk"><b>${esc(f.title)}</b>${f.posted?`<p style="margin:6px 0 10px">Posted. Open it on YouTube, press the three dots beside the comment, then Pin.</p><span class="act">${link(f.url,'Open the comment')}<button data-cm="pinned" data-id="${esc(f.id)}">I pinned it</button></span>`:`<textarea rows="5" style="margin-top:8px" data-ct="${esc(f.id)}" aria-label="First comment">${esc(CT[f.id]??f.text)}</textarea><span class="act">${done('cm|first/'+f.id)?'<span class="green" style="font-weight:700">✓ Sent. Telegram brings the link to pin it.</span>':`<button data-cm="first" data-id="${esc(f.id)}">Post this comment</button>`}</span>`}</div>`).join('')}`;
+  h+=`<h2>To answer</h2>${good.length?good.map(card).join(''):'<p class="empty">No comments are waiting.</p>'}`;
+  if(spam.length) h+=`<details><summary>May be spam (${spam.length})</summary><div style="margin-top:12px">${spam.map(card).join('')}</div></details>`;
+  return h;
+}
+const VIEW={overview,tracker,analytics,seo,comments,promote,indexing,ads,health,topics};
 function draw(){
   $('#nav').innerHTML=Object.entries(TABS).map(([k,t])=>`<button role="tab" aria-selected="${k===tab}" data-go="${k}">${t}</button>`).join('');
   $('#main').innerHTML=VIEW[tab]();
@@ -290,10 +327,10 @@ function start(d){
   $('#when').innerHTML=`Updated ${new Date(D.built).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})} · ${link(`https://github.com/${D.repo}/actions/workflows/admin.yml`,'Refresh on GitHub')}`;
   const h=location.hash.slice(1); if(VIEW[h]) tab=h; draw();
 }
-document.addEventListener('click',async e=>{const k=e.target.closest('[data-mk]');if(k){keep(k.dataset.mk,k.dataset.key,k.dataset.v);return}const w=e.target.closest('[data-ads]');if(w){saveAds(w.dataset.ads);return}
+document.addEventListener('click',async e=>{const cm=e.target.closest('[data-cm]');if(cm){comment(cm.dataset.cm,cm.dataset.id);return}const ch=e.target.closest('[data-ch]');if(ch){change(ch.dataset.ch,ch.dataset.key);return}const k=e.target.closest('[data-mk]');if(k){keep(k.dataset.mk,k.dataset.key,k.dataset.v);return}const w=e.target.closest('[data-ads]');if(w){saveAds(w.dataset.ads);return}
   const cp=e.target.closest('[data-copy]');if(cp){try{await navigator.clipboard.writeText(cp.dataset.copy);say('Copied: '+cp.dataset.copy)}catch(x){say('Copy this address: '+cp.dataset.copy)}window.open(cp.dataset.open,'_blank','noopener');return}
   const a=e.target.closest('[data-do]');if(a){decide(a.dataset.id,a.dataset.do);return}const b=e.target.closest('[data-go]');if(b){tab=b.dataset.go;F={q:'',stage:'',pl:''};try{history.replaceState(null,'','#'+tab)}catch(e){}draw();scrollTo(0,0)}});
-document.addEventListener('input',e=>{const i=e.target;if(i.id==='pmail'||i.id==='pwho'){PR[i.id==='pmail'?'mail':'who']=i.value;draw();$('#'+i.id).focus();return}if(['q','stage','pl'].includes(i.id)){F[i.id]=i.value;const p=i.selectionStart;draw();const n=$('#'+i.id);n.focus();if(i.id==='q')n.setSelectionRange(p,p)}});
+document.addEventListener('input',e=>{const i=e.target;if(i.dataset.ct){CT[i.dataset.ct]=i.value;return}if(i.id==='pmail'||i.id==='pwho'){PR[i.id==='pmail'?'mail':'who']=i.value;draw();$('#'+i.id).focus();return}if(['q','stage','pl'].includes(i.id)){F[i.id]=i.value;const p=i.selectionStart;draw();const n=$('#'+i.id);n.focus();if(i.id==='q')n.setSelectionRange(p,p)}});
 document.addEventListener('pointerover',e=>{const r=e.target.closest?.('[data-tip]');document.querySelectorAll('.tip').forEach(t=>t.hidden=true);if(r){const c=r.closest('.chart'),t=c.querySelector('.tip'),s=c.querySelector('svg');t.textContent=r.dataset.tip;t.style.left=Math.min(90,Math.max(12,r.dataset.x))+'%';t.style.top=s.offsetTop+s.getBoundingClientRect().height*r.dataset.y/100+'px';t.hidden=false}});
 $('#login form').addEventListener('submit',async e=>{e.preventDefault();$('#err').textContent='';const b=$('#login button');b.disabled=true;try{start(await unlock($('#pw').value.trim()))}catch(x){$('#err').textContent=x.message==='nodata'?'The admin data has not been built yet.':x.name==='OperationError'?'That password is not right. Try again.':'Could not load the admin data. Check your connection and try again.'}b.disabled=false});
 window.PREVIEW?start(window.PREVIEW):$('#login').hidden=false;

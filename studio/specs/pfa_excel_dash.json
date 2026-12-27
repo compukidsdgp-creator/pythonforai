@@ -250,6 +250,13 @@
    "openpyxl",
    "python excel automation",
    "excel tutorial hindi"
-  ]
+  ],
+  "hi": {
+   "title": "Excel Sales Dashboard शुरू से बनाइए | SUMIFS, XLOOKUP, Charts",
+   "lead": [
+    "144 पंक्तियों के कच्चे डेटा से लाइव एक्सेल सेल्स डैशबोर्ड बनाइए, सिर्फ़ फ़ॉर्मूलों से। फिर वही वर्कबुक Python से अपने आप बनवाइए।",
+    "स्टेप-बाय-स्टेप: एक्सेल टेबल, SUMIFS, XLOOKUP और MAX वाले KPI कार्ड, कॉलम और लाइन चार्ट, और SUMIFS की आम ग़लती का इलाज।"
+   ]
+  }
  }
 }

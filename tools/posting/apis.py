@@ -41,8 +41,9 @@ class YouTube:
     def upload(self, file, t, publish_at):
         body = {"snippet": {"title": t["title"], "description": t["description"], "tags": t["tags"], "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": "hi"},
                 "status": {"privacyStatus": "private", "publishAt": publish_at, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
+        if t.get("hi"): body["localizations"] = {"hi": t["hi"]}
         data = Path(file).read_bytes()
-        _, h = http("POST", YTU + "videos?uploadType=resumable&part=snippet,status", {**self.h, "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(len(data))}, json.dumps(body).encode(), want_headers=True)
+        _, h = http("POST", YTU + "videos?uploadType=resumable&part=" + ",".join(body), {**self.h, "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(len(data))}, json.dumps(body).encode(), want_headers=True)
         return http("PUT", h["Location"], {**self.h, "Content-Type": "video/mp4"}, data)["id"]
 
     def thumbnail(self, vid, jpg): http("POST", YTU + "thumbnails/set?videoId=" + vid, {**self.h, "Content-Type": "image/jpeg"}, Path(jpg).read_bytes())
@@ -71,9 +72,9 @@ class YouTube:
             self.uploads = [{"id": v["id"], "title": v["snippet"]["title"], "privacy": v["status"]["privacyStatus"], "day": v["snippet"]["publishedAt"]} for v in (self.get("videos", part="snippet,status", id=",".join(ids))["items"] if ids else [])]
         return self.uploads
 
-    def to_playlist(self, vid, name):
+    def to_playlist(self, vid, pl):
         have = {p["snippet"]["title"]: p["id"] for p in self.get("playlists", part="snippet", mine="true", maxResults=50).get("items", [])}
-        pid = have.get(name) or self.send("POST", "playlists", {"snippet": {"title": name, "description": "Free projects with complete code, by Python for AI.", "defaultLanguage": "en"}, "status": {"privacyStatus": "public"}}, part="snippet,status")["id"]
+        pid = have.get(pl["title"]) or self.send("POST", "playlists", {"snippet": {**pl, "defaultLanguage": "en"}, "status": {"privacyStatus": "public"}}, part="snippet,status")["id"]
         self.send("POST", "playlistItems", {"snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": vid}}}, part="snippet")
 
 

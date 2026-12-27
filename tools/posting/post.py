@@ -176,7 +176,7 @@ class Poster:
             elif st["privacyStatus"] == "public":
                 self.store.put(entry(x, "posted", url=p["url"])); self.changed = True; self.live.append(f"YouTube: {label(x)} is public. {p['url']}")
                 if p["kind"] == "long":
-                    try: self.yt().to_playlist(vid, texts.playlist_name(x["item"]["playlist"]))
+                    try: self.yt().to_playlist(vid, texts.playlist(x["item"]["playlist"]))
                     except ApiError as e: self.say(f"{label(x)}: could not be added to its playlist ({e}).")
             elif ledger.get("paused") and not p.get("held"): self.yt().schedule(vid, None); self.store.put({**p, "held": True}); self.changed = True
             elif p.get("held") and not ledger.get("paused"):

@@ -1,0 +1,41 @@
+name: "YouTube: approved text change"
+run-name: "Change: ${{ inputs.kind }}"
+on:
+  workflow_dispatch:
+    inputs:
+      kind: {description: "What to change", type: choice, options: [channel, next, title], required: true}
+      key: {description: "Which one", required: true}
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: youtube-texts
+  cancel-in-progress: false
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - name: "Change it on YouTube"
+        env:
+          KIND: ${{ inputs.kind }}
+          KEY: ${{ inputs.key }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 tools/seo/seo.py apply "$KIND" "$KEY"
+      - name: Save
+        if: always()
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add seo
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Admin: YouTube text change"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin main && git push -q origin HEAD:main && ok=1 && break; sleep $((i * 2)); done
+          [ -n "$ok" ] || { echo "::error::Could not save"; exit 1; }
+          gh workflow run admin.yml --ref main

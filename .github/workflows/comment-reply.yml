@@ -1,0 +1,49 @@
+name: "YouTube: comment"
+run-name: "Comment: ${{ inputs.action }}"
+on:
+  workflow_dispatch:
+    inputs:
+      action: {description: "What to do", type: choice, options: [reply, skip, first, pinned], required: true}
+      id: {description: "Comment id, or video id for the first comment", required: true}
+      text: {description: "The text to post", default: ""}
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: youtube-comment-${{ inputs.id }}
+  cancel-in-progress: false
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - name: "Post or save"
+        env:
+          ACTION: ${{ inputs.action }}
+          ID: ${{ inputs.id }}
+          REPLY_TEXT: ${{ inputs.text }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 tools/comments/comments.py act "$ACTION" "$ID"
+      - name: Save
+        if: always()
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mine=$(mktemp); cp seo/comments.json "$mine" 2>/dev/null || exit 0
+          for i in 1 2 3 4 5 6 7 8; do          # another click may save at the same moment: join both
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 tools/comments/comments.py join "$mine"
+            git add seo/comments.json
+            git diff --cached --quiet && { ok=1; break; }
+            git commit -q -m "Admin: comment"
+            git push -q origin HEAD:main && ok=1 && break
+            sleep $((RANDOM % 4 + i))
+          done
+          [ -n "$ok" ] || { echo "::error::Could not save"; exit 1; }
+          gh workflow run admin.yml --ref main

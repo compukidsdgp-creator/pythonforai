@@ -32,7 +32,9 @@ def chapters(scenes, labels, total):
     return out if len(out) >= 3 else []
 
 
-def playlist_name(p): return re.sub(r"^\d+\s+", "", p).split(" (")[0]
+def playlist(p, root=ROOT):
+    """{title, description} of a plan playlist such as "1 Advanced Excel"."""
+    return json.loads((root / "posting/channel.json").read_text(encoding="utf-8"))["playlists"][p.split()[0]]
 
 
 def guide(vid, root=ROOT):
@@ -71,7 +73,17 @@ def long_youtube(item, spec, scenes, total, root=ROOT):
         size += len(t) + (2 if " " in t else 0) + 1
         if size > 480: break
         tags.append(t)
-    return {"title": check(seo["title"], 100, "The title"), "description": check(d, 4900, "The description"), "tags": tags}
+    out = {"title": check(seo["title"], 100, "The title"), "description": check(d, 4900, "The description"), "tags": tags}
+    if "hi" in seo:                                   # shown to people who use YouTube in Hindi
+        h = d.replace("\n\n".join(seo["lead"]), "\n\n".join(seo["hi"]["lead"])).replace("Free code: ", "फ़्री कोड: ").replace("Written guide, with code you can run in the page: ", "लिखित गाइड: ").replace("More projects: ", "और प्रोजेक्ट: ").replace("The voice in this video is AI-generated.", "इस वीडियो की आवाज़ AI से बनी है।")
+        out["hi"] = {"title": check(seo["hi"]["title"], 100, "The Hindi title"), "description": check(h, 4900, "The Hindi description")}
+    return out
+
+
+def first_comment(vid, root=ROOT):
+    """Our own first comment under a long video, for the owner to post and pin."""
+    slug, post = guide(vid, root)
+    return f"Free code: {CODE}{post['project']}\nStep-by-step guide: {SITE}/blog/{slug}.html\n\nKoi error aaye to yahan likhiye. Agla project kya banayein?"
 
 
 def long_facebook(item, spec, url, root=ROOT):

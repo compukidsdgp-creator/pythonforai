@@ -231,9 +231,9 @@
  ],
  "seo": {
   "keyword": "python weather alert telegram",
-  "title": "Rain Alert on Telegram | Python + GitHub Actions Project (Hindi)",
+  "title": "Python Weather Alert on Telegram | Free Rain Alert Project (Hindi)",
   "lead": [
-   "Build a free rain alert: every morning GitHub checks the forecast for your city, and your own Telegram bot tells you when to take an umbrella. Your laptop can stay off.",
+   "Build a free weather alert in Python: every morning GitHub checks the forecast for your city, and your own Telegram bot tells you when to take an umbrella. Your laptop can stay off.",
    "Step by step in Hindi: the Open-Meteo weather API (no key), finding rainy hours, the time zone mistake, a Streamlit dashboard, a Telegram bot, GitHub Secrets and a daily GitHub Actions schedule."
   ],
   "tags": [
@@ -249,6 +249,13 @@
    "cron github actions",
    "free weather api",
    "python api project"
-  ]
+  ],
+  "hi": {
+   "title": "बारिश से पहले Telegram पर मैसेज | Python Weather Alert Project",
+   "lead": [
+    "हर सुबह GitHub आपके शहर का मौसम देखेगा, और बारिश की संभावना हो तो टेलीग्राम बॉट बता देगा। लैपटॉप बंद रह सकता है।",
+    "स्टेप-बाय-स्टेप: Open-Meteo का फ़्री weather API, बारिश के घंटे निकालना, टाइम ज़ोन की ग़लती, Streamlit डैशबोर्ड, टेलीग्राम बॉट और GitHub Actions का रोज़ का शेड्यूल।"
+   ]
+  }
  }
 }

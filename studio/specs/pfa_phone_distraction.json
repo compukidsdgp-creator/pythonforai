@@ -248,7 +248,7 @@
   "keyword": "phone distraction detector python",
   "title": "Phone Distraction Detector | Python YOLO Project (Hindi)",
   "lead": [
-   "Build a free study helper: your laptop webcam and YOLO notice when you use your phone, and your own Telegram bot messages that same phone to put it down.",
+   "Build a free phone distraction detector in Python: your laptop webcam and YOLO notice when you use your phone, and your own Telegram bot messages that same phone to put it down.",
    "Step by step in Hindi: Telegram bot, phone detection with YOLO26 small, a timer that survives missed frames, a Streamlit focus dashboard, then GitHub with Secrets and automatic tests."
   ],
   "tags": [
@@ -264,6 +264,13 @@
    "study tracker python",
    "cell phone detection yolo",
    "github actions python"
-  ]
+  ],
+  "hi": {
+   "title": "पढ़ते समय फ़ोन उठाया? Python पकड़ लेगा | YOLO Project",
+   "lead": [
+    "लैपटॉप का वेबकैम और YOLO देखेंगे कि आपने फ़ोन उठाया या नहीं। दस सेकंड बाद उसी फ़ोन पर मैसेज आएगा: मुझे नीचे रखो!",
+    "स्टेप-बाय-स्टेप: टेलीग्राम बॉट, YOLO26 से फ़ोन की पहचान, छूटे फ़्रेम सँभालने वाला टाइमर, Streamlit डैशबोर्ड और GitHub।"
+   ]
+  }
  }
 }

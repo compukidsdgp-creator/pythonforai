@@ -10,7 +10,7 @@ on:
     - cron: "41 1,7,13,19 * * *"
   push:
     branches: [main]
-    paths: ["admin/**", "posting/**", "promote/**", "seo/**", "blog/posts/**", "website/sitemap.xml", "tools/admin/**", "tools/drive/**", ".github/workflows/admin.yml"]
+    paths: ["admin/**", "posting/**", "promote/**", "seo/**", "blog/posts/**", "website/sitemap.xml", "tools/admin/**", "tools/drive/**", "tools/seo/**", "tools/comments/**", ".github/workflows/admin.yml"]
 permissions:
   contents: write
   actions: read
@@ -23,15 +23,15 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: pip install --quiet cryptography pytest
+      - run: pip install --quiet cryptography pytest google-auth requests numpy scipy soundfile
       - name: Test the builder
-        run: python3 -m pytest -q tools/admin tools/drive
+        run: python3 -m pytest -q tools/admin tools/drive tools/seo tools/comments
       - name: Get the previous encrypted data
         run: |
           mkdir -p /tmp/data
