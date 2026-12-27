@@ -29,6 +29,7 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - run: which ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
       - run: pip install --quiet cryptography pytest google-auth requests numpy scipy soundfile
       - name: Test the builder
         run: python3 -m pytest -q tools/admin tools/drive tools/seo tools/comments

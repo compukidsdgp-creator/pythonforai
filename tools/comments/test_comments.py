@@ -21,11 +21,18 @@ def test_finds_open_comments_also_under_the_pinned_one():
     d = {x["id"]: x for x in r}; assert set(d) == {"aaaaaaaaaaaa", "cccccccccccc.2", "dddddddddddd.1", "eeeeeeeeeeee"} and d["aaaaaaaaaaaa"]["draft"] == "kept" and d["dddddddddddd.1"]["pinned"] and d["eeeeeeeeeeee"]["spam"] and r[0]["id"] == "eeeeeeeeeeee"
 
 
-def test_drafts_keep_only_our_link_and_survive_a_broken_model():
-    assert c.clean("See https://evil.example or https://pythonforai.in/a.html now", "https://pythonforai.in/a.html") == "See or https://pythonforai.in/a.html now" and c.clean("Come to Durgapur", "") == ""
-    x = [{"draft": "", "spam": False, "link": ""}, {"draft": "", "spam": True}]
+def test_an_answer_must_stand_in_the_guide():
+    f = c.facts("pfa_person_alert"); assert "Every tool is free." in f and "<" not in f
+    q = lambda e, k="question", r="Yes": c.settle({"kind": k, "evidence": e, "reply": r}, {"link": "https://pythonforai.in/a"}, f)
+    assert q("Every tool is free.")["draft"] == "Yes" and q("Every tool is free.")["from"] and q("It runs on a phone without a laptop.")["draft"] == "" and q("")["draft"] == "" and q("free")["draft"] == ""
+    assert q("", "other")["draft"] == "" and q("", "error", "Send the error")["draft"].endswith("/a") and not q("", "praise", "Thanks")["ask"]
+    assert c.clean("See https://evil.example or call 98765 43210 now") == "See or call now" and c.clean("Come to Durgapur") == ""
+
+
+def test_a_broken_model_changes_nothing():
+    x = [{"draft": "", "spam": False, "link": "", "text": "x"}, {"draft": "", "spam": True}]
     def boom(): raise OSError()
-    assert c.draft(x, start=boom) == 0 and c.draft(x, start=lambda: None, ask=lambda q: {"reply": "ok", "owner": True}) == 1 and x[0]["ask"] and not x[1]["draft"]
+    assert c.draft(x, start=boom) == 0 and "kind" not in x[0] and c.draft(x, start=lambda: None, ask=lambda q, s: {"reply": "ok", "kind": "praise", "evidence": ""}) == 1 and not x[1]["draft"]
 
 
 def test_reply_goes_once_and_to_the_right_thread(tmp_path):
