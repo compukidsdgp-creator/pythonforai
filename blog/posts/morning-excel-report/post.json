@@ -111,43 +111,43 @@
    "The result"
   ],
   [
-   22,
+   23,
    "What we will build"
   ],
   [
-   68,
+   71,
    "Install and try it"
   ],
   [
-   92,
+   95,
    "Read the Google Sheet"
   ],
   [
-   121,
+   127,
    "Day first or month first?"
   ],
   [
-   160,
+   168,
    "Yesterday's numbers"
   ],
   [
-   189,
+   199,
    "Build the Excel file"
   ],
   [
-   225,
+   235,
    "Send it on Telegram"
   ],
   [
-   311,
+   323,
    "Put it on GitHub"
   ],
   [
-   347,
+   359,
    "Run it every morning"
   ],
   [
-   386,
+   401,
    "Your challenge"
   ]
  ],
@@ -158,5 +158,5 @@
  "turn": "Send a weekly report every Monday, or start the message with a warning when yesterday's sales are below a limit you choose. Then share what you built.",
  "share": "An Excel report that makes itself, with Python: ",
  "needs": "Python 3, pandas, openpyxl, requests",
- "seconds": 419
+ "seconds": 436
 }
