@@ -1,0 +1,85 @@
+"""Builds the "Learn with ease" lessons.
+
+python3 learn/build_learn.py --preview DIR   -> every lesson as one private file
+Each lesson is learn/lessons/<slug>/lesson.json, with [English, Hindi] texts. Every program is really run and recorded
+here, and every assignment answer is checked, so a wrong lesson cannot be built."""
+import base64, html, json, re, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+for p in ("learn", "blog"): sys.path.insert(0, str(ROOT / p))
+import tracer
+from build_blog import LOGO, PYODIDE, SITE, highlight
+
+esc = html.escape
+two = lambda p: f'<span class="en">{esc(p[0], False)}</span><span class="hi" lang="hi">{esc(p[1], False)}</span>'
+js = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+code = lambda s: "".join(f'<span class="ln" data-n="{i}">{l or " "}</span>' for i, l in enumerate(highlight(s, "a.py"), 1))
+COLOURS = ["#ffd43b", "#6fd5e8", "#ffae7a", "#a9dd8d"]
+
+
+def ticks(s): return re.sub(r"(range\(.*?\)|print\(.*?\)|total = 0|count = 0|n % 2 == 0|if letter == (?:&quot;|\")s(?:&quot;|\"):|end=(?:\" \")|\bbreak\b)", r"<code>\1</code>", s)
+
+
+def check(L):
+    """Runs everything. Returns the lesson with recordings and expected answers."""
+    for p in L["programs"]:
+        p["trace"] = t = tracer.trace(p["code"])
+        if t["error"]: raise ValueError(f"program {p['id']}: {t['error']['text']}")
+        ran, told = {s["l"] for s in t["steps"]}, [l for l, _ in p["lines"]]
+        if set(told) != ran: raise ValueError(f"program {p['id']}: lines {sorted(ran ^ set(told))} are not explained")
+    ids = {p["id"] for p in L["programs"]}
+    for k in L["tasks"]:
+        if k["like"] not in ids: raise ValueError(f"task {k['id']} is like no program")
+        name = k["start"].split("=")[0].strip(); first = k["start"].split("\n")[0].split("=", 1)[1].strip()
+        k["cases"] = [{"set": c, "out": tracer.run(tracer.swap(k["solution"], c))[0]} for c in [{name: first}] + k["cases"]]
+        if not tracer.grade(k["solution"], k["cases"])["ok"]: raise ValueError(f"task {k['id']}: the answer is wrong")
+        if tracer.grade(k["start"], k["cases"])["ok"]: raise ValueError(f"task {k['id']}: passes without any work")
+        if tracer.grade(f"{k['start']}\nfor _ in [1]:\n    print({k['cases'][0]['out'].rstrip()!r})", k["cases"])["ok"]: raise ValueError(f"task {k['id']}: a fixed answer passes")
+    return L
+
+
+def page(L, asset, preview):
+    L = check(json.loads(json.dumps(L))); url = f"{SITE}/learn/{L['slug']}.html"; like = {p["id"]: (i, p) for i, p in enumerate(L["programs"], 1)}
+    src = esc(L["anatomy"]["code"], False)
+    spans = [("name", COLOURS[0], 1), ("names", COLOURS[1], 1), (":", COLOURS[2], 1), ("    print(name)", COLOURS[3], 1)]
+    src = f'for <mark style="--c:{COLOURS[0]}">name</mark> in <mark style="--c:{COLOURS[1]}">names</mark><mark style="--c:{COLOURS[2]}">:</mark>\n<mark style="--c:{COLOURS[3]}">    print(name)</mark>' if L["slug"] == "for-loops" else src
+    ana = f'<div class="ana"><pre>{src}</pre><dl>' + "".join(f'<div style="--c:{COLOURS[i % 4]}"><dt>{esc(a.strip())}</dt><dd>{two(b)}</dd></div>' for i, (a, b) in enumerate(L["anatomy"]["parts"])) + "</dl></div>"
+    rail = lambda X, pre, tab: "".join(f'<li role="presentation"><button role="tab" id="{pre}t-{x["id"]}" data-id="{x["id"]}" aria-controls="{pre}-{x["id"]}" aria-selected="{str(not i).lower()}" tabindex="{-1 if i else 0}"><b>{i + 1}</b><span>{two(x["title"])}</span></button></li>' for i, x in enumerate(X))
+    progs = "".join(f'<article id="p-{p["id"]}" role="tabpanel" aria-labelledby="pt-{p["id"]}"{" hidden" if i else ""}><h3>{two(p["title"])}</h3><p class="lead">{two(p["goal"])}</p><div class="plr"><pre class="pl pc">{code(p["code"])}</pre></div>'
+                    f'<div class="acts"><button class="btn ed">{two(["Change this code and run it", "यह code बदलकर चलाइए"])}</button></div><ol class="why">' + "".join(f'<li data-l="{l}"><b>{two([f"Line {l}", f"Line {l}"])}</b><span>{two(x)}</span></li>' for l, x in p["lines"]) + "</ol></article>" for i, p in enumerate(L["programs"]))
+    def task(i, k):
+        n, p = like[k["like"]]
+        return (f'<article id="a-{k["id"]}" role="tabpanel" aria-labelledby="at-{k["id"]}"{" hidden" if i else ""}><h3>{two(k["title"])}</h3><p>{two(k["text"])}</p><p class="need">{two([f"Similar to program {n}: {p["title"][0]}", f"Program {n} जैसा: {p["title"][1]}"])}</p>'
+                f'<div class="box"><textarea class="ts" spellcheck="false" autocapitalize="off" aria-label="{esc(k["title"][0])}: your code">{esc(k["start"])}</textarea><div class="side"><h4>{two(["Should print", "यह print होना चाहिए"])}</h4><pre class="wt">{esc(k["cases"][0]["out"].rstrip())}</pre><h4>{two(["Your output", "आपका output"])}</h4><pre class="mo"> </pre></div></div>'
+                f'<div class="acts"><button class="btn p ck">{two(["Check", "Check कीजिए"])}</button><button class="btn rn">{two(["Run", "चलाइए"])}</button><button class="btn sh">{two(["Show every step", "हर step दिखाइए"])}</button><button class="btn hb">{two(["Hint", "Hint"])}</button><button class="btn sl" hidden>{two(["Show the answer", "जवाब दिखाइए"])}</button></div><p class="fb hint" hidden>{two(k["hint"])}</p><div class="fbx" aria-live="polite"></div><div class="mine"></div></article>')
+    ld = [{"@context": "https://schema.org", "@type": "LearningResource", "name": L["title"], "description": L["description"], "url": url, "inLanguage": ["en", "hi"], "learningResourceType": ["Lesson", "Exercise"], "educationalLevel": "Beginner", "teaches": L["name"] + " in Python", "isAccessibleForFree": True, "dateModified": L["updated"],
+           "author": {"@type": "Person", "name": "Biswarup Mukherjee"}, "publisher": {"@type": "Organization", "name": "Python for AI", "url": SITE + "/"}}]
+    d = esc(L["description"])
+    meta = (f'<meta name="description" content="{d}"><link rel="canonical" href="{url}"><meta property="og:site_name" content="Python for AI"><meta property="og:type" content="article"><meta property="og:title" content="{esc(L["title"])}"><meta property="og:description" content="{d}"><meta property="og:url" content="{url}">'
+            + ('<meta name="robots" content="noindex">' if preview else ""))
+    data = {"slug": L["slug"], "programs": [{k: p[k] for k in ("id", "code", "trace")} for p in L["programs"]], "tasks": [{k: x[k] for k in ("id", "solution", "cases")} for x in L["tasks"]]}
+    rng = "".join(f'<div><code>{r}</code>{"".join(f"<span class=cell>{n}</span>" for n in eval(r, {"range": range}))}</div>' for r in L["ranges"])
+    v = dict(TITLE=esc(L["title"]), META=meta, LD=js(ld), INTER=asset("inter.woff2"), JB=asset("jetbrains-mono.woff2"), LOGO=asset("logo.webp", LOGO), H1=two(L["h1"]), DEK=two(L["dek"]), NEED=two(L["need"]), NP=str(len(L["programs"])),
+             INTRO="".join(f"<p>{two(x)}</p>" for x in L["intro"]), ANATOMY=ana, RANGETEXT=two(L["range_text"]), RANGES=rng,
+             MISTAKES="".join(f'<li><div class="pair"><pre style="--m:var(--bad)">{esc(m["bad"])}</pre><pre style="--m:var(--ok)">{esc(m["good"])}</pre></div><p>{two(m["text"])}</p></li>' for m in L["mistakes"]),
+             PRAIL=rail(L["programs"], "p", "p"), PROGRAMS=progs, TRAIL=rail(L["tasks"], "a", "a"), TASKS="".join(task(i, k) for i, k in enumerate(L["tasks"])), PLAY=esc(L["play"]), PLAYIN=esc(L["play_input"]),
+             DATA=js(data), TRACER=js((ROOT / "learn/tracer.py").read_text(encoding="utf-8")), PAGEJS=js(url), VER=PYODIDE, ADS="" if preview else '<script src="../assets/js/ads.js" async></script>')
+    t = (ROOT / "learn/template.html").read_text(encoding="utf-8").replace("{{NP}}", v["NP"])
+    t = re.sub(r"\{\{=(.*?)\|(.*?)\}\}", lambda m: two([m.group(1), m.group(2)]), t)
+    miss = {k for k in re.findall(r"\{\{([A-Z0-9]+)\}\}", t) if k not in v}
+    if miss: raise ValueError(f"no content for {miss}")
+    return re.sub(r"\{\{([A-Z0-9]+)\}\}", lambda m: v[m.group(1)], t)
+
+
+def lessons(): return [json.loads(f.read_text(encoding="utf-8")) for f in sorted((ROOT / "learn/lessons").glob("*/lesson.json"))]
+
+
+def main(a):
+    if a[:1] != ["--preview"]: sys.exit(__doc__)
+    out = Path(a[1]); out.mkdir(parents=True, exist_ok=True)
+    asset = lambda n, data=None: f"data:{'font/woff2' if n.endswith('woff2') else 'image/webp'};base64," + base64.b64encode(data or (ROOT / "blog/assets" / n).read_bytes()).decode()
+    for L in lessons(): f = out / f"{L['slug']}-lesson.html"; f.write_text(page(L, asset, True), encoding="utf-8"); print(f, f.stat().st_size // 1024, "KB")
+
+
+if __name__ == "__main__": main(sys.argv[1:])

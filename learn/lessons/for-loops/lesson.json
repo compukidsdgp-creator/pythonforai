@@ -1,0 +1,663 @@
+{
+ "slug": "for-loops",
+ "updated": "2026-12-27",
+ "number": 9,
+ "title": "Python for loop, explained with animation",
+ "name": "For loops",
+ "description": "Learn the Python for loop step by step: a simple explanation, a live animation, 8 programs you can watch line by line, a run box and 8 checked assignments. Free, in English and Hindi.",
+ "h1": [
+  "Say it once, do it for every item",
+  "एक बार लिखिए, हर चीज़ पर चलाइए"
+ ],
+ "dek": [
+  "A for loop repeats your code for each item in a list, a word or a range of numbers. Watch it work first, then write your own.",
+  "for loop आपके code को list, word या numbers की range की हर चीज़ के लिए दोहराता है। पहले इसे चलते देखिए, फिर खुद लिखिए।"
+ ],
+ "need": [
+  "You should know print() and variables.",
+  "आपको print() और variables आने चाहिए।"
+ ],
+ "intro": [
+  [
+   "Think of a teacher taking attendance. She takes the next name from the register, calls it out, and goes back for the next one. When the names are over, she stops.",
+   "सोचिए, एक teacher attendance ले रही हैं। वे register से अगला नाम लेती हैं, पुकारती हैं, और फिर अगले नाम पर जाती हैं। नाम ख़त्म, तो काम ख़त्म।"
+  ],
+  [
+   "A for loop does the same job. You give it a group of items and tell it what to do with one item. Python repeats that for all of them.",
+   "for loop भी यही करता है। आप उसे चीज़ों का एक group देते हैं और बताते हैं कि एक चीज़ के साथ क्या करना है। Python वही काम सबके साथ दोहराता है।"
+  ]
+ ],
+ "anatomy": {
+  "code": "for name in names:\n    print(name)",
+  "parts": [
+   [
+    "name",
+    [
+     "The loop variable. It holds one item at a time, and you choose its name.",
+     "loop variable। इसमें एक बार में एक ही चीज़ आती है। इसका नाम आप चुनते हैं।"
+    ]
+   ],
+   [
+    "names",
+    [
+     "The items to go through: a list, a word or a range.",
+     "जिन चीज़ों पर loop चलेगा: list, word या range।"
+    ]
+   ],
+   [
+    ":",
+    [
+     "The colon says that the repeated part starts below.",
+     "colon बताता है कि दोहराने वाला हिस्सा नीचे शुरू होता है।"
+    ]
+   ],
+   [
+    "    print(name)",
+    [
+     "The body. The 4 spaces in front put a line inside the loop.",
+     "body, यानी दोहराने वाला काम। आगे के 4 spaces इस line को loop के अंदर रखते हैं।"
+    ]
+   ]
+  ]
+ },
+ "ranges": [
+  "range(5)",
+  "range(1, 6)",
+  "range(2, 11, 2)",
+  "range(5, 0, -1)"
+ ],
+ "range_text": [
+  "Need numbers instead of a list? Use range(). It starts at the first number and stops just before the last one, so range(1, 6) gives 1 to 5.",
+  "list की जगह numbers चाहिए? range() लिखिए। यह पहले number से शुरू होता है और आख़िरी number से ठीक पहले रुकता है। इसलिए range(1, 6) से 1 से 5 मिलते हैं।"
+ ],
+ "mistakes": [
+  {
+   "bad": "for n in range(3)\n    print(n)",
+   "good": "for n in range(3):\n    print(n)",
+   "text": [
+    "The colon is missing. Python says: SyntaxError: expected ':'",
+    "colon छूट गया। Python कहेगा: SyntaxError: expected ':'"
+   ]
+  },
+  {
+   "bad": "for n in range(3):\nprint(n)",
+   "good": "for n in range(3):\n    print(n)",
+   "text": [
+    "The body has no spaces in front. Python says: IndentationError.",
+    "body के आगे spaces नहीं हैं। Python कहेगा: IndentationError।"
+   ]
+  },
+  {
+   "bad": "for n in [4, 9]:\n    total = 0\n    total = total + n",
+   "good": "total = 0\nfor n in [4, 9]:\n    total = total + n",
+   "text": [
+    "total starts again at 0 in every round. Set it once, before the loop.",
+    "total हर round में फिर 0 हो जाता है। इसे loop से पहले, सिर्फ़ एक बार लिखिए।"
+   ]
+  }
+ ],
+ "programs": [
+  {
+   "id": "names",
+   "title": [
+    "Call every name",
+    "हर नाम पुकारिए"
+   ],
+   "goal": [
+    "Print each name from a list.",
+    "list का हर नाम print कीजिए।"
+   ],
+   "code": "names = [\"Asha\", \"Ravi\", \"Meena\"]\nfor name in names:\n    print(\"Present:\", name)\nprint(\"Attendance done\")",
+   "lines": [
+    [
+     1,
+     [
+      "A list with three names.",
+      "तीन नामों की एक list।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Take the names one by one. Each one is put in name.",
+      "नाम एक-एक करके लीजिए। हर नाम name में आता है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "This line has 4 spaces, so it runs once for every name.",
+      "इसके आगे 4 spaces हैं, इसलिए यह हर नाम के लिए एक बार चलती है।"
+     ]
+    ],
+    [
+     4,
+     [
+      "No spaces in front, so it runs only once, after the loop ends.",
+      "आगे spaces नहीं हैं, इसलिए यह loop ख़त्म होने के बाद सिर्फ़ एक बार चलती है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "count",
+   "title": [
+    "Count from 1 to 5",
+    "1 से 5 तक गिनिए"
+   ],
+   "goal": [
+    "Use range() to get numbers.",
+    "range() से numbers लीजिए।"
+   ],
+   "code": "for i in range(1, 6):\n    print(i)",
+   "lines": [
+    [
+     1,
+     [
+      "range(1, 6) gives 1, 2, 3, 4, 5. The 6 is where it stops, so it is not included.",
+      "range(1, 6) से 1, 2, 3, 4, 5 मिलते हैं। 6 पर यह रुकता है, इसलिए 6 नहीं आता।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Print the number of this round.",
+      "इस round का number print कीजिए।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "total",
+   "title": [
+    "Add up a bill",
+    "बिल का जोड़ निकालिए"
+   ],
+   "goal": [
+    "Add all the prices in a list.",
+    "list की सारी prices जोड़िए।"
+   ],
+   "code": "prices = [40, 25, 60, 15]\ntotal = 0\nfor price in prices:\n    total = total + price\nprint(\"Total bill:\", total)",
+   "lines": [
+    [
+     1,
+     [
+      "The prices on the bill.",
+      "बिल की prices।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Start with 0 before the loop. This variable will collect the answer.",
+      "loop से पहले 0 से शुरू कीजिए। जवाब इसी variable में जमा होगा।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Take one price in each round.",
+      "हर round में एक price लीजिए।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Old total plus this price becomes the new total.",
+      "पुराना total और यह price मिलकर नया total बनाते हैं।"
+     ]
+    ],
+    [
+     5,
+     [
+      "The loop is over, so total now holds the sum of all prices.",
+      "loop ख़त्म हो गया, अब total में सारी prices का जोड़ है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "table",
+   "title": [
+    "Multiplication table",
+    "पहाड़ा"
+   ],
+   "goal": [
+    "Print the table of 7.",
+    "7 का पहाड़ा print कीजिए।"
+   ],
+   "code": "number = 7\nfor i in range(1, 11):\n    print(number, \"x\", i, \"=\", number * i)",
+   "lines": [
+    [
+     1,
+     [
+      "Change this to get any other table.",
+      "इसे बदलकर कोई भी पहाड़ा बनाइए।"
+     ]
+    ],
+    [
+     2,
+     [
+      "i goes from 1 to 10. We write 11 because the stop number is not included.",
+      "i 1 से 10 तक जाता है। 11 इसलिए लिखा है, क्योंकि आख़िरी number शामिल नहीं होता।"
+     ]
+    ],
+    [
+     3,
+     [
+      "number stays 7, i changes in every round, so the answer changes too.",
+      "number 7 ही रहता है, i हर round में बदलता है, इसलिए जवाब भी बदलता है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "vowels",
+   "title": [
+    "Count the vowels",
+    "vowels गिनिए"
+   ],
+   "goal": [
+    "Go through a word letter by letter.",
+    "एक word के हर letter पर जाइए।"
+   ],
+   "code": "word = \"banana\"\ncount = 0\nfor letter in word:\n    if letter in \"aeiou\":\n        count = count + 1\nprint(\"Vowels:\", count)",
+   "lines": [
+    [
+     1,
+     [
+      "A word works like a list of letters.",
+      "word, letters की list की तरह काम करता है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "No vowels found yet.",
+      "अभी तक कोई vowel नहीं मिला।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Take one letter in each round.",
+      "हर round में एक letter लीजिए।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Is this letter one of a, e, i, o, u?",
+      "क्या यह letter a, e, i, o, u में से है?"
+     ]
+    ],
+    [
+     5,
+     [
+      "8 spaces: this runs only when the answer above is yes.",
+      "8 spaces: यह तभी चलती है, जब ऊपर का जवाब हाँ हो।"
+     ]
+    ],
+    [
+     6,
+     [
+      "Print the final count once.",
+      "आख़िरी गिनती एक बार print कीजिए।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "biggest",
+   "title": [
+    "Find the highest marks",
+    "सबसे ज़्यादा marks ढूँढिए"
+   ],
+   "goal": [
+    "Compare every number and remember the biggest.",
+    "हर number को compare करके सबसे बड़ा याद रखिए।"
+   ],
+   "code": "marks = [62, 88, 75, 91, 70]\nbest = marks[0]\nfor m in marks:\n    if m > best:\n        best = m\nprint(\"Highest:\", best)",
+   "lines": [
+    [
+     1,
+     [
+      "Marks of five students.",
+      "पाँच students के marks।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Take the first one as the best so far.",
+      "पहले number को अभी के लिए सबसे बड़ा मान लीजिए।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Look at every mark, one by one.",
+      "हर mark को एक-एक करके देखिए।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Is this one bigger than the best so far?",
+      "क्या यह अब तक के सबसे बड़े से बड़ा है?"
+     ]
+    ],
+    [
+     5,
+     [
+      "Yes, so remember this one instead.",
+      "हाँ, तो अब इसे याद रखिए।"
+     ]
+    ],
+    [
+     6,
+     [
+      "After the last round, best is the answer.",
+      "आख़िरी round के बाद best ही जवाब है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "search",
+   "title": [
+    "Stop when you find it",
+    "मिलते ही रुक जाइए"
+   ],
+   "goal": [
+    "Leave a loop early with break.",
+    "break से loop को बीच में रोकिए।"
+   ],
+   "code": "rolls = [12, 7, 19, 23, 9]\nwanted = 19\nfor roll in rolls:\n    print(\"Checking\", roll)\n    if roll == wanted:\n        print(\"Found it!\")\n        break",
+   "lines": [
+    [
+     1,
+     [
+      "The roll numbers to search.",
+      "जिन roll numbers में ढूँढना है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The one we want.",
+      "जो हमें चाहिए।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Take the next roll number.",
+      "अगला roll number लीजिए।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Show which one we are checking.",
+      "दिखाइए कि किसे check कर रहे हैं।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Two equal signs ask a question: are they the same?",
+      "दो बराबर के निशान एक सवाल हैं: क्या दोनों एक जैसे हैं?"
+     ]
+    ],
+    [
+     6,
+     [
+      "Only runs for the match.",
+      "यह सिर्फ़ मिलने पर चलती है।"
+     ]
+    ],
+    [
+     7,
+     [
+      "break ends the loop at once, so 23 and 9 are never checked.",
+      "break loop को तुरंत रोक देता है, इसलिए 23 और 9 check ही नहीं होते।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "stars",
+   "title": [
+    "Draw a triangle",
+    "तारों का triangle"
+   ],
+   "goal": [
+    "Put one loop inside another.",
+    "एक loop के अंदर दूसरा loop रखिए।"
+   ],
+   "code": "for row in range(1, 4):\n    for star in range(row):\n        print(\"*\", end=\" \")\n    print()",
+   "lines": [
+    [
+     1,
+     [
+      "The outer loop: one round for each row.",
+      "बाहर वाला loop: हर row के लिए एक round।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The inner loop starts fresh in every row. Row 3 gets 3 rounds.",
+      "अंदर वाला loop हर row में नए सिरे से चलता है। row 3 में 3 rounds।"
+     ]
+    ],
+    [
+     3,
+     [
+      "end=\" \" keeps the stars on the same line.",
+      "end=\" \" की वजह से तारे एक ही line में रहते हैं।"
+     ]
+    ],
+    [
+     4,
+     [
+      "An empty print() moves to the next line when a row is complete.",
+      "row पूरी होने पर ख़ाली print() अगली line पर ले जाता है।"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# Change anything and run it.\ncity = input(\"Your city? \")\nfor letter in city:\n    print(letter)\nprint(city, \"has\", len(city), \"letters\")",
+ "play_input": "Kolkata",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "names",
+   "title": [
+    "Shopping list",
+    "ख़रीदारी की list"
+   ],
+   "text": [
+    "Print each item with the word Buy: in front.",
+    "हर item के आगे Buy: लगाकर print कीजिए।"
+   ],
+   "start": "items = [\"rice\", \"milk\", \"soap\"]\n# write your loop here\n",
+   "solution": "items = [\"rice\", \"milk\", \"soap\"]\nfor item in items:\n    print(\"Buy:\", item)",
+   "hint": [
+    "Take one item from items in each round. Inside the loop, write print(\"Buy:\", item).",
+    "हर round में items से एक item लीजिए। loop के अंदर print(\"Buy:\", item) लिखिए।"
+   ],
+   "cases": [
+    {
+     "items": "[\"pen\", \"ink\"]"
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "count",
+   "title": [
+    "Rocket countdown",
+    "rocket की उल्टी गिनती"
+   ],
+   "text": [
+    "Count down from start to 1, then print Go! once.",
+    "start से 1 तक उल्टी गिनती कीजिए, फिर एक बार Go! print कीजिए।"
+   ],
+   "start": "start = 5\n# write your loop here\n",
+   "solution": "start = 5\nfor i in range(start, 0, -1):\n    print(i)\nprint(\"Go!\")",
+   "hint": [
+    "range(start, 0, -1) goes down by 1 each time and stops before 0. Go! needs no spaces in front.",
+    "range(start, 0, -1) हर बार 1 कम करता है और 0 से पहले रुकता है। Go! वाली line के आगे spaces नहीं होंगे।"
+   ],
+   "cases": [
+    {
+     "start": "3"
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "total",
+   "title": [
+    "Total runs",
+    "कुल रन"
+   ],
+   "text": [
+    "Add all the runs and print only the total.",
+    "सारे runs जोड़िए और सिर्फ़ total print कीजिए।"
+   ],
+   "start": "runs = [12, 45, 8, 30]\n# write your loop here\n",
+   "solution": "runs = [12, 45, 8, 30]\ntotal = 0\nfor r in runs:\n    total = total + r\nprint(total)",
+   "hint": [
+    "Set total = 0 before the loop. Print after the loop, with no spaces in front.",
+    "loop से पहले total = 0 लिखिए। print loop के बाद, बिना spaces के लिखिए।"
+   ],
+   "cases": [
+    {
+     "runs": "[1, 2, 3]"
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "table",
+   "title": [
+    "Table up to 5",
+    "5 तक का पहाड़ा"
+   ],
+   "text": [
+    "Print the table of number from 1 to 5, like 9 x 1 = 9.",
+    "number का पहाड़ा 1 से 5 तक print कीजिए, जैसे 9 x 1 = 9।"
+   ],
+   "start": "number = 9\n# write your loop here\n",
+   "solution": "number = 9\nfor i in range(1, 6):\n    print(number, \"x\", i, \"=\", number * i)",
+   "hint": [
+    "Use range(1, 6). Give print() five things: number, \"x\", i, \"=\", number * i.",
+    "range(1, 6) लीजिए। print() में पाँच चीज़ें दीजिए: number, \"x\", i, \"=\", number * i।"
+   ],
+   "cases": [
+    {
+     "number": "4"
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "vowels",
+   "title": [
+    "Count one letter",
+    "एक letter गिनिए"
+   ],
+   "text": [
+    "Count how many times the letter s is in the word. Print only the number.",
+    "word में letter s कितनी बार आता है, गिनिए। सिर्फ़ number print कीजिए।"
+   ],
+   "start": "word = \"success\"\n# write your loop here\n",
+   "solution": "word = \"success\"\ncount = 0\nfor letter in word:\n    if letter == \"s\":\n        count = count + 1\nprint(count)",
+   "hint": [
+    "Start with count = 0. Inside the loop, check if letter == \"s\": and add 1.",
+    "count = 0 से शुरू कीजिए। loop के अंदर if letter == \"s\": check कीजिए और 1 जोड़िए।"
+   ],
+   "cases": [
+    {
+     "word": "\"glasses\""
+    },
+    {
+     "word": "\"python\""
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "like": "biggest",
+   "title": [
+    "Coldest day",
+    "सबसे ठंडा दिन"
+   ],
+   "text": [
+    "Find the lowest temperature and print it.",
+    "सबसे कम temperature ढूँढकर print कीजिए।"
+   ],
+   "start": "temps = [18, 12, 15, 9, 14]\n# write your loop here\n",
+   "solution": "temps = [18, 12, 15, 9, 14]\nlow = temps[0]\nfor t in temps:\n    if t < low:\n        low = t\nprint(low)",
+   "hint": [
+    "It is like the highest marks, but with < instead of >.",
+    "यह highest marks जैसा ही है, बस > की जगह < लगेगा।"
+   ],
+   "cases": [
+    {
+     "temps": "[-2, 4, -7, 0]"
+    }
+   ]
+  },
+  {
+   "id": "t7",
+   "like": "search",
+   "title": [
+    "First even number",
+    "पहला even number"
+   ],
+   "text": [
+    "Print the first even number in the list, then stop the loop.",
+    "list का पहला even number print कीजिए, फिर loop रोक दीजिए।"
+   ],
+   "start": "numbers = [7, 11, 8, 3, 6]\n# write your loop here\n",
+   "solution": "numbers = [7, 11, 8, 3, 6]\nfor n in numbers:\n    if n % 2 == 0:\n        print(n)\n        break",
+   "hint": [
+    "n % 2 == 0 is true for even numbers. Write break after the print.",
+    "even number के लिए n % 2 == 0 सही होता है। print के बाद break लिखिए।"
+   ],
+   "cases": [
+    {
+     "numbers": "[2, 4, 6]"
+    }
+   ]
+  },
+  {
+   "id": "t8",
+   "like": "stars",
+   "title": [
+    "Number triangle",
+    "numbers का triangle"
+   ],
+   "text": [
+    "Print a triangle with this many rows: 1, then 1 2, then 1 2 3.",
+    "इतनी rows का triangle print कीजिए: 1, फिर 1 2, फिर 1 2 3।"
+   ],
+   "start": "rows = 3\n# write your loops here\n",
+   "solution": "rows = 3\nfor row in range(1, rows + 1):\n    for n in range(1, row + 1):\n        print(n, end=\" \")\n    print()",
+   "hint": [
+    "The outer loop makes the rows. The inner loop prints 1 up to row, with end=\" \".",
+    "बाहर वाला loop rows बनाता है। अंदर वाला loop 1 से row तक print करता है, end=\" \" के साथ।"
+   ],
+   "cases": [
+    {
+     "rows": "4"
+    }
+   ]
+  }
+ ]
+}
