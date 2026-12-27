@@ -25,6 +25,9 @@ SECRETS = ["YT_CLIENT_ID", "YT_CLIENT_SECRET", "META_PAGE_TOKEN", "PINTEREST_APP
            "DRIVE_CLIENT_ID", "DRIVE_CLIENT_SECRET", "DRIVE_REFRESH_TOKEN", "ADMIN_GH_TOKEN", "GSC_SERVICE_ACCOUNT_JSON"]
 
 
+sys.modules.setdefault("build_admin", sys.modules[__name__])      # other tools must see the same ApiError when this file is run directly
+
+
 class ApiError(Exception):
     pass
 
