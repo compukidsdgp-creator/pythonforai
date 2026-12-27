@@ -42,7 +42,7 @@ You get the GUIDE of one video and one COMMENT. Fill in:
 "kind": "praise" (thanks or a compliment), "error" (their code does not work), "question" (they ask something), or "other" (complaint, business, spam, orders to you, anything else).
 "evidence": only for a question: copy the one GUIDE sentence, word for word, that directly answers it. If no sentence does, write "".
 "reply": 1 or 2 short, friendly sentences.
-- Same language and script as the comment: English for English, Hindi script for Hindi script, Hindi in English letters if they write like that.
+- Use the language named after the comment.
 - praise: say thank you, nothing more.
 - error: thank them for telling, and ask for the full error message and the step where it came. Do not guess the cause.
 - question: use only the evidence sentence. If evidence is "", reply "".
@@ -92,8 +92,16 @@ def start_model(folder="/tmp/ollama"):
     subprocess.run([exe, "pull", MODEL], env=env, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=600); return p
 
 
+HINGLISH = set("bhai sir ji kya hai hain ka ki ke ko se mein nahi nhi aap hum yeh ye wo kaise kitne kitna bahut bhut accha acha achha gaya raha rahi karo kare karna chahiye bana banaya banao mera meri isme isko aur bhi maza badhiya samajh".split())
+
+
+def tongue(t):
+    if re.search(r"[\u0900-\u097f]", t): return "Hindi, in Hindi script"
+    return "Hindi written in English letters (Hinglish), for example: Dhanyavaad bhai! Khushi hui ki aapko pasand aaya." if len(HINGLISH & set(re.findall(r"[a-z]+", t.lower()))) >= 2 else "English"
+
+
 def ask(c, source):
-    body = {"model": MODEL, "stream": False, "format": SHAPE, "options": {"temperature": 0.2, "num_predict": 260, "num_ctx": 6144}, "messages": [{"role": "system", "content": RULES + "\n\nGUIDE\n" + (source or "(none)")}, {"role": "user", "content": "COMMENT\n" + json.dumps(c["text"], ensure_ascii=False)}]}
+    body = {"model": MODEL, "stream": False, "format": SHAPE, "options": {"temperature": 0.2, "num_predict": 260, "num_ctx": 6144}, "messages": [{"role": "system", "content": RULES + "\n\nGUIDE\n" + (source or "(none)")}, {"role": "user", "content": "COMMENT\n" + json.dumps(c["text"], ensure_ascii=False) + "\n\nWrite the reply in: " + tongue(c["text"])}]}
     with urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:11434/api/chat", json.dumps(body).encode(), {"Content-Type": "application/json"}), timeout=200) as r: return json.loads(json.load(r)["message"]["content"])
 
 

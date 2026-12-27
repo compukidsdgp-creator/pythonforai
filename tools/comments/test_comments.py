@@ -22,7 +22,8 @@ def test_finds_open_comments_also_under_the_pinned_one():
 
 
 def test_an_answer_must_stand_in_the_guide():
-    f = c.facts("pfa_person_alert"); assert "Every tool is free." in f and "<" not in f
+    f = c.facts("pfa_person_alert"); assert "Every tool is free." in f and "</" not in f and "<code" not in f
+    assert [c.tongue(t)[:7] for t in ("Bhai bahut badhiya", "सर क्या", "Nice video")] == ["Hindi w", "Hindi, ", "English"]
     q = lambda e, k="question", r="Yes": c.settle({"kind": k, "evidence": e, "reply": r}, {"link": "https://pythonforai.in/a"}, f)
     assert q("Every tool is free.")["draft"] == "Yes" and q("Every tool is free.")["from"] and q("It runs on a phone without a laptop.")["draft"] == "" and q("")["draft"] == "" and q("free")["draft"] == ""
     assert q("", "other")["draft"] == "" and q("", "error", "Send the error")["draft"].endswith("/a") and not q("", "praise", "Thanks")["ask"]
