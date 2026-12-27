@@ -67,6 +67,28 @@ def ideas(found, plan, topics):
     return found
 
 
+def clicks(tok, call, raw=None, days=28):
+    """{video: [times the thumbnail was shown, clicks]} from YouTube's daily reach reports. The first call only asks YouTube to start making them."""
+    import csv, io, urllib.request
+    api = "https://youtubereporting.googleapis.com/v1/"
+    kind = next((t["id"] for t in call(api + "reportTypes", tok).get("reportTypes", []) if t["id"].startswith("channel_reach_basic")), None)
+    if not kind: return None
+    job = next((j for j in call(api + "jobs", tok).get("jobs", []) if j["reportTypeId"] == kind), None)
+    if not job: call(api + "jobs", tok, data=json.dumps({"reportTypeId": kind, "name": "Python for AI admin"}).encode(), headers={"Content-Type": "application/json"}); return None
+    raw = raw or (lambda u: urllib.request.urlopen(urllib.request.Request(u, headers={"Authorization": "Bearer " + tok}), timeout=60).read().decode())
+    since = (date.today() - timedelta(days=days)).isoformat() + "T00:00:00Z"; newest = {}
+    for x in call(f"{api}jobs/{job['id']}/reports", tok, startTimeAtOrAfter=since, pageSize=100).get("reports", []):
+        if x["createTime"] > newest.get(x["startTime"], {"createTime": ""})["createTime"]: newest[x["startTime"]] = x       # YouTube sometimes corrects a day
+    out = {}
+    for x in newest.values():
+        for row in csv.DictReader(io.StringIO(raw(x["downloadUrl"]))):
+            n = int(float(row.get("video_thumbnail_impressions") or 0)); a = out.setdefault(row["video_id"], [0, 0]); a[0] += n; a[1] += n * float(row.get("video_thumbnail_impressions_ctr") or 0)
+    return out
+
+
+def rate(shown, clicked): return round(clicked / shown * (1 if clicked > shown else 100), 1) if shown else None        # the report's rate may be 0.05 or 5
+
+
 def live(yt, plan, topics, call, token=None):
     """Numbers from YouTube and Google. Each part may be missing without hiding the others."""
     from build_admin import ApiError, optional, today
@@ -84,10 +106,10 @@ def live(yt, plan, topics, call, token=None):
              part("YouTube search words", lambda: report("views", dimensions="insightTrafficSourceDetail", filters="insightTrafficSourceType==YT_SEARCH", sort="-views", maxResults=25))]
     pub = {i["id"]: i for i in yt.get("items", []) if i["state"] == "public"}; rows = []
     base = {r["video"]: r for r in part("Watch numbers", lambda: report("views,averageViewPercentage", dimensions="video", sort="-views", maxResults=50))}
-    seen = {r["video"]: r for r in part("Thumbnail numbers", lambda: report("videoThumbnailImpressions,videoThumbnailImpressionsClickRate", dimensions="video", sort="-videoThumbnailImpressions", maxResults=50))}
+    seen = part("Click numbers", lambda: clicks(tok, call)) or {}
     for i, v in pub.items():
-        b, s = base.get(i, {}), seen.get(i, {})
-        rows.append({"id": i, "title": v["title"], "url": v["url"], "views": b.get("views", 0), "watched": pct(b.get("averageViewPercentage")), "shown": s.get("videoThumbnailImpressions"), "click": pct(s.get("videoThumbnailImpressionsClickRate"))})
+        b, s = base.get(i, {}), seen.get(i, [None, 0])
+        rows.append({"id": i, "title": v["title"], "url": v["url"], "views": b.get("views", 0), "watched": pct(b.get("averageViewPercentage")), "shown": s[0], "click": rate(*s)})
     prop = rd(ROOT, "seo/index_status.json", {}).get("property")
     if prop:
         try:

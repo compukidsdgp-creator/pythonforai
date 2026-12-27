@@ -53,3 +53,16 @@ def test_judging_waits_for_enough_numbers():
 
 def test_new_ideas():
     f = seo.ideas([{"words": w} for w in ("excel sales dashboard", "face recognition attendance system", "python")], {"longs": PLAN["longs"]}, []); assert [x["new"] for x in f] == [False, True, False]
+
+
+def test_click_numbers_add_up_and_the_job_starts_once():
+    made = []
+    def call(url, tok, data=None, headers=None, **p):
+        if url.endswith("reportTypes"): return {"reportTypes": [{"id": "channel_basic_a3"}, {"id": "channel_reach_basic_a1"}]}
+        if url.endswith("/jobs"):
+            if data: made.append(1); return {}
+            return {"jobs": [{"id": "J", "reportTypeId": "channel_reach_basic_a1"}] if made else []}
+        return {"reports": [{"startTime": "1", "createTime": "a", "downloadUrl": "old"}, {"startTime": "1", "createTime": "b", "downloadUrl": "d1"}, {"startTime": "2", "createTime": "c", "downloadUrl": "d2"}]}
+    H = "date,video_id,video_thumbnail_impressions,video_thumbnail_impressions_ctr\n"; raw = {"d1": H + "1,v,100,0.10\n", "d2": H + "2,v,300,0.02\n"}
+    assert seo.clicks("t", call) is None and made == [1]
+    n = seo.clicks("t", call, raw.__getitem__); assert n["v"][0] == 400 and seo.rate(*n["v"]) == 4.0 and made == [1] and seo.rate(400, 1600) == 4.0 and seo.rate(None, 0) is None
