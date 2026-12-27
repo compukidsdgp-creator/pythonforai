@@ -105,7 +105,7 @@ const link=(u,t)=>/^https:\/\//.test(u||'')?`<a href="${esc(u)}" target="_blank"
 const num=v=>v==null?'–':Number(v).toLocaleString('en-IN');
 const day=s=>s?new Date(s.slice(0,10)+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'';
 const NAMES={youtube:'YouTube',instagram:'Instagram',facebook:'Facebook',pinterest:'Pinterest',blog:'Blog'};
-const TABS={overview:'Overview',tracker:'Posting tracker',analytics:'Analytics',seo:'SEO',comments:'Comments',promote:'Promote',indexing:'Google indexing',ads:'Ads',health:'Repo health',topics:'Topic pool'};
+const TABS={overview:'Overview',tracker:'Posting tracker',lessons:'Lessons',analytics:'Analytics',seo:'SEO',comments:'Comments',promote:'Promote',indexing:'Google indexing',ads:'Ads',health:'Repo health',topics:'Topic pool'};
 let D,tab='overview',F={q:'',stage:'',pl:''};
 
 async function unlock(pw){
@@ -131,12 +131,12 @@ function actions(v){
 }
 function say(t){const e=$('#say');e.textContent=t;e.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>e.hidden=true,9000)}
 async function decide(id,decision){
-  const v=id==='posting'?{title:'all posting'}:D.tracker.longs.find(x=>x.id===id); if(!v||sent[id]) return;
+  const v=id==='posting'?{title:'all posting'}:id==='lessons'?{title:D.lessons.waiting.length+' lessons'}:D.tracker.longs.find(x=>x.id===id); if(!v||sent[id]) return;
   if(window.PREVIEW){sent[id]=decision;draw();say('Preview only: nothing was saved.');return}
   if(!D.approve_key){say('Add the one-time key first: a GitHub secret named ADMIN_GH_TOKEN. Then refresh the admin.');return}
   sent[id]='busy';draw();
   try{
-    const r=await fetch(`https://api.github.com/repos/${D.repo}/actions/workflows/approve.yml/dispatches`,{method:'POST',headers:{Authorization:'Bearer '+D.approve_key,Accept:'application/vnd.github+json'},body:JSON.stringify({ref:'main',inputs:{video:id,decision}})});
+    const r=await fetch(`https://api.github.com/repos/${D.repo}/actions/workflows/approve.yml/dispatches`,{method:'POST',headers:{Authorization:'Bearer '+D.approve_key,Accept:'application/vnd.github+json'},body:JSON.stringify({ref:'main',inputs:{video:id==='lessons'?D.lessons.batch:id,decision}})});
     if(!r.ok) throw Error(r.status);
     sent[id]=decision;say(`${{undo:'Approval removed',pause:'Paused',resume:'Resumed'}[decision]||'Approved'}: ${v.title}. Telegram confirms it in about a minute.`);
   }catch(e){delete sent[id];say(/^40[13]$/.test(e.message)?'GitHub refused the key. It may have expired; make a new one.':'Not saved. Check your connection and try again.')}
@@ -207,6 +207,14 @@ function health(){
   <div class="two"><div><h2>Space by folder</h2><div class="pf">${h.files.folders.map(([n,m])=>`<div class="goal">${esc(n)}: ${m} MB<div><i style="width:${100*m/max}%"></i></div></div>`).join('')}</div></div>
   <div>${h.secrets.length?`<h2>Keys saved in GitHub</h2><ul class="list">${h.secrets.map(([s,ok])=>`<li><span class="${ok?'green':'wait'}">${ok?'✓':'○'}</span><span>${esc(s)}${ok?'':' <span class="wait">not added yet</span>'}</span></li>`).join('')}</ul>`:''}
   <h2>Latest changes</h2><ul class="list">${h.commits.map(([m,d,u])=>`<li><span class="wait" style="white-space:nowrap">${day(d)}</span><span>${link(u,m)}</span></li>`).join('')}</ul></div></div>`;
+}
+// Website lessons: look at them here, then approve the whole set with one button
+function lessons(){
+  const L=D.lessons,s=sent.lessons,url=x=>`lessons/learn/${encodeURIComponent(x.slug)}.html`,st=x=>x.live?['green','On the website']:x.approved?['green','Approved']:x.tested?['you','Your approval']:x.written?['amber','Being tested']:['wait','Not written yet'];
+  let h=`<h1>Lessons</h1><p class="sub">“Learn with ease” on your website. An approved lesson goes live by itself on its date.</p>`+stats([['On the website',`${L.live} of ${L.total}`],['Approved, waiting for their date',L.approved],['Ready for you',L.waiting.length],['Lessons a week',L.pace]]);
+  h+=`<h2>Ready for you</h2>`+(L.waiting.length?`<p>${s&&s!=='busy'?`<span class="green" style="font-weight:700">✓ ${L.waiting.length} lessons approved</span>`:`<span class="act"><a href="lessons/learn.html" target="_blank" rel="noopener">Open the lessons page</a><button data-do="lessons" data-id="lessons"${s?' disabled':''}>${s?'Saving…':`Approve all ${L.waiting.length}`}</button></span>`}</p><ul class="list">${L.waiting.map(x=>`<li><span class="wait" style="white-space:nowrap">${day(x.date)}</span><span><a href="${url(x)}" target="_blank" rel="noopener">${esc(x.title)}</a><small style="display:block;color:var(--soft)">${esc(x.module)}</small></span></li>`).join('')}</ul>`:'<p class="empty">Nothing right now. New lessons appear here when they are written and tested.</p>');
+  h+=`<h2>Next lessons</h2><div class="scroll"><table><thead><tr><th>Date</th><th>Lesson</th><th>Status</th></tr></thead><tbody>${L.soon.map(x=>{const [c,t]=st(x);return `<tr><td class="c">${day(x.date)}</td><td>${x.written?`<a href="${url(x)}" target="_blank" rel="noopener">${esc(x.title)}</a>`:esc(x.title)}<small>${esc(x.module)}</small></td><td class="c"><span class="tag ${c}">${t}</span></td></tr>`}).join('')}</tbody></table></div>`;
+  return h;
 }
 function topics(){
   const pls=[...new Set(D.topics.map(t=>t.playlist))].sort((a,b)=>parseInt(a)-parseInt(b)),rows=D.topics.filter(t=>(!F.pl||t.playlist===F.pl)&&(t.title+t.what).toLowerCase().includes(F.q.toLowerCase())).sort((a,b)=>(a.rank||999)-(b.rank||999)),when=t=>{const v=D.tracker.longs.find(x=>x.id===t.planned);return v?`<span class="tag green">${v.cells.youtube.date?'Planned '+day(v.cells.youtube.date):'Planned'}</span>`:t.rank?`<span class="tag you">Priority ${t.rank}</span>`:'<span class="wait">In the pool</span>'};
@@ -317,7 +325,7 @@ function comments(){
   if(spam.length) h+=`<details><summary>May be spam (${spam.length})</summary><div style="margin-top:12px">${spam.map(card).join('')}</div></details>`;
   return h;
 }
-const VIEW={overview,tracker,analytics,seo,comments,promote,indexing,ads,health,topics};
+const VIEW={overview,tracker,lessons,analytics,seo,comments,promote,indexing,ads,health,topics};
 function draw(){
   $('#nav').innerHTML=Object.entries(TABS).map(([k,t])=>`<button role="tab" aria-selected="${k===tab}" data-go="${k}">${t}</button>`).join('');
   $('#main').innerHTML=VIEW[tab]();

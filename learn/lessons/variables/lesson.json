@@ -1,0 +1,860 @@
+{
+ "updated": "2026-12-27",
+ "slug": "variables",
+ "title": "Python variables, explained with animation",
+ "name": "Variables",
+ "description": "Learn Python variables with an animation: see values go into named boxes and change. Then step through 6 programs, run your own code and solve 6 checked challenges. Free, in English and Hindi.",
+ "h1": [
+  "Give a value a name, use it anywhere",
+  "value को नाम दीजिए, कहीं भी इस्तेमाल कीजिए"
+ ],
+ "dek": [
+  "A variable is a named box that keeps a value. Put a number or some text in it, then use the name instead of the value.",
+  "variable नाम वाला एक box है जिसमें value रहती है। उसमें number या text रखिए, फिर value की जगह नाम लिखिए।"
+ ],
+ "need": [
+  "You should know print().",
+  "आपको print() आना चाहिए।"
+ ],
+ "explain": [
+  "What a variable is",
+  "variable क्या है"
+ ],
+ "intro": [
+  [
+   "Think of the jars in a kitchen. Each jar has a label: sugar, salt, tea. You read the label to find what you need, and you can fill the jar again with something else.",
+   "रसोई के डिब्बे सोचिए। हर डिब्बे पर नाम लिखा है: चीनी, नमक, चाय। नाम पढ़कर आप चीज़ ढूँढते हैं, और डिब्बे में बाद में कुछ और भी भर सकते हैं।"
+  ],
+  [
+   "A variable works in the same way. The name is the label and the value is inside. When the value changes, the old one is gone.",
+   "variable भी ऐसे ही काम करता है। नाम label है और value अंदर है। नई value आते ही पुरानी चली जाती है।"
+  ]
+ ],
+ "anatomy": {
+  "code": "price = 40\nprint(price)",
+  "parts": [
+   [
+    "price",
+    [
+     "The name of the box. You choose it.",
+     "box का नाम। इसे आप चुनते हैं।"
+    ]
+   ],
+   [
+    "=",
+    [
+     "Means \"put into\". It is not the equals sign of maths.",
+     "मतलब \"इसमें रखो\"। यह maths वाला बराबर नहीं है।"
+    ]
+   ],
+   [
+    "40",
+    [
+     "The value that goes into the box.",
+     "वह value जो box में जाती है।"
+    ]
+   ],
+   [
+    "price",
+    [
+     "No quotes here, so Python opens the box and shows 40.",
+     "यहाँ quotes नहीं हैं, इसलिए Python box खोलकर 40 दिखाता है।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "What can go in a box",
+   "box में क्या-क्या आ सकता है"
+  ],
+  "text": [
+   "Text goes in quotes. Numbers do not. True and False start with a capital letter.",
+   "text quotes में लिखते हैं, numbers नहीं। True और False capital letter से शुरू होते हैं।"
+  ],
+  "rows": [
+   [
+    "name = \"Asha\"",
+    [
+     "Asha"
+    ]
+   ],
+   [
+    "age = 15",
+    [
+     "15"
+    ]
+   ],
+   [
+    "height = 1.62",
+    [
+     "1.62"
+    ]
+   ],
+   [
+    "is_student = True",
+    [
+     "True"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "print(\"price\")",
+   "good": "print(price)",
+   "text": [
+    "With quotes, Python shows the word price and not the value in the box.",
+    "quotes लगाने पर Python price शब्द दिखाता है, box की value नहीं।"
+   ]
+  },
+  {
+   "bad": "print(total)\ntotal = 50",
+   "good": "total = 50\nprint(total)",
+   "text": [
+    "The box is used before it is made. Python says: NameError: name 'total' is not defined",
+    "box बनने से पहले ही इस्तेमाल हो गया। Python कहेगा: NameError: name 'total' is not defined"
+   ]
+  },
+  {
+   "bad": "50 = marks",
+   "good": "marks = 50",
+   "text": [
+    "The name goes on the left and the value on the right. Python says: SyntaxError.",
+    "नाम बाईं तरफ़ और value दाईं तरफ़ आती है। Python कहेगा: SyntaxError।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "stage",
+  "look": "box",
+  "title": [
+   "Watch the boxes fill and change",
+   "boxes को भरते और बदलते देखिए"
+  ],
+  "lead": [
+   "The right side of = is worked out first. Then the value goes into the box. Change the values and play it again.",
+   "पहले = की दाईं तरफ़ का हिसाब होता है। फिर value box में जाती है। values बदलिए और फिर चलाइए।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "Make and use",
+     "बनाइए"
+    ],
+    "code": "name = \"{a}\"\nage = {b}\nprint(name)\nprint(age)",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "name",
+       "name"
+      ],
+      "value": "Asha"
+     },
+     {
+      "id": "b",
+      "label": [
+       "age",
+       "age"
+      ],
+      "value": 15,
+      "num": 1
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "make a box called name",
+       "name नाम का box बनाओ"
+      ],
+      "set": {
+       "name": [
+        "\"{a}\"",
+        "text"
+       ]
+      },
+      "say": [
+       "Python makes a box called `name` and puts *\"{a}\"* in it.",
+       "Python `name` नाम का box बनाता है और उसमें *\"{a}\"* रखता है।"
+      ]
+     },
+     {
+      "l": 2,
+      "do": [
+       "make a box called age",
+       "age नाम का box बनाओ"
+      ],
+      "set": {
+       "age": [
+        "{b}",
+        "number"
+       ]
+      },
+      "say": [
+       "A second box, `age`, keeps the number *{b}*.",
+       "दूसरा box `age`, जिसमें number *{b}* है।"
+      ]
+     },
+     {
+      "l": 3,
+      "do": [
+       "open name and show it",
+       "name खोलो और दिखाओ"
+      ],
+      "from": "name",
+      "out": "{a}\n",
+      "say": [
+       "Python opens the box and shows a copy. The value *stays in the box*.",
+       "Python box खोलकर value की copy दिखाता है। value *box में ही रहती है*।"
+      ]
+     },
+     {
+      "l": 4,
+      "do": [
+       "open age and show it",
+       "age खोलो और दिखाओ"
+      ],
+      "from": "age",
+      "out": "{b}\n",
+      "say": [
+       "The same happens with `age`.",
+       "`age` के साथ भी यही होता है।"
+      ]
+     }
+    ]
+   },
+   {
+    "name": [
+     "Change",
+     "बदलिए"
+    ],
+    "code": "score = {a}\nprint(score)\nscore = {b}\nprint(score)",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "First score",
+       "पहला score"
+      ],
+      "value": 10,
+      "num": 1
+     },
+     {
+      "id": "b",
+      "label": [
+       "New score",
+       "नया score"
+      ],
+      "value": 25,
+      "num": 1
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "make a box called score",
+       "score नाम का box बनाओ"
+      ],
+      "set": {
+       "score": [
+        "{a}",
+        "number"
+       ]
+      },
+      "say": [
+       "`score` is now *{a}*.",
+       "`score` अब *{a}* है।"
+      ]
+     },
+     {
+      "l": 2,
+      "do": [
+       "show score",
+       "score दिखाओ"
+      ],
+      "from": "score",
+      "out": "{a}\n",
+      "say": [
+       "The screen shows {a}.",
+       "screen पर {a} दिखता है।"
+      ]
+     },
+     {
+      "l": 3,
+      "do": [
+       "put {b} in the same box",
+       "उसी box में {b} रखो"
+      ],
+      "set": {
+       "score": [
+        "{b}",
+        "number"
+       ]
+      },
+      "say": [
+       "The box is already there, so Python only changes the value. The old value *{a}* is gone.",
+       "box पहले से है, इसलिए Python सिर्फ़ value बदलता है। पुरानी value *{a}* चली गई।"
+      ]
+     },
+     {
+      "l": 4,
+      "do": [
+       "show score",
+       "score दिखाओ"
+      ],
+      "from": "score",
+      "out": "{b}\n",
+      "say": [
+       "The same line now shows {b}. A name always gives its *latest* value.",
+       "वही line अब {b} दिखाती है। नाम हमेशा *सबसे नई* value देता है।"
+      ]
+     }
+    ]
+   },
+   {
+    "name": [
+     "Calculate",
+     "हिसाब"
+    ],
+    "code": "price = {a}\nqty = {b}\ntotal = price * qty\nprint(\"Total:\", total)",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "price",
+       "price"
+      ],
+      "value": 40,
+      "num": 1
+     },
+     {
+      "id": "b",
+      "label": [
+       "qty",
+       "qty"
+      ],
+      "value": 3,
+      "num": 1
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "make a box called price",
+       "price नाम का box बनाओ"
+      ],
+      "set": {
+       "price": [
+        "{a}",
+        "number"
+       ]
+      },
+      "say": [
+       "`price` keeps *{a}*.",
+       "`price` में *{a}* है।"
+      ]
+     },
+     {
+      "l": 2,
+      "do": [
+       "make a box called qty",
+       "qty नाम का box बनाओ"
+      ],
+      "set": {
+       "qty": [
+        "{b}",
+        "number"
+       ]
+      },
+      "say": [
+       "`qty` keeps *{b}*.",
+       "`qty` में *{b}* है।"
+      ]
+     },
+     {
+      "l": 3,
+      "do": [
+       "{a} * {b} = {=pyn(a*b)}, then keep it",
+       "{a} * {b} = {=pyn(a*b)}, फिर उसे रखो"
+      ],
+      "set": {
+       "total": [
+        "{=pyn(a*b)}",
+        "number"
+       ]
+      },
+      "say": [
+       "The right side comes first: {a} * {b} is {=pyn(a*b)}. Then *{=pyn(a*b)}* goes into `total`.",
+       "पहले दाईं तरफ़: {a} * {b} यानी {=pyn(a*b)}। फिर *{=pyn(a*b)}* `total` में जाता है।"
+      ]
+     },
+     {
+      "l": 4,
+      "do": [
+       "show the text and total",
+       "text और total दिखाओ"
+      ],
+      "from": "total",
+      "out": "Total: {=pyn(a*b)}\n",
+      "say": [
+       "The text is shown as it is. For `total`, Python shows the value in the box.",
+       "text जैसा है वैसा दिखता है। `total` की जगह Python box की value दिखाता है।"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "student",
+   "level": 1,
+   "title": [
+    "A student's details",
+    "एक student की जानकारी"
+   ],
+   "goal": [
+    "Keep three values and show them.",
+    "तीन values रखिए और दिखाइए।"
+   ],
+   "code": "name = \"Meena\"\nroll = 12\nprint(\"Name:\", name)\nprint(\"Roll number:\", roll)",
+   "lines": [
+    [
+     1,
+     [
+      "Put the text Meena in name.",
+      "name में Meena text रखिए।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Put the number 12 in roll. No quotes for a number.",
+      "roll में number 12 रखिए। number के quotes नहीं होते।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Text first, then the value of name.",
+      "पहले text, फिर name की value।"
+     ]
+    ],
+    [
+     4,
+     [
+      "The same with roll.",
+      "roll के साथ भी यही।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "change",
+   "level": 1,
+   "title": [
+    "Change the value",
+    "value बदलिए"
+   ],
+   "goal": [
+    "The same name can keep a new value.",
+    "वही नाम नई value रख सकता है।"
+   ],
+   "code": "city = \"Delhi\"\nprint(city)\ncity = \"Mumbai\"\nprint(city)",
+   "lines": [
+    [
+     1,
+     [
+      "city starts as Delhi.",
+      "शुरू में city में Delhi है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Shows Delhi.",
+      "Delhi दिखता है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Mumbai takes the place of Delhi.",
+      "Delhi की जगह Mumbai आ गया।"
+     ]
+    ],
+    [
+     4,
+     [
+      "The same print() now shows Mumbai.",
+      "वही print() अब Mumbai दिखाता है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "bill",
+   "level": 2,
+   "title": [
+    "Shopping bill",
+    "ख़रीदारी का बिल"
+   ],
+   "goal": [
+    "Work out a total from two variables.",
+    "दो variables से total निकालिए।"
+   ],
+   "code": "price = 45\nquantity = 4\ntotal = price * quantity\nprint(\"Pay Rs\", total)",
+   "lines": [
+    [
+     1,
+     [
+      "The price of one item.",
+      "एक चीज़ की क़ीमत।"
+     ]
+    ],
+    [
+     2,
+     [
+      "How many items.",
+      "कितनी चीज़ें।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Multiply first, then keep the answer in total.",
+      "पहले गुणा, फिर जवाब total में।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Show the text and the total.",
+      "text और total दिखाइए।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "copy",
+   "level": 2,
+   "title": [
+    "Copy a value",
+    "value की copy"
+   ],
+   "goal": [
+    "See what happens to the copy when the first one changes.",
+    "पहली value बदलने पर copy का क्या होता है, देखिए।"
+   ],
+   "code": "a = 5\nb = a\na = 9\nprint(\"a is\", a)\nprint(\"b is\", b)",
+   "lines": [
+    [
+     1,
+     [
+      "a is 5.",
+      "a 5 है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "b gets the value that a has now: 5.",
+      "b को a की इस समय की value मिलती है: 5।"
+     ]
+    ],
+    [
+     3,
+     [
+      "a becomes 9. b does not change.",
+      "a अब 9 है। b नहीं बदला।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Shows 9.",
+      "9 दिखता है।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Still 5.",
+      "अब भी 5।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "update",
+   "level": 3,
+   "title": [
+    "Use the old value to make the new one",
+    "पुरानी value से नई value"
+   ],
+   "goal": [
+    "Add money to a wallet.",
+    "wallet में पैसे जोड़िए।"
+   ],
+   "code": "wallet = 200\nwallet = wallet + 50\nprint(\"After adding:\", wallet)\nwallet = wallet - 30\nprint(\"After spending:\", wallet)",
+   "lines": [
+    [
+     1,
+     [
+      "Start with 200.",
+      "शुरुआत 200 से।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Right side first: 200 + 50 is 250. Then 250 goes into wallet.",
+      "पहले दाईं तरफ़: 200 + 50 यानी 250। फिर 250 wallet में।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Shows 250.",
+      "250 दिखता है।"
+     ]
+    ],
+    [
+     4,
+     [
+      "250 - 30 is 220.",
+      "250 - 30 यानी 220।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Shows 220.",
+      "220 दिखता है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "average",
+   "level": 4,
+   "title": [
+    "Average of three tests",
+    "तीन tests का average"
+   ],
+   "goal": [
+    "Several variables working together.",
+    "कई variables एक साथ।"
+   ],
+   "code": "test1 = 72\ntest2 = 85\ntest3 = 80\ntotal = test1 + test2 + test3\naverage = total / 3\nprint(\"Total:\", total)\nprint(\"Average:\", average)",
+   "lines": [
+    [
+     1,
+     [
+      "Marks of the first test.",
+      "पहले test के marks।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Second test.",
+      "दूसरा test।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Third test.",
+      "तीसरा test।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Add the three values: 237.",
+      "तीनों को जोड़िए: 237।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Divide by 3. / always gives a decimal: 79.0.",
+      "3 से भाग दीजिए। / का जवाब हमेशा decimal में आता है: 79.0।"
+     ]
+    ],
+    [
+     6,
+     [
+      "Show the total.",
+      "total दिखाइए।"
+     ]
+    ],
+    [
+     7,
+     [
+      "Show the average.",
+      "average दिखाइए।"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# Change the values and run it.\nname = \"Asha\"\nyear = 2010\nage = 2027 - year\nprint(name, \"turns\", age, \"in 2027\")",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "student",
+   "title": [
+    "Book details",
+    "किताब की जानकारी"
+   ],
+   "text": [
+    "Print the title and the pages, as shown.",
+    "title और pages को दिखाए गए तरीक़े से print कीजिए।"
+   ],
+   "start": "title = \"Gitanjali\"\npages = 104\n# print both\n",
+   "solution": "title = \"Gitanjali\"\npages = 104\nprint(\"Title:\", title)\nprint(\"Pages:\", pages)",
+   "hint": [
+    "Text in quotes, a comma, then the name without quotes: print(\"Title:\", title).",
+    "text quotes में, फिर comma, फिर बिना quotes का नाम: print(\"Title:\", title)।"
+   ],
+   "cases": [
+    {
+     "title": "\"Panchatantra\"",
+     "pages": "220"
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "change",
+   "title": [
+    "Next level",
+    "अगला level"
+   ],
+   "text": [
+    "Print level, then change it to 2 and print it again.",
+    "level print कीजिए, फिर उसे 2 कीजिए और दोबारा print कीजिए।"
+   ],
+   "start": "level = 1\nprint(level)\n# change level and print it again\n",
+   "solution": "level = 1\nprint(level)\nlevel = 2\nprint(level)",
+   "hint": [
+    "Use the same name on the left: level = 2.",
+    "बाईं तरफ़ वही नाम लिखिए: level = 2।"
+   ],
+   "must": [
+    "level=2|level=level+1|level+=1"
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "bill",
+   "title": [
+    "Bus tickets",
+    "बस के tickets"
+   ],
+   "text": [
+    "Work out the cost of all tickets and print it.",
+    "सारे tickets की क़ीमत निकालकर print कीजिए।"
+   ],
+   "start": "fare = 15\npeople = 6\n# work out the cost\n",
+   "solution": "fare = 15\npeople = 6\ncost = fare * people\nprint(\"Cost:\", cost)",
+   "hint": [
+    "Multiply fare by people, keep it in cost, then print(\"Cost:\", cost).",
+    "fare को people से गुणा कीजिए, cost में रखिए, फिर print(\"Cost:\", cost)।"
+   ],
+   "cases": [
+    {
+     "fare": "20",
+     "people": "3"
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "copy",
+   "title": [
+    "Keep the old score",
+    "पुराना score बचाइए"
+   ],
+   "text": [
+    "Keep the score in old, then make score 100. Print old, then score.",
+    "score को old में रखिए, फिर score को 100 कीजिए। पहले old, फिर score print कीजिए।"
+   ],
+   "start": "score = 60\n# copy it to old, then change score\n",
+   "solution": "score = 60\nold = score\nscore = 100\nprint(old)\nprint(score)",
+   "hint": [
+    "First old = score. Only then score = 100. The order matters.",
+    "पहले old = score, उसके बाद score = 100। क्रम ज़रूरी है।"
+   ],
+   "cases": [
+    {
+     "score": "45"
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "update",
+   "title": [
+    "Water tank",
+    "पानी की टंकी"
+   ],
+   "text": [
+    "The tank gets 30 litres more, then 45 litres are used. Print what is left.",
+    "टंकी में 30 litre और आए, फिर 45 litre ख़र्च हुए। बचा हुआ पानी print कीजिए।"
+   ],
+   "start": "litres = 120\n# add 30, then take away 45\n",
+   "solution": "litres = 120\nlitres = litres + 30\nlitres = litres - 45\nprint(\"Left:\", litres)",
+   "hint": [
+    "Use the name on both sides: litres = litres + 30.",
+    "नाम दोनों तरफ़ लिखिए: litres = litres + 30।"
+   ],
+   "cases": [
+    {
+     "litres": "200"
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "like": "average",
+   "title": [
+    "Share the bill",
+    "बिल बाँटिए"
+   ],
+   "text": [
+    "Add the tip to the bill, then print each person's share.",
+    "बिल में tip जोड़िए, फिर हर व्यक्ति का हिस्सा print कीजिए।"
+   ],
+   "start": "bill = 900\ntip = 60\nfriends = 4\n# work out the total, then the share\n",
+   "solution": "bill = 900\ntip = 60\nfriends = 4\ntotal = bill + tip\nshare = total / friends\nprint(\"Each pays:\", share)",
+   "hint": [
+    "total = bill + tip, then share = total / friends.",
+    "total = bill + tip, फिर share = total / friends।"
+   ],
+   "cases": [
+    {
+     "bill": "500",
+     "tip": "100",
+     "friends": "3"
+    }
+   ]
+  }
+ ],
+ "hero": "price = 40\nprint(price)\nprice = 55\nprint(price)",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "15-minute lesson, then 6 challenges",
+  "15 minute का lesson, फिर 6 challenges"
+ ],
+ "play_input": ""
+}

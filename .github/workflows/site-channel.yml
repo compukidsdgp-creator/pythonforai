@@ -20,6 +20,7 @@ jobs:
         id: add
         run: |
           python3 tools/site/channel.py
+          python3 learn/release.py site          # lessons that are approved and due
           git add website && git diff --cached --quiet && echo "changed=no" >> "$GITHUB_OUTPUT" || echo "changed=yes" >> "$GITHUB_OUTPUT"
       - name: Back up, publish and check
         if: steps.add.outputs.changed == 'yes'
@@ -41,12 +42,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -q -m "Website: channel posts and project cards"
+          git commit -q -m "Website: new posts and lessons"
           git pull -q --rebase origin main && git push -q origin main
       - name: Tell the owner
         if: always() && (failure() || steps.add.outputs.changed == 'yes')
         env:
           BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          TEXT: ${{ job.status != 'success' && 'Python for AI website, new post NOT published. The site was left or put back as it was.' || 'Python for AI website, new post published. https://pythonforai.in/blog.html' }}
+          TEXT: ${{ job.status != 'success' && 'Python for AI website, new post or lesson NOT published. The site was left or put back as it was.' || 'Python for AI website, new post or lesson published. https://pythonforai.in/learn.html and https://pythonforai.in/blog.html' }}
         run: curl -s -o /dev/null "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" --data-urlencode "chat_id=${CHAT_ID}" --data-urlencode "text=${TEXT}" || true

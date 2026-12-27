@@ -60,16 +60,6 @@
    ]
   ]
  },
- "ranges": [
-  "range(5)",
-  "range(1, 6)",
-  "range(2, 11, 2)",
-  "range(5, 0, -1)"
- ],
- "range_text": [
-  "Need numbers instead of a list? Use range(). It starts at the first number and stops just before the last one, so range(1, 6) gives 1 to 5.",
-  "list की जगह numbers चाहिए? range() लिखिए। यह पहले number से शुरू होता है और आख़िरी number से ठीक पहले रुकता है। इसलिए range(1, 6) से 1 से 5 मिलते हैं।"
- ],
  "mistakes": [
   {
    "bad": "for n in range(3)\n    print(n)",
@@ -676,5 +666,67 @@
  "time": [
   "20-minute lesson, then 8 challenges",
   "20 minute का lesson, फिर 8 challenges"
+ ],
+ "explain": [
+  "What a for loop does",
+  "for loop क्या करता है"
+ ],
+ "side": {
+  "title": [
+   "Numbers with range()",
+   "range() से numbers"
+  ],
+  "text": [
+   "Need numbers instead of a list? Use range(). It starts at the first number and stops just before the last one, so range(1, 6) gives 1 to 5.",
+   "list की जगह numbers चाहिए? range() लिखिए। यह पहले number से शुरू होता है और आख़िरी number से ठीक पहले रुकता है। इसलिए range(1, 6) से 1 से 5 मिलते हैं।"
+  ],
+  "rows": [
+   [
+    "range(5)",
+    [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   ],
+   [
+    "range(1, 6)",
+    [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   ],
+   [
+    "range(2, 11, 2)",
+    [
+     "2",
+     "4",
+     "6",
+     "8",
+     "10"
+    ]
+   ],
+   [
+    "range(5, 0, -1)",
+    [
+     "5",
+     "4",
+     "3",
+     "2",
+     "1"
+    ]
+   ]
+  ]
+ },
+ "watch": {
+  "kind": "ring"
+ },
+ "uses": [
+  "For"
  ]
 }

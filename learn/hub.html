@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-l="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn Python step by step, free: animated lessons | Python for AI</title>
+{{META}}
+<script type="application/ld+json">{{LD}}</script>
+<script>try{const d=document.documentElement;if(localStorage.getItem("dm")==="light")d.dataset.theme="light";if(localStorage.getItem("pfa-lang")==="hi")d.dataset.l="hi"}catch(e){}</script>
+<style>
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url({{INTER}}) format("woff2")}
+:root{--bg:#12203a;--panel:#1b2f50;--line:#314a75;--ink:#edf3fc;--soft:#adbdd6;--blue:#6aa5ff;--ctaink:#0a1830;--sun:#ffd43b;--ok:#5fd08a;--tile:#264069}
+[data-theme=light]{--bg:#f3f7fd;--panel:#fff;--line:#c5d3e8;--ink:#10213d;--soft:#475b7c;--blue:#1c5fd0;--ctaink:#fff;--ok:#187a43;--tile:#dfe9f8}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:400 18px/1.6 Inter,"Noto Sans Devanagari",system-ui,sans-serif;-webkit-font-smoothing:antialiased}[data-l=en] .hi,[data-l=hi] .en,[hidden]{display:none!important}
+.w{width:min(1180px,100% - 40px);margin-inline:auto}a{color:var(--blue)}:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}button{font:inherit;color:inherit;cursor:pointer}
+header{border-bottom:1px solid var(--line)}header .w{display:flex;align-items:center;gap:12px;height:66px}.brand{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}.brand img{height:32px;width:auto}.brand i{font-style:normal;color:var(--sun)}[data-theme=light] .brand i{background:var(--sun);color:#14223a;border-radius:5px;padding:0 6px}.th{background:none;border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-size:15px;white-space:nowrap}
+.top{background:radial-gradient(900px 460px at 85% 0,#2a508a66,transparent 70%);padding:clamp(40px,6vw,76px) 0 10px}h1{font-size:clamp(36px,5vw,60px);font-weight:850;letter-spacing:-.036em;line-height:1.06;text-wrap:balance;max-width:16ch}[data-l=hi] h1{letter-spacing:0;line-height:1.25}.lead{color:var(--soft);font-size:20px;max-width:58ch;margin:18px 0 26px}
+.btn{display:inline-flex;padding:12px 20px;border-radius:10px;font-weight:650;font-size:17px;background:var(--blue);color:var(--ctaink);text-decoration:none}.bar{display:flex;align-items:center;gap:16px;margin-top:30px;font-weight:600;font-size:16.5px;max-width:560px}.bar div{flex:1;height:10px;border-radius:9px;background:var(--tile);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ok);border-radius:9px}
+section{display:grid;grid-template-columns:290px minmax(0,1fr);gap:20px 48px;border-top:1px solid var(--line);padding:38px 0;margin-top:30px}section+section{margin-top:0}h2{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.2}[data-l=hi] h2{letter-spacing:0;line-height:1.35}section p{color:var(--soft);font-size:16px;margin-top:6px}
+ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2px 28px}li{display:flex;gap:14px;align-items:baseline;padding:9px 0;font-weight:600;line-height:1.4}li b{flex:none;width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%;background:var(--tile);font-size:15px;font-variant-numeric:tabular-nums}li.dn b{background:var(--ok);color:var(--bg)}li a{color:var(--ink);text-decoration:none}li a:hover{color:var(--blue);text-decoration:underline}li.soon{color:var(--soft);font-weight:500}li small{font-weight:500;color:var(--soft);font-size:15px;white-space:nowrap}
+footer{margin-top:40px;border-top:1px solid var(--line);padding:28px 0 46px;color:var(--soft);font-size:16px}
+@media(max-width:760px){body{font-size:17px}.w{width:calc(100% - 32px)}section{grid-template-columns:1fr;padding:28px 0}header .w{gap:8px}.th{padding:4px 11px;font-size:14.5px}ol{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="w"><a class="brand" href="index.html"><img src="{{LOGO}}" alt="" width="32" height="32"><span>Python for <i>AI</i></span></a><button class="th" id="lng" lang="hi">हिन्दी</button><button class="th" id="th">Light</button></div></header>
+<main><div class="top"><div class="w"><h1>{{=Learn Python with ease|Python सीखिए, आसानी से}}</h1><p class="lead">{{=Short lessons, one topic at a time. Read a simple explanation, watch the code run step by step, write your own, and solve checked challenges. Free, in English and Hindi.|छोटे lessons, एक बार में एक topic। आसान explanation पढ़िए, code को step by step चलते देखिए, खुद लिखिए और challenges हल कीजिए। Free, English और हिन्दी में।}}</p><a class="btn" id="go" href="{{FIRST}}">{{=Start with the first lesson|पहले lesson से शुरू कीजिए}}</a><div class="bar"><div><i id="pb"></i></div><span id="pt"></span></div></div></div>
+<div class="w">{{MODULES}}</div></main><footer><div class="w">Python for AI, by Biswarup Mukherjee. <a href="privacy.html">Privacy</a></div></footer>
+<script>
+const $=s=>document.querySelector(s),R=document.documentElement,N={{TASKS}};let S={};try{S=JSON.parse(localStorage.getItem('pfa-learn')||'{}')}catch(e){}
+// a lesson is done when all its challenges are solved in this browser
+const done=s=>(S[s]||[]).length>=N[s],ids=Object.keys(N);document.querySelectorAll('li[data-s]').forEach(l=>{if(done(l.dataset.s)){l.classList.add('dn');l.querySelector('b').textContent='✓'}});
+const next=ids.find(s=>!done(s))||ids[0],n=ids.filter(done).length,begun=ids.some(s=>(S[s]||[]).length);
+const f=()=>{const h=R.dataset.l==='hi';R.lang=h?'hi':'en';$('#lng').textContent=h?'English':'हिन्दी';$('#lng').lang=h?'en':'hi';$('#pt').textContent=h?`${ids.length} में से ${n} lessons पूरे`:`${n} of ${ids.length} lessons done`;$('#pb').style.width=n/ids.length*100+'%';if(begun){$('#go').href='learn/'+next+'.html';$('#go').textContent=h?'आगे बढ़िए':'Continue learning'}$('#th').textContent=R.dataset.theme==='dark'?'Light':'Dark'};f();
+$('#lng').onclick=()=>{R.dataset.l=R.dataset.l==='hi'?'en':'hi';try{localStorage.setItem('pfa-lang',R.dataset.l)}catch(e){}f()};$('#th').onclick=()=>{R.dataset.theme=R.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('dm',R.dataset.theme)}catch(e){}f()};
+</script>{{ADS}}</body></html>

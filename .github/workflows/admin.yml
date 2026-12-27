@@ -10,7 +10,7 @@ on:
     - cron: "41 1,7,13,19 * * *"
   push:
     branches: [main]
-    paths: ["admin/**", "posting/**", "promote/**", "seo/**", "blog/posts/**", "website/sitemap.xml", "tools/admin/**", "tools/drive/**", "tools/seo/**", "tools/comments/**", ".github/workflows/admin.yml"]
+    paths: ["admin/**", "posting/**", "promote/**", "seo/**", "learn/**", "blog/posts/**", "website/sitemap.xml", "tools/admin/**", "tools/drive/**", "tools/seo/**", "tools/comments/**", ".github/workflows/admin.yml"]
 permissions:
   contents: write
   actions: read
@@ -30,9 +30,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: which ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
-      - run: pip install --quiet cryptography pytest google-auth requests numpy scipy soundfile
+      - run: pip install --quiet cryptography pytest google-auth requests numpy scipy soundfile pillow==11.3.0 pygments==2.19.2
       - name: Test the builder
-        run: python3 -m pytest -q tools/admin tools/drive tools/seo tools/comments
+        run: python3 -m pytest -q tools/admin tools/drive tools/seo tools/comments learn/test_release.py
       - name: Get the previous encrypted data
         run: |
           mkdir -p /tmp/data
@@ -73,6 +73,7 @@ jobs:
       - name: Collect the site
         run: |
           mkdir -p _site && cp -r admin _site/admin && cp /tmp/data/vault.json _site/admin/
+          python3 learn/release.py preview _site/admin/lessons     # the finished lessons, for a look before approval; hidden from Google
           echo '<!DOCTYPE html><meta http-equiv="refresh" content="0;url=https://pythonforai.in/"><title>Python for AI</title><a href="https://pythonforai.in/">pythonforai.in</a>' > _site/index.html
       - uses: actions/upload-pages-artifact@v3
       - id: deploy

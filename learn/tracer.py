@@ -155,17 +155,36 @@ def swap(source, values):
 def tidy(s): return "\n".join(x.rstrip() for x in s.strip().split("\n"))
 
 
-def grade(source, cases, need=("For",)):
-    """cases: [{"set": {name: value as code}, "out": expected}]. Returns {"ok", "why", ...} for the first case that fails."""
-    text, err = run(source)
+NEED = {"For": "for", "While": "while", "If": "if", "IfExp": "if ... else in one line", "Match": "match", "JoinedStr": "an f-string", "FunctionDef": "def", "Return": "return", "ListComp": "a list comprehension", "DictComp": "a dictionary comprehension", "Lambda": "lambda", "Try": "try", "With": "with", "ClassDef": "class", "Yield": "yield"}
+
+
+def plain(s):
+    """The code without comments, spaces and quote style, so a check for a part of it is fair."""
+    import tokenize
+    out = []
+    try:
+        for t in tokenize.generate_tokens(io.StringIO(s).readline):
+            if t.type == tokenize.STRING: out.append(repr(ast.literal_eval(t.string)) if not t.string[0] in "fFrRbB" else t.string.replace('"', "'"))
+            elif t.type not in (tokenize.COMMENT, tokenize.NL, tokenize.INDENT, tokenize.DEDENT, tokenize.ENDMARKER): out.append("\n" if t.type == tokenize.NEWLINE else t.string)
+    except (tokenize.TokenError, SyntaxError, ValueError): return s.replace(" ", "")
+    return "".join(out)
+
+
+def grade(source, cases, need=("For",), must=()):
+    """cases: [{"set": {name: value as code}, "in": [typed lines], "out": expected}]; must: parts of code that have to be there, "a|b" for either.
+    Returns {"ok", "why", ...} for the first case that fails."""
+    text, err = run(source, cases[0].get("in", ()))
     if err: return {"ok": False, "why": "error", "error": err, "got": text}
     have = {type(n).__name__ for n in ast.walk(ast.parse(source))}
     for n in need:
-        if n not in have: return {"ok": False, "why": "need", "need": n.lower()}
+        if n not in have: return {"ok": False, "why": "need", "need": NEED.get(n, n.lower())}
+    code = plain(source)
     for c in cases:
-        s = swap(source, c["set"])
+        s = swap(source, c.get("set", {}))
         if s is None: return {"ok": False, "why": "first", "name": next(iter(c["set"]))}
-        got, err = run(s); data = ", ".join(f"{k} = {v}" for k, v in c["set"].items())
+        got, err = run(s, c.get("in", ())); data = ", ".join([f"{k} = {v}" for k, v in c.get("set", {}).items()] + ["input " + repr(x) for x in c.get("in", ())])
         if err: return {"ok": False, "why": "error", "error": err, "got": got, "data": data}
         if tidy(got) != tidy(c["out"]): return {"ok": False, "why": "wrong", "got": tidy(got), "want": tidy(c["out"]), "data": data}
+    for m in must:                                               # after the output, so a wrong output is explained first
+        if not any(plain(x).strip() in code for x in m.split("|")): return {"ok": False, "why": "need", "need": m.split("|")[0]}
     return {"ok": True}

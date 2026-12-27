@@ -436,6 +436,11 @@ def attention(d, plan):
     for w in h.get("workflows", []):
         if w["level"] != "green":
             add(w["level"], f"Workflow “{w['name']}”: " + (w["result"] if w["state"] == "active" else "switched off"), "health")
+    L = d.get("lessons") or {}
+    if L.get("waiting") and (len(L["waiting"]) >= 12 or L["waiting"][0]["date"] <= (today() + timedelta(days=10)).isoformat()):
+        add("you", f"{len(L['waiting'])} website lessons are ready to look at and approve", "lessons")
+    if any(x["date"] <= (today() + timedelta(days=7)).isoformat() and not x["written"] for x in L.get("soon", [])):
+        add("amber", "A website lesson due this week is not written yet", "lessons")
     for v in d["tracker"]["longs"]:
         if v["stage"] == "Your approval":
             add("you", f"“{v['title']}” is finished and waits for your approval", "tracker")
@@ -493,6 +498,7 @@ def build(previous=None):
          "topics": json.loads((ROOT / "plan/project_pool_additions.json").read_text(encoding="utf-8"))["new_topics"]}
     d.update(growth())
     d["seo"] = seo(yt, plan, ledger, d["topics"])
+    d["lessons"] = _tool("../learn", "release").admin()
     d["comments"] = guard(comments, plan, ledger, ((previous or {}).get("comments") or {}).get("items", []))
     links, d["drive_note"] = drive_links()
     for v in d["tracker"]["longs"]:

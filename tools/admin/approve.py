@@ -1,5 +1,6 @@
 """Records the owner's decision on a finished video in posting/ledger.json.
-Env: VIDEO_ID, DECISION (approve | approve_all | undo | pause | resume).
+Env: VIDEO_ID, DECISION (approve | approve_all | undo | pause | resume | lessons).
+"lessons" approves the website lessons; VIDEO_ID is then the fingerprint of the set the owner saw.
 "approve_all" covers the video and the reels the owner could see. Used only by the "Approve a video" workflow."""
 import json, os, sys
 from datetime import datetime, timedelta, timezone
@@ -37,6 +38,11 @@ if __name__ == "__main__":
     p = ROOT / "posting/ledger.json"
     plan, ledger = json.loads((ROOT / "posting/plan.json").read_text(encoding="utf-8")), json.loads(p.read_text(encoding="utf-8"))
     day = datetime.now(timezone(timedelta(hours=5, minutes=30))).date().isoformat()
+    if os.environ["DECISION"] == "lessons":
+        sys.path.insert(0, str(ROOT / "learn")); import release
+        try: print(release.approve(ROOT, os.environ["VIDEO_ID"], day))
+        except ValueError as e: sys.exit(f"Not changed: {e}")
+        sys.exit(0)
     try:
         title = decide(plan, ledger, os.environ["VIDEO_ID"], os.environ["DECISION"], day)
     except ValueError as e:

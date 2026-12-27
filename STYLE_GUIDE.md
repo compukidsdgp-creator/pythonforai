@@ -99,10 +99,14 @@ Every new long video copies its structure, look, motion and sound. A change to t
 The approved sample is `learn/lessons/for-loops` built with `learn/template.html`. Every lesson keeps this design. Do not change it unless the owner asks.
 
 - **Order:** opening screen with a small live animation, then Explain, Watch, Programs, Run, Assignment.
-- **Content:** 8 programs and 8 challenges, each challenge like one program. Levels go 1, 1, 2, 2, 2, 3, 3, 4 (Easy, Medium, Hard, Challenge). Simple English, with a Hindi switch for every explanation; code stays in English.
+- **Content:** 5 programs for a small topic, 6 for a normal one, 8 for a big one (approved 27 Dec 2026; the number for each lesson is `size` in `learn/curriculum.json`), and the same number of challenges, each like one program. Levels rise from 1 to 4 (Easy, Medium, Hard, Challenge). A project lesson builds one project in 5 to 8 stages. Simple English, with a Hindi switch for every explanation; code stays in English.
 - **Only the "Watch" animation changes with the topic.** It must show how the idea works, with values the student can change.
 - **Colours:** navy page, blue buttons, green success, red errors. Yellow is for what Python is doing now, the stars, and "AI" in the brand.
 - **Points:** solved 10 XP, first Check +5, without the hint +5, all 8 +50. Reset always lets a student win the missing stars.
 - **Score card** is called a "Self-practice score card", never a certificate.
 - **Not used:** accounts or logins, fade-in on scroll, pop-up tours, endless animation.
-- Every lesson must pass `learn/test_lesson.py` before it is shown. Nothing goes on the website without the owner's approval.
+- **Own examples:** no program or challenge may repeat one from another lesson (`learn/test_all.py` checks). Use everyday Indian examples. Use only what earlier lessons in the plan have taught.
+- **Plan:** `learn/curriculum.json` (286 lessons, dates, animation for each). 20 lessons open on 1 Feb 2027, then Monday, Wednesday and Saturday; 5 a week from May if results are good (`pace`: 5). Keep 4 weeks ready.
+- **Animations:** `learn/watch/`. `stage` with `look: type` (typing screen) or `box` (labelled boxes), and `ring` (loops). Look at `lessons/variables` for how to write the steps.
+- **Release:** the owner approves in the admin, Lessons. `learn/release.py` publishes only approved lessons whose date has come.
+- Every lesson must pass `PYODIDE_DIR=... python3 learn/test_all.py <lesson>` before it is shown. Nothing goes on the website without the owner's approval.

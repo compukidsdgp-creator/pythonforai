@@ -19,33 +19,49 @@ LEVELS = [["Easy", "आसान"], ["Medium", "मध्यम"], ["Hard", "क
 COLOURS = ["#ffd43b", "#6fd5e8", "#ffae7a", "#a9dd8d"]
 
 
-def ticks(s): return re.sub(r"(range\(.*?\)|print\(.*?\)|total = 0|count = 0|n % 2 == 0|if letter == (?:&quot;|\")s(?:&quot;|\"):|end=(?:\" \")|\bbreak\b)", r"<code>\1</code>", s)
-
-
 def check(L):
     """Runs everything. Returns the lesson with recordings and expected answers."""
     for p in L["programs"]:
-        p["trace"] = t = tracer.trace(p["code"])
-        if t["error"]: raise ValueError(f"program {p['id']}: {t['error']['text']}")
+        p["trace"] = t = tracer.trace(p["code"], p.setdefault("inputs", []))
+        if t["error"] and not p.get("fails"): raise ValueError(f"program {p['id']}: {t['error']['text']}")
         ran, told = {s["l"] for s in t["steps"]}, [l for l, _ in p["lines"]]
         if set(told) != ran: raise ValueError(f"program {p['id']}: lines {sorted(ran ^ set(told))} are not explained")
     L["heroTrace"] = tracer.trace(L["hero"])
     ids = {p["id"] for p in L["programs"]}
     for k in L["tasks"]:
         if k["like"] not in ids: raise ValueError(f"task {k['id']} is like no program")
-        name = k["start"].split("=")[0].strip(); first = k["start"].split("\n")[0].split("=", 1)[1].strip()
-        k["cases"] = [{"set": c, "out": tracer.run(tracer.swap(k["solution"], c))[0]} for c in [{name: first}] + k["cases"]]
-        if not tracer.grade(k["solution"], k["cases"])["ok"]: raise ValueError(f"task {k['id']}: the answer is wrong")
-        if tracer.grade(k["start"], k["cases"])["ok"]: raise ValueError(f"task {k['id']}: passes without any work")
-        if tracer.grade(f"{k['start']}\nfor _ in [1]:\n    print({k['cases'][0]['out'].rstrip()!r})", k["cases"])["ok"]: raise ValueError(f"task {k['id']}: a fixed answer passes")
+        k["need"], k["must"], k["inputs"] = k.get("need", L.get("uses", [])), k.get("must", []), k.get("in", [])
+        more, names = k.get("cases", []), []
+        for c in more: names += [n for n in c if n != "in" and n not in names]
+        first = {n: next((l.split("=", 1)[1].strip() for l in k["start"].split("\n") if l.replace(" ", "").startswith(n + "=")), None) for n in names}
+        if None in first.values(): raise ValueError(f"task {k['id']}: {first} is not in the starting code")
+        k["cases"] = []
+        for c in [first | {"in": k["inputs"]}] + more:
+            data = {n: v for n, v in c.items() if n != "in"}; out, err = tracer.run(tracer.swap(k["solution"], data), c.get("in", k["inputs"]))
+            if err: raise ValueError(f"task {k['id']}: {err['text']}")
+            k["cases"].append({"set": data, "in": c.get("in", k["inputs"]), "out": out})
+        G = lambda s: tracer.grade(s, k["cases"], k["need"], k["must"])
+        if not G(k["solution"])["ok"]: raise ValueError(f"task {k['id']}: the answer is wrong: {G(k['solution'])}")
+        if G(k["start"])["ok"]: raise ValueError(f"task {k['id']}: passes without any work")
+        if more and G(f"{k['start']}\nfor _ in [1]:\n    print({k['cases'][0]['out'].rstrip()!r})")["ok"]: raise ValueError(f"task {k['id']}: a fixed answer passes")
+    n = len(L["programs"])
+    if not 5 <= n <= 8 or len(L["tasks"]) != n or len(L["mistakes"]) != 3: raise ValueError(f"{L['slug']}: {n} programs, {len(L['tasks'])} tasks, {len(L['mistakes'])} mistakes")
+    def pairs(x, at=""):                                          # every text needs both languages
+        if isinstance(x, dict): [pairs(v, f"{at}.{k}") for k, v in x.items() if k not in ("trace", "heroTrace", "cases", "need", "must", "in", "inputs")]
+        elif isinstance(x, list):
+            if len(x) == 2 and all(isinstance(i, str) for i in x):
+                if not all(i.strip() for i in x): raise ValueError(f"empty text at {at}")
+            else: [pairs(v, f"{at}[{i}]") for i, v in enumerate(x)]
+    pairs(L)
     return L
 
 
-def page(L, asset, preview):
+def page(L, asset, preview, links=None):
     L = check(json.loads(json.dumps(L))); url = f"{SITE}/learn/{L['slug']}.html"; like = {p["id"]: (i, p) for i, p in enumerate(L["programs"], 1)}
-    src = esc(L["anatomy"]["code"], False)
-    spans = [("name", COLOURS[0], 1), ("names", COLOURS[1], 1), (":", COLOURS[2], 1), ("    print(name)", COLOURS[3], 1)]
-    src = f'for <mark style="--c:{COLOURS[0]}">name</mark> in <mark style="--c:{COLOURS[1]}">names</mark><mark style="--c:{COLOURS[2]}">:</mark>\n<mark style="--c:{COLOURS[3]}">    print(name)</mark>' if L["slug"] == "for-loops" else src
+    src, at = "", 0                                               # underline each explained part of the example
+    for i, (a, _) in enumerate(L["anatomy"]["parts"]):
+        x = L["anatomy"]["code"].index(a, at); src += esc(L["anatomy"]["code"][at:x], False) + f'<mark style="--c:{COLOURS[i % 4]}">{esc(a, False)}</mark>'; at = x + len(a)
+    src += esc(L["anatomy"]["code"][at:], False)
     ana = f'<div class="ana"><pre>{src}</pre><dl>' + "".join(f'<div style="--c:{COLOURS[i % 4]}"><dt>{esc(a.strip())}</dt><dd>{two(b)}</dd></div>' for i, (a, b) in enumerate(L["anatomy"]["parts"])) + "</dl></div>"
     rail = lambda X, pre, tab: "".join(f'<li role="presentation"><button role="tab" id="{pre}t-{x["id"]}" data-id="{x["id"]}" aria-controls="{pre}-{x["id"]}" aria-selected="{str(not i).lower()}" tabindex="{-1 if i else 0}"><b>{i + 1}</b><span>{two(x["title"])}<span class="stx"></span></span></button></li>' for i, x in enumerate(X))
     lv = lambda n: f'<span class="lv"><i>{"".join(f"<u{' class=o' if j < n else ''}></u>" for j in range(4))}</i>{two(LEVELS[n - 1])}</span>'
@@ -62,14 +78,18 @@ def page(L, asset, preview):
     d = esc(L["description"])
     meta = (f'<meta name="description" content="{d}"><link rel="canonical" href="{url}"><meta property="og:site_name" content="Python for AI"><meta property="og:type" content="article"><meta property="og:title" content="{esc(L["title"])}"><meta property="og:description" content="{d}"><meta property="og:url" content="{url}">'
             + ('<meta name="robots" content="noindex">' if preview else ""))
-    data = {"slug": L["slug"], "name": L["name"], "hero": L["heroTrace"], "programs": [{k: p[k] for k in ("id", "code", "trace")} for p in L["programs"]], "tasks": [{k: x[k] for k in ("id", "solution", "cases")} for x in L["tasks"]]}
-    rng = "".join(f'<div><code>{r}</code>{"".join(f"<span class=cell>{n}</span>" for n in eval(r, {"range": range}))}</div>' for r in L["ranges"])
+    data = {"slug": L["slug"], "name": L["name"], "hero": L["heroTrace"], "watch": L["watch"], "programs": [{k: p[k] for k in ("id", "code", "trace", "inputs")} for p in L["programs"]], "tasks": [{k: x[k] for k in ("id", "solution", "cases", "need", "must", "inputs")} for x in L["tasks"]]}
+    rng = "".join(f'<div><code>{esc(a, False)}</code>{"".join(f"<span class=cell>{esc(str(x), False)}</span>" for x in b)}</div>' for a, b in L["side"]["rows"])
+    W = lambda ext: (ROOT / f"learn/watch/{L['watch']['kind']}.{ext}").read_text(encoding="utf-8").strip()
+    link = lambda x, word: f'<a href="{x["slug"]}.html"><small>{two(word)}</small>{two(x["name"])}</a>' if x else ""
+    near = "" if links is None else f'<div class="w"><div class="lks">{link(links[0], ["Previous lesson", "पिछला lesson"])}{link(links[1], ["Next lesson", "अगला lesson"])}</div><p class="all"><a href="../learn.html">{two(["All lessons: Learn with ease", "सभी lessons: Learn with ease"])}</a></p></div>'
     v = dict(TITLE=esc(L["title"]), META=meta, LD=js(ld), INTER=asset("inter.woff2"), JB=asset("jetbrains-mono.woff2"), LOGO=asset("logo.webp", LOGO), H1=two(L["h1"]), DEK=two(L["dek"]), NEED=two(L["need"]), NP=str(len(L["programs"])),
-             INTRO="".join(f"<p>{two(x)}</p>" for x in L["intro"]), ANATOMY=ana, RANGETEXT=two(L["range_text"]), RANGES=rng,
+             INTRO="".join(f"<p>{two(x)}</p>" for x in L["intro"]), ANATOMY=ana, EXPLAIN=two(L["explain"]), SIDETITLE=two(L["side"]["title"]), SIDETEXT=two(L["side"]["text"]), SIDEROWS=rng, LINKS=near,
              MISTAKES="".join(f'<li><div class="pair"><pre style="--m:var(--bad)">{esc(m["bad"])}</pre><pre style="--m:var(--ok)">{esc(m["good"])}</pre></div><p>{two(m["text"])}</p></li>' for m in L["mistakes"]),
              PRAIL=cards, HERO=f'<pre>{code(L["hero"])}</pre>', LEVEL=two(L["level"]), TIME=two(L["time"]), NAME=esc(L["name"]), PROGRAMS=progs, TRAIL=rail(L["tasks"], "a", "a"), TASKS="".join(task(i, k) for i, k in enumerate(L["tasks"])), PLAY=esc(L["play"]), PLAYIN=esc(L["play_input"]),
              DATA=js(data), TRACER=js((ROOT / "learn/tracer.py").read_text(encoding="utf-8")), PAGEJS=js(url), VER=PYODIDE, ADS="" if preview else '<script src="../assets/js/ads.js" async></script>')
-    t = (ROOT / "learn/template.html").read_text(encoding="utf-8").replace("{{NP}}", v["NP"])
+    t = (ROOT / "learn/template.html").read_text(encoding="utf-8").replace("{{WATCH}}", W("html") + "\n").replace("{{WATCHJS}}", W("js") + "\n").replace("{{NP}}", v["NP"]).replace("{{NT}}", str(len(L["tasks"])))
+    t = t.replace("{{WTITLE}}", two(L["watch"]["title"]) if "title" in L["watch"] else "").replace("{{WLEAD}}", two(L["watch"]["lead"]) if "lead" in L["watch"] else "")
     t = re.sub(r"\{\{=(.*?)\|(.*?)\}\}", lambda m: two([m.group(1), m.group(2)]), t)
     miss = {k for k in re.findall(r"\{\{([A-Z0-9]+)\}\}", t) if k not in v}
     if miss: raise ValueError(f"no content for {miss}")
@@ -81,8 +101,9 @@ def lessons(): return [json.loads(f.read_text(encoding="utf-8")) for f in sorted
 
 def locked():
     """The owner approved this design. Only after the owner approves a change is learn/locked.json updated."""
-    want = json.loads((ROOT / "learn/locked.json").read_text())["template.html"]
-    if hashlib.sha256((ROOT / "learn/template.html").read_bytes()).hexdigest() != want: sys.exit("learn/template.html is locked and has changed. See STYLE_GUIDE.md.")
+    want = json.loads((ROOT / "learn/locked.json").read_text())
+    bad = [n for n, h in want.items() if n != "approved" and hashlib.sha256((ROOT / "learn" / n).read_bytes()).hexdigest() != h]
+    if bad: sys.exit(f"locked and changed: {', '.join(bad)}. See STYLE_GUIDE.md.")
 
 
 def main(a):

@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       video: {description: "Video id from posting/plan.json", required: true}
-      decision: {description: "Decision", type: choice, options: [approve, approve_all, undo, pause, resume], default: approve}
+      decision: {description: "Decision", type: choice, options: [approve, approve_all, undo, pause, resume, lessons], default: approve}
 permissions:
   contents: write
   actions: write
@@ -18,6 +18,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {ref: main}
+      - if: inputs.decision == 'lessons'
+        run: pip install --quiet pillow==11.3.0 pygments==2.19.2
       - name: Record the decision
         env:
           VIDEO_ID: ${{ inputs.video }}
@@ -33,6 +35,7 @@ jobs:
             git fetch -q origin main && git reset -q --hard origin/main
             title=$(python3 tools/admin/approve.py)
             git add posting/ledger.json
+            [ ! -f learn/approved.json ] || git add learn/approved.json
             git diff --cached --quiet && { echo "Already recorded."; exit 0; }
             git commit -q -m "Owner decision: $DECISION $VIDEO_ID"
             if git push -q origin HEAD:main; then saved=1; break; fi

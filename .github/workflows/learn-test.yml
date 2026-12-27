@@ -1,0 +1,43 @@
+name: "Lessons: test in a browser"
+on:
+  workflow_dispatch:
+    inputs:
+      lessons: {description: "Lesson names, or empty for all", default: ""}
+  push:
+    branches: [main]
+    paths: ["learn/lessons/**", "learn/template.html", "learn/watch/**", "learn/tracer.py", "learn/build_learn.py", "learn/test_all.py"]
+permissions:
+  contents: read
+concurrency:
+  group: learn-test
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install --quiet pillow==11.3.0 pygments==2.19.2 playwright==1.63.0 pytest
+      - run: python3 -m playwright install --with-deps chromium
+        timeout-minutes: 8
+      - run: python3 -m pytest -q learn/test_release.py
+      - name: Test with the real Python download
+        env:
+          NAMES: ${{ inputs.lessons }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          # after a change to the page itself every lesson is tested, otherwise only the changed lessons
+          if [ -z "$NAMES" ] && git cat-file -e "$BEFORE" 2>/dev/null && git diff --quiet "$BEFORE" HEAD -- learn/template.html learn/watch learn/tracer.py learn/build_learn.py learn/test_all.py; then
+            NAMES=$(git diff --name-only --diff-filter=d "$BEFORE" HEAD -- learn/lessons | cut -d/ -f3 | sort -u | tr '\n' ' ')
+          fi
+          python3 learn/test_all.py $NAMES
+      - name: Tell the owner
+        if: failure()
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          curl -s -o /dev/null "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" --data-urlencode "chat_id=${CHAT_ID}" --data-urlencode "text=Python for AI: a lesson did not pass its test. It will be checked before it goes further." || true

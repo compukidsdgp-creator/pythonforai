@@ -33,7 +33,7 @@ def put(f, name, data):
 
 def order(name):
     """Styles, scripts and pictures first, then new posts, then the pages and lists that link to them."""
-    return (2 if name.endswith((".json", ".xml")) or (name.endswith(".html") and not name.startswith("blog/") and name != "tutorials.html") else 1 if name.endswith(".html") else 0), name
+    return (2 if name.endswith((".json", ".xml")) or (name.endswith(".html") and not name.startswith(("blog/", "learn/")) and name != "tutorials.html") else 1 if name.endswith(".html") else 0), name
 
 
 def plan(f, web, known):

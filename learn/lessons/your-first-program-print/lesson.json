@@ -1,0 +1,609 @@
+{
+ "updated": "2026-12-27",
+ "slug": "your-first-program-print",
+ "title": "Python print(): write your first program",
+ "name": "Your first program: print()",
+ "description": "Write your first Python program with print(). See how Python reads each line and shows text on the screen, then try 5 programs and 5 checked challenges. Free, in English and Hindi.",
+ "h1": [
+  "Make Python say something",
+  "Python से कुछ बुलवाइए"
+ ],
+ "dek": [
+  "print() shows text and numbers on the screen. It is the first command every Python programmer learns.",
+  "print() text और numbers को screen पर दिखाता है। हर Python programmer सबसे पहले यही command सीखता है।"
+ ],
+ "need": [
+  "No experience needed. You can write and run everything on this page.",
+  "पहले से कुछ आना ज़रूरी नहीं। सब कुछ इसी page पर लिखिए और चलाइए।"
+ ],
+ "explain": [
+  "What print() does",
+  "print() क्या करता है"
+ ],
+ "intro": [
+  [
+   "Think of a notice board. You write a message, and everyone can read it. In Python, print() puts your message on the screen.",
+   "एक notice board सोचिए। आप उस पर message लिखते हैं और सब उसे पढ़ते हैं। Python में print() आपका message screen पर लिखता है।"
+  ],
+  [
+   "A program is a list of instructions. Python starts at the first line and goes down, one line at a time. So the first print() shows first.",
+   "Program instructions की एक list है। Python पहली line से शुरू करता है और एक-एक line नीचे जाता है। इसलिए पहला print() पहले दिखता है।"
+  ]
+ ],
+ "anatomy": {
+  "code": "print(\"Hello, world!\")",
+  "parts": [
+   [
+    "print",
+    [
+     "The command. It is always in small letters.",
+     "command का नाम। यह हमेशा small letters में लिखते हैं।"
+    ]
+   ],
+   [
+    "(",
+    [
+     "Brackets open. What you want to show goes inside.",
+     "bracket शुरू। जो दिखाना है, वह इसके अंदर आता है।"
+    ]
+   ],
+   [
+    "\"Hello, world!\"",
+    [
+     "The text. Quotes mark where it starts and ends. They are not shown.",
+     "text। quotes बताते हैं कि text कहाँ शुरू और कहाँ ख़त्म है। वे screen पर नहीं दिखते।"
+    ]
+   ],
+   [
+    ")",
+    [
+     "Brackets close. Every bracket you open must be closed.",
+     "bracket बंद। जो bracket खोला है, उसे बंद करना ज़रूरी है।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "Text and numbers",
+   "Text और numbers"
+  ],
+  "text": [
+   "Text needs quotes. A number does not. Without quotes, Python works the sum out first and shows the answer.",
+   "text को quotes चाहिए, number को नहीं। quotes न हों, तो Python पहले हिसाब करता है और जवाब दिखाता है।"
+  ],
+  "rows": [
+   [
+    "print(\"Hi\")",
+    [
+     "Hi"
+    ]
+   ],
+   [
+    "print(25)",
+    [
+     "25"
+    ]
+   ],
+   [
+    "print(2 + 3)",
+    [
+     "5"
+    ]
+   ],
+   [
+    "print(\"2 + 3\")",
+    [
+     "2 + 3"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "print(Hello)",
+   "good": "print(\"Hello\")",
+   "text": [
+    "The quotes are missing, so Python looks for something named Hello. It says: NameError.",
+    "quotes छूट गए, इसलिए Python Hello नाम की कोई चीज़ ढूँढता है। वह कहेगा: NameError।"
+   ]
+  },
+  {
+   "bad": "Print(\"Hello\")",
+   "good": "print(\"Hello\")",
+   "text": [
+    "Python sees P and p as different letters. The command is print, all small.",
+    "Python के लिए P और p अलग हैं। command print है, सब small letters में।"
+   ]
+  },
+  {
+   "bad": "print(\"Hello\"",
+   "good": "print(\"Hello\")",
+   "text": [
+    "The closing bracket is missing. Python says: SyntaxError: '(' was never closed",
+    "बंद करने वाला bracket छूट गया। Python कहेगा: SyntaxError: '(' was never closed"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "stage",
+  "look": "type",
+  "title": [
+   "Watch Python read your program",
+   "Python को आपका program पढ़ते देखिए"
+  ],
+  "lead": [
+   "Python takes one line, does what it says, and moves to the next. Type your own words and play it again.",
+   "Python एक line लेता है, उसका काम करता है और अगली line पर जाता है। अपने शब्द लिखिए और फिर चलाइए।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "Text",
+     "Text"
+    ],
+    "code": "print(\"Hello, {a}!\")\nprint(\"I live in {b}.\")\nprint(\"Bye!\")",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "Name",
+       "नाम"
+      ],
+      "value": "Asha"
+     },
+     {
+      "id": "b",
+      "label": [
+       "City",
+       "शहर"
+      ],
+      "value": "Kolkata"
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "show the text",
+       "text दिखाओ"
+      ],
+      "out": "Hello, {a}!\n",
+      "say": [
+       "Line 1 runs first. The text inside the quotes goes to the screen. The quotes stay behind.",
+       "सबसे पहले line 1 चली। quotes के अंदर का text screen पर गया। quotes नहीं गए।"
+      ]
+     },
+     {
+      "l": 2,
+      "do": [
+       "show the text",
+       "text दिखाओ"
+      ],
+      "out": "I live in {b}.\n",
+      "say": [
+       "Each print() starts on a *new line* of the screen.",
+       "हर print() screen की *नई line* पर लिखता है।"
+      ]
+     },
+     {
+      "l": 3,
+      "do": [
+       "show the text",
+       "text दिखाओ"
+      ],
+      "out": "Bye!\n",
+      "say": [
+       "No lines are left, so the program ends.",
+       "अब कोई line नहीं बची, इसलिए program ख़त्म।"
+      ]
+     }
+    ]
+   },
+   {
+    "name": [
+     "Numbers",
+     "Numbers"
+    ],
+    "code": "print({a} + {b})\nprint(\"{a} + {b}\")",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "First",
+       "पहला"
+      ],
+      "value": 20,
+      "num": 1
+     },
+     {
+      "id": "b",
+      "label": [
+       "Second",
+       "दूसरा"
+      ],
+      "value": 5,
+      "num": 1
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "work out {a} + {b}, then show {=a+b}",
+       "{a} + {b} का हिसाब करो, फिर {=a+b} दिखाओ"
+      ],
+      "out": "{=a+b}\n",
+      "say": [
+       "There are no quotes, so Python adds first and shows *{=a+b}*.",
+       "quotes नहीं हैं, इसलिए Python पहले जोड़ता है और *{=a+b}* दिखाता है।"
+      ]
+     },
+     {
+      "l": 2,
+      "do": [
+       "show the text as it is",
+       "text जैसा है, वैसा दिखाओ"
+      ],
+      "out": "{a} + {b}\n",
+      "say": [
+       "Now there are quotes, so this is only text. Python does not add anything.",
+       "अब quotes हैं, इसलिए यह सिर्फ़ text है। Python कुछ नहीं जोड़ता।"
+      ]
+     }
+    ]
+   },
+   {
+    "name": [
+     "A mistake",
+     "एक ग़लती"
+    ],
+    "code": "print(\"Start\")\nprint({a})\nprint(\"End\")",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "Word without quotes",
+       "बिना quotes का शब्द"
+      ],
+      "value": "Hello",
+      "pick": [
+       [
+        "Hello",
+        "Hello"
+       ],
+       [
+        "Python",
+        "Python"
+       ],
+       [
+        "India",
+        "India"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "show the text",
+       "text दिखाओ"
+      ],
+      "out": "Start\n",
+      "say": [
+       "Line 1 is correct, so it runs.",
+       "line 1 सही है, इसलिए चलती है।"
+      ]
+     },
+     {
+      "l": 2,
+      "do": [
+       "look for something named {a}",
+       "{a} नाम की चीज़ ढूँढो"
+      ],
+      "bad": "NameError: name '{a}' is not defined",
+      "say": [
+       "{a} has no quotes. Python thinks it is a name and cannot find it. The program *stops here*, so End is never shown.",
+       "{a} के quotes नहीं हैं। Python इसे कोई नाम समझता है और ढूँढ नहीं पाता। program *यहीं रुक जाता है*, इसलिए End कभी नहीं दिखता।"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "hello",
+   "level": 1,
+   "title": [
+    "Hello, world!",
+    "Hello, world!"
+   ],
+   "goal": [
+    "The first program that every programmer writes.",
+    "हर programmer का पहला program।"
+   ],
+   "code": "print(\"Hello, world!\")",
+   "lines": [
+    [
+     1,
+     [
+      "Show the text on the screen, without the quotes.",
+      "text को screen पर दिखाइए, quotes के बिना।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "card",
+   "level": 1,
+   "title": [
+    "Introduce yourself",
+    "अपना परिचय दीजिए"
+   ],
+   "goal": [
+    "Show three lines, one below the other.",
+    "तीन lines, एक के नीचे एक दिखाइए।"
+   ],
+   "code": "print(\"Name: Ravi\")\nprint(\"City: Durgapur\")\nprint(\"Hobby: cricket\")",
+   "lines": [
+    [
+     1,
+     [
+      "The first line of the card.",
+      "card की पहली line।"
+     ]
+    ],
+    [
+     2,
+     [
+      "A new print() starts on a new line.",
+      "नया print() नई line से शुरू होता है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Lines appear in the same order as in the code.",
+      "lines उसी क्रम में दिखती हैं जिसमें code लिखा है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "sums",
+   "level": 2,
+   "title": [
+    "Python as a calculator",
+    "Python एक calculator"
+   ],
+   "goal": [
+    "Let Python work out the answer.",
+    "हिसाब Python को करने दीजिए।"
+   ],
+   "code": "print(15 + 27)\nprint(100 - 36)\nprint(12 * 4)\nprint(20 / 5)",
+   "lines": [
+    [
+     1,
+     [
+      "No quotes, so Python adds: 42.",
+      "quotes नहीं हैं, इसलिए Python जोड़ता है: 42।"
+     ]
+    ],
+    [
+     2,
+     [
+      "- takes away: 64.",
+      "- घटाता है: 64।"
+     ]
+    ],
+    [
+     3,
+     [
+      "* means multiply: 48.",
+      "* का मतलब गुणा: 48।"
+     ]
+    ],
+    [
+     4,
+     [
+      "/ means divide. The answer has a decimal point: 4.0.",
+      "/ का मतलब भाग। जवाब में decimal point आता है: 4.0।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "mix",
+   "level": 2,
+   "title": [
+    "Text and a number together",
+    "Text और number साथ में"
+   ],
+   "goal": [
+    "Use a comma to show two things on one line.",
+    "comma से एक ही line में दो चीज़ें दिखाइए।"
+   ],
+   "code": "print(\"Age:\", 15)\nprint(\"Total marks:\", 45 + 38)\nprint(\"Days in 3 weeks:\", 3 * 7)",
+   "lines": [
+    [
+     1,
+     [
+      "The comma joins text and a number. Python puts a space between them.",
+      "comma text और number को साथ दिखाता है। Python बीच में एक space रखता है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The text is shown as it is. The sum is worked out first.",
+      "text जैसा है वैसा दिखता है। हिसाब पहले होता है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "The same idea with multiplication.",
+      "गुणा के साथ भी यही तरीक़ा।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "tree",
+   "level": 3,
+   "title": [
+    "Draw with letters",
+    "अक्षरों से चित्र"
+   ],
+   "goal": [
+    "Spaces inside the quotes are shown too.",
+    "quotes के अंदर के spaces भी दिखते हैं।"
+   ],
+   "code": "print(\"   *\")\nprint(\"  ***\")\nprint(\" *****\")\nprint(\"   |\")",
+   "lines": [
+    [
+     1,
+     [
+      "Three spaces, then one star.",
+      "तीन spaces, फिर एक star।"
+     ]
+    ],
+    [
+     2,
+     [
+      "One space less, two stars more.",
+      "एक space कम, दो stars ज़्यादा।"
+     ]
+    ],
+    [
+     3,
+     [
+      "The widest part of the tree.",
+      "पेड़ का सबसे चौड़ा हिस्सा।"
+     ]
+    ],
+    [
+     4,
+     [
+      "The trunk, under the first star.",
+      "तना, पहले star के नीचे।"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# Change anything and run it.\nprint(\"Hello, Python!\")\nprint(\"7 x 8 =\", 7 * 8)",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "hello",
+   "title": [
+    "Say good morning",
+    "Good morning कहिए"
+   ],
+   "text": [
+    "Show: Good morning, India!",
+    "दिखाइए: Good morning, India!"
+   ],
+   "start": "# write your print() here\n",
+   "solution": "print(\"Good morning, India!\")",
+   "hint": [
+    "Write print, open the bracket, and put the text in quotes. Close the quotes, then the bracket.",
+    "print लिखिए, bracket खोलिए, text को quotes में रखिए। पहले quotes बंद कीजिए, फिर bracket।"
+   ],
+   "must": [
+    "print("
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "card",
+   "title": [
+    "Three lines",
+    "तीन lines"
+   ],
+   "text": [
+    "Show three lines: Ready, Steady, Go!",
+    "तीन lines दिखाइए: Ready, Steady, Go!"
+   ],
+   "start": "print(\"Ready\")\n# add two more lines\n",
+   "solution": "print(\"Ready\")\nprint(\"Steady\")\nprint(\"Go!\")",
+   "hint": [
+    "Every line of output needs its own print().",
+    "output की हर line के लिए एक अलग print() लिखिए।"
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "sums",
+   "title": [
+    "Let Python multiply",
+    "गुणा Python से कराइए"
+   ],
+   "text": [
+    "Show the answer to 125 x 8. Python must do the multiplication.",
+    "125 x 8 का जवाब दिखाइए। गुणा Python को ही करना है।"
+   ],
+   "start": "# multiply 125 by 8\n",
+   "solution": "print(125 * 8)",
+   "hint": [
+    "Use * to multiply, and no quotes: print(125 * 8).",
+    "गुणा के लिए * लिखिए, quotes के बिना: print(125 * 8)।"
+   ],
+   "must": [
+    "125*8|8*125"
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "mix",
+   "title": [
+    "Pocket money",
+    "जेब ख़र्च"
+   ],
+   "text": [
+    "Show: Money left: 65. You had 100 and spent 35. Python must subtract.",
+    "दिखाइए: Money left: 65। आपके पास 100 थे, 35 ख़र्च हुए। घटाना Python को है।"
+   ],
+   "start": "# text, a comma, then the sum\n",
+   "solution": "print(\"Money left:\", 100 - 35)",
+   "hint": [
+    "Put a comma after the text: print(\"Money left:\", 100 - 35).",
+    "text के बाद comma लगाइए: print(\"Money left:\", 100 - 35)।"
+   ],
+   "must": [
+    "100-35"
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "tree",
+   "title": [
+    "Repair the program",
+    "Program ठीक कीजिए"
+   ],
+   "text": [
+    "This program has three mistakes. Correct them so that it shows both lines.",
+    "इस program में तीन ग़लतियाँ हैं। उन्हें ठीक कीजिए ताकि दोनों lines दिखें।"
+   ],
+   "start": "Print(\"Python is fun\")\nprint(I am learning\"\n",
+   "solution": "print(\"Python is fun\")\nprint(\"I am learning\")",
+   "hint": [
+    "Look at the first letter of line 1, then at the quotes and the bracket of line 2.",
+    "line 1 का पहला अक्षर देखिए, फिर line 2 के quotes और bracket।"
+   ]
+  }
+ ],
+ "hero": "print(\"Hello!\")\nprint(\"I am Python.\")\nprint(10 + 5)",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "12-minute lesson, then 5 challenges",
+  "15 minute का lesson, फिर 5 challenges"
+ ],
+ "play_input": ""
+}
