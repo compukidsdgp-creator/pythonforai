@@ -13,8 +13,9 @@ for vid in sys.argv[1:]:
     spec = json.loads((ROOT / "studio/specs" / f"{vid}.json").read_text(encoding="utf-8")); rows = []
     for sc, i, voice, text, key in C.items(spec):
         f = ROOT / "studio/voice" / vid / f"{key}.opus"
-        if not sc.startswith("reel-") or not f.exists() or (ONLY and key not in ONLY): continue
+        if not f.exists() or (ONLY and key not in ONLY): continue
         seg, _ = m.transcribe(np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(f), "-f", "f32le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout, np.float32), language="hi", beam_size=5); got = " ".join(s.text.strip() for s in seg)
         rows.append((difflib.SequenceMatcher(None, plain(text), plain(got)).ratio(), sc, i + 1, text, got))
     print(f"## {vid}: {len(rows)} lines")
-    for r, sc, i, t, g in sorted(rows): print(f"{r:.2f} {sc} line {i}\n   script: {t}\n   heard:  {g}")
+    for r, sc, i, t, g in sorted(rows):
+        if r < .9 or sc.startswith("reel-"): print(f"{r:.2f} {sc} line {i}\n   script: {t}\n   heard:  {g}")

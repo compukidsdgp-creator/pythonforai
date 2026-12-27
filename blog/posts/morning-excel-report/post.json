@@ -1,0 +1,162 @@
+{
+ "video": "pfa_excel_auto",
+ "name": "Morning Excel Report",
+ "title": "Python Excel automation: a daily report on Telegram",
+ "h1": "An Excel report that makes itself every morning",
+ "dek": "You fill a Google Sheet. Python turns it into an Excel report with a chart, and GitHub sends it to your phone every morning, even with your laptop off.",
+ "description": "Automate an Excel report with Python: read a Google Sheet, build the file with openpyxl and send it on Telegram every morning. Free, full code.",
+ "card": "A Google Sheet becomes an Excel report on your phone every morning.",
+ "thumb_alt": "Auto Excel thumbnail: an Excel sales report with four cards and a seven-day chart, above a Telegram message that says Report is ready",
+ "category": "Projects",
+ "tech": "Automation",
+ "stack": [
+  "Python",
+  "Excel",
+  "Telegram"
+ ],
+ "level": "For beginners who know basic Python.",
+ "project": "projects/morning-excel-report",
+ "files": [
+  "sales.py",
+  "report.py",
+  "main.py",
+  ".github/workflows/report.yml"
+ ],
+ "steps": [
+  {
+   "file": "sales.py",
+   "lines": [
+    "def csv_link",
+    "format=csv"
+   ],
+   "title": "Turn the sheet link into data",
+   "text": "The link you copy opens a web page. <code>csv_link</code> takes the sheet's ID out of it and builds the export link, which returns only the rows."
+  },
+  {
+   "file": "sales.py",
+   "lines": [
+    "except (requests",
+    "from None"
+   ],
+   "title": "Explain problems, hide the link",
+   "text": "If the sheet does not open, the program tells you to check the sharing setting. It never prints the original error, because that contains your private link."
+  },
+  {
+   "file": "sales.py",
+   "lines": [
+    "def to_date",
+    "return dates"
+   ],
+   "title": "Read dates day first",
+   "text": "This is the important one. Left alone, pandas can read 11/02/2027 as 2 November. We give the format ourselves, then try a few other common styles."
+  },
+  {
+   "file": "sales.py",
+   "lines": [
+    "bad = (",
+    "return good"
+   ],
+   "title": "Skip a bad row, but say so",
+   "text": "A missing price or a word in the Units column should not stop the report. The row is left out and its number goes into the message, so you can fix it."
+  },
+  {
+   "file": "sales.py",
+   "lines": [
+    "by_day =",
+    "total, before"
+   ],
+   "title": "Yesterday and the day before",
+   "text": "<code>groupby</code> adds up the revenue of each day. Picking two days from it gives the total and the change."
+  },
+  {
+   "file": "report.py",
+   "lines": [
+    "cards = [",
+    "finished number"
+   ],
+   "title": "Write numbers, not formulas",
+   "text": "Python can write a formula, but the cell has no answer until Excel opens the file and calculates it. A phone preview may then show an empty cell. A finished number always shows."
+  },
+  {
+   "file": "report.py",
+   "lines": [
+    "chart = BarChart",
+    "ws.add_chart"
+   ],
+   "title": "Add the chart",
+   "text": "The chart points at the seven-day table, so its bars and labels come from the same cells you can read."
+  },
+  {
+   "file": "main.py",
+   "lines": [
+    "def send_file",
+    "return False"
+   ],
+   "title": "Send the file",
+   "text": "<code>sendDocument</code> uploads the Excel file with a short summary as its caption. If the internet fails, we return <code>False</code>, because the error text would contain your bot token."
+  },
+  {
+   "file": "report.yml",
+   "lines": [
+    "schedule:",
+    "timezone"
+   ],
+   "title": "Every morning, in Indian time",
+   "text": "GitHub's schedule uses UTC unless you name a time zone. With this line, 7:13 means 7:13 in India. The odd minute avoids the busy start of the hour."
+  }
+ ],
+ "chapters": [
+  [
+   0,
+   "The result"
+  ],
+  [
+   22,
+   "What we will build"
+  ],
+  [
+   68,
+   "Install and try it"
+  ],
+  [
+   92,
+   "Read the Google Sheet"
+  ],
+  [
+   121,
+   "Day first or month first?"
+  ],
+  [
+   160,
+   "Yesterday's numbers"
+  ],
+  [
+   189,
+   "Build the Excel file"
+  ],
+  [
+   225,
+   "Send it on Telegram"
+  ],
+  [
+   311,
+   "Put it on GitHub"
+  ],
+  [
+   347,
+   "Run it every morning"
+  ],
+  [
+   386,
+   "Your challenge"
+  ]
+ ],
+ "run_lead": "This is the heart of the report in plain Python, with one bad row on purpose. Change a row, then run it. Nothing to install.",
+ "setup": "<li><b>Copy the project and make a sample report</b>No accounts needed. The sample sales are made up.<div class=\"cmd\"><span>pip install -r requirements.txt</span><button>Copy</button></div><div class=\"cmd\"><span>python main.py --dry-run</span><button>Copy</button></div></li>\n<li><b>Make your Google Sheet</b>The first row must be <code>Date</code>, <code>Product</code>, <code>Units</code>, <code>Price</code>. Choose Share, then Anyone with the link, then Viewer, and copy the link.</li>\n<li><b>Make your Telegram bot</b>Open @BotFather, send <code>/newbot</code> and copy the token. Send your new bot any message, then open this address with your token to find your chat ID.<div class=\"cmd\"><span>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</span><button>Copy</button></div></li>\n<li><b>Put it in your own GitHub repo</b>Open Settings, then Secrets and variables, then Actions. Add <code>SHEET_URL</code>, <code>BOT_TOKEN</code> and <code>CHAT_ID</code>.</li>\n<li><b>Test it</b>Open Actions, choose Morning Excel report and press Run workflow. The file should reach your phone. If it does not, open the log: the message tells you what to check.</li>",
+ "know": "<div><h3>The link is the key</h3><p>Anyone who has the sheet's link can read the sheet. Keep it in GitHub Secrets, and don't put customer names or phone numbers in it.</p></div><div><h3>GitHub can run late</h3><p>It can also skip a run when it is very busy, and it pauses schedules in public repos after 60 days without activity.</p></div><div><h3>It costs nothing</h3><p>Every tool here has a free plan that covers one small report a day. You can read the file on any phone or computer that opens Excel files.</p></div><div><h3>“No sales for this day”?</h3><p>Look at the dates first. If your sheet shows the month first, change it in File, Settings, Locale to India.</p></div>",
+ "github": "Code, sample data, tests and both workflows, under the MIT licence.",
+ "turn": "Send a weekly report every Monday, or start the message with a warning when yesterday's sales are below a limit you choose. Then share what you built.",
+ "share": "An Excel report that makes itself, with Python: ",
+ "needs": "Python 3, pandas, openpyxl, requests",
+ "seconds": 419
+}
