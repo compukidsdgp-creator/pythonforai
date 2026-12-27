@@ -8,6 +8,8 @@ from apis import ApiError
 
 V = "pfa_person_alert"
 PLAN = post.load()[0]
+FIRST = ["pfa_person_alert", "pfa_excel_dash", "pfa_phone_distraction", "pfa_weather_alert"]          # finished videos, so the tests do not depend on the plan's order
+PLAN["longs"].sort(key=lambda v: FIRST.index(v["id"]) if v["id"] in FIRST else 9)
 at = lambda s: datetime.strptime(s, "%Y-%m-%d %H:%M").replace(tzinfo=post.IST)
 LAUNCH = at("2027-02-02 18:00")
 

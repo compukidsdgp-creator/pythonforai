@@ -10,8 +10,11 @@
    "group": "Data skills",
    "playlist": "Advanced Excel",
    "id": "pfa_excel_dash",
-   "date": "2027-02-05",
-   "status": "Approved"
+   "date": "2027-02-19",
+   "status": "Approved",
+   "demand": "Good",
+   "small": "Rarely",
+   "why": "Year-end office work. Already finished"
   },
   {
    "pl": 1,
@@ -22,8 +25,11 @@
    "group": "Data skills",
    "playlist": "Advanced Excel",
    "id": "pfa_xlookup",
-   "date": "2027-02-26",
-   "status": "Scheduled"
+   "date": "2027-03-09",
+   "status": "Scheduled",
+   "demand": "High",
+   "small": "Sometimes",
+   "why": "Steady search all year, busy at year-end"
   },
   {
    "pl": 1,
@@ -47,7 +53,10 @@
    "playlist": "Advanced Excel",
    "id": "pfa_power_query",
    "date": "2027-08-03",
-   "status": "Scheduled"
+   "status": "Scheduled",
+   "demand": "Low",
+   "small": "Rarely",
+   "why": "Office skill, steady search"
   },
   {
    "pl": 1,
@@ -106,8 +115,11 @@
    "group": "Data skills",
    "playlist": "SQL for data analysis",
    "id": "pfa_sql_start",
-   "date": "2027-10-15",
-   "status": "Scheduled"
+   "date": "2027-07-23",
+   "status": "Scheduled",
+   "demand": "Low",
+   "small": "Rarely",
+   "why": "Data jobs, placement season"
   },
   {
    "pl": 2,
@@ -141,9 +153,12 @@
    "no": "2.4",
    "group": "Data skills",
    "playlist": "SQL for data analysis",
-   "id": "",
-   "date": "",
-   "status": "In the pool"
+   "id": "pfa_sql_interview",
+   "date": "2027-07-09",
+   "status": "Scheduled",
+   "demand": "Low",
+   "small": "Rarely",
+   "why": "Placement season"
   },
   {
    "pl": 2,
@@ -249,9 +264,12 @@
    "no": "4.1",
    "group": "Data skills",
    "playlist": "Power BI",
-   "id": "",
-   "date": "",
-   "status": "In the pool"
+   "id": "pfa_power_bi_start",
+   "date": "2027-07-13",
+   "status": "Scheduled",
+   "demand": "Low",
+   "small": "Sometimes",
+   "why": "Placement season"
   },
   {
    "pl": 4,
@@ -322,8 +340,11 @@
    "group": "Automation",
    "playlist": "Python automation",
    "id": "pfa_sort_files",
-   "date": "2027-06-01",
-   "status": "Scheduled"
+   "date": "2027-09-21",
+   "status": "Scheduled",
+   "demand": "Low",
+   "small": "Rarely",
+   "why": "Everyday use"
   },
   {
    "pl": 5,
@@ -406,8 +427,11 @@
    "group": "Automation",
    "playlist": "Excel automation",
    "id": "pfa_excel_auto",
-   "date": "2027-02-16",
-   "status": "Approved"
+   "date": "2027-03-05",
+   "status": "Approved",
+   "demand": "Low",
+   "small": "Rarely",
+   "why": "Financial year-end reports. Already finished"
   },
   {
    "pl": 6,
@@ -418,8 +442,11 @@
    "group": "Automation",
    "playlist": "Excel automation",
    "id": "pfa_excel_merge",
-   "date": "2027-03-02",
-   "status": "Scheduled"
+   "date": "2027-10-08",
+   "status": "Scheduled",
+   "demand": "Low",
+   "small": "Rarely",
+   "why": "Office skill"
   },
   {
    "pl": 6,
@@ -478,8 +505,11 @@
    "group": "Automation",
    "playlist": "GitHub automations",
    "id": "pfa_python_daily",
-   "date": "2027-02-19",
-   "status": "Scheduled"
+   "date": "2027-10-01",
+   "status": "Scheduled",
+   "demand": "Low",
+   "small": "Rarely",
+   "why": "Supports the automation videos"
   },
   {
    "pl": 7,
@@ -526,8 +556,11 @@
    "group": "Automation",
    "playlist": "Streamlit apps",
    "id": "pfa_weather_alert",
-   "date": "2027-02-12",
-   "status": "Approved"
+   "date": "2027-06-01",
+   "status": "Approved",
+   "demand": "Low",
+   "small": "Rarely",
+   "why": "Monsoon begins. Already finished"
   },
   {
    "pl": 8,
@@ -574,8 +607,11 @@
    "group": "Automation",
    "playlist": "Streamlit apps",
    "id": "pfa_streamlit_deploy",
-   "date": "2027-08-24",
-   "status": "Scheduled"
+   "date": "2027-09-17",
+   "status": "Scheduled",
+   "demand": "Low",
+   "small": "Sometimes",
+   "why": "Helps earlier app videos"
   },
   {
    "pl": 8,
@@ -670,8 +706,12 @@
    "group": "AI projects",
    "playlist": "Generative AI projects",
    "id": "pfa_chat_pdf",
-   "date": "2027-02-23",
-   "status": "Scheduled"
+   "date": "2027-09-14",
+   "status": "Scheduled",
+   "demand": "Low",
+   "small": "Rarely",
+   "angle": "Ask your textbook anything",
+   "why": "Low demand under this name. Needs a fresh angle"
   },
   {
    "pl": 10,
@@ -694,8 +734,11 @@
    "group": "AI projects",
    "playlist": "Generative AI projects",
    "id": "pfa_resume",
-   "date": "2027-09-14",
-   "status": "Scheduled"
+   "date": "2027-07-06",
+   "status": "Scheduled",
+   "demand": "Good",
+   "small": "Sometimes",
+   "why": "Placement season"
   },
   {
    "pl": 10,
@@ -705,9 +748,13 @@
    "no": "10.4",
    "group": "AI projects",
    "playlist": "Generative AI projects",
-   "id": "",
-   "date": "",
-   "status": "In the pool"
+   "id": "pfa_photo_notes",
+   "date": "2027-04-27",
+   "status": "Scheduled",
+   "demand": "High",
+   "small": null,
+   "angle": "One photo becomes neat study notes",
+   "why": "Entrance exam study time"
   },
   {
    "pl": 10,
@@ -826,8 +873,11 @@
    "group": "AI projects",
    "playlist": "Phone camera vision",
    "id": "pfa_person_alert",
-   "date": "2027-02-02",
-   "status": "Approved"
+   "date": "2027-04-09",
+   "status": "Approved",
+   "demand": "Low",
+   "small": "Sometimes",
+   "why": "Fills a build gap. Already finished"
   },
   {
    "pl": 12,
@@ -909,9 +959,13 @@
    "no": "13.3",
    "group": "AI projects",
    "playlist": "AI agents and automation",
-   "id": "",
-   "date": "",
-   "status": "In the pool"
+   "id": "pfa_claude_code_app",
+   "date": "2027-06-08",
+   "status": "Scheduled",
+   "demand": "High",
+   "small": "Sometimes",
+   "angle": "I built an app by talking to Claude Code",
+   "why": "Claude Code is a popular search"
   },
   {
    "pl": 13,
@@ -957,9 +1011,12 @@
    "no": "14.1",
    "group": "AI projects",
    "playlist": "Final-year and college projects",
-   "id": "",
-   "date": "",
-   "status": "In the pool"
+   "id": "pfa_final_year_ml",
+   "date": "2027-07-02",
+   "status": "Scheduled",
+   "demand": "Unclear",
+   "small": null,
+   "why": "New college session"
   },
   {
    "pl": 14,
@@ -1042,8 +1099,12 @@
    "group": "AI projects",
    "playlist": "Gen AI automation with Claude",
    "id": "pfa_claude_cronjob",
-   "date": "2027-03-05",
-   "status": "Scheduled"
+   "date": "2027-02-23",
+   "status": "Scheduled",
+   "demand": "High",
+   "small": "Often",
+   "angle": "Claude does my daily work while I sleep",
+   "why": "Claude is the strongest search word we measured"
   },
   {
    "pl": 18,
@@ -1150,8 +1211,12 @@
    "group": "Websites",
    "playlist": "AI Website Lab",
    "id": "pfa_free_website",
-   "date": "2027-03-30",
-   "status": "Scheduled"
+   "date": "2027-02-26",
+   "status": "Scheduled",
+   "demand": "High",
+   "small": "Often",
+   "angle": "Free website with AI, live in one evening",
+   "why": "Good demand, and small channels do well"
   },
   {
    "pl": 19,
@@ -1174,8 +1239,11 @@
    "group": "Websites",
    "playlist": "AI Website Lab",
    "id": "pfa_godaddy_auto",
-   "date": "2027-05-18",
-   "status": "Scheduled"
+   "date": "2027-08-24",
+   "status": "Scheduled",
+   "demand": "Good",
+   "small": "Rarely",
+   "why": "Website owners"
   },
   {
    "pl": 19,
@@ -1210,8 +1278,11 @@
    "group": "Websites",
    "playlist": "AI Website Lab",
    "id": "pfa_site_bugs",
-   "date": "2027-03-16",
-   "status": "Scheduled"
+   "date": "2027-04-06",
+   "status": "Scheduled",
+   "demand": "High",
+   "small": "Often",
+   "why": "Claude Code is a popular search"
   },
   {
    "pl": 19,
@@ -1222,8 +1293,11 @@
    "group": "Websites",
    "playlist": "AI Website Lab",
    "id": "pfa_excel_website",
-   "date": "2027-04-27",
-   "status": "Scheduled"
+   "date": "2027-06-11",
+   "status": "Scheduled",
+   "demand": "Good",
+   "small": "Rarely",
+   "why": "Good demand"
   },
   {
    "pl": 19,
@@ -1774,8 +1848,11 @@
    "group": "AI projects",
    "playlist": "Phone camera vision",
    "id": "pfa_phone_distraction",
-   "date": "2027-02-09",
-   "status": "Approved"
+   "date": "2027-02-12",
+   "status": "Approved",
+   "demand": "Low",
+   "small": "Rarely",
+   "why": "Exam season. Already finished"
   },
   {
    "pl": 12,
@@ -2266,8 +2343,11 @@
    "group": "AI projects",
    "playlist": "AI agents and automation",
    "id": "pfa_mcp",
-   "date": "2027-04-13",
-   "status": "Scheduled"
+   "date": "2027-04-02",
+   "status": "Scheduled",
+   "demand": "High",
+   "small": "Often",
+   "why": "Good demand, small channels do well"
   },
   {
    "pl": 8,
@@ -2278,8 +2358,11 @@
    "group": "Automation",
    "playlist": "Streamlit apps",
    "id": "pfa_ai_chatbot",
-   "date": "2027-06-11",
-   "status": "Scheduled"
+   "date": "2027-07-30",
+   "status": "Scheduled",
+   "demand": "Low",
+   "small": "Sometimes",
+   "why": "College project time"
   },
   {
    "pl": 1,
@@ -2290,8 +2373,11 @@
    "group": "Data skills",
    "playlist": "Advanced Excel",
    "id": "pfa_student_marks",
-   "date": "2027-06-22",
-   "status": "Scheduled"
+   "date": "2027-05-21",
+   "status": "Scheduled",
+   "demand": "Good",
+   "small": null,
+   "why": "Exam results season"
   },
   {
    "pl": 21,
@@ -2302,8 +2388,11 @@
    "group": "AI projects",
    "playlist": "Offline AI (free, private)",
    "id": "pfa_offline_ai",
-   "date": "2027-07-02",
-   "status": "Scheduled"
+   "date": "2027-08-10",
+   "status": "Scheduled",
+   "demand": "Low",
+   "small": "Sometimes",
+   "why": "Smaller but loyal audience"
   },
   {
    "pl": 1,
@@ -2314,8 +2403,12 @@
    "group": "Data skills",
    "playlist": "Advanced Excel",
    "id": "pfa_ai_excel",
-   "date": "2027-07-13",
-   "status": "Scheduled"
+   "date": "2027-03-16",
+   "status": "Scheduled",
+   "demand": "High",
+   "small": "Rarely",
+   "angle": "I gave my Excel work to AI",
+   "why": "High demand, last weeks of the financial year"
   },
   {
    "pl": 20,
@@ -2326,8 +2419,11 @@
    "group": "AI projects",
    "playlist": "AI coding tools (free plans)",
    "id": "pfa_ai_coding_tools",
-   "date": "2027-07-23",
-   "status": "Scheduled"
+   "date": "2027-04-16",
+   "status": "Scheduled",
+   "demand": "High",
+   "small": "Often",
+   "why": "High demand for free AI tools"
   },
   {
    "pl": 21,
@@ -2338,8 +2434,11 @@
    "group": "AI projects",
    "playlist": "Offline AI (free, private)",
    "id": "pfa_offline_notes",
-   "date": "2027-08-13",
-   "status": "Scheduled"
+   "date": "2027-10-05",
+   "status": "Scheduled",
+   "demand": "High",
+   "small": "Sometimes",
+   "why": "Smaller audience"
   },
   {
    "pl": 13,
@@ -2350,8 +2449,12 @@
    "group": "AI projects",
    "playlist": "AI agents and automation",
    "id": "pfa_research_agent",
-   "date": "2027-09-03",
-   "status": "Scheduled"
+   "date": "2027-03-02",
+   "status": "Scheduled",
+   "demand": "High",
+   "small": "Sometimes",
+   "angle": "Build your first AI agent in Hindi",
+   "why": "AI agents are in high demand"
   },
   {
    "pl": 20,
@@ -2362,8 +2465,11 @@
    "group": "AI projects",
    "playlist": "AI coding tools (free plans)",
    "id": "pfa_codex_app",
-   "date": "2027-09-24",
-   "status": "Scheduled"
+   "date": "2027-07-27",
+   "status": "Scheduled",
+   "demand": "Good",
+   "small": "Sometimes",
+   "why": "AI coding tools"
   },
   {
    "pl": 5,
@@ -2374,8 +2480,11 @@
    "group": "Automation",
    "playlist": "Python automation",
    "id": "pfa_excel_emails",
-   "date": "2027-10-01",
-   "status": "Scheduled"
+   "date": "2027-09-07",
+   "status": "Scheduled",
+   "demand": "Low",
+   "small": "Rarely",
+   "why": "Festive season greetings"
   },
   {
    "pl": 13,
@@ -2386,8 +2495,12 @@
    "group": "AI projects",
    "playlist": "AI agents and automation",
    "id": "pfa_multi_agent",
-   "date": "2027-10-08",
-   "status": "Scheduled"
+   "date": "2027-04-13",
+   "status": "Scheduled",
+   "demand": "High",
+   "small": "Often",
+   "angle": "Three AI agents do one job",
+   "why": "High demand for agent systems"
   },
   {
    "pl": 10,
@@ -2626,8 +2739,11 @@
    "no": "22.1",
    "group": "Work and life",
    "playlist": "Digital marketing automation",
-   "date": "2027-04-02",
-   "status": "Scheduled"
+   "date": "2027-06-04",
+   "status": "Scheduled",
+   "demand": "Good",
+   "small": "Sometimes",
+   "why": "Good demand for AI in SEO"
   },
   {
    "pl": 22,
@@ -2638,8 +2754,11 @@
    "no": "22.2",
    "group": "Work and life",
    "playlist": "Digital marketing automation",
-   "date": "2027-05-07",
-   "status": "Scheduled"
+   "date": "2027-09-24",
+   "status": "Scheduled",
+   "demand": "Low",
+   "small": "Sometimes",
+   "why": "Website owners"
   },
   {
    "pl": 22,
@@ -2650,8 +2769,11 @@
    "no": "22.3",
    "group": "Work and life",
    "playlist": "Digital marketing automation",
-   "date": "2027-06-15",
-   "status": "Scheduled"
+   "date": "2027-08-13",
+   "status": "Scheduled",
+   "demand": "Good",
+   "small": "Rarely",
+   "why": "Website owners"
   },
   {
    "pl": 22,
@@ -2662,8 +2784,10 @@
    "no": "22.4",
    "group": "Work and life",
    "playlist": "Digital marketing automation",
-   "date": "2027-08-17",
-   "status": "Scheduled"
+   "date": "",
+   "status": "In the pool",
+   "demand": "Low",
+   "small": "Rarely"
   },
   {
    "pl": 22,
@@ -2674,8 +2798,11 @@
    "no": "22.5",
    "group": "Work and life",
    "playlist": "Digital marketing automation",
-   "date": "2027-09-17",
-   "status": "Scheduled"
+   "date": "2027-08-20",
+   "status": "Scheduled",
+   "demand": "Good",
+   "small": "Sometimes",
+   "why": "Website owners"
   },
   {
    "pl": 22,
@@ -2686,8 +2813,11 @@
    "no": "22.6",
    "group": "Work and life",
    "playlist": "Digital marketing automation",
-   "date": "2027-03-19",
-   "status": "Scheduled"
+   "date": "2027-09-03",
+   "status": "Scheduled",
+   "demand": "Low",
+   "small": "Rarely",
+   "why": "Festive season enquiries"
   },
   {
    "pl": 22,
@@ -2698,8 +2828,10 @@
    "no": "22.7",
    "group": "Work and life",
    "playlist": "Digital marketing automation",
-   "date": "2027-10-12",
-   "status": "Scheduled"
+   "date": "",
+   "status": "In the pool",
+   "demand": "Low",
+   "small": "Rarely"
   },
   {
    "pl": 22,
@@ -2722,8 +2854,10 @@
    "no": "22.9",
    "group": "Work and life",
    "playlist": "Digital marketing automation",
-   "date": "2027-07-16",
-   "status": "Scheduled"
+   "date": "",
+   "status": "In the pool",
+   "demand": "Low",
+   "small": "Rarely"
   },
   {
    "pl": 22,
@@ -2746,8 +2880,11 @@
    "no": "23.1",
    "group": "Work and life",
    "playlist": "Business automation",
-   "date": "2027-04-16",
-   "status": "Scheduled"
+   "date": "2027-05-25",
+   "status": "Scheduled",
+   "demand": "Good",
+   "small": "Sometimes",
+   "why": "New financial year"
   },
   {
    "pl": 23,
@@ -2758,8 +2895,11 @@
    "no": "23.2",
    "group": "Work and life",
    "playlist": "Business automation",
-   "date": "2027-06-25",
-   "status": "Scheduled"
+   "date": "2027-06-18",
+   "status": "Scheduled",
+   "demand": "Good",
+   "small": "Rarely",
+   "why": "Good demand for AI support agents"
   },
   {
    "pl": 23,
@@ -2770,8 +2910,11 @@
    "no": "23.3",
    "group": "Work and life",
    "playlist": "Business automation",
-   "date": "2027-05-21",
-   "status": "Scheduled"
+   "date": "2027-03-19",
+   "status": "Scheduled",
+   "demand": "Good",
+   "small": "Sometimes",
+   "why": "Before 31 March"
   },
   {
    "pl": 23,
@@ -2782,8 +2925,12 @@
    "no": "23.4",
    "group": "Work and life",
    "playlist": "Business automation",
-   "date": "2027-09-28",
-   "status": "Scheduled"
+   "date": "2027-05-11",
+   "status": "Scheduled",
+   "demand": "Good",
+   "small": "Sometimes",
+   "angle": "WhatsApp reminders that send after you approve",
+   "why": "WhatsApp automation is a popular search"
   },
   {
    "pl": 23,
@@ -2794,8 +2941,11 @@
    "no": "23.5",
    "group": "Work and life",
    "playlist": "Business automation",
-   "date": "2027-08-27",
-   "status": "Scheduled"
+   "date": "2027-08-06",
+   "status": "Scheduled",
+   "demand": "Good",
+   "small": "Rarely",
+   "why": "Stock before the festive season"
   },
   {
    "pl": 23,
@@ -2818,8 +2968,11 @@
    "no": "23.7",
    "group": "Work and life",
    "playlist": "Business automation",
-   "date": "2027-07-27",
-   "status": "Scheduled"
+   "date": "2027-08-17",
+   "status": "Scheduled",
+   "demand": "Low",
+   "small": "Sometimes",
+   "why": "Small business"
   },
   {
    "pl": 23,
@@ -2866,8 +3019,11 @@
    "no": "24.1",
    "group": "Work and life",
    "playlist": "Everyday life automation",
-   "date": "2027-08-06",
-   "status": "Scheduled"
+   "date": "2027-09-10",
+   "status": "Scheduled",
+   "demand": "Low",
+   "small": "Rarely",
+   "why": "Everyday use"
   },
   {
    "pl": 24,
@@ -2878,8 +3034,11 @@
    "no": "24.2",
    "group": "Work and life",
    "playlist": "Everyday life automation",
-   "date": "2027-04-30",
-   "status": "Scheduled"
+   "date": "2027-09-28",
+   "status": "Scheduled",
+   "demand": "Low",
+   "small": "Rarely",
+   "why": "Everyday use"
   },
   {
    "pl": 24,
@@ -2890,8 +3049,10 @@
    "no": "24.3",
    "group": "Work and life",
    "playlist": "Everyday life automation",
-   "date": "2027-06-04",
-   "status": "Scheduled"
+   "date": "",
+   "status": "In the pool",
+   "demand": "Low",
+   "small": "Rarely"
   },
   {
    "pl": 24,
@@ -2902,8 +3063,10 @@
    "no": "24.4",
    "group": "Work and life",
    "playlist": "Everyday life automation",
-   "date": "2027-10-05",
-   "status": "Scheduled"
+   "date": "",
+   "status": "In the pool",
+   "demand": "Low",
+   "small": "Rarely"
   },
   {
    "pl": 24,
@@ -2938,8 +3101,11 @@
    "no": "24.7",
    "group": "Work and life",
    "playlist": "Everyday life automation",
-   "date": "2027-09-07",
-   "status": "Scheduled"
+   "date": "2027-08-27",
+   "status": "Scheduled",
+   "demand": "Low",
+   "small": "Rarely",
+   "why": "Everyday use"
   },
   {
    "pl": 24,
@@ -2962,8 +3128,12 @@
    "no": "24.9",
    "group": "Work and life",
    "playlist": "Everyday life automation",
-   "date": "2027-07-06",
-   "status": "Scheduled"
+   "date": "2027-06-22",
+   "status": "Scheduled",
+   "demand": "Unclear",
+   "small": null,
+   "angle": "An AI agent that briefs me every morning",
+   "why": "AI agent angle for a daily job"
   },
   {
    "pl": 24,
@@ -2986,8 +3156,10 @@
    "no": "25.1",
    "group": "Trending",
    "playlist": "Trending India projects",
-   "date": "2027-03-23",
-   "status": "Scheduled"
+   "date": "",
+   "status": "In the pool",
+   "demand": "Low",
+   "small": "Rarely"
   },
   {
    "pl": 25,
@@ -2998,8 +3170,12 @@
    "no": "25.2",
    "group": "Trending",
    "playlist": "Trending India projects",
-   "date": "2027-06-08",
-   "status": "Scheduled"
+   "date": "2027-05-07",
+   "status": "Scheduled",
+   "demand": "High",
+   "small": "Often",
+   "angle": "Is the jeweller's bill right? Check it in 10 seconds",
+   "why": "Two days before Akshaya Tritiya"
   },
   {
    "pl": 25,
@@ -3010,8 +3186,11 @@
    "no": "25.3",
    "group": "Trending",
    "playlist": "Trending India projects",
-   "date": "2027-03-26",
-   "status": "Scheduled"
+   "date": "2027-04-23",
+   "status": "Scheduled",
+   "demand": "Low",
+   "small": "Rarely",
+   "why": "Middle of the T20 season"
   },
   {
    "pl": 25,
@@ -3022,8 +3201,10 @@
    "no": "25.4",
    "group": "Trending",
    "playlist": "Trending India projects",
-   "date": "2027-04-09",
-   "status": "Scheduled"
+   "date": "",
+   "status": "In the pool",
+   "demand": "Low",
+   "small": "Rarely"
   },
   {
    "pl": 25,
@@ -3034,8 +3215,10 @@
    "no": "25.5",
    "group": "Trending",
    "playlist": "Trending India projects",
-   "date": "2027-04-23",
-   "status": "Scheduled"
+   "date": "",
+   "status": "In the pool",
+   "demand": "Low",
+   "small": "Rarely"
   },
   {
    "pl": 25,
@@ -3047,7 +3230,10 @@
    "group": "Trending",
    "playlist": "Trending India projects",
    "date": "2027-05-14",
-   "status": "Scheduled"
+   "status": "Scheduled",
+   "demand": "Low",
+   "small": "Rarely",
+   "why": "Last league week, when people search for it"
   },
   {
    "pl": 25,
@@ -3058,8 +3244,11 @@
    "no": "25.7",
    "group": "Trending",
    "playlist": "Trending India projects",
-   "date": "2027-09-10",
-   "status": "Scheduled"
+   "date": "2027-07-20",
+   "status": "Scheduled",
+   "demand": "Low",
+   "small": "Sometimes",
+   "why": "Income tax return time"
   },
   {
    "pl": 25,
@@ -3071,7 +3260,10 @@
    "group": "Trending",
    "playlist": "Trending India projects",
    "date": "2027-05-28",
-   "status": "Scheduled"
+   "status": "Scheduled",
+   "demand": "Good",
+   "small": "Sometimes",
+   "why": "T20 final weekend"
   },
   {
    "pl": 26,
@@ -3082,8 +3274,12 @@
    "no": "26.1",
    "group": "Trending",
    "playlist": "Jarvis: your own voice assistant",
-   "date": "2027-03-12",
-   "status": "Scheduled"
+   "date": "2027-02-02",
+   "status": "Scheduled",
+   "demand": "Good",
+   "small": "Often",
+   "angle": "I built my own Jarvis in Hindi, free",
+   "why": "Launch. Strong demand, and small channels win here most often"
   },
   {
    "pl": 26,
@@ -3094,8 +3290,12 @@
    "no": "26.2",
    "group": "Trending",
    "playlist": "Jarvis: your own voice assistant",
-   "date": "",
-   "status": "In the pool"
+   "date": "2027-03-12",
+   "status": "Scheduled",
+   "demand": "High",
+   "small": "Often",
+   "angle": "Jarvis controls my laptop by voice",
+   "why": "Follow-up to the launch video. 7 of 8 small channels did well"
   },
   {
    "pl": 26,
@@ -3106,8 +3306,11 @@
    "no": "26.3",
    "group": "Trending",
    "playlist": "Jarvis: your own voice assistant",
-   "date": "2027-06-18",
-   "status": "Scheduled"
+   "date": "2027-08-31",
+   "status": "Scheduled",
+   "demand": "Low",
+   "small": "Sometimes",
+   "why": "Third part of the Jarvis series"
   },
   {
    "pl": 26,
@@ -3130,8 +3333,12 @@
    "no": "26.5",
    "group": "Trending",
    "playlist": "Jarvis: your own voice assistant",
-   "date": "2027-07-30",
-   "status": "Scheduled"
+   "date": "2027-03-30",
+   "status": "Scheduled",
+   "demand": "High",
+   "small": "Sometimes",
+   "angle": "An AI that answers calls in Hindi",
+   "why": "Voice agents are in high demand"
   },
   {
    "pl": 26,
@@ -3178,8 +3385,12 @@
    "no": "27.1",
    "group": "Trending",
    "playlist": "Vibe coding and AI face-offs",
-   "date": "2027-03-09",
-   "status": "Scheduled"
+   "date": "2027-02-16",
+   "status": "Scheduled",
+   "demand": "High",
+   "small": "Sometimes",
+   "angle": "One prompt, three AIs: who builds the best app?",
+   "why": "Gemini and Claude were both in India's top 10 searches of 2026"
   },
   {
    "pl": 27,
@@ -3191,7 +3402,10 @@
    "group": "Trending",
    "playlist": "Vibe coding and AI face-offs",
    "date": "2027-05-04",
-   "status": "Scheduled"
+   "status": "Scheduled",
+   "demand": "High",
+   "small": "Rarely",
+   "why": "High demand for vibe coding"
   },
   {
    "pl": 27,
@@ -3202,8 +3416,12 @@
    "no": "27.3",
    "group": "Trending",
    "playlist": "Vibe coding and AI face-offs",
-   "date": "2027-06-29",
-   "status": "Scheduled"
+   "date": "2027-02-05",
+   "status": "Scheduled",
+   "demand": "High",
+   "small": "Sometimes",
+   "angle": "I made an app using only my phone",
+   "why": "Strong demand. Anyone with a phone can follow"
   },
   {
    "pl": 27,
@@ -3214,8 +3432,11 @@
    "no": "27.4",
    "group": "Trending",
    "playlist": "Vibe coding and AI face-offs",
-   "date": "2027-08-10",
-   "status": "Scheduled"
+   "date": "2027-06-29",
+   "status": "Scheduled",
+   "demand": "Low",
+   "small": "Sometimes",
+   "why": "Follows the app-building videos"
   },
   {
    "pl": 27,
@@ -3238,8 +3459,12 @@
    "no": "27.6",
    "group": "Trending",
    "playlist": "Vibe coding and AI face-offs",
-   "date": "2027-09-21",
-   "status": "Scheduled"
+   "date": "2027-03-23",
+   "status": "Scheduled",
+   "demand": "High",
+   "small": "Sometimes",
+   "angle": "Teach Claude a job once, use it every day",
+   "why": "Claude skills is a popular search"
   },
   {
    "pl": 27,
@@ -3250,8 +3475,11 @@
    "no": "27.7",
    "group": "Trending",
    "playlist": "Vibe coding and AI face-offs",
-   "date": "",
-   "status": "In the pool"
+   "date": "2027-04-20",
+   "status": "Scheduled",
+   "demand": "Good",
+   "small": "Often",
+   "why": "Wedding season"
   },
   {
    "pl": 27,
@@ -3262,8 +3490,11 @@
    "no": "27.8",
    "group": "Trending",
    "playlist": "Vibe coding and AI face-offs",
-   "date": "",
-   "status": "In the pool"
+   "date": "2027-07-16",
+   "status": "Scheduled",
+   "demand": "Not measured",
+   "small": null,
+   "why": "Placement season"
   },
   {
    "pl": 28,
@@ -3274,8 +3505,11 @@
    "no": "28.1",
    "group": "Trending",
    "playlist": "Scam Shield: spot it, stop it",
-   "date": "2027-04-06",
-   "status": "Scheduled"
+   "date": "2027-05-18",
+   "status": "Scheduled",
+   "demand": "Good",
+   "small": null,
+   "why": "Always in the news"
   },
   {
    "pl": 28,
@@ -3286,8 +3520,11 @@
    "no": "28.2",
    "group": "Trending",
    "playlist": "Scam Shield: spot it, stop it",
-   "date": "2027-05-11",
-   "status": "Scheduled"
+   "date": "2027-10-15",
+   "status": "Scheduled",
+   "demand": "Low",
+   "small": "Sometimes",
+   "why": "Cyber security month"
   },
   {
    "pl": 28,
@@ -3298,8 +3535,12 @@
    "no": "28.3",
    "group": "Trending",
    "playlist": "Scam Shield: spot it, stop it",
-   "date": "2027-07-09",
-   "status": "Scheduled"
+   "date": "2027-02-09",
+   "status": "Scheduled",
+   "demand": "Good",
+   "small": "Sometimes",
+   "angle": "7 UPI scams, and how to stop each one",
+   "why": "Safer Internet Day. Families forward these"
   },
   {
    "pl": 28,
@@ -3322,8 +3563,11 @@
    "no": "28.5",
    "group": "Trending",
    "playlist": "Scam Shield: spot it, stop it",
-   "date": "2027-08-20",
-   "status": "Scheduled"
+   "date": "2027-06-15",
+   "status": "Scheduled",
+   "demand": "Good",
+   "small": "Often",
+   "why": "Small channels do well"
   },
   {
    "pl": 28,
@@ -3370,8 +3614,11 @@
    "no": "29.1",
    "group": "Trending",
    "playlist": "Python games and AI that plays them",
-   "date": "2027-04-20",
-   "status": "Scheduled"
+   "date": "2027-06-25",
+   "status": "Scheduled",
+   "demand": "Unclear",
+   "small": null,
+   "why": "Fun break. Best as reels"
   },
   {
    "pl": 29,
@@ -3382,8 +3629,11 @@
    "no": "29.2",
    "group": "Trending",
    "playlist": "Python games and AI that plays them",
-   "date": "2027-05-25",
-   "status": "Scheduled"
+   "date": "2027-04-30",
+   "status": "Scheduled",
+   "demand": "Unclear",
+   "small": null,
+   "why": "School holidays. Best as reels"
   },
   {
    "pl": 29,
@@ -3394,8 +3644,11 @@
    "no": "29.3",
    "group": "Trending",
    "playlist": "Python games and AI that plays them",
-   "date": "2027-07-20",
-   "status": "Scheduled"
+   "date": "2027-10-12",
+   "status": "Scheduled",
+   "demand": "Low",
+   "small": "Rarely",
+   "why": "Fun break. Best as reels"
   },
   {
    "pl": 29,
@@ -3406,8 +3659,11 @@
    "no": "29.4",
    "group": "Trending",
    "playlist": "Python games and AI that plays them",
-   "date": "2027-08-31",
-   "status": "Scheduled"
+   "date": "2027-03-26",
+   "status": "Scheduled",
+   "demand": "Unclear",
+   "small": null,
+   "why": "T20 season starts. Best as reels"
   },
   {
    "pl": 29,

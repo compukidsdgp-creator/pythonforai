@@ -4,6 +4,8 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import seo, texts
 PLAN = seo.rd(seo.ROOT, "posting/plan.json", {})
+FIRST = ["pfa_person_alert", "pfa_excel_dash", "pfa_phone_distraction", "pfa_weather_alert"]          # finished videos, so the tests do not depend on the plan's order
+PLAN["longs"].sort(key=lambda v: FIRST.index(v["id"]) if v["id"] in FIRST else 9)
 
 
 class YT:

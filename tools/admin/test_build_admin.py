@@ -6,6 +6,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 import build_admin as b
 
 PLAN = json.loads((b.ROOT / "posting/plan.json").read_text(encoding="utf-8"))
+FIRST = ["pfa_person_alert", "pfa_excel_dash", "pfa_phone_distraction", "pfa_weather_alert"]          # finished videos, so the tests do not depend on the plan's order
+PLAN["longs"].sort(key=lambda v: FIRST.index(v["id"]) if v["id"] in FIRST else 9)
 EMPTY = {"approved": {}, "reels_built": {}, "posts": []}
 
 

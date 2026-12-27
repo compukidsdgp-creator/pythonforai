@@ -99,6 +99,8 @@ Every new long video copies its structure, look, motion and sound. A change to t
 - **Predictions:** test the model on matches that are already over. Never predict an upcoming match, give tips or odds, or name or link a betting or fantasy app. India's online gaming law (in force since 1 May 2026) punishes advertising money games. Say on screen and in the voice: "For learning only. Not for betting."
 - **Money:** no buying advice on gold or shares, no promised returns.
 - **Scam videos:** show how to spot and stop a scam, never how to run one. Generic screens and our own voice only.
+- **Jarvis videos:** the name is only the project's nickname. Our own circle design and voice, never the film character, suit, clips, music or a copied voice.
+- **AI face-offs:** show real answers only, same prompt, same day, date on screen.
 - **Games:** our own art, names and sounds. Made for a general audience, not for children.
 - `tools/posting/texts.py` stops a title, description or tag that has a risky word.
 
