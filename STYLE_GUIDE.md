@@ -106,7 +106,7 @@ The approved sample is `learn/lessons/for-loops` built with `learn/template.html
 - **Score card** is called a "Self-practice score card", never a certificate.
 - **Not used:** accounts or logins, fade-in on scroll, pop-up tours, endless animation.
 - **Own examples:** no program or challenge may repeat one from another lesson (`learn/test_all.py` checks). Use everyday Indian examples. Use only what earlier lessons in the plan have taught.
-- **Plan:** `learn/curriculum.json` (286 lessons, dates, animation for each). 20 lessons open on 1 Feb 2027, then Monday, Wednesday and Saturday; 5 a week from May if results are good (`pace`: 5). Keep 4 weeks ready.
+- **Plan:** `learn/curriculum.json` (286 lessons, dates, animation for each). 20 lessons open on 4 Jan 2027 (owner, 27 Dec 2026: lessons start in January, videos on 2 February), then Monday, Wednesday and Saturday; 5 a week from May if results are good (`pace`: 5). Keep 4 weeks ready.
 - **Animations:** `learn/watch/`. `stage` with `look: type` (typing screen) or `box` (labelled boxes), and `ring` (loops). Look at `lessons/variables` for how to write the steps.
 - **Release:** the owner approves in the admin, Lessons. `learn/release.py` publishes only approved lessons whose date has come.
 - Every lesson must pass `PYODIDE_DIR=... python3 learn/test_all.py <lesson>` before it is shown. Nothing goes on the website without the owner's approval.

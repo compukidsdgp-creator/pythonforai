@@ -20,7 +20,7 @@ def root(tmp_path, monkeypatch):
     monkeypatch.setattr(R, "ROOT", tmp_path); return tmp_path
 
 
-FIRST, WEB = "2027-02-01", lambda r: r / "website"
+FIRST, WEB = "2027-01-04", lambda r: r / "website"
 
 
 def test_nothing_without_approval(root): assert R.site(WEB(root), "2028-01-01") == ([], []) and not (root / "website/learn").exists()
@@ -28,13 +28,13 @@ def test_nothing_without_approval(root): assert R.site(WEB(root), "2028-01-01") 
 
 def test_approved_waits_for_its_date_then_goes_live(root):
     assert R.approve(root, R.batch(R.state(root)[1]), "2026-12-30") == "3 lessons"
-    assert R.site(WEB(root), "2027-01-31") == ([], [])
+    assert R.site(WEB(root), "2027-01-03") == ([], [])
     live, new = R.site(WEB(root), FIRST); assert len(live) == len(new) == 3
     page, hub, known = (root / "website/learn/variables.html").read_text(), (root / "website/learn.html").read_text(), json.loads((root / "website/known.json").read_text())
     assert "your-first-program-print.html" in page and "for-loops.html" in page and "noindex" not in page + hub and "assets/js/ads.js" in page
     assert hub.count('data-s="') == 3 and all(f"learn/{s}.html" in known for s in live) and "learn.html" in known
     x = (root / "website/sitemap.xml").read_text(); assert x.count("/learn/") == 3 and x.count("/learn.html<") == 1
-    assert R.site(WEB(root), "2027-02-02")[1] == [] and (root / "website/sitemap.xml").read_text() == x
+    assert R.site(WEB(root), "2027-01-05")[1] == [] and (root / "website/sitemap.xml").read_text() == x
 
 
 def test_only_what_the_owner_saw(root):
