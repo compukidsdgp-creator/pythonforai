@@ -5,7 +5,7 @@
  "pages": {
   "https://pythonforai.in/": {
    "checked": "2026-12-27",
-   "crawled": "2026-12-26",
+   "crawled": "2026-12-27",
    "ok": true,
    "state": "Submitted and indexed"
   },
@@ -89,9 +89,9 @@
   },
   "https://pythonforai.in/terms.html": {
    "checked": "2026-12-27",
-   "crawled": "",
-   "ok": false,
-   "state": "Discovered - currently not indexed"
+   "crawled": "2026-12-26",
+   "ok": true,
+   "state": "Submitted and indexed"
   },
   "https://pythonforai.in/tools.html": {
    "checked": "2026-12-27",
