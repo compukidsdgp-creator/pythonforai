@@ -133,6 +133,34 @@
   "29": {
    "title": "Python Games in Hindi: AI Learns to Play",
    "description": "Games made in Python, played with your hands or by an AI that learns. Step by step in Hindi, with free code."
+  },
+  "30": {
+   "title": "Git and GitHub in Hindi: Beginner to Pro",
+   "description": "Learn Git and GitHub in Hindi: first repository, push, branches, pull requests, free website hosting and open source. One step at a time."
+  },
+  "31": {
+   "title": "RAG Projects in Hindi: Chat with Your Own Files",
+   "description": "Build RAG apps in Hindi with Python: embeddings, vector databases, chunking and a chatbot that answers from your own documents. Free code."
+  },
+  "32": {
+   "title": "n8n and AI Automation in Hindi",
+   "description": "AI automation in Hindi with n8n, Google Sheets, WhatsApp and Python. Real workflows, built step by step, that ask you before they send."
+  },
+  "33": {
+   "title": "Full-Stack AI Apps in Hindi",
+   "description": "Build complete AI apps in Hindi: website, backend, login, database and AI working together. Step by step, with free code."
+  },
+  "34": {
+   "title": "Docker, CI/CD and DevOps in Hindi for Students",
+   "description": "Docker, CI/CD and free app hosting in Hindi, for students. Take a Python app from your laptop to a live link."
+  },
+  "35": {
+   "title": "Prompt Engineering in Hindi: Tested Prompts",
+   "description": "Prompt and context engineering in Hindi. Every method is tested on real tasks, with the scores and free code."
+  },
+  "36": {
+   "title": "AI Career in Hindi: Portfolio, Internship, Freelancing",
+   "description": "Portfolio projects, GitHub profile, first internship and freelancing with AI skills, in Hindi. Practical steps, no promises."
   }
  }
 }

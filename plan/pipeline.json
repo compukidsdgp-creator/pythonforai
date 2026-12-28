@@ -344,7 +344,10 @@
    "status": "Scheduled",
    "demand": "Low",
    "small": "Rarely",
-   "why": "Everyday use"
+   "why": "Everyday use",
+   "covers": [
+    "Automate Tasks using Python"
+   ]
   },
   {
    "pl": 5,
@@ -494,7 +497,12 @@
    "playlist": "GitHub automations",
    "id": "",
    "date": "",
-   "status": "In the pool"
+   "status": "In the pool",
+   "covers": [
+    "What is GitHub Actions?",
+    "Your first GitHub Action",
+    "GitHub Actions Complete Guide"
+   ]
   },
   {
    "pl": 7,
@@ -509,7 +517,10 @@
    "status": "Scheduled",
    "demand": "Low",
    "small": "Rarely",
-   "why": "Supports the automation videos"
+   "why": "Supports the automation videos",
+   "covers": [
+    "Schedule AI Workflows"
+   ]
   },
   {
    "pl": 7,
@@ -521,7 +532,11 @@
    "playlist": "GitHub automations",
    "id": "",
    "date": "",
-   "status": "In the pool"
+   "status": "In the pool",
+   "covers": [
+    "Variables and secrets in Actions",
+    "Environment Variables & Secrets"
+   ]
   },
   {
    "pl": 7,
@@ -545,7 +560,10 @@
    "playlist": "GitHub automations",
    "id": "",
    "date": "",
-   "status": "In the pool"
+   "status": "In the pool",
+   "covers": [
+    "Automated Testing in CI/CD"
+   ]
   },
   {
    "pl": 8,
@@ -673,7 +691,10 @@
    "playlist": "Machine learning projects",
    "id": "",
    "date": "",
-   "status": "In the pool"
+   "status": "In the pool",
+   "covers": [
+    "Recommendation System"
+   ]
   },
   {
    "pl": 9,
@@ -713,7 +734,11 @@
    "demand": "Low",
    "small": "Rarely",
    "angle": "Ask your textbook anything",
-   "why": "Low demand under this name. Needs a fresh angle"
+   "why": "Low demand under this name. Needs a fresh angle",
+   "covers": [
+    "Build Your First RAG Pipeline",
+    "Document Q&A Application"
+   ]
   },
   {
    "pl": 10,
@@ -740,7 +765,10 @@
    "status": "Scheduled",
    "demand": "Good",
    "small": "Sometimes",
-   "why": "Placement season"
+   "why": "Placement season",
+   "covers": [
+    "AI Resume Analyzer"
+   ]
   },
   {
    "pl": 10,
@@ -881,7 +909,10 @@
    "status": "Approved",
    "demand": "Low",
    "small": "Sometimes",
-   "why": "Fills a build gap. Already finished"
+   "why": "Fills a build gap. Already finished",
+   "covers": [
+    "Person Detection + Alert System"
+   ]
   },
   {
    "pl": 12,
@@ -917,7 +948,10 @@
    "playlist": "Phone camera vision",
    "id": "",
    "date": "",
-   "status": "In the pool"
+   "status": "In the pool",
+   "covers": [
+    "Fire and Smoke Detection"
+   ]
   },
   {
    "pl": 12,
@@ -953,7 +987,10 @@
    "playlist": "AI agents and automation",
    "id": "",
    "date": "",
-   "status": "In the pool"
+   "status": "In the pool",
+   "covers": [
+    "Create an AI Agent for Email Management"
+   ]
   },
   {
    "pl": 13,
@@ -981,7 +1018,10 @@
    "playlist": "AI agents and automation",
    "id": "",
    "date": "",
-   "status": "In the pool"
+   "status": "In the pool",
+   "covers": [
+    "Build an AI Coding Agent"
+   ]
   },
   {
    "pl": 13,
@@ -1397,7 +1437,11 @@
    "playlist": "AI Website Lab",
    "id": "",
    "date": "",
-   "status": "In the pool"
+   "status": "In the pool",
+   "covers": [
+    "Loading PDFs, Text, Websites into RAG",
+    "Chatbot with Custom Knowledge"
+   ]
   },
   {
    "pl": 19,
@@ -1637,7 +1681,10 @@
    "playlist": "Phone camera vision",
    "id": "",
    "date": "",
-   "status": "In the pool"
+   "status": "In the pool",
+   "covers": [
+    "Face Recognition System"
+   ]
   },
   {
    "pl": 12,
@@ -1649,7 +1696,10 @@
    "playlist": "Phone camera vision",
    "id": "",
    "date": "",
-   "status": "In the pool"
+   "status": "In the pool",
+   "covers": [
+    "AI Security Camera System"
+   ]
   },
   {
    "pl": 12,
@@ -1805,7 +1855,10 @@
    "playlist": "Phone camera vision",
    "id": "",
    "date": "",
-   "status": "In the pool"
+   "status": "In the pool",
+   "covers": [
+    "Number Plate Recognition (ANPR)"
+   ]
   },
   {
    "pl": 12,
@@ -1817,7 +1870,10 @@
    "playlist": "Phone camera vision",
    "id": "",
    "date": "",
-   "status": "In the pool"
+   "status": "In the pool",
+   "covers": [
+    "Vehicle Detection and Counting"
+   ]
   },
   {
    "pl": 12,
@@ -1856,7 +1912,10 @@
    "status": "Approved",
    "demand": "Low",
    "small": "Rarely",
-   "why": "Exam season. Already finished"
+   "why": "Exam season. Already finished",
+   "covers": [
+    "Phone Distraction Detector"
+   ]
   },
   {
    "pl": 12,
@@ -1916,7 +1975,10 @@
    "playlist": "Final-year and college projects",
    "id": "",
    "date": "",
-   "status": "In the pool"
+   "status": "In the pool",
+   "covers": [
+    "Attendance System using Face Recognition"
+   ]
   },
   {
    "pl": 17,
@@ -1928,7 +1990,10 @@
    "playlist": "Pose, face and gesture",
    "id": "",
    "date": "",
-   "status": "In the pool"
+   "status": "In the pool",
+   "covers": [
+    "Hand Gesture Recognition"
+   ]
   },
   {
    "pl": 17,
@@ -1952,7 +2017,10 @@
    "playlist": "Pose, face and gesture",
    "id": "",
    "date": "",
-   "status": "In the pool"
+   "status": "In the pool",
+   "covers": [
+    "Emotion Detection from Face"
+   ]
   },
   {
    "pl": 17,
@@ -1988,7 +2056,10 @@
    "playlist": "Pose, face and gesture",
    "id": "",
    "date": "",
-   "status": "In the pool"
+   "status": "In the pool",
+   "covers": [
+    "Pose Estimation Projects"
+   ]
   },
   {
    "pl": 17,
@@ -2108,7 +2179,10 @@
    "playlist": "Generative AI projects",
    "id": "",
    "date": "",
-   "status": "In the pool"
+   "status": "In the pool",
+   "covers": [
+    "AI Interview Practice App"
+   ]
   },
   {
    "pl": 10,
@@ -2366,7 +2440,10 @@
    "status": "Scheduled",
    "demand": "Low",
    "small": "Sometimes",
-   "why": "College project time"
+   "why": "College project time",
+   "covers": [
+    "Build AI Chatbot with Memory"
+   ]
   },
   {
    "pl": 1,
@@ -2396,7 +2473,11 @@
    "status": "Scheduled",
    "demand": "Low",
    "small": "Sometimes",
-   "why": "Smaller but loyal audience"
+   "why": "Smaller but loyal audience",
+   "covers": [
+    "What are Local LLMs? Why run AI Offline?",
+    "Install and Run Ollama on Windows/Mac/Linux"
+   ]
   },
   {
    "pl": 1,
@@ -2442,7 +2523,11 @@
    "status": "Scheduled",
    "demand": "High",
    "small": "Sometimes",
-   "why": "Smaller audience"
+   "why": "Smaller audience",
+   "covers": [
+    "Local RAG with Offline Models",
+    "RAG with Local LLMs"
+   ]
   },
   {
    "pl": 13,
@@ -2458,7 +2543,10 @@
    "demand": "High",
    "small": "Sometimes",
    "angle": "Build your first AI agent in Hindi",
-   "why": "AI agents are in high demand"
+   "why": "AI agents are in high demand",
+   "covers": [
+    "Build a Research Agent that searches the web"
+   ]
   },
   {
    "pl": 20,
@@ -2504,7 +2592,10 @@
    "demand": "High",
    "small": "Often",
    "angle": "Three AI agents do one job",
-   "why": "High demand for agent systems"
+   "why": "High demand for agent systems",
+   "covers": [
+    "Multi-Agent Systems Explained + Practical Example"
+   ]
   },
   {
    "pl": 10,
@@ -2540,7 +2631,10 @@
    "playlist": "Python automation",
    "id": "",
    "date": "",
-   "status": "In the pool"
+   "status": "In the pool",
+   "covers": [
+    "Telegram Bot + AI"
+   ]
   },
   {
    "pl": 5,
@@ -2648,7 +2742,10 @@
    "playlist": "Machine learning projects",
    "id": "",
    "date": "",
-   "status": "In the pool"
+   "status": "In the pool",
+   "covers": [
+    "Fake News Detection Project"
+   ]
   },
   {
    "pl": 21,
@@ -2903,7 +3000,11 @@
    "status": "Scheduled",
    "demand": "Good",
    "small": "Rarely",
-   "why": "Good demand for AI support agents"
+   "why": "Good demand for AI support agents",
+   "covers": [
+    "Auto Reply to Emails using AI",
+    "Customer Support AI Agent"
+   ]
   },
   {
    "pl": 23,
@@ -3094,7 +3195,10 @@
    "group": "Work and life",
    "playlist": "Everyday life automation",
    "date": "",
-   "status": "In the pool"
+   "status": "In the pool",
+   "covers": [
+    "AI Recipe Generator"
+   ]
   },
   {
    "pl": 24,
@@ -3283,7 +3387,10 @@
    "demand": "Good",
    "small": "Often",
    "angle": "I built my own Jarvis in Hindi, free",
-   "why": "Launch. Strong demand, and small channels win here most often"
+   "why": "Launch. Strong demand, and small channels win here most often",
+   "covers": [
+    "AI Voice Assistant"
+   ]
   },
   {
    "pl": 26,
@@ -3314,7 +3421,10 @@
    "status": "Scheduled",
    "demand": "Low",
    "small": "Sometimes",
-   "why": "Third part of the Jarvis series"
+   "why": "Third part of the Jarvis series",
+   "covers": [
+    "Voice Assistant using Local LLM"
+   ]
   },
   {
    "pl": 26,
@@ -3729,7 +3839,10 @@
    "date": "2027-10-19",
    "status": "Scheduled",
    "demand": "Not measured",
-   "why": "Next step after the Jarvis videos"
+   "why": "Next step after the Jarvis videos",
+   "covers": [
+    "Create a Personal Assistant Agent"
+   ]
   },
   {
    "pl": 27,
@@ -3799,7 +3912,11 @@
    "date": "2027-11-12",
    "status": "Scheduled",
    "demand": "Not measured",
-   "why": "Follow-up to the offline AI video"
+   "why": "Follow-up to the offline AI video",
+   "covers": [
+    "Privacy Benefits of Local AI",
+    "Comparing Cloud AI vs Local AI"
+   ]
   },
   {
    "pl": 10,
@@ -3869,7 +3986,10 @@
    "date": "2027-11-30",
    "status": "Scheduled",
    "demand": "Not measured",
-   "why": "Popular portfolio project"
+   "why": "Popular portfolio project",
+   "covers": [
+    "Customer Churn Prediction"
+   ]
   },
   {
    "pl": 10,
@@ -3968,6 +4088,1727 @@
    "status": "Scheduled",
    "demand": "Not measured",
    "why": "AI safety lesson"
+  },
+  {
+   "pl": 30,
+   "topic": "What is GitHub? Git vs GitHub, account and your first project online",
+   "what": "From zero to a live repository: account, first repo, public or private",
+   "note": "Free account",
+   "no": "30.1",
+   "group": "GitHub and DevOps",
+   "playlist": "Git and GitHub from zero",
+   "id": "pfa_github_start",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "gh_what",
+   "covers": [
+    "What is GitHub?",
+    "Git vs GitHub",
+    "Create a GitHub account and profile",
+    "Create your first repository",
+    "Public vs private repositories"
+   ]
+  },
+  {
+   "pl": 30,
+   "topic": "Git install, clone, commit and push: the full flow, with .gitignore",
+   "what": "Install Git, SSH once, then the four commands used every day",
+   "note": "",
+   "no": "30.2",
+   "group": "GitHub and DevOps",
+   "playlist": "Git and GitHub from zero",
+   "id": "pfa_git_push",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "gh_push",
+   "covers": [
+    "Install Git and first setup",
+    "Clone, add, commit and push",
+    "Understanding .gitignore"
+   ]
+  },
+  {
+   "pl": 30,
+   "topic": "Undo anything in Git: wrong commit, deleted file, wrong branch",
+   "what": "Seven accidents made on purpose, and the one command that fixes each",
+   "note": "Practice repo only",
+   "no": "30.3",
+   "group": "GitHub and DevOps",
+   "playlist": "Git and GitHub from zero",
+   "id": "pfa_git_undo",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "gh_undo"
+  },
+  {
+   "pl": 30,
+   "topic": "Branches and your first pull request",
+   "what": "Try an idea safely, open a pull request, review it, merge it",
+   "note": "",
+   "no": "30.4",
+   "group": "GitHub and DevOps",
+   "playlist": "Git and GitHub from zero",
+   "id": "pfa_git_branches",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "gh_branch",
+   "covers": [
+    "Git branching basics",
+    "How pull requests work",
+    "Create your first pull request"
+   ]
+  },
+  {
+   "pl": 30,
+   "topic": "Merge conflict: make one, then fix it in 2 minutes",
+   "what": "Two people change one line. See what Git asks, and answer it",
+   "note": "",
+   "no": "30.5",
+   "group": "GitHub and DevOps",
+   "playlist": "Git and GitHub from zero",
+   "id": "pfa_git_conflict",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "gh_conflict",
+   "covers": [
+    "Resolve merge conflicts"
+   ]
+  },
+  {
+   "pl": 30,
+   "topic": "Free website on GitHub Pages: from main or from a branch",
+   "what": "Both methods shown side by side, and which one to pick",
+   "note": "Different from pfa_free_website: hosting only",
+   "no": "30.6",
+   "group": "GitHub and DevOps",
+   "playlist": "Git and GitHub from zero",
+   "id": "pfa_github_pages",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "gh_pages",
+   "covers": [
+    "Host a site from the gh-pages branch",
+    "Host a site from the main branch"
+   ]
+  },
+  {
+   "pl": 30,
+   "topic": "Your own domain on a free GitHub website",
+   "what": "DNS records, HTTPS, and the mistakes that take a site down",
+   "note": "The domain itself costs money",
+   "no": "30.7",
+   "group": "GitHub and DevOps",
+   "playlist": "Git and GitHub from zero",
+   "id": "pfa_github_domain",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "gh_domain",
+   "covers": [
+    "Custom domain with GitHub Pages"
+   ]
+  },
+  {
+   "pl": 30,
+   "topic": "Push the code, the website updates itself",
+   "what": "GitHub Actions builds and publishes a site: plain, React and Python",
+   "note": "",
+   "no": "30.8",
+   "group": "GitHub and DevOps",
+   "playlist": "Git and GitHub from zero",
+   "id": "pfa_pages_actions",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "gh_actions",
+   "covers": [
+    "Host a site with GitHub Actions",
+    "Deploy React, Next.js or Python with Actions",
+    "Deploy Website with GitHub Actions"
+   ]
+  },
+  {
+   "pl": 30,
+   "topic": "GitHub profile that gets noticed: profile page and README",
+   "what": "A profile README, pinned projects and one good project page",
+   "note": "No fake stars or stats",
+   "no": "30.9",
+   "group": "GitHub and DevOps",
+   "playlist": "Git and GitHub from zero",
+   "id": "pfa_github_profile",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "gh_profile",
+   "covers": [
+    "README.md best practices",
+    "GitHub profile README",
+    "GitHub Profile Optimization for AI Roles"
+   ]
+  },
+  {
+   "pl": 30,
+   "topic": "A group project on GitHub without fights",
+   "what": "Issues, task board, reviews and a protected main branch",
+   "note": "Good for college teams",
+   "no": "30.10",
+   "group": "GitHub and DevOps",
+   "playlist": "Git and GitHub from zero",
+   "id": "pfa_github_team",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "gh_pr",
+   "covers": [
+    "Collaborate with many people",
+    "Branch protection rules",
+    "Issues for project management"
+   ]
+  },
+  {
+   "pl": 30,
+   "topic": "Give your app a version: GitHub Releases",
+   "what": "Tag, release notes and a download file, made automatically",
+   "note": "",
+   "no": "30.11",
+   "group": "GitHub and DevOps",
+   "playlist": "Git and GitHub from zero",
+   "id": "pfa_github_release",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "gh_actions",
+   "covers": [
+    "GitHub Releases"
+   ]
+  },
+  {
+   "pl": 30,
+   "topic": "Code in the browser: GitHub Codespaces on any laptop",
+   "what": "VS Code online for a weak laptop, a tablet or a college lab",
+   "note": "Free hours have a monthly limit: check before the build",
+   "no": "30.12",
+   "group": "GitHub and DevOps",
+   "playlist": "Git and GitHub from zero",
+   "id": "pfa_codespaces",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "gh_codespaces",
+   "covers": [
+    "GitHub Codespaces",
+    "GitHub Codespaces"
+   ]
+  },
+  {
+   "pl": 30,
+   "topic": "GitHub from the terminal: gh, and 10 time savers",
+   "what": "Create a repo, open a pull request and watch a run without the browser",
+   "note": "",
+   "no": "30.13",
+   "group": "GitHub and DevOps",
+   "playlist": "Git and GitHub from zero",
+   "id": "pfa_github_cli",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "gh_ssh",
+   "covers": [
+    "GitHub CLI (gh)"
+   ]
+  },
+  {
+   "pl": 30,
+   "topic": "10 GitHub mistakes beginners make (one leaks your password)",
+   "what": "Each mistake shown, with the fix",
+   "note": "Practice keys only, never a real one",
+   "no": "30.14",
+   "group": "GitHub and DevOps",
+   "playlist": "Git and GitHub from zero",
+   "id": "pfa_github_mistakes",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "gh_mistakes",
+   "covers": [
+    "10 common GitHub mistakes",
+    "Best Practices for Student Projects"
+   ]
+  },
+  {
+   "pl": 30,
+   "topic": "Your first open source contribution, live",
+   "what": "Find a beginner issue, fix it, send it the right way",
+   "note": "A useful fix only, no spam pull requests",
+   "no": "30.15",
+   "group": "GitHub and DevOps",
+   "playlist": "Git and GitHub from zero",
+   "id": "pfa_open_source",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "gh_opensource",
+   "covers": [
+    "First open source contribution",
+    "Open Source Contribution Strategy"
+   ]
+  },
+  {
+   "pl": 30,
+   "topic": "GitHub Student Developer Pack: what is inside, how to apply",
+   "what": "What students get free and which items are worth it",
+   "note": "Offers change: check on the build day",
+   "no": "30.16",
+   "group": "GitHub and DevOps",
+   "playlist": "Git and GitHub from zero",
+   "id": "pfa_student_pack",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "gh_student"
+  },
+  {
+   "pl": 30,
+   "topic": "GitHub Copilot free: give it an issue, get working code",
+   "what": "What the free plan does, and where a human must check",
+   "note": "Free limits change: check on the build day",
+   "no": "30.17",
+   "group": "GitHub and DevOps",
+   "playlist": "Git and GitHub from zero",
+   "id": "pfa_github_copilot",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "gh_copilot"
+  },
+  {
+   "pl": 30,
+   "topic": "Git and GitHub full course",
+   "what": "The finished videos joined with new links and practice tasks",
+   "note": "Build after the single videos",
+   "no": "30.18",
+   "group": "GitHub and DevOps",
+   "playlist": "Git and GitHub from zero",
+   "id": "pfa_github_full",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "gh_full",
+   "covers": [
+    "Complete GitHub for Beginners",
+    "Advanced GitHub Features"
+   ]
+  },
+  {
+   "pl": 13,
+   "topic": "AI agent vs chatbot: build both in Python",
+   "what": "The same question to a chatbot and to an agent with tools, memory and a plan",
+   "note": "Free API tier or local model",
+   "no": "13.11",
+   "group": "AI projects",
+   "playlist": "AI agents and automation",
+   "id": "pfa_first_agent",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "ag_what",
+   "covers": [
+    "What are AI Agents? Complete Beginner Explanation",
+    "Difference Between Chatbots and AI Agents",
+    "Build Your First Simple AI Agent with Python",
+    "Understanding Tools, Memory & Planning in Agents",
+    "Create an AI Agent that can use Tools (Function Calling)"
+   ]
+  },
+  {
+   "pl": 13,
+   "topic": "LangChain and LangGraph: an agent with steps you can see",
+   "what": "A small agent drawn as a map, step by step",
+   "note": "Versions change fast: check on the build day",
+   "no": "13.12",
+   "group": "AI projects",
+   "playlist": "AI agents and automation",
+   "id": "pfa_langgraph",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "ag_langgraph",
+   "covers": [
+    "Using LangChain for AI Agents"
+   ]
+  },
+  {
+   "pl": 13,
+   "topic": "CrewAI: three AI workers finish one report",
+   "what": "Researcher, writer and checker, with the cost shown",
+   "note": "",
+   "no": "13.13",
+   "group": "AI projects",
+   "playlist": "AI agents and automation",
+   "id": "pfa_crewai",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "ag_crewai",
+   "covers": [
+    "Using CrewAI to build Multi-Agent Teams"
+   ]
+  },
+  {
+   "pl": 13,
+   "topic": "Same agent in 4 frameworks: which one to learn?",
+   "what": "Plain Python, LangGraph, CrewAI and Microsoft's framework, compared fairly",
+   "note": "AutoGen's current status checked before the build",
+   "no": "13.14",
+   "group": "AI projects",
+   "playlist": "AI agents and automation",
+   "id": "pfa_agent_frameworks",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "ag_autogen",
+   "covers": [
+    "Using AutoGen for Multi-Agent Conversations"
+   ]
+  },
+  {
+   "pl": 13,
+   "topic": "An AI agent that remembers you tomorrow",
+   "what": "Short memory, long memory, and a button to forget",
+   "note": "",
+   "no": "13.15",
+   "group": "AI projects",
+   "playlist": "AI agents and automation",
+   "id": "pfa_agent_memory",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "ag_memory",
+   "covers": [
+    "Adding Memory to AI Agents"
+   ]
+  },
+  {
+   "pl": 13,
+   "topic": "Why AI agents fail, and 6 fixes",
+   "what": "Loops, wrong tools, made-up answers, and a human who approves",
+   "note": "",
+   "no": "13.16",
+   "group": "AI projects",
+   "playlist": "AI agents and automation",
+   "id": "pfa_agent_reliable",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "ag_first",
+   "covers": [
+    "How to make AI Agents more reliable",
+    "AI Agent with Human-in-the-loop",
+    "Common Mistakes while building AI Agents"
+   ]
+  },
+  {
+   "pl": 13,
+   "topic": "An AI agent that fills web forms",
+   "what": "It fills a practice form on our own page and stops before Submit",
+   "note": "Own demo page only. No ticket sites, no CAPTCHA",
+   "no": "13.17",
+   "group": "AI projects",
+   "playlist": "AI agents and automation",
+   "id": "pfa_form_agent",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "ag_browser",
+   "covers": [
+    "Build an AI Agent that can book tickets / fill forms"
+   ]
+  },
+  {
+   "pl": 13,
+   "topic": "Put your AI agent online, with a daily limit",
+   "what": "From laptop to a live link, with a cap on the bill",
+   "note": "",
+   "no": "13.18",
+   "group": "AI projects",
+   "playlist": "AI agents and automation",
+   "id": "pfa_agent_deploy",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "ag_first",
+   "covers": [
+    "Deploying AI Agents"
+   ]
+  },
+  {
+   "pl": 21,
+   "topic": "Ollama vs LM Studio: run any open AI model",
+   "what": "Install both, download a model, and pick one",
+   "note": "",
+   "no": "21.6",
+   "group": "AI projects",
+   "playlist": "Offline AI (free, private)",
+   "id": "pfa_ollama_lmstudio",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "lo_ollama",
+   "covers": [
+    "Best Local LLM Tools in 2026 (Ollama, LM Studio, etc.)",
+    "How to Download and Run Any Open Source Model",
+    "LM Studio Complete Tutorial"
+   ]
+  },
+  {
+   "pl": 21,
+   "topic": "Llama vs Gemma vs Phi vs Mistral on one laptop",
+   "what": "Same 20 Hindi and English questions, real speed and score",
+   "note": "Model licences noted",
+   "no": "21.7",
+   "group": "AI projects",
+   "playlist": "Offline AI (free, private)",
+   "id": "pfa_local_models",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "lo_ollama",
+   "covers": [
+    "Running Llama 3, Mistral, Gemma, Phi locally"
+   ]
+  },
+  {
+   "pl": 21,
+   "topic": "Your own ChatGPT-style app, fully offline",
+   "what": "A chat window in Python that talks to a model on your laptop",
+   "note": "",
+   "no": "21.8",
+   "group": "AI projects",
+   "playlist": "Offline AI (free, private)",
+   "id": "pfa_local_chat_ui",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "lo_openwebui",
+   "covers": [
+    "Using Local LLMs with Python",
+    "Create a ChatGPT-like Interface for Local Models",
+    "Building Complete Offline AI Apps"
+   ]
+  },
+  {
+   "pl": 21,
+   "topic": "AI on an old laptop: what runs on 8 GB RAM?",
+   "what": "Measured speed on small machines, and when not to buy anything",
+   "note": "No product links unless marked",
+   "no": "21.9",
+   "group": "AI projects",
+   "playlist": "Offline AI (free, private)",
+   "id": "pfa_low_end_ai",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "lo_lowend",
+   "covers": [
+    "Running Local LLMs on Low-end Laptops",
+    "Best Hardware for Running Local LLMs"
+   ]
+  },
+  {
+   "pl": 21,
+   "topic": "How a 16 GB AI model fits in 5 GB",
+   "what": "Quantization shown with a photo first, then a real model",
+   "note": "",
+   "no": "21.10",
+   "group": "AI projects",
+   "playlist": "Offline AI (free, private)",
+   "id": "pfa_quantization",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "lo_quant",
+   "covers": [
+    "Quantization Explained (GGUF, GPTQ, AWQ)"
+   ]
+  },
+  {
+   "pl": 21,
+   "topic": "Free offline coding helper inside VS Code",
+   "what": "A local model that completes and explains code",
+   "note": "",
+   "no": "21.11",
+   "group": "AI projects",
+   "playlist": "Offline AI (free, private)",
+   "id": "pfa_local_coding",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "lo_code",
+   "covers": [
+    "Using Local LLMs for Coding"
+   ]
+  },
+  {
+   "pl": 21,
+   "topic": "Offline AI that reads photos and bills",
+   "what": "An image model on your own laptop, tested on 20 pictures",
+   "note": "Invented bills on screen",
+   "no": "21.12",
+   "group": "AI projects",
+   "playlist": "Offline AI (free, private)",
+   "id": "pfa_local_vision",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "lo_ollama",
+   "covers": [
+    "Running Multimodal Models Locally (Image + Text)"
+   ]
+  },
+  {
+   "pl": 21,
+   "topic": "Offline AI agent: it works with your files, not the internet",
+   "what": "Tools, a folder it may touch, and nothing else",
+   "note": "",
+   "no": "21.13",
+   "group": "AI projects",
+   "playlist": "Offline AI (free, private)",
+   "id": "pfa_local_agent",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "lo_ollama",
+   "covers": [
+    "Local AI Agents (Offline Agents)"
+   ]
+  },
+  {
+   "pl": 21,
+   "topic": "Train a small AI model on your own style",
+   "what": "Fine-tuning on free GPU time, and when RAG is better",
+   "note": "Free GPU limits change",
+   "no": "21.14",
+   "group": "AI projects",
+   "playlist": "Offline AI (free, private)",
+   "id": "pfa_finetune_small",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "lo_finetune",
+   "covers": [
+    "Fine-tuning Small Models Locally"
+   ]
+  },
+  {
+   "pl": 31,
+   "topic": "What is RAG? Why AI makes things up, and the fix",
+   "what": "One question with and without your file, then the whole idea in one picture",
+   "note": "",
+   "no": "31.1",
+   "group": "AI projects",
+   "playlist": "RAG: AI that answers from your own files",
+   "id": "pfa_what_is_rag",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "rag_what",
+   "covers": [
+    "What is RAG? Why ChatGPT Hallucinates",
+    "RAG Architecture Explained Simply"
+   ]
+  },
+  {
+   "pl": 31,
+   "topic": "Embeddings: how AI knows two sentences mean the same",
+   "what": "Words as points on a map, tested with Hindi and English",
+   "note": "",
+   "no": "31.2",
+   "group": "AI projects",
+   "playlist": "RAG: AI that answers from your own files",
+   "id": "pfa_embeddings",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "rag_vector",
+   "covers": [
+    "Embeddings Explained + Best Embedding Models"
+   ]
+  },
+  {
+   "pl": 31,
+   "topic": "Chroma vs FAISS vs Qdrant vs Pinecone",
+   "what": "The same 10,000 notes in each: speed, cost and ease",
+   "note": "Free plans only",
+   "no": "31.3",
+   "group": "AI projects",
+   "playlist": "RAG: AI that answers from your own files",
+   "id": "pfa_vector_db",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "rag_vector",
+   "covers": [
+    "Vector Databases (Chroma, FAISS, Pinecone, Qdrant)"
+   ]
+  },
+  {
+   "pl": 31,
+   "topic": "Same PDF, better answers: how to cut the text",
+   "what": "Four ways to cut a document, scored on 30 questions",
+   "note": "",
+   "no": "31.4",
+   "group": "AI projects",
+   "playlist": "RAG: AI that answers from your own files",
+   "id": "pfa_rag_chunking",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "rag_project",
+   "covers": [
+    "Text Splitting Strategies (Chunking)",
+    "Advanced Chunking Techniques"
+   ]
+  },
+  {
+   "pl": 31,
+   "topic": "LangChain vs LlamaIndex vs plain Python for RAG",
+   "what": "The same app three times, with lines of code and score",
+   "note": "",
+   "no": "31.5",
+   "group": "AI projects",
+   "playlist": "RAG: AI that answers from your own files",
+   "id": "pfa_rag_frameworks",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "rag_langchain",
+   "covers": [
+    "Build RAG with LangChain",
+    "Build RAG with LlamaIndex"
+   ]
+  },
+  {
+   "pl": 31,
+   "topic": "RAG missed the answer? Add keyword search and re-ranking",
+   "what": "Two small steps that find what plain RAG misses",
+   "note": "",
+   "no": "31.6",
+   "group": "AI projects",
+   "playlist": "RAG: AI that answers from your own files",
+   "id": "pfa_hybrid_rag",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "rag_agentic",
+   "covers": [
+    "Hybrid Search (Keyword + Semantic)",
+    "Re-ranking in RAG"
+   ]
+  },
+  {
+   "pl": 31,
+   "topic": "Ask questions about charts and photos in a PDF",
+   "what": "RAG that reads pictures too",
+   "note": "",
+   "no": "31.7",
+   "group": "AI projects",
+   "playlist": "RAG: AI that answers from your own files",
+   "id": "pfa_multimodal_rag",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "rag_project",
+   "covers": [
+    "Multi-Modal RAG (Images + Text)"
+   ]
+  },
+  {
+   "pl": 31,
+   "topic": "A document chatbot that remembers the conversation",
+   "what": "Follow-up questions that work",
+   "note": "",
+   "no": "31.8",
+   "group": "AI projects",
+   "playlist": "RAG: AI that answers from your own files",
+   "id": "pfa_rag_memory",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "rag_project",
+   "covers": [
+    "Conversational RAG (Chat with Memory)"
+   ]
+  },
+  {
+   "pl": 31,
+   "topic": "7 RAG mistakes, and how to score your RAG",
+   "what": "Break it seven ways, fix each, and measure",
+   "note": "",
+   "no": "31.9",
+   "group": "AI projects",
+   "playlist": "RAG: AI that answers from your own files",
+   "id": "pfa_rag_mistakes",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "rag_eval",
+   "covers": [
+    "Evaluating RAG Performance",
+    "Common RAG Mistakes and How to Fix Them",
+    "Prompt Engineering for RAG"
+   ]
+  },
+  {
+   "pl": 31,
+   "topic": "Your second brain: search all your notes in plain words",
+   "what": "Notes, PDFs and saved pages in one private search",
+   "note": "Stays on your laptop",
+   "no": "31.10",
+   "group": "AI projects",
+   "playlist": "RAG: AI that answers from your own files",
+   "id": "pfa_knowledge_base",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "rag_project",
+   "covers": [
+    "Building a Personal Knowledge Base with RAG"
+   ]
+  },
+  {
+   "pl": 31,
+   "topic": "RAG for a company: who may see which document?",
+   "what": "Permissions, sources under every answer, logs and a live link",
+   "note": "Invented company papers",
+   "no": "31.11",
+   "group": "AI projects",
+   "playlist": "RAG: AI that answers from your own files",
+   "id": "pfa_company_rag",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "rag_agentic",
+   "covers": [
+    "RAG for Company Documents",
+    "Production-Level RAG System"
+   ]
+  },
+  {
+   "pl": 31,
+   "topic": "Agentic RAG: the AI decides where to look",
+   "what": "It checks its own answer and searches again",
+   "note": "",
+   "no": "31.12",
+   "group": "AI projects",
+   "playlist": "RAG: AI that answers from your own files",
+   "id": "pfa_agentic_rag",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "rag_agentic"
+  },
+  {
+   "pl": 12,
+   "topic": "OpenCV from zero: 12 things in one photo",
+   "what": "Read, resize, blur, edges, colours and faces, each with one line of code",
+   "note": "",
+   "no": "12.32",
+   "group": "AI projects",
+   "playlist": "Phone camera vision",
+   "id": "pfa_opencv_start",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "cv_opencv",
+   "covers": [
+    "Introduction to Computer Vision with Python",
+    "OpenCV Basics Every Beginner Must Know",
+    "Image Processing Techniques",
+    "Face Detection with OpenCV and MediaPipe"
+   ]
+  },
+  {
+   "pl": 12,
+   "topic": "YOLO in 15 minutes: find objects in photo, video and camera",
+   "what": "The model, the boxes, the score, and what it gets wrong",
+   "note": "Licence of the YOLO version checked",
+   "no": "12.33",
+   "group": "AI projects",
+   "playlist": "Phone camera vision",
+   "id": "pfa_yolo_start",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "cv_yolo",
+   "covers": [
+    "Object Detection with YOLO",
+    "Real-time Object Detection"
+   ]
+  },
+  {
+   "pl": 12,
+   "topic": "Your own document scanner: phone photo to clean PDF",
+   "what": "Finds the page, straightens it, makes a PDF",
+   "note": "",
+   "no": "12.34",
+   "group": "AI projects",
+   "playlist": "Phone camera vision",
+   "id": "pfa_doc_scanner",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "cv_scanner",
+   "covers": [
+    "Document Scanner using Computer Vision"
+   ]
+  },
+  {
+   "pl": 17,
+   "topic": "Face filters like the apps, in Python",
+   "what": "Glasses, moustache and Diwali diya on a live face",
+   "note": "Own drawings. Our own demo face",
+   "no": "17.8",
+   "group": "AI projects",
+   "playlist": "Pose, face and gesture",
+   "id": "pfa_face_filters",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "cv_gesture",
+   "covers": [
+    "Real-time Face Filters"
+   ]
+  },
+  {
+   "pl": 12,
+   "topic": "Put your camera project online",
+   "what": "From a script to a link that works on a phone",
+   "note": "",
+   "no": "12.35",
+   "group": "AI projects",
+   "playlist": "Phone camera vision",
+   "id": "pfa_cv_deploy",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "cv_yolo",
+   "covers": [
+    "End-to-End Computer Vision Project Deployment"
+   ]
+  },
+  {
+   "pl": 32,
+   "topic": "n8n from zero: your first AI automation",
+   "what": "What AI automation is, installed free on your own computer, first workflow live",
+   "note": "",
+   "no": "32.1",
+   "group": "Automation",
+   "playlist": "n8n and no-code AI workflows",
+   "id": "pfa_n8n_start",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "n8_n8n",
+   "covers": [
+    "What is AI Automation? Real Life Examples",
+    "Introduction to n8n (No-code Automation)"
+   ]
+  },
+  {
+   "pl": 32,
+   "topic": "An n8n AI agent that does a five-step job",
+   "what": "Reads a mail, checks a sheet, drafts, asks you, then sends",
+   "note": "Sends only after approval",
+   "no": "32.2",
+   "group": "Automation",
+   "playlist": "n8n and no-code AI workflows",
+   "id": "pfa_n8n_agent",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "ag_n8n",
+   "covers": [
+    "Build Your Own AI Automation Agent",
+    "Multi-step Intelligent Workflows"
+   ]
+  },
+  {
+   "pl": 32,
+   "topic": "n8n vs Make vs Zapier: same job, real cost",
+   "what": "One workflow built three times",
+   "note": "Prices checked on the build day",
+   "no": "32.3",
+   "group": "Automation",
+   "playlist": "n8n and no-code AI workflows",
+   "id": "pfa_n8n_make_zapier",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "n8_make",
+   "covers": [
+    "Make.com + AI Integration",
+    "Zapier + OpenAI"
+   ]
+  },
+  {
+   "pl": 32,
+   "topic": "AI inside Google Sheets, free",
+   "what": "Sort feedback, write replies and clean names in a sheet",
+   "note": "",
+   "no": "32.4",
+   "group": "Automation",
+   "playlist": "n8n and no-code AI workflows",
+   "id": "pfa_ai_sheets",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "n8_sheets",
+   "covers": [
+    "Connect ChatGPT with Google Sheets"
+   ]
+  },
+  {
+   "pl": 32,
+   "topic": "WhatsApp business bot with AI, the official way",
+   "what": "Answers common questions, hands the rest to a person",
+   "note": "Official Cloud API only: unofficial tools get numbers banned",
+   "no": "32.5",
+   "group": "Automation",
+   "playlist": "n8n and no-code AI workflows",
+   "id": "pfa_whatsapp_bot",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "n8_whatsapp",
+   "covers": [
+    "WhatsApp Automation with AI"
+   ]
+  },
+  {
+   "pl": 32,
+   "topic": "Plan and post to Instagram, Facebook and LinkedIn, after approval",
+   "what": "One sheet, drafts by AI, posts through official APIs",
+   "note": "No auto-likes, no scraping",
+   "no": "32.6",
+   "group": "Automation",
+   "playlist": "n8n and no-code AI workflows",
+   "id": "pfa_social_autopost",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "n8_insta",
+   "covers": [
+    "Automate Instagram / LinkedIn Posts"
+   ]
+  },
+  {
+   "pl": 32,
+   "topic": "20 websites, one page every morning",
+   "what": "Collects public news feeds and writes a short summary with links",
+   "note": "Feeds and allowed pages only",
+   "no": "32.7",
+   "group": "Automation",
+   "playlist": "n8n and no-code AI workflows",
+   "id": "pfa_web_digest",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "n8_n8n",
+   "covers": [
+    "Web Scraping + AI Summarization"
+   ]
+  },
+  {
+   "pl": 32,
+   "topic": "AI tidies your Downloads folder",
+   "what": "Reads each file, names it, moves it, with an undo",
+   "note": "",
+   "no": "32.8",
+   "group": "Automation",
+   "playlist": "n8n and no-code AI workflows",
+   "id": "pfa_ai_files",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "ag_first",
+   "covers": [
+    "AI-powered File Organization"
+   ]
+  },
+  {
+   "pl": 32,
+   "topic": "Bill photo to Excel row",
+   "what": "Reads bills and invoices, checks the total, fills the sheet",
+   "note": "Invented bills on screen",
+   "no": "32.9",
+   "group": "Automation",
+   "playlist": "n8n and no-code AI workflows",
+   "id": "pfa_invoice_ai",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "n8_sheets",
+   "covers": [
+    "Automate Invoice Processing"
+   ]
+  },
+  {
+   "pl": 32,
+   "topic": "Your automation failed at 2 AM. Now what?",
+   "what": "Retry, alert, log, and never send twice",
+   "note": "",
+   "no": "32.10",
+   "group": "Automation",
+   "playlist": "n8n and no-code AI workflows",
+   "id": "pfa_automation_errors",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "n8_n8n",
+   "covers": [
+    "Error Handling in Automations"
+   ]
+  },
+  {
+   "pl": 32,
+   "topic": "5 automations every student can use",
+   "what": "Timetable, notes, deadlines, attendance and revision",
+   "note": "",
+   "no": "32.11",
+   "group": "Automation",
+   "playlist": "n8n and no-code AI workflows",
+   "id": "pfa_student_automation",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "n8_n8n",
+   "covers": [
+    "AI Automation for Students"
+   ]
+  },
+  {
+   "pl": 33,
+   "topic": "How a real AI app works: front, back, database and AI",
+   "what": "One small app opened up, part by part, then built with FastAPI",
+   "note": "",
+   "no": "33.1",
+   "group": "AI projects",
+   "playlist": "Full-stack AI apps",
+   "id": "pfa_fullstack_start",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "fs_fastapi",
+   "covers": [
+    "Architecture of Full Stack AI Applications",
+    "Frontend + Backend + AI Integration"
+   ]
+  },
+  {
+   "pl": 33,
+   "topic": "Login and saved chats for your AI app: Supabase or Firebase?",
+   "what": "Sign-in, chat history, and who can read what",
+   "note": "Free plans",
+   "no": "33.2",
+   "group": "AI projects",
+   "playlist": "Full-stack AI apps",
+   "id": "pfa_supabase_app",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "fs_supabase",
+   "covers": [
+    "Authentication in AI Apps",
+    "Storing Chat History",
+    "Using Supabase with AI",
+    "Using Firebase with AI"
+   ]
+  },
+  {
+   "pl": 33,
+   "topic": "AI image maker website",
+   "what": "Type, get a picture, save it to a gallery",
+   "note": "No real people, no brand characters",
+   "no": "33.3",
+   "group": "AI projects",
+   "playlist": "Full-stack AI apps",
+   "id": "pfa_image_app",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "fs_image",
+   "covers": [
+    "AI Image Generator Web App"
+   ]
+  },
+  {
+   "pl": 33,
+   "topic": "AI notes app: write, search, summarise",
+   "what": "A complete small product",
+   "note": "",
+   "no": "33.4",
+   "group": "AI projects",
+   "playlist": "Full-stack AI apps",
+   "id": "pfa_ai_notes_app",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "fs_saas",
+   "covers": [
+    "AI-powered Notes App"
+   ]
+  },
+  {
+   "pl": 33,
+   "topic": "AI trip planner for India",
+   "what": "Budget, days and interests in, day plan with map out",
+   "note": "Prices and timings marked as estimates",
+   "no": "33.5",
+   "group": "AI projects",
+   "playlist": "Full-stack AI apps",
+   "id": "pfa_travel_planner",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "fs_saas",
+   "covers": [
+    "AI Travel Planner"
+   ]
+  },
+  {
+   "pl": 33,
+   "topic": "AI blog writer with a human check",
+   "what": "Outline, draft, fact list and edit, not one-click spam",
+   "note": "",
+   "no": "33.6",
+   "group": "AI projects",
+   "playlist": "Full-stack AI apps",
+   "id": "pfa_ai_writer_app",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "fs_saas",
+   "covers": [
+    "AI Content Generator Platform",
+    "AI Powered Blog Generator"
+   ]
+  },
+  {
+   "pl": 33,
+   "topic": "Take payments in your app, in test mode",
+   "what": "A pay button, a receipt, and the check most people forget",
+   "note": "Test mode only, no real money",
+   "no": "33.7",
+   "group": "AI projects",
+   "playlist": "Full-stack AI apps",
+   "id": "pfa_razorpay_test",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "fs_saas",
+   "covers": [
+    "Payment Integration in AI Apps"
+   ]
+  },
+  {
+   "pl": 33,
+   "topic": "Is your AI app ready for 1,000 users?",
+   "what": "Limits per user, cost cap, errors, backups",
+   "note": "",
+   "no": "33.8",
+   "group": "AI projects",
+   "playlist": "Full-stack AI apps",
+   "id": "pfa_ai_app_production",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "fs_fastapi",
+   "covers": [
+    "Rate Limiting & Cost Control",
+    "Making AI Apps Production Ready"
+   ]
+  },
+  {
+   "pl": 34,
+   "topic": "Docker for beginners: works on my laptop, works everywhere",
+   "what": "What a container is, and your first one",
+   "note": "",
+   "no": "34.1",
+   "group": "GitHub and DevOps",
+   "playlist": "Docker, deploy and DevOps",
+   "id": "pfa_docker_start",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "dv_docker",
+   "covers": [
+    "Docker for Beginners"
+   ]
+  },
+  {
+   "pl": 34,
+   "topic": "Put a Python AI app in Docker and share it",
+   "what": "Dockerfile, small image, published to GitHub Packages",
+   "note": "",
+   "no": "34.2",
+   "group": "GitHub and DevOps",
+   "playlist": "Docker, deploy and DevOps",
+   "id": "pfa_docker_ai",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "dv_docker",
+   "covers": [
+    "Dockerize Python AI Applications",
+    "GitHub Packages"
+   ]
+  },
+  {
+   "pl": 34,
+   "topic": "CI/CD from zero: test, build and go live on every push",
+   "what": "One pipeline built piece by piece",
+   "note": "",
+   "no": "34.3",
+   "group": "GitHub and DevOps",
+   "playlist": "Docker, deploy and DevOps",
+   "id": "pfa_cicd",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "dv_cicd",
+   "covers": [
+    "CI/CD Pipeline from Scratch"
+   ]
+  },
+  {
+   "pl": 34,
+   "topic": "Vercel vs Railway vs Render: where to put your app",
+   "what": "The same Python app on three hosts, with free limits",
+   "note": "Free plans change: check on the build day",
+   "no": "34.4",
+   "group": "GitHub and DevOps",
+   "playlist": "Docker, deploy and DevOps",
+   "id": "pfa_deploy_compare",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "dv_deploy",
+   "covers": [
+    "Deploying Full Stack AI Apps",
+    "Deploy on Vercel + Railway + Render"
+   ]
+  },
+  {
+   "pl": 34,
+   "topic": "Test site, live site, and going back in one click",
+   "what": "Separate copies, approval before live, blue-green idea",
+   "note": "",
+   "no": "34.5",
+   "group": "GitHub and DevOps",
+   "playlist": "Docker, deploy and DevOps",
+   "id": "pfa_cicd_env",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "dv_cicd",
+   "covers": [
+    "Blue-Green Deployment Concept",
+    "Multi-environment Deployment"
+   ]
+  },
+  {
+   "pl": 34,
+   "topic": "Use your own laptop as a GitHub runner",
+   "what": "When it helps, and when it is dangerous",
+   "note": "Private repositories only",
+   "no": "34.6",
+   "group": "GitHub and DevOps",
+   "playlist": "Docker, deploy and DevOps",
+   "id": "pfa_self_runner",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "gh_actions",
+   "covers": [
+    "Self-hosted Runners"
+   ]
+  },
+  {
+   "pl": 34,
+   "topic": "Know your app is down before users do",
+   "what": "Logs, uptime check and a Telegram alert",
+   "note": "",
+   "no": "34.7",
+   "group": "GitHub and DevOps",
+   "playlist": "Docker, deploy and DevOps",
+   "id": "pfa_app_logs",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "dv_deploy",
+   "covers": [
+    "Monitoring and Logging"
+   ]
+  },
+  {
+   "pl": 34,
+   "topic": "A server written as code",
+   "what": "One small file makes the whole setup, and removes it",
+   "note": "Local or free tier only",
+   "no": "34.8",
+   "group": "GitHub and DevOps",
+   "playlist": "Docker, deploy and DevOps",
+   "id": "pfa_iac",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "dv_roadmap",
+   "covers": [
+    "Infrastructure as Code Basics"
+   ]
+  },
+  {
+   "pl": 34,
+   "topic": "DevOps roadmap for students, with one project that shows it all",
+   "what": "What to learn in order, and a portfolio that proves it",
+   "note": "No salary promises",
+   "no": "34.9",
+   "group": "GitHub and DevOps",
+   "playlist": "Docker, deploy and DevOps",
+   "id": "pfa_devops_roadmap",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "dv_roadmap",
+   "covers": [
+    "DevOps Roadmap for Students",
+    "Building a Strong DevOps Portfolio"
+   ]
+  },
+  {
+   "pl": 35,
+   "topic": "Prompt engineering from zero: 6 prompts, one task",
+   "what": "Plain, role, examples and step-by-step prompts scored side by side",
+   "note": "",
+   "no": "35.1",
+   "group": "AI projects",
+   "playlist": "Prompt and context engineering",
+   "id": "pfa_prompt_start",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "pr_full",
+   "covers": [
+    "Prompt Engineering Fundamentals",
+    "Zero-shot, Few-shot and Chain-of-Thought",
+    "Role Prompting Techniques",
+    "Becoming a Prompt Engineer"
+   ]
+  },
+  {
+   "pl": 35,
+   "topic": "System prompts: give your AI a fixed job",
+   "what": "One file that keeps the AI on its task",
+   "note": "",
+   "no": "35.2",
+   "group": "AI projects",
+   "playlist": "Prompt and context engineering",
+   "id": "pfa_system_prompt",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "pr_full",
+   "covers": [
+    "System Prompts Mastery"
+   ]
+  },
+  {
+   "pl": 35,
+   "topic": "Prompts that write working Python",
+   "what": "Bad prompt, good prompt, and tests that decide",
+   "note": "",
+   "no": "35.3",
+   "group": "AI projects",
+   "playlist": "Prompt and context engineering",
+   "id": "pfa_prompt_coding",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "pr_coding",
+   "covers": [
+    "Prompting for Coding"
+   ]
+  },
+  {
+   "pl": 35,
+   "topic": "Do 'think step by step' tricks still work? Tested",
+   "what": "Chain, tree and voting methods on 50 questions",
+   "note": "Numbers from our own runs",
+   "no": "35.4",
+   "group": "AI projects",
+   "playlist": "Prompt and context engineering",
+   "id": "pfa_prompt_reasoning",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "pr_full",
+   "covers": [
+    "Prompting for Reasoning",
+    "Tree of Thoughts & Graph of Thoughts",
+    "Self-Consistency Technique"
+   ]
+  },
+  {
+   "pl": 35,
+   "topic": "Prompt chaining: one big job in five small prompts",
+   "what": "Each step checks the one before",
+   "note": "",
+   "no": "35.5",
+   "group": "AI projects",
+   "playlist": "Prompt and context engineering",
+   "id": "pfa_prompt_chain",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "pr_full",
+   "covers": [
+    "Prompt Chaining"
+   ]
+  },
+  {
+   "pl": 35,
+   "topic": "Context engineering: what comes after prompt engineering",
+   "what": "What to give an AI agent, what to leave out, and why",
+   "note": "",
+   "no": "35.6",
+   "group": "AI projects",
+   "playlist": "Prompt and context engineering",
+   "id": "pfa_context_eng",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "pr_context",
+   "covers": [
+    "Agentic Prompting",
+    "Industry-level Prompt Strategies"
+   ]
+  },
+  {
+   "pl": 35,
+   "topic": "Score your prompt: version 1 vs version 2",
+   "what": "A small test sheet that picks the winner",
+   "note": "",
+   "no": "35.7",
+   "group": "AI projects",
+   "playlist": "Prompt and context engineering",
+   "id": "pfa_prompt_test",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "pr_full",
+   "covers": [
+    "Evaluating Prompt Quality",
+    "Prompt Optimization Techniques"
+   ]
+  },
+  {
+   "pl": 35,
+   "topic": "Trick my AI app, then protect it",
+   "what": "Attack our own demo app, then add four guards",
+   "note": "Own app only. No jailbreak recipes for public AI tools",
+   "no": "35.8",
+   "group": "AI projects",
+   "playlist": "Prompt and context engineering",
+   "id": "pfa_prompt_injection",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "pr_context",
+   "covers": [
+    "Jailbreaking & Safety"
+   ]
+  },
+  {
+   "pl": 35,
+   "topic": "Ask AI about a photo, table or screenshot",
+   "what": "How to ask so it reads the right part",
+   "note": "",
+   "no": "35.9",
+   "group": "AI projects",
+   "playlist": "Prompt and context engineering",
+   "id": "pfa_prompt_images",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "pr_full",
+   "covers": [
+    "Multimodal Prompting"
+   ]
+  },
+  {
+   "pl": 35,
+   "topic": "Build your own prompt library in Python",
+   "what": "Saved patterns with blanks, filled by code",
+   "note": "",
+   "no": "35.10",
+   "group": "AI projects",
+   "playlist": "Prompt and context engineering",
+   "id": "pfa_prompt_library",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "pr_coding",
+   "covers": [
+    "Advanced Prompt Patterns",
+    "Using Prompt Libraries",
+    "Dynamic Prompting"
+   ]
+  },
+  {
+   "pl": 14,
+   "topic": "Resume screening with AI, and why it can be unfair",
+   "what": "Match resumes to a job, then test the system for bias",
+   "note": "Invented resumes. A person decides",
+   "no": "14.11",
+   "group": "AI projects",
+   "playlist": "Final-year and college projects",
+   "id": "pfa_resume_screen",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "cr_portfolio",
+   "covers": [
+    "AI Resume Screening System"
+   ]
+  },
+  {
+   "pl": 9,
+   "topic": "Sentiment dashboard: what do 5,000 reviews say?",
+   "what": "Hindi, English and Hinglish reviews on one dashboard",
+   "note": "Open data with credit",
+   "no": "9.18",
+   "group": "AI projects",
+   "playlist": "Machine learning projects",
+   "id": "pfa_sentiment",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "cr_mlproject",
+   "covers": [
+    "Sentiment Analysis Dashboard"
+   ]
+  },
+  {
+   "pl": 9,
+   "topic": "Stock price prediction: why 95% accuracy is fake",
+   "what": "The common project, its hidden mistake, and an honest test",
+   "note": "No tips, no buying advice",
+   "no": "9.19",
+   "group": "AI projects",
+   "playlist": "Machine learning projects",
+   "id": "pfa_stock_predict",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "cr_stock",
+   "covers": [
+    "Stock Price Prediction"
+   ]
+  },
+  {
+   "pl": 9,
+   "topic": "A complete ML project: folders, tests and a live app",
+   "what": "The structure companies expect",
+   "note": "",
+   "no": "9.20",
+   "group": "AI projects",
+   "playlist": "Machine learning projects",
+   "id": "pfa_ml_end_to_end",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "cr_mlproject",
+   "covers": [
+    "End-to-End ML Project Structure",
+    "Model Deployment on Cloud"
+   ]
+  },
+  {
+   "pl": 36,
+   "topic": "AI portfolio: 10 projects, and which 3 to build first",
+   "what": "What each project proves, and what to skip",
+   "note": "No job promises",
+   "no": "36.1",
+   "group": "Career",
+   "playlist": "AI career: portfolio, internship, freelancing",
+   "id": "pfa_ai_portfolio",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "cr_portfolio",
+   "covers": [
+    "How to Build a Strong AI Portfolio",
+    "10 Portfolio Projects that Get Interviews"
+   ]
+  },
+  {
+   "pl": 36,
+   "topic": "README and case study: make your project easy to trust",
+   "what": "Problem, method, result and what failed",
+   "note": "",
+   "no": "36.2",
+   "group": "Career",
+   "playlist": "AI career: portfolio, internship, freelancing",
+   "id": "pfa_project_page",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "cr_portfolio",
+   "covers": [
+    "Creating Project Case Studies",
+    "Writing README for AI Projects",
+    "Creating Case Studies"
+   ]
+  },
+  {
+   "pl": 36,
+   "topic": "Explain your AI project in 2 minutes",
+   "what": "A simple order, then practice with an AI interviewer",
+   "note": "",
+   "no": "36.3",
+   "group": "Career",
+   "playlist": "AI career: portfolio, internship, freelancing",
+   "id": "pfa_project_interview",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "cr_portfolio",
+   "covers": [
+    "How to Present AI Projects in Interviews"
+   ]
+  },
+  {
+   "pl": 36,
+   "topic": "AI agent roadmap: what to learn, in order",
+   "what": "From Python to agents, with one project at each step",
+   "note": "No salary promises",
+   "no": "36.4",
+   "group": "Career",
+   "playlist": "AI career: portfolio, internship, freelancing",
+   "id": "pfa_agent_roadmap",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "ag_roadmap",
+   "covers": [
+    "Future of AI Agents + Career Opportunities",
+    "Long-term Career Strategy"
+   ]
+  },
+  {
+   "pl": 36,
+   "topic": "From project to first internship",
+   "what": "Where to apply, a short email that respects time, and handling a no",
+   "note": "No job promises",
+   "no": "36.5",
+   "group": "Career",
+   "playlist": "AI career: portfolio, internship, freelancing",
+   "id": "pfa_first_internship",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "cr_intern",
+   "covers": [
+    "From Project to Internship/Job",
+    "Cold Outreach that Actually Works",
+    "How to Get Your First Internship",
+    "Email Writing for Opportunities",
+    "Handling Rejections",
+    "From Student to Professional"
+   ]
+  },
+  {
+   "pl": 36,
+   "topic": "Sell your first AI automation: scope, price, handover",
+   "what": "A sample job from first call to delivery",
+   "note": "No income promises",
+   "no": "36.6",
+   "group": "Career",
+   "playlist": "AI career: portfolio, internship, freelancing",
+   "id": "pfa_sell_automation",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "n8_sell",
+   "covers": [
+    "AI Automation for Freelancers",
+    "Selling AI Automation Services",
+    "Freelancing with AI Projects",
+    "Freelancing Guide for Beginners",
+    "Pricing Your Freelance Services",
+    "Monetizing Your Knowledge"
+   ]
+  },
+  {
+   "pl": 36,
+   "topic": "Portfolio website that updates itself from GitHub",
+   "what": "A free site that shows your latest projects",
+   "note": "",
+   "no": "36.7",
+   "group": "Career",
+   "playlist": "AI career: portfolio, internship, freelancing",
+   "id": "pfa_portfolio_site",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "bp_portfolio",
+   "covers": [
+    "Personal Website / Portfolio"
+   ]
+  },
+  {
+   "pl": 36,
+   "topic": "LinkedIn and X for students who build",
+   "what": "Profile, first posts and how to talk to people",
+   "note": "No scraping, no auto-connect",
+   "no": "36.8",
+   "group": "Career",
+   "playlist": "AI career: portfolio, internship, freelancing",
+   "id": "pfa_linkedin_student",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "bp_linkedin",
+   "covers": [
+    "Building Personal Brand as a Student",
+    "LinkedIn Optimization for Tech",
+    "Twitter/X Strategy for Developers",
+    "Networking Strategies"
+   ]
+  },
+  {
+   "pl": 36,
+   "topic": "Build in public: 30 days, one project",
+   "what": "What to post, how to keep going, with a planner that reminds you",
+   "note": "",
+   "no": "36.9",
+   "group": "Career",
+   "playlist": "AI career: portfolio, internship, freelancing",
+   "id": "pfa_build_public",
+   "date": "",
+   "status": "In the pool",
+   "demand_key": "bp_linkedin",
+   "covers": [
+    "What is Build in Public?",
+    "How to Document Your Learning Journey",
+    "Creating Content While Learning",
+    "Consistency System for Content",
+    "Habits of Successful Tech Creators"
+   ]
   }
  ]
 }
