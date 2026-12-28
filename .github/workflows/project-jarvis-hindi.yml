@@ -1,0 +1,22 @@
+name: "Project — Jarvis in Hindi: test"
+on:
+  push:
+    branches: [main]
+    paths: ["projects/jarvis-hindi/**", ".github/workflows/project-jarvis-hindi.yml"]
+  workflow_dispatch:
+defaults:
+  run:
+    working-directory: projects/jarvis-hindi
+jobs:
+  test:
+    strategy:
+      matrix: {os: [ubuntu-latest, windows-latest]}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt pytest
+      - run: pytest -q
+      - name: Every part can be loaded on this system
+        run: python -c "import faster_whisper, kokoro_onnx, tkinter, jarvis, face; print('ok')"
