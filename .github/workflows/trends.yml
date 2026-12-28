@@ -1,10 +1,15 @@
 name: "Topics: compare countries"
-on: {workflow_dispatch: {}}
+on:
+  workflow_dispatch:
+    inputs:
+      words: {description: "Search words, separated by ;", default: "ai agent;claude code;github tutorial;n8n;python tutorial;excel tutorial;power bi;prompt engineering"}
+      geo: {description: "Country codes, separated by ,", default: "US,CA,IN"}
 permissions: {contents: read}
 jobs:
   compare:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -u tools/seo/trends.py "ai agent" "claude code" "github tutorial" "n8n" "langchain" "ollama" "python tutorial" "excel tutorial" "power bi" "docker tutorial" "prompt engineering" "jarvis ai"
+      - env: {GEO: "${{ inputs.geo }}", WORDS: "${{ inputs.words }}"}
+        run: IFS=';' read -ra W <<< "$WORDS"; python3 -u tools/seo/trends.py "${W[@]}"
