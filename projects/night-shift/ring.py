@@ -65,4 +65,4 @@ if __name__ == "__main__":
     if not ok:
         sys.exit(why)
     s = started(repo, workflow, token, t)
-    print("The bell rang.", f"GitHub created the run {s:.0f} second(s) later." if s is not None else "The run did not appear yet: look in the Actions tab.")
+    print("The bell rang.", f"GitHub created the run after {s:.1f} s." if s is not None else "The run did not appear yet: look in the Actions tab.")
