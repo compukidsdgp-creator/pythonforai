@@ -96,7 +96,7 @@
    "Scams 1 and 2"
   ],
   [
-   129,
+   128,
    "Scams 3 and 4"
   ],
   [
@@ -104,11 +104,11 @@
    "Scams 5 and 6"
   ],
   [
-   199,
+   198,
    "Scam 7"
   ],
   [
-   216,
+   215,
    "Inside a QR code"
   ],
   [
@@ -116,15 +116,15 @@
    "The common mistake"
   ],
   [
-   279,
+   278,
    "Did the money come?"
   ],
   [
-   304,
+   303,
    "Run the tool"
   ],
   [
-   331,
+   330,
    "If the money is gone"
   ],
   [
@@ -132,11 +132,11 @@
    "All seven again"
   ],
   [
-   388,
+   387,
    "The code"
   ],
   [
-   411,
+   410,
    "Your challenge"
   ]
  ],
@@ -147,5 +147,5 @@
  "turn": "Show the answer in Hindi, or let the tool speak it, so that grandparents can use it too. Then share what you built.",
  "share": "7 UPI scams and a free Python tool that checks a QR code: ",
  "needs": "Python 3.10+, a laptop",
- "seconds": 446
+ "seconds": 445
 }
