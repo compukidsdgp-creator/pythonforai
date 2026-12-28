@@ -1,0 +1,90 @@
+{
+ "video": "pfa_upi_scams",
+ "name": "7 UPI scams",
+ "title": "UPI scam se kaise bache: 7 tricks and a free tool",
+ "h1": "7 UPI scams, and how to stop each one",
+ "dek": "Seven tricks, one rule that helps most, and a small Python tool that tells you what a QR code will really do before you pay.",
+ "description": "UPI scam se kaise bache: 7 common UPI scams in simple words, the one rule that helps most, a free Python QR checker, and what to do if money is gone.",
+ "card": "Spot 7 UPI tricks, and check a QR code with Python before you pay.",
+ "thumb_alt": "7 UPI Scams thumbnail: a QR code with a red label that says you lose 4,999 rupees",
+ "category": "Projects",
+ "tech": "Online safety",
+ "stack": [
+  "Python",
+  "OpenCV",
+  "Streamlit"
+ ],
+ "level": "The safety part is for everyone. The tool needs basic Python.",
+ "project": "projects/upi-shield",
+ "files": [
+  "qr_check.py",
+  "money_check.py",
+  "app.py",
+  "make_samples.py"
+ ],
+ "steps": [
+  {
+   "file": "qr_check.py",
+   "lines": [
+    "def read_qr",
+    "            return text"
+   ],
+   "title": "Read the picture",
+   "text": "OpenCV finds the code and gives back the text inside. We try three sizes, because a photo can be very small or very large."
+  },
+  {
+   "file": "qr_check.py",
+   "lines": [
+    "def parse",
+    "\"to\":"
+   ],
+   "title": "Split the text",
+   "text": "<code>pa</code> is who gets the money, <code>am</code> is the amount and <code>pn</code> is a name. Whoever makes the code writes all of them."
+  },
+  {
+   "file": "qr_check.py",
+   "lines": [
+    "mine = ",
+    "This is NOT your code"
+   ],
+   "title": "Compare the ID, never the name",
+   "text": "A shopkeeper gives his own UPI ID. If the code on the counter has another one, somebody has changed it."
+  },
+  {
+   "file": "qr_check.py",
+   "lines": [
+    "amount = f",
+    "You will PAY"
+   ],
+   "title": "Say it in plain words",
+   "text": "The answer is a sentence that everybody understands: you will pay, and you will not receive anything."
+  },
+  {
+   "file": "money_check.py",
+   "lines": [
+    "def check",
+    "The money has NOT come"
+   ],
+   "title": "Look for the real payment",
+   "text": "Every UPI payment has a reference number with 12 digits. The tool looks for it in the money that came in, so a payment you made yourself does not count."
+  },
+  {
+   "file": "money_check.py",
+   "lines": [
+    "came = ",
+    "Only Rs"
+   ],
+   "title": "Check the amount too",
+   "text": "A real payment of ₹50 with an edited screenshot of ₹5,000 is caught here."
+  }
+ ],
+ "chapters": [],
+ "run_lead": "Read a payment code yourself. Change the amount or the message, then run it. Nothing to install.",
+ "setup": "<li><b>Copy the project and install the libraries</b>You need Python 3.10 or newer.<div class=\"cmd\"><span>pip install -r requirements.txt</span><button>Copy</button></div></li>\n<li><b>Make the practice codes</b>Five invented codes and a small statement.<div class=\"cmd\"><span>python make_samples.py</span><button>Copy</button></div></li>\n<li><b>Check a code</b><div class=\"cmd\"><span>python qr_check.py samples/refund.png</span><button>Copy</button></div></li>\n<li><b>Open the tool in your browser</b><div class=\"cmd\"><span>streamlit run app.py</span><button>Copy</button></div></li>\n<li><b>Use your own statement</b>Save it as CSV with the columns <code>Date</code>, <code>Details</code> and <code>Credit</code>. Start the file name with <code>my_</code>, so that Git never uploads it.</li>",
+ "know": "<div><h3>The one rule</h3><p>To receive money from somebody, you never scan a code and never enter a PIN. The Reserve Bank of India says the same in its <a href=\"https://www.rbi.org.in/commonperson/Upload/english/Content/PDFs/English%20BEAWARE.pdf\">BE(A)WARE booklet</a>.</p></div><div><h3>Money already gone?</h3><p>Call <b>1930</b> at once, then tell your bank and report on <a href=\"https://cybercrime.gov.in\">cybercrime.gov.in</a>. Keep the reference number, the time and the screenshots.</p></div><div><h3>Are payment requests still possible?</h3><p>Between two people they stopped on 1 October 2025. From shops and companies they are rare now, but can still come. Decline what you did not order.</p></div><div><h3>Can the tool find a cheat?</h3><p>No. It only tells you what a code will do, and if money came. It cannot tell you if a person is honest.</p></div><div><h3>Is my statement safe?</h3><p>The tool runs on your own laptop and sends nothing. For a payment right now, look in your bank app, because a statement can be a little old.</p></div><div><h3>Does it work on a phone?</h3><p>The tool needs a laptop. The seven checks work anywhere, and your payment app shows the bank name before the PIN.</p></div>",
+ "github": "Code, 29 tests, practice codes and the README, under the MIT licence.",
+ "turn": "Show the answer in Hindi, or let the tool speak it, so that grandparents can use it too. Then share what you built.",
+ "share": "7 UPI scams and a free Python tool that checks a QR code: ",
+ "needs": "Python 3.10+, a laptop",
+ "seconds": 440
+}
