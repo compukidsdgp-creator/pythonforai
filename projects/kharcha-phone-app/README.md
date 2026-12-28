@@ -9,7 +9,7 @@ You need a phone with a browser, a free account with any AI chat, and a free Git
 2. On github.com in your phone's browser, make a **public** repository, for example `kharcha`.
 3. Add a new file called `index.html`, paste the code and commit. Do the same for `sw.js`, `manifest.webmanifest` and `icon.svg`. The names must be exactly these.
 4. Open Settings, Pages, choose **Deploy from a branch**, then `main` and `/ (root)`, and save. The link is ready after a few minutes: `https://<your name>.github.io/kharcha/`
-5. Open the link. Android: Chrome menu, **Add to Home screen**, **Install**. iPhone: Safari, Share, **Add to Home Screen**.
+5. Open the link. Android: Chrome menu, **Add to Home screen**, **Install** (some phones show **Install app** directly). iPhone: Safari, Share, **Add to Home Screen**, with **Open as Web App** switched on.
 
 A button is missing on the small screen? Turn on "Desktop site" in the browser menu.
 

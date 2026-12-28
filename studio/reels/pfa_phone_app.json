@@ -1,0 +1,108 @@
+{
+ "id": "pfa_phone_app",
+ "views": {},
+ "reels": [
+  {
+   "n": 1,
+   "kind": "hook",
+   "title": "Make an app with only your phone 📱 No laptop #shorts",
+   "text": "Tell a free AI chat what app you want, paste its code on GitHub, and add it to your home screen. No laptop and no Play Store.",
+   "tags": [
+    "app",
+    "android",
+    "ai",
+    "github",
+    "vibecoding"
+   ],
+   "say": [
+    "सिर्फ़ फ़ोन से अपना ऐप बनाइए!",
+    "न लैपटॉप चाहिए, न प्ले स्टोर।",
+    "कोडिंग नहीं आती? वो काम एआई करेगा।",
+    "फ़्री एआई चैट को लिखिए कि कैसा ऐप चाहिए।",
+    "उसका कोड गिटहब पर पेस्ट कीजिए, और लिंक तैयार।",
+    "ऐड टू होम स्क्रीन दबाइए, और ऐप होम स्क्रीन पर आ गया।",
+    "पर इंटरनेट बंद करते ही पहला ऐप खुला ही नहीं। क्यों?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "Make an app with only your phone",
+    "No laptop. No Play Store",
+    "No coding? AI does it",
+    "Tell AI what app you want",
+    "Paste the code on GitHub",
+    "Add to Home screen",
+    "Internet off. App gone?",
+    "Full video + free code"
+   ],
+   "shots": []
+  },
+  {
+   "n": 2,
+   "kind": "value",
+   "title": "An app icon in 4 lines of text 🤯 #shorts",
+   "text": "An SVG icon is only text: a size, a dark square and a green rupee sign. You can write it on your phone, without an image editor.",
+   "tags": [
+    "svg",
+    "appicon",
+    "webdev",
+    "coding",
+    "codingtips"
+   ],
+   "say": [
+    "चार लाइन के टेक्स्ट से ऐप का आइकन!",
+    "फ़ोन से ऐप बनाया, पर आइकन की फ़ोटो कहाँ से लाएँ?",
+    "फ़ोटो एडिटर की ज़रूरत ही नहीं है।",
+    "एसवीजी फ़ाइल असल में टेक्स्ट होती है।",
+    "एक लाइन बनाती है गहरे रंग का चौकोर।",
+    "अगली लाइन लिखती है हरा रुपया। बस, आइकन तैयार।",
+    "यही आइकन वाला ऐप बिना इंटरनेट के भी खुलता है। कैसे?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "App icon in 4 lines of text",
+    "Where do I get an icon?",
+    "No image editor",
+    "SVG is only text",
+    "Line 2: a dark square",
+    "Line 3: a green ₹",
+    "It opens without internet. How?",
+    "Full video + free code"
+   ],
+   "shots": []
+  },
+  {
+   "n": 3,
+   "kind": "teaser",
+   "title": "Internet off, and the AI's app was gone 😳 #shorts",
+   "text": "The first app that AI wrote worked online, but not without internet. One small file, sw.js, keeps a copy on the phone.",
+   "tags": [
+    "pwa",
+    "offline",
+    "ai",
+    "javascript",
+    "webapp"
+   ],
+   "say": [
+    "इंटरनेट बंद किया, और ऐप ग़ायब!",
+    "एआई का बनाया पहला ऐप ऑनलाइन तो बढ़िया चला।",
+    "पर बिना इंटरनेट के खुला ही नहीं।",
+    "कोड में मत उलझिए। एआई को वही बताइए जो आपने देखा।",
+    "उसकी नई फ़ाइलों में एक ख़ास थी — एस-डब्ल्यू डॉट जेएस।",
+    "यह ऐप की एक कॉपी फ़ोन में रखती है।",
+    "अब ऐप खुलता है। पर फिर एक नई उलझन आई…",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "Internet off. App gone!",
+    "Online it worked",
+    "No internet: nothing",
+    "Tell AI what you saw",
+    "The key file: sw.js",
+    "A copy stays on the phone",
+    "It opens now. But then…",
+    "Full video + free code"
+   ],
+   "shots": []
+  }
+ ]
+}
