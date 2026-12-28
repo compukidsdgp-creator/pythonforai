@@ -152,3 +152,12 @@ The tutorials page and the Learn with ease page use one shared drum: `blog/drum.
 - On screen in these videos: "Free" in place of a rupee sign.
 - The track is added by hand in YouTube Studio, Languages. Nothing is uploaded without the owner's approval.
 - About two months after launch, compare watch time from the USA and Canada, then decide about a separate English channel.
+
+## Bengali audio track (owner, 28 Dec 2026: "for bengali the male voice is good. my target would be bangladesh mostly")
+
+- Voice: Indic Parler "Arjun" (male). One video, more audio tracks: never a second upload. Languages for now: Hindi, English, Bengali.
+- Script `studio/bengali/<id>.json`: rewrite for Bangladesh, do not translate. Standard Bangladeshi words (পানি, লিংক), আপনি, tech words as people say them. Examples with টাকা, bKash, SSC and HSC; no GST, UPI or CBSE. No income promises.
+- Titles lead with AI and the useful result; Bengali script plus "Bangla" and "AI". Bangladesh searches freelancing, n8n and AI much more than Python lessons (measured 28 Dec 2026).
+- Videos with English on the screen, and no rupee sign where it can be avoided.
+- Same checks as the English track: every line compared, stills beside the words, owner's approval, added by hand in YouTube Studio.
+- Early May 2027: compare watch time by audio language. 15% or more: grow. 5 to 15%: improve. Under 5%: stop new tracks. No fourth language before that.
