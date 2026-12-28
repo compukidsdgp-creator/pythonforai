@@ -5,7 +5,7 @@
   {
    "n": 1,
    "kind": "hook",
-   "title": "My websites get checked while I sleep 😴 #shorts",
+   "title": "Get your websites checked while you sleep 😴 #shorts",
    "text": "Claude writes the code once. cron-job.org rings every morning, and GitHub Actions checks every website. A message comes only when something changed.",
    "tags": [
     "claudeai",
@@ -49,7 +49,7 @@
    ],
    "say": [
     "दो सौ ओके — फिर भी पेज ग़लत!",
-    "ज़्यादातर जाँच सिर्फ़ एक नंबर देखती है।",
+    "कई जाँचें सिर्फ़ एक नंबर देखती हैं।",
     "दो सौ, यानी पेज खुल गया।",
     "पर कौन-सा पेज खुला, यह नंबर नहीं बताता।",
     "हल आसान है — पेज पर अपने शब्द ढूँढिए।",
@@ -72,7 +72,7 @@
    "n": 3,
    "kind": "teaser",
    "title": "GitHub ran our job 9 hours late 😳 #shorts",
-   "text": "Our own daily job on GitHub's schedule was 6 h 33 min late one day and 9 h 17 min late the next. We measured what happens when another clock rings.",
+   "text": "Our own daily job on GitHub's schedule was 6 h 33 min late one day and 9 h 17 min late the next. We also measured how fast a job starts when we send the request ourselves.",
    "tags": [
     "githubactions",
     "cronjob",

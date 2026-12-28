@@ -43,6 +43,18 @@ def test_message_only_when_something_changed(tmp_path, monkeypatch):
     assert len(list(csv.DictReader((tmp_path / "history.csv").open(encoding="utf-8")))) == 5 and "**1 of 1 websites are fine.**" in (tmp_path / "report.md").read_text(encoding="utf-8")
 
 
+def test_unsent_news_is_sent_again(tmp_path, monkeypatch):
+    (tmp_path / "sites.csv").write_text("\ufeffname,url,must_have\nShop,http://shop.test/,Welcome\n", encoding="utf-8"); told = []
+    run = lambda ok: (monkeypatch.setattr(c, "telegram", lambda t: told.append(t) or ok), c.main(tmp_path, fetch=answers((500, .2, "")), wait=0, days=lambda u: 60))
+    with pytest.raises(SystemExit): run(False)
+    assert not (tmp_path / "history.csv").exists(); run(True); run(True); assert len(told) == 2
+
+
+@pytest.mark.parametrize("url", ["example.com", "https://my shop.com/", "https://", ""])
+def test_a_typing_mistake_in_an_address_does_not_stop_the_check(url):
+    assert c.fetch(url)[0] == 0
+
+
 def test_first_day_with_a_broken_site_and_a_certificate():
     row = dict(name="Shop", ok=False, note="no answer", days=None); assert c.news([row], {}) == ["🔴 Shop: no answer"]
     assert c.news([dict(row, ok=True, days=14)], {}) == ["🟡 Shop: the certificate ends in 14 days"] and c.news([dict(row, ok=True, days=13)], {}) == []

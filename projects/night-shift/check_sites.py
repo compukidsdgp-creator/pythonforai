@@ -1,7 +1,7 @@
 """The morning check: opens every website in sites.csv, writes report.md and history.csv, and sends a message only when something changed.
     python check_sites.py                 check the list
     python check_sites.py --break         also check a page that does not exist, to see what a bad morning looks like"""
-import csv, os, socket, ssl, sys, time, urllib.error, urllib.parse, urllib.request
+import csv, http.client, os, socket, ssl, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -17,7 +17,7 @@ def fetch(url):
             return r.status, time.perf_counter() - start, r.read(2_000_000).decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
         return e.code, time.perf_counter() - start, ""
-    except (urllib.error.URLError, TimeoutError, OSError):
+    except (OSError, ValueError, http.client.HTTPException):        # no internet, a typing mistake in the address, a broken answer
         return 0, time.perf_counter() - start, ""
 
 
@@ -70,24 +70,26 @@ def report(rows, now):
 
 
 def telegram(text):
-    """Sends the message if the two secrets are there. Errors never print the token."""
+    """True = sent, None = Telegram is not set up, False = it did not work. Errors never print the token."""
     token, chat = os.environ.get("BOT_TOKEN"), os.environ.get("CHAT_ID")
     if not (token and chat):
-        return False
+        return None
     try:
         data = urllib.parse.urlencode({"chat_id": chat, "text": text}).encode()
         return urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data, timeout=20).status == 200
     except (urllib.error.URLError, OSError):
-        print("Telegram did not take the message.")
         return False
 
 
 def main(folder=HERE, extra=(), fetch=fetch, wait=WAIT, days=days_left):
-    with (folder / "sites.csv").open(encoding="utf-8", newline="") as f:
+    with (folder / "sites.csv").open(encoding="utf-8-sig", newline="") as f:          # -sig: files saved by Excel work too
         sites = list(csv.DictReader(f)) + list(extra)
     now, history = datetime.now(timezone.utc), folder / "history.csv"
     rows = [dict(check(s, fetch, wait), days=days(s["url"])) for s in sites]
     message = news(rows, before(history))
+    sent = telegram("Night shift\n" + "\n".join(message)) if message else None
+    if sent is False:                                      # nothing is saved, so the next check sends the news again, and GitHub marks this run red
+        sys.exit("::error::Telegram did not take the message. It is sent again at the next check.")
     (folder / "report.md").write_text(report(rows, now), encoding="utf-8")
     new = not history.exists()
     with history.open("a", encoding="utf-8", newline="") as f:
@@ -98,7 +100,7 @@ def main(folder=HERE, extra=(), fetch=fetch, wait=WAIT, days=days_left):
     for r in rows:
         print("OK  " if r["ok"] else "BAD ", f"{r['name']:15}{r['seconds']:5.2f} s  {r['note']}")
     if message:
-        print("Message:", " | ".join(message), "(sent)" if telegram("Night shift\n" + "\n".join(message)) else "(Telegram is not set up)")
+        print("Message:", " | ".join(message), "(sent)" if sent else "(Telegram is not set up)")
     else:
         print("Nothing changed, so no message.")
     return rows, message

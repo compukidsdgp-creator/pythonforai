@@ -13,22 +13,24 @@ GitHub has its own schedule, but it can be late. Our own daily job, planned for 
 ```
 python how_late.py owner/repo workflow.yml 05:23
 ```
-The same job, started by a request, began to work after 4 to 7 seconds (5 tries).
+Then we sent the request of `ring.py` five times to this project's test workflow. Its first job began 4 to 7 seconds later.
 
 ## Set it up
-1. **Your own repository.** Copy `check_sites.py` and `sites.csv` into it. Copy `night-shift.yml` to `.github/workflows/night-shift.yml`.
+1. **Your own repository.** Copy `check_sites.py` and `sites.csv` into it. Copy `night-shift.yml` to `.github/workflows/night-shift.yml`. The default branch must be `main`.
 2. **Your websites.** In `sites.csv`, write a name, the address, and words that are only on that page.
-3. **Telegram (optional).** Save `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` under Settings, Secrets and variables, Actions.
+3. **Telegram (optional).** Make a bot with @BotFather and send it one message. Open `https://api.telegram.org/bot<TOKEN>/getUpdates` to find your chat id. Save `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` under Settings, Secrets and variables, Actions.
 4. **A small key.** GitHub, Settings, Developer settings, Personal access tokens, Fine-grained tokens. Choose **only this repository**, the permission **Actions: Read and write**, and an end date.
 5. **Test the key.** `GH_TOKEN` is an environment variable, so the key is never in a file.
    ```
+   $env:GH_TOKEN="your-token"        (Windows PowerShell)
+   export GH_TOKEN="your-token"      (Mac and Linux)
    python ring.py you/your-repo night-shift.yml
    ```
 6. **The clock.** Make a free account on [cron-job.org](https://cron-job.org) and open “Create cronjob”. Press “Import from cURL” and paste the line from:
    ```
    python ring.py you/your-repo night-shift.yml --line
    ```
-   Check the time zone, press “Test run”, then save. Turn on the message for failed runs.
+   This line holds your real key: do not share it or show it on a screen. Check the time zone, press “Test run”, then save. Turn on the message for failed runs.
 
 No import button on your screen? Fill in the same things by hand: the address, request method POST, the three headers and the request body.
 
@@ -44,10 +46,12 @@ No import button on your screen? Fill in the same things by hand: the address, r
 - Check only your own websites, or ones you look after. Once a day is enough.
 - “200 OK” only means that some page was sent. That is why every site needs its own words.
 - cron-job.org gives no guarantee for the exact second, and it switches a job off after many failures in a row.
-- The key is stored on another website. Give it as few rights as possible, and make a new one when it ends.
+- The key is stored on another website. It can start, stop or switch off the workflows of this one repository, but it cannot edit your files. If it is lost, delete it on GitHub at once.
+- cron-job.org only sees that GitHub took the request. If the job fails later, look in the Actions tab.
+- In a public repository, everybody can see your list of websites and the reports.
 - We tested the request to GitHub ourselves. The steps on cron-job.org come from its documentation and its open source code, so a button may look a little different.
 
 ## Tests
-`pytest -q` runs 19 tests without the internet, on Windows and Linux.
+`pytest -q` runs 24 tests without the internet, on Windows and Linux.
 
 Licence: MIT

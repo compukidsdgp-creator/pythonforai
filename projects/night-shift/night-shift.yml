@@ -12,6 +12,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with: {ref: main}     # always the newest files, also for a run that had to wait
       - name: Open every website
         run: python3 check_sites.py
         env:

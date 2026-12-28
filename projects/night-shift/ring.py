@@ -1,5 +1,5 @@
 """Rings the same bell as cron-job.org: one POST request to GitHub. Use it to test your token before you set up the real clock.
-    python ring.py owner/repo night-shift.yml           ring once, and see how fast GitHub starts
+    python ring.py owner/repo night-shift.yml           ring once, and see how fast GitHub answers
     python ring.py owner/repo night-shift.yml --line    print the line to paste into cron-job.org (every day at 06:07)
 The token comes from the environment variable GH_TOKEN and is never printed, except inside --line, where you need it."""
 import json, os, re, sys, time, urllib.error, urllib.request
@@ -65,4 +65,4 @@ if __name__ == "__main__":
     if not ok:
         sys.exit(why)
     s = started(repo, workflow, token, t)
-    print("The bell rang.", f"GitHub started the job {s:.0f} second(s) later." if s is not None else "The run did not appear yet: look in the Actions tab.")
+    print("The bell rang.", f"GitHub created the run {s:.0f} second(s) later." if s is not None else "The run did not appear yet: look in the Actions tab.")
