@@ -139,3 +139,6 @@ Quality comes before the number of videos or lessons. One build at a time. Never
 **A lesson is ready only when:** learn/test_all.py passes, every error text matches real Python, the Hindi reads naturally, the examples are its own, and the pictures were looked at.
 
 If something does not pass, leave it unfinished, say so plainly to the owner, and do not count it as done.
+
+## Rotating cards (owner, 28 Dec 2026: "I absolutely liked these")
+The tutorials page and the Learn with ease page use one shared drum: `blog/drum.css` and `blog/drum.js`. Front card lit, list on the left follows, turns by itself until touched, pause button, still for reduced motion. Locked in `learn/locked.json`: change only after the owner approves.
