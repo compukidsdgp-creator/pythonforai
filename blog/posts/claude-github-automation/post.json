@@ -85,67 +85,67 @@
    "Work done while you sleep"
   ],
   [
-   25,
+   27,
    "What we build"
   ],
   [
-   50,
+   52,
    "Why not GitHub's own clock?"
   ],
   [
-   79,
+   83,
    "How it works"
   ],
   [
-   101,
+   105,
    "Part 1: The prompt for Claude"
   ],
   [
-   126,
+   131,
    "The Python program"
   ],
   [
-   144,
+   149,
    "The common mistake: 200 is not enough"
   ],
   [
-   166,
+   172,
    "A message only when something changes"
   ],
   [
-   182,
+   190,
    "Part 2: The GitHub Actions file"
   ],
   [
-   205,
+   213,
    "Part 3: A small key"
   ],
   [
-   235,
+   245,
    "cron-job.org: one line"
   ],
   [
-   264,
+   275,
    "How fast is the bell?"
   ],
   [
-   284,
+   296,
    "If the bell does not ring"
   ],
   [
-   312,
+   325,
    "Use it responsibly"
   ],
   [
-   328,
+   342,
    "One morning, start to finish"
   ],
   [
-   347,
+   361,
    "Put it on GitHub"
   ],
   [
-   369,
+   383,
    "Your challenge"
   ]
  ],
@@ -156,5 +156,5 @@
  "turn": "Add one more job to the night shift: a list of broken links, or a daily copy of an important file. Then share what you built.",
  "share": "A daily job that runs while you sleep, with Claude, GitHub and cron-job.org: ",
  "needs": "Python 3.10+, a GitHub account",
- "seconds": 400
+ "seconds": 414
 }
