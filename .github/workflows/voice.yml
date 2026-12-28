@@ -11,36 +11,26 @@ on:
         description: "spec id"
         default: "coord12"
 permissions:
-  contents: read
+  contents: write
 jobs:
   voice:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [0, 1, 2, 3]
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-        with:
-          sparse-checkout: |
-            studio
-            tools
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - name: Install
         run: |
           pip install --quiet git+https://github.com/huggingface/parler-tts.git soundfile
-          pip install --quiet --force-reinstall --no-deps torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu   # pinned: the Dec 2026 torch release breaks torch.jit for Parler
+          pip install --quiet --force-reinstall --no-deps torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
           pip install --quiet -U "protobuf>=5.28" sentencepiece
       - name: Voice
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: python3 tools/longvid_voice.py ${{ inputs.spec }} ${{ matrix.shard }} 4
-      - uses: actions/upload-artifact@v4
-        if: hashFiles('out/**') != ''
-        with:
-          name: voice-${{ inputs.spec }}-${{ matrix.shard }}
-          path: out/
-          retention-days: 7
+        run: python3 tools/longvid_voice.py
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add studio/bengali && git commit -qm "Bengali sample lines [skip ci]"
+          for i in 1 2 3 4; do git pull -q --no-rebase origin bengali-sample && git push -q origin HEAD:bengali-sample && break; sleep 5; done
