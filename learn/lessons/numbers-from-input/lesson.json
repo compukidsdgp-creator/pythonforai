@@ -1,0 +1,1072 @@
+{
+ "updated": "2026-12-29",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "15-minute lesson, then 6 challenges",
+  "15 minute का lesson, फिर 6 challenges"
+ ],
+ "play_input": "20\n6 7",
+ "slug": "numbers-from-input",
+ "title": "Python int(input()) and split(): numbers from the user",
+ "name": "Numbers from input()",
+ "description": "Turn a typed answer into a number with int(input()) and float(input()), and read two numbers from one line with split(). Animation, 6 programs and 6 challenges. Free, in English and Hindi.",
+ "h1": [
+  "Numbers from input()",
+  "input() से number लीजिए"
+ ],
+ "dek": [
+  "input() always gives a text. One more command around it, and you can calculate.",
+  "input() हमेशा text देता है। उसके चारों ओर बस एक और command, और आप हिसाब कर सकते हैं।"
+ ],
+ "need": [
+  "You should know input() and type conversion.",
+  "आपको input() और type conversion आने चाहिए।"
+ ],
+ "explain": [
+  "Two commands, one inside the other",
+  "एक command के अंदर दूसरी"
+ ],
+ "intro": [
+  [
+   "A vegetable seller hears \"two kilos\" and writes a 2 in his book. He turns words into a number before he works out the price. Your program needs the same step.",
+   "सब्ज़ीवाला \"दो किलो\" सुनता है और अपनी कॉपी में 2 लिखता है। दाम निकालने से पहले वह शब्द को number में बदलता है। आपके program को भी यही क़दम चाहिए।"
+  ],
+  [
+   "int(input(\"Age? \")) is read from the inside to the outside. First input() asks and gives a text. Then int() makes a whole number. For numbers with a point, use float().",
+   "int(input(\"Age? \")) को अंदर से बाहर की तरफ़ पढ़ते हैं। पहले input() पूछकर text देता है। फिर int() पूरा number बनाता है। point वाले numbers के लिए float() लगाइए।"
+  ],
+  [
+   "Two numbers on one line come as one text, like \"12 7\". split() cuts it at the spaces. You get two small texts, and each one still needs int().",
+   "एक line में लिखे दो numbers एक ही text बनकर आते हैं, जैसे \"12 7\"। split() उसे spaces पर काटता है। दो छोटे texts मिलते हैं, और हर एक को अब भी int() चाहिए।"
+  ]
+ ],
+ "anatomy": {
+  "code": "age = int(input(\"Age? \"))\nprint(\"Next year:\", age + 1)",
+  "parts": [
+   [
+    "int(",
+    [
+     "Runs second. It turns the text into the number 14.",
+     "फिर यह चलता है। यह text को number 14 बनाता है।"
+    ]
+   ],
+   [
+    "input(\"Age? \"",
+    [
+     "Runs first. It gives a text, for example \"14\".",
+     "पहले यह चलता है। यह text देता है, जैसे \"14\"।"
+    ]
+   ],
+   [
+    "))",
+    [
+     "Two brackets were opened, so two must be closed.",
+     "दो brackets खुले थे, इसलिए दो बंद होंगे।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "Which one do I need?",
+   "मुझे कौन-सा चाहिए?"
+  ],
+  "text": [
+   "Ask yourself: can the answer have a point? Will I calculate with it at all?",
+   "ख़ुद से पूछिए: क्या जवाब में point आ सकता है? क्या इससे हिसाब करना भी है?"
+  ],
+  "rows": [
+   [
+    "int(input())",
+    [
+     "how many children"
+    ]
+   ],
+   [
+    "float(input())",
+    [
+     "weight in kg"
+    ]
+   ],
+   [
+    "input()",
+    [
+     "a name, a PIN code"
+    ]
+   ],
+   [
+    "input().split()",
+    [
+     "two answers in one line"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "age = int(input(\"Age? \")\nprint(age)",
+   "good": "age = int(input(\"Age? \"))\nprint(age)",
+   "text": [
+    "The last bracket is missing. Python says: SyntaxError: '(' was never closed.",
+    "आख़िरी bracket छूट गया। Python कहता है: SyntaxError: '(' was never closed."
+   ]
+  },
+  {
+   "bad": "a = input(\"First: \")\nb = input(\"Second: \")\nprint(a + b)",
+   "good": "a = int(input(\"First: \"))\nb = int(input(\"Second: \"))\nprint(a + b)",
+   "text": [
+    "There is no error, but 5 and 6 give 56. Two texts are only joined.",
+    "error नहीं आता, पर 5 और 6 से 56 बनता है। दो texts बस जुड़ जाते हैं।"
+   ]
+  },
+  {
+   "bad": "a, b = int(input().split())\nprint(a + b)",
+   "good": "a, b = input().split()\nprint(int(a) + int(b))",
+   "text": [
+    "int() can take one text, not two parts at once: TypeError. Split first, then change each part.",
+    "int() एक text लेता है, एक साथ दो हिस्से नहीं: TypeError। पहले split कीजिए, फिर हर हिस्से को बदलिए।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "stage",
+  "look": "box",
+  "title": [
+   "Watch a text become a number",
+   "text को number बनते देखिए"
+  ],
+  "lead": [
+   "The screen looks the same. The difference is in the memory: with quotes or without.",
+   "screen एक जैसी दिखती है। फ़र्क़ memory में है: quotes के साथ या उनके बिना।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "One number",
+     "एक number"
+    ],
+    "code": "age = int(input(\"Age? \"))\nprint(\"Next year:\", age + 1)",
+    "inputs": [
+     "{n}"
+    ],
+    "fields": [
+     {
+      "id": "n",
+      "label": [
+       "The user types",
+       "user लिखता है"
+      ],
+      "value": 14,
+      "num": 1
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "show the question, then wait",
+       "सवाल दिखाओ, फिर रुको"
+      ],
+      "say": [
+       "`input()` is on the inside, so it runs *first*.",
+       "`input()` अंदर है, इसलिए *पहले* वही चलता है।"
+      ],
+      "out": "Age? "
+     },
+     {
+      "l": 1,
+      "do": [
+       "take the answer: \"{n}\"",
+       "जवाब लो: \"{n}\""
+      ],
+      "say": [
+       "For a moment it is a text. *No box yet*.",
+       "एक पल के लिए यह text है। *अभी कोई box नहीं*।"
+      ],
+      "out": "{n}\n"
+     },
+     {
+      "l": 1,
+      "do": [
+       "make the number {n}, put it into age",
+       "{n} number बनाओ, age में रखो"
+      ],
+      "say": [
+       "`int()` runs *second*. No quotes in the box, and the type is int.",
+       "`int()` *बाद में* चलता है। box में quotes नहीं, और type int है।"
+      ],
+      "set": {
+       "age": [
+        "{n}",
+        "int"
+       ]
+      },
+      "from": "screen"
+     },
+     {
+      "l": 2,
+      "do": [
+       "add 1, then show it",
+       "1 जोड़ो, फिर दिखाओ"
+      ],
+      "say": [
+       "Now + really *adds*.",
+       "अब + सच में *जोड़ता है*।"
+      ],
+      "out": "Next year: {=n+1}\n",
+      "from": "age"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Which one?",
+     "कौन-सी?"
+    ],
+    "code": "x = {f}(input(\"Number? \"))\nprint(x * 2)",
+    "inputs": [
+     "{v}"
+    ],
+    "fields": [
+     {
+      "id": "f",
+      "label": [
+       "Command",
+       "Command"
+      ],
+      "value": "int",
+      "pick": [
+       [
+        "int",
+        "int"
+       ],
+       [
+        "float",
+        "float"
+       ],
+       [
+        "str",
+        "str"
+       ]
+      ]
+     },
+     {
+      "id": "v",
+      "label": [
+       "The user types",
+       "user लिखता है"
+      ],
+      "value": "12",
+      "pick": [
+       [
+        "12",
+        "12"
+       ],
+       [
+        "2.5",
+        "2.5"
+       ],
+       [
+        "ten",
+        "ten"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "show the question, then wait",
+       "सवाल दिखाओ, फिर रुको"
+      ],
+      "say": [
+       "Your program does *not know* what will come.",
+       "program को *नहीं पता* कि क्या आएगा।"
+      ],
+      "out": "Number? "
+     },
+     {
+      "l": 1,
+      "do": [
+       "take the answer: \"{v}\"",
+       "जवाब लो: \"{v}\""
+      ],
+      "say": [
+       "A text, *as always*.",
+       "text, *हमेशा की तरह*।"
+      ],
+      "out": "{v}\n"
+     },
+     {
+      "l": 1,
+      "do": [
+       "make a number, then keep it",
+       "number बनाओ, फिर रखो"
+      ],
+      "say": [
+       "A whole number.",
+       "पूरा number।"
+      ],
+      "set": {
+       "x": [
+        "12",
+        "int"
+       ]
+      },
+      "when": "f==='int'&&v==='12'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "make a number, then keep it",
+       "number बनाओ, फिर रखो"
+      ],
+      "say": [
+       "`float()` takes whole numbers too. It writes *12.0*.",
+       "`float()` पूरे number भी लेता है। वह *12.0* लिखता है।"
+      ],
+      "set": {
+       "x": [
+        "12.0",
+        "float"
+       ]
+      },
+      "when": "f==='float'&&v==='12'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "make a number, then keep it",
+       "number बनाओ, फिर रखो"
+      ],
+      "say": [
+       "`float()` understands the *point*.",
+       "`float()` *point* को समझता है।"
+      ],
+      "set": {
+       "x": [
+        "2.5",
+        "float"
+       ]
+      },
+      "when": "f==='float'&&v==='2.5'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "it is a text already, keep it",
+       "यह पहले से text है, रखो"
+      ],
+      "say": [
+       "Nothing changed. `str()` is *no help* here.",
+       "कुछ नहीं बदला। `str()` यहाँ *काम का नहीं*।"
+      ],
+      "set": {
+       "x": [
+        "\"12\"",
+        "str"
+       ]
+      },
+      "when": "f==='str'&&v==='12'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "it is a text already, keep it",
+       "यह पहले से text है, रखो"
+      ],
+      "say": [
+       "Nothing changed. `str()` is *no help* here.",
+       "कुछ नहीं बदला। `str()` यहाँ *काम का नहीं*।"
+      ],
+      "set": {
+       "x": [
+        "\"2.5\"",
+        "str"
+       ]
+      },
+      "when": "f==='str'&&v==='2.5'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "it is a text already, keep it",
+       "यह पहले से text है, रखो"
+      ],
+      "say": [
+       "A word stays a word.",
+       "शब्द, शब्द ही रहा।"
+      ],
+      "set": {
+       "x": [
+        "\"ten\"",
+        "str"
+       ]
+      },
+      "when": "f==='str'&&v==='ten'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "make a number?",
+       "number बनाओ?"
+      ],
+      "say": [
+       "`int()` cannot read the point. If a point is possible, *use float()*.",
+       "`int()` point नहीं पढ़ सकता। point आ सकता हो, तो *float() लगाइए*।"
+      ],
+      "bad": "ValueError: invalid literal for int() with base 10: '2.5'",
+      "when": "f==='int'&&v==='2.5'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "make a number?",
+       "number बनाओ?"
+      ],
+      "say": [
+       "Only digits work, *no words*.",
+       "सिर्फ़ digits चलते हैं, *शब्द नहीं*।"
+      ],
+      "bad": "ValueError: invalid literal for int() with base 10: 'ten'",
+      "when": "f==='int'&&v==='ten'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "make a number?",
+       "number बनाओ?"
+      ],
+      "say": [
+       "Only digits work, *no words*.",
+       "सिर्फ़ digits चलते हैं, *शब्द नहीं*।"
+      ],
+      "bad": "ValueError: could not convert string to float: 'ten'",
+      "when": "f==='float'&&v==='ten'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "x times 2, then show it",
+       "x को 2 से गुणा करो, फिर दिखाओ"
+      ],
+      "say": [
+       "A number, so it is really *doubled*.",
+       "number है, इसलिए सच में *दुगुना* हुआ।"
+      ],
+      "out": "{=f==='int'?String(v*2):fl(v*2)}\n",
+      "from": "x",
+      "when": "f!=='str'&&v!=='ten'&&!(f==='int'&&v==='2.5')"
+     },
+     {
+      "l": 2,
+      "do": [
+       "x two times, then show it",
+       "x दो बार, फिर दिखाओ"
+      ],
+      "say": [
+       "A text, so it is only *written twice*.",
+       "text है, इसलिए बस *दो बार लिखा गया*।"
+      ],
+      "out": "{v}{v}\n",
+      "from": "x",
+      "when": "f==='str'"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Two at once",
+     "दो साथ"
+    ],
+    "code": "a, b = input(\"Two numbers: \").split()\nprint(a + b)\nprint(int(a) + int(b))",
+    "inputs": [
+     "{v}"
+    ],
+    "fields": [
+     {
+      "id": "v",
+      "label": [
+       "The user types",
+       "user लिखता है"
+      ],
+      "value": "4 9",
+      "pick": [
+       [
+        "4 9",
+        "4 9"
+       ],
+       [
+        "10 25",
+        "10 25"
+       ],
+       [
+        "7",
+        "7 (only one)"
+       ],
+       [
+        "4,9",
+        "4,9 (with a comma)"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "show the question, then wait",
+       "सवाल दिखाओ, फिर रुको"
+      ],
+      "say": [
+       "One question for two answers.",
+       "दो जवाबों के लिए एक ही सवाल।"
+      ],
+      "out": "Two numbers: "
+     },
+     {
+      "l": 1,
+      "do": [
+       "take the answer: \"{v}\"",
+       "जवाब लो: \"{v}\""
+      ],
+      "say": [
+       "It is still *one* text.",
+       "अभी यह *एक ही* text है।"
+      ],
+      "out": "{v}\n"
+     },
+     {
+      "l": 1,
+      "do": [
+       "cut at the space, fill a and b",
+       "space पर काटो, a और b भरो"
+      ],
+      "say": [
+       "Two parts, two boxes. Both are *still texts*.",
+       "दो हिस्से, दो boxes। दोनों *अब भी text* हैं।"
+      ],
+      "set": {
+       "a": [
+        "{=qs(v.split(' ')[0])}",
+        "str"
+       ],
+       "b": [
+        "{=qs(v.split(' ')[1])}",
+        "str"
+       ]
+      },
+      "from": "screen",
+      "when": "v.includes(' ')"
+     },
+     {
+      "l": 1,
+      "do": [
+       "cut at the space, fill a and b?",
+       "space पर काटो, a और b भरो?"
+      ],
+      "say": [
+       "There is only one part for *two boxes*.",
+       "*दो boxes* हैं, पर हिस्सा एक ही है।"
+      ],
+      "bad": "ValueError: not enough values to unpack (expected 2, got 1)",
+      "when": "v==='7'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "cut at the space, fill a and b?",
+       "space पर काटो, a और b भरो?"
+      ],
+      "say": [
+       "`split()` looks for *spaces*. There is none, so nothing is cut.",
+       "`split()` *space* ढूँढता है। यहाँ space नहीं है, इसलिए कुछ कटा नहीं।"
+      ],
+      "bad": "ValueError: not enough values to unpack (expected 2, got 1)",
+      "when": "v==='4,9'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "join a and b",
+       "a और b को जोड़कर लिखो"
+      ],
+      "say": [
+       "Two texts, *glued together*.",
+       "दो texts, बस *चिपक गए*।"
+      ],
+      "out": "{=v.replace(' ','')}\n",
+      "from": "a",
+      "when": "v.includes(' ')"
+     },
+     {
+      "l": 3,
+      "do": [
+       "make two numbers, add them",
+       "दो numbers बनाओ, जोड़ो"
+      ],
+      "say": [
+       "With `int()` for each part it is a *real sum*.",
+       "हर हिस्से पर `int()` लगा, तो *असली जोड़* हुआ।"
+      ],
+      "out": "{=Number(v.split(' ')[0])+Number(v.split(' ')[1])}\n",
+      "from": "b",
+      "when": "v.includes(' ')"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "copies",
+   "level": 1,
+   "title": [
+    "At the photocopy shop",
+    "photocopy की दुकान पर"
+   ],
+   "goal": [
+    "One copy costs Rs 3.",
+    "एक copy के Rs 3 लगते हैं।"
+   ],
+   "code": "copies = int(input(\"How many copies? \"))\ncost = copies * 3\nprint(\"Please pay Rs\", cost)",
+   "lines": [
+    [
+     1,
+     [
+      "Ask, then make a whole number.",
+      "पूछो, फिर पूरा number बनाओ।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Now we can calculate: 25 * 3.",
+      "अब हिसाब हो सकता है: 25 * 3।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Please pay Rs 75",
+      "Please pay Rs 75"
+     ]
+    ]
+   ],
+   "inputs": [
+    "25"
+   ]
+  },
+  {
+   "id": "metres",
+   "level": 1,
+   "title": [
+    "From centimetres to metres",
+    "centimetre से metre"
+   ],
+   "goal": [
+    "Somebody can be 152.5 cm tall, so we need float().",
+    "लंबाई 152.5 cm भी हो सकती है, इसलिए float() चाहिए।"
+   ],
+   "code": "cm = float(input(\"Your height in cm: \"))\nprint(\"In metres:\", cm / 100)\nprint(\"On a chair of 45 cm:\", cm + 45)",
+   "lines": [
+    [
+     1,
+     [
+      "float() accepts 152.5 and also 152.",
+      "float() 152.5 भी लेता है और 152 भी।"
+     ]
+    ],
+    [
+     2,
+     [
+      "In metres: 1.525",
+      "In metres: 1.525"
+     ]
+    ],
+    [
+     3,
+     [
+      "On a chair of 45 cm: 197.5",
+      "On a chair of 45 cm: 197.5"
+     ]
+    ]
+   ],
+   "inputs": [
+    "152.5"
+   ]
+  },
+  {
+   "id": "garden",
+   "level": 2,
+   "title": [
+    "A fence for the garden",
+    "बग़ीचे की बाड़"
+   ],
+   "goal": [
+    "Two questions, two numbers, two results.",
+    "दो सवाल, दो numbers, दो नतीजे।"
+   ],
+   "code": "length = int(input(\"Length in m: \"))\nwidth = int(input(\"Width in m: \"))\nprint(\"Area:\", length * width)\nprint(\"Fence:\", 2 * (length + width))",
+   "lines": [
+    [
+     1,
+     [
+      "The first number.",
+      "पहला number।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The second number.",
+      "दूसरा number।"
+     ]
+    ],
+    [
+     3,
+     [
+      "12 * 7 is 84.",
+      "12 * 7 यानी 84।"
+     ]
+    ],
+    [
+     4,
+     [
+      "All four sides: 38 metres.",
+      "चारों किनारे: 38 metre।"
+     ]
+    ]
+   ],
+   "inputs": [
+    "12",
+    "7"
+   ]
+  },
+  {
+   "id": "goals",
+   "level": 2,
+   "title": [
+    "The score in one line",
+    "score एक ही line में"
+   ],
+   "goal": [
+    "The user types 3 1. split() makes two texts out of it.",
+    "user लिखता है 3 1। split() उससे दो texts बनाता है।"
+   ],
+   "code": "home, away = input(\"Score, like 2 0: \").split()\nprint(home + away)\nprint(\"Goals in the match:\", int(home) + int(away))\nprint(\"Home team won:\", int(home) > int(away))",
+   "lines": [
+    [
+     1,
+     [
+      "\"3 1\" becomes \"3\" and \"1\".",
+      "\"3 1\" से \"3\" और \"1\" बने।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Two texts are glued: 31. That is not the number of goals.",
+      "दो texts चिपके: 31। यह goals की गिनती नहीं है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "First two numbers, then the sum: 4.",
+      "पहले दो numbers, फिर जोड़: 4।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Compare numbers, not texts: True.",
+      "तुलना numbers की कीजिए, texts की नहीं: True।"
+     ]
+    ]
+   ],
+   "inputs": [
+    "3 1"
+   ]
+  },
+  {
+   "id": "museum",
+   "level": 3,
+   "title": [
+    "First look, then convert",
+    "पहले देखिए, फिर बदलिए"
+   ],
+   "goal": [
+    "Sometimes the answer is a word. Keep the text, and make a number only when you need one.",
+    "कभी-कभी जवाब एक शब्द होता है। पहले text रखिए, और number तभी बनाइए जब ज़रूरत हो।"
+   ],
+   "code": "answer = input(\"Tickets, or q to stop: \")\nif answer == \"q\":\n    print(\"Come back soon!\")\nelse:\n    tickets = int(answer)\n    print(\"Museum tickets: Rs\", tickets * 50)",
+   "lines": [
+    [
+     1,
+     [
+      "Still a text. Try q here later.",
+      "अभी text है। बाद में यहाँ q लिखकर देखिए।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Is it the letter q? No.",
+      "क्या यह q अक्षर है? नहीं।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Now it is safe to make a number.",
+      "अब number बनाना ठीक है।"
+     ]
+    ],
+    [
+     6,
+     [
+      "Museum tickets: Rs 200",
+      "Museum tickets: Rs 200"
+     ]
+    ]
+   ],
+   "inputs": [
+    "4"
+   ]
+  },
+  {
+   "id": "unit",
+   "level": 4,
+   "title": [
+    "\"5 km\" is too much",
+    "\"5 km\" ज़्यादा हो गया"
+   ],
+   "goal": [
+    "The first answer works. The second one stops the program. Compare the two answers.",
+    "पहले जवाब से काम चलता है। दूसरे से program रुक जाता है। दोनों जवाबों को मिलाकर देखिए।"
+   ],
+   "code": "km = int(input(\"Kilometres: \"))\nprint(\"Metres:\", km * 1000)\nkm = int(input(\"Kilometres: \"))\nprint(\"Metres:\", km * 1000)",
+   "lines": [
+    [
+     1,
+     [
+      "5 is fine.",
+      "5 ठीक है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Metres: 5000",
+      "Metres: 5000"
+     ]
+    ],
+    [
+     3,
+     [
+      "ValueError: int() cannot read the letters km. So tell the user what you want: \"Kilometres, only the number: \".",
+      "ValueError: int() km अक्षर नहीं पढ़ सकता। इसलिए user को बताइए कि क्या चाहिए: \"Kilometres, only the number: \"।"
+     ]
+    ]
+   ],
+   "inputs": [
+    "5",
+    "5 km"
+   ],
+   "fails": true
+  }
+ ],
+ "play": "# Your answers are in the box beside. Change them!\nminutes = int(input(\"Minutes a day: \"))\nprint(\"In 30 days:\", minutes * 30, \"minutes\")\na, b = input(\"Two numbers: \").split()\nprint(int(a) * int(b))",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "copies",
+   "title": [
+    "Sweets for the class",
+    "class के लिए मिठाई"
+   ],
+   "text": [
+    "There are 12 sweets in a box. For 3 boxes the program shows 333333333333. It should show 36.",
+    "एक डिब्बे में 12 मिठाइयाँ हैं। 3 डिब्बों पर program 333333333333 दिखाता है। उसे 36 दिखाना चाहिए।"
+   ],
+   "start": "boxes = input(\"Boxes: \")\nprint(\"Sweets:\", boxes * 12)\n",
+   "solution": "boxes = int(input(\"Boxes: \"))\nprint(\"Sweets:\", boxes * 12)",
+   "hint": [
+    "Put int( ) around input( ). Count the brackets at the end.",
+    "input( ) के चारों ओर int( ) लगाइए। अंत के brackets गिन लीजिए।"
+   ],
+   "in": [
+    "3"
+   ],
+   "cases": [
+    {
+     "in": [
+      "10"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "metres",
+   "title": [
+    "Two and a half metres",
+    "ढाई metre कपड़ा"
+   ],
+   "text": [
+    "The shop also sells 2.5 metres of cloth. Now the program stops there.",
+    "दुकान 2.5 metre कपड़ा भी बेचती है। अभी program वहाँ रुक जाता है।"
+   ],
+   "start": "metres = int(input(\"Metres of cloth: \"))\nprint(\"Price: Rs\", metres * 120)\n",
+   "solution": "metres = float(input(\"Metres of cloth: \"))\nprint(\"Price: Rs\", metres * 120)",
+   "hint": [
+    "Which command understands a point?",
+    "कौन-सी command point को समझती है?"
+   ],
+   "in": [
+    "2.5"
+   ],
+   "cases": [
+    {
+     "in": [
+      "4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "garden",
+   "title": [
+    "How old is the tree?",
+    "पेड़ कितने साल का है?"
+   ],
+   "text": [
+    "Ask for both years. First \"Planted in: \", then \"This year: \".",
+    "दोनों साल पूछिए। पहले \"Planted in: \", फिर \"This year: \"।"
+   ],
+   "start": "planted = 1998\nthis_year = int(input(\"This year: \"))\nprint(\"Age of the tree:\", this_year - planted)\n",
+   "solution": "planted = int(input(\"Planted in: \"))\nthis_year = int(input(\"This year: \"))\nprint(\"Age of the tree:\", this_year - planted)",
+   "hint": [
+    "Write int(input(\"Planted in: \")) in place of 1998.",
+    "1998 की जगह int(input(\"Planted in: \")) लिखिए।"
+   ],
+   "in": [
+    "1975",
+    "2027"
+   ],
+   "cases": [
+    {
+     "in": [
+      "2019",
+      "2030"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "goals",
+   "title": [
+    "Hours and minutes",
+    "घंटे और minutes"
+   ],
+   "text": [
+    "For the answer 2 15 the program should show 135 minutes. The two parts are still texts.",
+    "जवाब 2 15 हो तो program को 135 minutes दिखाने चाहिए। दोनों हिस्से अभी text हैं।"
+   ],
+   "start": "hours, minutes = input(\"Film, like 2 15: \").split()\nprint(\"Minutes:\", hours * 60 + minutes)\n",
+   "solution": "hours, minutes = input(\"Film, like 2 15: \").split()\nprint(\"Minutes:\", int(hours) * 60 + int(minutes))",
+   "hint": [
+    "Two places need int().",
+    "int() दो जगह चाहिए।"
+   ],
+   "in": [
+    "2 15"
+   ],
+   "cases": [
+    {
+     "in": [
+      "1 50"
+     ]
+    }
+   ],
+   "must": [
+    "split("
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "museum",
+   "title": [
+    "Skip the question",
+    "सवाल छोड़ दीजिए"
+   ],
+   "text": [
+    "When somebody types s, show Skipped. Otherwise show if 7 times 8 was right.",
+    "कोई s लिखे तो Skipped दिखाइए। नहीं तो दिखाइए कि 7 गुणा 8 सही था या नहीं।"
+   ],
+   "start": "answer = input(\"7 x 8, or s to skip: \")\nprint(\"Correct:\", int(answer) == 56)\n",
+   "solution": "answer = input(\"7 x 8, or s to skip: \")\nif answer == \"s\":\n    print(\"Skipped\")\nelse:\n    print(\"Correct:\", int(answer) == 56)",
+   "hint": [
+    "Compare answer with \"s\" first. Use int() only in the else block.",
+    "पहले answer की तुलना \"s\" से कीजिए। int() सिर्फ़ else वाले block में लगाइए।"
+   ],
+   "in": [
+    "56"
+   ],
+   "cases": [
+    {
+     "in": [
+      "s"
+     ]
+    },
+    {
+     "in": [
+      "54"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "like": "unit",
+   "title": [
+    "Let them write kg",
+    "kg लिखने दीजिए"
+   ],
+   "text": [
+    "The user types 5 kg. Split it into two parts, and show the double: 10 kg.",
+    "user लिखता है 5 kg। उसे दो हिस्सों में काटिए, और दुगुना दिखाइए: 10 kg।"
+   ],
+   "start": "text = input(\"Weight, like 5 kg: \")\n# cut it into number and unit, then show the double\n",
+   "solution": "text = input(\"Weight, like 5 kg: \")\nnumber, unit = text.split()\nprint(int(number) * 2, unit)",
+   "hint": [
+    "number, unit = text.split()  Only one of the two needs int().",
+    "number, unit = text.split()  दोनों में से int() सिर्फ़ एक को चाहिए।"
+   ],
+   "in": [
+    "5 kg"
+   ],
+   "cases": [
+    {
+     "in": [
+      "12 litre"
+     ]
+    }
+   ],
+   "must": [
+    "split("
+   ]
+  }
+ ],
+ "hero": "kites = int(input(\"Kites? \"))\nprint(\"Rs\", kites * 15)",
+ "hero_inputs": [
+  "4"
+ ]
+}

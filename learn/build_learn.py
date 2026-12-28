@@ -26,7 +26,7 @@ def check(L):
         if t["error"] and not p.get("fails"): raise ValueError(f"program {p['id']}: {t['error']['text']}")
         ran, told = {s["l"] for s in t["steps"]}, [l for l, _ in p["lines"]]
         if set(told) != ran: raise ValueError(f"program {p['id']}: lines {sorted(ran ^ set(told))} are not explained")
-    L["heroTrace"] = tracer.trace(L["hero"])
+    L["heroTrace"] = tracer.trace(L["hero"], L.get("hero_inputs", []))
     ids = {p["id"] for p in L["programs"]}
     for k in L["tasks"]:
         if k["like"] not in ids: raise ValueError(f"task {k['id']} is like no program")
@@ -48,7 +48,7 @@ def check(L):
     if not 5 <= n <= 8 or len(L["tasks"]) != n or len(L["mistakes"]) != 3: raise ValueError(f"{L['slug']}: {n} programs, {len(L['tasks'])} tasks, {len(L['mistakes'])} mistakes")
     if any(len(a.strip()) > 15 for a, _ in L["anatomy"]["parts"]): raise ValueError(f"{L['slug']}: a label in the explanation is too long to fit")
     def pairs(x, at=""):                                          # every text needs both languages
-        if isinstance(x, dict): [pairs(v, f"{at}.{k}") for k, v in x.items() if k not in ("trace", "heroTrace", "cases", "need", "must", "in", "inputs", "pick")]
+        if isinstance(x, dict): [pairs(v, f"{at}.{k}") for k, v in x.items() if k not in ("trace", "heroTrace", "cases", "need", "must", "in", "inputs", "hero_inputs", "pick")]
         elif isinstance(x, list):
             if len(x) == 2 and all(isinstance(i, str) for i in x):
                 if not all(i.strip() for i in x): raise ValueError(f"empty text at {at}")

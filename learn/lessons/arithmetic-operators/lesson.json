@@ -1,0 +1,1094 @@
+{
+ "updated": "2026-12-29",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "15-minute lesson, then 6 challenges",
+  "15 minute का lesson, फिर 6 challenges"
+ ],
+ "play_input": "",
+ "slug": "arithmetic-operators",
+ "title": "Python arithmetic operators: + - * / and the result type",
+ "name": "Arithmetic operators",
+ "description": "Add, subtract, multiply and divide in Python. See when the answer is an int, when it is a float, what + and * do with text, and why you cannot divide by zero. Animation, 6 programs and 6 challenges. Free, in English and Hindi.",
+ "h1": [
+  "Four signs: + - * /",
+  "चार निशान: + - * /"
+ ],
+ "dek": [
+  "You know these four from school. Python adds two rules of its own: the type of the answer, and what happens with text.",
+  "ये चारों आप school से जानते हैं। Python अपने दो नियम जोड़ता है: जवाब का type, और text के साथ क्या होगा।"
+ ],
+ "need": [
+  "You should know variables, integers, floats and type().",
+  "आपको variables, integers, floats और type() आने चाहिए।"
+ ],
+ "explain": [
+  "A sign between two values",
+  "दो values के बीच एक निशान"
+ ],
+ "intro": [
+  [
+   "An operator is a sign that does some work with two values. + adds, - takes away, * multiplies and / divides. Most computer keyboards have no × and no ÷, so Python uses * and /.",
+   "operator वह निशान है जो दो values के साथ कोई काम करता है। + जोड़ता है, - घटाता है, * गुणा करता है और / भाग देता है। computer के ज़्यादातर keyboard पर × और ÷ नहीं होते, इसलिए Python * और / का इस्तेमाल करता है।"
+  ],
+  [
+   "The answer has a type too. Two ints give an int with +, - and *. If one of them is a float, the answer is a float. And / always gives a float, even for 8 / 2.",
+   "जवाब का भी type होता है। +, - और * में दो int से int बनता है। दोनों में से एक भी float हो, तो जवाब float होता है। और / हमेशा float देता है, 8 / 2 में भी।"
+  ],
+  [
+   "With text, + joins and * repeats. - and / do not work with text at all. And nobody can divide by zero: Python stops with a ZeroDivisionError.",
+   "text के साथ + जोड़कर लिखता है और * दोहराता है। - और / text के साथ बिल्कुल नहीं चलते। और शून्य से भाग कोई नहीं दे सकता: Python ZeroDivisionError देकर रुक जाता है।"
+  ]
+ ],
+ "anatomy": {
+  "code": "pay = days * rate\nshare = pay / 3",
+  "parts": [
+   [
+    "pay =",
+    [
+     "The box for the answer. It is filled last.",
+     "जवाब का box। यह सबसे अंत में भरता है।"
+    ]
+   ],
+   [
+    "days * rate",
+    [
+     "Python works out the right side first.",
+     "Python पहले दाईं तरफ़ का हिसाब करता है।"
+    ]
+   ],
+   [
+    "pay / 3",
+    [
+     "A division, so share is always a float.",
+     "यह भाग है, इसलिए share हमेशा float होगा।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "The type of the answer",
+   "जवाब का type"
+  ],
+  "text": [
+   "One float is enough to make the answer a float. A division always does it.",
+   "एक float ही जवाब को float बनाने के लिए काफ़ी है। भाग तो हमेशा float बनाता है।"
+  ],
+  "rows": [
+   [
+    "9 + 3",
+    [
+     "12"
+    ]
+   ],
+   [
+    "9 - 3",
+    [
+     "6"
+    ]
+   ],
+   [
+    "9 * 3",
+    [
+     "27"
+    ]
+   ],
+   [
+    "9 / 3",
+    [
+     "3.0"
+    ]
+   ],
+   [
+    "9 + 3.0",
+    [
+     "12.0"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "print(12 x 5)",
+   "good": "print(12 * 5)",
+   "text": [
+    "The letter x is not a sign for Python: SyntaxError. Multiply with *.",
+    "x अक्षर Python के लिए कोई निशान नहीं है: SyntaxError। गुणा * से होता है।"
+   ]
+  },
+  {
+   "bad": "print(3(10 + 2))",
+   "good": "print(3 * (10 + 2))",
+   "text": [
+    "In maths you may leave the sign out, in Python you may not. It stops with: 'int' object is not callable.",
+    "गणित में निशान छोड़ सकते हैं, Python में नहीं। वह यह कहकर रुकता है: 'int' object is not callable."
+   ]
+  },
+  {
+   "bad": "price = \"40\"\nprint(price - 5)",
+   "good": "price = 40\nprint(price - 5)",
+   "text": [
+    "With quotes price is a text, and - does not work with text: TypeError.",
+    "quotes के साथ price एक text है, और - text के साथ नहीं चलता: TypeError।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "stage",
+  "look": "box",
+  "title": [
+   "Watch the four signs at work",
+   "चारों निशानों को काम करते देखिए"
+  ],
+  "lead": [
+   "Change the sign, not only the numbers. Look at the word under the answer.",
+   "सिर्फ़ numbers नहीं, निशान भी बदलिए। जवाब के नीचे का शब्द देखिए।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "Four signs",
+     "चार निशान"
+    ],
+    "code": "a = {a}\nb = {b}\nanswer = a {o} b\nprint(answer, type(answer))",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "a",
+       "a"
+      ],
+      "value": 20,
+      "num": 1
+     },
+     {
+      "id": "o",
+      "label": [
+       "Sign",
+       "निशान"
+      ],
+      "value": "+",
+      "pick": [
+       [
+        "+",
+        "+"
+       ],
+       [
+        "-",
+        "-"
+       ],
+       [
+        "*",
+        "*"
+       ],
+       [
+        "/",
+        "/"
+       ]
+      ]
+     },
+     {
+      "id": "b",
+      "label": [
+       "b",
+       "b"
+      ],
+      "value": 8,
+      "num": 1
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "put {a} into a",
+       "a में {a} रखो"
+      ],
+      "say": [
+       "A whole number, *int*.",
+       "पूरा number, *int*।"
+      ],
+      "set": {
+       "a": [
+        "{a}",
+        "int"
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "do": [
+       "put {b} into b",
+       "b में {b} रखो"
+      ],
+      "say": [
+       "Another *int*.",
+       "एक और *int*।"
+      ],
+      "set": {
+       "b": [
+        "{b}",
+        "int"
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "do": [
+       "work out {a} {o} {b}, keep the answer",
+       "{a} {o} {b} निकालो, जवाब रखो"
+      ],
+      "say": [
+       "Two ints, so the answer is an *int*. a and b do not change.",
+       "दो int, इसलिए जवाब *int* है। a और b नहीं बदलते।"
+      ],
+      "set": {
+       "answer": [
+        "{=o==='+'?a+b:o==='-'?a-b:o==='*'?String(a*b):a===0&&b<0?'-0.0':Number.isInteger(a/b)?a/b+'.0':String(a/b)}",
+        "int"
+       ]
+      },
+      "when": "o!=='/'"
+     },
+     {
+      "l": 3,
+      "do": [
+       "work out {a} / {b}, keep the answer",
+       "{a} / {b} निकालो, जवाब रखो"
+      ],
+      "say": [
+       "A division *always* gives a float, even when it comes out even.",
+       "भाग से *हमेशा* float मिलता है, पूरा-पूरा बँट जाए तब भी।"
+      ],
+      "set": {
+       "answer": [
+        "{=o==='+'?a+b:o==='-'?a-b:o==='*'?String(a*b):a===0&&b<0?'-0.0':Number.isInteger(a/b)?a/b+'.0':String(a/b)}",
+        "float"
+       ]
+      },
+      "when": "o==='/'&&b!==0"
+     },
+     {
+      "l": 3,
+      "do": [
+       "work out {a} / 0?",
+       "{a} / 0 निकालो?"
+      ],
+      "say": [
+       "You cannot share something among nobody. *Python stops here*.",
+       "शून्य लोगों में कुछ बाँटा नहीं जा सकता। *Python यहीं रुक गया*।"
+      ],
+      "bad": "ZeroDivisionError: division by zero",
+      "when": "o==='/'&&b===0"
+     },
+     {
+      "l": 4,
+      "do": [
+       "show the answer and its type",
+       "जवाब और उसका type दिखाओ"
+      ],
+      "say": [
+       "Try the same numbers with *another sign*.",
+       "इन्हीं numbers को *दूसरे निशान* के साथ देखिए।"
+      ],
+      "out": "{=o==='+'?a+b:o==='-'?a-b:o==='*'?String(a*b):a===0&&b<0?'-0.0':Number.isInteger(a/b)?a/b+'.0':String(a/b)} <class '{=o==='/'?'float':'int'}'>\n",
+      "from": "answer",
+      "when": "!(o==='/'&&b===0)"
+     }
+    ]
+   },
+   {
+    "name": [
+     "int or float?",
+     "int या float?"
+    ],
+    "code": "x = {x}\ny = {y}\nprint(x {o} y)",
+    "fields": [
+     {
+      "id": "x",
+      "label": [
+       "x",
+       "x"
+      ],
+      "value": "6",
+      "pick": [
+       [
+        "6",
+        "6"
+       ],
+       [
+        "6.0",
+        "6.0"
+       ]
+      ]
+     },
+     {
+      "id": "o",
+      "label": [
+       "Sign",
+       "निशान"
+      ],
+      "value": "*",
+      "pick": [
+       [
+        "*",
+        "*"
+       ],
+       [
+        "+",
+        "+"
+       ],
+       [
+        "-",
+        "-"
+       ],
+       [
+        "/",
+        "/"
+       ]
+      ]
+     },
+     {
+      "id": "y",
+      "label": [
+       "y",
+       "y"
+      ],
+      "value": "2",
+      "pick": [
+       [
+        "2",
+        "2"
+       ],
+       [
+        "2.0",
+        "2.0"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "put {x} into x",
+       "x में {x} रखो"
+      ],
+      "say": [
+       "Is there a point? Then it is a *float*.",
+       "point है? तो यह *float* है।"
+      ],
+      "set": {
+       "x": [
+        "{x}",
+        "{=x.includes('.')?'float':'int'}"
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "do": [
+       "put {y} into y",
+       "y में {y} रखो"
+      ],
+      "say": [
+       "Look at the *type* again.",
+       "फिर से *type* देखिए।"
+      ],
+      "set": {
+       "y": [
+        "{y}",
+        "{=y.includes('.')?'float':'int'}"
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "do": [
+       "work out x {o} y, show it",
+       "x {o} y निकालो, दिखाओ"
+      ],
+      "say": [
+       "int and int: *no point* in the answer.",
+       "int और int: जवाब में *point नहीं*।"
+      ],
+      "out": "{=(({'+':6+2,'-':6-2,'*':6*2})[o])}\n",
+      "from": "x",
+      "when": "o!=='/'&&!(x+y).includes('.')"
+     },
+     {
+      "l": 3,
+      "do": [
+       "work out x {o} y, show it",
+       "x {o} y निकालो, दिखाओ"
+      ],
+      "say": [
+       "At least *one float*, so the answer is a float.",
+       "कम-से-कम *एक float* है, इसलिए जवाब float है।"
+      ],
+      "out": "{=(({'+':6+2,'-':6-2,'*':6*2})[o])}.0\n",
+      "from": "x",
+      "when": "o!=='/'&&(x+y).includes('.')"
+     },
+     {
+      "l": 3,
+      "do": [
+       "work out x / y, show it",
+       "x / y निकालो, दिखाओ"
+      ],
+      "say": [
+       "For / the types do *not matter*. It is always a float.",
+       "/ में types से *फ़र्क़ नहीं पड़ता*। जवाब हमेशा float है।"
+      ],
+      "out": "3.0\n",
+      "from": "x",
+      "when": "o==='/'"
+     }
+    ]
+   },
+   {
+    "name": [
+     "With text",
+     "text के साथ"
+    ],
+    "code": "a = {a}\nb = {b}\nprint(a {o} b)",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "a",
+       "a"
+      ],
+      "value": "\"Ha\"",
+      "pick": [
+       [
+        "\"Ha\"",
+        "\"Ha\""
+       ],
+       [
+        "3",
+        "3"
+       ]
+      ]
+     },
+     {
+      "id": "o",
+      "label": [
+       "Sign",
+       "निशान"
+      ],
+      "value": "*",
+      "pick": [
+       [
+        "*",
+        "*"
+       ],
+       [
+        "+",
+        "+"
+       ],
+       [
+        "-",
+        "-"
+       ]
+      ]
+     },
+     {
+      "id": "b",
+      "label": [
+       "b",
+       "b"
+      ],
+      "value": "3",
+      "pick": [
+       [
+        "3",
+        "3"
+       ],
+       [
+        "\"Ha\"",
+        "\"Ha\""
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "put {a} into a",
+       "a में {a} रखो"
+      ],
+      "say": [
+       "Text or number? The *quotes* tell you.",
+       "text या number? *quotes* बताते हैं।"
+      ],
+      "set": {
+       "a": [
+        "{a}",
+        "{=a==='3'?'int':'str'}"
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "do": [
+       "put {b} into b",
+       "b में {b} रखो"
+      ],
+      "say": [
+       "And this one?",
+       "और यह?"
+      ],
+      "set": {
+       "b": [
+        "{b}",
+        "{=b==='3'?'int':'str'}"
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "do": [
+       "repeat the text 3 times",
+       "text को 3 बार दोहराओ"
+      ],
+      "say": [
+       "A text and an int: the star *repeats* the text. The order does not matter.",
+       "एक text और एक int: star text को *दोहराता है*। क्रम से फ़र्क़ नहीं पड़ता।"
+      ],
+      "out": "HaHaHa\n",
+      "from": "a",
+      "when": "o==='*'&&a!==b"
+     },
+     {
+      "l": 3,
+      "do": [
+       "join the two texts",
+       "दोनों texts को जोड़कर लिखो"
+      ],
+      "say": [
+       "Two texts: + *joins* them.",
+       "दो texts: + उन्हें *जोड़कर लिखता है*।"
+      ],
+      "out": "HaHa\n",
+      "from": "a",
+      "when": "o==='+'&&a!=='3'&&b!=='3'"
+     },
+     {
+      "l": 3,
+      "do": [
+       "work out 3 {o} 3",
+       "3 {o} 3 निकालो"
+      ],
+      "say": [
+       "Two numbers: a *normal* sum.",
+       "दो numbers: *सामान्य* हिसाब।"
+      ],
+      "out": "{=(({'+':6,'-':0,'*':9})[o])}\n",
+      "from": "a",
+      "when": "a==='3'&&b==='3'"
+     },
+     {
+      "l": 3,
+      "do": [
+       "text + number?",
+       "text + number?"
+      ],
+      "say": [
+       "Join or add? Python does *not guess*.",
+       "जोड़कर लिखे या जोड़ करे? Python *अंदाज़ा नहीं लगाता*।"
+      ],
+      "bad": "TypeError: can only concatenate str (not \"int\") to str",
+      "when": "o==='+'&&a!=='3'&&b==='3'"
+     },
+     {
+      "l": 3,
+      "do": [
+       "number + text?",
+       "number + text?"
+      ],
+      "say": [
+       "The same problem from the other side: *TypeError*.",
+       "वही दिक़्क़त, दूसरी तरफ़ से: *TypeError*।"
+      ],
+      "bad": "TypeError: unsupported operand type(s) for +: 'int' and 'str'",
+      "when": "o==='+'&&a==='3'&&b!=='3'"
+     },
+     {
+      "l": 3,
+      "do": [
+       "text times text?",
+       "text गुणा text?"
+      ],
+      "say": [
+       "How often should it repeat? One side must be a *whole number*.",
+       "कितनी बार दोहराए? एक तरफ़ *पूरा number* होना चाहिए।"
+      ],
+      "bad": "TypeError: can't multiply sequence by non-int of type 'str'",
+      "when": "o==='*'&&a!=='3'&&b!=='3'"
+     },
+     {
+      "l": 3,
+      "do": [
+       "take away with a text?",
+       "text के साथ घटाना?"
+      ],
+      "say": [
+       "- works with *numbers only*.",
+       "- सिर्फ़ *numbers* के साथ चलता है।"
+      ],
+      "bad": "TypeError: unsupported operand type(s) for -: '{=a==='3'?'int':'str'}' and '{=b==='3'?'int':'str'}'",
+      "when": "o==='-'&&!(a==='3'&&b==='3')"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "four",
+   "level": 1,
+   "title": [
+    "Two numbers, four answers",
+    "दो numbers, चार जवाब"
+   ],
+   "goal": [
+    "Only the sign changes.",
+    "सिर्फ़ निशान बदलता है।"
+   ],
+   "code": "first = 18\nsecond = 6\nprint(\"Add     :\", first + second)\nprint(\"Subtract:\", first - second)\nprint(\"Multiply:\", first * second)\nprint(\"Divide  :\", first / second)",
+   "lines": [
+    [
+     1,
+     [
+      "The left number.",
+      "बाईं तरफ़ का number।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The right number.",
+      "दाईं तरफ़ का number।"
+     ]
+    ],
+    [
+     3,
+     [
+      "24",
+      "24"
+     ]
+    ],
+    [
+     4,
+     [
+      "12",
+      "12"
+     ]
+    ],
+    [
+     5,
+     [
+      "108",
+      "108"
+     ]
+    ],
+    [
+     6,
+     [
+      "3.0. The point shows that it is a float.",
+      "3.0। point बताता है कि यह float है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "change",
+   "level": 1,
+   "title": [
+    "Change from a Rs 500 note",
+    "Rs 500 के नोट से छुट्टे"
+   ],
+   "goal": [
+    "A minus sign in the answer has a meaning too.",
+    "जवाब में आए minus का भी मतलब होता है।"
+   ],
+   "code": "note = 500\nmedicine = 360\nprint(\"You get back:\", note - medicine)\nfruit = 190\nprint(\"After the fruit:\", note - medicine - fruit)",
+   "lines": [
+    [
+     1,
+     [
+      "What you have.",
+      "आपके पास जो है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The first bill.",
+      "पहला bill।"
+     ]
+    ],
+    [
+     3,
+     [
+      "140 rupees.",
+      "140 रुपये।"
+     ]
+    ],
+    [
+     4,
+     [
+      "The second bill.",
+      "दूसरा bill।"
+     ]
+    ],
+    [
+     5,
+     [
+      "-50: fifty rupees are missing.",
+      "-50: पचास रुपये कम पड़ गए।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "types",
+   "level": 2,
+   "title": [
+    "Guess the type",
+    "type का अंदाज़ा लगाइए"
+   ],
+   "goal": [
+    "Cover the output, guess, then look.",
+    "output ढककर अंदाज़ा लगाइए, फिर देखिए।"
+   ],
+   "code": "print(type(70 + 30))\nprint(type(70 + 30.0))\nprint(type(70 / 7))\nprint(type(2.5 * 2))",
+   "lines": [
+    [
+     1,
+     [
+      "int and int: int.",
+      "int और int: int।"
+     ]
+    ],
+    [
+     2,
+     [
+      "One float is enough: float.",
+      "एक float काफ़ी है: float।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Always float, although 70 / 7 is even.",
+      "हमेशा float, चाहे 70 / 7 पूरा-पूरा बँट जाए।"
+     ]
+    ],
+    [
+     4,
+     [
+      "5.0 is a float.",
+      "5.0 एक float है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "train",
+   "level": 2,
+   "title": [
+    "How fast is the train?",
+    "train कितनी तेज़ है?"
+   ],
+   "goal": [
+    "One result becomes the start of the next one.",
+    "एक नतीजा अगले हिसाब की शुरुआत बनता है।"
+   ],
+   "code": "km = 270\nhours = 4\nspeed = km / hours\nprint(\"Speed:\", speed, \"km per hour\")\nprint(\"Hours for 540 km:\", 540 / speed)",
+   "lines": [
+    [
+     1,
+     [
+      "The way.",
+      "दूरी।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The time.",
+      "समय।"
+     ]
+    ],
+    [
+     3,
+     [
+      "270 / 4, a float.",
+      "270 / 4, एक float।"
+     ]
+    ],
+    [
+     4,
+     [
+      "67.5 km in one hour.",
+      "एक घंटे में 67.5 km।"
+     ]
+    ],
+    [
+     5,
+     [
+      "8.0 hours.",
+      "8.0 घंटे।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "lift",
+   "level": 3,
+   "title": [
+    "Below zero in the lift",
+    "lift में शून्य से नीचे"
+   ],
+   "goal": [
+    "A minus in front of one value turns its sign round.",
+    "किसी value के आगे लगा minus उसका चिह्न उलट देता है।"
+   ],
+   "code": "parking = -2\nroof = 9\nprint(\"Floors to go:\", roof - parking)\nprint(-roof)\nprint(-parking)",
+   "lines": [
+    [
+     1,
+     [
+      "Two floors under the ground.",
+      "ज़मीन से दो मंज़िल नीचे।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The ninth floor.",
+      "नौवीं मंज़िल।"
+     ]
+    ],
+    [
+     3,
+     [
+      "9 - (-2) is 11.",
+      "9 - (-2) यानी 11।"
+     ]
+    ],
+    [
+     4,
+     [
+      "The opposite: -9.",
+      "उल्टा: -9।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Minus and minus: 2.",
+      "minus और minus: 2।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "average",
+   "level": 4,
+   "title": [
+    "Look before you divide",
+    "भाग से पहले देख लीजिए"
+   ],
+   "goal": [
+    "A new player has no matches yet. Without the if block Python would stop.",
+    "नए खिलाड़ी का अभी कोई match नहीं हुआ। if block न हो, तो Python रुक जाएगा।"
+   ],
+   "code": "runs = 0\nmatches = 0\nif matches == 0:\n    print(\"No match yet, no average\")\nelse:\n    print(\"Average:\", runs / matches)",
+   "lines": [
+    [
+     1,
+     [
+      "No runs.",
+      "कोई रन नहीं।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Try 186 runs and 4 matches later.",
+      "बाद में 186 रन और 4 match लिखकर देखिए।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Would we divide by zero? Yes.",
+      "क्या शून्य से भाग हो जाता? हाँ।"
+     ]
+    ],
+    [
+     4,
+     [
+      "So we show a message, and the division never happens.",
+      "इसलिए message दिखाया, और भाग हुआ ही नहीं।"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# Which answers have a point? Guess first.\nprint(15 + 5)\nprint(15 / 5)\nprint(15 * 0.2)\nprint(\"=\" * 15)",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "four",
+   "title": [
+    "Players at the kho-kho cup",
+    "kho-kho cup के खिलाड़ी"
+   ],
+   "text": [
+    "8 teams with 9 players each. The program shows 17. Which sign is right?",
+    "8 teams, हर एक में 9 खिलाड़ी। program 17 दिखाता है। सही निशान कौन-सा है?"
+   ],
+   "start": "teams = 8\nplayers = 9\nprint(\"Players:\", teams + players)\n",
+   "solution": "teams = 8\nplayers = 9\nprint(\"Players:\", teams * players)",
+   "hint": [
+    "The same number again and again: multiply.",
+    "वही number बार-बार: गुणा कीजिए।"
+   ],
+   "cases": [
+    {
+     "teams": "12"
+    },
+    {
+     "players": "11"
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "change",
+   "title": [
+    "Phone battery",
+    "phone की battery"
+   ],
+   "text": [
+    "A film used 35 percent, and a game used 48. Show what is left. Now the game is forgotten.",
+    "film में 35 percent लगा, और game में 48। दिखाइए कि कितना बचा। अभी game छूट गया है।"
+   ],
+   "start": "battery = 100\nfilm = 35\ngame = 48\nprint(\"Left:\", battery - film)\n",
+   "solution": "battery = 100\nfilm = 35\ngame = 48\nprint(\"Left:\", battery - film - game)",
+   "hint": [
+    "Take away both.",
+    "दोनों को घटाइए।"
+   ],
+   "cases": [
+    {
+     "film": "20"
+    },
+    {
+     "game": "10"
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "types",
+   "title": [
+    "Please, a float",
+    "float चाहिए"
+   ],
+   "text": [
+    "Line 1 gives 12 and int. Change only one number so that you see 12.0 and float.",
+    "line 1 से 12 और int मिलता है। सिर्फ़ एक number ऐसे बदलिए कि 12.0 और float दिखे।"
+   ],
+   "start": "total = 7 + 5\nprint(total, type(total))\n",
+   "solution": "total = 7 + 5.0\nprint(total, type(total))",
+   "hint": [
+    "One float is enough. How do you write 5 as a float?",
+    "एक float काफ़ी है। 5 को float की तरह कैसे लिखेंगे?"
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "train",
+   "title": [
+    "How far with one litre?",
+    "एक litre में कितनी दूर?"
+   ],
+   "text": [
+    "A scooter went 315 km with 7 litres. Show how far it goes with one litre.",
+    "एक scooter 7 litre में 315 km चला। दिखाइए कि एक litre में कितना चलता है।"
+   ],
+   "start": "km = 315\nlitres = 7\nprint(\"km with one litre:\", km * litres)\n",
+   "solution": "km = 315\nlitres = 7\nprint(\"km with one litre:\", km / litres)",
+   "hint": [
+    "Share the way among the litres.",
+    "दूरी को litres में बाँटिए।"
+   ],
+   "cases": [
+    {
+     "km": "96",
+     "litres": "2"
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "lift",
+   "title": [
+    "A cold night in Leh",
+    "लेह की ठंडी रात"
+   ],
+   "text": [
+    "By day 4 degrees, at night -7. Show the difference between day and night: 11.",
+    "दिन में 4 degree, रात में -7। दिन और रात का फ़र्क़ दिखाइए: 11।"
+   ],
+   "start": "day = 4\nnight = -7\nprint(\"Difference:\", day + night)\n",
+   "solution": "day = 4\nnight = -7\nprint(\"Difference:\", day - night)",
+   "hint": [
+    "For a difference you subtract, also when the number is below zero.",
+    "फ़र्क़ के लिए घटाते हैं, number शून्य से नीचे हो तब भी।"
+   ],
+   "cases": [
+    {
+     "night": "2"
+    },
+    {
+     "day": "-1"
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "like": "average",
+   "title": [
+    "Nobody has come yet",
+    "अभी कोई आया नहीं"
+   ],
+   "text": [
+    "Python stops here. Show No guests yet when there are no guests, otherwise what each one gets.",
+    "Python यहाँ रुक जाता है। guest न हों तो No guests yet दिखाइए, नहीं तो हर एक का हिस्सा।"
+   ],
+   "start": "slices = 12\nguests = 0\nprint(\"Each gets\", slices / guests)\n",
+   "solution": "slices = 12\nguests = 0\nif guests == 0:\n    print(\"No guests yet\")\nelse:\n    print(\"Each gets\", slices / guests)",
+   "hint": [
+    "Ask before the division: if guests == 0:",
+    "भाग से पहले पूछिए: if guests == 0:"
+   ],
+   "cases": [
+    {
+     "guests": "8"
+    }
+   ]
+  }
+ ],
+ "hero": "print(20 + 8)\nprint(20 * 8)\nprint(20 / 8)"
+}

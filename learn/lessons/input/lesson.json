@@ -1,0 +1,957 @@
+{
+ "updated": "2026-12-29",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "14-minute lesson, then 6 challenges",
+  "14 minute का lesson, फिर 6 challenges"
+ ],
+ "play_input": "Asha\nkho-kho",
+ "slug": "input",
+ "title": "Python input(): ask the user a question",
+ "name": "input()",
+ "description": "input() shows a question, waits, and gives you what the user typed. Learn prompts, empty answers, and why the answer is always a text. Animation, 6 programs and 6 challenges. Free, in English and Hindi.",
+ "h1": [
+  "Ask a question with input()",
+  "input() से सवाल पूछिए"
+ ],
+ "dek": [
+  "Until now you wrote every value yourself. From today the person at the keyboard can answer.",
+  "अब तक हर value आप ख़ुद लिखते थे। आज से keyboard पर बैठा इंसान जवाब दे सकता है।"
+ ],
+ "need": [
+  "You should know variables, print() and data types.",
+  "आपको variables, print() और data types आने चाहिए।"
+ ],
+ "explain": [
+  "The program stops and waits",
+  "Program रुककर इंतज़ार करता है"
+ ],
+ "intro": [
+  [
+   "Think of a railway enquiry counter. The clerk asks, \"Which city?\", and waits. Only after your answer does the work go on. input() does the same.",
+   "railway के पूछताछ counter को याद कीजिए। clerk पूछता है, \"कौन-सा शहर?\", और रुक जाता है। आपके जवाब के बाद ही काम आगे बढ़ता है। input() भी यही करता है।"
+  ],
+  [
+   "The text inside the brackets is the question. It is called a prompt. The user types an answer and presses Enter. input() gives back that answer, and you keep it in a box.",
+   "brackets के अंदर का text ही सवाल है। इसे prompt कहते हैं। user जवाब लिखकर Enter दबाता है। input() वही जवाब वापस देता है, और आप उसे box में रखते हैं।"
+  ],
+  [
+   "One rule has no exception: the answer is always a text. Even when somebody types 25, you get \"25\", a str. How to turn it into a number is the next lesson.",
+   "एक नियम कभी नहीं टूटता: जवाब हमेशा text होता है। कोई 25 लिखे, तब भी आपको \"25\" मिलता है, यानी str। उसे number बनाना अगले lesson में सीखेंगे।"
+  ]
+ ],
+ "anatomy": {
+  "code": "city = input(\"Which city? \")\nprint(\"Train to\", city)",
+  "parts": [
+   [
+    "city =",
+    [
+     "The box for the answer.",
+     "जवाब रखने का box।"
+    ]
+   ],
+   [
+    "input(",
+    [
+     "Stop, wait for the user, and take the answer.",
+     "रुको, user का इंतज़ार करो, और जवाब लो।"
+    ]
+   ],
+   [
+    "\"Which city? \"",
+    [
+     "The question on the screen. The space at the end keeps the answer apart from it.",
+     "screen पर दिखने वाला सवाल। अंत का space जवाब को सवाल से अलग रखता है।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "What was typed, what you get",
+   "क्या लिखा गया, क्या मिला"
+  ],
+  "text": [
+   "Look at the quotes. Every answer is a text, also a number and also nothing at all.",
+   "quotes देखिए। हर जवाब text है: number भी, और कुछ न लिखने पर भी।"
+  ],
+  "rows": [
+   [
+    "Asha",
+    [
+     "\"Asha\""
+    ]
+   ],
+   [
+    "25",
+    [
+     "\"25\""
+    ]
+   ],
+   [
+    "3.5",
+    [
+     "\"3.5\""
+    ]
+   ],
+   [
+    "True",
+    [
+     "\"True\""
+    ]
+   ],
+   [
+    "Enter",
+    [
+     "\"\""
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "input(\"Your name? \")\nprint(name)",
+   "good": "name = input(\"Your name? \")\nprint(name)",
+   "text": [
+    "The question is asked, but nobody keeps the answer. Line 2 stops with a NameError.",
+    "सवाल तो पूछा गया, पर जवाब किसी ने रखा नहीं। line 2 पर NameError आता है।"
+   ]
+  },
+  {
+   "bad": "name = input\nprint(name)",
+   "good": "name = input()\nprint(name)",
+   "text": [
+    "Without brackets Python does not ask anything. The box now holds the command itself, and a strange line appears: <built-in function input>.",
+    "brackets के बिना Python कुछ नहीं पूछता। box में command ही चली गई, और यह अजीब line दिखती है: <built-in function input>।"
+   ]
+  },
+  {
+   "bad": "year = input(\"Year? \")\nprint(year + 1)",
+   "good": "year = input(\"Year? \")\nprint(int(year) + 1)",
+   "text": [
+    "year is a text, so + 1 gives a TypeError. int() makes a number out of it.",
+    "year एक text है, इसलिए + 1 पर TypeError आता है। int() उसे number बना देता है।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "stage",
+  "look": "box",
+  "title": [
+   "Watch an answer travel into a box",
+   "जवाब को box तक जाते देखिए"
+  ],
+  "lead": [
+   "Write your own answer in the field above. You will see it on the screen first, then in the memory.",
+   "ऊपर के खाने में अपना जवाब लिखिए। वह पहले screen पर दिखेगा, फिर memory में।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "Ask",
+     "पूछिए"
+    ],
+    "code": "name = input(\"Your name? \")\nprint(\"Hello\", name)",
+    "inputs": [
+     "{n}"
+    ],
+    "fields": [
+     {
+      "id": "n",
+      "label": [
+       "The user types",
+       "user लिखता है"
+      ],
+      "value": "Asha"
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "show the question, then wait",
+       "सवाल दिखाओ, फिर रुको"
+      ],
+      "say": [
+       "The program *stands still* here until somebody presses Enter.",
+       "जब तक कोई Enter न दबाए, program *यहीं रुका रहता है*।"
+      ],
+      "out": "Your name? "
+     },
+     {
+      "l": 1,
+      "do": [
+       "take the answer, put it into name",
+       "जवाब लो, name में रखो"
+      ],
+      "say": [
+       "Only now is the box made. The Enter itself is *not kept*.",
+       "box अब जाकर बना। Enter ख़ुद box में *नहीं जाता*।"
+      ],
+      "out": "{n}\n",
+      "set": {
+       "name": [
+        "\"{n}\"",
+        "str"
+       ]
+      },
+      "from": "screen"
+     },
+     {
+      "l": 2,
+      "do": [
+       "show Hello and name",
+       "Hello और name दिखाओ"
+      ],
+      "say": [
+       "Another answer gives another greeting. The program *stays the same*.",
+       "जवाब बदलेगा तो नमस्ते भी बदलेगा। program *वही रहेगा*।"
+      ],
+      "out": "Hello {n}\n",
+      "from": "name"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Always a text",
+     "हमेशा text"
+    ],
+    "code": "x = input(\"Type something: \")\nprint(type(x))\nprint(x * 2)",
+    "inputs": [
+     "{v}"
+    ],
+    "fields": [
+     {
+      "id": "v",
+      "label": [
+       "The user types",
+       "user लिखता है"
+      ],
+      "value": "25",
+      "pick": [
+       [
+        "25",
+        "25"
+       ],
+       [
+        "3.5",
+        "3.5"
+       ],
+       [
+        "hello",
+        "hello"
+       ],
+       [
+        "True",
+        "True"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "show the question, then wait",
+       "सवाल दिखाओ, फिर रुको"
+      ],
+      "say": [
+       "Whatever comes now, Python will *not judge it*.",
+       "अब जो भी आए, Python उस पर *सवाल नहीं उठाएगा*।"
+      ],
+      "out": "Type something: "
+     },
+     {
+      "l": 1,
+      "do": [
+       "take the answer, put it into x",
+       "जवाब लो, x में रखो"
+      ],
+      "say": [
+       "You typed no quotes, but the box *has them*. It is a str.",
+       "आपने quotes नहीं लिखे, पर box में *वे हैं*। यह str है।"
+      ],
+      "out": "{v}\n",
+      "set": {
+       "x": [
+        "\"{v}\"",
+        "str"
+       ]
+      },
+      "from": "screen"
+     },
+     {
+      "l": 2,
+      "do": [
+       "show the type of x",
+       "x का type दिखाओ"
+      ],
+      "say": [
+       "Always `str`, *for every answer*.",
+       "हमेशा `str`, *जवाब चाहे जो हो*।"
+      ],
+      "out": "<class 'str'>\n",
+      "from": "x"
+     },
+     {
+      "l": 3,
+      "do": [
+       "write the text two times",
+       "text को दो बार लिखो"
+      ],
+      "say": [
+       "A number would become 50. This text is only *written twice*.",
+       "number होता तो 50 बनता। यह text है, इसलिए बस *दो बार लिखा गया*।"
+      ],
+      "out": "{v}{v}\n",
+      "from": "x",
+      "when": "v==='25'"
+     },
+     {
+      "l": 3,
+      "do": [
+       "write the text two times",
+       "text को दो बार लिखो"
+      ],
+      "say": [
+       "Not 7.0. The text is only *written twice*.",
+       "7.0 नहीं आया। text बस *दो बार लिखा गया*।"
+      ],
+      "out": "{v}{v}\n",
+      "from": "x",
+      "when": "v==='3.5'"
+     },
+     {
+      "l": 3,
+      "do": [
+       "write the text two times",
+       "text को दो बार लिखो"
+      ],
+      "say": [
+       "For a word this is no surprise.",
+       "शब्द के साथ यह अजीब नहीं लगता।"
+      ],
+      "out": "{v}{v}\n",
+      "from": "x",
+      "when": "v==='hello'"
+     },
+     {
+      "l": 3,
+      "do": [
+       "write the text two times",
+       "text को दो बार लिखो"
+      ],
+      "say": [
+       "This is the word True, *not the boolean* True.",
+       "यह True शब्द है, *boolean वाला True नहीं*।"
+      ],
+      "out": "{v}{v}\n",
+      "from": "x",
+      "when": "v==='True'"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Two questions",
+     "दो सवाल"
+    ],
+    "code": "pet = input(\"Pet? \")\ncolour = input(\"Colour? \")\nprint(\"A\", colour, pet)",
+    "inputs": [
+     "{p}",
+     "{c}"
+    ],
+    "fields": [
+     {
+      "id": "p",
+      "label": [
+       "First answer",
+       "पहला जवाब"
+      ],
+      "value": "cat"
+     },
+     {
+      "id": "c",
+      "label": [
+       "Second answer",
+       "दूसरा जवाब"
+      ],
+      "value": "white"
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "ask, then wait",
+       "पूछो, फिर रुको"
+      ],
+      "say": [
+       "Only the first question is on the screen.",
+       "screen पर अभी सिर्फ़ पहला सवाल है।"
+      ],
+      "out": "Pet? "
+     },
+     {
+      "l": 1,
+      "do": [
+       "take the answer, put it into pet",
+       "जवाब लो, pet में रखो"
+      ],
+      "say": [
+       "One question, one answer, *one box*.",
+       "एक सवाल, एक जवाब, *एक box*।"
+      ],
+      "out": "{p}\n",
+      "set": {
+       "pet": [
+        "\"{p}\"",
+        "str"
+       ]
+      },
+      "from": "screen"
+     },
+     {
+      "l": 2,
+      "do": [
+       "ask, then wait",
+       "पूछो, फिर रुको"
+      ],
+      "say": [
+       "The second question comes *after* the first answer.",
+       "दूसरा सवाल पहले जवाब के *बाद* आता है।"
+      ],
+      "out": "Colour? "
+     },
+     {
+      "l": 2,
+      "do": [
+       "take the answer, put it into colour",
+       "जवाब लो, colour में रखो"
+      ],
+      "say": [
+       "Now both boxes are full.",
+       "अब दोनों boxes भर गए।"
+      ],
+      "out": "{c}\n",
+      "set": {
+       "colour": [
+        "\"{c}\"",
+        "str"
+       ]
+      },
+      "from": "screen"
+     },
+     {
+      "l": 3,
+      "do": [
+       "show A, colour, pet",
+       "A, colour, pet दिखाओ"
+      ],
+      "say": [
+       "You may use the answers in *any order*.",
+       "जवाब *किसी भी क्रम में* इस्तेमाल कर सकते हैं।"
+      ],
+      "out": "A {c} {p}\n",
+      "from": "colour"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "parrot",
+   "level": 1,
+   "title": [
+    "The parrot",
+    "तोता"
+   ],
+   "goal": [
+    "It repeats everything you say.",
+    "आप जो बोलेंगे, वही दोहराएगा।"
+   ],
+   "code": "word = input(\"Say something: \")\nprint(\"Parrot:\", word)\nprint(\"Parrot:\", word, word)",
+   "lines": [
+    [
+     1,
+     [
+      "Python waits. The answer goes into word.",
+      "Python रुकता है। जवाब word में जाता है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The answer comes back.",
+      "वही जवाब वापस।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Use the box as often as you like.",
+      "box को जितनी बार चाहें, इस्तेमाल कीजिए।"
+     ]
+    ]
+   ],
+   "inputs": [
+    "Ram Ram"
+   ]
+  },
+  {
+   "id": "card",
+   "level": 1,
+   "title": [
+    "A library card",
+    "library card"
+   ],
+   "goal": [
+    "Two questions fill the card.",
+    "दो सवालों से card भर जाता है।"
+   ],
+   "code": "reader = input(\"Reader: \")\nsection = input(\"Class: \")\nprint(\"-\" * 20)\nprint(\"Name :\", reader)\nprint(\"Class:\", section)",
+   "lines": [
+    [
+     1,
+     [
+      "First question.",
+      "पहला सवाल।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Second question.",
+      "दूसरा सवाल।"
+     ]
+    ],
+    [
+     3,
+     [
+      "A line of 20 dashes.",
+      "20 dash की एक line।"
+     ]
+    ],
+    [
+     4,
+     [
+      "The first answer.",
+      "पहला जवाब।"
+     ]
+    ],
+    [
+     5,
+     [
+      "The second answer. 8B is no problem, because it is a text.",
+      "दूसरा जवाब। 8B में कोई दिक़्क़त नहीं, क्योंकि यह text है।"
+     ]
+    ]
+   ],
+   "inputs": [
+    "Farhan",
+    "8B"
+   ]
+  },
+  {
+   "id": "song",
+   "level": 2,
+   "title": [
+    "The question on its own line",
+    "सवाल अपनी अलग line पर"
+   ],
+   "goal": [
+    "input() also works with empty brackets. Then print() asks the question.",
+    "input() ख़ाली brackets के साथ भी चलता है। तब सवाल print() पूछता है।"
+   ],
+   "code": "print(\"Which song shall we sing?\")\nsong = input()\nprint(\"Everybody ready for\", song)",
+   "lines": [
+    [
+     1,
+     [
+      "print() moves to a new line after the question.",
+      "सवाल के बाद print() नई line पर चला जाता है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Nothing is shown here, Python only waits.",
+      "यहाँ कुछ नहीं दिखता, Python बस रुकता है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "The answer in a sentence.",
+      "जवाब, वाक्य के अंदर।"
+     ]
+    ]
+   ],
+   "inputs": [
+    "Lakdi ki kaathi"
+   ]
+  },
+  {
+   "id": "cat",
+   "level": 2,
+   "title": [
+    "3 is a text here",
+    "यहाँ 3 एक text है"
+   ],
+   "goal": [
+    "Three ways to see that input() did not give you a number.",
+    "input() ने number नहीं दिया, यह तीन तरह से देखिए।"
+   ],
+   "code": "age = input(\"How old is your cat? \")\nprint(type(age))\nprint(age + \"1\")\nprint(age == 3)\nprint(age == \"3\")",
+   "lines": [
+    [
+     1,
+     [
+      "We type 3.",
+      "हम 3 लिखते हैं।"
+     ]
+    ],
+    [
+     2,
+     [
+      "str, not int.",
+      "str है, int नहीं।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Two texts are joined: 31, not 4.",
+      "दो texts जुड़ गए: 31, 4 नहीं।"
+     ]
+    ],
+    [
+     4,
+     [
+      "A text is never equal to a number: False.",
+      "text कभी number के बराबर नहीं होता: False।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Text and text: True.",
+      "text और text: True।"
+     ]
+    ]
+   ],
+   "inputs": [
+    "3"
+   ]
+  },
+  {
+   "id": "guest",
+   "level": 3,
+   "title": [
+    "When nobody types a name",
+    "जब कोई नाम न लिखे"
+   ],
+   "goal": [
+    "If you only press Enter, you get an empty text. The program can notice that.",
+    "सिर्फ़ Enter दबाने पर ख़ाली text मिलता है। program इसे पहचान सकता है।"
+   ],
+   "code": "guest = input(\"Your name: \")\nchair = input(\"Chair: \")\nif guest == \"\":\n    guest = \"dear guest\"\nprint(\"Welcome,\", guest)\nprint(\"Please take chair\", chair)",
+   "lines": [
+    [
+     1,
+     [
+      "Only Enter was pressed, so the box has \"\".",
+      "सिर्फ़ Enter दबा, इसलिए box में \"\" है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "A normal answer.",
+      "एक सामान्य जवाब।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Is the text empty? True.",
+      "text ख़ाली है? True।"
+     ]
+    ],
+    [
+     4,
+     [
+      "So we put something friendly in it.",
+      "इसलिए उसमें कुछ अच्छा-सा रख दिया।"
+     ]
+    ],
+    [
+     5,
+     [
+      "No empty space in the welcome.",
+      "स्वागत में ख़ाली जगह नहीं रही।"
+     ]
+    ],
+    [
+     6,
+     [
+      "Chair A4.",
+      "कुर्सी A4।"
+     ]
+    ]
+   ],
+   "inputs": [
+    "",
+    "A4"
+   ]
+  },
+  {
+   "id": "story",
+   "level": 4,
+   "title": [
+    "A silly little story",
+    "एक मज़ेदार छोटी कहानी"
+   ],
+   "goal": [
+    "Three answers become one story. Ask a friend, and do not tell what it is for.",
+    "तीन जवाबों से एक कहानी बनती है। दोस्त से पूछिए, और यह मत बताइए कि किसलिए।"
+   ],
+   "code": "who = input(\"Somebody you know: \")\nplace = input(\"A place: \")\nthing = input(\"Something in the kitchen: \")\nprint(who, \"went to\", place, \"by bus.\")\nprint(\"On the seat sat a giant \", thing, \"!\", sep=\"\")\nprint(\"It said:\", who + \",\", \"you are late!\")",
+   "lines": [
+    [
+     1,
+     [
+      "The hero.",
+      "कहानी का hero।"
+     ]
+    ],
+    [
+     2,
+     [
+      "A place.",
+      "एक जगह।"
+     ]
+    ],
+    [
+     3,
+     [
+      "The funny part.",
+      "मज़ेदार हिस्सा।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Commas put a space between the parts.",
+      "comma हिस्सों के बीच space रखता है।"
+     ]
+    ],
+    [
+     5,
+     [
+      "sep=\"\" keeps the ! close to the word.",
+      "sep=\"\" से ! शब्द से सटा रहता है।"
+     ]
+    ],
+    [
+     6,
+     [
+      "+ joins the name and its comma without a space.",
+      "+ नाम और comma को बिना space के जोड़ता है।"
+     ]
+    ]
+   ],
+   "inputs": [
+    "Chacha ji",
+    "Digha",
+    "pressure cooker"
+   ]
+  }
+ ],
+ "play": "# Write your answers in the box beside, one on each line.\nname = input(\"Name: \")\ngame = input(\"Game: \")\nprint(name, \"plays\", game)",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "parrot",
+   "title": [
+    "The echo in the hills",
+    "पहाड़ों की गूँज"
+   ],
+   "text": [
+    "Show the word three times on one line, with \"... \" between them, like this: Hello... Hello... Hello",
+    "शब्द को एक ही line में तीन बार दिखाइए, बीच में \"... \" के साथ, जैसे: Hello... Hello... Hello"
+   ],
+   "start": "word = input(\"Shout: \")\nprint(word)\n",
+   "solution": "word = input(\"Shout: \")\nprint(word, word, word, sep=\"... \")",
+   "hint": [
+    "Give print() the word three times, and use sep=\"... \".",
+    "print() को शब्द तीन बार दीजिए, और sep=\"... \" लगाइए।"
+   ],
+   "in": [
+    "Hello"
+   ],
+   "cases": [
+    {
+     "in": [
+      "Ho"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "card",
+   "title": [
+    "The luggage tag",
+    "सामान की पर्ची"
+   ],
+   "text": [
+    "The owner is always Ravi. Ask for the owner too, before the train, with the question \"Owner: \".",
+    "मालिक हमेशा Ravi है। train से पहले मालिक का नाम भी पूछिए, इस सवाल से: \"Owner: \""
+   ],
+   "start": "owner = \"Ravi\"\ntrain = input(\"Train: \")\nprint(\"Bag of\", owner, \"on the\", train)\n",
+   "solution": "owner = input(\"Owner: \")\ntrain = input(\"Train: \")\nprint(\"Bag of\", owner, \"on the\", train)",
+   "hint": [
+    "Put input(\"Owner: \") in place of \"Ravi\".",
+    "\"Ravi\" की जगह input(\"Owner: \") लिखिए।"
+   ],
+   "in": [
+    "Nisha",
+    "Rajdhani"
+   ],
+   "cases": [
+    {
+     "in": [
+      "Kabir",
+      "Duronto"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "song",
+   "title": [
+    "Answer on the same line",
+    "जवाब उसी line में"
+   ],
+   "text": [
+    "The answer starts on a new line. Put the question inside input(), with a space at the end.",
+    "जवाब नई line पर शुरू होता है। सवाल को input() के अंदर रखिए, अंत में एक space के साथ।"
+   ],
+   "start": "print(\"Which stop?\")\nstop = input()\nprint(\"Next stop:\", stop)\n",
+   "solution": "stop = input(\"Which stop? \")\nprint(\"Next stop:\", stop)",
+   "hint": [
+    "You need two lines only. The question is \"Which stop? \".",
+    "सिर्फ़ दो lines चाहिए। सवाल है \"Which stop? \"।"
+   ],
+   "in": [
+    "Park Street"
+   ],
+   "cases": [
+    {
+     "in": [
+      "Howrah Maidan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "cat",
+   "title": [
+    "The right answer is False?",
+    "सही जवाब, फिर भी False?"
+   ],
+   "text": [
+    "The quiz says False, even when somebody types 7. Repair the comparison.",
+    "कोई 7 लिखे, तब भी quiz False कहता है। तुलना को ठीक कीजिए।"
+   ],
+   "start": "answer = input(\"Days in a week? \")\nprint(\"Correct:\", answer == 7)\n",
+   "solution": "answer = input(\"Days in a week? \")\nprint(\"Correct:\", answer == \"7\")",
+   "hint": [
+    "answer is a text. Compare it with a text.",
+    "answer एक text है। उसकी तुलना text से कीजिए।"
+   ],
+   "in": [
+    "7"
+   ],
+   "cases": [
+    {
+     "in": [
+      "6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "guest",
+   "title": [
+    "Nothing on the menu?",
+    "menu में कुछ नहीं?"
+   ],
+   "text": [
+    "If the cook only presses Enter, the board should say Dal and rice.",
+    "अगर cook सिर्फ़ Enter दबाए, तो board पर Dal and rice आना चाहिए।"
+   ],
+   "start": "dish = input(\"Dish of the day: \")\n# no answer? then use \"Dal and rice\"\nprint(\"Today:\", dish)\n",
+   "solution": "dish = input(\"Dish of the day: \")\nif dish == \"\":\n    dish = \"Dal and rice\"\nprint(\"Today:\", dish)",
+   "hint": [
+    "Two new lines: if dish == \"\": and below it, with 4 spaces, a new value for dish.",
+    "दो नई lines: if dish == \"\": और उसके नीचे, 4 spaces के साथ, dish की नई value।"
+   ],
+   "in": [
+    ""
+   ],
+   "cases": [
+    {
+     "in": [
+      "Masala dosa"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "like": "story",
+   "title": [
+    "Live from the cricket ground",
+    "cricket के मैदान से"
+   ],
+   "text": [
+    "Ask a third question, \"Shot: \". Then write one line like: Asha hits a six off Meena!",
+    "तीसरा सवाल पूछिए, \"Shot: \"। फिर ऐसी एक line लिखिए: Asha hits a six off Meena!"
+   ],
+   "start": "batter = input(\"Batter: \")\nbowler = input(\"Bowler: \")\n# ask for the shot, then write the sentence\n",
+   "solution": "batter = input(\"Batter: \")\nbowler = input(\"Bowler: \")\nshot = input(\"Shot: \")\nprint(batter, \"hits a\", shot, \"off\", bowler + \"!\")",
+   "hint": [
+    "bowler + \"!\" keeps the ! close to the name.",
+    "bowler + \"!\" से ! नाम से सटा रहेगा।"
+   ],
+   "in": [
+    "Asha",
+    "Meena",
+    "six"
+   ],
+   "cases": [
+    {
+     "in": [
+      "Rohan",
+      "Imran",
+      "huge sweep"
+     ]
+    }
+   ]
+  }
+ ],
+ "hero": "tea = input(\"Tea or coffee? \")\nprint(\"One\", tea, \"please!\")",
+ "hero_inputs": [
+  "Tea"
+ ]
+}

@@ -1,0 +1,953 @@
+{
+ "updated": "2026-12-29",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "15-minute lesson, then 6 challenges",
+  "15 minute का lesson, फिर 6 challenges"
+ ],
+ "play_input": "",
+ "slug": "floor-division-remainder-and-power",
+ "title": "Python // % and **: floor division, remainder and power",
+ "name": "Floor division, remainder and power",
+ "description": "Use // for whole groups, % for what is left over and ** for powers. With the last digit of a number, odd and even, and negative numbers. Animation, 6 programs and 6 challenges. Free, in English and Hindi.",
+ "h1": [
+  "Whole groups, the rest, and powers",
+  "पूरे समूह, बचा हुआ, और power"
+ ],
+ "dek": [
+  "20 sweets, 6 children. How many does each get, and how many are left? Python has one sign for each question.",
+  "20 मिठाइयाँ, 6 बच्चे। हर एक को कितनी मिलीं, और कितनी बचीं? Python में हर सवाल के लिए एक निशान है।"
+ ],
+ "need": [
+  "You should know the four signs + - * / and a simple if and else.",
+  "आपको चार निशान + - * / और आसान if और else आने चाहिए।"
+ ],
+ "explain": [
+  "Three more signs",
+  "तीन और निशान"
+ ],
+ "intro": [
+  [
+   "You cannot give a child 3.33 sweets. // tells you how many whole ones each child gets: 20 // 6 is 3. This is called floor division.",
+   "किसी बच्चे को 3.33 मिठाई नहीं दे सकते। // बताता है कि हर बच्चे को पूरी कितनी मिलीं: 20 // 6 यानी 3। इसे floor division कहते हैं।"
+  ],
+  [
+   "% tells you what is left over: 20 % 6 is 2. It is called the remainder and has nothing to do with percent. If nothing is left, the answer is 0.",
+   "% बताता है कि कितनी बचीं: 20 % 6 यानी 2। इसे remainder कहते हैं, और percent से इसका कोई रिश्ता नहीं। कुछ न बचे, तो जवाब 0 है।"
+  ],
+  [
+   "** is power. 2 ** 5 means 2 * 2 * 2 * 2 * 2, that is 32. Two stars, no space between them.",
+   "** यानी power। 2 ** 5 का मतलब है 2 * 2 * 2 * 2 * 2, यानी 32। दो stars, बीच में space नहीं।"
+  ]
+ ],
+ "anatomy": {
+  "code": "each = 20 // 6\nleft = 20 % 6\narea = 9 ** 2",
+  "parts": [
+   [
+    "20 // 6",
+    [
+     "Whole groups only: 3.",
+     "सिर्फ़ पूरे समूह: 3।"
+    ]
+   ],
+   [
+    "20 % 6",
+    [
+     "What is left over: 2.",
+     "जो बच गया: 2।"
+    ]
+   ],
+   [
+    "9 ** 2",
+    [
+     "9 times 9: 81.",
+     "9 गुणा 9: 81।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "Good uses for %",
+   "% के अच्छे काम"
+  ],
+  "text": [
+   "The remainder is always smaller than the number you divide by. That makes it very useful.",
+   "remainder हमेशा उस number से छोटा होता है जिससे भाग दिया। इसीलिए यह बहुत काम का है।"
+  ],
+  "rows": [
+   [
+    "n % 10",
+    [
+     "last digit of n"
+    ]
+   ],
+   [
+    "n % 2",
+    [
+     "0: even, 1: odd"
+    ]
+   ],
+   [
+    "n % 5 == 0",
+    [
+     "n is in the table of 5"
+    ]
+   ],
+   [
+    "hour % 24",
+    [
+     "time on a clock"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "boxes = 50 / 8\nprint(boxes)",
+   "good": "boxes = 50 // 8\nprint(boxes)",
+   "text": [
+    "/ gives 6.25, but there is no quarter of a full box. For whole groups use //.",
+    "/ से 6.25 आता है, पर पूरे भरे box का चौथाई नहीं होता। पूरे समूहों के लिए // लगाइए।"
+   ]
+  },
+  {
+   "bad": "print(5 ^ 2)",
+   "good": "print(5 ** 2)",
+   "text": [
+    "There is no error, but the answer is 7. ^ is another sign for another job. Power is **.",
+    "error नहीं आता, पर जवाब 7 है। ^ किसी और काम का निशान है। power के लिए ** है।"
+   ]
+  },
+  {
+   "bad": "n = 14\nif n % 2 = 0:\n    print(\"Even\")",
+   "good": "n = 14\nif n % 2 == 0:\n    print(\"Even\")",
+   "text": [
+    "To ask, you need ==. With one = Python gives a SyntaxError.",
+    "पूछने के लिए == चाहिए। एक = पर Python SyntaxError देता है।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "stage",
+  "look": "box",
+  "title": [
+   "Watch the groups and the rest",
+   "समूह और बचा हुआ देखिए"
+  ],
+  "lead": [
+   "Change the numbers. Try one that fits exactly, and one below zero.",
+   "numbers बदलिए। एक ऐसा डालिए जो पूरा बँट जाए, और एक शून्य से नीचे।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "Share",
+     "बाँटिए"
+    ],
+    "code": "sweets = {a}\neach = sweets // {b}\nleft = sweets % {b}\nprint(each, left)",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "sweets",
+       "sweets"
+      ],
+      "value": 20,
+      "num": 1
+     },
+     {
+      "id": "b",
+      "label": [
+       "children",
+       "बच्चे"
+      ],
+      "value": "6",
+      "pick": [
+       [
+        "6",
+        "6"
+       ],
+       [
+        "4",
+        "4"
+       ],
+       [
+        "5",
+        "5"
+       ],
+       [
+        "1",
+        "1"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "put {a} into sweets",
+       "sweets में {a} रखो"
+      ],
+      "say": [
+       "All in one bag.",
+       "सब एक थैले में।"
+      ],
+      "set": {
+       "sweets": [
+        "{a}",
+        "int"
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "do": [
+       "{a} // {b}, keep it in each",
+       "{a} // {b}, each में रखो"
+      ],
+      "say": [
+       "Whole ones only. The rest is *not counted here*.",
+       "सिर्फ़ पूरी-पूरी। बाक़ी *यहाँ नहीं गिनी जातीं*।"
+      ],
+      "set": {
+       "each": [
+        "{=Math.floor(a/b)}",
+        "int"
+       ]
+      },
+      "when": "a>=0"
+     },
+     {
+      "l": 2,
+      "do": [
+       "{a} // {b}, keep it in each",
+       "{a} // {b}, each में रखो"
+      ],
+      "say": [
+       "Below zero, // goes to the next *smaller* whole number.",
+       "शून्य से नीचे // अगले *छोटे* पूरे number पर जाता है।"
+      ],
+      "set": {
+       "each": [
+        "{=Math.floor(a/b)}",
+        "int"
+       ]
+      },
+      "when": "a<0"
+     },
+     {
+      "l": 3,
+      "do": [
+       "{a} % {b}, keep it in left",
+       "{a} % {b}, left में रखो"
+      ],
+      "say": [
+       "These are *left over*. Never as many as there are children.",
+       "इतनी *बच गईं*। ये कभी बच्चों की गिनती जितनी नहीं होतीं।"
+      ],
+      "set": {
+       "left": [
+        "{=a-b*Math.floor(a/b)}",
+        "int"
+       ]
+      },
+      "when": "a%b!==0"
+     },
+     {
+      "l": 3,
+      "do": [
+       "{a} % {b}, keep it in left",
+       "{a} % {b}, left में रखो"
+      ],
+      "say": [
+       "*0*: it fits exactly.",
+       "*0*: पूरा-पूरा बँट गया।"
+      ],
+      "set": {
+       "left": [
+        "0",
+        "int"
+       ]
+      },
+      "when": "a%b===0"
+     },
+     {
+      "l": 4,
+      "do": [
+       "show each and left",
+       "each और left दिखाओ"
+      ],
+      "say": [
+       "Check: {=Math.floor(a/b)} * {b} + {=a-b*Math.floor(a/b)} is {a} again.",
+       "जाँचिए: {=Math.floor(a/b)} * {b} + {=a-b*Math.floor(a/b)} फिर से {a} है।"
+      ],
+      "out": "{=Math.floor(a/b)} {=a-b*Math.floor(a/b)}\n",
+      "from": "each"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Clock",
+     "घड़ी"
+    ],
+    "code": "hour = {h}\nhour = hour + {n}\nprint(hour)\nprint(hour % 24)",
+    "fields": [
+     {
+      "id": "h",
+      "label": [
+       "Now",
+       "अभी"
+      ],
+      "value": "20",
+      "pick": [
+       [
+        "20",
+        "20"
+       ],
+       [
+        "8",
+        "8"
+       ],
+       [
+        "23",
+        "23"
+       ]
+      ]
+     },
+     {
+      "id": "n",
+      "label": [
+       "Hours later",
+       "कितने घंटे बाद"
+      ],
+      "value": 7,
+      "num": 1
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "put {h} into hour",
+       "hour में {h} रखो"
+      ],
+      "say": [
+       "The time on a 24-hour clock.",
+       "24 घंटे वाली घड़ी का समय।"
+      ],
+      "set": {
+       "hour": [
+        "{h}",
+        "int"
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "do": [
+       "add {n}, put it back into hour",
+       "{n} जोड़ो, वापस hour में रखो"
+      ],
+      "say": [
+       "The old value is replaced.",
+       "पुरानी value की जगह नई आ गई।"
+      ],
+      "set": {
+       "hour": [
+        "{=Number(h)+n}",
+        "int"
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "do": [
+       "show hour",
+       "hour दिखाओ"
+      ],
+      "say": [
+       "No clock shows a time like 27.",
+       "कोई घड़ी 27 बजे नहीं दिखाती।"
+      ],
+      "out": "{=Number(h)+n}\n",
+      "from": "hour",
+      "when": "Number(h)+n>23"
+     },
+     {
+      "l": 3,
+      "do": [
+       "show hour",
+       "hour दिखाओ"
+      ],
+      "say": [
+       "Still the same day.",
+       "अभी वही दिन है।"
+      ],
+      "out": "{=Number(h)+n}\n",
+      "from": "hour",
+      "when": "Number(h)+n<24&&Number(h)+n>=0"
+     },
+     {
+      "l": 3,
+      "do": [
+       "show hour",
+       "hour दिखाओ"
+      ],
+      "say": [
+       "Below zero: that was yesterday.",
+       "शून्य से नीचे: यह कल की बात है।"
+      ],
+      "out": "{=Number(h)+n}\n",
+      "from": "hour",
+      "when": "Number(h)+n<0"
+     },
+     {
+      "l": 4,
+      "do": [
+       "take away full days, show the rest",
+       "पूरे दिन हटाओ, बाक़ी दिखाओ"
+      ],
+      "say": [
+       "% 24 always gives 0 to 23, *like a real clock*.",
+       "% 24 हमेशा 0 से 23 देता है, *असली घड़ी की तरह*।"
+      ],
+      "out": "{=((Number(h)+n)%24+24)%24}\n",
+      "from": "hour"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Power",
+     "power"
+    ],
+    "code": "base = {a}\nprint(base ** {p})",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "base",
+       "base"
+      ],
+      "value": 2,
+      "num": 1
+     },
+     {
+      "id": "p",
+      "label": [
+       "Power",
+       "power"
+      ],
+      "value": "5",
+      "pick": [
+       [
+        "5",
+        "5"
+       ],
+       [
+        "2",
+        "2"
+       ],
+       [
+        "3",
+        "3"
+       ],
+       [
+        "1",
+        "1"
+       ],
+       [
+        "0",
+        "0"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "put {a} into base",
+       "base में {a} रखो"
+      ],
+      "say": [
+       "The number that is multiplied.",
+       "वह number जिसका गुणा होगा।"
+      ],
+      "set": {
+       "base": [
+        "{a}",
+        "int"
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "do": [
+       "{=Array(Number(p)).fill(a<0?'('+a+')':a).join(' * ')}, show it",
+       "{=Array(Number(p)).fill(a<0?'('+a+')':a).join(' * ')}, दिखाओ"
+      ],
+      "say": [
+       "{a} is multiplied, and it stands there *{p} times*.",
+       "गुणा में {a} *{p} बार* आता है।"
+      ],
+      "out": "{=String(BigInt(a)**BigInt(p))}\n",
+      "from": "base",
+      "when": "Number(p)>1"
+     },
+     {
+      "l": 2,
+      "do": [
+       "{a} ** 1, show it",
+       "{a} ** 1, दिखाओ"
+      ],
+      "say": [
+       "Power 1 changes *nothing*.",
+       "power 1 से *कुछ नहीं बदलता*।"
+      ],
+      "out": "{a}\n",
+      "from": "base",
+      "when": "p==='1'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "{a} ** 0, show it",
+       "{a} ** 0, दिखाओ"
+      ],
+      "say": [
+       "Any number to the power 0 is *1* in Python.",
+       "Python में किसी भी number की power 0 *1* होती है।"
+      ],
+      "out": "1\n",
+      "from": "base",
+      "when": "p==='0'"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "bus",
+   "level": 1,
+   "title": [
+    "Buses for the school trip",
+    "school trip की buses"
+   ],
+   "goal": [
+    "130 children, 40 seats in a bus.",
+    "130 बच्चे, एक bus में 40 सीटें।"
+   ],
+   "code": "children = 130\nseats = 40\nprint(\"Full buses:\", children // seats)\nprint(\"Still waiting:\", children % seats)",
+   "lines": [
+    [
+     1,
+     [
+      "Everybody who wants to come.",
+      "जो भी आना चाहते हैं।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Seats in one bus.",
+      "एक bus की सीटें।"
+     ]
+    ],
+    [
+     3,
+     [
+      "3 buses are full.",
+      "3 buses भर गईं।"
+     ]
+    ],
+    [
+     4,
+     [
+      "10 children need one more bus.",
+      "10 बच्चों को एक bus और चाहिए।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "film",
+   "level": 1,
+   "title": [
+    "Minutes to hours",
+    "minutes से घंटे"
+   ],
+   "goal": [
+    "// and % are often used as a pair.",
+    "// और % अक्सर जोड़ी में आते हैं।"
+   ],
+   "code": "minutes = 168\nhours = minutes // 60\nrest = minutes % 60\nprint(\"The film runs\", hours, \"h\", rest, \"min\")",
+   "lines": [
+    [
+     1,
+     [
+      "The length of a film.",
+      "film की लंबाई।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Whole hours: 2.",
+      "पूरे घंटे: 2।"
+     ]
+    ],
+    [
+     3,
+     [
+      "What is left: 48.",
+      "जो बचा: 48।"
+     ]
+    ],
+    [
+     4,
+     [
+      "The film runs 2 h 48 min",
+      "The film runs 2 h 48 min"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "digits",
+   "level": 2,
+   "title": [
+    "Take a number apart",
+    "number के टुकड़े कीजिए"
+   ],
+   "goal": [
+    "10 is the key to the digits.",
+    "digits की चाबी 10 है।"
+   ],
+   "code": "number = 5284\nprint(\"Last digit:\", number % 10)\nprint(\"Without it:\", number // 10)\nprint(\"Second last:\", number // 10 % 10)",
+   "lines": [
+    [
+     1,
+     [
+      "Any whole number.",
+      "कोई भी पूरा number।"
+     ]
+    ],
+    [
+     2,
+     [
+      "What is left after all the tens: 4.",
+      "सारे दस निकालने के बाद बचा: 4।"
+     ]
+    ],
+    [
+     3,
+     [
+      "How many tens: 528.",
+      "कितने दस: 528।"
+     ]
+    ],
+    [
+     4,
+     [
+      "First cut one digit off, then take the last one: 8.",
+      "पहले एक digit हटाया, फिर आख़िरी लिया: 8।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "street",
+   "level": 2,
+   "title": [
+    "Left side or right side?",
+    "बाईं तरफ़ या दाईं तरफ़?"
+   ],
+   "goal": [
+    "In this street the even house numbers are on the left.",
+    "इस गली में even number वाले घर बाईं तरफ़ हैं।"
+   ],
+   "code": "house = 37\nif house % 2 == 0:\n    print(\"Look on the left\")\nelse:\n    print(\"Look on the right\")",
+   "lines": [
+    [
+     1,
+     [
+      "Try your own house number.",
+      "अपने घर का number डालकर देखिए।"
+     ]
+    ],
+    [
+     2,
+     [
+      "37 % 2 is 1, so the answer is False.",
+      "37 % 2 यानी 1, इसलिए जवाब False है।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Odd, so on the right.",
+      "odd है, इसलिए दाईं तरफ़।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "power",
+   "level": 3,
+   "title": [
+    "Squares, cubes and more",
+    "square, cube और आगे"
+   ],
+   "goal": [
+    "The power can even be 0.5: that is the square root.",
+    "power 0.5 भी हो सकती है: वह square root है।"
+   ],
+   "code": "side = 6\nprint(\"Floor tiles:\", side ** 2)\nprint(\"Sugar cubes:\", side ** 3)\nprint(\"Answers with 10 switches:\", 2 ** 10)\nprint(\"Side of 49 tiles:\", 49 ** 0.5)",
+   "lines": [
+    [
+     1,
+     [
+      "One side of the square.",
+      "square की एक भुजा।"
+     ]
+    ],
+    [
+     2,
+     [
+      "6 * 6 is 36.",
+      "6 * 6 यानी 36।"
+     ]
+    ],
+    [
+     3,
+     [
+      "6 * 6 * 6 is 216.",
+      "6 * 6 * 6 यानी 216।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Every switch doubles it: 1024.",
+      "हर switch से दुगुना: 1024।"
+     ]
+    ],
+    [
+     5,
+     [
+      "7 * 7 is 49. The answer is a float: 7.0.",
+      "7 * 7 यानी 49। जवाब float है: 7.0।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "below",
+   "level": 4,
+   "title": [
+    "// below zero",
+    "शून्य से नीचे //"
+   ],
+   "goal": [
+    "// always goes down to the smaller number. int() only cuts.",
+    "// हमेशा नीचे, छोटे number की तरफ़ जाता है। int() सिर्फ़ काटता है।"
+   ],
+   "code": "print(7 // 2)\nprint(-7 // 2)\nprint(int(-7 / 2))\nprint(-7 % 2)",
+   "lines": [
+    [
+     1,
+     [
+      "3.5 goes down to 3.",
+      "3.5 से नीचे 3।"
+     ]
+    ],
+    [
+     2,
+     [
+      "-3.5 goes down to -4, not to -3!",
+      "-3.5 से नीचे -4, -3 नहीं!"
+     ]
+    ],
+    [
+     3,
+     [
+      "int() cuts the .5 off: -3.",
+      "int() ने .5 काट दिया: -3।"
+     ]
+    ],
+    [
+     4,
+     [
+      "-4 * 2 is -8. From there to -7 it is 1.",
+      "-4 * 2 यानी -8। वहाँ से -7 तक 1 है।"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# How many weeks and days are 100 days?\ndays = 100\nprint(days // 7, \"weeks and\", days % 7, \"days\")\nprint(3 ** 4)",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "bus",
+   "title": [
+    "Boxes of cupcakes",
+    "cupcake के डिब्बे"
+   ],
+   "text": [
+    "8 cupcakes fit into a box. Show the full boxes and, on a second line, how many are left: Left: 2",
+    "एक डिब्बे में 8 cupcake आते हैं। पूरे भरे डिब्बे दिखाइए, और दूसरी line में कितने बचे: Left: 2"
+   ],
+   "start": "cakes = 50\nbox = 8\nprint(\"Boxes:\", cakes / box)\n",
+   "solution": "cakes = 50\nbox = 8\nprint(\"Boxes:\", cakes // box)\nprint(\"Left:\", cakes % box)",
+   "hint": [
+    "// for the boxes, % for the rest.",
+    "डिब्बों के लिए //, बचे हुए के लिए %।"
+   ],
+   "cases": [
+    {
+     "cakes": "64"
+    },
+    {
+     "box": "12"
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "film",
+   "title": [
+    "Rupees and paise",
+    "रुपये और पैसे"
+   ],
+   "text": [
+    "100 paise make one rupee. Show 1275 paise like this: 12 Rs 75 p",
+    "100 पैसे का एक रुपया होता है। 1275 पैसे को ऐसे दिखाइए: 12 Rs 75 p"
+   ],
+   "start": "paise = 1275\nprint(paise, \"p\")\n",
+   "solution": "paise = 1275\nprint(paise // 100, \"Rs\", paise % 100, \"p\")",
+   "hint": [
+    "Whole rupees with // 100, the rest with % 100.",
+    "पूरे रुपये // 100 से, बाक़ी % 100 से।"
+   ],
+   "cases": [
+    {
+     "paise": "860"
+    },
+    {
+     "paise": "4999"
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "digits",
+   "title": [
+    "The last two digits",
+    "आख़िरी दो digits"
+   ],
+   "text": [
+    "The lucky draw looks at the last two digits of the ticket. Now only one is shown.",
+    "lucky draw में ticket के आख़िरी दो digits देखे जाते हैं। अभी सिर्फ़ एक दिखता है।"
+   ],
+   "start": "ticket = 90817\nprint(\"Lucky number:\", ticket % 10)\n",
+   "solution": "ticket = 90817\nprint(\"Lucky number:\", ticket % 100)",
+   "hint": [
+    "% 10 leaves one digit. What leaves two?",
+    "% 10 से एक digit बचता है। दो किससे बचेंगे?"
+   ],
+   "cases": [
+    {
+     "ticket": "4263"
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "street",
+   "title": [
+    "A gift for every fifth visitor",
+    "हर पाँचवें visitor को gift"
+   ],
+   "text": [
+    "Visitor 5, 10, 15 and so on gets a gift. The others see Welcome!",
+    "visitor 5, 10, 15 वग़ैरह को gift मिलता है। बाक़ी को Welcome! दिखे।"
+   ],
+   "start": "visitor = 35\nif visitor % 2 == 0:\n    print(\"You get a gift!\")\nelse:\n    print(\"Welcome!\")\n",
+   "solution": "visitor = 35\nif visitor % 5 == 0:\n    print(\"You get a gift!\")\nelse:\n    print(\"Welcome!\")",
+   "hint": [
+    "Which remainder tells you that a number is in the table of 5?",
+    "कौन-सा remainder बताता है कि number 5 के पहाड़े में है?"
+   ],
+   "cases": [
+    {
+     "visitor": "36"
+    },
+    {
+     "visitor": "40"
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "power",
+   "title": [
+    "The message that doubles",
+    "message जो दुगुना होता है"
+   ],
+   "text": [
+    "One child tells 2 friends, each of them tells 2 more. In round 8 that makes 2 ** 8 children. The program multiplies only once.",
+    "एक बच्चा 2 दोस्तों को बताता है, वे दोनों 2-2 को और। round 8 में 2 ** 8 बच्चे हो जाते हैं। program सिर्फ़ एक बार गुणा करता है।"
+   ],
+   "start": "rounds = 8\nprint(\"New children:\", 2 * rounds)\n",
+   "solution": "rounds = 8\nprint(\"New children:\", 2 ** rounds)",
+   "hint": [
+    "Power has two stars.",
+    "power में दो stars होते हैं।"
+   ],
+   "cases": [
+    {
+     "rounds": "3"
+    },
+    {
+     "rounds": "20"
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "like": "below",
+   "title": [
+    "Back past midnight",
+    "आधी रात से पीछे"
+   ],
+   "text": [
+    "It is 2 o'clock at night. What time was it 5 hours ago? The program shows -3, a clock would show 21.",
+    "रात के 2 बजे हैं। 5 घंटे पहले कितने बजे थे? program -3 दिखाता है, घड़ी 21 दिखाती।"
+   ],
+   "start": "hour = 2\nback = 5\nprint(\"It was\", hour - back)\n",
+   "solution": "hour = 2\nback = 5\nprint(\"It was\", (hour - back) % 24)",
+   "hint": [
+    "Put the difference in brackets, then % 24.",
+    "घटाने को brackets में रखिए, फिर % 24।"
+   ],
+   "cases": [
+    {
+     "hour": "10"
+    },
+    {
+     "back": "26"
+    }
+   ]
+  }
+ ],
+ "hero": "print(20 // 6)\nprint(20 % 6)\nprint(2 ** 5)"
+}
