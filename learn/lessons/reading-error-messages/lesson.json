@@ -1,0 +1,685 @@
+{
+ "updated": "2026-12-28",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "12-minute lesson, then 5 challenges",
+  "12 minute का lesson, फिर 5 challenges"
+ ],
+ "play_input": "",
+ "slug": "reading-error-messages",
+ "title": "How to read Python error messages",
+ "name": "Reading error messages",
+ "description": "Read Python errors without fear: SyntaxError, NameError, TypeError and line numbers. Watch where a program stops, step through 5 programs and repair 5 more. Free, in English and Hindi.",
+ "h1": [
+  "An error message tells you where to look",
+  "Error message बताता है कि कहाँ देखना है"
+ ],
+ "dek": [
+  "Every programmer sees errors every day. Read the last line first, then the line number.",
+  "हर programmer को रोज़ errors मिलते हैं। पहले आख़िरी line पढ़िए, फिर line number।"
+ ],
+ "need": [
+  "You should know print(), comments and indentation.",
+  "आपको print(), comments और indentation आने चाहिए।"
+ ],
+ "explain": [
+  "What an error message says",
+  "Error message क्या कहता है"
+ ],
+ "intro": [
+  [
+   "A good bus conductor does not only shout \"Wrong bus!\". He also tells you which bus to take. A Python error is like that: it says what went wrong and where.",
+   "अच्छा bus conductor सिर्फ़ \"ग़लत bus!\" नहीं कहता। वह यह भी बताता है कि कौन-सी bus लेनी है। Python का error भी ऐसा है: क्या ग़लत हुआ और कहाँ, दोनों बताता है।"
+  ],
+  [
+   "Start with the last line. It has the kind of error and a short reason. Then find the line number and look at that line. If it looks correct, look at the line above it too.",
+   "आख़िरी line से शुरू कीजिए। उसमें error का नाम और छोटी-सी वजह होती है। फिर line number देखकर उस line पर जाइए। वह सही लगे, तो उससे ऊपर वाली line भी देखिए।"
+  ],
+  [
+   "There are two moments for an error. A SyntaxError is found before the program starts, so nothing runs. Others, like NameError, come while it is running, so the lines above have already worked.",
+   "Error दो समय पर आता है। SyntaxError शुरू होने से पहले ही पकड़ा जाता है, इसलिए कुछ नहीं चलता। NameError जैसे बाक़ी errors चलते समय आते हैं, इसलिए ऊपर की lines अपना काम कर चुकी होती हैं।"
+  ]
+ ],
+ "anatomy": {
+  "code": "File \"hello.py\", line 3\n    print(Total)\nNameError: name 'Total' is not defined",
+  "parts": [
+   [
+    "line 3",
+    [
+     "Second, read this: where Python stopped.",
+     "दूसरा, इसे पढ़िए: Python कहाँ रुका।"
+    ]
+   ],
+   [
+    "print(Total)",
+    [
+     "The line itself, copied from your file.",
+     "वही line, आपकी file से।"
+    ]
+   ],
+   [
+    "NameError",
+    [
+     "First, read this: the kind of error.",
+     "पहले इसे पढ़िए: error का नाम।"
+    ]
+   ],
+   [
+    "'Total'",
+    [
+     "The word that Python does not know. Here the quotes were forgotten.",
+     "वह शब्द जिसे Python नहीं जानता। यहाँ quotes छूट गए थे।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "Five errors you will meet first",
+   "पहले मिलने वाले पाँच errors"
+  ],
+  "text": [
+   "You do not have to remember them. Come back to this table when you see one.",
+   "इन्हें याद करने की ज़रूरत नहीं है। error दिखे, तो यहाँ लौट आइए।"
+  ],
+  "rows": [
+   [
+    "SyntaxError",
+    [
+     "a sign is missing or extra"
+    ]
+   ],
+   [
+    "IndentationError",
+    [
+     "the spaces are wrong"
+    ]
+   ],
+   [
+    "NameError",
+    [
+     "Python does not know the word"
+    ]
+   ],
+   [
+    "TypeError",
+    [
+     "text and number mixed"
+    ]
+   ],
+   [
+    "ZeroDivisionError",
+    [
+     "divided by 0"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "print(\"Tea\"\nprint(\"Milk\")",
+   "good": "print(\"Tea\")\nprint(\"Milk\")",
+   "text": [
+    "One bracket is not closed. Python says: SyntaxError: '(' was never closed. The line number shows where the bracket was opened.",
+    "एक bracket बंद नहीं हुआ। Python कहेगा: SyntaxError: '(' was never closed। line number वह जगह है जहाँ bracket खुला था।"
+   ]
+  },
+  {
+   "bad": "print(Good night)",
+   "good": "print(\"Good night\")",
+   "text": [
+    "Python asks: Perhaps you forgot a comma? The real problem is the quotes. The hint is a guess, so think before you follow it.",
+    "Python पूछता है: Perhaps you forgot a comma? असली गड़बड़ quotes की है। hint सिर्फ़ अंदाज़ा है, इसलिए सोचकर मानिए।"
+   ]
+  },
+  {
+   "bad": "print(\"5 x 4 =\", 5 + 4)",
+   "good": "print(\"5 x 4 =\", 5 * 4)",
+   "text": [
+    "There is no error message at all, but the answer is wrong. Always check the output too.",
+    "कोई error message नहीं आया, पर जवाब ग़लत है। output भी हमेशा जाँचिए।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "stage",
+  "look": "type",
+  "title": [
+   "Watch where the program stops",
+   "देखिए program कहाँ रुकता है"
+  ],
+  "lead": [
+   "Choose the correct version in the box and the error goes away.",
+   "box में सही version चुनिए और error चला जाएगा।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "Wrong word",
+     "ग़लत शब्द"
+    ],
+    "code": "print(\"Fare list\")\n{a}(\"Auto: Rs 30\")\nprint(\"Bus: Rs 10\")",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "Word in line 2",
+       "Line 2 का शब्द"
+      ],
+      "value": "pirnt",
+      "pick": [
+       [
+        "pirnt",
+        "pirnt"
+       ],
+       [
+        "Print",
+        "Print"
+       ],
+       [
+        "print",
+        "print (correct)"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "show the text",
+       "text दिखाओ"
+      ],
+      "say": [
+       "Line 1 is correct, so it runs.",
+       "line 1 सही है, इसलिए चलती है।"
+      ],
+      "out": "Fare list\n"
+     },
+     {
+      "l": 2,
+      "do": [
+       "look for something named {a}",
+       "{a} नाम की चीज़ ढूँढो"
+      ],
+      "say": [
+       "Python does not know `{a}`. It *stops at line 2*. Line 1 is already on the screen, and line 3 is never reached.",
+       "Python `{a}` को नहीं जानता। वह *line 2 पर रुक गया*। line 1 screen पर आ चुकी है, line 3 तक बात पहुँची ही नहीं।"
+      ],
+      "bad": "NameError: name '{a}' is not defined",
+      "when": "a!=='print'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "show the text",
+       "text दिखाओ"
+      ],
+      "say": [
+       "The word is spelt correctly now.",
+       "अब शब्द सही लिखा है।"
+      ],
+      "out": "Auto: Rs 30\n",
+      "when": "a==='print'"
+     },
+     {
+      "l": 3,
+      "do": [
+       "show the text",
+       "text दिखाओ"
+      ],
+      "say": [
+       "The program reaches its last line.",
+       "program आख़िरी line तक पहुँच गया।"
+      ],
+      "out": "Bus: Rs 10\n",
+      "when": "a==='print'"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Missing sign",
+     "छूटा निशान"
+    ],
+    "code": "print(\"Platform 1\")\nprint(\"Platform 2\"{a}\nprint(\"Platform 3\")",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "End of line 2",
+       "Line 2 का अंत"
+      ],
+      "value": "",
+      "pick": [
+       [
+        "",
+        "bracket missing"
+       ],
+       [
+        ")",
+        ") closed"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 2,
+      "do": [
+       "this bracket is never closed",
+       "यह bracket बंद नहीं हुआ"
+      ],
+      "say": [
+       "Python checks the whole program *before* it starts. So even line 1 is not shown.",
+       "Python शुरू करने से *पहले* पूरा program जाँचता है। इसलिए line 1 भी नहीं दिखती।"
+      ],
+      "bad": "SyntaxError: '(' was never closed",
+      "when": "a===''"
+     },
+     {
+      "l": 1,
+      "do": [
+       "show the text",
+       "text दिखाओ"
+      ],
+      "say": [
+       "All signs are in place, so the program starts.",
+       "सारे निशान सही हैं, इसलिए program शुरू हुआ।"
+      ],
+      "out": "Platform 1\n",
+      "when": "a!==''"
+     },
+     {
+      "l": 2,
+      "do": [
+       "show the text",
+       "text दिखाओ"
+      ],
+      "say": [
+       "The bracket is closed.",
+       "bracket बंद है।"
+      ],
+      "out": "Platform 2\n",
+      "when": "a!==''"
+     },
+     {
+      "l": 3,
+      "do": [
+       "show the text",
+       "text दिखाओ"
+      ],
+      "say": [
+       "Finished without an error.",
+       "बिना error के पूरा।"
+      ],
+      "out": "Platform 3\n",
+      "when": "a!==''"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Zero",
+     "शून्य"
+    ],
+    "code": "print(\"Sweets for each child\")\nprint({a} / {b})\nprint(\"Done\")",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "Sweets",
+       "मिठाइयाँ"
+      ],
+      "value": 24,
+      "num": 1
+     },
+     {
+      "id": "b",
+      "label": [
+       "Children",
+       "बच्चे"
+      ],
+      "value": 0,
+      "num": 1
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "show the text",
+       "text दिखाओ"
+      ],
+      "say": [
+       "The heading appears.",
+       "शीर्षक दिखा।"
+      ],
+      "out": "Sweets for each child\n"
+     },
+     {
+      "l": 2,
+      "do": [
+       "divide {a} by {b}",
+       "{a} को {b} से भाग दो"
+      ],
+      "say": [
+       "The code is written correctly, but nothing can be divided by 0. *Change the number of children* and play again.",
+       "code सही लिखा है, पर 0 से भाग नहीं हो सकता। *बच्चों की संख्या बदलिए* और फिर चलाइए।"
+      ],
+      "bad": "ZeroDivisionError: division by zero",
+      "when": "b===0"
+     },
+     {
+      "l": 2,
+      "do": [
+       "divide {a} by {b}",
+       "{a} को {b} से भाग दो"
+      ],
+      "say": [
+       "Python finds the answer. It always has a decimal point after `/`.",
+       "Python जवाब निकालता है। `/` के बाद जवाब में हमेशा decimal point आता है।"
+      ],
+      "out": "{=Number.isInteger(a/b)?(a/b)+'.0':String(a/b)}\n",
+      "when": "b!==0"
+     },
+     {
+      "l": 3,
+      "do": [
+       "show the text",
+       "text दिखाओ"
+      ],
+      "say": [
+       "The last line runs too.",
+       "आख़िरी line भी चली।"
+      ],
+      "out": "Done\n",
+      "when": "b!==0"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "stall",
+   "level": 1,
+   "title": [
+    "Python does not know this word",
+    "Python यह शब्द नहीं जानता"
+   ],
+   "goal": [
+    "This program is meant to stop with an error. See where.",
+    "यह program जानबूझकर error पर रुकता है। देखिए कहाँ।"
+   ],
+   "code": "print(\"Book fair, stall 14\")\nprint(Welcome)\nprint(\"Open from 11 am\")",
+   "lines": [
+    [
+     1,
+     [
+      "This line runs before the error.",
+      "यह line error से पहले चल चुकी है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Welcome has no quotes, so Python looks for a thing with that name. NameError. Line 3 never runs.",
+      "Welcome के quotes नहीं हैं, इसलिए Python इस नाम की चीज़ ढूँढता है। NameError। line 3 कभी नहीं चलती।"
+     ]
+    ]
+   ],
+   "fails": true
+  },
+  {
+   "id": "capital",
+   "level": 1,
+   "title": [
+    "One capital letter",
+    "एक capital letter"
+   ],
+   "goal": [
+    "Read the last line of the error and find the wrong word.",
+    "error की आख़िरी line पढ़िए और ग़लत शब्द ढूँढिए।"
+   ],
+   "code": "print(\"Water bottle: Rs 20\")\nprint(\"Biscuits: Rs 10\")\nPrint(\"Total:\", 20 + 10)",
+   "lines": [
+    [
+     1,
+     [
+      "Correct.",
+      "सही।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Correct.",
+      "सही।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Print with a capital P is another word for Python. It knows only print.",
+      "बड़े P वाला Print, Python के लिए दूसरा शब्द है। वह सिर्फ़ print को जानता है।"
+     ]
+    ]
+   ],
+   "fails": true
+  },
+  {
+   "id": "overs",
+   "level": 2,
+   "title": [
+    "Correct code, impossible sum",
+    "सही code, नामुमकिन हिसाब"
+   ],
+   "goal": [
+    "The signs are all right. The numbers are not.",
+    "सारे निशान सही हैं। numbers नहीं।"
+   ],
+   "code": "print(\"Runs per over\")\nprint(\"Match 1:\", 84 / 12)\nprint(\"Match 2:\", 60 / 0)",
+   "lines": [
+    [
+     1,
+     [
+      "The heading.",
+      "शीर्षक।"
+     ]
+    ],
+    [
+     2,
+     [
+      "84 runs in 12 overs: 7.0.",
+      "12 overs में 84 रन: 7.0।"
+     ]
+    ],
+    [
+     3,
+     [
+      "The overs were typed as 0. Python stops with ZeroDivisionError.",
+      "overs की जगह 0 लिखा गया। Python ZeroDivisionError देकर रुकता है।"
+     ]
+    ]
+   ],
+   "fails": true
+  },
+  {
+   "id": "price",
+   "level": 3,
+   "title": [
+    "Text and number do not add up",
+    "Text और number जुड़ते नहीं"
+   ],
+   "goal": [
+    "Between two texts, + joins them. Between a text and a number, it fails.",
+    "दो texts के बीच + उन्हें जोड़ देता है। text और number के बीच error आता है।"
+   ],
+   "code": "print(\"Price tag\")\nprint(\"Rs \" + \"45\")\nprint(\"Rs \" + 45)",
+   "lines": [
+    [
+     1,
+     [
+      "The heading.",
+      "शीर्षक।"
+     ]
+    ],
+    [
+     2,
+     [
+      "\"45\" is in quotes, so it is text. The two texts become one.",
+      "\"45\" quotes में है, यानी text है। दोनों texts मिलकर एक हो गए।"
+     ]
+    ],
+    [
+     3,
+     [
+      "45 has no quotes, so it is a number. Python says TypeError. A comma would work: print(\"Rs\", 45).",
+      "45 के quotes नहीं हैं, यानी यह number है। Python TypeError देता है। comma से काम हो जाता: print(\"Rs\", 45)।"
+     ]
+    ]
+   ],
+   "fails": true
+  },
+  {
+   "id": "average",
+   "level": 4,
+   "title": [
+    "No error, but a wrong answer",
+    "Error नहीं, पर जवाब ग़लत"
+   ],
+   "goal": [
+    "Python cannot find this kind of mistake. Only you can.",
+    "इस तरह की ग़लती Python नहीं पकड़ सकता। सिर्फ़ आप पकड़ सकते हैं।"
+   ],
+   "code": "print(\"Average of 60 and 80\")\nprint(60 + 80 / 2)\nprint((60 + 80) / 2)",
+   "lines": [
+    [
+     1,
+     [
+      "What we want to find.",
+      "हमें क्या निकालना है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Python divides first: 80 / 2 is 40, and 60 more is 100.0. An average cannot be bigger than both numbers.",
+      "Python पहले भाग करता है: 80 / 2 यानी 40, और 60 जोड़कर 100.0। average दोनों numbers से बड़ा नहीं हो सकता।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Brackets make Python add first: 70.0. This is correct.",
+      "brackets से Python पहले जोड़ता है: 70.0। यह सही है।"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# This works. Remove one quote or one bracket, run it and read the error.\nprint(\"Good evening\")\nprint(\"Trains today:\", 6 + 3)",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "stall",
+   "title": [
+    "The next station",
+    "अगला station"
+   ],
+   "text": [
+    "Read the error, then correct line 2 so that the station is shown.",
+    "error पढ़िए, फिर line 2 ठीक कीजिए ताकि station दिखे।"
+   ],
+   "start": "print(\"Next station:\")\nprint(Howrah)\n",
+   "solution": "print(\"Next station:\")\nprint(\"Howrah\")",
+   "hint": [
+    "NameError often means that quotes are missing around a text.",
+    "NameError का मतलब अक्सर यह है कि text के quotes छूट गए हैं।"
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "capital",
+   "title": [
+    "The breakfast menu",
+    "नाश्ते का menu"
+   ],
+   "text": [
+    "Two lines have a wrongly written word. Python shows only one error at a time, so run it again after each repair.",
+    "दो lines में शब्द ग़लत लिखा है। Python एक बार में एक ही error दिखाता है, इसलिए हर सुधार के बाद फिर चलाइए।"
+   ],
+   "start": "print(\"Idli: Rs 40\")\nprnit(\"Dosa: Rs 60\")\nPRINT(\"Coffee: Rs 25\")\n",
+   "solution": "print(\"Idli: Rs 40\")\nprint(\"Dosa: Rs 60\")\nprint(\"Coffee: Rs 25\")",
+   "hint": [
+    "The word is print: small letters, in this order.",
+    "शब्द print है: छोटे अक्षर, इसी क्रम में।"
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "overs",
+   "title": [
+    "Laddoos in boxes",
+    "डिब्बों में लड्डू"
+   ],
+   "text": [
+    "36 laddoos go into 4 boxes, but someone typed 0. Correct it. Python must divide.",
+    "36 लड्डू 4 डिब्बों में रखने हैं, पर किसी ने 0 लिख दिया। इसे ठीक कीजिए। भाग Python को करना है।"
+   ],
+   "start": "print(\"Laddoos in each box\")\nprint(36 / 0)\n",
+   "solution": "print(\"Laddoos in each box\")\nprint(36 / 4)",
+   "hint": [
+    "Only the last number is wrong.",
+    "सिर्फ़ आख़िरी number ग़लत है।"
+   ],
+   "must": [
+    "36/4"
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "price",
+   "title": [
+    "The seat number",
+    "Seat number"
+   ],
+   "text": [
+    "Line 2 gives a TypeError. It should show: Seat 21",
+    "line 2 में TypeError आता है। दिखना चाहिए: Seat 21"
+   ],
+   "start": "print(\"Row \" + \"C\")\nprint(\"Seat \" + 21)\n",
+   "solution": "print(\"Row \" + \"C\")\nprint(\"Seat \" + \"21\")",
+   "hint": [
+    "Put 21 in quotes, or use a comma: print(\"Seat\", 21).",
+    "21 को quotes में रखिए, या comma लगाइए: print(\"Seat\", 21)।"
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "average",
+   "title": [
+    "Three mistakes, one of them silent",
+    "तीन ग़लतियाँ, एक चुपचाप"
+   ],
+   "text": [
+    "Two mistakes give errors. The third gives a wrong answer: the average of 12 and 14 is 13.0.",
+    "दो ग़लतियों से error आता है। तीसरी से ग़लत जवाब: 12 और 14 का average 13.0 है।"
+   ],
+   "start": "print(\"Science fair)\nPrint(\"Entry: free\")\nprint(\"Average age:\", 12 + 14 / 2)\n",
+   "solution": "print(\"Science fair\")\nprint(\"Entry: free\")\nprint(\"Average age:\", (12 + 14) / 2)",
+   "hint": [
+    "Close the quote in line 1, use a small p in line 2, and put brackets around 12 + 14.",
+    "line 1 में quote बंद कीजिए, line 2 में छोटा p लिखिए और 12 + 14 को brackets में रखिए।"
+   ],
+   "must": [
+    "(12+14)/2|(14+12)/2"
+   ]
+  }
+ ],
+ "hero": "print(\"Line 1 is fine\")\nprint(\"Line 2 is fine\")\nprint(oops)"
+}

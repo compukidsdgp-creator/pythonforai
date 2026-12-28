@@ -1,0 +1,613 @@
+{
+ "updated": "2026-12-28",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "10-minute lesson, then 5 challenges",
+  "10 minute का lesson, फिर 5 challenges"
+ ],
+ "play_input": "",
+ "slug": "comments-and-docstrings",
+ "title": "Python comments and docstrings, with examples",
+ "name": "Comments and docstrings",
+ "description": "Learn Python comments with # and take a first look at docstrings. Watch Python skip notes, switch lines off, run 5 programs and solve 5 challenges. Free, in English and Hindi.",
+ "h1": [
+  "Leave notes that only people read",
+  "ऐसे notes लिखिए जो सिर्फ़ इंसान पढ़ें"
+ ],
+ "dek": [
+  "A comment starts with #. Python skips it. You use it to remember why you wrote something.",
+  "Comment # से शुरू होता है। Python उसे छोड़ देता है। यह आपको याद दिलाता है कि कुछ क्यों लिखा था।"
+ ],
+ "need": [
+  "You should know print().",
+  "आपको print() आना चाहिए।"
+ ],
+ "explain": [
+  "What a comment is",
+  "Comment क्या है"
+ ],
+ "intro": [
+  [
+   "Think of a recipe book with pencil notes in the margin: \"less salt for Dadi\". The cook reads the note, but it is not a step of the recipe.",
+   "Recipe की किताब के किनारे pencil से लिखा note सोचिए: \"दादी के लिए नमक कम\"। पकाने वाला उसे पढ़ता है, पर वह recipe का step नहीं है।"
+  ],
+  [
+   "A comment is the same. Everything from # to the end of the line is for people. Python does not read it.",
+   "Comment भी ऐसा ही है। # से लेकर line के अंत तक सब कुछ लोगों के लिए है। Python उसे नहीं पढ़ता।"
+  ],
+  [
+   "A docstring is a longer note in three quotes, written at the very top of a file. It tells what the whole program does. Python keeps this one, and you can show it.",
+   "Docstring तीन quotes में लिखा एक लंबा note है, जो file में सबसे ऊपर आता है। वह बताता है कि पूरा program क्या करता है। Python इसे सँभालकर रखता है और आप इसे दिखा सकते हैं।"
+  ]
+ ],
+ "anatomy": {
+  "code": "\"\"\"Bill for a school trip.\"\"\"\n# teachers go free\nprint(38 * 45)   # Rs 45 each",
+  "parts": [
+   [
+    "\"\"\"",
+    [
+     "Three quotes open and close a docstring.",
+     "तीन quotes से docstring शुरू और ख़त्म होती है।"
+    ]
+   ],
+   [
+    "# teachers",
+    [
+     "A comment on its own line. It explains the next line.",
+     "अपनी अलग line पर comment। यह अगली line को समझाता है।"
+    ]
+   ],
+   [
+    "print",
+    [
+     "The only line that shows something.",
+     "सिर्फ़ यही line कुछ दिखाती है।"
+    ]
+   ],
+   [
+    "# Rs 45 each",
+    [
+     "A comment can also follow the code. Keep it short.",
+     "Comment code के बाद भी आ सकता है। इसे छोटा रखिए।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "When a comment helps",
+   "Comment कब काम आता है"
+  ],
+  "text": [
+   "Write why, not what. The code already shows what it does.",
+   "क्यों लिखा, यह बताइए। क्या लिखा है, वह तो code में दिखता ही है।"
+  ],
+  "rows": [
+   [
+    "# 2 seats are kept for guests",
+    [
+     "helps: gives a reason"
+    ]
+   ],
+   [
+    "# rate from 1 April",
+    [
+     "helps: gives a date"
+    ]
+   ],
+   [
+    "# print the total",
+    [
+     "no help: repeats the code"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "// price of one ticket\nprint(120)",
+   "good": "# price of one ticket\nprint(120)",
+   "text": [
+    "Other languages use //. In Python it gives SyntaxError.",
+    "// दूसरी languages में चलता है। Python में इससे SyntaxError आता है।"
+   ]
+  },
+  {
+   "bad": "# print 120\nprint(120)",
+   "good": "# child ticket, Rs 120\nprint(120)",
+   "text": [
+    "The first note only repeats the code. The second one tells you what the number is.",
+    "पहला note code को ही दोहराता है। दूसरा बताता है कि यह number क्या है।"
+   ]
+  },
+  {
+   "bad": "print(\"Start\")\n\"\"\"Ticket counter\"\"\"",
+   "good": "\"\"\"Ticket counter\"\"\"\nprint(\"Start\")",
+   "text": [
+    "A docstring must be the first thing in the file. Lower down, Python forgets it.",
+    "Docstring file में सबसे पहली चीज़ होनी चाहिए। नीचे लिखने पर Python उसे याद नहीं रखता।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "stage",
+  "look": "type",
+  "title": [
+   "Watch Python skip the notes",
+   "Python को notes छोड़ते देखिए"
+  ],
+  "lead": [
+   "Python goes line by line, but does nothing with a comment. Change the values and play it again.",
+   "Python line by line चलता है, पर comment के साथ कुछ नहीं करता। values बदलिए और फिर चलाइए।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "Skip",
+     "छोड़ना"
+    ],
+    "code": "# Shop: {a}\nprint(\"Bill number\", {b})   # for the customer\nprint(\"Visit again\")",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "Note",
+       "Note"
+      ],
+      "value": "Gupta Store"
+     },
+     {
+      "id": "b",
+      "label": [
+       "Bill number",
+       "Bill number"
+      ],
+      "value": 101,
+      "num": 1
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "a note, skip it",
+       "note है, छोड़ो"
+      ],
+      "say": [
+       "The line starts with #, so Python *does nothing*. The shop name never reaches the screen.",
+       "line # से शुरू है, इसलिए Python *कुछ नहीं करता*। दुकान का नाम screen पर नहीं आता।"
+      ]
+     },
+     {
+      "l": 2,
+      "do": [
+       "show the bill number",
+       "bill number दिखाओ"
+      ],
+      "say": [
+       "Python runs the part before # and skips the rest of the line.",
+       "# से पहले का हिस्सा चलता है, बाक़ी line छोड़ दी जाती है।"
+      ],
+      "out": "Bill number {b}\n"
+     },
+     {
+      "l": 3,
+      "do": [
+       "show the text",
+       "text दिखाओ"
+      ],
+      "say": [
+       "The program ends. Both notes stayed in the code.",
+       "program ख़त्म। दोनों notes code में ही रह गए।"
+      ],
+      "out": "Visit again\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Switch off",
+     "बंद करना"
+    ],
+    "code": "print(\"Momo: Rs 60\")\n{a}print(\"Offer: 1 free momo\")\nprint(\"Open till 9\")",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "Start of line 2",
+       "line 2 की शुरुआत"
+      ],
+      "value": "# ",
+      "pick": [
+       [
+        "# ",
+        "# (off)"
+       ],
+       [
+        "",
+        "empty (on)"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "show the text",
+       "text दिखाओ"
+      ],
+      "say": [
+       "Line 1 runs.",
+       "line 1 चली।"
+      ],
+      "out": "Momo: Rs 60\n"
+     },
+     {
+      "l": 2,
+      "do": [
+       "a note, skip it",
+       "note है, छोड़ो"
+      ],
+      "say": [
+       "The offer is over, so a # was put in front. The line is *switched off* but not lost.",
+       "offer ख़त्म हो गया, इसलिए आगे # लगा दिया। line *बंद है*, पर मिटी नहीं।"
+      ],
+      "when": "a==='# '"
+     },
+     {
+      "l": 2,
+      "do": [
+       "show the text",
+       "text दिखाओ"
+      ],
+      "say": [
+       "Without #, it is a normal line again.",
+       "# हटते ही यह फिर से सामान्य line है।"
+      ],
+      "out": "Offer: 1 free momo\n",
+      "when": "a===''"
+     },
+     {
+      "l": 3,
+      "do": [
+       "show the text",
+       "text दिखाओ"
+      ],
+      "say": [
+       "Line 3 runs in both cases.",
+       "line 3 दोनों बार चलती है।"
+      ],
+      "out": "Open till 9\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Docstring",
+     "Docstring"
+    ],
+    "code": "\"\"\"{a} by {b}\"\"\"\nprint(\"Program started\")\nprint(__doc__)",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "Program",
+       "Program"
+      ],
+      "value": "Quiz timer"
+     },
+     {
+      "id": "b",
+      "label": [
+       "Made by",
+       "किसने बनाया"
+      ],
+      "value": "Meera"
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "keep this note",
+       "यह note सँभालो"
+      ],
+      "say": [
+       "Three quotes at the top make a docstring. Python *keeps it*, but shows nothing yet.",
+       "सबसे ऊपर तीन quotes से docstring बनती है। Python इसे *सँभाल लेता है*, पर अभी कुछ नहीं दिखाता।"
+      ]
+     },
+     {
+      "l": 2,
+      "do": [
+       "show the text",
+       "text दिखाओ"
+      ],
+      "say": [
+       "A normal line.",
+       "एक सामान्य line।"
+      ],
+      "out": "Program started\n"
+     },
+     {
+      "l": 3,
+      "do": [
+       "show the kept note",
+       "सँभाला हुआ note दिखाओ"
+      ],
+      "say": [
+       "`__doc__` is the name for the docstring. It has two underscores on each side.",
+       "`__doc__` docstring का नाम है। इसके दोनों तरफ़ दो-दो underscore हैं।"
+      ],
+      "out": "{a} by {b}\n"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "tiffin",
+   "level": 1,
+   "title": [
+    "Notes in a tiffin plan",
+    "Tiffin plan में notes"
+   ],
+   "goal": [
+    "Two comments are here, and none of them is shown.",
+    "यहाँ दो comments हैं और दोनों screen पर नहीं आते।"
+   ],
+   "code": "# Tiffin plan for Riya\nprint(\"Monday: poha\")\nprint(\"Tuesday: idli\")   # her favourite",
+   "lines": [
+    [
+     2,
+     [
+      "Line 1 was a comment, so Python started here.",
+      "line 1 comment थी, इसलिए Python यहाँ से शुरू हुआ।"
+     ]
+    ],
+    [
+     3,
+     [
+      "The text is shown. The note after # is not.",
+      "text दिखता है। # के बाद का note नहीं दिखता।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "parking",
+   "level": 1,
+   "title": [
+    "A comment that gives the reason",
+    "वजह बताने वाला comment"
+   ],
+   "goal": [
+    "Without the note, nobody would know why 3 is taken away.",
+    "note न हो तो कोई नहीं समझेगा कि 3 क्यों घटाया।"
+   ],
+   "code": "# The first 3 hours are free\nprint(\"Parking fee:\", (8 - 3) * 20)\n# Rs 20 for each hour after that\nprint(\"Pay at the gate\")",
+   "lines": [
+    [
+     2,
+     [
+      "8 hours minus 3 free hours, times 20: 100.",
+      "8 घंटे में से 3 free घंटे घटे, फिर 20 से गुणा: 100।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Line 3 was skipped.",
+      "line 3 छोड़ दी गई।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "off",
+   "level": 2,
+   "title": [
+    "Switch a line off",
+    "एक line बंद करना"
+   ],
+   "goal": [
+    "Programmers put # in front of a line to test without it.",
+    "किसी line के बिना test करना हो, तो programmers उसके आगे # लगाते हैं।"
+   ],
+   "code": "print(\"Auto fare, station to school\")\n# print(\"Night fare:\", 80 * 2)\nprint(\"Day fare:\", 80)",
+   "lines": [
+    [
+     1,
+     [
+      "The heading.",
+      "शीर्षक।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Line 2 is code, but the # makes it a comment. Remove the # and it works again.",
+      "line 2 code है, पर # ने उसे comment बना दिया। # हटाइए और वह फिर चलेगी।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "hash",
+   "level": 3,
+   "title": [
+    "# inside quotes is not a comment",
+    "quotes के अंदर # comment नहीं है"
+   ],
+   "goal": [
+    "Look where each # stands.",
+    "हर # कहाँ लिखा है, यह देखिए।"
+   ],
+   "code": "print(\"Room #12\")\nprint(\"Colour code: #FFD43B\")   # yellow\nprint(\"Rank #\", 4 - 3)",
+   "lines": [
+    [
+     1,
+     [
+      "This # is between the quotes, so it is only text.",
+      "यह # quotes के बीच है, इसलिए सिर्फ़ text है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The first # is text. The second one is outside the quotes and starts a comment.",
+      "पहला # text है। दूसरा quotes के बाहर है और comment शुरू करता है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Text again, then the answer of the sum.",
+      "फिर से text, और उसके बाद हिसाब का जवाब।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "rain",
+   "level": 3,
+   "title": [
+    "A docstring for the whole program",
+    "पूरे program की docstring"
+   ],
+   "goal": [
+    "It can have more than one line.",
+    "इसमें एक से ज़्यादा lines हो सकती हैं।"
+   ],
+   "code": "\"\"\"Rain report for Kolkata.\nAdds three days, in mm.\"\"\"\nprint(__doc__)\nprint(\"Total:\", 12 + 30 + 8)",
+   "lines": [
+    [
+     1,
+     [
+      "Python keeps lines 1 and 2 as the docstring.",
+      "Python line 1 और 2 को docstring के रूप में रखता है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "__doc__ shows it, without the quotes.",
+      "__doc__ उसे दिखाता है, quotes के बिना।"
+     ]
+    ],
+    [
+     4,
+     [
+      "The real work of the program: 50.",
+      "program का असली काम: 50।"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "\"\"\"My practice file.\"\"\"\n# Put a # in front of any line and run again.\nprint(\"Line A\")\nprint(\"Line B\")   # this note is not shown\nprint(__doc__)",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "tiffin",
+   "title": [
+    "Make it a comment",
+    "इसे comment बनाइए"
+   ],
+   "text": [
+    "Line 1 is a note for people, but Python tries to run it. Correct it.",
+    "line 1 लोगों के लिए note है, पर Python उसे चलाने की कोशिश करता है। इसे ठीक कीजिए।"
+   ],
+   "start": "Holi shopping list\nprint(\"Colours\")\nprint(\"Gujiya\")\n",
+   "solution": "# Holi shopping list\nprint(\"Colours\")\nprint(\"Gujiya\")",
+   "hint": [
+    "Put # at the start of line 1.",
+    "line 1 की शुरुआत में # लगाइए।"
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "parking",
+   "title": [
+    "Do what the comment says",
+    "Comment के अनुसार काम"
+   ],
+   "text": [
+    "42 people are going, and 2 of them are teachers. The comment has the right rule, but the code forgot it. Correct the sum.",
+    "42 लोग जा रहे हैं, जिनमें 2 teachers हैं। comment में नियम सही है, पर code उसे भूल गया। हिसाब ठीक कीजिए।"
+   ],
+   "start": "# Rs 30 each, but the 2 teachers go free\nprint(\"Zoo tickets:\", 42 * 30)\n",
+   "solution": "# Rs 30 each, but the 2 teachers go free\nprint(\"Zoo tickets:\", (42 - 2) * 30)",
+   "hint": [
+    "Take 2 away first, in brackets: (42 - 2) * 30.",
+    "पहले bracket में 2 घटाइए: (42 - 2) * 30।"
+   ],
+   "must": [
+    "(42-2)*30|30*(42-2)|40*30|30*40"
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "off",
+   "title": [
+    "The holiday is over",
+    "छुट्टी ख़त्म"
+   ],
+   "text": [
+    "Diwali is over. Switch the closing time on and the holiday line off.",
+    "दिवाली बीत गई। बंद होने के समय वाली line चालू कीजिए और छुट्टी वाली line बंद।"
+   ],
+   "start": "print(\"Opens at 10\")\n# print(\"Closes at 8\")\nprint(\"Closed for Diwali\")\n",
+   "solution": "print(\"Opens at 10\")\nprint(\"Closes at 8\")\n# print(\"Closed for Diwali\")",
+   "hint": [
+    "Remove the # from line 2 and put one in front of line 3.",
+    "line 2 से # हटाइए और line 3 के आगे लगाइए।"
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "hash",
+   "title": [
+    "The lost token number",
+    "खोया हुआ token number"
+   ],
+   "text": [
+    "The screen shows only Token. It should show: Token #7 is next",
+    "screen पर सिर्फ़ Token दिखता है। दिखना चाहिए: Token #7 is next"
+   ],
+   "start": "print(\"Token\") #7 is next\n",
+   "solution": "print(\"Token #7 is next\")",
+   "hint": [
+    "The # is outside the quotes. Move the closing quote and the bracket to the end.",
+    "# quotes के बाहर है। बंद करने वाला quote और bracket अंत में ले जाइए।"
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "rain",
+   "title": [
+    "From comment to docstring",
+    "Comment से docstring"
+   ],
+   "text": [
+    "This program shows None, because it has no docstring. Turn the comment into a docstring.",
+    "यह program None दिखाता है, क्योंकि इसमें docstring नहीं है। comment को docstring बनाइए।"
+   ],
+   "start": "# Library fine counter\nprint(__doc__)\nprint(\"Fine:\", 6 * 2)\n",
+   "solution": "\"\"\"Library fine counter\"\"\"\nprint(__doc__)\nprint(\"Fine:\", 6 * 2)",
+   "hint": [
+    "Remove the # and put three quotes before and after the text.",
+    "# हटाइए और text से पहले और बाद में तीन-तीन quotes लगाइए।"
+   ],
+   "must": [
+    "__doc__"
+   ]
+  }
+ ],
+ "hero": "print(\"Tea: Rs 10\")   # with milk\nprint(\"Samosa: Rs 15\")\nprint(\"Total:\", 10 + 15)"
+}

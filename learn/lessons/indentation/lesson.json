@@ -1,0 +1,713 @@
+{
+ "updated": "2026-12-28",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "12-minute lesson, then 5 challenges",
+  "12 minute का lesson, फिर 5 challenges"
+ ],
+ "play_input": "",
+ "slug": "indentation",
+ "title": "Python indentation: spaces, blocks and errors",
+ "name": "Indentation",
+ "description": "Why spaces at the start of a line matter in Python. See blocks work, fix IndentationError, run 5 programs in your browser and solve 5 challenges. Free, in English and Hindi.",
+ "h1": [
+  "Spaces at the start of a line have a meaning",
+  "Line की शुरुआत के spaces का मतलब होता है"
+ ],
+ "dek": [
+  "In Python, spaces show which lines belong together. One space too many can stop the program.",
+  "Python में spaces बताते हैं कि कौन-सी lines एक साथ हैं। एक space ज़्यादा हो, तो program रुक सकता है।"
+ ],
+ "need": [
+  "You should know print() and comments.",
+  "आपको print() और comments आने चाहिए।"
+ ],
+ "explain": [
+  "What indentation is",
+  "Indentation क्या है"
+ ],
+ "intro": [
+  [
+   "Look at a shopping list. Under \"Vegetables\" you write potato and onion a little to the right. Everyone sees that they belong to Vegetables.",
+   "ख़रीदारी की list देखिए। \"सब्ज़ियाँ\" के नीचे आलू और प्याज़ थोड़ा दाईं तरफ़ लिखते हैं। सब समझ जाते हैं कि वे सब्ज़ियों में आते हैं।"
+  ],
+  [
+   "Python reads code in the same way. Lines pushed to the right by 4 spaces belong to the line above that ends with a colon. Such a group is called a block.",
+   "Python भी code ऐसे ही पढ़ता है। 4 spaces दाईं तरफ़ लिखी lines, ऊपर की colon (:) वाली line की होती हैं। ऐसे group को block कहते हैं।"
+  ],
+  [
+   "To see a block, we borrow one word from a later lesson: if. Read it as \"only when this is true\". Today, watch only the spaces.",
+   "block देखने के लिए हम आगे के lesson से एक शब्द ले रहे हैं: if। इसे \"सिर्फ़ तब, जब यह सच हो\" पढ़िए। आज सिर्फ़ spaces पर ध्यान दीजिए।"
+  ]
+ ],
+ "anatomy": {
+  "code": "if 38 > 35:\n    print(\"Hot day\")\nprint(\"Bye\")",
+  "parts": [
+   [
+    "if 38 > 35",
+    [
+     "The question. Is 38 more than 35?",
+     "सवाल। क्या 38, 35 से ज़्यादा है?"
+    ]
+   ],
+   [
+    ":",
+    [
+     "The colon says: a block starts on the next line.",
+     "colon कहता है: अगली line से block शुरू।"
+    ]
+   ],
+   [
+    "    print",
+    [
+     "Four spaces. This line is in the block and runs only when the answer is yes.",
+     "चार spaces। यह line block में है और जवाब हाँ होने पर ही चलती है।"
+    ]
+   ],
+   [
+    "print(\"Bye\")",
+    [
+     "No spaces, so the block is over. This line always runs.",
+     "कोई space नहीं, यानी block ख़त्म। यह line हमेशा चलती है।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "What the errors mean",
+   "Errors का मतलब"
+  ],
+  "text": [
+   "Press Tab in VS Code or in the editor here, and you get 4 spaces.",
+   "VS Code में या यहाँ के editor में Tab दबाइए, 4 spaces आ जाते हैं।"
+  ],
+  "rows": [
+   [
+    "expected an indented block",
+    [
+     "add 4 spaces"
+    ]
+   ],
+   [
+    "unexpected indent",
+    [
+     "remove the spaces"
+    ]
+   ],
+   [
+    "unindent does not match",
+    [
+     "make them equal"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "if 5 > 3:\nprint(\"Yes\")",
+   "good": "if 5 > 3:\n    print(\"Yes\")",
+   "text": [
+    "The line after a colon needs spaces. Python says: IndentationError: expected an indented block",
+    "colon के बाद वाली line में spaces चाहिए। Python कहेगा: IndentationError: expected an indented block"
+   ]
+  },
+  {
+   "bad": "if 5 > 3:\n    print(\"A\")\n   print(\"B\")",
+   "good": "if 5 > 3:\n    print(\"A\")\n    print(\"B\")",
+   "text": [
+    "One line has 4 spaces and the other has 3. Lines of one block need the same number.",
+    "एक line में 4 spaces हैं, दूसरी में 3। एक block की सब lines में बराबर spaces चाहिए।"
+   ]
+  },
+  {
+   "bad": "  print(\"Hello\")",
+   "good": "print(\"Hello\")",
+   "text": [
+    "No colon came before, so there is no block. Python says: IndentationError: unexpected indent",
+    "पहले कोई colon नहीं आया, इसलिए कोई block नहीं है। Python कहेगा: IndentationError: unexpected indent"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "stage",
+  "look": "type",
+  "title": [
+   "Watch a block run or be skipped",
+   "Block को चलते या छूटते देखिए"
+  ],
+  "lead": [
+   "The spaces decide which lines wait for the answer. Change the number and play it again.",
+   "spaces तय करते हैं कि कौन-सी lines जवाब का इंतज़ार करेंगी। number बदलिए और फिर चलाइए।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "A block",
+     "एक block"
+    ],
+    "code": "if {a} > 30:\n    print(\"Switch on the fan\")\n    print(\"Drink water\")\nprint(\"Temperature:\", {a})",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "Temperature",
+       "तापमान"
+      ],
+      "value": 36,
+      "num": 1
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "is {a} more than 30?",
+       "क्या {a}, 30 से ज़्यादा है?"
+      ],
+      "say": [
+       "Yes, {a} is more than 30. Python goes *into the block*.",
+       "हाँ, {a}, 30 से ज़्यादा है। Python *block के अंदर* जाता है।"
+      ],
+      "when": "a>30"
+     },
+     {
+      "l": 1,
+      "do": [
+       "is {a} more than 30?",
+       "क्या {a}, 30 से ज़्यादा है?"
+      ],
+      "say": [
+       "No. Python *skips the whole block* and jumps to the first line without spaces.",
+       "नहीं। Python *पूरा block छोड़कर* बिना spaces वाली पहली line पर जाता है।"
+      ],
+      "when": "a<=30"
+     },
+     {
+      "l": 2,
+      "do": [
+       "show the text",
+       "text दिखाओ"
+      ],
+      "say": [
+       "Four spaces, so this line belongs to the `if`.",
+       "चार spaces, इसलिए यह line `if` की है।"
+      ],
+      "out": "Switch on the fan\n",
+      "when": "a>30"
+     },
+     {
+      "l": 3,
+      "do": [
+       "show the text",
+       "text दिखाओ"
+      ],
+      "say": [
+       "The same spaces, so the same block.",
+       "उतने ही spaces, इसलिए वही block।"
+      ],
+      "out": "Drink water\n",
+      "when": "a>30"
+     },
+     {
+      "l": 4,
+      "do": [
+       "show text and number",
+       "text और number दिखाओ"
+      ],
+      "say": [
+       "No spaces. The block is over, and this line runs *every time*.",
+       "कोई space नहीं। block ख़त्म, और यह line *हर बार* चलती है।"
+      ],
+      "out": "Temperature: {a}\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Move a line",
+     "Line खिसकाइए"
+    ],
+    "code": "if {a} > 500:\n    print(\"Free delivery\")\n{b}print(\"Thank you\")",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "Order in Rs",
+       "Order (Rs)"
+      ],
+      "value": 320,
+      "num": 1
+     },
+     {
+      "id": "b",
+      "label": [
+       "Line 3",
+       "Line 3"
+      ],
+      "value": "",
+      "pick": [
+       [
+        "",
+        "outside the block"
+       ],
+       [
+        "    ",
+        "inside the block"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "is {a} more than 500?",
+       "क्या {a}, 500 से ज़्यादा है?"
+      ],
+      "say": [
+       "Yes, so the block runs.",
+       "हाँ, इसलिए block चलेगा।"
+      ],
+      "when": "a>500"
+     },
+     {
+      "l": 1,
+      "do": [
+       "is {a} more than 500?",
+       "क्या {a}, 500 से ज़्यादा है?"
+      ],
+      "say": [
+       "No, so the block is skipped.",
+       "नहीं, इसलिए block छूट जाएगा।"
+      ],
+      "when": "a<=500&&b===''"
+     },
+     {
+      "l": 1,
+      "do": [
+       "is {a} more than 500?",
+       "क्या {a}, 500 से ज़्यादा है?"
+      ],
+      "say": [
+       "No. Line 3 is inside the block now, so *nobody is thanked*. Only the spaces changed.",
+       "नहीं। line 3 अब block के अंदर है, इसलिए *Thank you भी नहीं दिखा*। बदले सिर्फ़ spaces थे।"
+      ],
+      "when": "a<=500&&b!==''"
+     },
+     {
+      "l": 2,
+      "do": [
+       "show the text",
+       "text दिखाओ"
+      ],
+      "say": [
+       "This line is in the block.",
+       "यह line block में है।"
+      ],
+      "out": "Free delivery\n",
+      "when": "a>500"
+     },
+     {
+      "l": 3,
+      "do": [
+       "show the text",
+       "text दिखाओ"
+      ],
+      "say": [
+       "Line 3 is outside, so it does not depend on the answer.",
+       "line 3 बाहर है, इसलिए जवाब पर निर्भर नहीं है।"
+      ],
+      "out": "Thank you\n",
+      "when": "b===''"
+     },
+     {
+      "l": 3,
+      "do": [
+       "show the text",
+       "text दिखाओ"
+      ],
+      "say": [
+       "Line 3 is inside, and the answer was yes.",
+       "line 3 अंदर है और जवाब हाँ था।"
+      ],
+      "out": "Thank you\n",
+      "when": "a>500&&b!==''"
+     }
+    ]
+   },
+   {
+    "name": [
+     "A stray space",
+     "फ़ालतू space"
+    ],
+    "code": "print(\"Good morning\")\n{a}print(\"Good evening\")",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "Before line 2",
+       "Line 2 से पहले"
+      ],
+      "value": " ",
+      "pick": [
+       [
+        " ",
+        "1 space"
+       ],
+       [
+        "  ",
+        "2 spaces"
+       ],
+       [
+        "    ",
+        "4 spaces"
+       ],
+       [
+        "",
+        "no space"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 2,
+      "do": [
+       "cannot understand these spaces",
+       "ये spaces समझ नहीं आए"
+      ],
+      "say": [
+       "No line above ends with a colon, so there is no block. Python checks this before it starts, and *not even line 1 runs*.",
+       "ऊपर किसी line के अंत में colon नहीं है, इसलिए कोई block नहीं है। Python यह शुरू होने से पहले जाँचता है, इसलिए *line 1 भी नहीं चलती*।"
+      ],
+      "bad": "IndentationError: unexpected indent",
+      "when": "a!==''"
+     },
+     {
+      "l": 1,
+      "do": [
+       "show the text",
+       "text दिखाओ"
+      ],
+      "say": [
+       "The program is correct now.",
+       "अब program सही है।"
+      ],
+      "out": "Good morning\n",
+      "when": "a===''"
+     },
+     {
+      "l": 2,
+      "do": [
+       "show the text",
+       "text दिखाओ"
+      ],
+      "say": [
+       "Both lines start at the left edge.",
+       "दोनों lines बाएँ किनारे से शुरू हैं।"
+      ],
+      "out": "Good evening\n",
+      "when": "a===''"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "edge",
+   "level": 1,
+   "title": [
+    "Normal lines start at the left edge",
+    "सामान्य lines बाएँ किनारे से"
+   ],
+   "goal": [
+    "Spaces inside the quotes are fine. Spaces before print are not.",
+    "quotes के अंदर spaces ठीक हैं। print से पहले नहीं।"
+   ],
+   "code": "print(\"Assembly ground\")\nprint(\"    Class 6: left side\")\nprint(\"    Class 7: right side\")",
+   "lines": [
+    [
+     1,
+     [
+      "No spaces before print.",
+      "print से पहले कोई space नहीं।"
+     ]
+    ],
+    [
+     2,
+     [
+      "These spaces are inside the quotes, so they are only text.",
+      "ये spaces quotes के अंदर हैं, इसलिए सिर्फ़ text हैं।"
+     ]
+    ],
+    [
+     3,
+     [
+      "The same here.",
+      "यहाँ भी वही।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "block",
+   "level": 1,
+   "title": [
+    "Your first block",
+    "आपका पहला block"
+   ],
+   "goal": [
+    "Two lines belong to the if.",
+    "दो lines if की हैं।"
+   ],
+   "code": "if 8 > 5:\n    print(\"8 is bigger\")\n    print(\"Still in the block\")\nprint(\"Outside the block\")",
+   "lines": [
+    [
+     1,
+     [
+      "Is 8 more than 5? Yes, so the block runs.",
+      "क्या 8, 5 से ज़्यादा है? हाँ, इसलिए block चलता है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The first line of the block.",
+      "block की पहली line।"
+     ]
+    ],
+    [
+     3,
+     [
+      "The same 4 spaces.",
+      "वही 4 spaces।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Back at the left edge: the block has ended.",
+      "फिर बाएँ किनारे पर: block ख़त्म।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "level": 2,
+   "title": [
+    "A block that is skipped",
+    "छूट जाने वाला block"
+   ],
+   "goal": [
+    "Only one line of output comes from four lines of code.",
+    "चार lines के code से सिर्फ़ एक line का output।"
+   ],
+   "code": "if 12 > 40:\n    print(\"The bus is full\")\n    print(\"Take the next bus\")\nprint(\"Passengers:\", 12)",
+   "lines": [
+    [
+     1,
+     [
+      "Is 12 more than 40? No. Lines 2 and 3 are skipped.",
+      "क्या 12, 40 से ज़्यादा है? नहीं। line 2 और 3 छूट गईं।"
+     ]
+    ],
+    [
+     4,
+     [
+      "This line has no spaces, so it runs.",
+      "इस line में spaces नहीं हैं, इसलिए यह चलती है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "two",
+   "level": 3,
+   "title": [
+    "Two blocks, two answers",
+    "दो blocks, दो जवाब"
+   ],
+   "goal": [
+    "Every if has its own block.",
+    "हर if का अपना block है।"
+   ],
+   "code": "if 72 > 33:\n    print(\"Maths: pass\")\nif 28 > 33:\n    print(\"Science: pass\")\nprint(\"Report card ready\")",
+   "lines": [
+    [
+     1,
+     [
+      "72 is more than 33, so the first block runs.",
+      "72, 33 से ज़्यादा है, इसलिए पहला block चलता है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Its only line.",
+      "उसकी अकेली line।"
+     ]
+    ],
+    [
+     3,
+     [
+      "No spaces: a new if. 28 is not more than 33, so its block is skipped.",
+      "कोई space नहीं: नया if। 28, 33 से ज़्यादा नहीं है, इसलिए उसका block छूट गया।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Outside both blocks.",
+      "दोनों blocks के बाहर।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "nest",
+   "level": 4,
+   "title": [
+    "A block inside a block",
+    "Block के अंदर block"
+   ],
+   "goal": [
+    "The inner block has 8 spaces: 4 and 4 more.",
+    "अंदर वाले block में 8 spaces हैं: 4 और फिर 4।"
+   ],
+   "code": "if 16 > 12:\n    print(\"Can join the trek\")\n    if 16 > 17:\n        print(\"Can drive the jeep\")\nprint(\"Age:\", 16)",
+   "lines": [
+    [
+     1,
+     [
+      "Yes, so Python enters the outer block.",
+      "हाँ, इसलिए Python बाहर वाले block में जाता है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "4 spaces: the outer block.",
+      "4 spaces: बाहर वाला block।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Also 4 spaces, and it opens a block of its own. The answer is no.",
+      "यहाँ भी 4 spaces हैं, और यह अपना block खोलता है। जवाब नहीं है।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Both blocks are over.",
+      "दोनों blocks ख़त्म।"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# Add or remove the 4 spaces before a line and run again.\nif 90 > 50:\n    print(\"Inside the block\")\n    print(\"Also inside\")\nprint(\"Outside\")",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "edge",
+   "title": [
+    "Straighten the lines",
+    "Lines सीधी कीजिए"
+   ],
+   "text": [
+    "Two lines have stray spaces. Correct them so that all three lines are shown.",
+    "दो lines में फ़ालतू spaces हैं। इन्हें ठीक कीजिए ताकि तीनों lines दिखें।"
+   ],
+   "start": "print(\"Wake up\")\n  print(\"Brush your teeth\")\n print(\"Eat breakfast\")\n",
+   "solution": "print(\"Wake up\")\nprint(\"Brush your teeth\")\nprint(\"Eat breakfast\")",
+   "hint": [
+    "Every print must start at the left edge.",
+    "हर print बाएँ किनारे से शुरू होना चाहिए।"
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "block",
+   "title": [
+    "Give the if its block",
+    "if को उसका block दीजिए"
+   ],
+   "text": [
+    "Python says: expected an indented block. Put both print lines into the block.",
+    "Python कहता है: expected an indented block। दोनों print lines को block में डालिए।"
+   ],
+   "start": "if 10 > 4:\nprint(\"Ten is more\")\nprint(\"Four is less\")\n",
+   "solution": "if 10 > 4:\n    print(\"Ten is more\")\n    print(\"Four is less\")",
+   "hint": [
+    "Put 4 spaces before each print.",
+    "हर print से पहले 4 spaces लगाइए।"
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "bus",
+   "title": [
+    "Always show the seats",
+    "Seats हमेशा दिखाइए"
+   ],
+   "text": [
+    "This program shows nothing. Seats left must be shown every time, full or not.",
+    "यह program कुछ नहीं दिखाता। Seats left हर बार दिखना चाहिए, hall भरा हो या नहीं।"
+   ],
+   "start": "if 30 > 50:\n    print(\"The hall is full\")\n    print(\"Seats left:\", 50 - 30)\n",
+   "solution": "if 30 > 50:\n    print(\"The hall is full\")\nprint(\"Seats left:\", 50 - 30)",
+   "hint": [
+    "Take the last line out of the block: remove its 4 spaces.",
+    "आख़िरी line को block से बाहर निकालिए: उसके 4 spaces हटाइए।"
+   ],
+   "must": [
+    "50-30"
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "two",
+   "title": [
+    "Repair the kitchen list",
+    "रसोई की list ठीक कीजिए"
+   ],
+   "text": [
+    "One line has no spaces, so nothing runs. Correct it. Bread should not be shown, because 1 is not more than 2.",
+    "एक line में spaces नहीं हैं, इसलिए कुछ नहीं चलता। इसे ठीक कीजिए। Bread नहीं दिखना चाहिए, क्योंकि 1, 2 से ज़्यादा नहीं है।"
+   ],
+   "start": "if 6 > 2:\n    print(\"Eggs: enough\")\nif 1 > 2:\nprint(\"Bread: enough\")\nprint(\"List checked\")\n",
+   "solution": "if 6 > 2:\n    print(\"Eggs: enough\")\nif 1 > 2:\n    print(\"Bread: enough\")\nprint(\"List checked\")",
+   "hint": [
+    "Line 4 comes after a colon, so it needs 4 spaces.",
+    "line 4 colon के बाद आती है, इसलिए उसमें 4 spaces चाहिए।"
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "nest",
+   "title": [
+    "Two levels",
+    "दो levels"
+   ],
+   "text": [
+    "All the spaces were lost. Put the second if inside the first one. The last line must be outside both.",
+    "सारे spaces मिट गए। दूसरे if को पहले के अंदर रखिए। आख़िरी line दोनों के बाहर होनी चाहिए।"
+   ],
+   "start": "if 90 > 33:\nprint(\"Pass\")\nif 90 > 75:\nprint(\"Distinction\")\nprint(\"Well done, Kabir\")\n",
+   "solution": "if 90 > 33:\n    print(\"Pass\")\n    if 90 > 75:\n        print(\"Distinction\")\nprint(\"Well done, Kabir\")",
+   "hint": [
+    "Lines 2 and 3 get 4 spaces, line 4 gets 8, and line 5 gets none.",
+    "line 2 और 3 में 4 spaces, line 4 में 8 और line 5 में कोई नहीं।"
+   ]
+  }
+ ],
+ "hero": "if 7 > 5:\n    print(\"In the block\")\nprint(\"Outside\")"
+}

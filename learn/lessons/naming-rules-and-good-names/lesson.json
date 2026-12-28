@@ -1,0 +1,873 @@
+{
+ "updated": "2026-12-28",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "12-minute lesson, then 6 challenges",
+  "12 minute का lesson, फिर 6 challenges"
+ ],
+ "play_input": "",
+ "slug": "naming-rules-and-good-names",
+ "title": "Python variable names: rules and good habits",
+ "name": "Naming rules and good names",
+ "description": "Which variable names Python allows, and which names are easy to read: snake_case, capitals, keywords and constants. 6 programs to step through and 6 challenges. Free, in English and Hindi.",
+ "h1": [
+  "A good name explains your code",
+  "अच्छा नाम code को समझा देता है"
+ ],
+ "dek": [
+  "Python has a few strict rules for names. After that, choose names that you will still understand next month.",
+  "नामों के लिए Python के कुछ पक्के नियम हैं। उसके बाद ऐसे नाम चुनिए जो अगले महीने भी समझ आएँ।"
+ ],
+ "need": [
+  "You should know print() and variables.",
+  "आपको print() और variables आने चाहिए।"
+ ],
+ "explain": [
+  "The rules and the habits",
+  "नियम और आदतें"
+ ],
+ "intro": [
+  [
+   "Imagine kitchen jars with labels like \"x\" and \"thing2\". The sugar is in there somewhere, but you must open every jar. Clear labels save time. Names in code do the same.",
+   "सोचिए, रसोई के डिब्बों पर \"x\" और \"thing2\" लिखा हो। चीनी कहीं है, पर हर डिब्बा खोलना पड़ेगा। साफ़ नाम से समय बचता है। code में भी यही बात है।"
+  ],
+  [
+   "The rules: use letters, digits and _ only. Do not start with a digit. No spaces and no hyphens. Do not use a word that Python keeps for itself, like class, if or for. Capital and small letters are different.",
+   "नियम: सिर्फ़ letters, digits और _ लिखिए। digit से शुरू मत कीजिए। space और hyphen नहीं चलते। class, if, for जैसे शब्द Python ने अपने लिए रखे हैं, उन्हें मत लीजिए। छोटे और बड़े अक्षर अलग माने जाते हैं।"
+  ],
+  [
+   "The habits: write small letters with _ between words. This is called snake_case. For a value that should not change, use CAPITALS. Python programmers all over the world do this.",
+   "आदतें: छोटे अक्षर लिखिए और शब्दों के बीच _ लगाइए। इसे snake_case कहते हैं। जो value नहीं बदलनी चाहिए, उसका नाम CAPITALS में लिखिए। दुनिया भर के Python programmers यही करते हैं।"
+  ]
+ ],
+ "anatomy": {
+  "code": "bus_fare = 25\nMAX_SEATS = 40\nprint(bus_fare)",
+  "parts": [
+   [
+    "bus",
+    [
+     "Small letters, and a word that says what is inside.",
+     "छोटे अक्षर, और ऐसा शब्द जो बताए कि अंदर क्या है।"
+    ]
+   ],
+   [
+    "_",
+    [
+     "Joins two words, because spaces are not allowed.",
+     "दो शब्दों को जोड़ता है, क्योंकि space नहीं चलता।"
+    ]
+   ],
+   [
+    "MAX_SEATS",
+    [
+     "Capitals tell the reader: do not change this value.",
+     "Capitals पढ़ने वाले से कहते हैं: यह value मत बदलिए।"
+    ]
+   ],
+   [
+    "bus_fare",
+    [
+     "Exactly the same name again, letter by letter.",
+     "फिर हूबहू वही नाम, एक-एक अक्षर वही।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "Allowed or not?",
+   "चलेगा या नहीं?"
+  ],
+  "text": [
+   "If a name breaks a rule, Python gives a SyntaxError before the program starts.",
+   "नाम नियम तोड़े, तो program शुरू होने से पहले ही SyntaxError आता है।"
+  ],
+  "rows": [
+   [
+    "marks_2",
+    [
+     "yes"
+    ]
+   ],
+   [
+    "2nd_marks",
+    [
+     "no: starts with a digit"
+    ]
+   ],
+   [
+    "total price",
+    [
+     "no: has a space"
+    ]
+   ],
+   [
+    "school-fee",
+    [
+     "no: - means minus"
+    ]
+   ],
+   [
+    "class",
+    [
+     "no: Python's own word"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "total price = 90\nprint(total price)",
+   "good": "total_price = 90\nprint(total_price)",
+   "text": [
+    "A name cannot have a space. Put _ in its place.",
+    "नाम में space नहीं हो सकता। उसकी जगह _ लगाइए।"
+   ]
+  },
+  {
+   "bad": "class = 9\nprint(class)",
+   "good": "class_number = 9\nprint(class_number)",
+   "text": [
+    "class is a keyword, a word that Python keeps for itself. Add another word to it.",
+    "class एक keyword है, यानी Python का अपना शब्द। उसके साथ एक और शब्द जोड़िए।"
+   ]
+  },
+  {
+   "bad": "a = 365\nb = a * 2\nprint(b)",
+   "good": "days = 365\ntwo_years = days * 2\nprint(two_years)",
+   "text": [
+    "Both run. Only the second one can be understood without asking you.",
+    "दोनों चलते हैं। बिना आपसे पूछे सिर्फ़ दूसरा समझ आता है।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "stage",
+  "look": "box",
+  "title": [
+   "Watch names make boxes, or fail",
+   "नामों से box बनते या अटकते देखिए"
+  ],
+  "lead": [
+   "Each correct name gets its own box. Choose other names and see what Python says.",
+   "हर सही नाम का अपना box बनता है। दूसरे नाम चुनिए और देखिए Python क्या कहता है।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "Capital letters",
+     "Capital letters"
+    ],
+    "code": "city = \"{a}\"\nCity = \"{b}\"\nprint(city)\nprint(City)",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "city",
+       "city"
+      ],
+      "value": "Patna"
+     },
+     {
+      "id": "b",
+      "label": [
+       "City",
+       "City"
+      ],
+      "value": "Pune"
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "make a box called city",
+       "city नाम का box बनाओ"
+      ],
+      "say": [
+       "The name starts with a small c.",
+       "नाम छोटे c से शुरू है।"
+      ],
+      "set": {
+       "city": [
+        "\"{a}\"",
+        "text"
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "do": [
+       "make a box called City",
+       "City नाम का box बनाओ"
+      ],
+      "say": [
+       "A capital C makes a *different name*, so Python makes a second box. The first box does not change.",
+       "बड़ा C *अलग नाम* है, इसलिए Python दूसरा box बनाता है। पहला box नहीं बदलता।"
+      ],
+      "set": {
+       "City": [
+        "\"{b}\"",
+        "text"
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "do": [
+       "show city",
+       "city दिखाओ"
+      ],
+      "say": [
+       "The small one.",
+       "छोटे c वाला।"
+      ],
+      "out": "{a}\n",
+      "from": "city"
+     },
+     {
+      "l": 4,
+      "do": [
+       "show City",
+       "City दिखाओ"
+      ],
+      "say": [
+       "The other one. Two names that look so alike are allowed, but they confuse people. *Avoid them*.",
+       "बड़े C वाला। इतने मिलते-जुलते नाम चलते हैं, पर लोग उलझ जाते हैं। *इनसे बचिए*।"
+      ],
+      "out": "{b}\n",
+      "from": "City"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Allowed?",
+     "चलेगा?"
+    ],
+    "code": "{n} = 500\nprint({n})",
+    "fields": [
+     {
+      "id": "n",
+      "label": [
+       "Name",
+       "नाम"
+      ],
+      "value": "school_fee",
+      "pick": [
+       [
+        "school_fee",
+        "school_fee"
+       ],
+       [
+        "2nd_fee",
+        "2nd_fee"
+       ],
+       [
+        "school fee",
+        "school fee"
+       ],
+       [
+        "school-fee",
+        "school-fee"
+       ],
+       [
+        "class",
+        "class"
+       ],
+       [
+        "fee2",
+        "fee2"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "make a box called school_fee",
+       "school_fee नाम का box बनाओ"
+      ],
+      "say": [
+       "`school_fee` is allowed. Small letters and _ are the *best style*.",
+       "`school_fee` सही नाम है। छोटे अक्षर और _ सबसे *अच्छा तरीक़ा* है।"
+      ],
+      "set": {
+       "school_fee": [
+        "500",
+        "number"
+       ]
+      },
+      "when": "n==='school_fee'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "show school_fee",
+       "school_fee दिखाओ"
+      ],
+      "say": [
+       "Python finds the box and shows 500.",
+       "Python box ढूँढकर 500 दिखाता है।"
+      ],
+      "out": "500\n",
+      "from": "school_fee",
+      "when": "n==='school_fee'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "make a box called fee2",
+       "fee2 नाम का box बनाओ"
+      ],
+      "say": [
+       "`fee2` is allowed. A digit may come later, only not first.",
+       "`fee2` सही नाम है। digit बाद में आ सकता है, बस शुरू में नहीं।"
+      ],
+      "set": {
+       "fee2": [
+        "500",
+        "number"
+       ]
+      },
+      "when": "n==='fee2'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "show fee2",
+       "fee2 दिखाओ"
+      ],
+      "say": [
+       "Python finds the box and shows 500.",
+       "Python box ढूँढकर 500 दिखाता है।"
+      ],
+      "out": "500\n",
+      "from": "fee2",
+      "when": "n==='fee2'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "cannot read this name",
+       "यह नाम पढ़ा नहीं जाता"
+      ],
+      "say": [
+       "A name cannot *start with a digit*. Python thinks that a number is coming.",
+       "नाम *digit से शुरू* नहीं हो सकता। Python को लगता है कि कोई number आ रहा है।"
+      ],
+      "bad": "SyntaxError: invalid decimal literal",
+      "when": "n==='2nd_fee'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "cannot read this name",
+       "यह नाम पढ़ा नहीं जाता"
+      ],
+      "say": [
+       "The *space* makes two words, and Python does not know what to do with the second.",
+       "*space* से दो शब्द बन गए, और दूसरे का क्या करना है, Python नहीं जानता।"
+      ],
+      "bad": "SyntaxError: invalid syntax",
+      "when": "n==='school fee'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "school minus fee?",
+       "school minus fee?"
+      ],
+      "say": [
+       "For Python, - means *minus*. You cannot put a value into a sum.",
+       "Python के लिए - का मतलब *minus* है। किसी हिसाब के अंदर value नहीं रखी जा सकती।"
+      ],
+      "bad": "SyntaxError: cannot assign to expression here. Maybe you meant '==' instead of '='?",
+      "when": "n==='school-fee'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "this word is mine",
+       "यह शब्द मेरा है"
+      ],
+      "say": [
+       "`class` is a *keyword*. Python uses it for something else.",
+       "`class` एक *keyword* है। Python इसे किसी और काम में लेता है।"
+      ],
+      "bad": "SyntaxError: invalid syntax",
+      "when": "n==='class'"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Constant",
+     "Constant"
+    ],
+    "code": "SEATS_IN_BUS = {a}\nbooked = {b}\nprint(\"Seats left:\", SEATS_IN_BUS - booked)",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "SEATS_IN_BUS",
+       "SEATS_IN_BUS"
+      ],
+      "value": 40,
+      "num": 1
+     },
+     {
+      "id": "b",
+      "label": [
+       "booked",
+       "booked"
+      ],
+      "value": 27,
+      "num": 1
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "make a box called SEATS_IN_BUS",
+       "SEATS_IN_BUS नाम का box बनाओ"
+      ],
+      "say": [
+       "Capitals mean: this value *stays the same* in the whole program.",
+       "Capitals का मतलब: यह value पूरे program में *वही रहेगी*।"
+      ],
+      "set": {
+       "SEATS_IN_BUS": [
+        "{a}",
+        "number"
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "do": [
+       "make a box called booked",
+       "booked नाम का box बनाओ"
+      ],
+      "say": [
+       "Small letters: this value may change.",
+       "छोटे अक्षर: यह value बदल सकती है।"
+      ],
+      "set": {
+       "booked": [
+        "{b}",
+        "number"
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "do": [
+       "work out {a} - {b}, then show",
+       "{a} - {b} का हिसाब करो, फिर दिखाओ"
+      ],
+      "say": [
+       "You can read this line like a sentence. That is what *good names* do.",
+       "यह line वाक्य की तरह पढ़ी जाती है। *अच्छे नामों* का यही फ़ायदा है।"
+      ],
+      "out": "Seats left: {=pyn(a-b)}\n",
+      "from": "SEATS_IN_BUS"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "books",
+   "level": 1,
+   "title": [
+    "Names that say what is inside",
+    "नाम जो बताएँ कि अंदर क्या है"
+   ],
+   "goal": [
+    "You understand this code without any comment.",
+    "यह code बिना किसी comment के समझ आता है।"
+   ],
+   "code": "notebooks = 4\nprice_each = 35\nprint(\"To pay:\", notebooks * price_each)",
+   "lines": [
+    [
+     1,
+     [
+      "How many notebooks.",
+      "कितनी notebooks।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Two words joined with _.",
+      "दो शब्द, _ से जुड़े हुए।"
+     ]
+    ],
+    [
+     3,
+     [
+      "4 times 35 is 140.",
+      "4 गुणा 35 यानी 140।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "case",
+   "level": 1,
+   "title": [
+    "Marks is not marks",
+    "Marks और marks अलग हैं"
+   ],
+   "goal": [
+    "This program stops with an error on purpose.",
+    "यह program जानबूझकर error पर रुकता है।"
+   ],
+   "code": "Marks = 88\nprint(Marks)\nprint(marks)",
+   "lines": [
+    [
+     1,
+     [
+      "The name has a capital M.",
+      "नाम में बड़ा M है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The same capital M, so 88 is shown.",
+      "वही बड़ा M, इसलिए 88 दिखता है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "A small m is another name, and no such box exists: NameError.",
+      "छोटा m अलग नाम है, और ऐसा कोई box नहीं है: NameError।"
+     ]
+    ]
+   ],
+   "fails": true
+  },
+  {
+   "id": "intro",
+   "level": 2,
+   "title": [
+    "snake_case for longer names",
+    "लंबे नामों के लिए snake_case"
+   ],
+   "goal": [
+    "Small letters, with _ between the words.",
+    "छोटे अक्षर, शब्दों के बीच _।"
+   ],
+   "code": "first_name = \"Farhan\"\nhome_town = \"Siliguri\"\nfavourite_sport = \"football\"\nprint(first_name, \"lives in\", home_town)\nprint(\"He plays\", favourite_sport)",
+   "lines": [
+    [
+     1,
+     [
+      "Two words, one name.",
+      "दो शब्द, एक नाम।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The same style.",
+      "वही तरीक़ा।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Longer, but still easy to read.",
+      "लंबा है, फिर भी पढ़ने में आसान।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Two boxes and a text on one line.",
+      "एक ही line में दो box और एक text।"
+     ]
+    ],
+    [
+     5,
+     [
+      "The third box.",
+      "तीसरा box।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "terms",
+   "level": 2,
+   "title": [
+    "Digits at the end",
+    "अंत में digits"
+   ],
+   "goal": [
+    "A digit may be anywhere except at the start.",
+    "digit शुरुआत को छोड़कर कहीं भी आ सकता है।"
+   ],
+   "code": "term1 = 41\nterm2 = 44\nfinal_exam = 83\nprint(\"Total:\", term1 + term2 + final_exam)",
+   "lines": [
+    [
+     1,
+     [
+      "term1 is allowed. 1term is not.",
+      "term1 चलता है। 1term नहीं।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The next one, numbered.",
+      "अगला, number के साथ।"
+     ]
+    ],
+    [
+     3,
+     [
+      "No digit is needed here.",
+      "यहाँ digit की ज़रूरत नहीं।"
+     ]
+    ],
+    [
+     4,
+     [
+      "41, 44 and 83 make 168.",
+      "41, 44 और 83 मिलकर 168।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "travel",
+   "level": 3,
+   "title": [
+    "Constants in capitals",
+    "Constants, capitals में"
+   ],
+   "goal": [
+    "Python does not lock these values. The capitals are a promise between people.",
+    "Python इन values को lock नहीं करता। Capitals लोगों के बीच एक वादा है।"
+   ],
+   "code": "DAYS_IN_WEEK = 6\nTICKET_PRICE = 15\ntrips_a_day = 2\nweekly_cost = DAYS_IN_WEEK * trips_a_day * TICKET_PRICE\nprint(\"Weekly cost: Rs\", weekly_cost)",
+   "lines": [
+    [
+     1,
+     [
+      "School is open 6 days, and this will not change.",
+      "school 6 दिन खुलता है, और यह नहीं बदलेगा।"
+     ]
+    ],
+    [
+     2,
+     [
+      "If the price goes up, you change it in one place only.",
+      "किराया बढ़े, तो सिर्फ़ एक जगह बदलना है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Small letters, because this can change.",
+      "छोटे अक्षर, क्योंकि यह बदल सकता है।"
+     ]
+    ],
+    [
+     4,
+     [
+      "6 times 2 times 15 is 180.",
+      "6 गुणा 2 गुणा 15 यानी 180।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Shows the cost.",
+      "ख़र्च दिखाता है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "taken",
+   "level": 4,
+   "title": [
+    "Do not take the name print",
+    "print नाम मत लीजिए"
+   ],
+   "goal": [
+    "The rules allow it, but it breaks your program.",
+    "नियम इसे रोकते नहीं, पर program बिगड़ जाता है।"
+   ],
+   "code": "paid = 100\nprint(\"Paid:\", paid)\nprint = 250\nprint(\"Left:\", print - paid)",
+   "lines": [
+    [
+     1,
+     [
+      "A normal box.",
+      "एक सामान्य box।"
+     ]
+    ],
+    [
+     2,
+     [
+      "print still works here.",
+      "यहाँ print अभी काम करता है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Now print is only a box with 250 in it.",
+      "अब print सिर्फ़ एक box है जिसमें 250 है।"
+     ]
+    ],
+    [
+     4,
+     [
+      "A number cannot show anything, so Python says TypeError. Call the box bill_amount and all is well.",
+      "number कुछ दिखा नहीं सकता, इसलिए TypeError आता है। box का नाम bill_amount रखिए, सब ठीक हो जाएगा।"
+     ]
+    ]
+   ],
+   "fails": true
+  }
+ ],
+ "play": "# Change the names. Keep the rules: letters, digits and _, no digit first.\nroll_number = 12\nstudent_name = \"Tara\"\nprint(roll_number, student_name)",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "books",
+   "title": [
+    "Better names, please",
+    "बेहतर नाम रखिए"
+   ],
+   "text": [
+    "The answer is correct, but x and y say nothing. Use the names pens and price in all three lines.",
+    "जवाब सही है, पर x और y से कुछ पता नहीं चलता। तीनों lines में pens और price नाम लिखिए।"
+   ],
+   "start": "x = 6\ny = 12\nprint(\"Cost:\", x * y)\n",
+   "solution": "pens = 6\nprice = 12\nprint(\"Cost:\", pens * price)",
+   "hint": [
+    "Change x to pens and y to price, in line 3 too.",
+    "x की जगह pens और y की जगह price लिखिए, line 3 में भी।"
+   ],
+   "must": [
+    "pens=6",
+    "price=12",
+    "pens*price|price*pens"
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "case",
+   "title": [
+    "The missing score",
+    "खोया हुआ score"
+   ],
+   "text": [
+    "Python says: name 'score' is not defined. Correct the program so that it shows the score.",
+    "Python कहता है: name 'score' is not defined। program ठीक कीजिए ताकि score दिखे।"
+   ],
+   "start": "Score = 57\nprint(\"Score:\", score)\n",
+   "solution": "score = 57\nprint(\"Score:\", score)",
+   "hint": [
+    "Both names must have the same letters: score in both lines.",
+    "दोनों नामों के अक्षर एक जैसे होने चाहिए: दोनों lines में score।"
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "intro",
+   "title": [
+    "Repair the bus stop",
+    "Bus stop ठीक कीजिए"
+   ],
+   "text": [
+    "This name breaks a rule. Write it in snake_case.",
+    "यह नाम नियम तोड़ता है। इसे snake_case में लिखिए।"
+   ],
+   "start": "bus stop = \"Gariahat\"\nprint(\"Get down at\", bus stop)\n",
+   "solution": "bus_stop = \"Gariahat\"\nprint(\"Get down at\", bus_stop)",
+   "hint": [
+    "Put _ in place of the space, in both lines.",
+    "दोनों lines में space की जगह _ लगाइए।"
+   ],
+   "must": [
+    "bus_stop"
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "terms",
+   "title": [
+    "Rounds of a quiz",
+    "Quiz के rounds"
+   ],
+   "text": [
+    "Names cannot start with a digit. Choose correct names. Python must add.",
+    "नाम digit से शुरू नहीं हो सकते। सही नाम चुनिए। जोड़ना Python को है।"
+   ],
+   "start": "1st_round = 18\n2nd_round = 27\nprint(\"Points:\", 1st_round + 2nd_round)\n",
+   "solution": "round1 = 18\nround2 = 27\nprint(\"Points:\", round1 + round2)",
+   "hint": [
+    "For example, round1 and round2. Change them in line 3 too.",
+    "जैसे round1 और round2। line 3 में भी बदलिए।"
+   ],
+   "must": [
+    "+"
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "travel",
+   "title": [
+    "Make a constant",
+    "एक constant बनाइए"
+   ],
+   "text": [
+    "The speed limit is 50. Make a constant called SPEED_LIMIT, so that line 3 works.",
+    "speed limit 50 है। SPEED_LIMIT नाम का constant बनाइए ताकि line 3 चले।"
+   ],
+   "start": "# make the constant here\nspeed = 64\nprint(\"Over the limit by:\", speed - SPEED_LIMIT)\n",
+   "solution": "SPEED_LIMIT = 50\nspeed = 64\nprint(\"Over the limit by:\", speed - SPEED_LIMIT)",
+   "hint": [
+    "Write SPEED_LIMIT = 50 in the first line, in capitals.",
+    "पहली line में SPEED_LIMIT = 50 लिखिए, capitals में।"
+   ],
+   "must": [
+    "SPEED_LIMIT=50"
+   ]
+  },
+  {
+   "id": "t6",
+   "like": "taken",
+   "title": [
+    "Give print back its job",
+    "print को उसका काम लौटाइए"
+   ],
+   "text": [
+    "Someone named a box print. Choose another name so that the winner is shown.",
+    "किसी ने box का नाम print रख दिया। दूसरा नाम चुनिए ताकि winner दिखे।"
+   ],
+   "start": "print = \"Kavya\"\nprint(\"Winner:\", print)\n",
+   "solution": "winner = \"Kavya\"\nprint(\"Winner:\", winner)",
+   "hint": [
+    "Call the box winner, in line 1 and inside the brackets.",
+    "box का नाम winner रखिए, line 1 में और brackets के अंदर।"
+   ]
+  }
+ ],
+ "hero": "team_name = \"Tigers\"\nGOALS_TO_WIN = 5\nprint(team_name, GOALS_TO_WIN)"
+}
