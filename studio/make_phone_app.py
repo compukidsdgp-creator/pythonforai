@@ -17,7 +17,7 @@ SAY = {s["id"]: s["say"] for s in SPEC["scenes"]}
 val = lambda x: x if isinstance(x, str) else next(iter(x.values()))
 APPICON = (PROJ / "app/icon.svg").read_text(encoding="utf-8").replace("sans-serif", "Inter,sans-serif").replace('width="512" height="512" viewBox', 'width="100%" height="100%" viewBox')
 LINES = len((PROJ / "first-version/index.html").read_text(encoding="utf-8").splitlines())
-pic = lambda n: f"../assets/phone_app/{n}.jpg"
+pic = lambda n: f"../../assets/phone_app/{n}.jpg"
 
 XCSS = """<style>
 .pf{position:absolute;background:#05080f;box-shadow:0 0 0 3px #46618f,0 40px 90px #000a}
@@ -36,7 +36,7 @@ XCSS = """<style>
 .pr .ln1{position:relative;font:600 30px/1.72 Inter;color:#eef3fb;padding-left:4px;white-space:nowrap}
 .pr .ln1 .mk{left:-8px;top:4px;height:45px;opacity:var(--m,0);transform-origin:0 50%;transform:scaleX(var(--m,0));z-index:0}
 .pr .ln1 b{position:relative;font-weight:600;z-index:1}
-.glap{position:absolute;left:-560px;top:-390px;width:1120px;height:700px;border:7px dashed #6f8fc4;border-radius:34px;background:#0c1a3355;transform-origin:50% 100%;display:flex;align-items:center;justify-content:center;font-size:150px}
+.glap{position:absolute;left:-560px;top:-390px;width:1120px;height:700px;border:7px dashed #6f8fc4;border-radius:34px;background:#0c1a3355;transform-origin:50% 100%;display:flex;align-items:center;justify-content:center;font-size:290px}
 .gdeck{position:absolute;left:-660px;top:310px;width:1320px;height:600px;border:7px dashed #6f8fc4;border-radius:0 0 40px 40px;background:#0c1a3355;transform-origin:50% 0}
 .pan{position:absolute;border-radius:28px;background:linear-gradient(160deg,#16305af2,#0b1832);box-shadow:0 0 0 3px #4f8dff77,0 40px 90px #000a;overflow:hidden}
 .pan .nt{font:800 30px Inter;color:#9fc3ff;padding:24px 28px 0}
@@ -65,8 +65,8 @@ def home(w, mine=True, a="", name="Kharcha"):
     for i in range(12):
         x, y = gap + (i % 4) * (s + gap), w * .52 + (i // 4) * (s + w * .15)
         if i != 5: out += f'<div class="ap" style="left:{x:.0f}px;top:{y:.0f}px;width:{s:.0f}px;height:{s:.0f}px"></div>'
-        elif mine: out += f'<div class="ico" style="position:absolute;inset:0" {a}><div class="me" style="left:{x:.0f}px;top:{y:.0f}px;width:{s:.0f}px;height:{s:.0f}px">{APPICON}</div><div class="nm" style="left:{x - gap:.0f}px;top:{y + s + 5:.0f}px;width:{s + 2 * gap:.0f}px;font-size:{w * .046:.0f}px">{name}</div></div>'
-    return f'<div class="hs"><div class="nm" style="left:0;right:0;top:{w * .16:.0f}px;font-size:{w * .17:.0f}px;font-weight:300">10:30</div>{out}</div>'
+        elif mine: out += f'<div class="ico" style="position:absolute;inset:0" {a}><div class="me" style="left:{x:.0f}px;top:{y:.0f}px;width:{s:.0f}px;height:{s:.0f}px">{APPICON}</div><div class="nm" style="left:{x - gap:.0f}px;top:{y + s + w * .035:.0f}px;width:{s + 2 * gap:.0f}px;font-size:{w * .046:.0f}px">{name}</div></div>'
+    return f'<div class="hs"><div class="nm" style="left:0;right:0;top:{w * .24:.0f}px;font-size:{w * .17:.0f}px;font-weight:300">10:30</div>{out}</div>'
 
 
 def prog(on=None, done=()):
@@ -79,10 +79,10 @@ SW = round((860 - 30) * 720 / 1467)
 S.append(f'''<section class="scene" data-scene="hook">{XCSS}{V2CSS}{HOOK_CSS}
 <div class="hk" data-live="phook"><div class="st3"><div class="w3">
 <div class="floor" style="transform:translate3d(0,470px,-300px) rotateX(90deg);left:-3200px;top:-1600px"></div>
-<div class="gdeck"></div><div class="glap">💻</div>
+<div class="gdeck"></div><div class="glap">💻<i style="position:absolute;left:50%;top:50%;width:560px;height:26px;margin:-13px 0 0 -280px;border-radius:13px;background:#ef4444;transform:rotate(-32deg)"></i></div>
 <div class="pan chat" style="left:-330px;top:-270px;width:660px;height:540px"><div class="nt">Free AI chat</div><div style="margin:24px 28px;background:#ffd43b;color:#13213a;border-radius:22px 22px 6px 22px;padding:20px 24px;font:700 31px/1.4 Inter">Make a small expense app for my phone.</div><div style="margin:0 28px;background:#0a1222;border-radius:18px;padding:18px 24px;font:600 25px/1.65 JB;color:#a5d6ff">&lt;!DOCTYPE html&gt;<br>&lt;html lang="en"&gt;<br>&lt;title&gt;Kharcha…</div></div>
 <div class="pan hub" style="left:-330px;top:-270px;width:660px;height:540px"><div class="nt" style="color:#e6edf3;display:flex;gap:14px;align-items:center">{icon("github", 44, "e6edf3")} GitHub</div><div style="margin:26px 28px 0;background:#0d1117;border-radius:18px;padding:22px 26px;font:600 28px/1.7 JB;color:#c9d1d9">📄 index.html<br>📄 sw.js<br>📄 icon.svg</div><div style="margin:24px 28px;font:800 32px Inter;color:#58c17c">✓ Your site is live</div></div>
-<div class="hero3" style="position:absolute;left:0;top:0;transform-style:preserve-3d">{phone(-(SW + 30) // 2, -430, 860, home(SW) + f'<div class="appz" style="position:absolute;inset:0;overflow:hidden;background:#0f1115">{shot("v2_3")}</div><div class="pill air" style="left:50%;top:30px;margin-left:-150px;width:300px;font-size:27px;padding:10px 0">✈ No internet</div><div class="tapr" style="position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:8px solid #ffd43b"></div>')}</div>
+<div class="hero3" style="position:absolute;left:0;top:0;transform-style:preserve-3d">{phone(-(SW + 30) // 2, -430, 860, home(SW) + f'<div class="appz" style="position:absolute;inset:0;overflow:hidden;background:#0f1115">{shot("v2_3")}</div><div class="pill air" style="left:50%;bottom:44px;margin-left:-150px;width:300px;font-size:27px;padding:10px 0">✈ No internet</div><div class="tapr" style="position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:8px solid #ffd43b"></div>')}</div>
 </div></div><div class="vig"></div><div class="hcap"><b>01</b><span></span></div>
 <div class="hchips"><div class="chip"><span class="ic">🤖</span>Free AI chat</div><div class="chip y"><span class="ic">{icon("github", 34, "13213a")}</span>Free GitHub</div><div class="chip"><span class="ic">🚫</span>No Play Store</div></div>
 </div></section>''')
@@ -96,7 +96,7 @@ S.append(f'''<section class="scene" data-scene="plan">{prog()}{ch("THE PLAN", "O
 ''' + "".join(card(110, 480 + i * 130, 590, 112, f'<div style="display:flex;gap:24px;align-items:center"><span style="font-size:50px">{e}</span><div><h3 style="font-size:32px">{t}</h3><p style="margin:0;font-size:24px">{p}</p></div></div>', g(0, w=w, fx="pop"), "padding:18px 28px") for i, (e, t, p, w) in enumerate(need))
          + f'<div class="lbl" style="left:120px;top:885px;font:600 25px JB" {g(0, w="डिस्क्रिप्शन")}>Full code: link in the description ↓</div>'
          + "".join(card(780, 246 + i * 124, 1070, 106, f'<div style="display:flex;align-items:center;gap:28px"><span class="num" style="margin:0">{i + 1}</span><h3 style="width:290px;font-size:36px">{t}</h3><p style="margin:0;font-size:28px">{p}</p></div>', g(1, w=w, fx="pop"), "padding:20px 30px") for i, (t, p, w) in enumerate(parts))
-         + card(780, 885, 1070, 135, '<p style="margin:0;font-size:30px;color:#eef3fb">We used <b style="color:#ffd43b">Claude</b>. Any AI chat can do this.</p><p style="margin-top:6px;font-size:25px">Your code will look a little different, and that is fine.</p>', g(2, w="क्लॉड", fx="pop"), P) + "</section>")
+         + card(780, 885, 1070, 135, f'<p style="margin:0;font-size:30px;color:#eef3fb">We used <b style="color:#ffd43b">Claude</b>. Any AI chat can do this.</p><p style="margin-top:6px;font-size:25px" {g(2, w="अलग")}>Your code will look a little different, and that is fine.</p>', g(2, w="क्लॉड", fx="pop"), P) + "</section>")
 
 # 4 ---- flow
 M = '<defs><marker id="pa1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd43b"/></marker></defs>'
@@ -126,22 +126,22 @@ S.append(f'''<section class="scene" data-scene="code">{prog(1)}{ch("PART 1", "Th
 {editor(60, 250, 1370, 150, "index.html: saving", [("localStorage.setItem(KEY, JSON.stringify(next));", typed(1, w="लोकल", n=48))])}
 {card(60, 420, 1370, 90, '<p style="margin:0;font-size:29px;color:#eef3fb">📱 kept in this phone’s browser, also after you close the app</p>', g(1, w="फ़ोन में", fx="pop"), "padding:26px 32px")}
 {editor(60, 540, 1370, 150, "index.html: money", [("const paise = Math.round(parseFloat(amount) * 100);", typed(2, n=52))])}
-{card(60, 710, 1370, 90, '<p style="margin:0;font:700 34px JB"><span style="color:#ffd43b">₹45.50</span> × 100 = <span class="okk">4550</span> <span style="font:600 27px Inter;color:#9fb3cf">&nbsp; paise, a whole number</span></p>', g(2, w="चार हज़ार", fx="pop"), "padding:22px 32px")}
+{card(60, 710, 1370, 90, f'<p style="margin:0;font:700 34px JB"><span style="color:#ffd43b">₹45.50</span> × 100 = <span class="okk" {g(2, w="चार हज़ार")}>4550</span> <span style="font:600 27px Inter;color:#9fb3cf" {g(2, w="पूरे नंबर")}>&nbsp; paise, a whole number</span></p>', g(2, w="पैंतालीस", fx="pop"), "padding:22px 32px")}
 {editor(60, 830, 1370, 150, "index.html: wrong amounts", [("if (!(paise > 0)) return;", typed(3, n=26))])}
 {phone(1505, 470, 560, shot("v1_3") + f'<div style="position:absolute;inset:0" {g(3, w="माइनस", dur=.01)}>{shot("v1_minus")}</div>', g(1, w="एंट्रीज़", fx="pop"))}
-{tag(1130, 905, "0 and −50: not saved ✓", g(3, w="सेव ही", fx="pop"), "g", 26)}
+{tag(1050, 905, "0 and −50: not saved ✓", g(3, w="सेव ही", fx="pop"), "g", 26)}
 <div class="lbl" style="left:60px;top:1000px;font-size:22px" {g(1)}>Lines shortened a little for the screen</div></section>''')
 
 # 7 ---- publish: four phone screens
 ghp = lambda t, body: f'<div class="gp"><div class="top">{icon("github", 28, "e6edf3")} {t}</div><div class="in">{body}</div></div>'
 sc1 = ghp("New repository", f'<label>Repository name</label><div class="f" {typed(0, w="खर्चा", n=16)}>kharcha</div><label>Visibility</label><div class="f" style="font-family:Inter" {g(0, w="पब्लिक")}>🌐 Public <span style="float:right;color:#58c17c">✓</span></div><div class="bt" {g(0, w="बनाइए", fx="pulse")}>Create repository</div>')
 sc2 = ghp("kharcha / new file", f'<label>File name</label><div class="f" {typed(1, w="इंडेक्स", n=20)}>index.html</div><div class="f cd" style="height:235px;font-size:19px" {g(1, w="पेस्ट")}>&lt;!DOCTYPE html&gt;\n&lt;html lang="en"&gt;\n&lt;head&gt;\n&lt;meta charset="utf-8"&gt;\n&lt;title&gt;Kharcha&lt;/title&gt;\n…</div><div class="bt" {g(1, w="कमिट", fx="pulse")}>Commit changes</div>')
-sc3 = ghp("Settings › Pages", f'<label>Source</label><div class="f" style="font:600 22px Inter" {g(2, w="डिप्लॉय")}>Deploy from a branch ▾</div><label>Branch</label><div style="display:flex;gap:12px"><div class="f" style="flex:1" {g(2, w="मेन")}>main ▾</div><div class="f" style="flex:1" {g(2, w="मेन", d=.5)}>/(root) ▾</div></div><div class="bt" style="background:#30363d" {g(2, w="सेव", fx="pulse")}>Save</div>')
+sc3 = ghp("Settings › Pages", f'<label>Source</label><div class="f" style="font:600 22px Inter" {g(2, w="डिप्लॉय")}>Deploy from a branch ▾</div><label>Branch</label><div style="display:flex;gap:12px"><div class="f" style="flex:1" {g(2, w="मेन")}>main ▾</div><div class="f" style="flex:1;font-size:21px;white-space:nowrap" {g(2, w="मेन", d=.5)}>/(root) ▾</div></div><div class="bt" style="background:#30363d" {g(2, w="सेव", fx="pulse")}>Save</div>')
 sc4 = f'<div style="position:absolute;left:0;right:0;top:0;height:58px;background:#dfe6f1;color:#13213a;font:700 17px/58px JB;text-align:center">you.github.io/kharcha/</div><div style="position:absolute;left:0;right:0;top:58px;bottom:0;overflow:hidden" {g(3, w="तैयार")}>{shot("v1_empty")}</div>'
 S.append(f'''<section class="scene" data-scene="publish">{prog(2, (1,))}{ch("PART 2", "Put the app online")}
 ''' + "".join(phone(70 + i * 460, 300, 700, s, g(k, w=w, fx="pop")) + f'<div class="lbl" style="left:{70 + i * 460}px;top:236px;width:360px;text-align:center;font:800 29px Inter;color:#ffd43b" {g(k, w=w)}>{t}</div>' for i, (s, t, k, w) in enumerate(((sc1, "1 Repository", 0, "रिपॉज़िटरी"), (sc2, "2 Paste the code", 1, None), (sc3, "3 Switch on Pages", 2, "पेजेस"), (sc4, "4 Open your link", 3, None))))
          + f'''{tag(530, 1022, "exactly this name: index.html", g(1, w="बिल्कुल", until=4, fx="pop"), "", 25)}{tag(1440, 1022, "wait a few minutes ⏳", g(3, until=4, fx="pop"), "", 25)}
-<div class="card" style="left:300px;top:1012px;width:1320px;height:58px;padding:12px 24px;text-align:center" {g(4, fx="pop")}><p style="margin:0;font-size:26px;color:#eef3fb">A button is missing? Browser menu ⋮ → <b style="color:#ffd43b">Desktop site</b></p></div></section>''')
+<div class="card" style="left:300px;top:1012px;width:1320px;height:58px;padding:12px 24px;text-align:center" {g(4, fx="pop")}><p style="margin:0;font-size:26px;color:#eef3fb">A button is missing? <span {g(4, w="ब्राउज़र")}>Browser menu ⋮ → <b style="color:#ffd43b">Desktop site</b></span></p></div></section>''')
 
 # 8 ---- mistake
 bad = [("✈️", "No internet", "the app does not open", 1, "खुला ही"), ("🖼️", "No icon", "of its own on the home screen", 2, "आइकन"), ("🧹", "Browser data cleared", "all entries are gone", 2, "साफ़")]
@@ -160,7 +160,7 @@ S.append(f'''<section class="scene" data-scene="fix">{prog(4, (1, 2, 3))}{ch("PA
 <div class="gh" style="left:1030px;top:250px;width:820px;height:385px" {g(1, fx="pop")}><div class="hd">{icon("github", 34, "e6edf3")} you / <b>kharcha</b></div>{"".join(f'<div class="row" style="font-size:25px;padding:19px 24px" {g(1, w=w)}><span>📄 {a}</span><span style="font-size:22px">{b}</span></div>' for a, b, w in fl)}</div>
 {editor(60, 670, 1290, 270, "icon.svg (shortened)", [("<svg viewBox=\"0 0 512 512\">", typed(2, w="टेक्स्ट", n=28)), ("  <rect width=\"512\" height=\"512\" fill=\"#0f1115\"/>", typed(2, w="गहरे", n=50)), ("  <text x=\"256\" y=\"366\" fill=\"#7ee0a1\">₹</text>", typed(2, w="हरा", n=48)), ("</svg>", typed(2, w="हरा", d=1, n=8))])}
 <div style="position:absolute;left:1470px;top:670px;width:270px;height:270px;border-radius:62px;overflow:hidden;box-shadow:0 0 0 4px #ffffff33,0 30px 60px #0008;background:#0f1115" {g(2, w="गहरे", fx="pop")}><div style="position:absolute;inset:0" {g(2, w="हरा")}>{APPICON}</div></div>
-{card(60, 965, 1790, 75, '<p style="margin:0;font-size:28px;color:#eef3fb">index.html: open it → ✏️ → replace all the code. &nbsp; Other three: <b style="color:#ffd43b">Add file</b>, with exactly these names</p>', g(3, fx="pop"), "padding:19px 32px")}</section>''')
+{card(60, 965, 880, 80, '<p style="margin:0;font-size:28px;color:#eef3fb"><b style="color:#ffd43b">index.html</b>: open → ✏️ → replace all the code</p>', g(3, w="पेंसिल", fx="pop"), "padding:21px 30px")}{card(970, 965, 880, 80, '<p style="margin:0;font-size:28px;color:#eef3fb">other three: <b style="color:#ffd43b">Add file</b>, with exactly these names</p>', g(3, w="बाक़ी तीन", fx="pop"), "padding:21px 30px")}</section>''')
 
 # 10 ---- install
 menu = lambda rows: '<div style="position:absolute;right:14px;top:70px;width:300px;background:#f4f7fb;color:#13213a;border-radius:18px;padding:12px 0;font:600 23px Inter;box-shadow:0 20px 50px #000a">' + "".join(f'<div style="padding:13px 20px;{"background:#ffe58a;font-weight:800" if on else "color:#5b6a80"}" {a}>{t}</div>' for t, on, a in rows) + "</div>"
@@ -168,18 +168,20 @@ S.append(f'''<section class="scene" data-scene="install">{prog(4, (1, 2, 3))}{ch
 {phone(90, 240, 790, shot("v2_3") + f'<div {g(0, w="क्रोम", fx="pop")}>' + menu((("New tab", 0, ""), ("Bookmarks", 0, ""), ("Add to Home screen", 1, g(0, w="ऐड टू")), ("Desktop site", 0, ""))) + '</div>' + f'<div style="position:absolute;left:24px;right:24px;bottom:60px;background:#f4f7fb;color:#13213a;border-radius:20px;padding:24px;font:700 25px Inter" {g(0, w="इंस्टॉल", fx="pop")}>Kharcha<div style="margin-top:16px;background:#1a73e8;color:#fff;border-radius:999px;text-align:center;padding:12px">Install</div></div>', g(0, fx="pop"))}
 {card(520, 250, 620, 210, '<h3 style="font-size:32px">🤖 Android, Chrome</h3><p style="font-size:27px;color:#eef3fb;margin-top:10px">⋮ → Add to Home screen → Install</p><p style="font-size:23px;margin-top:8px">or: Install app / Install and create shortcut</p>', g(0, w="एंड्रॉयड", fx="pop"), "padding:26px 30px")}
 {card(520, 480, 620, 170, '<h3 style="font-size:32px">🍎 iPhone, Safari</h3><p style="font-size:27px;color:#eef3fb;margin-top:10px">Share → Add to Home Screen</p><p style="font-size:23px;margin-top:6px">keep “Open as Web App” on</p>', g(0, w="आईफ़ोन", fx="pop"), "padding:28px 30px")}
-{card(520, 670, 620, 170, '<h3 style="font-size:32px">💾 Backup</h3><p style="font-size:26px;color:#eef3fb;margin-top:10px">one file: keep it outside the phone too</p>', g(2, fx="pop"), "padding:28px 30px")}
+{card(520, 670, 620, 360, '<h3 style="font-size:34px">👆 Always open the icon</h3>' + f'<p style="font-size:27px;margin-top:18px;color:#eef3fb" {g(1, w="सफ़ारी की")}>iPhone: entries from Safari do not come along</p><p style="font-size:27px;margin-top:18px;color:#ffd43b" {g(1, w="एक एंट्री")}>Test: add an entry, internet off, open the icon</p>', g(1, until=2, fx="pop"), "padding:34px 30px")}
+{card(520, 670, 620, 170, '<h3 style="font-size:32px">💾 Backup</h3>' + f'<p style="font-size:26px;color:#eef3fb;margin-top:10px" {g(2, w="फ़ोन के बाहर")}>one file: keep it outside the phone too</p>', g(2, fx="pop"), "padding:28px 30px")}
 {card(520, 860, 620, 170, '<h3 style="font-size:32px">↩ Restore</h3><p style="font-size:26px;color:#eef3fb;margin-top:10px">brings everything back</p>', g(2, w="रीस्टोर", fx="pop"), "padding:28px 30px")}
 {phone(1310, 240, 790, home(374, a=g(0, w="शॉर्टकट", fx="pop")) + f'<div class="pill" style="left:67px;top:22px;width:240px;font-size:23px;padding:8px 0" {g(1, w="फ़्लाइट", until=2, fx="pop")}>✈ Flight mode</div><div style="position:absolute;inset:0" {g(1, w="ऐप खुलेगा", fx="pop")}>{shot("v2_3")}</div><div style="position:absolute;left:3%;width:46%;top:81.5%;height:7%;border:6px solid #ffd43b;border-radius:16px" {g(2)}></div>', g(0, w="ऐड टू", fx="pop"))}
-{tag(1420, 1035, "opens without internet ✓", g(1, w="वहीं मिलेगी", fx="pop"), "g", 25)}</section>''')
+{tag(1350, 1035, "opens without internet ✓", g(1, w="वहीं मिलेगी", fx="pop"), "g", 25)}</section>''')
 
 # 11 ---- old copy
+pth2 = lambda *a: pth(*a).replace("pa1", "pa2")
 S.append(f'''<section class="scene" data-scene="oldcopy">{prog(4, (1, 2, 3))}{ch("DON’T WORRY", "New code, but the old app opens?")}
-{phone(110, 235, 790, shot("v1_3") + f'<div class="pill" style="left:67px;top:16px;width:240px;font-size:23px;padding:8px 0;background:#ff8f8f">old app</div>', g(0, w="पुराना", fx="pop"))}
+{phone(110, 235, 790, shot("v2_3") + f'<div class="pill" style="left:47px;bottom:34px;width:280px;font-size:23px;padding:8px 0;background:#ff8f8f">without your change</div>', g(0, w="पुराना", fx="pop"))}
 {bx(640, 290, 300, 210, "📦", "Saved copy", "in the phone", g(1, w="कॉपी", fx="pop"))}{bx(640, 700, 300, 210, "🐙", "New copy", "from GitHub", g(1, w="नई", fx="pop"), "y")}
-<svg class="arr">{M}{pth("M632 395H505", 130, g(1, w="खोलता", fx="draw"))}{pth("M790 692V512", 185, g(1, w="पीछे से", fx="draw"))}{pth("M948 395C1130 395 1150 560 1290 600", 430, g(2, w="एक बार और", fx="draw"))}</svg>
+<svg class="arr">{M.replace("pa1", "pa2")}{pth2("M632 395H505", 130, g(1, w="खोलता", fx="draw"))}{pth2("M790 692V512", 185, g(1, w="पीछे से", fx="draw"))}{pth2("M948 395C1130 395 1150 560 1290 600", 430, g(2, w="एक बार और", fx="draw"))}</svg>
 {tag(505, 325, "opens first", g(1, w="खोलता", fx="pop"), "", 25)}{tag(815, 585, "replaced quietly", g(1, w="पीछे से", fx="pop"), "", 25)}
-{phone(1330, 235, 790, shot("v2_3") + f'<div class="pill" style="left:67px;top:16px;width:240px;font-size:23px;padding:8px 0;background:#58c17c">new app ✓</div>', g(2, w="नया ऐप", fx="pop"))}
+{phone(1330, 235, 790, shot("v2_3") + f'<div class="pill" style="left:47px;bottom:34px;width:280px;font-size:23px;padding:8px 0;background:#58c17c">with your change ✓</div>', g(2, w="नया ऐप", fx="pop"))}
 {card(985, 760, 310, 200, '<p style="margin:0;font-size:29px;color:#eef3fb;line-height:1.4">Wait, open, close,<br><b style="color:#ffd43b">open once more.</b></p>', g(2, w="बंद करके", fx="pop"), "padding:44px 26px")}</section>''')
 
 # 12 ---- cinematic: straight ahead, through one phone screen after the other
@@ -220,7 +222,7 @@ S.append(f'''<section class="scene" data-scene="pytests">{prog(5, (1, 2, 3, 4))}
 <div class="lbl" style="left:1130px;top:845px;width:290px;text-align:center;font-size:23px" {g(0, w="फ़ोन जितनी")}>Android size</div><div class="lbl" style="left:1500px;top:815px;width:270px;text-align:center;font-size:23px" {g(0, w="फ़ोन जितनी", d=.4)}>iPhone size</div>
 {card(60, 840, 500, 180, '<b style="font:900 92px/1 Inter Display,Inter;color:#58c17c">20 / 20</b><p style="margin-top:8px;font-size:25px">10 checks on 2 screen sizes</p>', g(2, w="बीस की बीस", fx="pop"), "padding:24px 30px")}
 <div class="gh" style="left:590px;top:840px;width:480px;height:180px" {g(2, w="गिटहब", fx="pop")}><div class="hd">{icon("githubactions", 30)} Actions</div><div class="row" style="font-family:Inter;font-size:25px" {g(2, w="कमिट")}><span><span style="color:#3fb950">✓</span> Test the app</span></div><div style="padding:12px 24px;font:500 21px Inter;color:#7d8590" {g(2, w="कमिट")}>after every commit</div></div>
-{tag(1130, 960, "phone-size screens in Chrome, not a real phone", g(2, w="साइज़", fx="pop"), "", 25)}</section>''')
+{tag(1130, 960, "phone-size screens in Chrome, not a real phone", g(0, w="असली फ़ोन", fx="pop"), "", 25)}</section>''')
 
 # 14 ---- limits
 row = lambda i, e, t, b1, w1, b2, w2: f'<div class="card" style="left:110px;top:{255 + i * 262}px;width:1700px;height:236px;display:flex;gap:40px;align-items:center" {g(i, fx="pop")}><div style="font-size:92px">{e}</div><div style="flex:1"><h3 style="font-size:42px">{t}</h3><p style="font-size:31px;margin-top:12px" {g(i, w=w1)}>{b1}</p><p style="font-size:31px;margin-top:8px;color:#ffd43b" {g(i, w=w2)}>{b2}</p></div></div>'
@@ -250,18 +252,18 @@ const V=(d,yaw,pitch,roll,x,y,z)=>({x:x||0,y:y||0,z:z||0,d,yaw,pitch,roll:roll||
 window.LIVE.phook=function(el,t,s){
  const st=s.steps,L=s.lens,f=st[0]+L[0]*.30,q=(x)=>el.querySelector(x),b=st[2]-.3;
  // low beside the laptop outline, it folds back and falls through the floor, the phone stands up; then around the phone and away
- place(q('.w3'),cam([[0,V(330,34,-9,-5,0,60)],[f,V(230,20,-7,-2,0,50)],[f+1.5,V(40,-10,-3,0)],[st[1],V(-60,-16,-3,1)],[st[1]+L[1]*.34,V(-190,-6,-2,0,0,-40)],[st[1]+L[1]*.62,V(-240,9,-2,0,0,-60)],[b,V(-150,17,-3,0)],[b+1.4,V(640,0,-6,0,0,60)],[s.dur+1,V(760,-4,-5,0,0,70)]],t),t);
+ place(q('.w3'),cam([[0,V(330,34,-9,-5,0,60)],[f,V(230,20,-7,-2,0,50)],[f+1.5,V(40,-10,-3,0)],[st[1],V(-60,-16,-3,1)],[st[1]+L[1]*.34,V(-190,-6,-2,0,0,-40)],[st[1]+L[1]*.62,V(-240,9,-2,0,0,-60)],[b,V(-150,17,-3,0)],[b+1.4,V(300,0,-5,0,0,40)],[s.dur+1,V(390,-4,-4,0,0,50)]],t),t);
  const g=sm(f,f+1.1,t),lp=q('.glap'),dk=q('.gdeck');
  lp.style.transform=`translate3d(0,${900*g*g}px,${-700*g}px) rotateX(${-70*io(g)}deg) rotateZ(${9*g}deg)`;lp.style.opacity=.95*(1-sm(.55,1,g));
  dk.style.transform=`translate3d(0,${500*g*g}px,0) rotateX(${78+18*g}deg)`;dk.style.opacity=.95*(1-sm(.35,.9,g));
- const u=back(sm(f+.35,f+1.45,t));q('.hero3').style.transform=`translate3d(0,${(1-u)*560}px,${(1-u)*60}px) rotateX(${(1-u)*82}deg)`;q('.hero3').style.opacity=sm(f+.3,f+.6,t);
+ const u=back(sm(f+.75,f+1.75,t));q('.hero3').style.transform=`translate3d(0,${(1-u)*560}px,${(1-u)*60}px) rotateX(${(1-u)*82}deg)`;q('.hero3').style.opacity=sm(f+.7,f+.95,t);
  const W=el.querySelector('.hero3 .sc').clientWidth,H=el.querySelector('.hero3 .sc').clientHeight,ix=W*(.048+.238+.095),iy=W*(.52+.34+.095);
  const a=st[1]+L[1]*.22,bb=st[1]+L[1]*.66,sh=t<a?1:t<bb?1-io(sm(a,a+.5,t)):io(sm(bb,bb+.5,t)),z=q('.appz'),k=.19+.81*sh;
  z.style.transformOrigin='0 0';z.style.transform=`translate(${(ix-W*.095)*(1-sh)}px,${(iy-W*.095)*(1-sh)}px) scale(${k},${(W*.19/H)*(1-sh)+sh})`;z.style.opacity=sm(.02,.2,sh);z.style.borderRadius=(1-sh)*90+'px';
  const ic=q('.ico .me'),pu=Math.max(0,Math.sin(Math.PI*sm(a+.6,a+1.3,t)));ic.style.transform=`scale(${1+.18*pu})`;ic.style.boxShadow=`0 0 0 ${7*pu}px #ffd43b,0 8px 22px #0008`;
  const p=q('.air'),pp=back(sm(st[1]+L[1]*.5,st[1]+L[1]*.5+.4,t));p.style.opacity=sm(st[1]+L[1]*.5,st[1]+L[1]*.5+.15,t)*(1-sm(b,b+.4,t));p.style.transform=`scale(${.6+.4*pp})`;
  const r=q('.tapr'),ru=sm(bb-.3,bb+.2,t);r.style.left=ix+'px';r.style.top=iy+'px';r.style.opacity=ru>0&&ru<1?1-ru:0;r.style.transform=`scale(${.4+1.2*ru})`;
- [['.chat',-880,18,.04],['.hub',880,-18,.33]].forEach(([c,x,ry,w])=>{const e=q(c),m=back(sm(st[2]+L[2]*w,st[2]+L[2]*w+.9,t));e.style.opacity=sm(st[2]+L[2]*w,st[2]+L[2]*w+.3,t);e.style.transform=`translate3d(${x*m}px,${(1-m)*120}px,${-120}px) rotateY(${ry*m}deg) scale(${.5+.5*m})`;});
+ [['.chat',-760,16,.04],['.hub',760,-16,.3]].forEach(([c,x,ry,w])=>{const e=q(c),m=back(sm(st[2]+L[2]*w,st[2]+L[2]*w+.9,t));e.style.opacity=sm(st[2]+L[2]*w,st[2]+L[2]*w+.3,t);e.style.transform=`translate3d(${x*m}px,${(1-m)*120}px,${-120}px) rotateY(${ry*m}deg) scale(${.5+.5*m})`;});
  q('.st3').style.filter=`blur(${(3*Math.max(0,1-Math.abs(t-b-.6)/.5)).toFixed(2)}px)`;
  cap(q('.hcap'),['No laptop','An app with its own icon','No internet, and it still opens','AI writes it, GitHub puts it online'],[.3,st[1],st[1]+L[1]*.5,b+.4],t,1-sm(st[2]+L[2]*.48,st[2]+L[2]*.53,t));
  el.querySelectorAll('.hchips .chip').forEach((c,i)=>{const at=st[2]+L[2]*[.56,.62,.7][i],q=back(sm(at,at+.4,t));c.style.opacity=sm(at,at+.2,t);c.style.transform=`translateY(${(1-q)*40}px)`;});
