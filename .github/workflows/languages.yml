@@ -1,0 +1,30 @@
+name: "Languages: measure search by country"
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 9 * * *"      # 14:47 in India, after YouTube's daily units start again. Does nothing when all numbers are fresh.
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: languages
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+        run: |      # posting starts on 2 Feb 2027 and needs most of the daily units from then on
+          n=65; [ "$(date +%F)" \< 2027-01-31 ] || n=12
+          python3 tools/seo/languages.py measure $n
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add plan/language_demand.json; git diff --cached --quiet && { echo "Nothing new."; exit 0; }
+          git commit -qm "Languages: search numbers"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          gh workflow run admin.yml

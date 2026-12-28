@@ -13,7 +13,7 @@ FOLDER = os.environ.get("DRIVE_FOLDER") or "Python for AI videos"
 API = "https://www.googleapis.com/drive/v3/files"
 UPLOAD = "https://www.googleapis.com/upload/drive/v3/files"
 KEYS = ("DRIVE_CLIENT_ID", "DRIVE_CLIENT_SECRET", "DRIVE_REFRESH_TOKEN")
-MIME = {".mp4": "video/mp4", ".jpg": "image/jpeg", ".zip": "application/zip"}
+MIME = {".mp4": "video/mp4", ".mp3": "audio/mpeg", ".jpg": "image/jpeg", ".zip": "application/zip"}
 
 
 class DriveError(Exception):

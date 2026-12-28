@@ -3,9 +3,9 @@ run-name: "Admin: ${{ inputs.kind }} ${{ inputs.value }}"
 on:
   workflow_dispatch:
     inputs:
-      kind: {description: "What to save", type: choice, options: [promote, indexing], required: true}
-      key: {description: "Recipient/email, or page address", required: true}
-      value: {description: "sent, replied, stop, requested or undo", required: true}
+      kind: {description: "What to save", type: choice, options: [promote, indexing, language], required: true}
+      key: {description: "Recipient/email, page address, or video/language/what", required: true}
+      value: {description: "sent, replied, stop, requested, add, skip, done or undo", required: true}
 permissions:
   contents: write
   actions: write
@@ -32,7 +32,7 @@ jobs:
           for try in 1 2 3 4 5 6 7 8; do      # another click may save first: start again from the newest files
             git fetch -q origin main && git reset -q --hard origin/main
             python3 tools/admin/save.py
-            git add promote seo
+            git add promote seo posting/language_status.json
             git diff --cached --quiet && { echo "Already saved."; exit 0; }
             git commit -q -m "Admin: $KIND $VALUE"
             if git push -q origin HEAD:main; then saved=1; break; fi

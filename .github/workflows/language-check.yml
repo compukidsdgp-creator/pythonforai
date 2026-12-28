@@ -1,7 +1,8 @@
-name: "Voice: check the English track"
+name: "Voice: check an English or Bengali track"
 on:
   workflow_dispatch:
     inputs:
+      language: {description: "Language", type: choice, options: [en, bn], default: en}
       videos: {description: "Video ids, separated by spaces", required: true}
 permissions:
   contents: read
@@ -11,8 +12,9 @@ jobs:
     timeout-minutes: 60
     env:
       VIDEOS: ${{ inputs.videos }}
+      LANGUAGE: ${{ inputs.language }}
     steps:
       - uses: actions/checkout@v4
       - run: which ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
       - run: pip install --quiet faster-whisper
-      - run: '[[ "$VIDEOS" =~ ^[a-z0-9_\ ]+$ ]] && python3 tools/english_check.py $VIDEOS'
+      - run: '[[ "$VIDEOS" =~ ^[a-z0-9_\ ]+$ ]] && python3 tools/language_check.py "$LANGUAGE" $VIDEOS'

@@ -143,28 +143,22 @@ If something does not pass, leave it unfinished, say so plainly to the owner, an
 ## Rotating cards (owner, 28 Dec 2026: "I absolutely liked these")
 The tutorials page and the Learn with ease page use one shared drum: `blog/drum.css` and `blog/drum.js`. Front card lit, list on the left follows, turns by itself until touched, pause button, still for reduced motion. Locked in `learn/locked.json`: change only after the owner approves.
 
-## English audio track (owner, 28 Dec 2026: "I prefer the male voice")
+## Languages: chosen by region (owner, 28 Dec 2026: "not all 3 languages in all videos")
 
-- For videos with `"english": true` in `posting/plan.json`. One video, two audio tracks: never a second upload of the same video.
-- After the Hindi video is finished: write `studio/english/<id>.json` in natural American English (rewrite, do not translate; dollars or no currency, no Indian-only references), one line for each Hindi line. `python3 tools/english_voice.py <id>` records and times it.
-- Voice: Kokoro `am_michael`, a computer voice. Say so when asked. Write names the way they are said ("dot P Y").
-- Run `english-check.yml` with `inputs[videos]`; every difference must be spelling only. Look at stills beside the words.
-- On screen in these videos: "Free" in place of a rupee sign.
-- The track is added by hand in YouTube Studio, Languages. Nothing is uploaded without the owner's approval.
-- About two months after launch, compare watch time from the USA and Canada, then decide about a separate English channel.
+Hindi is on every video. English is added only where the USA and Canada search the topic a lot, Bengali only where Bangladesh does. The owner adds our own voices by hand in YouTube Studio; YouTube's automatic dubbing is not used.
 
-## Bengali audio track (owner, 28 Dec 2026: "for bengali the male voice is good. my target would be bangladesh mostly")
+- **Who decides:** `tools/seo/languages.py`, from fixed rules and measured numbers. English: interest in the USA at least 1.1 times India's and 20,000 views on a typical video, or about the same interest and 50,000 views. Bengali: 20,000 views on the Bangla search, or 10,000 and more interest than India. After launch, 15% real viewers from the region (300 views or more) also decide. The owner's own choice in the admin always wins.
+- **Numbers:** measured by `languages.yml` every day, only what is missing or older than 90 days. Never guess one.
+- **Every new video in `posting/plan.json` also needs a line in `plan/languages.json`** (topic, and `no` with a reason when a language makes no sense: India-only topic, Hindi speech in the picture).
+- **Tracker:** admin, Languages. Steps: script, voice, file ready, added by the owner. Only the owner presses "I added it".
+- **To make now:** `python3 tools/seo/languages.py`. Make the voices of a video after its Hindi version is finished and before its date. If time is short, the voice waits and the Hindi video goes out.
+- When a video will get English or Bengali, build it with English on the screen, and no rupee sign where it can be avoided. That is decided before the scenes are made.
 
-- Voice: Indic Parler "Arjun" (male). One video, more audio tracks: never a second upload. Languages for now: Hindi, English, Bengali.
-- Script `studio/bengali/<id>.json`: rewrite for Bangladesh, do not translate. Standard Bangladeshi words (পানি, লিংক), আপনি, tech words as people say them. Examples with টাকা, bKash, SSC and HSC; no GST, UPI or CBSE. No income promises.
-- Titles lead with AI and the useful result; Bengali script plus "Bangla" and "AI". Bangladesh searches freelancing, n8n and AI much more than Python lessons (measured 28 Dec 2026).
-- Videos with English on the screen, and no rupee sign where it can be avoided.
-- Same checks as the English track: every line compared, stills beside the words, owner's approval, added by hand in YouTube Studio.
+**English:** `studio/english/<id>.json`, natural American English (rewrite, do not translate; dollars or no currency, no Indian-only references), one line for each Hindi line. `python3 tools/language_voice.py <id> en` records and times it. Voice: Kokoro `am_michael`, a computer voice. Say so when asked. Write names the way they are said ("dot P Y").
+
+**Bengali:** `studio/bengali/<id>.json`, for Bangladesh: standard Bangladeshi words (পানি, লিংক), আপনি, tech words as people say them. Examples with টাকা, bKash, SSC and HSC; no GST, UPI or CBSE. No income promises. Voice: Indic Parler "Arjun" (male): `voice.yml` with `inputs[language]=bn`, then `voice-fetch.yml`, then `python3 tools/language_voice.py <id> bn`. Titles (`seo.bn`) lead with AI and the useful result, in Bengali script plus "Bangla" and "AI".
+
+**Both:** run `language-check.yml` (`inputs[language]`, `inputs[videos]`); every difference must be spelling only. Look at stills beside the words. Then commit, and run `language-track.yml` (`inputs[video]`, `inputs[language]`): it puts the file in the private Drive folder and the admin shows "Get the voice file". One video, more audio tracks: never a second upload.
+
+- Titles, descriptions and subtitles in these languages go up by themselves (`seo.hi`, `seo.bn`, complete scripts). The voice cannot: YouTube has no API for it (checked 28 Dec 2026). Never use a robot in YouTube Studio.
 - Early May 2027: compare watch time by audio language. 15% or more: grow. 5 to 15%: improve. Under 5%: stop new tracks. No fourth language before that.
-
-## Other languages without manual work (researched 28 Dec 2026)
-
-- YouTube has no API for adding an own audio track (checked: Data API reference and revision history). Robots that click in YouTube Studio are against YouTube's terms and need the owner's login: never use one.
-- Automatic and official: titles and descriptions (`seo.hi`, `seo.bn` in the spec) and our own subtitles (`studio/english`, `studio/bengali`; only used when the script is complete). `tools/posting` sends them with the video.
-- YouTube's own automatic dubbing makes Hindi to English and Hindi to Bengali. It cannot be edited. Whether it is used for the voice is the owner's decision.
-

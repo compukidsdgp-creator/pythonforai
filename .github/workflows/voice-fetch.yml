@@ -27,10 +27,10 @@ jobs:
       - name: Compress and save
         run: |
           sudo apt-get install -y -qq ffmpeg >/dev/null
-          for f in $(find art -name "*.wav"); do d=studio/voice/$(basename $(dirname $f)); mkdir -p $d; ffmpeg -loglevel error -y -i $f -c:a libopus -b:a 64k $d/$(basename ${f%.wav}).opus; done
+          for f in $(find art -name "*.wav"); do v=$(basename $(dirname $f)); case $v in bengali-*) d=studio/bengali/${v#bengali-};; *) d=studio/voice/$v;; esac; mkdir -p $d; ffmpeg -loglevel error -y -i $f -c:a libopus -b:a 64k $d/$(basename ${f%.wav}).opus; done
           find studio/voice -name "*.opus" | wc -l
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add studio/voice
-          git commit -q -m "voice: Rohit clips [skip ci]"
+          mkdir -p studio/bengali && git add studio/voice studio/bengali
+          git commit -q -m "voice: new clips [skip ci]"
           for i in 1 2 3 4; do git pull -q --no-rebase origin main && git push -q && break; sleep 5; done

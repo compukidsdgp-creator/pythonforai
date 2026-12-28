@@ -10,7 +10,7 @@ on:
     - cron: "41 1,7,13,19 * * *"
   push:
     branches: [main]
-    paths: ["admin/**", "posting/**", "promote/**", "seo/**", "learn/**", "blog/posts/**", "website/sitemap.xml", "tools/admin/**", "tools/drive/**", "tools/seo/**", "tools/comments/**", ".github/workflows/admin.yml"]
+    paths: ["admin/**", "posting/**", "promote/**", "seo/**", "learn/**", "blog/posts/**", "website/sitemap.xml", "tools/admin/**", "tools/drive/**", "tools/seo/**", "plan/language*", "tools/comments/**", ".github/workflows/admin.yml"]
 permissions:
   contents: write
   actions: read

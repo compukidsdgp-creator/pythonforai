@@ -10,6 +10,7 @@ on:
       spec:
         description: "spec id"
         default: "coord12"
+      language: {description: "hi: Rohit. bn: Arjun, from studio/bengali", type: choice, options: [hi, bn], default: hi}
 permissions:
   contents: read
 jobs:
@@ -37,7 +38,7 @@ jobs:
       - name: Voice
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: python3 tools/longvid_voice.py ${{ inputs.spec }} ${{ matrix.shard }} 4
+        run: python3 tools/longvid_voice.py ${{ inputs.spec }} ${{ matrix.shard }} 4 ${{ inputs.language }}
       - uses: actions/upload-artifact@v4
         if: hashFiles('out/**') != ''
         with:

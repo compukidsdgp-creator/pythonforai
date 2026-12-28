@@ -86,6 +86,12 @@ td.c{white-space:nowrap}
 .pl summary{cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 160px;gap:6px 20px;align-items:center;padding:12px 16px;list-style:none}.pl summary::-webkit-details-marker{display:none}
 .pl summary small{display:block;color:var(--soft)}.plnum{color:var(--soft);font-size:13px}.plbar{display:flex;height:10px;border-radius:5px;background:#24395f;overflow:hidden}.plbar i{background:var(--mark)}
 @media(max-width:700px){.pl summary{grid-template-columns:1fr}}
+.lang{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:4px 28px;padding:16px;border-top:1px solid var(--line)}.lang:first-child{border-top:0}
+.lang>div{min-width:0}.lang small{display:block;color:var(--soft)}.lang .none{color:var(--soft)}.lang .top{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-bottom:2px}
+.lang .act{margin-top:8px}.lhead{font-weight:600;font-size:13px;color:var(--soft);padding-top:10px;padding-bottom:10px}
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:8px 0 2px}.path i{height:6px;border-radius:3px;background:#24395f}.path i.on{background:var(--green)}
+.geo{display:grid;grid-template-columns:84px 1fr 28px;gap:3px 8px;align-items:center;font-size:13px;min-width:210px}.geo span:nth-child(3n){text-align:right;font-variant-numeric:tabular-nums}.geo b{height:8px;border-radius:4px;background:var(--mark);display:block;min-width:2px}.geo b.in{background:#5b77a6}
+@media(max-width:760px){.lang{grid-template-columns:1fr;gap:16px}.lhead{display:none}.lang>div[data-l]::before{content:attr(data-l);display:block;font-weight:600;font-size:13px;color:var(--soft)}}
 .empty{color:var(--soft);padding:14px 16px;margin:0}
 @media(max-width:600px){.when{margin-left:0;width:100%}h1{font-size:21px}.list li{flex-wrap:wrap}}
 </style>
@@ -114,8 +120,8 @@ const link=(u,t)=>/^https:\/\//.test(u||'')?`<a href="${esc(u)}" target="_blank"
 const num=v=>v==null?'–':Number(v).toLocaleString('en-IN');
 const day=s=>s?new Date(s.slice(0,10)+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'';
 const NAMES={youtube:'YouTube',instagram:'Instagram',facebook:'Facebook',pinterest:'Pinterest',blog:'Blog'};
-const TABS={overview:'Overview',tracker:'Posting tracker',lessons:'Lessons',analytics:'Analytics',seo:'SEO',comments:'Comments',promote:'Promote',indexing:'Google indexing',ads:'Ads',health:'Repo health',topics:'Topic pool'};
-let D,tab='overview',F={q:'',stage:'',pl:''},SUB='schedule',OPEN=new Set();
+const TABS={overview:'Overview',tracker:'Posting tracker',languages:'Languages',lessons:'Lessons',analytics:'Analytics',seo:'SEO',comments:'Comments',promote:'Promote',indexing:'Google indexing',ads:'Ads',health:'Repo health',topics:'Topic pool'};
+let D,tab='overview',F={q:'',stage:'',pl:''},SUB='schedule',LSUB='tracks',OPEN=new Set();
 
 async function unlock(pw){
   const r=await fetch('vault.json',{cache:'no-store'}); if(!r.ok) throw Error('nodata');
@@ -380,7 +386,52 @@ function comments(){
   if(spam.length) h+=`<details><summary>May be spam (${spam.length})</summary><div style="margin-top:12px">${spam.map(card).join('')}</div></details>`;
   return h;
 }
-const VIEW={overview,tracker,lessons,analytics,seo,comments,promote,indexing,ads,health,topics};
+// ── Languages: an own English voice where the USA and Canada search the topic, an own Bengali voice where Bangladesh does ──
+const LN={en:'English',bn:'Bengali'},LW={en:'USA and Canada',bn:'Bangladesh'},LSUBS={tracks:'Voices to add',search:'Where people search',results:'Results by country'};
+const LC={'Ready for you':'you','Added':'green','Voice recorded':'amber','Script ready':'amber','Ready, waits for upload':'green'},LSTEP=['Script','Voice','File ready','Added by you'];
+function langState(v,g){                                    // the saved state plus clicks made on this screen
+  const x=D.languages.videos[v.id][g],S=merged('language',{}),raw=k=>{const c=kept['language|'+v.id+'/'+g+'/'+k];return c&&c.at>=D.built?c.s:null},p=raw('pick'),d=raw('done'),o={...x,steps:[...x.steps]};
+  if(p){o.own=p==='undo'?'':p;o.want=p==='add'||p==='undo'&&(x.result==='yes'||x.steps[1]);o.stage=o.want?(x.want?x.stage:'To make'):x.result==='soon'&&p!=='skip'?'Being measured':'Not needed'}
+  if(d){o.steps[3]=d==='done';o.stage=d==='done'?'Added':'Ready for you';if(d==='done')o.want=true}
+  return o;
+}
+const ytid=u=>(String(u||'').match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/)||[])[1];
+function langCell(v,g){
+  const x=langState(v,g),k=v.id+'/'+g,btn=(what,val,t,q=1)=>`<button${q?' class="quiet"':''} data-mk="language" data-key="${esc(k)}/${what}" data-v="${val}">${t}</button>`,id=ytid(D.languages.videos[v.id].yt);
+  if(!x.want){
+    const no=x.own==='skip';
+    return `<div data-l="${LN[g]}"><span class="none">${no?'Not needed: your choice':x.stage==='Being measured'?'Being measured':'Not needed'}</span><small>${no?'':esc(x.why)}</small><span class="act">${no?btn('pick','undo','Undo'):btn('pick','add',`Add ${LN[g]}`)}</span></div>`}
+  const n=x.steps.filter(Boolean).length,own=x.own==='add';let b='';
+  if(x.stage==='Added') b=btn('done','undo','Undo');
+  else{
+    if(x.link) b+=`<a href="${esc(x.link)}" target="_blank" rel="noopener">Get the voice file</a>`;
+    if(x.stage==='Ready for you') b+=(id?`<a href="https://studio.youtube.com/video/${id}/translations" target="_blank" rel="noopener">Open YouTube Studio</a>`:'')+btn('done','done','I added it',0);
+    b+=own?btn('pick','undo','Undo my choice'):btn('pick','skip','Not needed');
+  }
+  return `<div><span class="top"><b>${LN[g]}</b><span class="tag ${LC[x.stage]||'wait'}">${esc(x.stage)}</span></span><small>${own?'Your choice':esc(x.why)}</small><span class="path" role="img" aria-label="${n} of 4 steps done: ${esc(LSTEP.filter((_,i)=>x.steps[i]).join(', ')||'none')}">${LSTEP.map((s,i)=>`<i class="${x.steps[i]?'on':''}" title="${s}: ${x.steps[i]?'done':'to do'}"></i>`).join('')}</span><small>${x.stage==='Added'?'Added'+(x.added?' on '+day(x.added):''):'Next: '+['script','voice','voice file','you add it in YouTube Studio'][x.steps.findIndex(s=>!s)]}</small><span class="act">${b}</span></div>`;
+}
+function languages(){
+  const G=D.languages;if(!G||G.status!=='ok') return `<h1>Languages</h1><p class="empty">${esc(G?.note||'Appears after the next refresh.')}</p>`;
+  const L=D.tracker.longs,st=new Map(L.map(v=>[v.id,{en:langState(v,'en'),bn:langState(v,'bn')}])),all=L.flatMap(v=>['en','bn'].map(g=>({v,g,x:st.get(v.id)[g]}))),want=all.filter(a=>a.x.want),ready=want.filter(a=>a.x.stage==='Ready for you'),cnt=(g,f)=>want.filter(a=>a.g===g&&f(a.x)).length;
+  let h=`<h1>Languages</h1><p class="sub">Hindi is on every video. English is added where the USA and Canada search the topic a lot, Bengali where Bangladesh does.</p>`+stats([['English videos chosen',cnt('en',()=>1)],['Bengali videos chosen',cnt('bn',()=>1)],['Voices ready for you',ready.length],['Added on YouTube',want.filter(a=>a.x.stage==='Added').length],['Search numbers still to measure',G.left]])
+  +`<div class="subs" role="tablist" aria-label="Language views">${Object.entries(LSUBS).map(([k,s])=>`<button role="tab" aria-selected="${k===LSUB}" data-lsub="${k}">${s}</button>`).join('')}</div>`;
+  if(LSUB==='search'){
+    const bar=T=>T.trend.US==null?'<span class="wait">Not measured</span>':`<div class="geo">${[['US','USA'],['CA','Canada'],['BD','Bangladesh'],['IN','India']].map(([c,n])=>`<span>${n}</span><span><b class="${c==='IN'?'in':''}" style="width:${T.trend[c]}%"></b></span><span>${T.trend[c]}</span>`).join('')}</div>`;
+    const ver=(T,g)=>{const x=T[g],[c,w]={yes:['green','✓ High'],soon:['amber','Being measured'],no:['wait','Low']}[x.result];return `<td><span class="tag ${c}">${w}</span><small>${esc(x.why)}</small><small>Search used: ${esc(x.words)}</small></td>`};
+    const q=F.q.toLowerCase(),r=G.topics.filter(T=>T.name.toLowerCase().includes(q));
+    return h+`<div class="filters"><input id="q" type="search" placeholder="Search topics" aria-label="Search topics" value="${esc(F.q)}"></div><p class="sub">Bars show how common the search is in each country, from Google Trends for YouTube. 100 is the highest week of that topic. Views are the 12-month views of a typical long video found for the search, from all countries.</p>${r.length?`<div class="scroll"><table><thead><tr><th>Topic</th><th>Interest by country</th><th>English for USA and Canada</th><th>Bengali for Bangladesh</th></tr></thead><tbody>${r.map(T=>`<tr><td><b>${esc(T.name)}</b><small>${T.n} planned video${T.n===1?'':'s'}</small></td><td>${bar(T)}</td>${ver(T,'en')}${ver(T,'bn')}</tr>`).join('')}</tbody></table></div>`:'<p class="empty">No matching topics.</p>'}`;
+  }
+  if(LSUB==='results'){
+    const r=L.filter(v=>G.videos[v.id].all_views).sort((a,b)=>G.videos[b.id].all_views-G.videos[a.id].all_views),c=(v,g)=>{const R=G.videos[v.id],x=st.get(v.id)[g],n=R[g].views||0;return `<td class="n">${num(n)}<small>${Math.round(100*n/R.all_views)}% of views</small></td><td class="c">${x.stage==='Added'?'<span class="green">✓ Added</span>':x.want?'<span class="you">Chosen</span>':'<span class="wait">No</span>'}</td>`};
+    return h+`<p class="sub">Views in the last 90 days. If 15% of a video’s viewers are in the USA and Canada, or in Bangladesh, that language is chosen by itself. This starts at ${num(G.min)} views. Watch time by audio language is only in YouTube Studio.</p>${r.length?`<div class="scroll"><table><thead><tr><th>Video</th><th class="n">All views</th><th class="n">USA and Canada</th><th>English voice</th><th class="n">Bangladesh</th><th>Bengali voice</th></tr></thead><tbody>${r.map(v=>`<tr><td>${esc(v.title)}</td><td class="n">${num(G.videos[v.id].all_views)}</td>${c(v,'en')}${c(v,'bn')}</tr>`).join('')}</tbody></table></div>`:'<p class="empty">Appears after the first videos are public.</p>'}`;
+  }
+  if(ready.length) h+=`<h2>For you now</h2><ol class="pf" style="margin:0;padding-left:36px"><li>Press “Get the voice file” and download it.</li><li>Press “Open YouTube Studio”, add the language, and upload the file as its audio.</li><li>Come back and press “I added it”.</li></ol>`;
+  const f=F.stage||'chosen',q=F.q.toLowerCase(),show={chosen:v=>st.get(v.id).en.want||st.get(v.id).bn.want,you:v=>['en','bn'].some(g=>st.get(v.id)[g].stage==='Ready for you'),en:v=>st.get(v.id).en.want,bn:v=>st.get(v.id).bn.want,soon:v=>['en','bn'].some(g=>st.get(v.id)[g].stage==='Being measured'),all:()=>true};
+  const rows=L.filter(v=>show[f](v)&&v.title.toLowerCase().includes(q));
+  h+=`<h2>Videos <small class="count">${rows.length} of ${L.length}</small></h2><div class="filters">${search()}<select id="stage" aria-label="Show">${[['chosen','Chosen for a language'],['you','Ready for you'],['en','English chosen'],['bn','Bengali chosen'],['soon','Being measured'],['all','All videos']].map(([k,s])=>`<option value="${k}"${k===f?' selected':''}>${s}</option>`).join('')}</select></div>`;
+  return h+(rows.length?`<div class="scroll"><div class="lang lhead"><div>Video</div><div>English, for the USA and Canada</div><div>Bengali, for Bangladesh</div></div>${rows.map(v=>`<div class="lang"><div><b>${esc(v.title)}</b><small>${v.publish?'Goes live '+wday(v.publish):'No date yet'}</small><small>Hindi: ${v.cells.youtube.status==='posted'?'live':v.finished?'finished':'to build'+(v.build_on?', '+wday(v.build_on):'')}</small></div>${langCell(v,'en')}${langCell(v,'bn')}</div>`).join('')}</div>`:'<p class="empty">No videos here.</p>');
+}
+const VIEW={overview,tracker,languages,lessons,analytics,seo,comments,promote,indexing,ads,health,topics};
 function draw(){
   $('#nav').innerHTML=Object.entries(TABS).map(([k,t])=>`<button role="tab" aria-selected="${k===tab}" data-go="${k}">${t}</button>`).join('');
   $('#main').innerHTML=VIEW[tab]();
@@ -391,7 +442,7 @@ function start(d){
   const h=location.hash.slice(1); if(VIEW[h]) tab=h; draw();
 }
 document.addEventListener('toggle',e=>{const p=e.target.dataset?.pl;if(p&&!F.q)e.target.open?OPEN.add(p):OPEN.delete(p)},true);
-document.addEventListener('click',async e=>{const sb=e.target.closest('[data-sub]');if(sb){SUB=sb.dataset.sub;F={q:'',stage:'',pl:''};draw();return}const cm=e.target.closest('[data-cm]');if(cm){comment(cm.dataset.cm,cm.dataset.id);return}const ch=e.target.closest('[data-ch]');if(ch){change(ch.dataset.ch,ch.dataset.key);return}const k=e.target.closest('[data-mk]');if(k){keep(k.dataset.mk,k.dataset.key,k.dataset.v);return}const w=e.target.closest('[data-ads]');if(w){saveAds(w.dataset.ads);return}
+document.addEventListener('click',async e=>{const ls=e.target.closest('[data-lsub]');if(ls){LSUB=ls.dataset.lsub;F={q:'',stage:'',pl:''};draw();return}const sb=e.target.closest('[data-sub]');if(sb){SUB=sb.dataset.sub;F={q:'',stage:'',pl:''};draw();return}const cm=e.target.closest('[data-cm]');if(cm){comment(cm.dataset.cm,cm.dataset.id);return}const ch=e.target.closest('[data-ch]');if(ch){change(ch.dataset.ch,ch.dataset.key);return}const k=e.target.closest('[data-mk]');if(k){keep(k.dataset.mk,k.dataset.key,k.dataset.v);return}const w=e.target.closest('[data-ads]');if(w){saveAds(w.dataset.ads);return}
   const cp=e.target.closest('[data-copy]');if(cp){try{await navigator.clipboard.writeText(cp.dataset.copy);say('Copied: '+cp.dataset.copy)}catch(x){say('Copy this address: '+cp.dataset.copy)}window.open(cp.dataset.open,'_blank','noopener');return}
   const a=e.target.closest('[data-do]');if(a){decide(a.dataset.id,a.dataset.do);return}const b=e.target.closest('[data-go]');if(b){tab=b.dataset.go;F={q:'',stage:'',pl:''};try{history.replaceState(null,'','#'+tab)}catch(e){}draw();scrollTo(0,0)}});
 document.addEventListener('input',e=>{const i=e.target;if(i.dataset.ct){CT[i.dataset.ct]=i.value;return}if(i.id==='pmail'||i.id==='pwho'){PR[i.id==='pmail'?'mail':'who']=i.value;draw();$('#'+i.id).focus();return}if(['q','stage','pl'].includes(i.id)){F[i.id]=i.value;const p=i.selectionStart;draw();const n=$('#'+i.id);n.focus();if(i.id==='q')n.setSelectionRange(p,p)}});

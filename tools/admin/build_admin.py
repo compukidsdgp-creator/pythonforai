@@ -32,6 +32,10 @@ class ApiError(Exception):
     pass
 
 
+def day_name(iso):
+    d = date.fromisoformat(iso); return f"{d.day} {d:%b}"
+
+
 def today():
     return datetime.now(IST).date()
 
@@ -230,11 +234,15 @@ def youtube(tests):
               "views": int(v["statistics"].get("viewCount", 0)), "likes": int(v["statistics"].get("likeCount", 0)),
               "comments": int(v["statistics"].get("commentCount", 0))} for v in vids]
     tot = lambda k: sum(r.get(k, 0) for r in daily)
+    regions = {}                                                   # views by country in the last 90 days, for the language decisions
+    for g in ("all", "US", "CA", "BD"):
+        for r in optional(lambda: report(90, "views", dimensions="video", sort="-views", maxResults=200, **({} if g == "all" else {"filters": f"country=={g}"})), []):
+            regions.setdefault(r["video"], {})[g] = r["views"]
     return {"status": "ok", "note": ch["snippet"].get("customUrl", ""), "followers": int(st.get("subscriberCount", 0)),
             "kpis": [["Subscribers", int(st.get("subscriberCount", 0))], ["Views, 28 days", tot("views")],
                      ["Watch hours, 28 days", round(tot("estimatedMinutesWatched") / 60, 1)],
                      ["Net new subscribers", tot("subscribersGained") - tot("subscribersLost")]],
-            "daily_label": "Views", "daily": [[r["day"], r["views"]] for r in daily], "items": items,
+            "daily_label": "Views", "daily": [[r["day"], r["views"]] for r in daily], "items": items, "regions": regions,
             "goal": {"subs": int(st.get("subscriberCount", 0)),
                      "hours": round(by_type(365).get("videoondemand", {}).get("estimatedMinutesWatched", 0) / 60, 1),
                      "shorts": by_type(90).get("shorts", {}).get("views", 0)}}
@@ -452,15 +460,30 @@ def comments(plan, ledger, prev):
     return {"status": "ok", "note": "", "items": items, "first": c.firsts(plan, ledger, state), "answered": sum(v["s"] == "replied" for v in state.get("done", {}).values())}
 
 
+# ── Languages: where each video gets an own English or Bengali voice ──────────
+def languages(yt, ledger, links, root=ROOT):
+    s = _tool("seo", "languages")
+    live = {p["id"]: yt.get("regions", {}).get(p["url"].rstrip("/").split("/")[-1], {}) for p in ledger["posts"] if p["kind"] == "long" and p["platform"] == "youtube" and p.get("url")}
+    P, D = s.rd(root / "plan/languages.json"), s.rd(root / "plan/language_demand.json", {})
+    out = {"status": "ok", "videos": s.plan(root, links, live), "left": len(s.due(P, D, today())), "min": s.LIVE_VIEWS, "topics": []}
+    for r in out["videos"].values():
+        for g in s.LANGS: r[g]["link"] = links.get(r[g]["file"])
+    for k, t in P["topics"].items():
+        d = D.get(k, {}); row = {"name": t["name"], "trend": {g: v for g, v in (d.get("trend") or {}).items() if g != "day"}, "n": sum(v["topic"] == k for v in P["videos"].values())}
+        for g in s.LANGS: res, why = s.verdict(g, d); row[g] = {"result": res, "why": why, "views": (d.get(g) or {}).get("views"), "words": t[g]}
+        out["topics"].append(row)
+    return out
+
+
 # ── Put together ─────────────────────────────────────────────────────────────
 def drive_links():
-    """{video id: private Drive link}. An empty answer only hides the View buttons."""
+    """{video id: private Drive link}; language voices keep their full name (.mp3). An empty answer only hides the View buttons."""
     sys.path.insert(0, str(ROOT / "tools/drive"))
     import drive
     if not drive.configured():
         return {}, "Drive keys are not set, so there are no View video links."
     try:
-        return {n[:-4]: u for n, u in drive.listing(drive.token()).items() if n.endswith(".mp4")}, None
+        return {n[:-4] if n.endswith(".mp4") else n: u for n, u in drive.listing(drive.token()).items() if n.endswith((".mp4", ".mp3"))}, None
     except drive.DriveError as e:
         return {}, f"View video links are missing: {e}"
 
@@ -512,6 +535,17 @@ def attention(d, plan):
     for v in d["seo"]["score"]:
         if v["score"] < 80:
             add("amber", f"SEO score of “{v['title']}” is {v['score']}", "seo")
+    G = d.get("languages") or {"status": "off"}
+    if G["status"] == "error":
+        add("amber", f"Languages: {G['note']}", "languages")
+    by = {v["id"]: v for v in d["tracker"]["longs"]}
+    for vid, r in G.get("videos", {}).items():
+        for g, name in (("en", "English"), ("bn", "Bengali")):
+            v, x = by[vid], r[g]
+            if x["stage"] == "Ready for you":
+                add("you", f"Add the {name} voice to “{v['title']}” in YouTube Studio", "languages")
+            elif x["want"] and not x["steps"][2] and v["publish"] and v["publish"] <= (today() + timedelta(days=4)).isoformat() and v["cells"]["youtube"]["status"] != "posted":
+                add("wait", f"The {name} voice of “{v['title']}” is not ready yet, {day_name(v['publish'])}. The Hindi video goes out on time", "languages")
     c = d["comments"]
     if c["status"] == "error":
         add("amber", f"Comments: {c['note']}", "comments")
@@ -549,6 +583,7 @@ def build(previous=None):
     links, d["drive_note"] = drive_links()
     for v in d["tracker"]["longs"]:
         v["video"] = links.get(v["id"])
+    d["languages"] = guard(languages, yt, ledger, links)
     for r in d["tracker"]["reels"]:
         r["video"] = links.get(f"{r['id']}_reel{r['n']}")
     d["approve_key"] = os.environ.get("ADMIN_GH_TOKEN", "").strip() or None      # only inside the encrypted data
