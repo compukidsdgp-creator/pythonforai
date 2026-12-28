@@ -10,7 +10,7 @@
     3
   ],
   "facebook_full_video_offset_days": 7,
-  "posting": {"youtube_audit_passed": false, "times": {"long": "18:00", "reel": "19:00"}},
+  "posting": {"switched_on": true, "times": {"long": "18:00", "reel": "19:00"}},
   "build_note": "28 Dec 2026, owner: order by priority and trend, even the first 10. Build in the order of this list, next unfinished first. build_on is the build day (Mon and Thu from 25 Jan). Use each video's angle for the title and hook when it has one, if it is true.",
   "longs": [
     {"id": "pfa_jarvis", "title": "Build your own Jarvis in Hindi, free", "playlist": "26 Jarvis: your own voice assistant", "angle": "I built my own Jarvis in Hindi, free", "must_include": "Our own design and voice. No film character, suit, clip, music or voice copy", "build_on": "2026-12-28", "finished": "2026-12-28"},
@@ -138,10 +138,10 @@
   ],
   "waiting_on": [
     {
-      "what": "YouTube API audit",
+      "what": "Video verification for YouTube's advanced features",
       "who": "Google",
-      "since": "2026-12-25",
-      "note": "Uploads stay private until it passes. Keep the private test video until Google replies."
+      "since": "2026-12-29",
+      "note": "Usually up to 24 hours. Until it is approved, links in descriptions are not clickable."
     }
   ],
   "test_videos": [

@@ -5,7 +5,7 @@
     post.py rehearse <id>       send reel 1 to Instagram and Facebook as an unpublished upload; nothing goes public
 
 Rules it cannot skip: the long video and its reels each need the owner's approval; nothing before the launch date;
-nothing at all until YouTube's audit has passed ("youtube_audit_passed" in plan.json); never the same post twice
+nothing at all unless the owner has switched posting on ("switched_on" in plan.json; on since 29 Dec 2026); never the same post twice
 (each post is written down as "sending" and saved before it is sent)."""
 import json, os, subprocess, sys, tempfile, time
 from datetime import date, datetime, timedelta, timezone
@@ -43,7 +43,7 @@ def key(x): return x["id"], x["kind"], x.get("n", 0), x["platform"]
 def allowed(x, plan, ledger):
     """Why this post may not go out, or None."""
     if ledger.get("paused"): return "posting is paused"
-    if not plan["posting"]["youtube_audit_passed"]: return "waiting for YouTube's audit"
+    if not plan["posting"]["switched_on"]: return "posting is not switched on"
     if x["at"].date() < date.fromisoformat(plan["launch_date"]): return "before the launch date"
     if x["id"] not in ledger["approved"]: return "the video is not approved"
     if x["kind"] == "reel" and x["id"] not in ledger.get("reels_approved", {}): return "the reels are not approved"

@@ -15,7 +15,7 @@ LAUNCH = at("2027-02-02 18:00")
 
 
 def world(audit=True, reels_ok=True, **kw):
-    plan = copy.deepcopy(PLAN); plan["posting"]["youtube_audit_passed"] = audit
+    plan = copy.deepcopy(PLAN); plan["posting"]["switched_on"] = audit
     ids = [v["id"] for v in plan["longs"][:4]]
     return plan, {"approved": {i: "2026-12-26" for i in ids}, "reels_built": {i: [1, 2, 3] for i in ids}, "reels_approved": {i: "x" for i in ids} if reels_ok else {}, "paused": False, "posts": [], **kw}
 
@@ -54,7 +54,7 @@ def go(plan, store, fake, now, monkeypatch=None):
 def test_nothing_goes_out_when_it_should_not():
     for kw, now in (({"audit": False}, LAUNCH), ({}, LAUNCH - timedelta(days=9)), ({"approved": {}}, LAUNCH), ({"paused": True}, LAUNCH)):
         plan, led = world(**kw); f = Fake(); go(plan, Store(led), f, now + timedelta(days=0)); assert not f.out
-    assert post.load()[0]["posting"]["youtube_audit_passed"] in (True, False)
+    assert post.load()[0]["posting"]["switched_on"] in (True, False)
 
 
 def test_full_month_once_each_and_never_two_reels_a_day():
