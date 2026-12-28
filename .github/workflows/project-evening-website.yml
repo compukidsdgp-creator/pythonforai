@@ -1,0 +1,23 @@
+name: "Project — Evening Website: test"
+on:
+  push:
+    branches: [main]
+    paths: ["projects/evening-website/**", ".github/workflows/project-evening-website.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: projects/evening-website
+jobs:
+  test:
+    strategy:
+      matrix: {os: [ubuntu-latest, windows-latest]}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+      - run: python check_site.py site

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tara Sen: old radios, small programs</title>
+<meta name="description" content="Tara Sen repairs old radios and writes small programs. Turn the dial to see what she made.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Tara Sen</h1>
+  <p>I repair old radios and write small programs.</p>
+</header>
+
+<main>
+  <div class="dial">
+    <div class="glass"><div class="marks" id="marks" aria-hidden="true"></div><div class="needle" id="needle" aria-hidden="true"></div></div>
+    <label for="tune">Turn the dial</label>
+    <input id="tune" type="range" min="85" max="111" step="0.1" value="88">
+    <nav id="stations" aria-label="Stations"></nav>
+  </div>
+
+  <!-- One <section> is one station. Add a new one here, and the dial finds it by itself. -->
+  <section data-fm="88" data-name="Me">
+    <h2>This is Tara</h2>
+    <p>Second-year electronics student. My grandfather left me a box of eleven broken radios. Seven of them play again.</p>
+  </section>
+  <section data-fm="93" data-name="Morse">
+    <h2>Morse trainer</h2>
+    <p>You tap the space bar, and Python writes the letters. It knows 26 letters and 10 digits.</p>
+    <p class="made">Python, one evening</p>
+  </section>
+  <section data-fm="98" data-name="Rain">
+    <h2>Rain log</h2>
+    <p>A tin can, a ruler and a notebook. Python draws the chart of every rainy day.</p>
+    <p class="made">Python and Matplotlib</p>
+  </section>
+  <section data-fm="103" data-name="Wire">
+    <h2>Loose wire</h2>
+    <p>A small game. Find the broken wire before the music stops.</p>
+    <p class="made">JavaScript</p>
+  </section>
+  <section data-fm="108" data-name="Write">
+    <h2>Write to me</h2>
+    <p>Tell me about the radio in your attic. You find me on <a href="https://github.com/">GitHub</a>.</p>
+  </section>
+</main>
+
+<footer>Tara is invented. The website is real: take it and make it yours.</footer>
+<script src="dial.js"></script>
+</body>
+</html>

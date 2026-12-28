@@ -1,0 +1,105 @@
+{
+ "id": "pfa_free_website",
+ "views": {},
+ "reels": [
+  {
+   "n": 1,
+   "kind": "hook",
+   "title": "This website is an old radio 📻 #shorts",
+   "text": "Three prompts for Claude, three small files, and a free home on GitHub Pages. Tara is invented, the website is real.",
+   "tags": [
+    "claudeai",
+    "website",
+    "githubpages",
+    "webdesign",
+    "coding"
+   ],
+   "say": [
+    "यह रेडियो नहीं, एक वेबसाइट है!",
+    "डायल घुमाइए, और हर स्टेशन पर एक प्रोजेक्ट मिलेगा।",
+    "इसका पूरा कोड क्लॉड ने लिखा है।",
+    "पर पहली कोशिश में ऐसी वेबसाइट नहीं मिली थी।",
+    "हमने तीन प्रॉम्प्ट दिए — पहले बातें, फिर रूप, फिर फ़ोन।",
+    "और पूरी वेबसाइट सिर्फ़ सैंतीस के-बी की है।",
+    "पहले प्रॉम्प्ट में ऐसी कौन-सी ग़लती थी, जो लगभग सब करते हैं?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "Not a radio. A website!",
+    "Turn the dial, see a project",
+    "Claude wrote all the code",
+    "The first try was not like this",
+    "Facts, then look, then phone",
+    "Only 37 KB",
+    "What was wrong at first?",
+    "Full video + free code"
+   ]
+  },
+  {
+   "n": 2,
+   "kind": "value",
+   "title": "One line that makes AI websites better ✍️ #shorts",
+   "text": "Do not ask for modern and beautiful. Name one real thing from your work, and forbid invented facts.",
+   "tags": [
+    "claudeai",
+    "prompts",
+    "webdesign",
+    "portfolio",
+    "coding"
+   ],
+   "say": [
+    "एआई से वेबसाइट? यह मत लिखिए!",
+    "मॉडर्न और सुंदर वेबसाइट बना दो।",
+    "इससे सबको लगभग एक जैसा पेज मिलता है।",
+    "अपने काम की एक चीज़ का नाम लीजिए, जैसे पुराना रेडियो।",
+    "उसके रंग बताइए — हरा डिब्बा, पीली रोशनी, लाल सुई।",
+    "और लिखिए — जो मैंने नहीं बताया, वो मत जोड़ना।",
+    "अब इसे फ़्री में इंटरनेट पर कैसे डालें?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "AI website? Do not write this",
+    "“Modern and beautiful”",
+    "Everybody gets the same page",
+    "Name one thing from your work",
+    "Tell it the real colours",
+    "“Do not invent anything”",
+    "How to put it online, free?",
+    "Full video + free code"
+   ]
+  },
+  {
+   "n": 3,
+   "kind": "teaser",
+   "title": "Works on your laptop, breaks on GitHub 😬 #shorts",
+   "text": "Windows does not care about big and small letters in file names. GitHub does. A small Python check finds it before you publish.",
+   "tags": [
+    "github",
+    "githubpages",
+    "python",
+    "webdev",
+    "coding"
+   ],
+   "say": [
+    "लैपटॉप पर चली, गिटहब पर टूट गई!",
+    "वेबसाइट में फ़ोटो थी, लाइव होते ही ग़ायब।",
+    "कोड वही था, फ़ाइल भी वही थी।",
+    "फ़र्क़ सिर्फ़ छोटे और बड़े अक्षरों का था।",
+    "विंडोज़ इसे माफ़ कर देता है, गिटहब नहीं।",
+    "हमारा पाइथन प्रोग्राम इसे पहले ही पकड़ लेता है।",
+    "वो पाँच और चीज़ें भी जाँचता है। क्या आप जानते हैं कौन-सी?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "Fine on a laptop, broken online",
+    "The photo is gone!",
+    "Same code, same file",
+    "Big and small letters",
+    "Windows forgives. GitHub does not",
+    "Python finds it first",
+    "It checks five more things",
+    "Full video + free code"
+   ]
+  }
+ ]
+}

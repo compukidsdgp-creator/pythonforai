@@ -1,0 +1,33 @@
+/* The colours of an old radio: green cabinet, lit amber glass, red needle */
+@font-face{font-family:Jost;src:url(jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--cabinet:#0e3b36;--shade:#0a2b28;--glass:#ffcf6b;--ink:#17231f;--needle:#d8281c;--paper:#f2f7ef}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:500 1.15rem/1.6 Jost,"Century Gothic",Futura,sans-serif;background:var(--cabinet);color:var(--paper);min-height:100vh;display:flex;flex-direction:column}
+header,main,footer{width:min(1080px,100%);margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+header{padding-top:clamp(28px,6vh,64px)}
+h1{font-size:clamp(3rem,9vw,6.4rem);font-weight:600;line-height:.95;letter-spacing:-.03em}
+header p{font-size:clamp(1.15rem,2.4vw,1.6rem);margin-top:.5rem;color:#c5ddd2}
+main{flex:1}
+.dial{margin:clamp(24px,5vh,48px) 0 0;background:var(--shade);border-radius:20px;padding:clamp(16px,2.4vw,28px)}
+.glass{position:relative;height:clamp(110px,18vw,170px);border-radius:10px;overflow:hidden;color:var(--ink);background:radial-gradient(ellipse at 50% 120%,#fff1c4,var(--glass) 55%,#e6a23a)}
+.marks i{position:absolute;bottom:0;width:2px;margin-left:-1px;height:22%;background:var(--ink)}
+.marks b{position:absolute;bottom:52%;transform:translateX(-50%);font-weight:600;font-size:clamp(.95rem,2vw,1.35rem);line-height:1.15;text-align:center}
+.marks small{display:block;font-size:.72em;font-weight:500}
+.needle{position:absolute;top:54%;bottom:0;width:4px;margin-left:-2px;background:var(--needle);box-shadow:0 0 12px #d8281c88}
+label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:54px;background:none;cursor:grab;display:block}
+input::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:#174f49}
+input::-moz-range-track{height:10px;border-radius:5px;background:#174f49}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:46px;height:46px;margin-top:-18px;border-radius:50%;border:0;background:repeating-conic-gradient(#efe6cd 0 12deg,#cfc3a2 12deg 24deg);box-shadow:inset 0 0 0 9px #efe6cd,0 5px 12px #0008}
+input::-moz-range-thumb{width:46px;height:46px;border-radius:50%;border:0;background:#efe6cd;box-shadow:0 5px 12px #0008}
+:focus-visible{outline:3px solid var(--glass);outline-offset:4px;border-radius:8px}
+nav{display:flex;gap:8px}
+nav button{flex:1 1 0;min-width:0;min-height:48px;padding:0 4px;border:0;border-radius:8px;background:#174f49;color:inherit;font:inherit;font-size:clamp(.95rem,2.2vw,1.15rem);font-weight:600;cursor:pointer}
+nav button[aria-current=true]{background:var(--glass);color:var(--ink)}
+section{padding:clamp(26px,5vh,46px) 0;max-width:34ch;font-size:clamp(1.2rem,2.2vw,1.5rem)}
+h2{font-size:clamp(2rem,5vw,3.4rem);font-weight:600;line-height:1.05;letter-spacing:-.02em;margin-bottom:.6rem}
+.made{margin-top:.8rem;color:var(--glass)}
+a{color:var(--glass)}
+.tuned section{display:none;transition:filter .2s}
+.tuned section.on{display:block;filter:blur(var(--noise,0px));opacity:var(--clear,1)}
+footer{padding-top:20px;padding-bottom:28px;color:#a9c8bc;font-size:1rem}
