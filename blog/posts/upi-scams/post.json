@@ -78,7 +78,68 @@
    "text": "A real payment of ₹50 with an edited screenshot of ₹5,000 is caught here."
   }
  ],
- "chapters": [],
+ "chapters": [
+  [
+   0,
+   "A code that takes your money"
+  ],
+  [
+   30,
+   "Why this matters"
+  ],
+  [
+   63,
+   "The one rule"
+  ],
+  [
+   93,
+   "Scams 1 and 2"
+  ],
+  [
+   129,
+   "Scams 3 and 4"
+  ],
+  [
+   163,
+   "Scams 5 and 6"
+  ],
+  [
+   199,
+   "Scam 7"
+  ],
+  [
+   216,
+   "Inside a QR code"
+  ],
+  [
+   253,
+   "The common mistake"
+  ],
+  [
+   279,
+   "Did the money come?"
+  ],
+  [
+   304,
+   "Run the tool"
+  ],
+  [
+   331,
+   "If the money is gone"
+  ],
+  [
+   361,
+   "All seven again"
+  ],
+  [
+   388,
+   "The code"
+  ],
+  [
+   411,
+   "Your challenge"
+  ]
+ ],
  "run_lead": "Read a payment code yourself. Change the amount or the message, then run it. Nothing to install.",
  "setup": "<li><b>Copy the project and install the libraries</b>You need Python 3.10 or newer.<div class=\"cmd\"><span>pip install -r requirements.txt</span><button>Copy</button></div></li>\n<li><b>Make the practice codes</b>Five invented codes and a small statement.<div class=\"cmd\"><span>python make_samples.py</span><button>Copy</button></div></li>\n<li><b>Check a code</b><div class=\"cmd\"><span>python qr_check.py samples/refund.png</span><button>Copy</button></div></li>\n<li><b>Open the tool in your browser</b><div class=\"cmd\"><span>streamlit run app.py</span><button>Copy</button></div></li>\n<li><b>Use your own statement</b>Save it as CSV with the columns <code>Date</code>, <code>Details</code> and <code>Credit</code>. Start the file name with <code>my_</code>, so that Git never uploads it.</li>",
  "know": "<div><h3>The one rule</h3><p>To receive money from somebody, you never scan a code and never enter a PIN. The Reserve Bank of India says the same in its <a href=\"https://www.rbi.org.in/commonperson/Upload/english/Content/PDFs/English%20BEAWARE.pdf\">BE(A)WARE booklet</a>.</p></div><div><h3>Money already gone?</h3><p>Call <b>1930</b> at once, then tell your bank and report on <a href=\"https://cybercrime.gov.in\">cybercrime.gov.in</a>. Keep the reference number, the time and the screenshots.</p></div><div><h3>Are payment requests still possible?</h3><p>Between two people they stopped on 1 October 2025. From shops and companies they are rare now, but can still come. Decline what you did not order.</p></div><div><h3>Can the tool find a cheat?</h3><p>No. It only tells you what a code will do, and if money came. It cannot tell you if a person is honest.</p></div><div><h3>Is my statement safe?</h3><p>The tool runs on your own laptop and sends nothing. For a payment right now, look in your bank app, because a statement can be a little old.</p></div><div><h3>Does it work on a phone?</h3><p>The tool needs a laptop. The seven checks work anywhere, and your payment app shows the bank name before the PIN.</p></div>",
@@ -86,5 +147,5 @@
  "turn": "Show the answer in Hindi, or let the tool speak it, so that grandparents can use it too. Then share what you built.",
  "share": "7 UPI scams and a free Python tool that checks a QR code: ",
  "needs": "Python 3.10+, a laptop",
- "seconds": 440
+ "seconds": 446
 }
