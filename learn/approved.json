@@ -1,4 +1,8 @@
 {
+ "booleans": {
+  "day": "2026-12-28",
+  "mark": "d9a81975ccfb1ab2"
+ },
  "comments-and-docstrings": {
   "day": "2026-12-28",
   "mark": "5d2066c00b26c533"
@@ -35,6 +39,10 @@
   "day": "2026-12-28",
   "mark": "769352335f273d79"
  },
+ "none": {
+  "day": "2026-12-28",
+  "mark": "7a5fa0529ea1375d"
+ },
  "print-with-sep-and-end": {
   "day": "2026-12-28",
   "mark": "c5755f3f50cf78b3"
@@ -42,6 +50,10 @@
  "reading-error-messages": {
   "day": "2026-12-28",
   "mark": "b64ab6d1c3caa90c"
+ },
+ "type-conversion": {
+  "day": "2026-12-28",
+  "mark": "4cba0049a980b60d"
  },
  "variables": {
   "day": "2026-12-27",
