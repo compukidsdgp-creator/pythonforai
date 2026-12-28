@@ -1,7 +1,7 @@
 """Check a small website before it goes live on GitHub Pages.
     python check_site.py site
 Finds the things that work on your laptop and break on GitHub, and private details that should not be public."""
-import re, sys
+import os, re, sys
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -33,8 +33,9 @@ class Page(HTMLParser):
 
 def same_letters(root, file):
     """Is there a file with exactly this name? Windows says yes to photo.jpg for Photo.JPG. GitHub says no."""
-    try: parts = file.resolve().relative_to(root.resolve()).parts
-    except ValueError: return False, None
+    # not Path.resolve(): on Windows it quietly corrects the letters, and the mistake would stay hidden
+    parts = Path(os.path.relpath(os.path.normpath(file), os.path.normpath(root))).parts
+    if ".." in parts: return False, None
     here = root
     for part in parts:
         names = [p.name for p in here.iterdir()] if here.is_dir() else []
