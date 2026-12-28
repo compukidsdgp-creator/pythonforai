@@ -1,0 +1,152 @@
+{
+ "video": "pfa_free_website",
+ "name": "Free website with Claude",
+ "title": "Free website with Claude AI and GitHub Pages",
+ "h1": "A free website in one evening",
+ "dek": "Three prompts for Claude, a small check in Python, and a free home on GitHub Pages. The example is a website that you tune like an old radio.",
+ "description": "Make a free website with Claude AI and GitHub Pages: three prompts that work, a Python check for common mistakes, and every step to put it online.",
+ "card": "Three prompts, one check, and your own website is online for free.",
+ "thumb_alt": "Free website: an old radio dial as a web page, with the word live",
+ "category": "Projects",
+ "tech": "AI and web",
+ "stack": [
+  "Claude",
+  "HTML and CSS",
+  "JavaScript",
+  "GitHub Pages"
+ ],
+ "level": "You need no experience. Python helps for the check.",
+ "project": "projects/evening-website",
+ "files": [
+  "PROMPTS.md",
+  "site/index.html",
+  "site/dial.js",
+  "check_site.py"
+ ],
+ "steps": [
+  {
+   "file": "PROMPTS.md",
+   "lines": [
+    "## 2.",
+    "design plain for now"
+   ],
+   "title": "First the facts",
+   "text": "Claude cannot know who you are. Give it your facts, and forbid it to invent the rest."
+  },
+  {
+   "file": "PROMPTS.md",
+   "lines": [
+    "## 3.",
+    "still be there"
+   ],
+   "title": "Then the look",
+   "text": "Name one real thing from your work, with its colours. Say what must work: a phone, a thumb, a keyboard."
+  },
+  {
+   "file": "index.html",
+   "lines": [
+    "<!-- One",
+    "</section>"
+   ],
+   "title": "One station is one section",
+   "text": "Copy a section, give it a new number between 86 and 110, and the dial has a new station."
+  },
+  {
+   "file": "dial.js",
+   "lines": [
+    "function show",
+    "--clear"
+   ],
+   "title": "Noise between the stations",
+   "text": "The further the needle is from a station, the more blur the text gets."
+  },
+  {
+   "file": "check_site.py",
+   "lines": [
+    "def same_letters",
+    "return True, None"
+   ],
+   "title": "Big and small letters",
+   "text": "Windows says yes to <code>photo.jpg</code> when the file is <code>Photo.JPG</code>. GitHub says no. So we compare the real names, letter by letter."
+  },
+  {
+   "file": "check_site.py",
+   "lines": [
+    "def check_link",
+    "return []"
+   ],
+   "title": "Every link, every picture",
+   "text": "A missing file, a path to your own computer, a name that starts with <code>_</code>: all of them stop you before you publish."
+  }
+ ],
+ "chapters": [
+  [
+   0,
+   "A website from three layers"
+  ],
+  [
+   25,
+   "The plan"
+  ],
+  [
+   50,
+   "Step 1: The first prompt"
+  ],
+  [
+   68,
+   "The second prompt: facts first"
+  ],
+  [
+   88,
+   "The third prompt: the look"
+  ],
+  [
+   111,
+   "Three files"
+  ],
+  [
+   137,
+   "On a phone"
+  ],
+  [
+   148,
+   "Step 2: Check it with Python"
+  ],
+  [
+   168,
+   "The mistake that hides on your laptop"
+  ],
+  [
+   195,
+   "Step 3: Upload to GitHub"
+  ],
+  [
+   214,
+   "Step 4: Live"
+  ],
+  [
+   229,
+   "Change it any time"
+  ],
+  [
+   248,
+   "The whole evening"
+  ],
+  [
+   263,
+   "Take the code"
+  ],
+  [
+   282,
+   "Your challenge"
+  ]
+ ],
+ "run_lead": "A pretend folder and the links in a page. Find out which pictures break on GitHub. Nothing to install.",
+ "setup": "<li><b>Write the three prompts</b>Copy them from <code>PROMPTS.md</code> and put in your own facts. The free chat is enough for a small website, but it has a usage limit.</li>\n<li><b>Save the files in one folder</b><code>index.html</code>, <code>style.css</code> and <code>dial.js</code>. Open <code>index.html</code> with a double click. Or take our <code>site</code> folder and replace Tara’s name, texts and link.</li>\n<li><b>Check it</b>It names every problem in one simple sentence.<div class=\"cmd\"><span>python check_site.py site</span><button>Copy</button></div></li>\n<li><b>Make a repository</b>On GitHub, make a free account, then a new <b>public</b> repository. Name it <code>your-username.github.io</code>, all small letters.</li>\n<li><b>Upload</b>“Add file”, “Upload files”. Drag in the files from inside the folder, not the folder. Press “Commit changes”.</li>\n<li><b>Switch on Pages</b>“Settings”, “Pages”, Source: <b>Deploy from a branch</b>, Branch: <b>main</b>, folder <b>/ (root)</b>, “Save”. Then open <code>https://your-username.github.io</code>. It can take up to 10 minutes.</li>",
+ "know": "<div><h3>Is it really free?</h3><p>Yes. GitHub Pages is free for public repositories. Your address ends in <code>github.io</code>. An address of your own, like a .com, costs money every year.</p></div><div><h3>Can I sell things there?</h3><p>No. GitHub does not allow an online business or e-commerce site on Pages. A portfolio, a project page or a club page is fine.</p></div><div><h3>Who can see my files?</h3><p>Everybody. The repository is public, with its whole history. Never upload a phone number, a home address, a date of birth or a key.</p></div><div><h3>I see an old version</h3><p>Wait a few minutes, then reload the page. A change can take up to 10 minutes.</p></div><div><h3>I get a 404</h3><p>The start page must be named <code>index.html</code>, all small letters, and it must not be inside another folder. Then look at Settings, Pages again.</p></div><div><h3>How big may it be?</h3><p>The website may be up to 1 GB, with about 100 GB of traffic a month. Ours is 37 KB.</p></div><div><h3>Do I need Claude for this?</h3><p>No. The prompts work with other assistants too, but the result will look different. We made ours with Claude.</p></div><div><h3>What did you test?</h3><p>The website, the check and its tests on Windows and Linux. The GitHub steps come from GitHub’s documentation. We did not put Tara’s page online, because she is invented.</p></div>",
+ "github": "The website, the three prompts, the check and 37 tests, under the MIT licence.",
+ "turn": "Pick one thing from your work or hobby, a camera, a book, a spice box, and give your website that look. Then share its address.",
+ "share": "A free website in one evening, with Claude and GitHub Pages: ",
+ "needs": "A browser and a GitHub account. Python 3.10+ for the check",
+ "seconds": 313
+}
