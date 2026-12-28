@@ -1,0 +1,10 @@
+name: "Topics: compare countries"
+on: {workflow_dispatch: {}}
+permissions: {contents: read}
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u tools/seo/trends.py "ai agent" "claude code" "github tutorial" "n8n" "langchain" "ollama" "python tutorial" "excel tutorial" "power bi" "docker tutorial" "prompt engineering" "jarvis ai"

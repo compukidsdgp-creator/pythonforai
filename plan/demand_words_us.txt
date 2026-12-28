@@ -1,0 +1,6 @@
+us_jarvis|build your own jarvis ai voice assistant python
+us_agent|build an ai agent with python
+us_claude|claude code tutorial
+us_github|git and github for beginners
+us_low|run ai locally on laptop
+us_xlookup|xlookup vs vlookup excel
