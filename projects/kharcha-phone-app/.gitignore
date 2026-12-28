@@ -1,0 +1,4 @@
+__pycache__/
+.pytest_cache/
+*.txt.bak
+kharcha-backup-*.txt

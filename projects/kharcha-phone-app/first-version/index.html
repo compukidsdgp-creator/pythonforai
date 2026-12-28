@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f1115">
+<title>My Expenses</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0f1115; color: #e8e8e8; font-family: system-ui, sans-serif; max-width: 480px; margin: 0 auto; padding: 16px; }
+  .top { text-align: center; padding: 16px 0; }
+  .label { color: #9aa0a6; font-size: 14px; }
+  #month { font-size: 48px; font-weight: 700; margin-bottom: 12px; overflow-wrap: anywhere; }
+  #today { font-size: 26px; color: #7ee0a1; }
+  input { width: 100%; font-size: 32px; text-align: center; padding: 16px; background: #1b1e25; color: #fff; border: 2px solid #333844; border-radius: 14px; }
+  .cats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 24px; }
+  button { font: inherit; border: 0; border-radius: 14px; color: #fff; cursor: pointer; }
+  .cats button { font-size: 22px; font-weight: 600; padding: 22px 0; }
+  button:active { opacity: .7; }
+  ul { list-style: none; }
+  li { display: flex; align-items: center; gap: 10px; background: #1b1e25; border-radius: 14px; padding: 12px; margin-bottom: 8px; }
+  .info { flex: 1; min-width: 0; }
+  .amt { font-size: 22px; font-weight: 600; }
+  .del { background: #8b2e2e; padding: 14px 18px; font-size: 16px; }
+  #empty { text-align: center; color: #9aa0a6; padding: 20px; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="label">This month</div>
+    <div id="month"></div>
+    <div class="label">Today</div>
+    <div id="today"></div>
+  </div>
+
+  <input id="amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="₹ Amount">
+
+  <div class="cats">
+    <button style="background:#b45309" data-cat="Food">Food</button>
+    <button style="background:#1d4ed8" data-cat="Travel">Travel</button>
+    <button style="background:#6d28d9" data-cat="Bills">Bills</button>
+    <button style="background:#475569" data-cat="Other">Other</button>
+  </div>
+
+  <ul id="list"></ul>
+  <div id="empty">No expenses yet</div>
+
+<script>
+  const KEY = "expenses-v1";
+  const $ = id => document.getElementById(id);
+  const inr = n => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(n);
+
+  function load() {
+    try {
+      return JSON.parse(localStorage.getItem(KEY)) || [];
+    } catch {
+      alert("Could not read saved data.");
+      return [];
+    }
+  }
+
+  let items = load();
+
+  function save(next) {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(next));
+      items = next;
+      return true;
+    } catch {
+      alert("Could not save. Check browser storage settings.");
+      return false;
+    }
+  }
+
+  function render() {
+    const now = new Date();
+    let month = 0, today = 0;
+    $("list").textContent = "";
+
+    for (const e of items) {
+      const d = new Date(e.time);
+      if (d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth()) month += e.paise;
+      if (d.toDateString() === now.toDateString()) today += e.paise;
+
+      const li = document.createElement("li");
+      const info = document.createElement("div");
+      info.className = "info";
+      const amt = document.createElement("div");
+      amt.className = "amt";
+      amt.textContent = inr(e.paise / 100);
+      const meta = document.createElement("div");
+      meta.className = "label";
+      meta.textContent = e.cat + " · " + d.toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
+      info.append(amt, meta);
+
+      const del = document.createElement("button");
+      del.className = "del";
+      del.textContent = "Delete";
+      del.onclick = () => {
+        if (confirm("Delete " + inr(e.paise / 100) + "?") && save(items.filter(x => x.id !== e.id))) render();
+      };
+
+      li.append(info, del);
+      $("list").append(li);
+    }
+
+    $("month").textContent = inr(month / 100);
+    $("today").textContent = inr(today / 100);
+    $("empty").hidden = items.length > 0;
+  }
+
+  document.querySelectorAll("[data-cat]").forEach(btn => {
+    btn.onclick = () => {
+      const paise = Math.round(parseFloat($("amount").value) * 100);
+      if (!(paise > 0)) { $("amount").focus(); return; }
+      const time = Date.now();
+      const entry = { id: time + "-" + Math.random(), paise, cat: btn.dataset.cat, time };
+      if (save([entry, ...items])) {
+        $("amount").value = "";
+        $("amount").blur();
+        render();
+      }
+    };
+  });
+
+  document.addEventListener("visibilitychange", render);
+  render();
+</script>
+</body>
+</html>
