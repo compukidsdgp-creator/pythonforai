@@ -17,16 +17,14 @@ sid = sys.argv[1]
 spec = json.loads((ROOT / "studio" / "specs" / f"{sid}.json").read_text(encoding="utf-8"))
 cfg = json.loads((ROOT / "studio" / "myvoice" / "test.json").read_text(encoding="utf-8"))
 REF = "ref2"                                       # owner's pick, 21 Dec 2026 ("set 2 sounds better")
-have = {f.stem for f in (ROOT / "studio" / "voice" / sid).glob("*.*")}
-todo = [(k, t) for _, _, v, t, k in C.items(spec) if v == "me" and k not in have]
-print(f"[myvoice] {sid}: {len(todo)} line(s)", flush=True)
+B = json.loads((ROOT / "studio/bengali" / f"{sid}.json").read_text(encoding="utf-8")); todo = [(f"hook_{i}", t) for i, t in enumerate(B["hook"], 1)]
 if todo:
     model = AutoModel.from_pretrained("ai4bharat/IndicF5", trust_remote_code=True, low_cpu_mem_usage=False)
-    out = ROOT / "out" / sid
+    out = ROOT / "studio/bengali/me"
     out.mkdir(parents=True, exist_ok=True)
     for k, text in todo:
         a = np.asarray(model(text, ref_audio_path=str(ROOT / "ref" / f"{REF}.wav"), ref_text=cfg["refs"][REF]))
         if a.dtype == np.int16:
             a = a.astype(np.float32) / 32768.0
-        sf.write(out / f"{k}.wav", a.astype(np.float32), 24000)
+        sf.write(out / f"{k}.flac", a.astype(np.float32), 24000)
         print("[ok]", k, round(len(a) / 24000, 1), "s", flush=True)
