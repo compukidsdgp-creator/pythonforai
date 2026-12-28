@@ -39,7 +39,7 @@ def record():
 
 
 def to_text(sound, language="hi"):
-    """sound: a 16 kHz array, or the name of an audio file."""
+    """sound: numbers from the microphone, 16,000 a second."""
     global _model
     if _model is None:
         from faster_whisper import WhisperModel

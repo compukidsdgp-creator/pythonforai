@@ -22,3 +22,4 @@ jobs:
       - run: '[[ "$S" =~ ^[a-z_]+\.py$ ]] && PYTHONPATH=. python tests/$S'
         env:
           S: ${{ inputs.script }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
