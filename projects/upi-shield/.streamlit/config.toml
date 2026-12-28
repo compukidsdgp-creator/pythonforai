@@ -1,0 +1,6 @@
+# Streamlit sends usage statistics to its makers by default. Switched off here.
+[browser]
+gatherUsageStats = false
+
+[server]
+maxUploadSize = 10

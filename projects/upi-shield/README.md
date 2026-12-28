@@ -25,13 +25,13 @@ Your bank's CSV needs the columns `Date`, `Details` and `Credit`. Rename them if
 - A statement can be some minutes or hours old. For a payment right now, open your bank app.
 
 ## The one rule
-To **receive** money you never scan a QR code and never enter a PIN. Source: RBI, [BE(A)WARE booklet](https://www.rbi.org.in/commonperson/Upload/english/Content/PDFs/English%20BEAWARE.pdf).
+To **receive** money from somebody you never scan a QR code and never enter a PIN. (The one place where you scan and get something back is a UPI cash point, where you hand over or take cash.) Source: RBI, [BE(A)WARE booklet](https://www.rbi.org.in/commonperson/Upload/english/Content/PDFs/English%20BEAWARE.pdf).
 
 ## Lost money?
 Call **1930** at once, tell your bank, and report on [cybercrime.gov.in](https://cybercrime.gov.in). Keep the reference number, time and screenshots.
 
 ## Tests
-`pytest -q` runs 29 tests, among them 216 pictures of codes that are turned, tilted, dark or blurred.
+`pytest -q` runs 29 tests, among them 216 computer-made pictures of codes that are turned, tilted, dark or blurred.
 
 **Never put a real statement or a photo of a real QR code on GitHub.** The `.gitignore` skips files that start with `my_`.
 
