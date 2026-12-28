@@ -50,7 +50,11 @@
       2,
       3
     ],
-    "pfa_claude_cronjob": []
+    "pfa_claude_cronjob": [
+      1,
+      2,
+      3
+    ]
   },
   "reels_approved": {
     "pfa_weather_alert": "2026-12-27",
