@@ -29,6 +29,7 @@ def score(plan, root=ROOT):
         s = json.loads(f.read_text(encoding="utf-8")); q = s["seo"]; key = core(q["keyword"]); slug, _ = texts.guide(v["id"], root)
         try: t, err = texts.long_youtube(v, s, *texts.timing(s, root), root=root), ""
         except texts.NotReady as e: t, err = {"description": "", "tags": q["tags"]}, str(e)
+        except SystemExit: continue                       # still being made: no voice yet
         n = t["description"].count("\n", t["description"].find("Chapters\n")) if "Chapters\n" in t["description"] else 0
         thumb = any((root / p).exists() for p in (f"studio/assets/thumbs/{v['id']}_thumb.jpg", f"studio/assets/{v['id']}_thumb.jpg"))
         reels = rd(root, f"studio/reels/{v['id']}.json", {"reels": []})["reels"]
