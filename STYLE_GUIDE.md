@@ -142,3 +142,13 @@ If something does not pass, leave it unfinished, say so plainly to the owner, an
 
 ## Rotating cards (owner, 28 Dec 2026: "I absolutely liked these")
 The tutorials page and the Learn with ease page use one shared drum: `blog/drum.css` and `blog/drum.js`. Front card lit, list on the left follows, turns by itself until touched, pause button, still for reduced motion. Locked in `learn/locked.json`: change only after the owner approves.
+
+## English audio track (owner, 28 Dec 2026: "I prefer the male voice")
+
+- For videos with `"english": true` in `posting/plan.json`. One video, two audio tracks: never a second upload of the same video.
+- After the Hindi video is finished: write `studio/english/<id>.json` in natural American English (rewrite, do not translate; dollars or no currency, no Indian-only references), one line for each Hindi line. `python3 tools/english_voice.py <id>` records and times it.
+- Voice: Kokoro `am_michael`, a computer voice. Say so when asked. Write names the way they are said ("dot P Y").
+- Run `english-check.yml` with `inputs[videos]`; every difference must be spelling only. Look at stills beside the words.
+- On screen in these videos: "Free" in place of a rupee sign.
+- The track is added by hand in YouTube Studio, Languages. Nothing is uploaded without the owner's approval.
+- About two months after launch, compare watch time from the USA and Canada, then decide about a separate English channel.
