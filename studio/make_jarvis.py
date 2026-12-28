@@ -39,6 +39,7 @@ XCSS = """<style>
 .prt{position:absolute;width:560px;height:330px;margin:-165px 0 0 -280px;border-radius:28px;background:linear-gradient(160deg,#16305aee,#0b1832);box-shadow:0 0 0 3px #4f8dff77,0 40px 90px #000a;text-align:center;padding-top:34px}
 .prt b{display:block;font:900 58px 'Inter Display',Inter;letter-spacing:-1.5px}.prt span{display:block;font:600 29px Inter;color:#9fc3ff;margin-top:6px}.prt em{font-style:normal;font-size:82px;line-height:1.1;display:block}
 .dots{display:grid;grid-template-columns:repeat(8,1fr);gap:14px}.dots i{height:50px;border-radius:12px;background:#3a2230;box-shadow:inset 0 0 0 3px #ef4444;position:relative}.dots i b{position:absolute;inset:0;border-radius:12px;background:#58c17c;color:#0c2a17;font:900 30px/50px Inter;text-align:center;font-style:normal}
+.sm .bub{font-size:28px;padding:14px 24px}.sm .bub small{font-size:18px}
 .hin{font-family:Inter,'Noto Sans Devanagari'}
 </style>"""
 S = []
@@ -78,7 +79,7 @@ S.append(f'''<section class="scene" data-scene="hook">{XCSS}{V2CSS}{HOOK_CSS}
 <div class="hk" data-live="jhook"><div class="st3"><div class="w3">
 <div class="floor" style="transform:translate3d(0,620px,-300px) rotateX(90deg);left:-3200px;top:-1600px"></div>
 <div class="deck"><i></i></div>
-<div class="lap"><div class="sc"><div class="wt">My Jarvis</div>{ring(358, 62, 480, [[1, "listen"], [2, "speak"]])}<div class="words w1">{TIME["said"]}</div><div class="words w2" style="color:#8ff0b6">{TIME["answer"]}</div></div></div>
+<div class="lap"><div class="sc"><div class="wt">My Jarvis</div>{ring(318, 40, 560, [[1, "listen"], [2, "speak"]])}<div class="words w1">{TIME["said"]}</div><div class="words w2" style="color:#8ff0b6">{TIME["answer"]}</div></div></div>
 <div class="prt p1"><em>👂</em><b>Hears</b><span>Hindi speech to text</span></div><div class="prt p2"><em>🧠</em><b>Thinks</b><span>an AI model, no internet</span></div><div class="prt p3"><em>🔊</em><b>Speaks</b><span>a Hindi voice</span></div>
 </div></div><div class="vig"></div><div class="hcap"><b>01</b><span></span></div>
 <div class="tag cutn" style="right:70px;left:auto;top:120px;font-size:24px;background:#2c4268;color:#cfe0f5;opacity:0">⏩ the wait of a few seconds is cut</div>
@@ -104,7 +105,7 @@ S.append(f'''<section class="scene" data-scene="flow">{prog()}{ch("HOW IT WORKS"
 {bx(1140, 300, 300, 200, "⚙️", "Skills", "Python: time, notes", g(2, w="समय", fx="pop"))}{bx(1140, 670, 300, 200, "🧠", "Gemma", "everything else", g(2, w="एआई", fx="pop"))}{bx(1570, 480, 280, 210, "🔊", "Kokoro", "speaks Hindi", g(3, w="कोकोरो", fx="pop"))}
 {tag(775, 730, "no name → stay quiet", g(1, w="कहा गया", fx="pop"), "", 24)}
 <svg class="arr">{M}{pth("M312 585H390", 80, g(1, w="व्हिस्पर", fx="draw"))}{pth("M682 585H760", 80, g(1, w="क्या शुरू", fx="draw"))}{pth("M1032 550C1090 540 1080 420 1130 410", 190, g(2, w="समय", fx="draw"))}{pth("M1032 620C1090 630 1080 760 1130 765", 190, g(2, w="एआई", fx="draw"))}{pth("M1442 400C1510 410 1500 540 1560 550", 200, g(3, fx="draw"))}{pth("M1442 770C1510 760 1500 630 1560 620", 200, g(3, fx="draw"))}</svg>
-{card(400, 920, 1450, 100, '<p style="margin:0;font:600 28px Inter;color:#eef3fb">💻 Every box here runs on your laptop</p>', g(3, w="हिंदी में", fx="pop"), "padding:30px 34px")}</section>''')
+{card(400, 920, 1450, 100, '<p style="margin:0;font:600 28px Inter;color:#eef3fb">💻 Hearing, thinking and talking: all on your laptop</p>', g(3, w="हिंदी में", fx="pop"), "padding:30px 34px")}</section>''')
 
 # 5 ---- install
 S.append(f'''<section class="scene" data-scene="install">{prog()}{ch("SETUP", "Install, then try it by typing")}
@@ -135,9 +136,9 @@ S.append(f'''<section class="scene" data-scene="mistake">{prog(2, (1,))}{ch("COM
 {card(60, 260, 420, 230, '<p style="margin:0">I said</p><div class="hin" style="font-weight:900;font-size:104px;line-height:1.35;color:#58c17c">समय</div>', g(0, w="समय", fx="pop"), "text-align:center;padding:22px")}{card(510, 260, 420, 230, '<p style="margin:0">Whisper wrote</p><div class="hin" style="font-weight:900;font-size:104px;line-height:1.35;color:#ff8f8f">समें</div>', g(0, w="समें", fx="pop"), "text-align:center;padding:22px;box-shadow:inset 0 0 0 4px #ef4444")}
 {editor(60, 520, 870, 155, "the first version", [('if "समय" in heard:   # never true for "समें"', typed(1, w="ढूँढ", n=42))])}
 <div class="card" style="left:980px;top:260px;width:880px;height:415px;padding:24px 32px" {g(1, w="आठ कमांड", fx="pop")}><p style="margin:0 0 18px">8 commands × 2 voices: how many reached the right job?</p><div class="dots">{"".join(dot(i) for i in range(16))}</div>
-<div style="position:relative;height:150px;margin-top:22px"><b style="position:absolute;font:900 120px/1 Inter Display,Inter;color:#ff8f8f" {g(1, w="चार", until=2, fx="pop")}>4 <small style="font-size:44px">of 16</small></b><b style="position:absolute;font:900 120px/1 Inter Display,Inter;color:#ffd43b" {g(2, w="दस", until=4, fx="pop")}>10 <small style="font-size:44px">of 16</small></b><b style="position:absolute;font:900 120px/1 Inter Display,Inter;color:#58c17c" {g(4, w="सोलह के सोलह", fx="pop")}>16 <small style="font-size:44px">of 16</small></b></div><p style="margin:0;font-size:22px">Two computer voices, 28 December 2026</p></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0 6px">{"".join(f'<div {g(l, w=w, fx="pop")}><b style="font:900 104px/1 Inter Display,Inter;color:{c}">{n}</b><p style="margin:4px 0 0;font-size:25px">{t}</p></div>' for n, t, c, l, w in ((4, "exact word", "#ff8f8f", 1, "चार"), (10, "+ word list", "#ffd43b", 2, "दस"), (16, "+ one letter forgiven", "#58c17c", 4, "सोलह के सोलह")))}</div><p style="margin:0;font-size:22px">Two computer voices, 28 December 2026</p></div>
 {editor(60, 705, 870, 205, "fix 1: tell Whisper the words", [('WORDS = "समय क्या हुआ है? मौसम, टाइम। नोट करो। …"', typed(2, w="बता", n=46)), ("model.transcribe(sound, initial_prompt=WORDS)", typed(2, w="शब्द", n=46))])}
-{editor(980, 705, 880, 205, "fix 2: forgive one letter", [("def same(a, b):", typed(3, w="एक अक्षर", n=15)), ("    return SequenceMatcher(None, a, b).ratio() >= 0.74", typed(3, w="डिफ़-लिब", n=53))])}
+{editor(980, 705, 880, 205, "fix 2: forgive one letter", [("ratio = SequenceMatcher(None, a, b).ratio()", typed(3, w="डिफ़-लिब", n=45)), ("same = ratio >= 0.74", typed(3, w="समानता", n=22))])}
 <div class="card" style="left:980px;top:935px;width:880px;height:96px;padding:0 30px;display:flex;align-items:center;gap:24px" {g(4, fx="pop")}><b class="hin" style="font-size:40px;color:#ff8f8f">ताइम</b><span style="font-size:32px">≈</span><b class="hin" style="font-size:40px;color:#58c17c">टाइम</b><span style="font:700 30px JB;color:#ffd43b" {g(4, w="टाइम समझता")}>{r:.2f} → same word ✓</span></div></section>''')
 
 # 8 ---- skills
@@ -157,8 +158,8 @@ S.append(f'''<section class="scene" data-scene="brain">{prog(3, (1, 2))}{ch("PAR
 {editor(60, 260, 1010, 440, "brain.py (simplified)", bc)}
 {card(60, 730, 490, 150, '<p style="margin:0">No skill for this question?</p><b style="font:900 42px Inter Display,Inter;color:#ffd43b">Ask Gemma</b>', g(0, w="जेम्मा", fx="pop"), "padding:22px 28px")}{card(580, 730, 490, 150, '<p style="margin:0">Address on this laptop only</p><b style="font:800 38px JB;color:#58c17c">localhost</b>', g(1, w="लोकलहोस्ट", fx="pop"), "padding:22px 28px")}
 <div class="card" style="left:60px;top:905px;width:1010px;height:120px;padding:20px 28px" {g(5, w="पिछली", fx="pop")}><p style="margin:0;font-size:27px;color:#eef3fb"><b style="color:#ffd43b">memory[-6:]</b> &nbsp;3 questions + 3 answers go along</p><p style="margin-top:6px;font-size:23px">That is why “make it easier” works</p></div>
-{ring(1310, 235, 330, [[3, "listen"], [4, "speak"], [6, "listen"], [7, "speak"]])}
-{bub(1110, 580, 640, "You", MOON["said"], g(3, fx="pop"))}{bub(1220, 700, 640, "Jarvis", MOON["answer"], g(4, fx="pop"), False)}{bub(1110, 865, 640, "You", EASY["said"], g(6, fx="pop")).replace("865px", "862px")}{bub(1220, 962, 640, "Jarvis", EASY["answer"], g(7, fx="pop"), False).replace("font", "font")}
+{ring(1350, 215, 275, [[3, "listen"], [4, "speak"], [6, "listen"], [7, "speak"]])}
+<div class="sm">{bub(1110, 505, 660, "You", MOON["said"], g(3, fx="pop"))}{bub(1200, 624, 660, "Jarvis", MOON["answer"], g(4, fx="pop"), False)}{bub(1110, 782, 660, "You", EASY["said"], g(6, fx="pop"))}{bub(1200, 901, 660, "Jarvis", EASY["answer"], g(7, fx="pop"), False)}</div>
 </section>''')
 
 # 10 ---- voice
@@ -168,9 +169,9 @@ S.append(f'''<section class="scene" data-scene="voice">{prog(4, (1, 2, 3))}{ch("
 {editor(60, 260, 1040, 440, "mouth.py (simplified)", vc)}
 {card(1140, 260, 720, 130, '<b style="font:900 42px Inter Display,Inter">Kokoro</b><p style="margin-top:4px">an open voice model, about 340 MB</p>', g(0, w="कोकोरो", fx="pop"), "padding:20px 30px")}
 ''' + "".join(card(1140 + (i % 2) * 365, 415 + (i // 2) * 135, 355, 120, f'<b style="font:700 32px JB;color:#ffd43b">{n}</b><p style="margin-top:2px">{w}</p>', g(1, w="दो पुरुष" if i < 2 else "दो महिला", d=.2 * (i % 2), fx="pop"), "padding:20px 26px") for i, (n, w) in enumerate(vs)) + f'''
-<div class="mk" style="left:128px;top:627px;width:220px;height:46px;--m:0;opacity:var(--m)" {g(2, w="एस-डी", fx="mark")}></div>
+<div class="mk" style="left:122px;top:595px;width:178px;height:46px;--m:0;opacity:var(--m)" {g(2, w="एस-डी", fx="mark")}></div>
 {card(60, 730, 1040, 110, '<p style="margin:0;font-size:29px;color:#eef3fb">🔁 Without <b style="color:#ffd43b">wait()</b>, Jarvis starts to hear his own voice</p>', g(2, w="अपनी ही", fx="pop"), "padding:34px 30px")}
-{"".join(ring(x, 715, 300, fixed=s, attrs=g(3, w=w, fx="fade")) for x, s, w in ((1120, "listen", "नीला"), (1365, "think", "पीला"), (1610, "speak", "हरा")))}
+{"".join(ring(x, 735, 245, fixed=s, attrs=g(3, w=w, fx="fade")) for x, s, w in ((1125, "listen", "नीला"), (1378, "think", "पीला"), (1631, "speak", "हरा")))}
 {card(60, 865, 1040, 160, '<p style="margin:0">The window</p><b style="font:700 32px JB">tkinter</b><p style="margin-top:4px;font-size:24px">comes with Python on Windows and Mac. The ring is our own drawing.</p>', g(3, w="टी-किंटर", fx="pop"), "padding:20px 30px")}</section>''')
 
 # 11 ---- limits
@@ -217,10 +218,11 @@ S.append(f'''<section class="scene" data-scene="repo">{prog(5, (1, 2, 3, 4))}{ch
 # 14 + 15 ---- challenge, outro
 S.append(f'''<section class="scene" data-scene="challenge">{prog(None, (1, 2, 3, 4, 5))}{ch("YOUR TURN", "The challenge")}
 {card(130, 300, 800, 280, '<span class="num">1</span><h3>An alarm skill</h3><p class="hin">“जार्विस, दस मिनट बाद याद दिलाओ।”</p>', g(0, w="अलार्म", fx="pop"))}{card(990, 300, 800, 280, '<span class="num">2</span><h3>Your timetable</h3><p class="hin">“जार्विस, आज पहली क्लास किसकी है?”</p>', g(0, w="टाइम-टेबल", fx="pop"))}
+{tag(160, 512, "＋ add your line at the top of SKILLS", g(0, w="सबसे ऊपर", fx="pop"), "", 26)}
 <div class="win ed" style="left:130px;top:630px;width:1660px;height:150px" {g(1, w="नाम", fx="pop")}><div class="bar"><i></i><i></i><i></i><span class="nm">jarvis.py</span></div><div class="json" style="font-size:32px;padding:20px 34px">NAME = <span class="st hin">"मीरा"</span> &nbsp;<span class="cm"># call it anything you like</span></div></div>
 <div class="card" style="left:130px;top:830px;width:1660px;padding:24px 30px" {g(1, w="गिटहब लिंक", fx="pop")}><p style="margin:0;font:600 26px Inter;color:#9fb3cf">💬 Comment</p><h3 style="font:600 30px JB;margin-top:10px">Here's my version → github.com/&lt;you&gt;/jarvis-hindi</h3></div></section>''')
 S.append(f'''<section class="scene" data-scene="outro">{ch("TEACHER'S TIP", "&nbsp;")}
-<div class="quote" style="left:130px;top:300px;width:1660px" {g(0)}>“Ask AI only what <span {g(0, w="जाँच")}>you can check.</span></div><div class="quote" style="left:130px;top:420px;width:1660px;color:#ffd43b" {g(0, w="जो काम")}>When a job must be exact, give it to Python.”</div>
+<div class="quote" style="left:130px;top:290px;width:1660px;font-size:66px" {g(0)}>“Ask AI only what <span {g(0, w="जाँच")}>you can check.</span></div><div class="quote" style="left:130px;top:430px;width:1660px;color:#ffd43b;font-size:66px" {g(0, w="जो काम")}>When a job must be exact, give it to Python.”</div>
 {card(130, 770, 1000, 150, '<p style="margin:0">Ideas for later</p><h3>Jarvis that controls the laptop</h3>', g(1, w="लैपटॉप", fx="pop"), "padding:22px 30px")}<div class="sbtn" style="left:1250px;top:800px" {g(1, w="सब्सक्राइब", fx="pulse")}>▶ Subscribe</div></section>''')
 
 JS = """
@@ -248,19 +250,19 @@ const cap=(e,list,at,t,on)=>{let i=0;at.forEach((x,k)=>{if(t>=x)i=k});e.querySel
 window.LIVE.jhook=function(el,t,s){
  const st=s.steps,L=s.lens,V=(d,yaw,pitch,roll,x,y)=>({x:x||0,y:y||0,z:0,d,yaw,pitch,roll:roll||0}),b=st[3]-.35;
  // out of the ring's middle with a slow turn, a half circle around the laptop, then up as it comes apart
- place(el.querySelector('.w3'),cam([[0,V(-560,0,0,-46,0,-60)],[2.5,V(190,-7,-3,0,0,10)],[st[1],V(150,-12,-3,0)],[st[1]+L[1],V(60,-17,-2,0,-40,20)],[st[2]+.7,V(50,15,-2,0,40,20)],[b,V(90,19,-3,0)],[b+1.5,V(1180,0,-13,0,0,-90)],[s.dur+1,V(1320,-5,-11,0,0,-90)]],t),t);
+ place(el.querySelector('.w3'),cam([[0,V(-560,0,0,-46,0,-60)],[2.5,V(190,-7,-3,0,0,10)],[st[1],V(150,-12,-3,0)],[st[1]+L[1],V(60,-17,-2,0,-40,20)],[st[2]+.7,V(50,15,-2,0,40,20)],[b,V(90,19,-3,0)],[b+1.5,V(1020,0,-13,0,0,-130)],[s.dur+1,V(1130,-5,-11,0,0,-120)]],t),t);
  const w=el.querySelectorAll('.words');w[0].style.opacity=sm(st[1],st[1]+.3,t)*(1-sm(st[2]-.25,st[2]-.05,t));w[1].style.opacity=sm(st[2],st[2]+.3,t);
- [['.p1',-1130,-60,260],['.p2',0,-790,60],['.p3',1130,-60,260]].forEach(([q,x,y,z],i)=>{const e=el.querySelector(q),p=back(sm(b+.25+i*.55,b+1.15+i*.55,t));e.style.opacity=sm(b+.25+i*.55,b+.5+i*.55,t);e.style.transform=`translate3d(${x*p}px,${y*p}px,${-30+z*p}px) rotateY(${-x/1130*24*p}deg) scale(${.45+.55*p})`;});
+ [['.p1',-1080,-60,330],['.p2',0,-760,120],['.p3',1080,-60,330]].forEach(([q,x,y,z],i)=>{const e=el.querySelector(q),p=back(sm(b+.25+i*.55,b+1.15+i*.55,t));e.style.opacity=sm(b+.25+i*.55,b+.5+i*.55,t);e.style.transform=`translate3d(${x*p}px,${y*p}px,${-30+z*p}px) rotateY(${-x/1080*24*p}deg) scale(${.45+.55*p})`;});
  el.querySelector('.cutn').style.opacity=sm(st[2]-.3,st[2],t)*(1-sm(st[2]+L[2],st[2]+L[2]+.3,t));
  el.querySelector('.st3').style.filter=`blur(${(3*Math.max(0,1-Math.abs(t-b-.6)/.5)).toFixed(2)}px)`;
- cap(el.querySelector('.hcap'),['My own Jarvis, in Hindi','I ask a question','It answers in its own voice','Everything happens on this laptop'],[.4,st[1],st[2],b+.3],t,1-sm(st[3]+L[3]*.5,st[3]+L[3]*.56,t));
+ cap(el.querySelector('.hcap'),['My own Jarvis, in Hindi','I ask a question','It answers in its own voice','Everything happens on this laptop'],[.4,st[1],st[2],b+.3],t,1-sm(st[3]+L[3]*.44,st[3]+L[3]*.49,t));
  el.querySelectorAll('.hchips .chip').forEach((c,i)=>{const at=st[3]+[L[3]*.05,L[3]*.22,L[3]*.75][i],q=back(sm(at,at+.4,t)),on=sm(st[3]+L[3]*.52,st[3]+L[3]*.58,t);c.style.opacity=on*(i<2?1:sm(at,at+.2,t));c.style.transform=`translateY(${(1-q)*40}px)`;});
 };
 window.LIVE.jcine=function(el,t,s){
  const N=""" + json.dumps(N) + """,st=s.steps,L=s.lens,on=sm(.05,.8,t);el.style.opacity=on;
  el.querySelectorAll('.bars i').forEach(b=>b.style.height=118*io(sm(.2,1.2,t))+'px');
  const P=(k,d,yaw,pitch,roll,dy)=>({x:N[k][0],y:N[k][1]+(dy||0),z:N[k][2],d,yaw,pitch,roll:roll||0}),mid=st[3]+L[3]*.5;
- const c=cam([[0,P('mic',1700,0,-34,0,500)],[st[1]-.1,P('mic',420,8,-6)],[st[2]-.35,P('mic',300,-4,-3)],[st[2]+.75,P('ear',420,-16,-5,1.5)],[st[3]-.35,P('ear',330,-6,-3)],[st[3]+.75,P('brain',480,10,-6,-1.5)],[mid,P('brain',380,2,-3)],[mid+1,P('voice',430,18,-5,1.5)],[st[4]-.35,P('voice',360,10,-3)],[st[4]+.75,P('you',560,-8,-4)],[st[4]+L[4]+.6,P('you',330,0,-2)]],t);
+ const c=cam([[0,P('mic',1700,0,-34,0,500)],[st[1]-.1,P('mic',90,8,-6)],[st[2]-.35,P('mic',-30,-4,-3)],[st[2]+.75,P('ear',90,-16,-5,1.5)],[st[3]-.35,P('ear',0,-6,-3)],[st[3]+.75,P('brain',150,10,-6,-1.5)],[mid,P('brain',50,2,-3)],[mid+1,P('voice',100,18,-5,1.5)],[st[4]-.35,P('voice',30,10,-3)],[st[4]+.75,P('you',310,-8,-4)],[st[4]+L[4]+.6,P('you',80,0,-2)]],t);
  place(el.querySelector('.w3'),c,t);
  el.querySelectorAll('.node').forEach(n=>{const p=N[n.dataset.node],d=Math.hypot(p[0]-c.x,p[1]-c.y,p[2]-c.z);n.style.filter=`blur(${Math.min(8,Math.max(0,d-260)/150).toFixed(2)}px)`;n.style.opacity=1-.55*sm(700,1500,d);});
  const q=(k)=>el.querySelector(`[data-node=${k}]`),E=window.ENV.demo1||[],j=Math.floor((t-st[1])*25);

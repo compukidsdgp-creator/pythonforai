@@ -1,0 +1,163 @@
+{
+ "video": "pfa_jarvis",
+ "name": "Jarvis in Hindi",
+ "title": "Jarvis in Hindi: a free AI voice assistant with Python",
+ "h1": "Build a Jarvis that talks to you in Hindi",
+ "dek": "It hears you, thinks and answers in its own voice, all on your laptop. No API key, no bill and no daily limit.",
+ "description": "Build Jarvis in Hindi with Python: Whisper hears you, Gemma thinks with Ollama and Kokoro talks back. Free, on your own laptop, with full code.",
+ "card": "A Hindi voice assistant that lives on your own laptop.",
+ "thumb_alt": "My Jarvis in Hindi thumbnail: a green ring of light with a sound symbol, and the question Jarvis, what is the time in Hindi",
+ "category": "Projects",
+ "tech": "AI assistants",
+ "stack": [
+  "Python",
+  "Whisper",
+  "Ollama"
+ ],
+ "level": "For beginners who know basic Python.",
+ "project": "projects/jarvis-hindi",
+ "files": [
+  "ears.py",
+  "skills.py",
+  "brain.py",
+  "mouth.py",
+  "face.py",
+  "jarvis.py"
+ ],
+ "steps": [
+  {
+   "file": "ears.py",
+   "lines": [
+    "def cut",
+    "return np"
+   ],
+   "title": "Know when you stop talking",
+   "text": "The program listens to small pieces of sound. The first loud piece starts the recording, and one quiet second ends it."
+  },
+  {
+   "file": "ears.py",
+   "lines": [
+    "def to_text",
+    "return"
+   ],
+   "title": "Turn Hindi speech into text",
+   "text": "<code>language=\"hi\"</code> stops Whisper from guessing the language, and <code>initial_prompt</code> tells it which words to expect. That one line took us from 4 correct commands to 10."
+  },
+  {
+   "file": "skills.py",
+   "lines": [
+    "SKILLS = [",
+    "]"
+   ],
+   "title": "A list of skills",
+   "text": "Each line has the words to look for and the function that does the job. The first line that fits gets it, so put your own skill at the top."
+  },
+  {
+   "file": "skills.py",
+   "lines": [
+    "def has",
+    "return any"
+   ],
+   "title": "Forgive one letter",
+   "text": "<code>SequenceMatcher</code> gives two words a score from 0 to 1. ताइम and टाइम get 0.75, so they count as the same word. Now all 16 commands work."
+  },
+  {
+   "file": "skills.py",
+   "lines": [
+    "def tell_time",
+    "return"
+   ],
+   "title": "Exact jobs stay in Python",
+   "text": "An AI model on your laptop has no clock. Python reads the real time, so this answer is never a guess."
+  },
+  {
+   "file": "brain.py",
+   "lines": [
+    "def think",
+    "timeout"
+   ],
+   "title": "Ask the AI on your laptop",
+   "text": "Ollama runs Gemma and listens at an address on your own computer. The rules and the last three questions and answers go along, so “make it easier” makes sense."
+  },
+  {
+   "file": "mouth.py",
+   "lines": [
+    "def say",
+    "sd.wait"
+   ],
+   "title": "Talk back",
+   "text": "Kokoro makes the sound. <code>sd.wait()</code> waits until the sentence is over, otherwise Jarvis would hear his own voice."
+  },
+  {
+   "file": "jarvis.py",
+   "lines": [
+    "def called",
+    "return None"
+   ],
+   "title": "Answer only to the name",
+   "text": "If the first words are not the name, Jarvis stays quiet. Whisper sometimes writes the name as two words, so the code checks that too."
+  }
+ ],
+ "chapters": [
+  [
+   0,
+   "Jarvis answers"
+  ],
+  [
+   25,
+   "What we will build"
+  ],
+  [
+   56,
+   "How it works"
+  ],
+  [
+   84,
+   "Install and try it"
+  ],
+  [
+   112,
+   "Ears that hear Hindi"
+  ],
+  [
+   149,
+   "Exact skills"
+  ],
+  [
+   180,
+   "The common mistake"
+  ],
+  [
+   221,
+   "A brain on your laptop"
+  ],
+  [
+   266,
+   "Voice and face"
+  ],
+  [
+   298,
+   "The honest part"
+  ],
+  [
+   333,
+   "Inside Jarvis"
+  ],
+  [
+   361,
+   "Put it on GitHub"
+  ],
+  [
+   400,
+   "Your challenge"
+  ]
+ ],
+ "run_lead": "This is the heart of the skills part. Change what was heard, then run it. Nothing to install.",
+ "setup": "<li><b>Copy the project and install the libraries</b>You need Python 3.10 to 3.13 and a laptop with 8 GB of memory, better 16.<div class=\"cmd\"><span>pip install -r requirements.txt</span><button>Copy</button></div></li>\n<li><b>Install Ollama and get the AI model</b>Download the app from ollama.com, then run this command. The model is 3.3 GB.<div class=\"cmd\"><span>ollama pull gemma3:4b</span><button>Copy</button></div></li>\n<li><b>Try it by typing</b>No microphone is needed for this test.<div class=\"cmd\"><span>python jarvis.py --type</span><button>Copy</button></div></li>\n<li><b>Talk to it</b>The first start downloads the hearing and voice models, so give it a few minutes. When the ring says “Say: Jarvis”, start with the name.<div class=\"cmd\"><span>python jarvis.py</span><button>Copy</button></div></li>\n<li><b>Make it yours</b>Change <code>NAME</code> in jarvis.py, <code>CITY</code> in skills.py and <code>VOICE</code> in mouth.py.</li>",
+ "know": "<div><h3>It takes a few seconds</h3><p>On a 4-core computer the time came about 5 to 7 seconds after we stopped talking, and AI answers after about 9 to 17. A newer laptop can be faster.</p></div><div><h3>It can be wrong</h3><p>Once it heard आस्माल instead of आसमान, and the answer began with a wrong word. A small AI model also makes mistakes, so check anything important.</p></div><div><h3>The microphone stays open</h3><p>Sound is not saved and does not leave your laptop. Tell the people around you, and close the window when you are done.</p></div><div><h3>Does it work on a phone?</h3><p>No, it needs a laptop or a desktop computer. Internet is needed for the first downloads, the weather and opening websites.</p></div><div><h3>Less than 8 GB of memory?</h3><p>Use <code>gemma3:1b</code> in brain.py. It is a much smaller download and faster, but its answers are weaker.</p></div><div><h3>It does not hear you?</h3><p>Allow microphone access for the terminal in your system settings, and check that the right microphone is selected. If you see an error in the window, the terminal explains it.</p></div>",
+ "github": "Code, tests with real sentences and the README, under the MIT licence.",
+ "turn": "Add an alarm, or a skill that reads today's timetable. Give your assistant its own name, then share what you built.",
+ "share": "My own Jarvis in Hindi, with Python: ",
+ "needs": "Python 3.10+, 8 GB memory, Ollama, a microphone",
+ "seconds": 433
+}
