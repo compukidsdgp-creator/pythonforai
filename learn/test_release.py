@@ -32,7 +32,7 @@ def test_approved_waits_for_its_date_then_goes_live(root):
     live, new = R.site(WEB(root), FIRST); assert len(live) == len(new) == 3
     page, hub, known = (root / "website/learn/variables.html").read_text(), (root / "website/learn.html").read_text(), json.loads((root / "website/known.json").read_text())
     assert "your-first-program-print.html" in page and "for-loops.html" in page and "noindex" not in page + hub and "assets/js/ads.js" in page
-    assert hub.count('data-s="') == 3 and all(f"learn/{s}.html" in known for s in live) and "learn.html" in known
+    assert hub.count('<li data-s="') == 3 and hub.count('class="dc"') == 3 and all(f"learn/{s}.html" in known for s in live) and "learn.html" in known
     x = (root / "website/sitemap.xml").read_text(); assert x.count("/learn/") == 3 and x.count("/learn.html<") == 1
     assert R.site(WEB(root), "2027-01-05")[1] == [] and (root / "website/sitemap.xml").read_text() == x
 

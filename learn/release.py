@@ -55,12 +55,16 @@ def hub(plan, rows, live, asset, preview, base="learn/"):
         for x in mine:
             i = mine.index(x) + 1; items += f'<li data-s="{x["slug"]}"><b>{i}</b><a href="{base}{x["slug"]}.html">{two(L[x["slug"]].get("name2") or [L[x["slug"]]["name"]] * 2)}</a></li>' if x in on else f'<li class="soon"><b>{i}</b><span>{esc(x["title"])} <small>{two(["coming soon", "जल्द आएगा"])}</small></span></li>'
         out.append(f'<section><div><h2>{two(m["name"])}</h2><p>{two([f"{len(on)} of {len(mine)} lessons ready", f"{len(mine)} में से {len(on)} lessons तैयार"])}</p></div><ol>{items}</ol></section>')
-    order = [x["slug"] for x in rows if x["slug"] in live]; url = B.SITE + "/learn.html"
+    order = [x["slug"] for x in rows if x["slug"] in live]; mod = {x["slug"]: next(m["name"] for m in plan["modules"] if m["n"] == x["module"]) for x in rows}; name = lambda s: two(L[s].get("name2") or [L[s]["name"]] * 2)
+    rail = "".join(f'<button><b>{i}</b><span>{name(s)}</span></button>' for i, s in enumerate(order, 1))
+    cards = "".join(f'<article class="dc" data-s="{s}"><pre>{chr(10).join(B.highlight(L[s]["hero"], "a.py"))}</pre><div class="in"><small>{two(mod[s])}</small><h2>{name(s)}</h2><p>{two(L[s]["dek"])}</p><div class="ft"><a class="p" href="{base}{s}.html">{two(["Open the lesson", "Lesson खोलिए"])}</a><span class="x">{two([f"{len(L[s]['tasks'])} challenges"] * 2)}</span></div></div></article>' for s in order)
+    drum = lambda x: (ROOT / f"blog/drum.{x}").read_text(encoding="utf-8")
+    url = B.SITE + "/learn.html"
     d = "Learn Python step by step with short animated lessons, live code and checked challenges. From print() to Pandas and Matplotlib. Free, in English and Hindi."
     meta = f'<meta name="description" content="{d}"><link rel="canonical" href="{url}"><meta property="og:title" content="Learn Python with ease"><meta property="og:description" content="{d}"><meta property="og:url" content="{url}">' + ('<meta name="robots" content="noindex">' if preview else "")
     ld = {"@context": "https://schema.org", "@type": "Course", "name": "Learn Python with ease", "description": d, "url": url, "inLanguage": ["en", "hi"], "isAccessibleForFree": True, "provider": {"@type": "Organization", "name": "Python for AI", "url": B.SITE + "/"}}
     t = re.sub(r"\{\{=(.*?)\|(.*?)\}\}", lambda x: two([x[1], x[2]]), (ROOT / "learn/hub.html").read_text(encoding="utf-8"))
-    v = dict(META=meta, LD=B.js(ld), INTER=asset("inter.woff2"), LOGO=asset("logo.webp", B.LOGO), FIRST=f"{base}{order[0]}.html", MODULES="".join(out), TASKS=B.js({s: len(L[s]["tasks"]) for s in order}), ADS="" if preview else '<script src="assets/js/ads.js" async></script>')
+    v = dict(META=meta, LD=B.js(ld), INTER=asset("inter.woff2"), JB=asset("jetbrains-mono.woff2"), RAIL=rail, CARDS=cards, DRUMCSS=drum("css"), DRUMJS=drum("js"), LOGO=asset("logo.webp", B.LOGO), FIRST=f"{base}{order[0]}.html", MODULES="".join(out), TASKS=B.js({s: len(L[s]["tasks"]) for s in order}), ADS="" if preview else '<script src="assets/js/ads.js" async></script>')
     return re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m[1]], t)
 
 
