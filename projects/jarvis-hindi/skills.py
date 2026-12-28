@@ -11,7 +11,7 @@ NOTES = Path("notes.txt")
 DAYS = ["सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार", "रविवार"]
 MONTHS = ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"]
 SITES = {"यूट्यूब": "https://www.youtube.com", "गूगल": "https://www.google.com", "गिटहब": "https://github.com"}
-CITY = "Durgapur"
+CITY = ("दुर्गापुर", "Durgapur")          # what Jarvis says, and what the map search needs
 
 
 def part_of_day(hour):
@@ -31,11 +31,11 @@ def tell_date(text, now=None):
 
 def weather(text):
     try:
-        place = requests.get("https://geocoding-api.open-meteo.com/v1/search", params={"name": CITY, "count": 1, "language": "hi"}, timeout=10).json()["results"][0]
+        place = requests.get("https://geocoding-api.open-meteo.com/v1/search", params={"name": CITY[1], "count": 1}, timeout=10).json()["results"][0]
         now = requests.get("https://api.open-meteo.com/v1/forecast", params={"latitude": place["latitude"], "longitude": place["longitude"], "current": "temperature_2m,relative_humidity_2m"}, timeout=10).json()["current"]
     except (requests.RequestException, KeyError, IndexError, ValueError):
         return "मौसम की जानकारी अभी नहीं मिली। इंटरनेट देख लीजिए।"
-    return f"{place['name']} में अभी {round(now['temperature_2m'])} डिग्री तापमान है, और नमी {now['relative_humidity_2m']} प्रतिशत।"
+    return f"{CITY[0]} में अभी {round(now['temperature_2m'])} डिग्री तापमान है, और नमी {now['relative_humidity_2m']} प्रतिशत।"
 
 
 def open_site(text):

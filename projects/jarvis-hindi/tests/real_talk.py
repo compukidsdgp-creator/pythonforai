@@ -5,7 +5,7 @@ import numpy as np, soundfile as sf
 R = Path("../../studio"); sys.path.insert(0, str(R)); import clips as C
 import brain, ears, jarvis, mouth, skills
 wav = lambda f: np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i',str(f),'-f','f32le','-ac','1','-ar','16000','-'],capture_output=True,check=True).stdout,np.float32)
-Q = ["जार्विस, अभी समय क्या हुआ है?","जार्विस, नोट करो कि कल फ़ीस जमा करनी है।","जार्विस, आसमान नीला क्यों दिखता है?","जार्विस, इसे और आसान करके बताओ।","जार्विस, परीक्षा से पहले घबराहट हो तो क्या करूँ?","जार्विस, आज मौसम कैसा है?"]
+Q = ["जार्विस, अभी समय क्या हुआ है?","जार्विस, नोट करो कि कल फ़ीस जमा करनी है।","जार्विस, आसमान नीला क्यों दिखता है?","जार्विस, बारिश कैसे होती है?","जार्विस, इसे और आसान करके बताओ।","जार्विस, पाइथन क्या है?","जार्विस, चाँद क्यों चमकता है?","जार्विस, इसे और आसान करके बताओ।","जार्विस, परीक्षा से पहले घबराहट हो तो क्या करूँ?","जार्विस, आज मौसम कैसा है?"]
 subprocess.run(["ollama", "pull", brain.MODEL], check=True, capture_output=True); ears.to_text(np.zeros(16000, np.float32)); mouth.make("तैयार"); brain.think("नमस्ते"); brain.memory.clear()
 out = R / "voice/pfa_jarvis"; log = []; os.environ["TZ"] = "Asia/Kolkata"; time.tzset()
 def speak(text):
