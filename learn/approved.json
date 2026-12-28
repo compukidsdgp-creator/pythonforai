@@ -1,4 +1,8 @@
 {
+ "comments-and-docstrings": {
+  "day": "2026-12-28",
+  "mark": "5d2066c00b26c533"
+ },
  "escape-characters": {
   "day": "2026-12-28",
   "mark": "5c7e3e7f0bc1acf6"
@@ -7,13 +11,25 @@
   "day": "2026-12-27",
   "mark": "72967bf5f42c2a5f"
  },
+ "indentation": {
+  "day": "2026-12-28",
+  "mark": "1e2cd6343ee97656"
+ },
  "install-python-and-vs-code": {
   "day": "2026-12-28",
   "mark": "b813d6e24b9a3f9e"
  },
+ "naming-rules-and-good-names": {
+  "day": "2026-12-28",
+  "mark": "769352335f273d79"
+ },
  "print-with-sep-and-end": {
   "day": "2026-12-28",
   "mark": "c5755f3f50cf78b3"
+ },
+ "reading-error-messages": {
+  "day": "2026-12-28",
+  "mark": "b64ab6d1c3caa90c"
  },
  "variables": {
   "day": "2026-12-27",
