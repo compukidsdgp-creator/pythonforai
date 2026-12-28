@@ -19,6 +19,7 @@ import skills
     ("सुनो जार्विस मौसम कैसा है", "मौसम कैसा है"),
     ("जार्विस", ""),
     ("मम्मी खाना कब बनेगा", None),
+    ("यह सर्विस अच्छी है", None),
 ])
 def test_only_answers_to_its_name(heard, question):
     assert jarvis.called(heard) == question
@@ -36,6 +37,8 @@ def test_date():
 
 def test_right_skill_gets_the_job():
     assert skills.find("अभी समय क्या हुआ है") is skills.tell_time
+    for q in ("कितने बजे हैं", "अभी समय क्या है", "समय क्या है", "अभी टाइम क्या हो रहा है", "टाइम बताओ"):
+        assert skills.find(q) is skills.tell_time, q
     assert skills.find("आज तारीख़ क्या है") is skills.tell_date
     assert skills.find("नोट करो कि कल फ़ीस जमा करनी है") is skills.save_note
     assert skills.find("मेरे नोट सुनाओ") is skills.read_notes
@@ -48,6 +51,8 @@ def test_notes(tmp_path, monkeypatch):
     assert skills.read_notes("") == "अभी कोई नोट नहीं है।"
     assert skills.save_note("नोट करो कि कल फ़ीस जमा करनी है।") == "लिख लिया।"
     assert skills.read_notes("") == "आपके नोट: कल फ़ीस जमा करनी है।"
+    skills.save_note("नोट कर लो कि दूध लाना है")
+    assert skills.read_notes("").endswith("दूध लाना है।")
     skills.save_note("नोट करो की मम्मी की दवाई लानी है")
     assert "मम्मी की दवाई लानी है" in skills.read_notes("")
 
@@ -70,12 +75,38 @@ def test_answer_has_only_words_to_speak():
 def test_brain_remembers_the_last_talk(monkeypatch):
     sent = []
     class R:
+        status_code = 200
         def raise_for_status(self): pass
         def json(self): return {"message": {"content": "ठीक है।"}}
     monkeypatch.setattr(requests, "post", lambda url, json, timeout: sent.append(json["messages"]) or R())
     brain.memory.clear(); brain.think("पहला"); brain.think("दूसरा")
     assert [m["content"] for m in sent[1]][1:] == ["पहला", "ठीक है।", "दूसरा"]
     brain.memory.clear()
+
+
+def test_empty_answer_is_never_spoken(monkeypatch):
+    class R:
+        status_code = 200
+        def raise_for_status(self): pass
+        def json(self): return {"message": {"content": "😊"}}
+    monkeypatch.setattr(requests, "post", lambda *a, **k: R())
+    assert "फिर पूछिए" in brain.think("नमस्ते") and not brain.memory
+    R.status_code = 404
+    assert "मॉडल नहीं मिला" in brain.think("नमस्ते")
+
+
+def test_a_problem_does_not_stop_jarvis(monkeypatch):
+    seen, tries = [], []
+    class Stop(BaseException): pass
+    def broken(face):
+        tries.append(1)
+        if len(tries) == 3: raise Stop
+        raise OSError("no microphone")
+    monkeypatch.setattr(jarvis, "_listen", broken); monkeypatch.setattr(jarvis.time, "sleep", lambda s: None)
+    face = type("F", (), {"show": lambda self, state, text=None: seen.append(text)})()
+    with pytest.raises(Stop):
+        jarvis.listen_forever(face)
+    assert len(tries) == 3 and "OSError" in seen[0]
 
 
 def test_recording_stops_after_a_quiet_second():

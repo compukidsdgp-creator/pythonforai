@@ -35,7 +35,7 @@ def record():
             while True:
                 yield mic.read(BLOCK)[0][:, 0].copy()
         b = blocks()
-        room = float(np.median([np.sqrt(np.mean(next(b) ** 2)) for _ in range(5)]))
+        room = min(0.02, float(np.median([np.sqrt(np.mean(next(b) ** 2)) for _ in range(5)])))
         return cut(b, room)
 
 
@@ -44,7 +44,11 @@ def to_text(sound, language="hi"):
     global _model
     if _model is None:
         from faster_whisper import WhisperModel
-        _model = WhisperModel(MODEL, device="cpu", compute_type="int8")
+        try:                                        # already downloaded: no internet needed
+            _model = WhisperModel(MODEL, device="cpu", compute_type="int8", local_files_only=True)
+        except Exception:
+            print("Downloading the hearing model (only the first time) …")
+            _model = WhisperModel(MODEL, device="cpu", compute_type="int8")
     parts, _ = _model.transcribe(sound, language=language, initial_prompt=WORDS,
                                  condition_on_previous_text=False, vad_filter=True)
     return " ".join(p.text.strip() for p in parts).strip()

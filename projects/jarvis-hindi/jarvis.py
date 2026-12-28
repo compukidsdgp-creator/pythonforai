@@ -5,6 +5,7 @@
 """
 import argparse
 import threading
+import time
 from difflib import SequenceMatcher
 
 import brain
@@ -18,7 +19,8 @@ def called(text):
     words = text.replace(",", " ").replace("।", " ").split()
     for i in range(min(3, len(words))):             # 'सुनो जार्विस …' also works
         for n in (1, 2):                            # Whisper sometimes writes 'जार विस'
-            if SequenceMatcher(None, "".join(words[i:i + n]), NAME).ratio() >= 0.7:
+            word = "".join(words[i:i + n])
+            if word[0] == NAME[0] and SequenceMatcher(None, word, NAME).ratio() >= 0.7:     # same first letter, so not 'सर्विस'
                 return " ".join(words[i + n:])
     return None
 
@@ -30,9 +32,24 @@ def answer(question):
 
 
 def listen_forever(face):
+    """One problem (no microphone, no internet …) must not switch Jarvis off silently."""
+    while True:
+        try:
+            _listen(face)
+        except Exception as problem:
+            print("Problem:", problem)
+            face.show("sleep", f"Problem: {type(problem).__name__}. See the terminal.")
+            time.sleep(3)
+
+
+def _listen(face):
+    import numpy as np
+
     import ears
     import mouth
-    mouth.make("तैयार")                             # load the voice before the first question
+    face.show("think", "Loading. The first time takes a few minutes …")
+    ears.to_text(np.zeros(ears.RATE, np.float32))   # load both models before the first question
+    mouth.make("तैयार")
     while True:
         face.show("sleep", "")
         heard = ears.to_text(ears.record())

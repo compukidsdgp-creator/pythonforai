@@ -47,7 +47,7 @@ def open_site(text):
 
 
 def save_note(text):
-    note = re.sub(r"^.*?(नोट\s+क\S+|याद\s+रख\S*|लिख\s+लो)", "", text)          # keep only what comes after the order
+    note = re.sub(r"^.*?(नोट\s+कर\s+(?:लो|दो|लेना|देना)|नोट\s+क\S+|याद\s+रख\s+लो|याद\s+रख\S*|लिख\s+लो)", "", text)          # keep only what comes after the order
     note = re.sub(r"^\s*(कि|की)\s+", "", note).strip(" ,।")
     if not note:
         return "क्या लिखना है?"
@@ -65,8 +65,9 @@ def read_notes(text):
 
 # The first skill whose words are all in the sentence gets the job.
 SKILLS = [
-    (("नोट", "सुनाओ"), read_notes), (("नोट", "करो"), save_note), (("याद", "रखो"), save_note), (("लिख", "लो"), save_note),
-    (("समय", "हुआ"), tell_time), (("समय", "बताओ"), tell_time), (("टाइम", "बताओ"), tell_time), (("टाइम", "हुआ"), tell_time), (("तारीख",), tell_date),
+    (("नोट", "करो"), save_note), (("नोट", "कर", "लो"), save_note), (("नोट", "सुनाओ"), read_notes), (("याद", "रखो"), save_note), (("लिख", "लो"), save_note),
+    (("समय", "हुआ"), tell_time), (("समय", "बताओ"), tell_time), (("टाइम", "बताओ"), tell_time), (("टाइम", "हुआ"), tell_time),
+    (("कितने", "बजे"), tell_time), (("अभी", "समय"), tell_time), (("अभी", "टाइम"), tell_time), (("समय", "क्या", "है"), tell_time), (("तारीख",), tell_date),
     (("मौसम",), weather), (("तापमान",), weather), (("खोलो",), open_site),
 ]
 

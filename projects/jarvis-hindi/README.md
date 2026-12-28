@@ -13,7 +13,7 @@ Say "जार्विस, अभी समय क्या हुआ है?" 
 
 ## You need
 - Windows, Mac or Linux, Python 3.10 to 3.13, and a microphone
-- 8 GB RAM or more. With less, use `gemma3:1b` in `brain.py`: it is faster, but its answers are weaker
+- 8 GB RAM, better 16. In our run the program used about 1.5 GB and the AI model 2.9 GB. With less, use `gemma3:1b` in `brain.py`: it is faster, but its answers are weaker
 - About 5 GB of free space. The models are downloaded once
 
 ## Start
@@ -26,13 +26,13 @@ On Linux, also install `libportaudio2` and `python3-tk`. On a Mac, allow the ter
 Change `CITY` in `skills.py` for your own weather.
 
 ## Good to know
-- **It takes a moment.** On a 4-core computer without a graphics card, the time came after 4 to 6 seconds and AI answers after 8 to 16 (two runs on 28 December 2026).
+- **It takes a moment.** On a 4-core computer, after you stop talking, the time came in about 5 to 7 seconds and AI answers in about 9 to 17 (two runs on 28 December 2026). The first question can be slower.
 - **It can hear a word wrongly**, and a small AI model can be wrong. Check anything important yourself.
 - **The microphone stays open while the window is open.** Sound is not saved and does not leave the laptop. Tell the people around you, and close the window when you do not need it.
 - **Internet** is used only for the downloads, the weather skill (it sends the city) and opening a website.
 
 ## Add a skill
-Write a function in `skills.py` that takes the sentence and returns the answer. Then add one line to `SKILLS` with the words that should call it.
+Write a function in `skills.py` that takes the sentence and returns the answer. Then add one line at the top of `SKILLS` with the words that should call it. The first line that fits gets the job.
 
 ## Tests
 `pip install pytest`, then `pytest -q`. No microphone, internet or AI model needed. `tests/heard.json` has what Whisper really wrote for 12 Hindi sentences in two computer voices. The first version sent 4 of the 16 commands to the right skill. The word list raised that to 10, and forgiving word matching to 16.

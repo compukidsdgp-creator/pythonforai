@@ -1,0 +1,193 @@
+{
+ "id": "pfa_jarvis",
+ "views": {
+  "face": [
+   "hook+8",
+   [
+    500,
+    100,
+    900,
+    850
+   ]
+  ]
+ },
+ "reels": [
+  {
+   "n": 1,
+   "kind": "hook",
+   "title": "My Jarvis talks in Hindi, free 🤖 No API key #shorts",
+   "text": "A Hindi voice assistant that hears, thinks and talks on your own laptop. Whisper, Gemma and Kokoro with Python. No API key, no daily limit.",
+   "tags": [
+    "jarvis",
+    "python",
+    "aiassistant",
+    "ollama",
+    "pythonprojects"
+   ],
+   "say": [
+    "मेरा जार्विस हिंदी में बोलता है!",
+    "न एपीआई की चाहिए, न रोज़ की कोई लिमिट।",
+    "और यह किसी सर्वर पर नहीं, सीधे लैपटॉप पर चलता है।",
+    "व्हिस्पर आपकी हिंदी को टेक्स्ट बनाता है।",
+    "जेम्मा उसी लैपटॉप पर जवाब सोचता है।",
+    "और कोकोरो वो जवाब बोलकर सुनाता है।",
+    "पर पहले यह सोलह में से सिर्फ़ चार काम सही करता था। क्यों?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "My Jarvis talks in Hindi",
+    "No API key. No daily limit",
+    "It runs on this laptop",
+    "Whisper hears Hindi",
+    "Gemma thinks, offline",
+    "Kokoro says the answer",
+    "At first: only 4 of 16. Why?",
+    "Full video + free code"
+   ],
+   "shots": [
+    [
+     "face"
+    ],
+    [
+     "face"
+    ],
+    [
+     "face"
+    ],
+    [
+     "face"
+    ],
+    [
+     "face"
+    ],
+    [
+     "face"
+    ],
+    [
+     "face"
+    ],
+    [
+     "face"
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "kind": "value",
+   "title": "Whisper heard the wrong Hindi word 😵 2 fixes #shorts",
+   "text": "Whisper can spell a Hindi word differently, so an exact match fails. Give it your words in initial_prompt and accept close matches with difflib.",
+   "tags": [
+    "whisper",
+    "python",
+    "hindi",
+    "speechtotext",
+    "pythontips"
+   ],
+   "say": [
+    "मैंने कहा समय, उसने लिखा समें!",
+    "व्हिस्पर हिंदी सुन लेता है, पर स्पेलिंग कभी-कभी बदल देता है।",
+    "कोड ठीक वही शब्द ढूँढे, तो काम होता ही नहीं।",
+    "पहला इलाज — इनिशियल प्रॉम्प्ट में अपने शब्द लिखिए।",
+    "दूसरा — डिफ़-लिब से मिलते-जुलते शब्द भी मान लीजिए।",
+    "सोलह में से चार सही थे, अब सोलह के सोलह।",
+    "इसी से बना वो जार्विस, जो लैपटॉप पर हिंदी में बात करता है।",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "I said समय. It wrote समें",
+    "Whisper changes the spelling",
+    "Exact match? Nothing happens",
+    "Fix 1: initial_prompt",
+    "Fix 2: difflib",
+    "4 of 16 became 16 of 16",
+    "We built a Hindi Jarvis",
+    "Full video + free code"
+   ],
+   "shots": [
+    [
+     "face"
+    ],
+    [
+     "face"
+    ],
+    [
+     "face"
+    ],
+    [
+     "face"
+    ],
+    [
+     "face"
+    ],
+    [
+     "face"
+    ],
+    [
+     "face"
+    ],
+    [
+     "face"
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "kind": "teaser",
+   "title": "Your AI model has no clock ⏰ #shorts",
+   "text": "A local AI model can only guess the time. Let Python do the exact jobs and let the AI think about the rest.",
+   "tags": [
+    "ai",
+    "python",
+    "ollama",
+    "jarvis",
+    "learnpython"
+   ],
+   "say": [
+    "एआई मॉडल के पास घड़ी नहीं होती!",
+    "लैपटॉप पर चल रहे मॉडल से समय पूछिए, तो वो बस अंदाज़ा लगाएगा।",
+    "जवाब सुनने में सही लगेगा, पर ग़लत हो सकता है।",
+    "इसलिए पक्का काम पाइथन को दीजिए।",
+    "डेट-टाइम डॉट नाउ, और समय बिल्कुल सही।",
+    "बाक़ी सवाल एआई को सोचने दीजिए।",
+    "हमारा हिंदी जार्विस ऐसे ही चलता है। पूरा कैसे बना?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "Your AI has no clock",
+    "Ask it the time: it guesses",
+    "Sounds right. Can be wrong",
+    "Exact jobs go to Python",
+    "datetime.now()",
+    "Let the AI think",
+    "How does our Jarvis work?",
+    "Full video + free code"
+   ],
+   "shots": [
+    [
+     "face"
+    ],
+    [
+     "face"
+    ],
+    [
+     "face"
+    ],
+    [
+     "face"
+    ],
+    [
+     "face"
+    ],
+    [
+     "face"
+    ],
+    [
+     "face"
+    ],
+    [
+     "face"
+    ]
+   ]
+  }
+ ]
+}

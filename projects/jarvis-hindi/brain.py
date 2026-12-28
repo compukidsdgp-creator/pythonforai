@@ -22,11 +22,15 @@ def think(question):
     try:
         r = requests.post(URL, json={"model": MODEL, "messages": messages, "stream": False,
                                      "options": {"temperature": 0.3, "num_predict": 160}}, timeout=180)
+        if r.status_code == 404:
+            return "मॉडल नहीं मिला। पहले ओलामा पुल वाली कमांड चलाइए।"
         r.raise_for_status()
         answer = clean(r.json()["message"]["content"])
     except requests.ConnectionError:
         return "मेरा दिमाग़ बंद है। पहले ओलामा चालू कीजिए।"
     except (requests.RequestException, KeyError, ValueError):
+        return "जवाब नहीं बन पाया। एक बार फिर पूछिए।"
+    if not answer:
         return "जवाब नहीं बन पाया। एक बार फिर पूछिए।"
     memory.extend([{"role": "user", "content": question}, {"role": "assistant", "content": answer}])
     return answer
