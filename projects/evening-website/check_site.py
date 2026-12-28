@@ -7,8 +7,8 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 BIG = 500 * 1024                                     # a picture over 500 KB is slow on a phone
-LEFTOVER = r"\[?your[ .]?name\]?|lorem ipsum|project one|your\.email|goes here|john doe"
-PRIVATE = {"a phone number": r"(?<![\w.])(?:\+\d{1,3}[ -]?)?(?:\d[ -]?){10}(?![\w.])", "a date of birth": r"(?i)\b(?:born on|date of birth|dob)\b", "a secret key": r"\b(?:sk-|ghp_|github_pat_|AIza)[\w-]{16,}"}
+LEFTOVER = r"\[your [\w ]+\]|\byour[ .]?name\b|lorem ipsum|\bproject (?:one|1)\b|your[ .]email|description of your project|john doe"
+PRIVATE = {"a phone number": r"(?<!\d)(?:(?:\+|00)?91[ -]?|0)?[6-9]\d{4}[ -]?\d{5}(?!\d)|\+\d[\d ()-]{8,16}\d|\btel:|wa\.me/", "a date of birth": r"(?i)\b(?:born on|date of birth|birthday|dob)\b|जन्मतिथि|जन्मदिन", "a secret key": r"\b(?:sk-|ghp_|github_pat_|AIza)[\w-]{16,}"}
 
 
 class Page(HTMLParser):
@@ -22,7 +22,9 @@ class Page(HTMLParser):
         if tag == "meta" and a.get("name") == "viewport": self.has.add("viewport")
         if tag == "title": self.has.add("title")
         if tag == "img" and "alt" not in a: self.no_alt += 1
-        self.links += [a[k] for k in ("href", "src") if a.get(k)]
+        self.links += [a[k] for k in ("href", "src", "poster") if a.get(k)]
+        self.links += [s.split()[0] for s in (a.get("srcset") or "").split(",") if s.strip()]
+        self.words += [a[k] for k in ("alt", "content") if a.get(k)]
 
     def handle_endtag(self, tag):
         if tag in ("script", "style"): self.skip -= 1
@@ -44,6 +46,19 @@ def same_letters(root, file):
     return True, None
 
 
+def check_link(root, folder, where, link):
+    u = urlsplit(link)
+    if u.scheme == "file" or len(u.scheme) == 1: return [("STOP", f"{where}: {link} is a file on your own computer. Nobody else can open it")]
+    if u.scheme or u.netloc or not u.path: return []
+    if u.path.startswith("/"): return [("LOOK", f"{where}: {link} starts with /. It breaks if the site lives in a folder like name.github.io/my-site")]
+    target = folder / unquote(u.path)
+    ok, close = same_letters(root, target / "index.html" if u.path.endswith("/") else target)
+    if not ok: return [("STOP", f"{where}: {link} is missing" + (f". Did you mean {close}? Big and small letters count" if close else ""))]
+    if any(p.startswith("_") for p in Path(unquote(u.path)).parts) and not (root / ".nojekyll").exists():
+        return [("STOP", f"{where}: {link} starts with _. GitHub leaves such files out, unless you add an empty file named .nojekyll")]
+    return []
+
+
 def check(folder):
     """[(level, sentence)]: STOP = fix it before you publish, LOOK = please check."""
     root, out = Path(folder), []
@@ -54,19 +69,19 @@ def check(folder):
         out.append(("STOP", f"The start page must be named index.html" + (f", not {other}" if other else "")))
     for file in sorted(p for p in root.rglob("*") if p.suffix.lower() in (".html", ".htm")):
         page, where = Page(), file.relative_to(root).as_posix(); page.feed(file.read_text(encoding="utf-8", errors="replace"))
-        for link in page.links:
-            u = urlsplit(link)
-            if u.scheme or u.netloc or not u.path: continue
-            if u.path.startswith("/"): out.append(("LOOK", f"{where}: {link} starts with /. It breaks if the site lives in a folder like name.github.io/my-site")); continue
-            target = file.parent / unquote(u.path); ok, close = same_letters(root, target / "index.html" if u.path.endswith("/") else target)
-            if not ok: out.append(("STOP", f"{where}: {link} is missing" + (f". Did you mean {close}? Big and small letters count" if close else "")))
+        for link in page.links: out += check_link(root, file.parent, where, link)
         for need, why in (("title", "no <title>, so the browser tab has no name"), ("viewport", "no viewport line, so it is tiny on a phone"), ("lang", "no language in <html>")):
             if need not in page.has: out.append(("LOOK", f"{where}: {why}"))
         if page.no_alt: out.append(("LOOK", f"{where}: {page.no_alt} picture(s) without a description (alt)"))
         text = " ".join(page.words)
         if m := re.search(LEFTOVER, text, re.I): out.append(("STOP", f"{where}: “{m[0]}” is still there"))
         for name, rx in PRIVATE.items():
-            if re.search(rx, file.read_text(encoding="utf-8", errors="replace") if name == "a secret key" else text): out.append(("STOP", f"{where}: it looks like {name}. Everybody can read this page"))
+            if name != "a secret key" and re.search(rx, text + " " + " ".join(page.links)): out.append(("STOP", f"{where}: it looks like {name}. Everybody can read this page"))
+    for file in sorted(p for p in root.rglob("*") if p.suffix.lower() in (".html", ".htm", ".css", ".js", ".json", ".txt", ".md")):
+        code, where = file.read_text(encoding="utf-8", errors="replace"), file.relative_to(root).as_posix()
+        if re.search(PRIVATE["a secret key"], code): out.append(("STOP", f"{where}: it looks like a secret key. Everybody can read this file"))
+        if file.suffix.lower() == ".css":
+            for link in re.findall(r"""url\(\s*["']?([^"')]+)""", code): out += check_link(root, file.parent, where, link.strip())
     for p in root.rglob("*"):
         if p.suffix.lower() in (".jpg", ".jpeg", ".png", ".gif", ".webp") and p.stat().st_size > BIG: out.append(("LOOK", f"{p.relative_to(root).as_posix()}: {p.stat().st_size / 1024 / 1024:.1f} MB is slow on a phone"))
     return out

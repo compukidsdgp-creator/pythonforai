@@ -2,7 +2,7 @@
 const sections = [...document.querySelectorAll("section[data-fm]")];
 const tune = document.getElementById("tune"), needle = document.getElementById("needle");
 const marks = document.getElementById("marks"), stations = document.getElementById("stations");
-const LOW = 85, HIGH = 111;
+const LOW = 85, HIGH = 111;                                // the same numbers as min and max in index.html
 const place = fm => (fm - LOW) / (HIGH - LOW) * 100 + "%";
 
 for (let fm = LOW; fm <= HIGH; fm++) {

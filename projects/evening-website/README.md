@@ -11,6 +11,11 @@ Three prompts for Claude, one check in Python, and a free home on GitHub Pages. 
 
 Open `site/index.html` with a double click to see it.
 
+## Make it yours
+1. Put all the files in one folder.
+2. In `index.html`, replace Tara’s name, her texts and the last line of the page.
+3. Change the link `https://github.com/` to your own profile.
+
 ## Check it
 ```
 python check_site.py site
@@ -18,7 +23,7 @@ python check_site.py site
 It looks for a wrong start page, missing files, **big and small letters in file names**, leftover text such as “Your Name”, heavy pictures, and private details such as a phone number.
 
 ## Put it online, free
-1. On GitHub, make a new **public** repository. Name it `your-username.github.io`, with your own username in small letters.
+1. Make a free account on GitHub, then a new **public** repository. Name it `your-username.github.io`, with your own username in small letters.
 2. “Add file”, “Upload files”. Drag in the files **from inside** `site/`, not the folder. Press “Commit changes”.
 3. “Settings”, “Pages”. Source: **Deploy from a branch**. Branch: **main**, folder **/ (root)**. Save.
 4. Open `https://your-username.github.io`. It can take up to 10 minutes.
@@ -33,6 +38,6 @@ To change something later, open the file on GitHub, press the pencil, edit and c
 - The font is Jost, under the SIL Open Font License (`site/jost-LICENSE.txt`).
 
 ## Tests
-`pytest -q` runs 19 tests on Windows and Linux.
+`pip install -r requirements.txt`, then `pytest -q`. The tests run on Windows and Linux.
 
 Licence: MIT
