@@ -1,0 +1,105 @@
+{
+ "id": "pfa_claude_cronjob",
+ "views": {},
+ "reels": [
+  {
+   "n": 1,
+   "kind": "hook",
+   "title": "My websites get checked while I sleep 😴 #shorts",
+   "text": "Claude writes the code once. cron-job.org rings every morning, and GitHub Actions checks every website. A message comes only when something changed.",
+   "tags": [
+    "claudeai",
+    "githubactions",
+    "python",
+    "automation",
+    "cronjob"
+   ],
+   "say": [
+    "आप सो रहे हैं, और काम हो रहा है!",
+    "रोज़ सुबह हर वेबसाइट खोलकर देखना बोरिंग काम है।",
+    "क्लॉड ने इसका कोड एक बार लिखकर दे दिया।",
+    "अब सुबह एक घंटी बजती है।",
+    "गिटहब का कंप्यूटर हर वेबसाइट खोलता है।",
+    "कुछ बिगड़ा हो, तभी मैसेज आता है।",
+    "पर घंटी गिटहब की अपनी घड़ी क्यों नहीं बजाती?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "You sleep. The work gets done",
+    "Open every site, every day?",
+    "Claude wrote the code once",
+    "One bell every morning",
+    "GitHub opens every site",
+    "A message only if it breaks",
+    "Why not GitHub’s own clock?",
+    "Full video + free code"
+   ]
+  },
+  {
+   "n": 2,
+   "kind": "value",
+   "title": "“200 OK” does not mean your site is fine 👀 #shorts",
+   "text": "A wrong page can answer 200 too. Look for words that are only on the right page.",
+   "tags": [
+    "python",
+    "webdev",
+    "websitemonitoring",
+    "githubactions",
+    "coding"
+   ],
+   "say": [
+    "दो सौ ओके — फिर भी पेज ग़लत!",
+    "ज़्यादातर जाँच सिर्फ़ एक नंबर देखती है।",
+    "दो सौ, यानी पेज खुल गया।",
+    "पर कौन-सा पेज खुला, यह नंबर नहीं बताता।",
+    "हल आसान है — पेज पर अपने शब्द ढूँढिए।",
+    "शब्द नहीं मिले, तो कुछ गड़बड़ है।",
+    "यह जाँच रोज़ अपने-आप कैसे चले?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "200 OK. But the wrong page!",
+    "Many checks read one number",
+    "200 = a page opened",
+    "But which page?",
+    "Look for your own words",
+    "No words? Something is wrong",
+    "How to run it every day?",
+    "Full video + free code"
+   ]
+  },
+  {
+   "n": 3,
+   "kind": "teaser",
+   "title": "GitHub ran our job 9 hours late 😳 #shorts",
+   "text": "Our own daily job on GitHub's schedule was 6 h 33 min late one day and 9 h 17 min late the next. We measured what happens when another clock rings.",
+   "tags": [
+    "githubactions",
+    "cronjob",
+    "python",
+    "devops",
+    "automation"
+   ],
+   "say": [
+    "गिटहब ने काम नौ घंटे देर से किया!",
+    "हमारा काम रोज़ एक तय समय पर चलना था।",
+    "एक दिन साढ़े छह घंटे देर।",
+    "अगले दिन — नौ घंटे सत्रह मिनट।",
+    "गिटहब ख़ुद कहता है, भीड़ में देरी होगी।",
+    "फिर हमने बाहर से घंटी बजाई।",
+    "कितने सेकंड में काम शुरू हुआ? अंदाज़ा लगाइए।",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "GitHub was 9 hours late!",
+    "A daily job, a fixed time",
+    "Day 1: 6 h 33 min late",
+    "Day 2: 9 h 17 min late",
+    "GitHub says: delays happen",
+    "Then we rang from outside",
+    "How many seconds? Guess!",
+    "Full video + free code"
+   ]
+  }
+ ]
+}
