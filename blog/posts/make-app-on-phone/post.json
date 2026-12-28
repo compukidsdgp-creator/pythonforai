@@ -1,0 +1,90 @@
+{
+ "video": "pfa_phone_app",
+ "name": "Make an app on your phone",
+ "title": "Mobile se app kaise banaye: a free app without a laptop",
+ "h1": "Make your own app with only a phone",
+ "dek": "An AI chat writes the code, GitHub puts it online, and your app gets its own icon. No laptop, no Play Store and no bill.",
+ "description": "Mobile se app kaise banaye: make a free expense app on your phone with an AI chat and GitHub Pages. Real prompts, full code and offline use.",
+ "card": "An expense app of your own, made without a laptop.",
+ "thumb_alt": "Make an app on your phone thumbnail: a phone with an expense app that shows 1,064.50 rupees, next to its green rupee icon",
+ "category": "Projects",
+ "tech": "AI and web",
+ "stack": [
+  "AI chat",
+  "GitHub Pages",
+  "HTML"
+ ],
+ "level": "For complete beginners. No coding needed.",
+ "project": "projects/kharcha-phone-app",
+ "files": [
+  "app/index.html",
+  "app/sw.js",
+  "app/icon.svg",
+  "tests/test_app.py"
+ ],
+ "steps": [
+  {
+   "file": "index.html",
+   "lines": [
+    "const paise",
+    "return; }"
+   ],
+   "title": "Check the amount first",
+   "text": "The amount becomes paise, a whole number, so ₹45.50 is 4550. If it is zero, minus or empty, nothing is saved."
+  },
+  {
+   "file": "index.html",
+   "lines": [
+    "function save(",
+    "return true"
+   ],
+   "title": "Keep it on the phone",
+   "text": "<code>localStorage</code> is a small store inside your browser. Your entries stay there and are not sent to GitHub or to the AI."
+  },
+  {
+   "file": "index.html",
+   "lines": [
+    "let month = 0",
+    "today += e.paise"
+   ],
+   "title": "Two totals from one list",
+   "text": "The app goes through every entry. Same month? It goes into the big number. Same day? It also goes into today."
+  },
+  {
+   "file": "index.html",
+   "lines": [
+    "$(\"backup\").onclick",
+    "{ type: \"text/plain\" }"
+   ],
+   "title": "A backup you can carry",
+   "text": "All entries become one text file. Restore reads it and adds only what is missing, so nothing is counted twice."
+  },
+  {
+   "file": "sw.js",
+   "lines": [
+    "const cached",
+    "hit || fresh"
+   ],
+   "title": "Open without internet",
+   "text": "The app opens from the copy on your phone. A newer copy is fetched for next time, so after a change you may see the old app once."
+  },
+  {
+   "file": "icon.svg",
+   "lines": [
+    "<rect",
+    "<text"
+   ],
+   "title": "An icon made of text",
+   "text": "One line draws a dark square, the next writes a green ₹. You can write a picture like this on a phone."
+  }
+ ],
+ "chapters": [],
+ "run_lead": "Why does the app count in paise? Run this and look at the first line. Nothing to install.",
+ "setup": "<li><b>Ask the AI</b>Copy prompt 1 from <code>prompts.md</code> on GitHub into any AI chat, or use our finished files from the <code>app</code> folder.</li>\n<li><b>Make a public repository</b>Open github.com in your phone's browser and create one with the name <code>kharcha</code>.</li>\n<li><b>Paste the code</b>Add a new file, call it exactly <code>index.html</code>, paste the code and commit.</li>\n<li><b>Switch on Pages</b>Settings, Pages, Deploy from a branch, then <code>main</code> and <code>/ (root)</code>, and Save. After a few minutes your link works: <code>https://YOUR-NAME.github.io/kharcha/</code></li>\n<li><b>Try the bad days, then send prompt 2</b>Replace the code in <code>index.html</code> with the pencil button, and add the three new files.</li>\n<li><b>Put it on your home screen</b>Android: Chrome menu, Add to Home screen, Install. iPhone: Safari, Share, Add to Home Screen, with Open as Web App on.</li>",
+ "know": "<div><h3>Where are my expenses?</h3><p>Only in the browser of your phone. Clear the browser data or lose the phone, and they are gone. Tap Backup now and then, and keep the file outside the phone too.</p></div><div><h3>Is my code private?</h3><p>No. A free GitHub Pages site needs a public repository, and everybody can read it. Never write a password or private data in the code.</p></div><div><h3>I changed it, but I see the old app</h3><p>Wait a few minutes after the commit. Open the app, close it, and open it once more. The second time you see the new one.</p></div><div><h3>iPhone: my entries are missing</h3><p>The app on the home screen keeps its own list, separate from Safari. Always open it from the icon.</p></div><div><h3>A button is missing on GitHub</h3><p>Turn on Desktop site in the browser menu. Some buttons are hidden on small screens.</p></div><div><h3>Did you test it on a real phone?</h3><p>We used Chrome with the screen size of an Android phone and of an iPhone: 10 checks on each, all passed. Your AI will write slightly different code, so compare the total with your own sum once.</p></div>",
+ "github": "Both prompts, both versions of the app and the Python tests, under the MIT licence.",
+ "turn": "Ask the AI for one new thing: a limit for the month, or a total for each category. Then share your link.",
+ "share": "I made my own app with only a phone: ",
+ "needs": "A phone, a free AI chat account, a free GitHub account",
+ "seconds": 420
+}
