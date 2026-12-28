@@ -1,10 +1,13 @@
 """Measures YouTube demand for topics: what the videos found for a search earned in the last 12 months. Read only.
     python3 tools/seo/demand.py plan/demand_words.txt out.json      (one search costs 100 of the 10,000 daily units)"""
-import json, re, statistics as st, sys, time, urllib.parse, urllib.request
+import json, os, re, statistics as st, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "posting"))
 from apis import ApiError, YouTube
+
+
+REGION, LANG = os.environ.get("REGION") or "IN", os.environ.get("LANGUAGE") or "hi"
 
 
 def seconds(s):
@@ -13,13 +16,13 @@ def seconds(s):
 
 def suggestions(q):
     try:
-        u = "https://suggestqueries.google.com/complete/search?" + urllib.parse.urlencode(dict(client="firefox", ds="yt", hl="en", gl="in", q=q))
+        u = "https://suggestqueries.google.com/complete/search?" + urllib.parse.urlencode(dict(client="firefox", ds="yt", hl="en", gl=REGION.lower(), q=q))
         return json.loads(urllib.request.urlopen(u, timeout=15).read().decode("utf-8", "replace"))[1][:10]
     except Exception: return None
 
 
 def measure(yt, q, now):
-    r = yt.get("search", part="id", q=q, type="video", maxResults=30, regionCode="IN", relevanceLanguage="hi", publishedAfter=(now - timedelta(days=365)).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    r = yt.get("search", part="id", q=q, type="video", maxResults=30, regionCode=REGION, relevanceLanguage=LANG, publishedAfter=(now - timedelta(days=365)).strftime("%Y-%m-%dT%H:%M:%SZ"))
     ids = [i["id"]["videoId"] for i in r.get("items", []) if "videoId" in i["id"]]
     V = yt.get("videos", part="snippet,statistics,contentDetails", id=",".join(ids)).get("items", []) if ids else []
     ch = sorted({v["snippet"]["channelId"] for v in V}); subs = {c["id"]: int(c["statistics"].get("subscriberCount", 0)) for c in (yt.get("channels", part="statistics", id=",".join(ch)).get("items", []) if ch else [])}

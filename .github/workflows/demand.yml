@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
     inputs:
       words: {description: "Word list in plan/", default: "demand_words.txt"}
+      region: {description: "Country code", default: "IN"}
+      language: {description: "Language code", default: "hi"}
 permissions:
   contents: read
 jobs:
@@ -14,5 +16,7 @@ jobs:
       - run: python3 tools/seo/demand.py "plan/$WORDS" demand.json
         env:
           WORDS: ${{ inputs.words }}
+          REGION: ${{ inputs.region }}
+          LANGUAGE: ${{ inputs.language }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
