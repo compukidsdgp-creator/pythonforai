@@ -1341,7 +1341,7 @@
    "group": "Websites",
    "playlist": "AI Website Lab",
    "id": "pfa_excel_website",
-   "date": "2027-06-11",
+   "date": "2027-08-03",
    "status": "Scheduled",
    "demand": "Good",
    "small": "Rarely",
@@ -3000,7 +3000,7 @@
    "no": "23.2",
    "group": "Work and life",
    "playlist": "Business automation",
-   "date": "2027-06-18",
+   "date": "2027-08-17",
    "status": "Scheduled",
    "demand": "Good",
    "small": "Rarely",
@@ -4453,14 +4453,14 @@
    "group": "AI projects",
    "playlist": "AI agents and automation",
    "id": "pfa_langgraph",
-   "date": "2027-08-03",
+   "date": "2027-06-11",
    "status": "Scheduled",
    "covers": [
     "Using LangChain for AI Agents"
    ],
    "demand": "High",
    "small": "Often",
-   "why": "High demand for agent courses, small channels do well"
+   "why": "High demand for agent courses, small channels do well. Moved up"
   },
   {
    "pl": 13,
@@ -5228,7 +5228,7 @@
    "group": "AI projects",
    "playlist": "Full-stack AI apps",
    "id": "pfa_fullstack_start",
-   "date": "2027-08-17",
+   "date": "2027-06-18",
    "status": "Scheduled",
    "covers": [
     "Architecture of Full Stack AI Applications",
@@ -5236,7 +5236,7 @@
    ],
    "demand": "High",
    "small": "Often",
-   "why": "FastAPI is a strong search in Hindi"
+   "why": "FastAPI is a strong search in Hindi. Moved up"
   },
   {
    "pl": 33,
