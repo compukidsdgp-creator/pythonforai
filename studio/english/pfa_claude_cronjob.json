@@ -12,7 +12,7 @@
  ],
  "late": [
   "But wait. GitHub has its own clock. So why bring another one? The answer is in our own records.",
-  "One of our jobs was set to run at the same time every day. On December twenty-seventh, it ran six and a half hours late. And the next day? Nine hours and seventeen minutes!",
+  "One daily job had a fixed time. On December twenty-seventh, it ran six and a half hours late. And the next day? Nine hours, seventeen minutes!",
   "GitHub says so itself. At busy times, runs can be delayed, and some can be dropped. Yours may be faster, but you can't count on it."
  ],
  "flow": [
@@ -35,12 +35,12 @@
   "So for every site, write down words that appear only on that page."
  ],
  "quiet": [
-  "Now look at three mornings. On the first one, all is fine, so there's no message. On the second, a page is gone. You get a message right away.",
+  "Now look at three mornings. On the first, all is fine. No message. On the second, a page is gone. You get a message at once.",
   "On the third morning the page is still gone, but you don't get the same message twice. The day it comes back, you hear about it."
  ],
  "workflow": [
   "Part two, the GitHub Actions file. The most important line here is workflow dispatch. That's our bell.",
-  "There are two safety lines too. The job stops by itself after ten minutes. And if two rings come together, only one job runs at a time.",
+  "Two safety lines too. The job stops by itself after ten minutes. And if two rings come together, one job runs at a time.",
   "Your Telegram keys live in GitHub Secrets, and never in the code."
  ],
  "token": [
@@ -51,14 +51,14 @@
  "clock": [
   "Now make a free account on cron job dot org, and create a new cron job. Look for a button called import from curl.",
   "Our program prints one line for you. Paste it in, and the address, the token and the time are all filled in. Just check your time zone.",
-  "Before you save, do a test run. And don't pick exactly six o'clock. Pick seven minutes past six, because the start of every hour is the busiest time."
+  "Before you save, do a test run. And don't pick exactly six. Pick seven minutes past, because the start of every hour is the busiest time."
  ],
  "speed": [
   "So how fast is the bell? We sent the same request five times. Every time, a GitHub computer was at work after four to seven seconds.",
   "That's the time for our own request. We did not measure how late cron job dot org is, and it doesn't promise the exact second either."
  ],
  "errors": [
-  "If the bell doesn't ring, look at the number. Four oh one: the token is wrong or expired. Four oh three: Actions has no write permission. Four oh four: a wrong name, or the token can't open this repository.",
+  "If the bell doesn't ring, look at the number. Four oh one: the token is wrong or expired. Four oh three: Actions has no write permission. Four oh four: a wrong name, or no access to this repository.",
   "Four twenty-two: a wrong branch name, or the file has no workflow dispatch.",
   "After many failures, the cron job is switched off. So keep the failure email turned on."
  ],
@@ -74,7 +74,7 @@
   "The report is saved, and the computer is off. And you? You're still asleep."
  ],
  "repo": [
-  "The code, the prompt and twenty-four tests are all on GitHub. Write your own websites in the list, and put the workflow file in the right folder.",
+  "The code, the prompt and twenty-four tests are all on GitHub. Write your websites in the list, and put the workflow file in its folder.",
   "To test your token, there's ring dot P Y. Ring the bell once and see.",
   "And how late is GitHub's own clock for you? Measure it yourself, with how late dot P Y."
  ],

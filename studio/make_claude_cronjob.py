@@ -89,7 +89,7 @@ S.append(f'''<section class="scene" data-scene="late">{prog()}{ch("WHY ANOTHER C
 <div class="lbl" style="left:80px;top:248px;font-size:27px" {g(0, w="रिकॉर्ड")}>Our own daily job on GitHub’s schedule. Times in UTC.</div>
 {"".join(f'<div style="position:absolute;left:{X(h):.0f}px;top:320px;width:2px;height:400px;background:#2c4570"></div><div class="lbl" style="left:{X(h) - 32:.0f}px;top:730px;font:600 22px JB">{h:02d}:00</div>' for h in range(0, 25, 4))}
 <div style="position:absolute;left:{X(5, 23) - 3:.0f}px;top:300px;width:6px;height:430px;background:#ffd43b;border-radius:3px" {g(0, w="हमारे अपने", fx="pop")}></div><div class="tag" style="left:{X(5, 23) - 130:.0f}px;top:282px;font-size:27px" {g(0, w="हमारे अपने", fx="pop")}>planned 05:23</div>
-{bar(370, "27 Dec", 11, 56, "6 h 33 min late", 1, "सत्ताईस", "साढ़े छह")}{bar(540, "28 Dec", 14, 39, "9 h 17 min late", 1, "अगले दिन", "नौ घंटे")}
+{bar(370, "27 Dec", 11, 56, "6 h 33 min late", 1, "सत्ताईस", "छह घंटे")}{bar(540, "28 Dec", 14, 39, "9 h 17 min late", 1, "अगले दिन", "नौ घंटे")}
 {card(80, 800, 1130, 220, f'<p style="margin:0;font-size:25px">What GitHub’s documentation says</p><div style="font:700 35px/1.5 Inter;margin-top:10px;color:#eef3fb"><span {g(2, w="भीड़")}>⏳ At busy times, scheduled runs can be delayed</span><br><span {g(2, w="छूट")}>🕳️ Some can be dropped</span></div>', g(2, w="गिटहब ख़ुद", fx="pop"), "padding:28px 36px")}
 {card(1250, 800, 590, 220, two("Yours may be faster", "ours is one new, small repository", "color:#ffd43b") + f'<p style="font-size:27px;margin-top:14px;color:#ff8f8f;font-weight:700" {g(2, w="भरोसा")}>but you cannot plan with it</p>', g(2, w="आपके यहाँ", fx="pop"), "padding:34px 36px")}</section>''')
 
