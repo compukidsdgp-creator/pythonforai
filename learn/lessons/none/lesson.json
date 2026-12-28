@@ -1,0 +1,871 @@
+{
+ "updated": "2026-12-28",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "14-minute lesson, then 6 challenges",
+  "14 minute का lesson, फिर 6 challenges"
+ ],
+ "play_input": "",
+ "slug": "none",
+ "title": "Python None: what it means and how to check is None",
+ "name": "None",
+ "description": "None is Python's word for \"no value yet\". Learn why it is not 0 or an empty text, how to check it with is None, and why print() gives back None. Animation, 6 programs and 6 challenges. Free, in English and Hindi.",
+ "h1": [
+  "None: nothing here yet",
+  "None: अभी यहाँ कुछ नहीं"
+ ],
+ "dek": [
+  "Sometimes you do not know a value yet. Python has one special word for that.",
+  "कभी-कभी value अभी पता नहीं होती। Python में इसके लिए एक ख़ास शब्द है।"
+ ],
+ "need": [
+  "You should know booleans and a simple if and else.",
+  "आपको booleans और आसान if और else आने चाहिए।"
+ ],
+ "explain": [
+  "What None means",
+  "None का मतलब"
+ ],
+ "intro": [
+  [
+   "Look at a school report before the exam. The box for marks is there, but nobody has written in it. If you wrote 0, it would mean something else: the student got no marks.",
+   "परीक्षा से पहले का report card सोचिए। marks का खाना तो है, पर उसमें किसी ने कुछ लिखा नहीं। वहाँ 0 लिख दें, तो मतलब बदल जाएगा: बच्चे को कोई marks नहीं मिले।"
+  ],
+  [
+   "None is this empty box. It says: there is no value here yet. It is written with a capital N and without quotes, and its type is NoneType.",
+   "None वही ख़ाली खाना है। यह कहता है: यहाँ अभी कोई value नहीं है। इसे बड़े N से और quotes के बिना लिखते हैं। इसका type NoneType है।"
+  ],
+  [
+   "To check for it, write is None. It reads like a sentence: if marks is None. For the opposite, write is not None.",
+   "इसे जाँचने के लिए is None लिखिए। यह वाक्य जैसा पढ़ा जाता है: if marks is None। उल्टा पूछने के लिए is not None लिखिए।"
+  ]
+ ],
+ "anatomy": {
+  "code": "marks = None\nif marks is None:\n    print(\"Absent\")",
+  "parts": [
+   [
+    "marks = None",
+    [
+     "Make the box now, fill it later.",
+     "box अभी बनाइए, भरिए बाद में।"
+    ]
+   ],
+   [
+    "marks is None",
+    [
+     "Asks: is there no value yet? The answer is True or False.",
+     "पूछता है: क्या अभी कोई value नहीं है? जवाब True या False है।"
+    ]
+   ],
+   [
+    "print(\"Absent\")",
+    [
+     "Runs only while the box has None.",
+     "तभी चलता है जब तक box में None है।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "Four kinds of \"empty\"",
+   "चार तरह का \"ख़ाली\""
+  ],
+  "text": [
+   "They look alike, but each one says something else.",
+   "ये एक जैसे लगते हैं, पर हर एक का मतलब अलग है।"
+  ],
+  "rows": [
+   [
+    "None",
+    [
+     "not known yet"
+    ]
+   ],
+   [
+    "0",
+    [
+     "a number: zero"
+    ]
+   ],
+   [
+    "\"\"",
+    [
+     "a text with no letters"
+    ]
+   ],
+   [
+    "False",
+    [
+     "the answer no"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "city = \"None\"\nprint(city is None)",
+   "good": "city = None\nprint(city is None)",
+   "text": [
+    "With quotes it is a text with four letters, so the answer is False.",
+    "quotes के साथ यह चार अक्षरों का text है, इसलिए जवाब False आता है।"
+   ]
+  },
+  {
+   "bad": "pocket_money = None\nprint(pocket_money + 50)",
+   "good": "pocket_money = None\nif pocket_money is None:\n    pocket_money = 0\nprint(pocket_money + 50)",
+   "text": [
+    "You cannot calculate with \"nothing yet\". Python stops with a TypeError. Check first, and give the box a number.",
+    "\"अभी कुछ नहीं\" के साथ हिसाब नहीं होता। Python TypeError देकर रुक जाता है। पहले जाँचिए, और box में एक number रखिए।"
+   ]
+  },
+  {
+   "bad": "score = 0\nprint(\"Not played:\", score == False)",
+   "good": "score = 0\nprint(\"Not played:\", score is None)",
+   "text": [
+    "0 counts as False, so the first program says True, although somebody played and made 0. Ask exactly: is None.",
+    "0 को False माना जाता है, इसलिए पहला program True कहता है, जबकि किसी ने खेलकर 0 बनाया है। ठीक यही पूछिए: is None।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "stage",
+  "look": "box",
+  "title": [
+   "Watch an empty box get a value",
+   "ख़ाली box को भरते देखिए"
+  ],
+  "lead": [
+   "The word under the box tells you if there is a value. NoneType means: nothing yet.",
+   "box के नीचे का शब्द बताता है कि value है या नहीं। NoneType यानी अभी कुछ नहीं।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "Fill it later",
+     "बाद में भरिए"
+    ],
+    "code": "winner = None\nprint(winner)\nwinner = \"{n}\"\nprint(winner)",
+    "fields": [
+     {
+      "id": "n",
+      "label": [
+       "The winner",
+       "जीतने वाला"
+      ],
+      "value": "Asha"
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "make the box winner, with nothing in it yet",
+       "winner नाम का box बनाओ, अभी ख़ाली"
+      ],
+      "say": [
+       "The match has not started. The box *exists*, but there is no name.",
+       "match शुरू नहीं हुआ। box *है*, पर उसमें नाम नहीं।"
+      ],
+      "set": {
+       "winner": [
+        "None",
+        "NoneType"
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "do": [
+       "show winner",
+       "winner दिखाओ"
+      ],
+      "say": [
+       "Python shows the word None. *This is not an error*.",
+       "Python None शब्द दिखाता है। *यह error नहीं है*।"
+      ],
+      "out": "None\n",
+      "from": "winner"
+     },
+     {
+      "l": 3,
+      "do": [
+       "put \"{n}\" into winner",
+       "winner में \"{n}\" रखो"
+      ],
+      "say": [
+       "Now there is a value, and the type becomes *str*.",
+       "अब value आ गई, और type *str* हो गया।"
+      ],
+      "set": {
+       "winner": [
+        "\"{n}\"",
+        "str"
+       ]
+      }
+     },
+     {
+      "l": 4,
+      "do": [
+       "show winner",
+       "winner दिखाओ"
+      ],
+      "say": [
+       "None is gone.",
+       "None चला गया।"
+      ],
+      "out": "{n}\n",
+      "from": "winner"
+     }
+    ]
+   },
+   {
+    "name": [
+     "is None?",
+     "is None?"
+    ],
+    "code": "runs = {v}\nif runs is None:\n    print(\"Did not bat\")\nelse:\n    print(\"Runs:\", runs)",
+    "fields": [
+     {
+      "id": "v",
+      "label": [
+       "runs",
+       "runs"
+      ],
+      "value": "None",
+      "pick": [
+       [
+        "None",
+        "None"
+       ],
+       [
+        "0",
+        "0"
+       ],
+       [
+        "45",
+        "45"
+       ],
+       [
+        "\"None\"",
+        "\"None\" (text)"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "put {v} into runs",
+       "runs में {v} रखो"
+      ],
+      "say": [
+       "Look at the *type* under the box.",
+       "box के नीचे *type* देखिए।"
+      ],
+      "set": {
+       "runs": [
+        "{v}",
+        "{=v==='None'?'NoneType':v[0]==='\"'?'str':'int'}"
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "do": [
+       "is there no value in runs?",
+       "क्या runs में कोई value नहीं है?"
+      ],
+      "say": [
+       "*True*. The box is still empty.",
+       "*True*। box अब भी ख़ाली है।"
+      ],
+      "from": "runs",
+      "when": "v==='None'"
+     },
+     {
+      "l": 3,
+      "do": [
+       "show the message",
+       "message दिखाओ"
+      ],
+      "say": [
+       "Only None comes here.",
+       "यहाँ सिर्फ़ None पहुँचता है।"
+      ],
+      "out": "Did not bat\n",
+      "when": "v==='None'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "is there no value in runs?",
+       "क्या runs में कोई value नहीं है?"
+      ],
+      "say": [
+       "*False*. 0 is a real value: the player batted and made no runs.",
+       "*False*। 0 असली value है: खिलाड़ी ने बल्लेबाज़ी की, पर रन नहीं बने।"
+      ],
+      "from": "runs",
+      "when": "v==='0'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "is there no value in runs?",
+       "क्या runs में कोई value नहीं है?"
+      ],
+      "say": [
+       "*False*. There is a number.",
+       "*False*। number मौजूद है।"
+      ],
+      "from": "runs",
+      "when": "v==='45'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "is there no value in runs?",
+       "क्या runs में कोई value नहीं है?"
+      ],
+      "say": [
+       "*False*. The quotes made a text out of it.",
+       "*False*। quotes ने इसे text बना दिया।"
+      ],
+      "from": "runs",
+      "when": "v[0]==='\"'"
+     },
+     {
+      "l": 5,
+      "do": [
+       "show the runs",
+       "runs दिखाओ"
+      ],
+      "say": [
+       "So the else block runs.",
+       "इसलिए else वाला block चला।"
+      ],
+      "out": "Runs: {=v[0]==='\"'?'None':v}\n",
+      "from": "runs",
+      "when": "v!=='None'"
+     }
+    ]
+   },
+   {
+    "name": [
+     "What comes back?",
+     "वापस क्या आया?"
+    ],
+    "code": "answer = {v}\nprint(answer)",
+    "fields": [
+     {
+      "id": "v",
+      "label": [
+       "Command",
+       "Command"
+      ],
+      "value": "print(\"Hi\")",
+      "pick": [
+       [
+        "print(\"Hi\")",
+        "print(\"Hi\")"
+       ],
+       [
+        "round(2.7)",
+        "round(2.7)"
+       ],
+       [
+        "type(5)",
+        "type(5)"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "show Hi, then keep what comes back",
+       "Hi दिखाओ, फिर जो वापस आए उसे रखो"
+      ],
+      "say": [
+       "`print()` shows something, but it gives *nothing back*. So the box gets None.",
+       "`print()` कुछ दिखाता है, पर *वापस कुछ नहीं देता*। इसलिए box में None गया।"
+      ],
+      "out": "Hi\n",
+      "set": {
+       "answer": [
+        "None",
+        "NoneType"
+       ]
+      },
+      "when": "v[0]==='p'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "round 2.7, then keep what comes back",
+       "2.7 को round करो, फिर जो वापस आए उसे रखो"
+      ],
+      "say": [
+       "`round()` *gives back* a number.",
+       "`round()` एक number *वापस देता है*।"
+      ],
+      "set": {
+       "answer": [
+        "3",
+        "int"
+       ]
+      },
+      "when": "v[0]==='r'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "find the type, then keep what comes back",
+       "type पता करो, फिर जो वापस आए उसे रखो"
+      ],
+      "say": [
+       "`type()` *gives back* the type.",
+       "`type()` *type वापस देता है*।"
+      ],
+      "set": {
+       "answer": [
+        "<class 'int'>",
+        "type"
+       ]
+      },
+      "when": "v[0]==='t'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "show answer",
+       "answer दिखाओ"
+      ],
+      "say": [
+       "If you see None where you did not expect it, look for a command that gives nothing back.",
+       "जहाँ उम्मीद न हो वहाँ None दिखे, तो ऐसी command ढूँढिए जो कुछ वापस नहीं देती।"
+      ],
+      "out": "{=v[0]==='p'?'None':v[0]==='r'?'3':\"<class 'int'>\"}\n",
+      "from": "answer"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "captain",
+   "level": 1,
+   "title": [
+    "No captain yet",
+    "अभी कोई captain नहीं"
+   ],
+   "goal": [
+    "First the box is empty, then the class votes.",
+    "पहले box ख़ाली है, फिर class vote करती है।"
+   ],
+   "code": "captain = None\nprint(\"Before the vote:\", captain)\ncaptain = \"Meera\"\nprint(\"After the vote:\", captain)",
+   "lines": [
+    [
+     1,
+     [
+      "Make the box, with no name in it.",
+      "box बनाया, बिना नाम के।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Before the vote: None",
+      "Before the vote: None"
+     ]
+    ],
+    [
+     3,
+     [
+      "Now we know.",
+      "अब पता है।"
+     ]
+    ],
+    [
+     4,
+     [
+      "After the vote: Meera",
+      "After the vote: Meera"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "letters",
+   "level": 1,
+   "title": [
+    "Zero letters, or not looked yet?",
+    "शून्य चिट्ठी, या अभी देखा नहीं?"
+   ],
+   "goal": [
+    "Two post boxes. One is checked, one is not.",
+    "दो post box। एक देखा गया, दूसरा नहीं।"
+   ],
+   "code": "box_a = 0\nbox_b = None\nprint(box_a == box_b)\nprint(type(box_a))\nprint(type(box_b))",
+   "lines": [
+    [
+     1,
+     [
+      "We looked: there are 0 letters.",
+      "देखा: 0 चिट्ठियाँ हैं।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Nobody has looked yet.",
+      "अभी किसी ने देखा नहीं।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Not the same: False.",
+      "एक जैसे नहीं: False।"
+     ]
+    ],
+    [
+     4,
+     [
+      "int",
+      "int"
+     ]
+    ],
+    [
+     5,
+     [
+      "NoneType",
+      "NoneType"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "parcel",
+   "level": 2,
+   "title": [
+    "Has the parcel come?",
+    "parcel आया क्या?"
+   ],
+   "goal": [
+    "The message changes when you write a date in line 1.",
+    "line 1 में तारीख़ लिखते ही message बदल जाता है।"
+   ],
+   "code": "came_on = None\nif came_on is None:\n    print(\"Still on the way\")\nelse:\n    print(\"Came on\", came_on)",
+   "lines": [
+    [
+     1,
+     [
+      "Try \"12 March\" here.",
+      "यहाँ \"12 March\" लिखकर देखिए।"
+     ]
+    ],
+    [
+     2,
+     [
+      "No value yet? True.",
+      "अभी value नहीं? True।"
+     ]
+    ],
+    [
+     3,
+     [
+      "So this line is shown, and the else block is skipped.",
+      "इसलिए यह line दिखी, और else वाला block छूट गया।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "nickname",
+   "level": 2,
+   "title": [
+    "Only if there is one",
+    "तभी, जब हो"
+   ],
+   "goal": [
+    "is not None asks the opposite question.",
+    "is not None उल्टा सवाल पूछता है।"
+   ],
+   "code": "name = \"Rohan\"\nnickname = \"Golu\"\nprint(\"Name:\", name)\nif nickname is not None:\n    print(\"Friends say:\", nickname)",
+   "lines": [
+    [
+     1,
+     [
+      "Everybody has a name.",
+      "नाम सबका होता है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Not everybody has a nickname. Try None here.",
+      "nickname सबका नहीं होता। यहाँ None लिखकर देखिए।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Always shown.",
+      "हमेशा दिखता है।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Is there a value? True.",
+      "value है? True।"
+     ]
+    ],
+    [
+     5,
+     [
+      "So this is shown too.",
+      "इसलिए यह भी दिखा।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "back",
+   "level": 3,
+   "title": [
+    "print() gives nothing back",
+    "print() कुछ वापस नहीं देता"
+   ],
+   "goal": [
+    "This is why None sometimes appears without being asked.",
+    "इसीलिए कभी-कभी None बिना बुलाए दिख जाता है।"
+   ],
+   "code": "reply = print(\"Namaste\")\nprint(reply)\nprint(reply is None)",
+   "lines": [
+    [
+     1,
+     [
+      "Namaste is shown. Nothing comes back, so the box gets None.",
+      "Namaste दिख गया। वापस कुछ नहीं आया, इसलिए box में None गया।"
+     ]
+    ],
+    [
+     2,
+     [
+      "None",
+      "None"
+     ]
+    ],
+    [
+     3,
+     [
+      "True",
+      "True"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "record",
+   "level": 4,
+   "title": [
+    "The first time counts",
+    "पहली बार भी गिनी जाती है"
+   ],
+   "goal": [
+    "Before the first race there is no best time. 0 would be wrong, because nobody can beat 0 seconds.",
+    "पहली दौड़ से पहले कोई best time नहीं होता। 0 ग़लत होगा, क्योंकि 0 second से तेज़ कोई नहीं दौड़ सकता।"
+   ],
+   "code": "best_time = None\ntoday = 14.2\nif best_time is None:\n    print(\"First race!\")\n    best_time = today\nprint(\"Best time:\", best_time)",
+   "lines": [
+    [
+     1,
+     [
+      "No race yet.",
+      "अभी कोई दौड़ नहीं।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Today's time in seconds.",
+      "आज का समय, seconds में।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Nothing to compare with? True.",
+      "तुलना के लिए कुछ नहीं? True।"
+     ]
+    ],
+    [
+     4,
+     [
+      "First race!",
+      "First race!"
+     ]
+    ],
+    [
+     5,
+     [
+      "Today's time is the best so far.",
+      "आज का समय ही अब तक का best है।"
+     ]
+    ],
+    [
+     6,
+     [
+      "Best time: 14.2",
+      "Best time: 14.2"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# Which lines say True? Guess first, then run.\nempty = \"\"\nprint(empty is None)\nprint(None is None)\nprint(None == 0)",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "captain",
+   "title": [
+    "The empty chair",
+    "ख़ाली कुर्सी"
+   ],
+   "text": [
+    "No guest is known yet. The box should hold the real None, not a text.",
+    "अभी मेहमान तय नहीं है। box में असली None होना चाहिए, text नहीं।"
+   ],
+   "start": "guest = \"None\"\nprint(guest, type(guest))\n",
+   "solution": "guest = None\nprint(guest, type(guest))",
+   "hint": [
+    "Two small signs are too many in line 1.",
+    "line 1 में दो छोटे निशान फ़ालतू हैं।"
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "letters",
+   "title": [
+    "The fee is not decided",
+    "fee अभी तय नहीं"
+   ],
+   "text": [
+    "0 would mean that the trip is free. Say instead that the fee is not known yet.",
+    "0 का मतलब होगा कि trip मुफ़्त है। इसकी जगह बताइए कि fee अभी पता नहीं।"
+   ],
+   "start": "trip_fee = 0\nprint(\"Fee:\", trip_fee)\nprint(\"Not known yet:\", trip_fee is None)\n",
+   "solution": "trip_fee = None\nprint(\"Fee:\", trip_fee)\nprint(\"Not known yet:\", trip_fee is None)",
+   "hint": [
+    "Change only line 1.",
+    "सिर्फ़ line 1 बदलिए।"
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "parcel",
+   "title": [
+    "The thermometer",
+    "थर्मामीटर"
+   ],
+   "text": [
+    "If there is no value yet, show Not measured. Otherwise show Temperature: and the value. A value of 0 must be shown too.",
+    "अभी value न हो, तो Not measured दिखाइए। नहीं तो Temperature: और value दिखाइए। value 0 हो, तो वह भी दिखनी चाहिए।"
+   ],
+   "start": "temperature = None\nprint(\"Temperature:\", temperature)\n",
+   "solution": "temperature = None\nif temperature is None:\n    print(\"Not measured\")\nelse:\n    print(\"Temperature:\", temperature)",
+   "hint": [
+    "Start with: if temperature is None:",
+    "इससे शुरू कीजिए: if temperature is None:"
+   ],
+   "cases": [
+    {
+     "temperature": "31.5"
+    },
+    {
+     "temperature": "0"
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "nickname",
+   "title": [
+    "A note for the driver",
+    "driver के लिए note"
+   ],
+   "text": [
+    "Show the note only if there is one. The last line is always shown.",
+    "note हो, तभी दिखाइए। आख़िरी line हमेशा दिखेगी।"
+   ],
+   "start": "note = None\nprint(\"Note:\", note)\nprint(\"Order sent\")\n",
+   "solution": "note = None\nif note is not None:\n    print(\"Note:\", note)\nprint(\"Order sent\")",
+   "hint": [
+    "Only the middle line belongs in the if block.",
+    "if block में सिर्फ़ बीच वाली line जाएगी।"
+   ],
+   "cases": [
+    {
+     "note": "\"Ring the bell\""
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "back",
+   "title": [
+    "The lost total",
+    "खोया हुआ total"
+   ],
+   "text": [
+    "The last line should say Total: 23, and nothing else should be shown.",
+    "आख़िरी line में Total: 23 आना चाहिए, और कुछ और नहीं दिखना चाहिए।"
+   ],
+   "start": "total = print(15 + 8)\nprint(\"Total:\", total)\n",
+   "solution": "total = 15 + 8\nprint(\"Total:\", total)",
+   "hint": [
+    "print() shows the sum, but does not give it back. Put the sum itself into the box.",
+    "print() जोड़ दिखाता है, पर वापस नहीं देता। जोड़ को ही box में रखिए।"
+   ]
+  },
+  {
+   "id": "t6",
+   "like": "record",
+   "title": [
+    "The highest score",
+    "सबसे ज़्यादा score"
+   ],
+   "text": [
+    "If there is no best score yet, today's score becomes the best. If there is one, change it only when today's score is higher.",
+    "अभी best score न हो, तो आज का score ही best बने। पहले से हो, तो तभी बदलिए जब आज का score ज़्यादा हो।"
+   ],
+   "start": "best = None\ntoday = 72\n# decide what the best score is now\n\nprint(\"Best:\", best)\n",
+   "solution": "best = None\ntoday = 72\nif best is None:\n    best = today\nelse:\n    if today > best:\n        best = today\nprint(\"Best:\", best)",
+   "hint": [
+    "Ask is None first. Compare the two numbers inside the else block.",
+    "पहले is None पूछिए। दोनों numbers की तुलना else block के अंदर कीजिए।"
+   ],
+   "cases": [
+    {
+     "best": "80"
+    },
+    {
+     "best": "60"
+    },
+    {
+     "best": "0"
+    }
+   ]
+  }
+ ],
+ "hero": "print(None)\nprint(None is None)\nprint(type(None))"
+}

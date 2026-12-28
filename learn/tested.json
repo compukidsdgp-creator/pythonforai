@@ -1,4 +1,5 @@
 {
+ "booleans": "d9a81975ccfb1ab2",
  "comments-and-docstrings": "5d2066c00b26c533",
  "data-types-and-type": "0956f48d9570985f",
  "escape-characters": "5c7e3e7f0bc1acf6",
@@ -8,8 +9,10 @@
  "integers-and-floats": "46938714c6b69975",
  "many-variables-in-one-line-and-swapping": "ea825c0336c3775e",
  "naming-rules-and-good-names": "769352335f273d79",
+ "none": "7a5fa0529ea1375d",
  "print-with-sep-and-end": "c5755f3f50cf78b3",
  "reading-error-messages": "b64ab6d1c3caa90c",
+ "type-conversion": "4cba0049a980b60d",
  "variables": "a223c4d0399f4578",
  "what-python-is-and-where-it-is-used": "8379b6c84eda9764",
  "why-0-1-plus-0-2-is-not-0-3": "1e4498d858f806ca",

@@ -1,0 +1,1129 @@
+{
+ "updated": "2026-12-28",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "15-minute lesson, then 6 challenges",
+  "15 minute का lesson, फिर 6 challenges"
+ ],
+ "play_input": "",
+ "slug": "type-conversion",
+ "title": "Python type conversion: int(), float() and str()",
+ "name": "Type conversion",
+ "description": "Turn text into numbers and numbers into text with int(), float() and str(). See what Python converts by itself and why int(\"12 kg\") gives a ValueError. Animation, 6 programs and 6 challenges. Free, in English and Hindi.",
+ "h1": [
+  "Change the type: int(), float(), str()",
+  "type बदलिए: int(), float(), str()"
+ ],
+ "dek": [
+  "\"12\" is a text and 12 is a number. Three short commands take you from one to the other.",
+  "\"12\" text है और 12 number। तीन छोटी commands एक को दूसरे में बदल देती हैं।"
+ ],
+ "need": [
+  "You should know data types, integers and floats.",
+  "आपको data types, integers और floats आने चाहिए।"
+ ],
+ "explain": [
+  "The same value in another form",
+  "वही value, दूसरे रूप में"
+ ],
+ "intro": [
+  [
+   "The number on a bus is painted on it. You can read it, but you cannot add it to anything. A number in quotes is like that. Before you calculate, you must turn it into a real number.",
+   "बस पर number लिखा होता है। उसे पढ़ सकते हैं, पर किसी में जोड़ नहीं सकते। quotes वाला number भी ऐसा ही है। हिसाब से पहले उसे असली number बनाना पड़ता है।"
+  ],
+  [
+   "int() makes a whole number, float() makes a decimal number, and str() makes a text. They do not change the old box. They give back a new value, and you decide where to keep it.",
+   "int() पूरा number बनाता है, float() decimal number, और str() text। ये पुराने box को नहीं बदलते। ये नई value वापस देते हैं, और आप तय करते हैं कि उसे कहाँ रखना है।"
+  ],
+  [
+   "Between int and float, Python converts by itself: 5 + 2.0 is 7.0. Between text and numbers it never does. It stops and asks you to decide.",
+   "int और float के बीच Python ख़ुद बदल लेता है: 5 + 2.0 यानी 7.0। text और numbers के बीच वह ऐसा कभी नहीं करता। वह रुक जाता है, ताकि फ़ैसला आप करें।"
+  ]
+ ],
+ "anatomy": {
+  "code": "pages = int(\"48\")\nprint(\"Pages: \" + str(pages))",
+  "parts": [
+   [
+    "int(",
+    [
+     "Make a whole number from …",
+     "पूरा number बनाओ, इससे …"
+    ]
+   ],
+   [
+    "\"48\"",
+    [
+     "… this text. Only digits are allowed, with a + or - in front if you like.",
+     "… इस text से। इसमें सिर्फ़ digits चल सकते हैं, और आगे + या -।"
+    ]
+   ],
+   [
+    "str(pages)",
+    [
+     "Back to a text, so that + can join it to the sentence.",
+     "वापस text, ताकि + इसे वाक्य से जोड़ सके।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "What do you get?",
+   "क्या मिलेगा?"
+  ],
+  "text": [
+   "int() cuts off everything after the point. It does not round.",
+   "int() point के बाद का सब हटा देता है। वह round नहीं करता।"
+  ],
+  "rows": [
+   [
+    "int(\"48\")",
+    [
+     "48"
+    ]
+   ],
+   [
+    "int(9.8)",
+    [
+     "9"
+    ]
+   ],
+   [
+    "float(\"9.8\")",
+    [
+     "9.8"
+    ]
+   ],
+   [
+    "float(9)",
+    [
+     "9.0"
+    ]
+   ],
+   [
+    "str(9)",
+    [
+     "\"9\""
+    ]
+   ],
+   [
+    "int(\"9.8\")",
+    [
+     "ValueError"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "age = \"15\"\nint(age)\nprint(age + 1)",
+   "good": "age = \"15\"\nage = int(age)\nprint(age + 1)",
+   "text": [
+    "int(age) gives back a number, but nobody keeps it. The box still has the text, so line 3 stops with a TypeError.",
+    "int(age) ने number वापस दिया, पर उसे किसी ने रखा नहीं। box में अब भी text है, इसलिए line 3 पर TypeError आता है।"
+   ]
+  },
+  {
+   "bad": "print(int(\"4.5\"))",
+   "good": "print(int(float(\"4.5\")))",
+   "text": [
+    "int() cannot read a point in a text: ValueError. First float(), then int().",
+    "int() text में point नहीं पढ़ सकता: ValueError। पहले float(), फिर int()।"
+   ]
+  },
+  {
+   "bad": "print(\"Seats: \" + 40)",
+   "good": "print(\"Seats: \" + str(40))",
+   "text": [
+    "+ joins two texts, and 40 is not a text: TypeError. str() makes it one.",
+    "+ दो texts को जोड़ता है, और 40 text नहीं है: TypeError। str() उसे text बना देता है।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "stage",
+  "look": "box",
+  "title": [
+   "Watch a value change its type",
+   "value का type बदलते देखिए"
+  ],
+  "lead": [
+   "Follow the small word under the boxes. That is where the change happens.",
+   "boxes के नीचे के छोटे शब्द पर नज़र रखिए। बदलाव वहीं होता है।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "int()",
+     "int()"
+    ],
+    "code": "x = {v}\ny = int(x)\nprint(y + 1)",
+    "fields": [
+     {
+      "id": "v",
+      "label": [
+       "Value",
+       "Value"
+      ],
+      "value": "\"12\"",
+      "pick": [
+       [
+        "\"12\"",
+        "\"12\""
+       ],
+       [
+        "7.9",
+        "7.9"
+       ],
+       [
+        "\"7.9\"",
+        "\"7.9\""
+       ],
+       [
+        "\"12 kg\"",
+        "\"12 kg\""
+       ],
+       [
+        "\"  12 \"",
+        "\"  12 \" (with spaces)"
+       ],
+       [
+        "\"\"",
+        "\"\" (empty text)"
+       ],
+       [
+        "True",
+        "True"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "put {v} into x",
+       "x में {v} रखो"
+      ],
+      "say": [
+       "The type now: *str*.",
+       "अभी का type: *str*।"
+      ],
+      "set": {
+       "x": [
+        "{v}",
+        "str"
+       ]
+      },
+      "when": "v==='\"12\"'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "make a whole number from {v}, then keep it",
+       "{v} से पूरा number बनाओ, फिर रखो"
+      ],
+      "say": [
+       "Only digits, so it works. x is *still a text*, y is a number.",
+       "सिर्फ़ digits हैं, इसलिए हो गया। x *अब भी text है*, y number है।"
+      ],
+      "set": {
+       "y": [
+        "12",
+        "int"
+       ]
+      },
+      "when": "v==='\"12\"'"
+     },
+     {
+      "l": 3,
+      "do": [
+       "12 + 1, then show",
+       "12 + 1, फिर दिखाओ"
+      ],
+      "say": [
+       "Now you can calculate with it.",
+       "अब इससे हिसाब हो सकता है।"
+      ],
+      "out": "13\n",
+      "from": "y",
+      "when": "v==='\"12\"'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "put {v} into x",
+       "x में {v} रखो"
+      ],
+      "say": [
+       "The type now: *float*.",
+       "अभी का type: *float*।"
+      ],
+      "set": {
+       "x": [
+        "{v}",
+        "float"
+       ]
+      },
+      "when": "v==='7.9'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "make a whole number from {v}, then keep it",
+       "{v} से पूरा number बनाओ, फिर रखो"
+      ],
+      "say": [
+       "The .9 is *cut off*. No rounding.",
+       ".9 *हटा दिया गया*। round नहीं हुआ।"
+      ],
+      "set": {
+       "y": [
+        "7",
+        "int"
+       ]
+      },
+      "when": "v==='7.9'"
+     },
+     {
+      "l": 3,
+      "do": [
+       "7 + 1, then show",
+       "7 + 1, फिर दिखाओ"
+      ],
+      "say": [
+       "Now you can calculate with it.",
+       "अब इससे हिसाब हो सकता है।"
+      ],
+      "out": "8\n",
+      "from": "y",
+      "when": "v==='7.9'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "put {v} into x",
+       "x में {v} रखो"
+      ],
+      "say": [
+       "The type now: *str*.",
+       "अभी का type: *str*।"
+      ],
+      "set": {
+       "x": [
+        "{v}",
+        "str"
+       ]
+      },
+      "when": "v==='\"7.9\"'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "make a whole number from {v}?",
+       "{v} से पूरा number बनाओ?"
+      ],
+      "say": [
+       "A point inside a *text* is too much for `int()`. Use `float()` first.",
+       "*text* के अंदर का point `int()` नहीं समझता। पहले `float()` लगाइए।"
+      ],
+      "bad": "ValueError: invalid literal for int() with base 10: '7.9'",
+      "when": "v==='\"7.9\"'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "put {v} into x",
+       "x में {v} रखो"
+      ],
+      "say": [
+       "The type now: *str*.",
+       "अभी का type: *str*।"
+      ],
+      "set": {
+       "x": [
+        "{v}",
+        "str"
+       ]
+      },
+      "when": "v==='\"12 kg\"'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "make a whole number from {v}?",
+       "{v} से पूरा number बनाओ?"
+      ],
+      "say": [
+       "What should Python do with kg? It does *not guess*.",
+       "kg का Python क्या करे? वह *अंदाज़ा नहीं लगाता*।"
+      ],
+      "bad": "ValueError: invalid literal for int() with base 10: '12 kg'",
+      "when": "v==='\"12 kg\"'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "put {v} into x",
+       "x में {v} रखो"
+      ],
+      "say": [
+       "The type now: *str*.",
+       "अभी का type: *str*।"
+      ],
+      "set": {
+       "x": [
+        "{v}",
+        "str"
+       ]
+      },
+      "when": "v==='\"  12 \"'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "make a whole number from {v}, then keep it",
+       "{v} से पूरा number बनाओ, फिर रखो"
+      ],
+      "say": [
+       "Spaces at the start and at the end do *not matter*.",
+       "शुरू और अंत के spaces से *फ़र्क़ नहीं पड़ता*।"
+      ],
+      "set": {
+       "y": [
+        "12",
+        "int"
+       ]
+      },
+      "when": "v==='\"  12 \"'"
+     },
+     {
+      "l": 3,
+      "do": [
+       "12 + 1, then show",
+       "12 + 1, फिर दिखाओ"
+      ],
+      "say": [
+       "Now you can calculate with it.",
+       "अब इससे हिसाब हो सकता है।"
+      ],
+      "out": "13\n",
+      "from": "y",
+      "when": "v==='\"  12 \"'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "put {v} into x",
+       "x में {v} रखो"
+      ],
+      "say": [
+       "The type now: *str*.",
+       "अभी का type: *str*।"
+      ],
+      "set": {
+       "x": [
+        "{v}",
+        "str"
+       ]
+      },
+      "when": "v==='\"\"'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "make a whole number from {v}?",
+       "{v} से पूरा number बनाओ?"
+      ],
+      "say": [
+       "There is nothing to read, so there is *no number*.",
+       "पढ़ने को कुछ है ही नहीं, इसलिए *number नहीं बनेगा*।"
+      ],
+      "bad": "ValueError: invalid literal for int() with base 10: ''",
+      "when": "v==='\"\"'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "put {v} into x",
+       "x में {v} रखो"
+      ],
+      "say": [
+       "The type now: *bool*.",
+       "अभी का type: *bool*।"
+      ],
+      "set": {
+       "x": [
+        "{v}",
+        "bool"
+       ]
+      },
+      "when": "v==='True'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "make a whole number from {v}, then keep it",
+       "{v} से पूरा number बनाओ, फिर रखो"
+      ],
+      "say": [
+       "True becomes *1*, and False would become 0.",
+       "True बनता है *1*, और False बनता 0।"
+      ],
+      "set": {
+       "y": [
+        "1",
+        "int"
+       ]
+      },
+      "when": "v==='True'"
+     },
+     {
+      "l": 3,
+      "do": [
+       "1 + 1, then show",
+       "1 + 1, फिर दिखाओ"
+      ],
+      "say": [
+       "Now you can calculate with it.",
+       "अब इससे हिसाब हो सकता है।"
+      ],
+      "out": "2\n",
+      "from": "y",
+      "when": "v==='True'"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Which command?",
+     "कौन-सी command?"
+    ],
+    "code": "tag = \"3.5\"\nnew = {f}(tag)\nprint(new, type(new))",
+    "fields": [
+     {
+      "id": "f",
+      "label": [
+       "Command",
+       "Command"
+      ],
+      "value": "float",
+      "pick": [
+       [
+        "float",
+        "float"
+       ],
+       [
+        "str",
+        "str"
+       ],
+       [
+        "int",
+        "int"
+       ],
+       [
+        "bool",
+        "bool"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "put \"3.5\" into tag",
+       "tag में \"3.5\" रखो"
+      ],
+      "say": [
+       "A text on a price tag.",
+       "दाम की पर्ची पर लिखा text।"
+      ],
+      "set": {
+       "tag": [
+        "\"3.5\"",
+        "str"
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "do": [
+       "make a decimal number, then keep it",
+       "decimal number बनाओ, फिर रखो"
+      ],
+      "say": [
+       "`float()` understands the point.",
+       "`float()` point को समझता है।"
+      ],
+      "set": {
+       "new": [
+        "3.5",
+        "float"
+       ]
+      },
+      "when": "f==='float'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "make a text, then keep it",
+       "text बनाओ, फिर रखो"
+      ],
+      "say": [
+       "It was a text already. *Nothing changes*.",
+       "यह पहले से text था। *कुछ नहीं बदला*।"
+      ],
+      "set": {
+       "new": [
+        "\"3.5\"",
+        "str"
+       ]
+      },
+      "when": "f==='str'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "make a whole number?",
+       "पूरा number बनाओ?"
+      ],
+      "say": [
+       "The point is in the way. *Python stops here*.",
+       "बीच में point आ गया। *Python यहीं रुक गया*।"
+      ],
+      "bad": "ValueError: invalid literal for int() with base 10: '3.5'",
+      "when": "f==='int'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "is there something in tag? keep the answer",
+       "क्या tag में कुछ है? जवाब रखो"
+      ],
+      "say": [
+       "`bool()` only asks if the text is empty.",
+       "`bool()` बस इतना पूछता है कि text ख़ाली है या नहीं।"
+      ],
+      "set": {
+       "new": [
+        "True",
+        "bool"
+       ]
+      },
+      "when": "f==='bool'"
+     },
+     {
+      "l": 3,
+      "do": [
+       "show new and its type",
+       "new और उसका type दिखाओ"
+      ],
+      "say": [
+       "print() shows no quotes. *Only the type tells you the truth*.",
+       "print() quotes नहीं दिखाता। *सच सिर्फ़ type बताता है*।"
+      ],
+      "out": "{=f==='bool'?'True':'3.5'} <class '{f}'>\n",
+      "from": "new",
+      "when": "f!=='int'"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Into a sentence",
+     "वाक्य में"
+    ],
+    "code": "floor = {n}\nprint(\"Floor \" + {w})",
+    "fields": [
+     {
+      "id": "n",
+      "label": [
+       "floor",
+       "floor"
+      ],
+      "value": 9,
+      "num": 1
+     },
+     {
+      "id": "w",
+      "label": [
+       "Join",
+       "जोड़िए"
+      ],
+      "value": "str(floor)",
+      "pick": [
+       [
+        "str(floor)",
+        "str(floor)"
+       ],
+       [
+        "floor",
+        "floor"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "put {n} into floor",
+       "floor में {n} रखो"
+      ],
+      "say": [
+       "A number, *int*.",
+       "एक number, *int*।"
+      ],
+      "set": {
+       "floor": [
+        "{n}",
+        "int"
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "do": [
+       "make \"{n}\" from {n}, join it, show it",
+       "{n} से \"{n}\" बनाओ, जोड़ो, दिखाओ"
+      ],
+      "say": [
+       "text + text works. The box floor is *still a number*.",
+       "text + text चल जाता है। floor box में *अब भी number है*।"
+      ],
+      "out": "Floor {n}\n",
+      "from": "floor",
+      "when": "w!=='floor'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "text + number?",
+       "text + number?"
+      ],
+      "say": [
+       "Python could add or join. It does *not choose for you*, so it stops.",
+       "Python जोड़ भी सकता है, मिला भी सकता है। वह *आपके लिए नहीं चुनता*, इसलिए रुक जाता है।"
+      ],
+      "bad": "TypeError: can only concatenate str (not \"int\") to str",
+      "when": "w==='floor'"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "roti",
+   "level": 1,
+   "title": [
+    "Two plates of roti",
+    "दो थाली रोटी"
+   ],
+   "goal": [
+    "The same * sign, two very different answers.",
+    "वही * का निशान, दो बिल्कुल अलग जवाब।"
+   ],
+   "code": "roti = \"4\"\nprint(roti * 2)\nprint(int(roti) * 2)",
+   "lines": [
+    [
+     1,
+     [
+      "A text, because of the quotes.",
+      "quotes की वजह से text।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The text is written twice: 44.",
+      "text दो बार लिखा गया: 44।"
+     ]
+    ],
+    [
+     3,
+     [
+      "First a number, then times 2: 8.",
+      "पहले number, फिर 2 से गुणा: 8।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "coach",
+   "level": 1,
+   "title": [
+    "Find your coach",
+    "अपना coach ढूँढिए"
+   ],
+   "goal": [
+    "str() lets you glue a number to a letter.",
+    "str() से number को अक्षर के साथ चिपका सकते हैं।"
+   ],
+   "code": "coach = 7\nlabel = \"S\" + str(coach)\nprint(\"Your coach is \" + label)\nprint(coach + 1, \"is the next one\")",
+   "lines": [
+    [
+     1,
+     [
+      "A number, so we can count on.",
+      "number, ताकि आगे गिन सकें।"
+     ]
+    ],
+    [
+     2,
+     [
+      "\"S\" + \"7\" gives \"S7\".",
+      "\"S\" + \"7\" यानी \"S7\"।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Two texts joined.",
+      "दो texts जुड़े।"
+     ]
+    ],
+    [
+     4,
+     [
+      "coach is still a number: 8.",
+      "coach अब भी number है: 8।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "cut",
+   "level": 2,
+   "title": [
+    "int() cuts, round() rounds",
+    "int() काटता है, round() round करता है"
+   ],
+   "goal": [
+    "Even a very large part after the point is cut off.",
+    "point के बाद का बड़ा हिस्सा भी कट जाता है।"
+   ],
+   "code": "litres = 6.95\nprint(int(litres))\nprint(round(litres))\nprint(int(-6.95))",
+   "lines": [
+    [
+     1,
+     [
+      "Almost 7 litres.",
+      "लगभग 7 litre।"
+     ]
+    ],
+    [
+     2,
+     [
+      "6. The .95 is gone.",
+      "6। .95 चला गया।"
+     ]
+    ],
+    [
+     3,
+     [
+      "7. The nearest whole number.",
+      "7। सबसे क़रीब का पूरा number।"
+     ]
+    ],
+    [
+     4,
+     [
+      "-6. It cuts towards 0.",
+      "-6। यह 0 की तरफ़ काटता है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "auto",
+   "level": 2,
+   "title": [
+    "What Python does by itself",
+    "Python ख़ुद क्या करता है"
+   ],
+   "goal": [
+    "Numbers of different types go together. Python picks the type that loses nothing.",
+    "अलग type के numbers साथ चलते हैं। Python वह type चुनता है जिसमें कुछ खोए नहीं।"
+   ],
+   "code": "steps = 5\nprint(steps + 2.0)\nprint(steps + True)\nprint(type(steps))",
+   "lines": [
+    [
+     1,
+     [
+      "An int.",
+      "एक int।"
+     ]
+    ],
+    [
+     2,
+     [
+      "5 becomes 5.0 for this sum: 7.0.",
+      "इस जोड़ के लिए 5, 5.0 बन जाता है: 7.0।"
+     ]
+    ],
+    [
+     3,
+     [
+      "True counts as 1: 6.",
+      "True की गिनती 1: 6।"
+     ]
+    ],
+    [
+     4,
+     [
+      "The box itself did not change: int.",
+      "box ख़ुद नहीं बदला: int।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "report",
+   "level": 3,
+   "title": [
+    "Two steps for a decimal text",
+    "decimal वाले text के लिए दो क़दम"
+   ],
+   "goal": [
+    "From a text with a point to a whole number: float first, then int.",
+    "point वाले text से पूरे number तक: पहले float, फिर int।"
+   ],
+   "code": "text = \"36.8\"\nweight = float(text)\nprint(weight + 0.5)\nprint(int(weight))\nprint(int(float(\"41.2\")))",
+   "lines": [
+    [
+     1,
+     [
+      "A text from a weighing machine.",
+      "तौलने की machine से आया text।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Now a float.",
+      "अब float।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Calculating works: 37.3.",
+      "हिसाब हो गया: 37.3।"
+     ]
+    ],
+    [
+     4,
+     [
+      "36",
+      "36"
+     ]
+    ],
+    [
+     5,
+     [
+      "Both steps in one line: 41.",
+      "दोनों क़दम एक line में: 41।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "stop",
+   "level": 4,
+   "title": [
+    "Digits yes, words no",
+    "digits हाँ, शब्द नहीं"
+   ],
+   "goal": [
+    "Python reads digits, not number words. Look at the last line of the error.",
+    "Python digits पढ़ता है, शब्दों में लिखे number नहीं। error की आख़िरी line देखिए।"
+   ],
+   "code": "page = \"12\"\nprint(\"Next page:\", int(page) + 1)\npage = \"twelve\"\nprint(\"Next page:\", int(page) + 1)",
+   "lines": [
+    [
+     1,
+     [
+      "Digits in quotes.",
+      "quotes में digits।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Next page: 13",
+      "Next page: 13"
+     ]
+    ],
+    [
+     3,
+     [
+      "The same number, written as a word.",
+      "वही number, शब्द में।"
+     ]
+    ],
+    [
+     4,
+     [
+      "ValueError: the type is right (a text), but the value cannot become a number.",
+      "ValueError: type ठीक है (text), पर इस value से number नहीं बन सकता।"
+     ]
+    ]
+   ],
+   "fails": true
+  }
+ ],
+ "play": "# Change the text. When does int() still work?\nx = \"250\"\nprint(int(x) + 1)\nprint(float(x))\nprint(str(int(x)) + \"!\")",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "roti",
+   "title": [
+    "Two bags of cement",
+    "cement की दो बोरियाँ"
+   ],
+   "text": [
+    "The program shows 2530. It should add the two weights: 55.",
+    "program 2530 दिखाता है। उसे दोनों वज़न जोड़ने चाहिए: 55।"
+   ],
+   "start": "bag_a = \"25\"\nbag_b = \"30\"\nprint(bag_a + bag_b)\n",
+   "solution": "bag_a = \"25\"\nbag_b = \"30\"\nprint(int(bag_a) + int(bag_b))",
+   "hint": [
+    "Both texts need int().",
+    "दोनों texts को int() चाहिए।"
+   ],
+   "cases": [
+    {
+     "bag_a": "\"40\""
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "coach",
+   "title": [
+    "The locker label",
+    "locker की पर्ची"
+   ],
+   "text": [
+    "Python stops here. The label should read Locker-48. Keep locker as a number.",
+    "Python यहाँ रुक जाता है। पर्ची पर Locker-48 आना चाहिए। locker को number ही रहने दीजिए।"
+   ],
+   "start": "locker = 48\nprint(\"Locker-\" + locker)\nprint(\"Next:\", locker + 1)\n",
+   "solution": "locker = 48\nprint(\"Locker-\" + str(locker))\nprint(\"Next:\", locker + 1)",
+   "hint": [
+    "Only one place needs str().",
+    "str() सिर्फ़ एक जगह चाहिए।"
+   ],
+   "cases": [
+    {
+     "locker": "107"
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "cut",
+   "title": [
+    "Full trays only",
+    "सिर्फ़ पूरी tray"
+   ],
+   "text": [
+    "A tray holds 12 eggs. Show how many trays are completely full.",
+    "एक tray में 12 अंडे आते हैं। दिखाइए कि कितनी tray पूरी भरेंगी।"
+   ],
+   "start": "eggs = 71\ntrays = eggs / 12\nprint(\"Full trays:\", trays)\n",
+   "solution": "eggs = 71\ntrays = eggs / 12\nprint(\"Full trays:\", int(trays))",
+   "hint": [
+    "A tray that is almost full does not count. So cut, do not round.",
+    "लगभग भरी tray नहीं गिनी जाएगी। इसलिए काटिए, round मत कीजिए।"
+   ],
+   "cases": [
+    {
+     "eggs": "50"
+    },
+    {
+     "eggs": "24"
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "auto",
+   "title": [
+    "Whole people, please",
+    "लोग पूरे होते हैं"
+   ],
+   "text": [
+    "The answer is 42.0 because one number is a float. Show 42, without a decimal point.",
+    "एक number float है, इसलिए जवाब 42.0 आता है। इसे 42 दिखाइए, बिना decimal point के।"
+   ],
+   "start": "seats = 40\nextra = 2.0\nprint(\"Seats:\", seats + extra)\n",
+   "solution": "seats = 40\nextra = 2.0\nprint(\"Seats:\", int(seats + extra))",
+   "hint": [
+    "Change the finished sum, or change extra before the sum.",
+    "पूरे जोड़ को बदलिए, या जोड़ से पहले extra को।"
+   ],
+   "cases": [
+    {
+     "extra": "5.0"
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "report",
+   "title": [
+    "Two notebooks",
+    "दो कॉपियाँ"
+   ],
+   "text": [
+    "The price comes as a text. Show what two notebooks cost: 91.0.",
+    "क़ीमत text के रूप में आई है। दो कॉपियों का दाम दिखाइए: 91.0।"
+   ],
+   "start": "price = \"45.50\"\nprint(\"Two cost:\", price * 2)\n",
+   "solution": "price = \"45.50\"\nprint(\"Two cost:\", float(price) * 2)",
+   "hint": [
+    "There is a point in the text. Which command understands it?",
+    "text में point है। कौन-सी command उसे समझती है?"
+   ],
+   "cases": [
+    {
+     "price": "\"99.9\""
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "like": "stop",
+   "title": [
+    "Everything came as text",
+    "सब कुछ text में आया"
+   ],
+   "text": [
+    "Show the bill as one text: Rs 998. The rupees must be a whole number, joined with +.",
+    "bill को एक ही text में दिखाइए: Rs 998। रुपये पूरे number में हों, और + से जोड़े जाएँ।"
+   ],
+   "start": "price = \"249.5\"\ncount = \"4\"\n# work out the bill, then join it to \"Rs \"\n",
+   "solution": "price = \"249.5\"\ncount = \"4\"\nbill = float(price) * int(count)\nprint(\"Rs \" + str(int(bill)))",
+   "hint": [
+    "float(price), int(count), multiply, int() to cut, str() to join.",
+    "float(price), int(count), गुणा, काटने के लिए int(), जोड़ने के लिए str()।"
+   ],
+   "cases": [
+    {
+     "price": "\"120.75\"",
+     "count": "\"2\""
+    }
+   ],
+   "must": [
+    "str("
+   ]
+  }
+ ],
+ "hero": "print(int(\"7\") + 1)\nprint(float(7))\nprint(\"7\" + str(1))"
+}

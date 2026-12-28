@@ -1,0 +1,1091 @@
+{
+ "updated": "2026-12-28",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "14-minute lesson, then 6 challenges",
+  "14 minute का lesson, फिर 6 challenges"
+ ],
+ "play_input": "",
+ "slug": "booleans",
+ "title": "Python booleans: True, False and bool()",
+ "name": "Booleans",
+ "description": "A boolean is True or False. See how a comparison makes one, how if uses it, and what bool() says about 0, empty text and the word \"False\". Animation, 6 programs and 6 challenges. Free, in English and Hindi.",
+ "h1": [
+  "Yes or no: True and False",
+  "हाँ या ना: True और False"
+ ],
+ "dek": [
+  "Every decision in a program ends in one small answer: True or False.",
+  "Program का हर फ़ैसला एक छोटे-से जवाब पर टिका होता है: True या False।"
+ ],
+ "need": [
+  "You should know data types and a simple if block.",
+  "आपको data types और एक आसान if block आना चाहिए।"
+ ],
+ "explain": [
+  "A value with only two choices",
+  "सिर्फ़ दो विकल्पों वाली value"
+ ],
+ "intro": [
+  [
+   "Is the gas off? Is the gate locked? Such questions have only two answers. Python writes them as True and False, and calls this type bool, short for boolean.",
+   "गैस बंद है? गेट पर ताला लगा है? ऐसे सवालों के दो ही जवाब होते हैं। Python इन्हें True और False लिखता है, और इस type को bool कहता है, यानी boolean।"
+  ],
+  [
+   "You can write True or False yourself. More often you ask Python something, for example age >= 18. Python looks at the box and answers with True or False.",
+   "True या False आप ख़ुद लिख सकते हैं। पर ज़्यादातर आप Python से कुछ पूछते हैं, जैसे age >= 18। Python box देखकर True या False में जवाब देता है।"
+  ],
+  [
+   "bool() asks any value one question: is there something in you? 0 and an empty text say False. Almost everything else says True.",
+   "bool() किसी भी value से एक ही सवाल पूछता है: क्या तुममें कुछ है? 0 और ख़ाली text का जवाब False है। लगभग बाक़ी सबका True।"
+  ]
+ ],
+ "anatomy": {
+  "code": "can_vote = age >= 18\nif can_vote:",
+  "parts": [
+   [
+    "can_vote",
+    [
+     "A name that sounds like a yes or no question.",
+     "ऐसा नाम जो हाँ-ना वाले सवाल जैसा लगे।"
+    ]
+   ],
+   [
+    "age >= 18",
+    [
+     "The question: is age 18 or more?",
+     "सवाल: क्या age 18 या उससे ज़्यादा है?"
+    ]
+   ],
+   [
+    "if can_vote:",
+    [
+     "The block below runs only when the answer is True.",
+     "नीचे का block तभी चलता है जब जवाब True हो।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "Signs that ask a question",
+   "सवाल पूछने वाले निशान"
+  ],
+  "text": [
+   "The answer is always True or False. One = puts a value into a box. Two == ask if both sides are equal.",
+   "जवाब हमेशा True या False होता है। एक = box में value रखता है। दो == पूछते हैं कि दोनों तरफ़ बराबर हैं या नहीं।"
+  ],
+  "rows": [
+   [
+    "6 == 6",
+    [
+     "True"
+    ]
+   ],
+   [
+    "6 > 9",
+    [
+     "False"
+    ]
+   ],
+   [
+    "6 >= 6",
+    [
+     "True"
+    ]
+   ],
+   [
+    "bool(6)",
+    [
+     "True"
+    ]
+   ],
+   [
+    "bool(0)",
+    [
+     "False"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "is_ready = \"False\"\nif is_ready:\n    print(\"Go\")",
+   "good": "is_ready = False\nif is_ready:\n    print(\"Go\")",
+   "text": [
+    "With quotes it is a text, and a text with letters counts as True. So Go is shown. Write False without quotes.",
+    "quotes लगते ही यह text बन गया, और अक्षरों वाला text True माना जाता है। इसलिए Go दिख गया। False को quotes के बिना लिखिए।"
+   ]
+  },
+  {
+   "bad": "stock = 5\nprint(stock = 5)",
+   "good": "stock = 5\nprint(stock == 5)",
+   "text": [
+    "One = does not ask anything. Inside print() Python stops with a TypeError. To ask, write ==.",
+    "एक = कुछ नहीं पूछता। print() के अंदर Python TypeError देकर रुक जाता है। पूछने के लिए == लिखिए।"
+   ]
+  },
+  {
+   "bad": "lights_on = TRUE\nprint(lights_on)",
+   "good": "lights_on = True\nprint(lights_on)",
+   "text": [
+    "Only the first letter is a capital. TRUE is a new name for Python: NameError.",
+    "सिर्फ़ पहला अक्षर बड़ा होता है। TRUE को Python एक नया नाम समझता है: NameError।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "stage",
+  "look": "box",
+  "title": [
+   "Watch Python say True or False",
+   "देखिए Python True या False कैसे कहता है"
+  ],
+  "lead": [
+   "Change the value. The small word bool under a box means: only True or False fits in here.",
+   "value बदलिए। box के नीचे bool लिखा हो, तो उसमें सिर्फ़ True या False आता है।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "Ask",
+     "पूछिए"
+    ],
+    "code": "marks = {a}\npassed = marks >= 33\nprint(passed)",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "marks",
+       "marks"
+      ],
+      "value": 41,
+      "num": 1
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "put {a} into marks",
+       "marks में {a} रखो"
+      ],
+      "say": [
+       "A number, `int`.",
+       "एक number, `int`।"
+      ],
+      "set": {
+       "marks": [
+        "{a}",
+        "int"
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "do": [
+       "is {a} >= 33? keep the answer",
+       "क्या {a} >= 33 है? जवाब रखो"
+      ],
+      "say": [
+       "{a} is 33 or more, so the answer is *True*. The answer goes into the box, not the marks.",
+       "{a}, 33 या उससे ज़्यादा है, इसलिए जवाब *True* है। box में marks नहीं, जवाब जाता है।"
+      ],
+      "set": {
+       "passed": [
+        "True",
+        "bool"
+       ]
+      },
+      "when": "a>=33"
+     },
+     {
+      "l": 2,
+      "do": [
+       "is {a} >= 33? keep the answer",
+       "क्या {a} >= 33 है? जवाब रखो"
+      ],
+      "say": [
+       "{a} is less than 33, so the answer is *False*. Try exactly 33 too.",
+       "{a}, 33 से कम है, इसलिए जवाब *False* है। ठीक 33 भी डालकर देखिए।"
+      ],
+      "set": {
+       "passed": [
+        "False",
+        "bool"
+       ]
+      },
+      "when": "a<33"
+     },
+     {
+      "l": 3,
+      "do": [
+       "show passed",
+       "passed दिखाओ"
+      ],
+      "say": [
+       "No quotes: this is a boolean, *not a text*.",
+       "quotes नहीं हैं: यह boolean है, *text नहीं*।"
+      ],
+      "out": "{=a>=33?'True':'False'}\n",
+      "from": "passed"
+     }
+    ]
+   },
+   {
+    "name": [
+     "bool()",
+     "bool()"
+    ],
+    "code": "x = {v}\nprint(bool(x))",
+    "fields": [
+     {
+      "id": "v",
+      "label": [
+       "Value",
+       "Value"
+      ],
+      "value": "7",
+      "pick": [
+       [
+        "7",
+        "7"
+       ],
+       [
+        "0",
+        "0"
+       ],
+       [
+        "-2",
+        "-2"
+       ],
+       [
+        "\"hello\"",
+        "\"hello\""
+       ],
+       [
+        "\"\"",
+        "\"\" (empty text)"
+       ],
+       [
+        "\" \"",
+        "\" \" (one space)"
+       ],
+       [
+        "\"False\"",
+        "\"False\""
+       ],
+       [
+        "0.0",
+        "0.0"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "put {v} into x",
+       "x में {v} रखो"
+      ],
+      "say": [
+       "Look at the value: is there *something* in it?",
+       "value देखिए: क्या इसमें *कुछ है*?"
+      ],
+      "set": {
+       "x": [
+        "{v}",
+        "int"
+       ]
+      },
+      "when": "v==='7'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "is there something in x?",
+       "क्या x में कुछ है?"
+      ],
+      "say": [
+       "A number that is not 0: *True*.",
+       "number है और 0 नहीं है: *True*।"
+      ],
+      "out": "True\n",
+      "from": "x",
+      "when": "v==='7'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "put {v} into x",
+       "x में {v} रखो"
+      ],
+      "say": [
+       "Look at the value: is there *something* in it?",
+       "value देखिए: क्या इसमें *कुछ है*?"
+      ],
+      "set": {
+       "x": [
+        "{v}",
+        "int"
+       ]
+      },
+      "when": "v==='0'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "is there something in x?",
+       "क्या x में कुछ है?"
+      ],
+      "say": [
+       "Zero counts as nothing: *False*.",
+       "शून्य यानी कुछ नहीं: *False*।"
+      ],
+      "out": "False\n",
+      "from": "x",
+      "when": "v==='0'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "put {v} into x",
+       "x में {v} रखो"
+      ],
+      "say": [
+       "Look at the value: is there *something* in it?",
+       "value देखिए: क्या इसमें *कुछ है*?"
+      ],
+      "set": {
+       "x": [
+        "{v}",
+        "int"
+       ]
+      },
+      "when": "v==='-2'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "is there something in x?",
+       "क्या x में कुछ है?"
+      ],
+      "say": [
+       "Less than 0 is not nothing. Only 0 itself is *False*.",
+       "0 से कम होना \"कुछ नहीं\" नहीं है। *False* सिर्फ़ 0 है।"
+      ],
+      "out": "True\n",
+      "from": "x",
+      "when": "v==='-2'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "put {v} into x",
+       "x में {v} रखो"
+      ],
+      "say": [
+       "Look at the value: is there *something* in it?",
+       "value देखिए: क्या इसमें *कुछ है*?"
+      ],
+      "set": {
+       "x": [
+        "{v}",
+        "str"
+       ]
+      },
+      "when": "v==='\"hello\"'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "is there something in x?",
+       "क्या x में कुछ है?"
+      ],
+      "say": [
+       "A text with letters: *True*.",
+       "अक्षरों वाला text: *True*।"
+      ],
+      "out": "True\n",
+      "from": "x",
+      "when": "v==='\"hello\"'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "put {v} into x",
+       "x में {v} रखो"
+      ],
+      "say": [
+       "Look at the value: is there *something* in it?",
+       "value देखिए: क्या इसमें *कुछ है*?"
+      ],
+      "set": {
+       "x": [
+        "{v}",
+        "str"
+       ]
+      },
+      "when": "v==='\"\"'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "is there something in x?",
+       "क्या x में कुछ है?"
+      ],
+      "say": [
+       "Two quotes with nothing between them: *False*.",
+       "दो quotes, बीच में कुछ नहीं: *False*।"
+      ],
+      "out": "False\n",
+      "from": "x",
+      "when": "v==='\"\"'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "put {v} into x",
+       "x में {v} रखो"
+      ],
+      "say": [
+       "Look at the value: is there *something* in it?",
+       "value देखिए: क्या इसमें *कुछ है*?"
+      ],
+      "set": {
+       "x": [
+        "{v}",
+        "str"
+       ]
+      },
+      "when": "v==='\" \"'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "is there something in x?",
+       "क्या x में कुछ है?"
+      ],
+      "say": [
+       "A space is a character too. So the text is *not empty*.",
+       "space भी एक character है। इसलिए text *ख़ाली नहीं है*।"
+      ],
+      "out": "True\n",
+      "from": "x",
+      "when": "v==='\" \"'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "put {v} into x",
+       "x में {v} रखो"
+      ],
+      "say": [
+       "Look at the value: is there *something* in it?",
+       "value देखिए: क्या इसमें *कुछ है*?"
+      ],
+      "set": {
+       "x": [
+        "{v}",
+        "str"
+       ]
+      },
+      "when": "v==='\"False\"'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "is there something in x?",
+       "क्या x में कुछ है?"
+      ],
+      "say": [
+       "Surprise! Python does not read the word. The text has 5 letters, so: *True*.",
+       "चौंक गए? Python शब्द का मतलब नहीं देखता। text में 5 अक्षर हैं, इसलिए: *True*।"
+      ],
+      "out": "True\n",
+      "from": "x",
+      "when": "v==='\"False\"'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "put {v} into x",
+       "x में {v} रखो"
+      ],
+      "say": [
+       "Look at the value: is there *something* in it?",
+       "value देखिए: क्या इसमें *कुछ है*?"
+      ],
+      "set": {
+       "x": [
+        "{v}",
+        "float"
+       ]
+      },
+      "when": "v==='0.0'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "is there something in x?",
+       "क्या x में कुछ है?"
+      ],
+      "say": [
+       "Zero with a decimal point is still zero: *False*.",
+       "decimal point वाला शून्य भी शून्य है: *False*।"
+      ],
+      "out": "False\n",
+      "from": "x",
+      "when": "v==='0.0'"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Decide",
+     "फ़ैसला"
+    ],
+    "code": "raining = {v}\nif raining:\n    print(\"Take the umbrella\")\nprint(\"Go to school\")",
+    "fields": [
+     {
+      "id": "v",
+      "label": [
+       "raining",
+       "raining"
+      ],
+      "value": "True",
+      "pick": [
+       [
+        "True",
+        "True"
+       ],
+       [
+        "False",
+        "False"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "put {v} into raining",
+       "raining में {v} रखो"
+      ],
+      "say": [
+       "Written by hand, *without quotes*.",
+       "हाथ से लिखा, *quotes के बिना*।"
+      ],
+      "set": {
+       "raining": [
+        "{v}",
+        "bool"
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "do": [
+       "is raining True?",
+       "क्या raining True है?"
+      ],
+      "say": [
+       "Yes, so the block below runs.",
+       "हाँ, इसलिए नीचे का block चलेगा।"
+      ],
+      "from": "raining",
+      "when": "v==='True'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "is raining True?",
+       "क्या raining True है?"
+      ],
+      "say": [
+       "No, so Python *skips* the block.",
+       "नहीं, इसलिए Python block को *छोड़ देता है*।"
+      ],
+      "from": "raining",
+      "when": "v==='False'"
+     },
+     {
+      "l": 3,
+      "do": [
+       "show the umbrella line",
+       "छाते वाली line दिखाओ"
+      ],
+      "say": [
+       "You do not need `== True`. The box is already True.",
+       "`== True` लिखने की ज़रूरत नहीं। box में पहले से True है।"
+      ],
+      "out": "Take the umbrella\n",
+      "when": "v==='True'"
+     },
+     {
+      "l": 4,
+      "do": [
+       "show the last line",
+       "आख़िरी line दिखाओ"
+      ],
+      "say": [
+       "This line has no spaces in front, so it *always* runs.",
+       "इस line के आगे spaces नहीं हैं, इसलिए यह *हमेशा* चलती है।"
+      ],
+      "out": "Go to school\n"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "switches",
+   "level": 1,
+   "title": [
+    "On or off",
+    "चालू या बंद"
+   ],
+   "goal": [
+    "Two switches in a room.",
+    "कमरे के दो switch।"
+   ],
+   "code": "fan_on = True\nlight_on = False\nprint(\"Fan:\", fan_on)\nprint(\"Light:\", light_on)\nprint(type(fan_on))",
+   "lines": [
+    [
+     1,
+     [
+      "A capital T and no quotes.",
+      "बड़ा T, और quotes नहीं।"
+     ]
+    ],
+    [
+     2,
+     [
+      "A capital F.",
+      "बड़ा F।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Fan: True",
+      "Fan: True"
+     ]
+    ],
+    [
+     4,
+     [
+      "Light: False",
+      "Light: False"
+     ]
+    ],
+    [
+     5,
+     [
+      "The type is bool.",
+      "type bool है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "ride",
+   "level": 1,
+   "title": [
+    "Tall enough for the ride?",
+    "झूले के लिए लंबाई काफ़ी है?"
+   ],
+   "goal": [
+    "At the fair you must be 140 cm or more.",
+    "मेले के इस झूले के लिए 140 cm या ज़्यादा लंबाई चाहिए।"
+   ],
+   "code": "height = 138\nprint(height == 140)\nprint(height >= 140)\nheight = height + 4\nprint(height >= 140)",
+   "lines": [
+    [
+     1,
+     [
+      "In centimetres.",
+      "centimetre में।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Exactly 140? False.",
+      "ठीक 140? False।"
+     ]
+    ],
+    [
+     3,
+     [
+      "140 or more? False.",
+      "140 या ज़्यादा? False।"
+     ]
+    ],
+    [
+     4,
+     [
+      "One year later.",
+      "एक साल बाद।"
+     ]
+    ],
+    [
+     5,
+     [
+      "142 is enough: True.",
+      "142 काफ़ी है: True।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "gate",
+   "level": 2,
+   "title": [
+    "Let the box decide",
+    "box को फ़ैसला करने दीजिए"
+   ],
+   "goal": [
+    "The same program gives another message when you change one word.",
+    "एक शब्द बदलिए, और वही program दूसरा message देगा।"
+   ],
+   "code": "gate_locked = False\nif gate_locked:\n    print(\"All safe. Good night!\")\nelse:\n    print(\"Please lock the gate\")",
+   "lines": [
+    [
+     1,
+     [
+      "Try True here later.",
+      "बाद में यहाँ True लिखकर देखिए।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The box is False, so the first block is skipped.",
+      "box में False है, इसलिए पहला block छूट गया।"
+     ]
+    ],
+    [
+     5,
+     [
+      "The else block runs instead.",
+      "उसकी जगह else वाला block चला।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "something",
+   "level": 2,
+   "title": [
+    "Is there something in it?",
+    "इसमें कुछ है क्या?"
+   ],
+   "goal": [
+    "bool() with numbers and with text.",
+    "numbers और text के साथ bool()।"
+   ],
+   "code": "balance = 250\ncoupon = \"\"\nprint(bool(balance))\nprint(bool(balance - 250))\nprint(bool(coupon))\nprint(bool(\"SAVE10\"))",
+   "lines": [
+    [
+     1,
+     [
+      "Rupees in the wallet.",
+      "wallet में रुपये।"
+     ]
+    ],
+    [
+     2,
+     [
+      "An empty text: no coupon.",
+      "ख़ाली text: कोई coupon नहीं।"
+     ]
+    ],
+    [
+     3,
+     [
+      "250 is not 0: True.",
+      "250, 0 नहीं है: True।"
+     ]
+    ],
+    [
+     4,
+     [
+      "250 - 250 is 0: False.",
+      "250 - 250 यानी 0: False।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Empty: False.",
+      "ख़ाली: False।"
+     ]
+    ],
+    [
+     6,
+     [
+      "Has letters: True.",
+      "अक्षर हैं: True।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "trap",
+   "level": 3,
+   "title": [
+    "The word False is not False",
+    "False शब्द, False नहीं है"
+   ],
+   "goal": [
+    "Compare the text itself instead of using bool().",
+    "bool() की जगह text की ही तुलना कीजिए।"
+   ],
+   "code": "answer = \"False\"\nprint(type(answer))\nprint(bool(answer))\nprint(answer == \"True\")",
+   "lines": [
+    [
+     1,
+     [
+      "Quotes make it a text.",
+      "quotes से यह text बन गया।"
+     ]
+    ],
+    [
+     2,
+     [
+      "str, not bool.",
+      "str है, bool नहीं।"
+     ]
+    ],
+    [
+     3,
+     [
+      "True, because the text is not empty!",
+      "True, क्योंकि text ख़ाली नहीं है!"
+     ]
+    ],
+    [
+     4,
+     [
+      "This is the right question: is the text the word True? False.",
+      "सही सवाल यह है: क्या text में True शब्द है? False।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "count",
+   "level": 4,
+   "title": [
+    "True counts as 1",
+    "True की गिनती 1 है"
+   ],
+   "goal": [
+    "Add booleans, and you know how many are True.",
+    "booleans को जोड़िए, और पता चलेगा कि कितने True हैं।"
+   ],
+   "code": "mon = True\ntue = False\nwed = True\npresent = mon + tue + wed\nprint(\"Days present:\", present)\nprint(present == 3)",
+   "lines": [
+    [
+     1,
+     [
+      "Present on Monday.",
+      "सोमवार को हाज़िर।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Absent.",
+      "ग़ैरहाज़िर।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Present.",
+      "हाज़िर।"
+     ]
+    ],
+    [
+     4,
+     [
+      "1 + 0 + 1. The answer is an int: 2.",
+      "1 + 0 + 1। जवाब int है: 2।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Days present: 2",
+      "Days present: 2"
+     ]
+    ],
+    [
+     6,
+     [
+      "All three days? False.",
+      "तीनों दिन? False।"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# Guess True or False first, then run.\nprint(10 > 7)\nprint(10 == \"10\")\nprint(bool(\"0\"))",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "switches",
+   "title": [
+    "The water motor",
+    "पानी का motor"
+   ],
+   "text": [
+    "The box should hold a real boolean, not a text.",
+    "box में असली boolean होना चाहिए, text नहीं।"
+   ],
+   "start": "motor_on = \"True\"\nprint(motor_on, type(motor_on))\n",
+   "solution": "motor_on = True\nprint(motor_on, type(motor_on))",
+   "hint": [
+    "What makes a text a text?",
+    "text को text कौन बनाता है?"
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "ride",
+   "title": [
+    "Enough for a kabaddi team?",
+    "kabaddi की team बन जाएगी?"
+   ],
+   "text": [
+    "Show True if there are enough players, otherwise False. More than enough is fine too.",
+    "खिलाड़ी काफ़ी हों तो True दिखाइए, नहीं तो False। ज़्यादा हों तो भी ठीक है।"
+   ],
+   "start": "players = 5\nneeded = 7\nprint(\"Enough:\", players)\n",
+   "solution": "players = 5\nneeded = 7\nprint(\"Enough:\", players >= needed)",
+   "hint": [
+    "Compare players with needed. Which sign means \"this many or more\"?",
+    "players की तुलना needed से कीजिए। \"इतने या ज़्यादा\" का निशान कौन-सा है?"
+   ],
+   "cases": [
+    {
+     "players": "7"
+    },
+    {
+     "players": "12"
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "gate",
+   "title": [
+    "The shop sign",
+    "दुकान का board"
+   ],
+   "text": [
+    "Show Open when is_open is True, otherwise Closed. Now both are shown.",
+    "is_open True हो तो Open दिखाइए, नहीं तो Closed। अभी दोनों दिख रहे हैं।"
+   ],
+   "start": "is_open = False\nprint(\"Open\")\nprint(\"Closed\")\n",
+   "solution": "is_open = False\nif is_open:\n    print(\"Open\")\nelse:\n    print(\"Closed\")",
+   "hint": [
+    "Use if, else, and 4 spaces before each print().",
+    "if और else लगाइए, और हर print() से पहले 4 spaces।"
+   ],
+   "cases": [
+    {
+     "is_open": "True"
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "something",
+   "title": [
+    "Any mangoes left?",
+    "आम बचे हैं?"
+   ],
+   "text": [
+    "Show True if at least one mango is left, and False if there are none. Use bool().",
+    "एक भी आम बचा हो तो True दिखाइए, और एक भी न हो तो False। bool() का इस्तेमाल कीजिए।"
+   ],
+   "start": "mangoes = 12\neaten = 12\nleft = mangoes - eaten\nprint(\"Mangoes left:\", left)\n",
+   "solution": "mangoes = 12\neaten = 12\nleft = mangoes - eaten\nprint(\"Mangoes left:\", bool(left))",
+   "hint": [
+    "Put bool( ) around left in the last line.",
+    "आख़िरी line में left के चारों ओर bool( ) लगाइए।"
+   ],
+   "cases": [
+    {
+     "eaten": "9"
+    }
+   ],
+   "must": [
+    "bool("
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "trap",
+   "title": [
+    "Coming to the picnic?",
+    "picnic पर आ रहे हो?"
+   ],
+   "text": [
+    "The reply is a text. The program should say True only when the reply is yes.",
+    "reply एक text है। program को True तभी कहना चाहिए जब reply yes हो।"
+   ],
+   "start": "reply = \"no\"\nprint(\"Coming:\", bool(reply))\n",
+   "solution": "reply = \"no\"\nprint(\"Coming:\", reply == \"yes\")",
+   "hint": [
+    "Do not ask if the text is empty. Ask if it is equal to \"yes\".",
+    "यह मत पूछिए कि text ख़ाली है या नहीं। पूछिए कि वह \"yes\" के बराबर है या नहीं।"
+   ],
+   "cases": [
+    {
+     "reply": "\"yes\""
+    },
+    {
+     "reply": "\"maybe\""
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "like": "count",
+   "title": [
+    "Three safety checks",
+    "तीन सुरक्षा जाँच"
+   ],
+   "text": [
+    "Show how many checks are done, and on the next line True only if all three are done.",
+    "दिखाइए कि कितनी जाँच पूरी हुई, और अगली line में True तभी जब तीनों पूरी हों।"
+   ],
+   "start": "gas_off = True\nwindows_shut = True\ndoor_shut = False\n# count the checks, then ask if all three are done\n",
+   "solution": "gas_off = True\nwindows_shut = True\ndoor_shut = False\ndone = gas_off + windows_shut + door_shut\nprint(done)\nprint(done == 3)",
+   "hint": [
+    "Add the three booleans and keep the answer.",
+    "तीनों booleans को जोड़कर जवाब रखिए।"
+   ],
+   "cases": [
+    {
+     "door_shut": "True"
+    },
+    {
+     "gas_off": "False",
+     "windows_shut": "False"
+    }
+   ]
+  }
+ ],
+ "hero": "print(9 > 4)\nprint(9 == 4)\nprint(bool(\"\"))"
+}
