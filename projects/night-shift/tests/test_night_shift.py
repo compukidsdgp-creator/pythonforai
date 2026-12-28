@@ -50,7 +50,7 @@ def test_first_day_with_a_broken_site_and_a_certificate():
 
 def test_the_request_and_the_line():
     q = r.request("asha/my-repo", "night-shift.yml", "example"); assert q.get_method() == "POST" and json.loads(q.data) == {"ref": "main"} and q.full_url.endswith("/repos/asha/my-repo/actions/workflows/night-shift.yml/dispatches")
-    s = r.line("asha/my-repo", "night-shift.yml"); assert s.startswith("0 6 * * * curl -X POST ") and "Bearer YOUR_TOKEN" in s and "'{\"ref\": \"main\"}'" in s
+    s = r.line("asha/my-repo", "night-shift.yml"); assert s.startswith("7 6 * * * curl -X POST ") and "Bearer YOUR_TOKEN" in s and "'{\"ref\": \"main\"}'" in s
     for bad in (("my-repo", "a.yml"), ("a/b", "a.yml; rm"), ("a/b/c", "a.yml")):
         with pytest.raises(ValueError): r.request(*bad, "example")
 

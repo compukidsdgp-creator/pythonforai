@@ -1,6 +1,6 @@
 """Rings the same bell as cron-job.org: one POST request to GitHub. Use it to test your token before you set up the real clock.
     python ring.py owner/repo night-shift.yml           ring once, and see how fast GitHub starts
-    python ring.py owner/repo night-shift.yml --line    print the line to paste into cron-job.org (every day at 06:00)
+    python ring.py owner/repo night-shift.yml --line    print the line to paste into cron-job.org (every day at 06:07)
 The token comes from the environment variable GH_TOKEN and is never printed, except inside --line, where you need it."""
 import json, os, re, sys, time, urllib.error, urllib.request
 from datetime import datetime, timezone
@@ -20,7 +20,7 @@ def request(repo, workflow, token, branch="main"):
                                   {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json", "Content-Type": "application/json", "User-Agent": "night-shift"})
 
 
-def line(repo, workflow, token="YOUR_TOKEN", branch="main", when="0 6 * * *"):
+def line(repo, workflow, token="YOUR_TOKEN", branch="main", when="7 6 * * *"):
     """The same request as one crontab line, ready for “Import from cURL”."""
     r = request(repo, workflow, token, branch)
     heads = " ".join(f"-H '{k}: {v}'" for k, v in (("Authorization", f"Bearer {token}"), ("Accept", "application/vnd.github+json"), ("Content-Type", "application/json")))
