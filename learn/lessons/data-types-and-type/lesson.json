@@ -1,0 +1,1015 @@
+{
+ "updated": "2026-12-28",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "14-minute lesson, then 6 challenges",
+  "14 minute का lesson, फिर 6 challenges"
+ ],
+ "play_input": "",
+ "slug": "data-types-and-type",
+ "title": "Python data types: int, float, str, bool, None and type()",
+ "name": "Data types and type()",
+ "description": "What int, float, str, bool and NoneType mean in Python, and how type() and isinstance() tell you which one you have. Animation, 6 programs and 6 challenges. Free, in English and Hindi.",
+ "h1": [
+  "Every value has a type",
+  "हर value का एक type होता है"
+ ],
+ "dek": [
+  "7 and \"7\" look alike, but Python treats them differently. type() shows you what you really have.",
+  "7 और \"7\" एक जैसे दिखते हैं, पर Python के लिए अलग हैं। type() बताता है कि असल में आपके पास क्या है।"
+ ],
+ "need": [
+  "You should know variables, and that text needs quotes.",
+  "आपको variables आने चाहिए, और यह कि text quotes में लिखते हैं।"
+ ],
+ "explain": [
+  "What a data type is",
+  "Data type क्या है"
+ ],
+ "intro": [
+  [
+   "In a kitchen, you pour milk and you cut vegetables. What you can do depends on what it is. In Python too, what you can do with a value depends on its type.",
+   "रसोई में दूध उड़ेलते हैं और सब्ज़ी काटते हैं। क्या करना है, यह चीज़ पर निर्भर है। Python में भी value के साथ क्या हो सकता है, यह उसके type पर निर्भर है।"
+  ],
+  [
+   "You will meet five types first. int is a whole number. float is a number with a decimal point. str is text (short for string). bool is True or False. NoneType has only one value, None, which means \"nothing here yet\".",
+   "पहले पाँच types मिलेंगे। int पूरा number है। float में decimal point होता है। str यानी text (string का छोटा रूप)। bool यानी True या False। NoneType की एक ही value है, None, मतलब \"अभी यहाँ कुछ नहीं\"।"
+  ],
+  [
+   "You do not write the type yourself. Python decides it from how you write the value: quotes make text, a decimal point makes a float.",
+   "type आप नहीं लिखते। value जैसे लिखी है, उसी से Python तय करता है: quotes हों तो text, decimal point हो तो float।"
+  ]
+ ],
+ "anatomy": {
+  "code": "weight = 48.5\nprint(type(weight))",
+  "parts": [
+   [
+    "48.5",
+    [
+     "The decimal point makes it a float.",
+     "decimal point की वजह से यह float है।"
+    ]
+   ],
+   [
+    "type(",
+    [
+     "Asks: what type is this?",
+     "पूछता है: यह कौन-सा type है?"
+    ]
+   ],
+   [
+    "weight",
+    [
+     "The name of the box to look into.",
+     "जिस box में देखना है, उसका नाम।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "The first five types",
+   "पहले पाँच types"
+  ],
+  "text": [
+   "type() shows its answer as <class 'int'>. Here, read class as \"type\".",
+   "type() का जवाब <class 'int'> जैसा दिखता है। यहाँ class को \"type\" पढ़िए।"
+  ],
+  "rows": [
+   [
+    "7",
+    [
+     "int"
+    ]
+   ],
+   [
+    "7.5",
+    [
+     "float"
+    ]
+   ],
+   [
+    "\"7\"",
+    [
+     "str"
+    ]
+   ],
+   [
+    "True",
+    [
+     "bool"
+    ]
+   ],
+   [
+    "None",
+    [
+     "NoneType"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "has_ticket = true\nprint(type(has_ticket))",
+   "good": "has_ticket = True\nprint(type(has_ticket))",
+   "text": [
+    "True, False and None start with a capital letter. With a small t, Python looks for a variable called true: NameError.",
+    "True, False और None बड़े अक्षर से शुरू होते हैं। छोटे t से Python true नाम का variable ढूँढता है: NameError।"
+   ]
+  },
+  {
+   "bad": "print(\"6\" * 2)",
+   "good": "print(6 * 2)",
+   "text": [
+    "No error, but the text is written twice: 66. Without quotes it is a number: 12.",
+    "error नहीं आया, पर text दो बार लिखा गया: 66। quotes हटाइए तो number है: 12।"
+   ]
+  },
+  {
+   "bad": "print(isinstance(8, \"int\"))",
+   "good": "print(isinstance(8, int))",
+   "text": [
+    "Write the type without quotes. With quotes, Python gives a TypeError.",
+    "type को quotes के बिना लिखिए। quotes के साथ Python TypeError देता है।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "stage",
+  "look": "box",
+  "title": [
+   "Watch Python read the type",
+   "देखिए Python type कैसे पहचानता है"
+  ],
+  "lead": [
+   "The small word in each box is its type. Change the value and see what changes.",
+   "हर box में छोटा शब्द उसका type है। value बदलिए और देखिए क्या बदलता है।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "Which type?",
+     "कौन-सा type?"
+    ],
+    "code": "thing = {v}\nprint(type(thing))",
+    "fields": [
+     {
+      "id": "v",
+      "label": [
+       "Value",
+       "Value"
+      ],
+      "value": "25",
+      "pick": [
+       [
+        "25",
+        "25"
+       ],
+       [
+        "2.5",
+        "2.5"
+       ],
+       [
+        "\"25\"",
+        "\"25\""
+       ],
+       [
+        "True",
+        "True"
+       ],
+       [
+        "None",
+        "None"
+       ],
+       [
+        "25.0",
+        "25.0"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "put {v} into thing",
+       "thing में {v} रखो"
+      ],
+      "say": [
+       "The box keeps the value *and its type*.",
+       "box value रखता है *और उसका type भी*।"
+      ],
+      "set": {
+       "thing": [
+        "{v}",
+        "int"
+       ]
+      },
+      "when": "v==='25'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "what type is in thing?",
+       "thing में कौन-सा type है?"
+      ],
+      "say": [
+       "No quotes and no decimal point: a whole number, *int*.",
+       "न quotes, न decimal point: पूरा number, यानी *int*।"
+      ],
+      "out": "<class 'int'>\n",
+      "from": "thing",
+      "when": "v==='25'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "put {v} into thing",
+       "thing में {v} रखो"
+      ],
+      "say": [
+       "The box keeps the value *and its type*.",
+       "box value रखता है *और उसका type भी*।"
+      ],
+      "set": {
+       "thing": [
+        "{v}",
+        "float"
+       ]
+      },
+      "when": "v==='2.5'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "what type is in thing?",
+       "thing में कौन-सा type है?"
+      ],
+      "say": [
+       "There is a decimal point, so it is a *float*.",
+       "decimal point है, इसलिए *float*।"
+      ],
+      "out": "<class 'float'>\n",
+      "from": "thing",
+      "when": "v==='2.5'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "put {v} into thing",
+       "thing में {v} रखो"
+      ],
+      "say": [
+       "The box keeps the value *and its type*.",
+       "box value रखता है *और उसका type भी*।"
+      ],
+      "set": {
+       "thing": [
+        "{v}",
+        "str"
+       ]
+      },
+      "when": "v==='\"25\"'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "what type is in thing?",
+       "thing में कौन-सा type है?"
+      ],
+      "say": [
+       "Quotes always make text, even around digits: *str*.",
+       "quotes हमेशा text बनाते हैं, digits हों तब भी: *str*।"
+      ],
+      "out": "<class 'str'>\n",
+      "from": "thing",
+      "when": "v==='\"25\"'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "put {v} into thing",
+       "thing में {v} रखो"
+      ],
+      "say": [
+       "The box keeps the value *and its type*.",
+       "box value रखता है *और उसका type भी*।"
+      ],
+      "set": {
+       "thing": [
+        "{v}",
+        "bool"
+       ]
+      },
+      "when": "v==='True'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "what type is in thing?",
+       "thing में कौन-सा type है?"
+      ],
+      "say": [
+       "True and False are the only two values of *bool*.",
+       "*bool* की सिर्फ़ दो values हैं: True और False।"
+      ],
+      "out": "<class 'bool'>\n",
+      "from": "thing",
+      "when": "v==='True'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "put {v} into thing",
+       "thing में {v} रखो"
+      ],
+      "say": [
+       "The box keeps the value *and its type*.",
+       "box value रखता है *और उसका type भी*।"
+      ],
+      "set": {
+       "thing": [
+        "{v}",
+        "NoneType"
+       ]
+      },
+      "when": "v==='None'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "what type is in thing?",
+       "thing में कौन-सा type है?"
+      ],
+      "say": [
+       "None means that there is no value yet.",
+       "None का मतलब है कि अभी कोई value नहीं है।"
+      ],
+      "out": "<class 'NoneType'>\n",
+      "from": "thing",
+      "when": "v==='None'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "put {v} into thing",
+       "thing में {v} रखो"
+      ],
+      "say": [
+       "The box keeps the value *and its type*.",
+       "box value रखता है *और उसका type भी*।"
+      ],
+      "set": {
+       "thing": [
+        "{v}",
+        "float"
+       ]
+      },
+      "when": "v==='25.0'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "what type is in thing?",
+       "thing में कौन-सा type है?"
+      ],
+      "say": [
+       "25.0 is as big as 25, but the point makes it a *float*.",
+       "25.0 और 25 बराबर हैं, पर point की वजह से यह *float* है।"
+      ],
+      "out": "<class 'float'>\n",
+      "from": "thing",
+      "when": "v==='25.0'"
+     }
+    ]
+   },
+   {
+    "name": [
+     "The + sign",
+     "+ का निशान"
+    ],
+    "code": "a = {a}\nb = {b}\nprint(a + b)",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "a",
+       "a"
+      ],
+      "value": "7",
+      "pick": [
+       [
+        "7",
+        "7 (int)"
+       ],
+       [
+        "\"7\"",
+        "\"7\" (str)"
+       ]
+      ]
+     },
+     {
+      "id": "b",
+      "label": [
+       "b",
+       "b"
+      ],
+      "value": "4",
+      "pick": [
+       [
+        "4",
+        "4 (int)"
+       ],
+       [
+        "\"4\"",
+        "\"4\" (str)"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "put {a} into a",
+       "a में {a} रखो"
+      ],
+      "say": [
+       "Look at the type in the box.",
+       "box में type देखिए।"
+      ],
+      "set": {
+       "a": [
+        "{a}",
+        "{=a==='7'?'int':'str'}"
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "do": [
+       "put {b} into b",
+       "b में {b} रखो"
+      ],
+      "say": [
+       "Now `+` must work with these two.",
+       "अब `+` को इन दोनों से काम करना है।"
+      ],
+      "set": {
+       "b": [
+        "{b}",
+        "{=b==='4'?'int':'str'}"
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "do": [
+       "add 7 and 4",
+       "7 और 4 जोड़ो"
+      ],
+      "say": [
+       "Two numbers: `+` *adds* them.",
+       "दो numbers: `+` उन्हें *जोड़ता* है।"
+      ],
+      "out": "11\n",
+      "from": "a",
+      "when": "a==='7'&&b==='4'"
+     },
+     {
+      "l": 3,
+      "do": [
+       "join \"7\" and \"4\"",
+       "\"7\" और \"4\" को मिलाओ"
+      ],
+      "say": [
+       "Two texts: `+` writes them *side by side*. This is not a sum.",
+       "दो texts: `+` उन्हें *साथ-साथ* लिख देता है। यह जोड़ नहीं है।"
+      ],
+      "out": "74\n",
+      "from": "a",
+      "when": "a!=='7'&&b!=='4'"
+     },
+     {
+      "l": 3,
+      "do": [
+       "int + str?",
+       "int + str?"
+      ],
+      "say": [
+       "A number and a text do not go together, so Python *stops*. Give both the same type.",
+       "number और text साथ नहीं चलते, इसलिए Python *रुक जाता है*। दोनों का type एक कीजिए।"
+      ],
+      "bad": "TypeError: unsupported operand type(s) for +: 'int' and 'str'",
+      "when": "a==='7'&&b!=='4'"
+     },
+     {
+      "l": 3,
+      "do": [
+       "str + int?",
+       "str + int?"
+      ],
+      "say": [
+       "The other way round it fails too, with other words.",
+       "उल्टे क्रम में भी नहीं चलता, बस शब्द दूसरे हैं।"
+      ],
+      "bad": "TypeError: can only concatenate str (not \"int\") to str",
+      "when": "a!=='7'&&b==='4'"
+     }
+    ]
+   },
+   {
+    "name": [
+     "The type can change",
+     "Type बदल सकता है"
+    ],
+    "code": "x = {a}\nprint(type(x))\nx = x / 2\nprint(x, type(x))",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "x",
+       "x"
+      ],
+      "value": 15,
+      "num": 1
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "put {a} into x",
+       "x में {a} रखो"
+      ],
+      "say": [
+       "A whole number: `int`.",
+       "पूरा number: `int`।"
+      ],
+      "set": {
+       "x": [
+        "{a}",
+        "int"
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "do": [
+       "what type is in x?",
+       "x में कौन-सा type है?"
+      ],
+      "say": [
+       "Python answers *int*.",
+       "Python का जवाब: *int*।"
+      ],
+      "out": "<class 'int'>\n",
+      "from": "x"
+     },
+     {
+      "l": 3,
+      "do": [
+       "{a} / 2 = {=fl(a/2)}, then keep it",
+       "{a} / 2 = {=fl(a/2)}, फिर रखो"
+      ],
+      "say": [
+       "Division with `/` always gives a *float*. The same box now has another type.",
+       "`/` का जवाब हमेशा *float* होता है। उसी box में अब दूसरा type है।"
+      ],
+      "set": {
+       "x": [
+        "{=fl(a/2)}",
+        "float"
+       ]
+      }
+     },
+     {
+      "l": 4,
+      "do": [
+       "show x and its type",
+       "x और उसका type दिखाओ"
+      ],
+      "say": [
+       "The type belongs to the *value*, not to the name.",
+       "type *value* का होता है, नाम का नहीं।"
+      ],
+      "out": "{=fl(a/2)} <class 'float'>\n",
+      "from": "x"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "three",
+   "level": 1,
+   "title": [
+    "Ask three values",
+    "तीन values से पूछिए"
+   ],
+   "goal": [
+    "type() inside print() shows the answer.",
+    "print() के अंदर type() लिखिए और जवाब देखिए।"
+   ],
+   "code": "print(type(\"Kochi\"))\nprint(type(33))\nprint(type(33.4))",
+   "lines": [
+    [
+     1,
+     [
+      "Quotes: str.",
+      "quotes: str।"
+     ]
+    ],
+    [
+     2,
+     [
+      "A whole number: int.",
+      "पूरा number: int।"
+     ]
+    ],
+    [
+     3,
+     [
+      "A decimal point: float.",
+      "decimal point: float।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "pin",
+   "level": 1,
+   "title": [
+    "They look the same",
+    "दिखने में एक जैसे"
+   ],
+   "goal": [
+    "On the screen you cannot see the difference. type() can.",
+    "screen पर फ़र्क़ नहीं दिखता। type() बता देता है।"
+   ],
+   "code": "pin_number = 713205\npin_text = \"713205\"\nprint(pin_number, pin_text)\nprint(type(pin_number))\nprint(type(pin_text))",
+   "lines": [
+    [
+     1,
+     [
+      "No quotes.",
+      "quotes नहीं हैं।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The same digits in quotes.",
+      "वही digits, quotes में।"
+     ]
+    ],
+    [
+     3,
+     [
+      "print() does not show quotes, so both look alike.",
+      "print() quotes नहीं दिखाता, इसलिए दोनों एक जैसे लगते हैं।"
+     ]
+    ],
+    [
+     4,
+     [
+      "int. You can do sums with it.",
+      "int। इससे हिसाब हो सकता है।"
+     ]
+    ],
+    [
+     5,
+     [
+      "str. For a PIN code this is better, because nobody adds PIN codes.",
+      "str। PIN code के लिए यही बेहतर है, क्योंकि PIN codes को कोई जोड़ता नहीं।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "shop",
+   "level": 2,
+   "title": [
+    "True, False and None",
+    "True, False और None"
+   ],
+   "goal": [
+    "Not everything is a number or a text.",
+    "हर चीज़ number या text नहीं होती।"
+   ],
+   "code": "is_open = True\nnext_holiday = None\nprint(is_open, type(is_open))\nprint(next_holiday, type(next_holiday))",
+   "lines": [
+    [
+     1,
+     [
+      "Yes or no: a bool. No quotes.",
+      "हाँ या नहीं: bool। quotes नहीं।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Not decided yet, so None.",
+      "अभी तय नहीं है, इसलिए None।"
+     ]
+    ],
+    [
+     3,
+     [
+      "bool.",
+      "bool।"
+     ]
+    ],
+    [
+     4,
+     [
+      "None has its own type, NoneType.",
+      "None का अपना type है, NoneType।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "sevens",
+   "level": 2,
+   "title": [
+    "One sign, two jobs",
+    "एक निशान, दो काम"
+   ],
+   "goal": [
+    "What + and * do depends on the type.",
+    "+ और * क्या करेंगे, यह type पर निर्भर है।"
+   ],
+   "code": "print(9 + 9)\nprint(\"9\" + \"9\")\nprint(9 * 3)\nprint(\"9\" * 3)",
+   "lines": [
+    [
+     1,
+     [
+      "Two numbers: 18.",
+      "दो numbers: 18।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Two texts side by side: 99.",
+      "दो texts साथ-साथ: 99।"
+     ]
+    ],
+    [
+     3,
+     [
+      "27.",
+      "27।"
+     ]
+    ],
+    [
+     4,
+     [
+      "The text three times: 999.",
+      "text तीन बार: 999।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "check",
+   "level": 3,
+   "title": [
+    "Is it this type?",
+    "क्या यह वही type है?"
+   ],
+   "goal": [
+    "isinstance() asks a question and answers True or False.",
+    "isinstance() सवाल पूछता है और True या False में जवाब देता है।"
+   ],
+   "code": "height = 151.5\nprint(isinstance(height, float))\nprint(isinstance(height, int))\nprint(isinstance(height, (int, float)))",
+   "lines": [
+    [
+     1,
+     [
+      "A decimal number.",
+      "decimal number।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Is it a float? True.",
+      "क्या यह float है? True।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Is it an int? False.",
+      "क्या यह int है? False।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Two types in brackets: is it one of them? True. This means \"is it any number?\"",
+      "brackets में दो types: क्या इनमें से कोई एक है? True। यानी \"क्या यह कोई भी number है?\""
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "result",
+   "level": 4,
+   "title": [
+    "Follow the type through a program",
+    "Program में type का पीछा कीजिए"
+   ],
+   "goal": [
+    "One name, three types. Python allows this, but it can confuse people.",
+    "एक नाम, तीन types। Python मना नहीं करता, पर लोग उलझ सकते हैं।"
+   ],
+   "code": "result = 90\nprint(result, type(result))\nresult = result / 4\nprint(result, type(result))\nresult = \"absent\"\nprint(result, type(result))",
+   "lines": [
+    [
+     1,
+     [
+      "An int.",
+      "int।"
+     ]
+    ],
+    [
+     2,
+     [
+      "90 and int.",
+      "90 और int।"
+     ]
+    ],
+    [
+     3,
+     [
+      "/ gives a float: 22.5.",
+      "/ से float मिला: 22.5।"
+     ]
+    ],
+    [
+     4,
+     [
+      "The same name, now float.",
+      "वही नाम, अब float।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Now a text goes in.",
+      "अब इसमें text आया।"
+     ]
+    ],
+    [
+     6,
+     [
+      "str. Use a new name when the meaning changes.",
+      "str। मतलब बदले, तो नया नाम रखिए।"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# Put any value in line 2 and run: 50, 50.0, \"50\", False, None\nmystery = 50\nprint(mystery, type(mystery))",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "three",
+   "title": [
+    "Three types, please",
+    "तीन types बताइए"
+   ],
+   "text": [
+    "Show the type of age, then of fever, then of room. Python must find the types.",
+    "पहले age का, फिर fever का, फिर room का type दिखाइए। type Python से ही निकलवाना है।"
+   ],
+   "start": "age = 24\nfever = 37.2\nroom = \"24\"\n# show the three types\n",
+   "solution": "age = 24\nfever = 37.2\nroom = \"24\"\nprint(type(age))\nprint(type(fever))\nprint(type(room))",
+   "hint": [
+    "print(type(age)) shows the first one.",
+    "print(type(age)) से पहला दिखेगा।"
+   ],
+   "cases": [
+    {
+     "age": "\"24 years\"",
+     "fever": "99",
+     "room": "7.5"
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "pin",
+   "title": [
+    "Keep the zero",
+    "शून्य बचाइए"
+   ],
+   "text": [
+    "The STD code is 0343, but the 0 is lost. Correct line 1 so that the code is shown as 0343 and its type is str.",
+    "STD code 0343 है, पर 0 ग़ायब है। line 1 ठीक कीजिए ताकि code 0343 दिखे और उसका type str हो।"
+   ],
+   "start": "std_code = 343\nprint(std_code, type(std_code))\n",
+   "solution": "std_code = \"0343\"\nprint(std_code, type(std_code))",
+   "hint": [
+    "A number cannot start with 0. A text can.",
+    "number 0 से शुरू नहीं हो सकता। text हो सकता है।"
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "shop",
+   "title": [
+    "Not text, please",
+    "Text नहीं चाहिए"
+   ],
+   "text": [
+    "Both values were typed as text by mistake. Make the first a bool and the second NoneType.",
+    "ग़लती से दोनों values text बन गईं। पहली को bool और दूसरी को NoneType बनाइए।"
+   ],
+   "start": "is_raining = \"True\"\numbrella = \"None\"\nprint(type(is_raining))\nprint(type(umbrella))\n",
+   "solution": "is_raining = True\numbrella = None\nprint(type(is_raining))\nprint(type(umbrella))",
+   "hint": [
+    "Remove the quotes. Keep the capital letters.",
+    "quotes हटाइए। बड़े अक्षर रहने दीजिए।"
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "sevens",
+   "title": [
+    "125 students? Really?",
+    "125 लोग? सच में?"
+   ],
+   "text": [
+    "12 students and 5 teachers go to the museum. The total must be 17, not 125.",
+    "12 students और 5 teachers museum जा रहे हैं। कुल 17 होना चाहिए, 125 नहीं।"
+   ],
+   "start": "students = \"12\"\nteachers = \"5\"\nprint(\"Tickets:\", students + teachers)\n",
+   "solution": "students = 12\nteachers = 5\nprint(\"Tickets:\", students + teachers)",
+   "hint": [
+    "Two texts are joined. Two numbers are added.",
+    "दो texts मिल जाते हैं। दो numbers जुड़ते हैं।"
+   ],
+   "must": [
+    "students+teachers|teachers+students"
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "check",
+   "title": [
+    "Any number will do",
+    "कोई भी number चलेगा"
+   ],
+   "text": [
+    "The check should say True for a whole number and also for a decimal number, and False for text. Correct line 2.",
+    "पूरा number हो या decimal, जवाब True आना चाहिए, और text के लिए False। line 2 ठीक कीजिए।"
+   ],
+   "start": "price = 99\nprint(isinstance(price, str))\n",
+   "solution": "price = 99\nprint(isinstance(price, (int, float)))",
+   "hint": [
+    "Write the two number types in brackets, with a comma: (int, float).",
+    "number के दोनों types brackets में, comma के साथ लिखिए: (int, float)।"
+   ],
+   "cases": [
+    {
+     "price": "49.5"
+    },
+    {
+     "price": "\"free\""
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "like": "result",
+   "title": [
+    "Before and after",
+    "पहले और बाद में"
+   ],
+   "text": [
+    "Divide distance by 5 and keep the answer in the same variable. Then show distance and its type once more.",
+    "distance को 5 से भाग दीजिए और जवाब उसी variable में रखिए। फिर distance और उसका type दोबारा दिखाइए।"
+   ],
+   "start": "distance = 60\nprint(distance, type(distance))\n# divide by 5, then show it again\n",
+   "solution": "distance = 60\nprint(distance, type(distance))\ndistance = distance / 5\nprint(distance, type(distance))",
+   "hint": [
+    "The new line is like in the program: name = name / number.",
+    "नई line program जैसी है: नाम = नाम / number।"
+   ],
+   "cases": [
+    {
+     "distance": "72"
+    }
+   ]
+  }
+ ],
+ "hero": "print(type(15))\nprint(type(\"15\"))\nprint(type(1.5))"
+}

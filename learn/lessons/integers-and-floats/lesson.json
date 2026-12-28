@@ -1,0 +1,1006 @@
+{
+ "updated": "2026-12-28",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "15-minute lesson, then 6 challenges",
+  "15 minute का lesson, फिर 6 challenges"
+ ],
+ "play_input": "",
+ "slug": "integers-and-floats",
+ "title": "Python integers and floats: whole numbers and decimals",
+ "name": "Integers and floats",
+ "description": "The two number types of Python: int and float. When an answer gets a decimal point, how to write lakhs and crores with _, and what 3e5 means. Animation, 6 programs and 6 challenges. Free, in English and Hindi.",
+ "h1": [
+  "Two kinds of numbers: 5 and 5.0",
+  "दो तरह के numbers: 5 और 5.0"
+ ],
+ "dek": [
+  "Count things with an int. Measure things with a float. Python changes from one to the other more often than you think.",
+  "गिनने के लिए int, नापने के लिए float। Python इन्हें जितना आप सोचते हैं, उससे ज़्यादा बार बदलता है।"
+ ],
+ "need": [
+  "You should know variables and type().",
+  "आपको variables और type() आने चाहिए।"
+ ],
+ "explain": [
+  "Whole numbers and decimal numbers",
+  "पूरे numbers और decimal numbers"
+ ],
+ "intro": [
+  [
+   "You buy 3 notebooks, never 3.5 notebooks. But you can buy 3.5 kilograms of rice. Things that you count are whole numbers. Things that you measure often have a decimal part.",
+   "आप 3 notebooks ख़रीदते हैं, 3.5 notebooks नहीं। पर चावल 3.5 किलो हो सकता है। गिनी जाने वाली चीज़ें पूरे numbers होती हैं। नापी जाने वाली चीज़ों में अक्सर decimal होता है।"
+  ],
+  [
+   "In Python, 3 is an int (integer) and 3.5 is a float. The decimal point decides it. So 3.0 is a float too, although it is as big as 3.",
+   "Python में 3 एक int (integer) है और 3.5 एक float। यह decimal point से तय होता है। इसलिए 3.0 भी float है, भले ही वह 3 के बराबर है।"
+  ],
+  [
+   "Two rules help you to guess the type of an answer. The / sign always gives a float. And if one of the two numbers is a float, the answer is a float.",
+   "जवाब का type समझने के दो नियम हैं। / हमेशा float देता है। और दो numbers में से एक भी float हो, तो जवाब float होता है।"
+  ]
+ ],
+ "anatomy": {
+  "code": "price = 1_50_000\ntax = price * 0.05\nprint(tax)",
+  "parts": [
+   [
+    "1_50_000",
+    [
+     "An int. The _ only helps your eyes. Python ignores it.",
+     "एक int। _ सिर्फ़ आपकी आँखों के लिए है। Python उसे छोड़ देता है।"
+    ]
+   ],
+   [
+    "price *",
+    [
+     "int here …",
+     "यहाँ int …"
+    ]
+   ],
+   [
+    "0.05",
+    [
+     "… and float here, so the answer is a float.",
+     "… और यहाँ float, इसलिए जवाब float है।"
+    ]
+   ],
+   [
+    "tax",
+    [
+     "Shows 7500.0, with a decimal point.",
+     "7500.0 दिखाता है, decimal point के साथ।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "What type is the answer?",
+   "जवाब का type क्या है?"
+  ],
+  "text": [
+   "Look for a / or for a decimal point. If there is none, whole numbers stay whole.",
+   "/ या decimal point ढूँढिए। दोनों न हों, तो पूरे numbers पूरे ही रहते हैं।"
+  ],
+  "rows": [
+   [
+    "6 + 2",
+    [
+     "8 (int)"
+    ]
+   ],
+   [
+    "6 * 2",
+    [
+     "12 (int)"
+    ]
+   ],
+   [
+    "6 / 2",
+    [
+     "3.0 (float)"
+    ]
+   ],
+   [
+    "6 + 2.0",
+    [
+     "8.0 (float)"
+    ]
+   ],
+   [
+    "3e5",
+    [
+     "300000.0 (float)"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "price = 1,250\nprint(price)",
+   "good": "price = 1_250\nprint(price)",
+   "text": [
+    "A comma does not make a big number. Python sees two values and shows (1, 250). Use _ or nothing.",
+    "comma से बड़ा number नहीं बनता। Python दो values समझकर (1, 250) दिखाता है। _ लगाइए या कुछ मत लगाइए।"
+   ]
+  },
+  {
+   "bad": "bill_no = 0713\nprint(bill_no)",
+   "good": "bill_no = \"0713\"\nprint(bill_no)",
+   "text": [
+    "An int cannot start with 0, so Python gives a SyntaxError. Write such codes as text.",
+    "int 0 से शुरू नहीं हो सकता, इसलिए Python SyntaxError देता है। ऐसे codes को text में लिखिए।"
+   ]
+  },
+  {
+   "bad": "one_crore = 1_00_000\nprint(one_crore)",
+   "good": "one_crore = 1_00_00_000\nprint(one_crore)",
+   "text": [
+    "No error, because Python does not check where you put the _. Count the zeros: a crore has seven.",
+    "error नहीं आया, क्योंकि Python यह नहीं देखता कि _ कहाँ है। शून्य गिनिए: एक करोड़ में सात होते हैं।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "stage",
+  "look": "box",
+  "title": [
+   "Watch the type of the answer",
+   "जवाब का type देखिए"
+  ],
+  "lead": [
+   "The small word under each value is its type. See when int turns into float.",
+   "हर value के नीचे छोटा शब्द उसका type है। देखिए int कब float बनता है।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "+ and /",
+     "+ और /"
+    ],
+    "code": "a = {a}\nb = {b}\ntotal = a + b\nshare = a / b\nprint(total, share)",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "a",
+       "a"
+      ],
+      "value": 12,
+      "num": 1
+     },
+     {
+      "id": "b",
+      "label": [
+       "b",
+       "b"
+      ],
+      "value": 4,
+      "num": 1
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "put {a} into a",
+       "a में {a} रखो"
+      ],
+      "say": [
+       "No decimal point: `int`.",
+       "decimal point नहीं: `int`।"
+      ],
+      "set": {
+       "a": [
+        "{a}",
+        "int"
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "do": [
+       "put {b} into b",
+       "b में {b} रखो"
+      ],
+      "say": [
+       "Also an `int`.",
+       "यह भी `int`।"
+      ],
+      "set": {
+       "b": [
+        "{b}",
+        "int"
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "do": [
+       "{a} + {b} = {=a+b}, then keep it",
+       "{a} + {b} = {=a+b}, फिर रखो"
+      ],
+      "say": [
+       "int and int with `+`: the answer *stays an int*.",
+       "`+` के साथ int और int: जवाब *int ही रहता है*।"
+      ],
+      "set": {
+       "total": [
+        "{=a+b}",
+        "int"
+       ]
+      }
+     },
+     {
+      "l": 4,
+      "do": [
+       "{a} / {b}, then keep it",
+       "{a} / {b}, फिर रखो"
+      ],
+      "say": [
+       "`/` *always gives a float*, even when nothing is left over.",
+       "`/` *हमेशा float देता है*, भले ही पूरा-पूरा भाग चला जाए।"
+      ],
+      "set": {
+       "share": [
+        "{=(x=>Object.is(x,-0)?'-0.0':Number.isInteger(x)?x+'.0':String(x))(a/b)}",
+        "float"
+       ]
+      },
+      "when": "b!==0"
+     },
+     {
+      "l": 4,
+      "do": [
+       "{a} / 0",
+       "{a} / 0"
+      ],
+      "say": [
+       "Nothing can be divided by 0. *Choose another b*.",
+       "0 से भाग नहीं हो सकता। *b बदलिए*।"
+      ],
+      "bad": "ZeroDivisionError: division by zero",
+      "when": "b===0"
+     },
+     {
+      "l": 5,
+      "do": [
+       "show both",
+       "दोनों दिखाओ"
+      ],
+      "say": [
+       "You can see the difference: only the float has a decimal point.",
+       "फ़र्क़ दिखता है: decimal point सिर्फ़ float में है।"
+      ],
+      "out": "{=a+b} {=(x=>Object.is(x,-0)?'-0.0':Number.isInteger(x)?x+'.0':String(x))(a/b)}\n",
+      "from": "share",
+      "when": "b!==0"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Big numbers",
+     "बड़े numbers"
+    ],
+    "code": "n = {v}\nprint(n)",
+    "fields": [
+     {
+      "id": "v",
+      "label": [
+       "One lakh",
+       "एक लाख"
+      ],
+      "value": "1_00_000",
+      "pick": [
+       [
+        "1_00_000",
+        "1_00_000"
+       ],
+       [
+        "100000",
+        "100000"
+       ],
+       [
+        "1,00,000",
+        "1,00,000 (commas)"
+       ],
+       [
+        "1e5",
+        "1e5"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "put {v} into n",
+       "n में {v} रखो"
+      ],
+      "say": [
+       "Python leaves out every `_`. They are there *for people*.",
+       "Python हर `_` को छोड़ देता है। ये *लोगों के लिए* हैं।"
+      ],
+      "set": {
+       "n": [
+        "100000",
+        "int"
+       ]
+      },
+      "when": "v==='1_00_000'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "show n",
+       "n दिखाओ"
+      ],
+      "say": [
+       "The same number, without the _ signs.",
+       "वही number, बिना _ के।"
+      ],
+      "out": "100000\n",
+      "from": "n",
+      "when": "v==='1_00_000'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "put {v} into n",
+       "n में {v} रखो"
+      ],
+      "say": [
+       "Correct too, but you must count the zeros.",
+       "यह भी सही है, पर शून्य गिनने पड़ते हैं।"
+      ],
+      "set": {
+       "n": [
+        "100000",
+        "int"
+       ]
+      },
+      "when": "v==='100000'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "show n",
+       "n दिखाओ"
+      ],
+      "say": [
+       "One lakh.",
+       "एक लाख।"
+      ],
+      "out": "100000\n",
+      "from": "n",
+      "when": "v==='100000'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "put {v} into n",
+       "n में {v} रखो"
+      ],
+      "say": [
+       "Commas *separate values*. Python sees three numbers: 1, 00 and 000.",
+       "commas *values को अलग करते हैं*। Python को तीन numbers दिखे: 1, 00 और 000।"
+      ],
+      "set": {
+       "n": [
+        "(1, 0, 0)",
+        "tuple"
+       ]
+      },
+      "when": "v==='1,00,000'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "show n",
+       "n दिखाओ"
+      ],
+      "say": [
+       "No error, but this is not one lakh. *Never put commas in a number*.",
+       "error नहीं आया, पर यह एक लाख नहीं है। *number में comma कभी मत लगाइए*।"
+      ],
+      "out": "(1, 0, 0)\n",
+      "from": "n",
+      "when": "v==='1,00,000'"
+     },
+     {
+      "l": 1,
+      "do": [
+       "put {v} into n",
+       "n में {v} रखो"
+      ],
+      "say": [
+       "`e5` means: move the point 5 places to the right. The answer is always a *float*.",
+       "`e5` का मतलब: point को 5 जगह दाईं तरफ़ ले जाओ। जवाब हमेशा *float* होता है।"
+      ],
+      "set": {
+       "n": [
+        "100000.0",
+        "float"
+       ]
+      },
+      "when": "v==='1e5'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "show n",
+       "n दिखाओ"
+      ],
+      "say": [
+       "As big as one lakh, with a decimal point.",
+       "एक लाख के बराबर, decimal point के साथ।"
+      ],
+      "out": "100000.0\n",
+      "from": "n",
+      "when": "v==='1e5'"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Mixed",
+     "मिले-जुले"
+    ],
+    "code": "a = {a}\nb = {b}\nc = a * b\nprint(c)",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "a",
+       "a"
+      ],
+      "value": "4",
+      "pick": [
+       [
+        "4",
+        "4"
+       ],
+       [
+        "4.0",
+        "4.0"
+       ]
+      ]
+     },
+     {
+      "id": "b",
+      "label": [
+       "b",
+       "b"
+      ],
+      "value": "3",
+      "pick": [
+       [
+        "3",
+        "3"
+       ],
+       [
+        "2.5",
+        "2.5"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "put {a} into a",
+       "a में {a} रखो"
+      ],
+      "say": [
+       "Is there a decimal point?",
+       "क्या decimal point है?"
+      ],
+      "set": {
+       "a": [
+        "{a}",
+        "{=a==='4'?'int':'float'}"
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "do": [
+       "put {b} into b",
+       "b में {b} रखो"
+      ],
+      "say": [
+       "And here?",
+       "और यहाँ?"
+      ],
+      "set": {
+       "b": [
+        "{b}",
+        "{=b==='3'?'int':'float'}"
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "do": [
+       "{a} * {b}, then keep it",
+       "{a} * {b}, फिर रखो"
+      ],
+      "say": [
+       "Both are int, so the answer is an *int*.",
+       "दोनों int हैं, इसलिए जवाब *int* है।"
+      ],
+      "set": {
+       "c": [
+        "12",
+        "int"
+       ]
+      },
+      "when": "a==='4'&&b==='3'"
+     },
+     {
+      "l": 3,
+      "do": [
+       "{a} * {b}, then keep it",
+       "{a} * {b}, फिर रखो"
+      ],
+      "say": [
+       "*One float is enough*: the answer is a float.",
+       "*एक float काफ़ी है*: जवाब float है।"
+      ],
+      "set": {
+       "c": [
+        "{=fl(Number(a)*Number(b))}",
+        "float"
+       ]
+      },
+      "when": "a!=='4'||b!=='3'"
+     },
+     {
+      "l": 4,
+      "do": [
+       "show c",
+       "c दिखाओ"
+      ],
+      "say": [
+       "The type travels with the value.",
+       "type value के साथ चलता है।"
+      ],
+      "out": "{=a==='4'&&b==='3'?'12':fl(Number(a)*Number(b))}\n",
+      "from": "c"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "lift",
+   "level": 1,
+   "title": [
+    "Count and measure",
+    "गिनना और नापना"
+   ],
+   "goal": [
+    "Floors are counted, metres are measured.",
+    "मंज़िलें गिनी जाती हैं, metres नापे जाते हैं।"
+   ],
+   "code": "floors = 7\nfloor_height = 3.2\nprint(\"Floors:\", floors, type(floors))\nprint(\"Building height:\", floors * floor_height, \"m\")",
+   "lines": [
+    [
+     1,
+     [
+      "An int.",
+      "एक int।"
+     ]
+    ],
+    [
+     2,
+     [
+      "A float.",
+      "एक float।"
+     ]
+    ],
+    [
+     3,
+     [
+      "7, int.",
+      "7, int।"
+     ]
+    ],
+    [
+     4,
+     [
+      "int times float gives a float: 22.400000000000002. The tiny extra part is explained in the next lesson.",
+      "int गुणा float यानी float: 22.400000000000002। यह ज़रा-सा फ़ालतू हिस्सा अगले lesson में समझेंगे।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "pens",
+   "level": 1,
+   "title": [
+    "Division makes a float",
+    "भाग से float बनता है"
+   ],
+   "goal": [
+    "Even when the pens can be shared equally.",
+    "भले ही pens बराबर बँट जाएँ।"
+   ],
+   "code": "pens = 30\nfriends = 5\nprint(\"Together:\", pens + friends)\nprint(\"Each gets:\", pens / friends)",
+   "lines": [
+    [
+     1,
+     [
+      "An int.",
+      "एक int।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Another int.",
+      "एक और int।"
+     ]
+    ],
+    [
+     3,
+     [
+      "int + int is an int: 35.",
+      "int + int यानी int: 35।"
+     ]
+    ],
+    [
+     4,
+     [
+      "int / int is a float: 6.0.",
+      "int / int यानी float: 6.0।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "crore",
+   "level": 2,
+   "title": [
+    "Lakhs and crores",
+    "लाख और करोड़"
+   ],
+   "goal": [
+    "Use _ where you would write a comma on paper.",
+    "काग़ज़ पर जहाँ comma लगाते हैं, वहाँ _ लगाइए।"
+   ],
+   "code": "lakh = 1_00_000\ncrore = 1_00_00_000\nprint(lakh)\nprint(crore)\nprint(\"Lakhs in a crore:\", crore / lakh)",
+   "lines": [
+    [
+     1,
+     [
+      "Five zeros.",
+      "पाँच शून्य।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Seven zeros. With _ you can read it at once.",
+      "सात शून्य। _ से तुरंत पढ़ा जाता है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Shown without the _.",
+      "बिना _ के दिखता है।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Seven zeros.",
+      "सात शून्य।"
+     ]
+    ],
+    [
+     5,
+     [
+      "100.0. A float, because of /.",
+      "100.0। / की वजह से float।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "kitchen",
+   "level": 2,
+   "title": [
+    "One float changes everything",
+    "एक float सब बदल देता है"
+   ],
+   "goal": [
+    "Rice in kilograms, once as an int and once with a float.",
+    "किलो में चावल, पहले int से, फिर float के साथ।"
+   ],
+   "code": "rice = 3\nprint(rice + 2)\nprint(rice + 2.0)\nprint(rice + 1.5)",
+   "lines": [
+    [
+     1,
+     [
+      "An int.",
+      "एक int।"
+     ]
+    ],
+    [
+     2,
+     [
+      "5. Both are int.",
+      "5। दोनों int हैं।"
+     ]
+    ],
+    [
+     3,
+     [
+      "5.0. The same size, but a float now.",
+      "5.0। उतना ही, पर अब float।"
+     ]
+    ],
+    [
+     4,
+     [
+      "4.5.",
+      "4.5।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "sunlight",
+   "level": 3,
+   "title": [
+    "Very large and very small",
+    "बहुत बड़ा और बहुत छोटा"
+   ],
+   "goal": [
+    "Scientists write 150000000 as 1.5e8. Python understands this too.",
+    "वैज्ञानिक 150000000 को 1.5e8 लिखते हैं। Python भी इसे समझता है।"
+   ],
+   "code": "sun_km = 1.5e8\nlight_speed = 3e5\nprint(\"Distance:\", sun_km, \"km\")\nprint(\"Seconds:\", sun_km / light_speed)\nprint(\"A hair in m:\", 7e-5)",
+   "lines": [
+    [
+     1,
+     [
+      "1.5 with the point moved 8 places to the right.",
+      "1.5, जिसका point 8 जगह दाईं तरफ़ गया।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Light travels about 3 lakh km in a second.",
+      "प्रकाश एक second में लगभग 3 लाख km चलता है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "150000000.0. Always a float.",
+      "150000000.0। हमेशा float।"
+     ]
+    ],
+    [
+     4,
+     [
+      "500.0 seconds, a little more than 8 minutes.",
+      "500.0 seconds, यानी 8 minute से थोड़ा ज़्यादा।"
+     ]
+    ],
+    [
+     5,
+     [
+      "A minus sign moves the point to the left. Python shows it as 7e-05.",
+      "minus से point बाईं तरफ़ जाता है। Python इसे 7e-05 दिखाता है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "water",
+   "level": 4,
+   "title": [
+    "An int is never too big",
+    "int कभी बहुत बड़ा नहीं होता"
+   ],
+   "goal": [
+    "An int keeps every digit. A float keeps about 16.",
+    "int हर digit याद रखता है। float लगभग 16।"
+   ],
+   "code": "people = 146_00_00_000\nglasses = people * 8 * 365\nprint(\"Glasses in a year:\", glasses)\nprint(glasses * glasses)\nprint(glasses * glasses * 1.0)",
+   "lines": [
+    [
+     1,
+     [
+      "About 146 crore people.",
+      "लगभग 146 करोड़ लोग।"
+     ]
+    ],
+    [
+     2,
+     [
+      "8 glasses a day, 365 days.",
+      "रोज़ 8 गिलास, 365 दिन।"
+     ]
+    ],
+    [
+     3,
+     [
+      "More than 4 lakh crore.",
+      "4 लाख करोड़ से ज़्यादा।"
+     ]
+    ],
+    [
+     4,
+     [
+      "26 digits, all exact.",
+      "26 digits, सब सही।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Times 1.0 makes it a float: short, but only nearly exact. e+25 means 25 places.",
+      "1.0 से गुणा करते ही float: छोटा दिखता है, पर सिर्फ़ लगभग सही। e+25 यानी 25 जगह।"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# Which answers have a decimal point? Guess first, then run.\nprint(8 + 2)\nprint(8 / 2)\nprint(8 * 2.0)",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "lift",
+   "title": [
+    "The ribbon is too short",
+    "ribbon छोटा पड़ गया"
+   ],
+   "text": [
+    "Each piece is 2.5 metres long, but someone wrote 2. Correct it.",
+    "हर टुकड़ा 2.5 metre का है, पर किसी ने 2 लिख दिया। ठीक कीजिए।"
+   ],
+   "start": "pieces = 6\nlength = 2\nprint(\"Ribbon in m:\", pieces * length)\n",
+   "solution": "pieces = 6\nlength = 2.5\nprint(\"Ribbon in m:\", pieces * length)",
+   "hint": [
+    "Use a point, not a comma: 2.5",
+    "comma नहीं, point लगाइए: 2.5"
+   ],
+   "must": [
+    "pieces*length|length*pieces"
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "pens",
+   "title": [
+    "Lemonade for all",
+    "सबके लिए शरबत"
+   ],
+   "text": [
+    "Share the litres equally among the jugs.",
+    "litres को jugs में बराबर बाँटिए।"
+   ],
+   "start": "litres = 18\njugs = 4\nprint(\"In each jug:\", litres * jugs)\n",
+   "solution": "litres = 18\njugs = 4\nprint(\"In each jug:\", litres / jugs)",
+   "hint": [
+    "To share means to divide.",
+    "बाँटना यानी भाग देना।"
+   ],
+   "cases": [
+    {
+     "litres": "21",
+     "jugs": "6"
+    },
+    {
+     "litres": "20",
+     "jugs": "5"
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "crore",
+   "title": [
+    "Make it easy to read",
+    "पढ़ने में आसान बनाइए"
+   ],
+   "text": [
+    "Write the same number in the Indian way, with _ instead of commas. The output does not change.",
+    "यही number भारतीय तरीक़े से लिखिए, commas की जगह _ लगाकर। output वही रहेगा।"
+   ],
+   "start": "population = 4500000\nprint(\"People:\", population)\n",
+   "solution": "population = 45_00_000\nprint(\"People:\", population)",
+   "hint": [
+    "45 lakh is written 45,00,000 on paper.",
+    "काग़ज़ पर 45 लाख को 45,00,000 लिखते हैं।"
+   ],
+   "must": [
+    "45_00_000"
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "kitchen",
+   "title": [
+    "A full tank",
+    "पूरी टंकी"
+   ],
+   "text": [
+    "Show the cost of the petrol, and on the next line the type of this cost.",
+    "petrol की क़ीमत दिखाइए, और अगली line में उस क़ीमत का type।"
+   ],
+   "start": "petrol = 3\nrate = 104.5\n# show the cost, then its type\n",
+   "solution": "petrol = 3\nrate = 104.5\ncost = petrol * rate\nprint(cost)\nprint(type(cost))",
+   "hint": [
+    "First cost = petrol * rate.",
+    "पहले cost = petrol * rate।"
+   ],
+   "cases": [
+    {
+     "petrol": "5"
+    },
+    {
+     "rate": "100"
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "sunlight",
+   "title": [
+    "To the Moon",
+    "चाँद तक"
+   ],
+   "text": [
+    "The Moon is about 384000 km away. Line 1 says 3840.0. Correct the number after e.",
+    "चाँद लगभग 384000 km दूर है। line 1 से 3840.0 आता है। e के बाद वाला number ठीक कीजिए।"
+   ],
+   "start": "moon_km = 3.84e3\nprint(\"Moon:\", moon_km, \"km\")\n",
+   "solution": "moon_km = 3.84e5\nprint(\"Moon:\", moon_km, \"km\")",
+   "hint": [
+    "How many places must the point move from 3.84 to 384000?",
+    "3.84 से 384000 तक point को कितनी जगह जाना है?"
+   ],
+   "must": [
+    "3.84e5|3.84E5|3.84e+5|38.4e4|384e3"
+   ]
+  },
+  {
+   "id": "t6",
+   "like": "water",
+   "title": [
+    "Seconds in many years",
+    "कई सालों के seconds"
+   ],
+   "text": [
+    "Show how many seconds there are in all these years. Use 365 days for a year. The answer must have no decimal point.",
+    "दिखाइए कि इन सब सालों में कितने seconds हैं। एक साल में 365 दिन लीजिए। जवाब में decimal point नहीं होना चाहिए।"
+   ],
+   "start": "years = 100\nseconds_in_day = 60 * 60 * 24\n# work out the seconds in all these years\n",
+   "solution": "years = 100\nseconds_in_day = 60 * 60 * 24\nprint(years * 365 * seconds_in_day)",
+   "hint": [
+    "Multiply three numbers: years, 365 and seconds_in_day.",
+    "तीन numbers का गुणा: years, 365 और seconds_in_day।"
+   ],
+   "cases": [
+    {
+     "years": "15"
+    }
+   ]
+  }
+ ],
+ "hero": "print(10 + 5)\nprint(10 / 5)\nprint(10 * 0.5)"
+}

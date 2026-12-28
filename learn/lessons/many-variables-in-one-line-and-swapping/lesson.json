@@ -1,0 +1,884 @@
+{
+ "updated": "2026-12-28",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "13-minute lesson, then 6 challenges",
+  "13 minute का lesson, फिर 6 challenges"
+ ],
+ "play_input": "",
+ "slug": "many-variables-in-one-line-and-swapping",
+ "title": "Python: many variables in one line, and swapping two values",
+ "name": "Many variables in one line",
+ "description": "Make several Python variables in one line, give one value to many names, and swap two values without a third variable. Animation, 6 programs and 6 challenges. Free, in English and Hindi.",
+ "h1": [
+  "Fill many boxes with one line",
+  "एक line से कई box भरिए"
+ ],
+ "dek": [
+  "One = can fill several variables together. It can even exchange two values in a single line.",
+  "एक ही = कई variables को साथ में भर सकता है। एक line में दो values की अदला-बदली भी हो जाती है।"
+ ],
+ "need": [
+  "You should know variables and print().",
+  "आपको variables और print() आने चाहिए।"
+ ],
+ "explain": [
+  "Names on the left, values on the right",
+  "बाईं तरफ़ नाम, दाईं तरफ़ values"
+ ],
+ "intro": [
+  [
+   "On a train, the first ticket goes to the first person in line, the second ticket to the second person. Python shares values in the same way: first value to the first name, second to the second.",
+   "Train में पहला ticket line के पहले व्यक्ति को मिलता है, दूसरा ticket दूसरे को। Python भी values ऐसे ही बाँटता है: पहली value पहले नाम को, दूसरी value दूसरे नाम को।"
+  ],
+  [
+   "Put a comma between the names, and a comma between the values. The two sides must have the same count. If there are three names, Python wants three values.",
+   "नामों के बीच comma लगाइए और values के बीच भी। दोनों तरफ़ गिनती बराबर होनी चाहिए। तीन नाम हैं, तो Python को तीन values चाहिए।"
+  ],
+  [
+   "Python works out the whole right side first and only then fills the boxes. That is why a, b = b, a exchanges two values, and nothing is lost.",
+   "Python पहले पूरी दाईं तरफ़ का हिसाब कर लेता है, तब boxes भरता है। इसीलिए a, b = b, a से दो values बदल जाती हैं और कुछ खोता नहीं।"
+  ]
+ ],
+ "anatomy": {
+  "code": "city, km = \"Agra\", 230\nprint(city, km)",
+  "parts": [
+   [
+    "city",
+    [
+     "The first name.",
+     "पहला नाम।"
+    ]
+   ],
+   [
+    ", km",
+    [
+     "A comma, then the second name.",
+     "comma, फिर दूसरा नाम।"
+    ]
+   ],
+   [
+    "\"Agra\"",
+    [
+     "The first value. It goes into city.",
+     "पहली value। यह city में जाती है।"
+    ]
+   ],
+   [
+    ", 230",
+    [
+     "The second value. It goes into km.",
+     "दूसरी value। यह km में जाती है।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "Three short ways",
+   "तीन छोटे तरीक़े"
+  ],
+  "text": [
+   "Use them when the line stays easy to read. Four names in one line is usually too many.",
+   "इन्हें तभी लिखिए जब line पढ़ने में आसान रहे। एक line में चार नाम अक्सर ज़्यादा हो जाते हैं।"
+  ],
+  "rows": [
+   [
+    "a, b = 1, 2",
+    [
+     "two values, two names"
+    ]
+   ],
+   [
+    "a = b = 0",
+    [
+     "one value for both"
+    ]
+   ],
+   [
+    "a, b = b, a",
+    [
+     "exchange the values"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "team, goals = \"Mohun Bagan\" 3",
+   "good": "team, goals = \"Mohun Bagan\", 3",
+   "text": [
+    "The comma between the values is missing. Python says: SyntaxError: invalid syntax",
+    "values के बीच comma छूट गया। Python कहेगा: SyntaxError: invalid syntax"
+   ]
+  },
+  {
+   "bad": "length, width = 12\nprint(length * width)",
+   "good": "length, width = 12, 12\nprint(length * width)",
+   "text": [
+    "Two names, but only one value. Python says: TypeError: cannot unpack non-iterable int object. For the same value you can also write length = width = 12.",
+    "दो नाम, पर value एक ही। Python कहेगा: TypeError: cannot unpack non-iterable int object। एक जैसी value के लिए length = width = 12 भी लिख सकते हैं।"
+   ]
+  },
+  {
+   "bad": "up = \"lift\"\ndown = \"stairs\"\nup = down\ndown = up\nprint(up, down)",
+   "good": "up = \"lift\"\ndown = \"stairs\"\nup, down = down, up\nprint(up, down)",
+   "text": [
+    "No error, but both boxes now have \"stairs\". Line 3 has already lost \"lift\".",
+    "कोई error नहीं, पर दोनों boxes में \"stairs\" है। line 3 में ही \"lift\" खो चुका था।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "stage",
+  "look": "box",
+  "title": [
+   "Watch two boxes at the same time",
+   "दो boxes को एक साथ देखिए"
+  ],
+  "lead": [
+   "First the right side, then the boxes. Change the values, and compare the last two tabs.",
+   "पहले दाईं तरफ़, फिर boxes। values बदलिए, और आख़िरी दो tabs की तुलना कीजिए।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "One line",
+     "एक line"
+    ],
+    "code": "name, marks = \"{a}\", {b}\nprint(name)\nprint(marks)",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "name",
+       "name"
+      ],
+      "value": "Ishita"
+     },
+     {
+      "id": "b",
+      "label": [
+       "marks",
+       "marks"
+      ],
+      "value": 91,
+      "num": 1
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "read the right side: \"{a}\" and {b}",
+       "दाईं तरफ़ पढ़ो: \"{a}\" और {b}"
+      ],
+      "say": [
+       "Python looks at the *right side first* and finds two values.",
+       "Python पहले *दाईं तरफ़* देखता है। वहाँ दो values हैं।"
+      ]
+     },
+     {
+      "l": 1,
+      "do": [
+       "fill name, then marks",
+       "name भरो, फिर marks"
+      ],
+      "say": [
+       "The first value goes to the first name, the second value to the second name. *Two boxes, one line*.",
+       "पहली value पहले नाम को, दूसरी value दूसरे नाम को। *दो box, एक line*।"
+      ],
+      "set": {
+       "name": [
+        "\"{a}\"",
+        "text"
+       ],
+       "marks": [
+        "{b}",
+        "number"
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "do": [
+       "show name",
+       "name दिखाओ"
+      ],
+      "say": [
+       "The first box.",
+       "पहला box।"
+      ],
+      "out": "{a}\n",
+      "from": "name"
+     },
+     {
+      "l": 3,
+      "do": [
+       "show marks",
+       "marks दिखाओ"
+      ],
+      "say": [
+       "The second box. They are normal variables, just made together.",
+       "दूसरा box। ये आम variables ही हैं, बस साथ में बने हैं।"
+      ],
+      "out": "{b}\n",
+      "from": "marks"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Swap",
+     "अदला-बदली"
+    ],
+    "code": "a = {a}\nb = {b}\na, b = b, a\nprint(\"a is\", a)\nprint(\"b is\", b)",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "a",
+       "a"
+      ],
+      "value": 5,
+      "num": 1
+     },
+     {
+      "id": "b",
+      "label": [
+       "b",
+       "b"
+      ],
+      "value": 80,
+      "num": 1
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "make a box called a",
+       "a नाम का box बनाओ"
+      ],
+      "say": [
+       "`a` has {a}.",
+       "`a` में {a} है।"
+      ],
+      "set": {
+       "a": [
+        "{a}",
+        "number"
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "do": [
+       "make a box called b",
+       "b नाम का box बनाओ"
+      ],
+      "say": [
+       "`b` has {b}.",
+       "`b` में {b} है।"
+      ],
+      "set": {
+       "b": [
+        "{b}",
+        "number"
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "do": [
+       "read b and a: {b}, {a}",
+       "b और a पढ़ो: {b}, {a}"
+      ],
+      "say": [
+       "The right side is `b, a`. Python *remembers both values*: {b} and {a}. No box has changed yet.",
+       "दाईं तरफ़ `b, a` है। Python *दोनों values याद रखता है*: {b} और {a}। अभी कोई box नहीं बदला।"
+      ]
+     },
+     {
+      "l": 3,
+      "do": [
+       "fill a, then b",
+       "a भरो, फिर b"
+      ],
+      "say": [
+       "Now {b} goes into `a` and {a} goes into `b`. *Nothing is lost*.",
+       "अब {b} `a` में जाता है और {a} `b` में। *कुछ नहीं खोया*।"
+      ],
+      "set": {
+       "a": [
+        "{b}",
+        "number"
+       ],
+       "b": [
+        "{a}",
+        "number"
+       ]
+      }
+     },
+     {
+      "l": 4,
+      "do": [
+       "show the text and a",
+       "text और a दिखाओ"
+      ],
+      "say": [
+       "`a` has the old value of `b`.",
+       "`a` में `b` की पुरानी value है।"
+      ],
+      "out": "a is {b}\n",
+      "from": "a"
+     },
+     {
+      "l": 5,
+      "do": [
+       "show the text and b",
+       "text और b दिखाओ"
+      ],
+      "say": [
+       "And `b` has the old value of `a`.",
+       "और `b` में `a` की पुरानी value है।"
+      ],
+      "out": "b is {a}\n",
+      "from": "b"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Wrong swap",
+     "ग़लत तरीक़ा"
+    ],
+    "code": "a = {a}\nb = {b}\na = b\nb = a\nprint(\"a is\", a)\nprint(\"b is\", b)",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "a",
+       "a"
+      ],
+      "value": 5,
+      "num": 1
+     },
+     {
+      "id": "b",
+      "label": [
+       "b",
+       "b"
+      ],
+      "value": 80,
+      "num": 1
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "make a box called a",
+       "a नाम का box बनाओ"
+      ],
+      "say": [
+       "The same start: `a` has {a}.",
+       "शुरुआत वही: `a` में {a}।"
+      ],
+      "set": {
+       "a": [
+        "{a}",
+        "number"
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "do": [
+       "make a box called b",
+       "b नाम का box बनाओ"
+      ],
+      "say": [
+       "`b` has {b}.",
+       "`b` में {b}।"
+      ],
+      "set": {
+       "b": [
+        "{b}",
+        "number"
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "do": [
+       "put {b} into a",
+       "a में {b} रखो"
+      ],
+      "say": [
+       "The old value of `a` was {a}. It is *gone now*. Python has not kept it anywhere.",
+       "`a` की पुरानी value {a} थी। वह *चली गई*। Python ने उसे कहीं नहीं रखा।"
+      ],
+      "set": {
+       "a": [
+        "{b}",
+        "number"
+       ]
+      }
+     },
+     {
+      "l": 4,
+      "do": [
+       "put {b} into b",
+       "b में {b} रखो"
+      ],
+      "say": [
+       "`a` is {b} already, so `b` gets {b} again.",
+       "`a` में पहले से {b} है, इसलिए `b` को फिर {b} मिला।"
+      ],
+      "set": {
+       "b": [
+        "{b}",
+        "number"
+       ]
+      }
+     },
+     {
+      "l": 5,
+      "do": [
+       "show the text and a",
+       "text और a दिखाओ"
+      ],
+      "say": [
+       "{b}.",
+       "{b}।"
+      ],
+      "out": "a is {b}\n",
+      "from": "a"
+     },
+     {
+      "l": 6,
+      "do": [
+       "show the text and b",
+       "text और b दिखाओ"
+      ],
+      "say": [
+       "Also {b}. Two separate lines *do not swap*.",
+       "यह भी {b}। अलग-अलग दो lines से *अदला-बदली नहीं होती*।"
+      ],
+      "out": "b is {b}\n",
+      "from": "b"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "scorecard",
+   "level": 1,
+   "title": [
+    "Three details in one line",
+    "एक line में तीन बातें"
+   ],
+   "goal": [
+    "Three names on the left, three values on the right.",
+    "बाईं तरफ़ तीन नाम, दाईं तरफ़ तीन values।"
+   ],
+   "code": "player, runs, balls = \"Harpreet\", 64, 41\nprint(player)\nprint(\"Runs:\", runs)\nprint(\"Balls:\", balls)",
+   "lines": [
+    [
+     1,
+     [
+      "Three boxes are filled together, in the same order.",
+      "तीन box एक साथ भरे, उसी क्रम में।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The first box.",
+      "पहला box।"
+     ]
+    ],
+    [
+     3,
+     [
+      "The second box.",
+      "दूसरा box।"
+     ]
+    ],
+    [
+     4,
+     [
+      "The third box.",
+      "तीसरा box।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "milk",
+   "level": 1,
+   "title": [
+    "The same value for many names",
+    "कई नामों की एक ही value"
+   ],
+   "goal": [
+    "Start with one value for all, then change only one.",
+    "पहले सबको एक value दीजिए, फिर सिर्फ़ एक को बदलिए।"
+   ],
+   "code": "mon = tue = wed = 2\nwed = 5\nprint(\"Packets:\", mon, tue, wed)\nprint(\"Total:\", mon + tue + wed)",
+   "lines": [
+    [
+     1,
+     [
+      "All three boxes get 2.",
+      "तीनों boxes को 2 मिला।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Guests are coming on Wednesday. Only wed changes.",
+      "बुधवार को मेहमान आ रहे हैं। सिर्फ़ wed बदला।"
+     ]
+    ],
+    [
+     3,
+     [
+      "mon and tue still have 2.",
+      "mon और tue में अब भी 2 है।"
+     ]
+    ],
+    [
+     4,
+     [
+      "2 + 2 + 5 is 9.",
+      "2 + 2 + 5 यानी 9।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "seats",
+   "level": 2,
+   "title": [
+    "Exchange two train seats",
+    "Train की दो seats बदलिए"
+   ],
+   "goal": [
+    "Nisha wants the aisle, Kabir wants the window.",
+    "Nisha को aisle चाहिए, Kabir को window।"
+   ],
+   "code": "window, aisle = \"Nisha\", \"Kabir\"\nprint(\"Window:\", window, \"- Aisle:\", aisle)\nwindow, aisle = aisle, window\nprint(\"Window:\", window, \"- Aisle:\", aisle)",
+   "lines": [
+    [
+     1,
+     [
+      "Nisha has the window.",
+      "Nisha window पर है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Before the change.",
+      "बदलने से पहले।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Python reads both names on the right first, then fills both boxes.",
+      "Python पहले दाईं तरफ़ के दोनों नाम पढ़ता है, फिर दोनों boxes भरता है।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Both have what they want.",
+      "दोनों को मनचाही seat मिल गई।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "glasses",
+   "level": 3,
+   "title": [
+    "The long way, with an empty glass",
+    "लंबा तरीक़ा, एक ख़ाली गिलास के साथ"
+   ],
+   "goal": [
+    "To exchange juice and milk in two glasses, you need a third glass. Many languages do it like this.",
+    "दो गिलास में juice और दूध बदलने हों, तो तीसरा गिलास चाहिए। कई languages में ऐसे ही करते हैं।"
+   ],
+   "code": "glass1 = \"juice\"\nglass2 = \"milk\"\nempty = glass1\nglass1 = glass2\nglass2 = empty\nprint(glass1, glass2)",
+   "lines": [
+    [
+     1,
+     [
+      "Glass 1 has juice.",
+      "गिलास 1 में juice।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Glass 2 has milk.",
+      "गिलास 2 में दूध।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Keep the juice safe in the empty glass.",
+      "juice को ख़ाली गिलास में बचा लिया।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Now glass 1 can take the milk.",
+      "अब गिलास 1 में दूध आ सकता है।"
+     ]
+    ],
+    [
+     5,
+     [
+      "The juice comes back into glass 2.",
+      "juice वापस गिलास 2 में।"
+     ]
+    ],
+    [
+     6,
+     [
+      "Exchanged. In Python, one line does the same.",
+      "अदला-बदली हो गई। Python में यही काम एक line में होता है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "dateerror",
+   "level": 3,
+   "title": [
+    "The counts do not match",
+    "गिनती बराबर नहीं"
+   ],
+   "goal": [
+    "This program stops with an error on purpose.",
+    "यह program जानबूझकर error पर रुकता है।"
+   ],
+   "code": "print(\"Republic Day\")\nday, month, year = 26, 1\nprint(day, month, year)",
+   "lines": [
+    [
+     1,
+     [
+      "This line works.",
+      "यह line चल जाती है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Three names, but only two values. The error says that it expected 3 and got 2.",
+      "तीन नाम हैं, पर values दो। error बताता है कि 3 चाहिए थीं और 2 मिलीं।"
+     ]
+    ]
+   ],
+   "fails": true
+  },
+  {
+   "id": "captains",
+   "level": 4,
+   "title": [
+    "Three people move by one place",
+    "तीन लोग एक-एक जगह खिसके"
+   ],
+   "goal": [
+    "One line can move more than two values.",
+    "एक line में दो से ज़्यादा values भी खिसक सकती हैं।"
+   ],
+   "code": "today, tomorrow, later = \"Riya\", \"Arjun\", \"Zoya\"\nprint(\"Class leader:\", today)\ntoday, tomorrow, later = tomorrow, later, today\nprint(\"Class leader:\", today)\nprint(\"After that:\", tomorrow, \"and\", later)",
+   "lines": [
+    [
+     1,
+     [
+      "The turn list for class leader.",
+      "class leader की बारी की list।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Riya is first.",
+      "पहले Riya।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Everyone moves up, and today's leader goes to the end.",
+      "सब एक जगह आगे आए, और आज का leader अंत में गया।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Now it is Arjun.",
+      "अब Arjun।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Zoya is next, and Riya waits at the end.",
+      "अगली Zoya, और Riya अंत में।"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# Swap the two drinks in one line, then run.\nmorning, evening = \"tea\", \"coffee\"\nprint(\"Morning:\", morning)\nprint(\"Evening:\", evening)",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "scorecard",
+   "title": [
+    "The weather in one line",
+    "एक line में मौसम"
+   ],
+   "text": [
+    "The boxes city, high and low are missing. Make them in line 1, in one go: Jaipur, 41 and 27.",
+    "city, high और low के box नहीं बने हैं। line 1 में तीनों को एक साथ बनाइए: Jaipur, 41 और 27।"
+   ],
+   "start": "# write one line here\nprint(city)\nprint(\"High:\", high, \"Low:\", low)\n",
+   "solution": "city, high, low = \"Jaipur\", 41, 27\nprint(city)\nprint(\"High:\", high, \"Low:\", low)",
+   "hint": [
+    "Three names, =, then three values. The text needs quotes.",
+    "तीन नाम, =, फिर तीन values। text को quotes चाहिए।"
+   ],
+   "must": [
+    "city,high,low="
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "milk",
+   "title": [
+    "All teams start at zero",
+    "सब teams शून्य से"
+   ],
+   "text": [
+    "Replace the first three lines with one line that puts 0 into all three names.",
+    "पहली तीन lines की जगह एक line लिखिए जो तीनों नामों में 0 रखे।"
+   ],
+   "start": "red = 0\nblue = 0\ngreen = 0\nblue = blue + 10\nprint(red, blue, green)\n",
+   "solution": "red = blue = green = 0\nblue = blue + 10\nprint(red, blue, green)",
+   "hint": [
+    "Write = between the names, and the value at the end.",
+    "नामों के बीच = लिखिए, और value अंत में।"
+   ],
+   "must": [
+    "red=blue=green=0|red=green=blue=0|blue=red=green=0|blue=green=red=0|green=red=blue=0|green=blue=red=0|red,blue,green=0,0,0"
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "seats",
+   "title": [
+    "Salt in the sugar jar",
+    "चीनी के डिब्बे में नमक"
+   ],
+   "text": [
+    "Someone mixed up two jars. Swap left and right in one line.",
+    "किसी ने दो डिब्बे गड़बड़ कर दिए। एक line में left और right को बदलिए।"
+   ],
+   "start": "left = \"Salt\"\nright = \"Sugar\"\n# swap them here\n\nprint(\"Left jar:\", left)\nprint(\"Right jar:\", right)\n",
+   "solution": "left = \"Salt\"\nright = \"Sugar\"\nleft, right = right, left\nprint(\"Left jar:\", left)\nprint(\"Right jar:\", right)",
+   "hint": [
+    "The same two names on both sides, in the opposite order on the right.",
+    "दोनों तरफ़ वही दो नाम, दाईं तरफ़ उल्टे क्रम में।"
+   ],
+   "cases": [
+    {
+     "left": "\"Rice\"",
+     "right": "\"Dal\""
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "glasses",
+   "title": [
+    "Repair the swap",
+    "अदला-बदली ठीक कीजिए"
+   ],
+   "text": [
+    "The teams changed ends, but now both scores are the same. Correct it so that the two scores are exchanged.",
+    "teams ने side बदली, पर अब दोनों scores एक जैसे हैं। इसे ठीक कीजिए ताकि scores आपस में बदल जाएँ।"
+   ],
+   "start": "home = 3\naway = 1\nhome = away\naway = home\nprint(\"Home:\", home, \"Away:\", away)\n",
+   "solution": "home = 3\naway = 1\nkeep = home\nhome = away\naway = keep\nprint(\"Home:\", home, \"Away:\", away)",
+   "hint": [
+    "Save home in a third name before you change it, or use one line with commas.",
+    "home को बदलने से पहले तीसरे नाम में बचाइए, या comma वाली एक line लिखिए।"
+   ],
+   "cases": [
+    {
+     "home": "0",
+     "away": "4"
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "dateerror",
+   "title": [
+    "The school bell",
+    "School की घंटी"
+   ],
+   "text": [
+    "Line 1 has too many values for two names. Add the missing name, so that the time is shown as 7:45:30",
+    "line 1 में दो नामों के लिए values ज़्यादा हैं। छूटा हुआ नाम जोड़िए, ताकि समय 7:45:30 दिखे।"
+   ],
+   "start": "hour, minute = 7, 45, 30\nprint(hour, minute, second, sep=\":\")\n",
+   "solution": "hour, minute, second = 7, 45, 30\nprint(hour, minute, second, sep=\":\")",
+   "hint": [
+    "Look at line 2. Which name is used there, but never made?",
+    "line 2 देखिए। वहाँ कौन-सा नाम है जो बना ही नहीं?"
+   ]
+  },
+  {
+   "id": "t6",
+   "like": "captains",
+   "title": [
+    "The cleaning rota",
+    "सफ़ाई की बारी"
+   ],
+   "text": [
+    "Next week everyone moves one day later: Monday's group goes to Tuesday, Tuesday's to Wednesday, and Wednesday's to Monday. Do it in one line.",
+    "अगले हफ़्ते सबकी बारी एक दिन आगे जाएगी: Monday वाला group Tuesday को, Tuesday वाला Wednesday को, और Wednesday वाला Monday को। एक line में कीजिए।"
+   ],
+   "start": "monday = \"Group A\"\ntuesday = \"Group B\"\nwednesday = \"Group C\"\n# move them here\n\nprint(monday, tuesday, wednesday, sep=\", \")\n",
+   "solution": "monday = \"Group A\"\ntuesday = \"Group B\"\nwednesday = \"Group C\"\nmonday, tuesday, wednesday = wednesday, monday, tuesday\nprint(monday, tuesday, wednesday, sep=\", \")",
+   "hint": [
+    "On the right, write who comes to each day: first Wednesday's group.",
+    "दाईं तरफ़ लिखिए कि हर दिन कौन आएगा: सबसे पहले Wednesday वाला group।"
+   ],
+   "cases": [
+    {
+     "monday": "\"Team 7\"",
+     "tuesday": "\"Team 8\"",
+     "wednesday": "\"Team 9\""
+    }
+   ]
+  }
+ ],
+ "hero": "tea, milk = 30, 45\ntea, milk = milk, tea\nprint(tea, milk)"
+}

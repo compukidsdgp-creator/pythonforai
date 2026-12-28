@@ -1,0 +1,831 @@
+{
+ "updated": "2026-12-28",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "15-minute lesson, then 6 challenges",
+  "15 minute का lesson, फिर 6 challenges"
+ ],
+ "play_input": "",
+ "slug": "why-0-1-plus-0-2-is-not-0-3",
+ "title": "Why 0.1 + 0.2 is not 0.3 in Python",
+ "name": "Why 0.1 + 0.2 is not 0.3",
+ "description": "Python shows 0.30000000000000004 for 0.1 + 0.2. See why this happens, and learn three safe ways: round(), whole paise and Decimal. Animation, 6 programs and 6 challenges. Free, in English and Hindi.",
+ "h1": [
+  "0.1 + 0.2 gives a strange answer",
+  "0.1 + 0.2 का अजीब जवाब"
+ ],
+ "dek": [
+  "Python is not broken. Almost every language does this. Learn why, and how to get clean answers.",
+  "Python ख़राब नहीं है। लगभग हर language ऐसा करती है। जानिए क्यों, और साफ़ जवाब कैसे मिले।"
+ ],
+ "need": [
+  "You should know integers and floats.",
+  "आपको integers और floats आने चाहिए।"
+ ],
+ "explain": [
+  "Why a float is only nearly exact",
+  "float सिर्फ़ लगभग सही क्यों होता है"
+ ],
+ "intro": [
+  [
+   "Try to write one third as a decimal: 0.3333... It never ends, so you stop somewhere. What you wrote is very close, but not exact.",
+   "एक तिहाई को decimal में लिखकर देखिए: 0.3333... यह कभी ख़त्म नहीं होता, इसलिए कहीं रुकना पड़ता है। जो लिखा, वह बहुत क़रीब है, पर एकदम सही नहीं।"
+  ],
+  [
+   "A computer has the same problem with 0.1. It stores numbers with only 0s and 1s, and in that form 0.1 never ends. So the computer keeps the nearest number it can: a tiny bit more than 0.1.",
+   "computer को यही दिक़्क़त 0.1 में होती है। वह numbers को सिर्फ़ 0 और 1 से रखता है, और उस रूप में 0.1 कभी ख़त्म नहीं होता। इसलिए computer सबसे क़रीबी number रखता है: 0.1 से ज़रा-सा ज़्यादा।"
+  ],
+  [
+   "Usually you never see this tiny difference. After some sums it can grow until it shows. For marks and measurements, round the answer. For money, count in paise or use Decimal.",
+   "आम तौर पर यह ज़रा-सा फ़र्क़ दिखता नहीं। कुछ हिसाब के बाद वह बढ़कर दिखने लगता है। marks और नाप में जवाब को round कीजिए। पैसों के लिए paise में गिनिए या Decimal लीजिए।"
+  ]
+ ],
+ "anatomy": {
+  "code": "total = 0.1 + 0.2\nprint(round(total, 2))",
+  "parts": [
+   [
+    "0.1 + 0.2",
+    [
+     "Both are stored nearly exactly, so the sum is nearly exact too.",
+     "दोनों लगभग सही रखे गए हैं, इसलिए जोड़ भी लगभग सही है।"
+    ]
+   ],
+   [
+    "round(",
+    [
+     "Gives a neat number.",
+     "साफ़ number देता है।"
+    ]
+   ],
+   [
+    "total",
+    [
+     "What to round.",
+     "किसे round करना है।"
+    ]
+   ],
+   [
+    ", 2",
+    [
+     "How many digits to keep after the point.",
+     "point के बाद कितने digits रखने हैं।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "Three safe ways",
+   "तीन सुरक्षित तरीक़े"
+  ],
+  "text": [
+   "Keep the full number while you calculate. Round only at the end.",
+   "हिसाब के दौरान पूरा number रखिए। round सिर्फ़ अंत में कीजिए।"
+  ],
+  "rows": [
+   [
+    "round(x, 2)",
+    [
+     "marks, measurements"
+    ]
+   ],
+   [
+    "paise, not rupees",
+    [
+     "money, with whole numbers"
+    ]
+   ],
+   [
+    "Decimal(\"0.1\")",
+    [
+     "money, exact decimals"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "print(0.1 + 0.2 == 0.3)",
+   "good": "print(round(0.1 + 0.2, 2) == 0.3)",
+   "text": [
+    "== asks \"are they exactly the same?\". For floats the answer can be False. Round first, then compare.",
+    "== पूछता है \"क्या दोनों बिल्कुल एक जैसे हैं?\"। floats में जवाब False आ सकता है। पहले round कीजिए, फिर तुलना।"
+   ]
+  },
+  {
+   "bad": "from decimal import Decimal\nprint(Decimal(0.1) * 3)",
+   "good": "from decimal import Decimal\nprint(Decimal(\"0.1\") * 3)",
+   "text": [
+    "Without quotes, 0.1 is a float first, and the tiny error goes into the Decimal. Always give Decimal a text.",
+    "quotes के बिना 0.1 पहले float बनता है, और ज़रा-सी ग़लती Decimal में भी चली जाती है। Decimal को हमेशा text दीजिए।"
+   ]
+  },
+  {
+   "bad": "share = round(100 / 3)\nprint(share * 3)",
+   "good": "share = 100 / 3\nprint(round(share * 3, 2))",
+   "text": [
+    "Rounded too early: 33 times 3 is 99, and one rupee is lost. Round at the end.",
+    "round बहुत जल्दी कर दिया: 33 गुणा 3 यानी 99, और एक रुपया खो गया। round अंत में कीजिए।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "stage",
+  "look": "box",
+  "title": [
+   "Look inside the boxes",
+   "boxes के अंदर झाँकिए"
+  ],
+  "lead": [
+   "Here the boxes show what the computer really keeps. Try 0.5 and 0.25: these two are exact.",
+   "यहाँ boxes वही दिखाते हैं जो computer सच में रखता है। 0.5 और 0.25 डालकर देखिए: ये दोनों एकदम सही हैं।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "Add",
+     "जोड़िए"
+    ],
+    "code": "a = {a}\nb = {b}\ntotal = a + b\nprint(total)\nprint(round(total, 2))",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "a",
+       "a"
+      ],
+      "value": 0.1,
+      "num": 1,
+      "step": 0.1
+     },
+     {
+      "id": "b",
+      "label": [
+       "b",
+       "b"
+      ],
+      "value": 0.2,
+      "num": 1,
+      "step": 0.1
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "keep the nearest number to {a}",
+       "{a} के सबसे क़रीब का number रखो"
+      ],
+      "say": [
+       "You wrote {a}. *Look in the box*: this is what the computer keeps.",
+       "आपने {a} लिखा। *box में देखिए*: computer ने यह रखा।"
+      ],
+      "set": {
+       "a": [
+        "{=(x=>{const s=x.toPrecision(20).replace(/0+$/,'');return Number.isInteger(x)?String(x):s.length>17?s.slice(0,21)+'…':String(x)})(a)}",
+        "{=Number.isInteger(a)?'int':'float'}"
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "do": [
+       "keep the nearest number to {b}",
+       "{b} के सबसे क़रीब का number रखो"
+      ],
+      "say": [
+       "The same for {b}.",
+       "{b} के साथ भी यही।"
+      ],
+      "set": {
+       "b": [
+        "{=(x=>{const s=x.toPrecision(20).replace(/0+$/,'');return Number.isInteger(x)?String(x):s.length>17?s.slice(0,21)+'…':String(x)})(b)}",
+        "{=Number.isInteger(b)?'int':'float'}"
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "do": [
+       "add the two stored numbers",
+       "रखे हुए दोनों numbers जोड़ो"
+      ],
+      "say": [
+       "The tiny differences are *added too*.",
+       "ज़रा-ज़रा से फ़र्क़ भी *जुड़ जाते हैं*।"
+      ],
+      "set": {
+       "total": [
+        "{=(x=>{const s=x.toPrecision(20).replace(/0+$/,'');return Number.isInteger(x)?String(x):s.length>17?s.slice(0,21)+'…':String(x)})(a+b)}",
+        "{=Number.isInteger(a)&&Number.isInteger(b)?'int':'float'}"
+       ]
+      }
+     },
+     {
+      "l": 4,
+      "do": [
+       "show total",
+       "total दिखाओ"
+      ],
+      "say": [
+       "Python shows as many digits as it needs. *Sometimes that is many*.",
+       "Python जितने digits ज़रूरी हों, उतने दिखाता है। *कभी-कभी वे बहुत होते हैं*।"
+      ],
+      "out": "{=(Number.isInteger(a)&&Number.isInteger(b)?String(a+b):(x=>Number.isInteger(x)?x+'.0':String(x))(a+b))}\n",
+      "from": "total"
+     },
+     {
+      "l": 5,
+      "do": [
+       "round total to 2 places, then show",
+       "total को 2 जगह तक round करो, फिर दिखाओ"
+      ],
+      "say": [
+       "`round()` gives a *neat answer*. The box does not change.",
+       "`round()` से *साफ़ जवाब* मिला। box नहीं बदला।"
+      ],
+      "out": "{=(Number.isInteger(a)&&Number.isInteger(b)?String(a+b):(x=>Number.isInteger(x)?x+'.0':String(x))(Math.round((a+b)*100)/100))}\n",
+      "from": "total"
+     }
+    ]
+   },
+   {
+    "name": [
+     "One third",
+     "एक तिहाई"
+    ],
+    "code": "share = 1 / {b}\nprint(share)\nprint(share * {b})",
+    "fields": [
+     {
+      "id": "b",
+      "label": [
+       "Divide 1 by",
+       "1 को इससे भाग दीजिए"
+      ],
+      "value": "3",
+      "pick": [
+       [
+        "3",
+        "3"
+       ],
+       [
+        "4",
+        "4"
+       ],
+       [
+        "7",
+        "7"
+       ],
+       [
+        "49",
+        "49"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "1 / {b}, then keep it",
+       "1 / {b}, फिर रखो"
+      ],
+      "say": [
+       "Does this number end? 1/4 does. *1/3, 1/7 and 1/49 never end*, so Python keeps the nearest number.",
+       "क्या यह number कहीं ख़त्म होता है? 1/4 होता है। *1/3, 1/7 और 1/49 कभी नहीं*, इसलिए Python सबसे क़रीबी number रखता है।"
+      ],
+      "set": {
+       "share": [
+        "{=(x=>{const s=x.toPrecision(20).replace(/0+$/,'');return Number.isInteger(x)?String(x):s.length>17?s.slice(0,21)+'…':String(x)})(1/Number(b))}",
+        "float"
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "do": [
+       "show share",
+       "share दिखाओ"
+      ],
+      "say": [
+       "About 16 digits are kept.",
+       "लगभग 16 digits रखे जाते हैं।"
+      ],
+      "out": "{=(x=>Number.isInteger(x)?x+'.0':String(x))(1/Number(b))}\n",
+      "from": "share"
+     },
+     {
+      "l": 3,
+      "do": [
+       "multiply by {b} again",
+       "फिर {b} से गुणा करो"
+      ],
+      "say": [
+       "Often the answer is 1.0 again. *With 49 it is not*.",
+       "अक्सर जवाब फिर 1.0 आता है। *49 में नहीं*।"
+      ],
+      "out": "{=(x=>Number.isInteger(x)?x+'.0':String(x))(1/Number(b)*Number(b))}\n",
+      "from": "share"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Count in paise",
+     "paise में गिनिए"
+    ],
+    "code": "price = {a}\ncount = {b}\ntotal = price * count\nprint(\"Rs\", total / 100)",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "Price in paise",
+       "क़ीमत, paise में"
+      ],
+      "value": 1010,
+      "num": 1
+     },
+     {
+      "id": "b",
+      "label": [
+       "How many",
+       "कितने"
+      ],
+      "value": 3,
+      "num": 1
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "put {a} into price",
+       "price में {a} रखो"
+      ],
+      "say": [
+       "Not rupees, but paise. A whole number is *always exact*.",
+       "रुपये नहीं, paise। पूरा number *हमेशा एकदम सही* होता है।"
+      ],
+      "set": {
+       "price": [
+        "{a}",
+        "int"
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "do": [
+       "put {b} into count",
+       "count में {b} रखो"
+      ],
+      "say": [
+       "Another whole number.",
+       "एक और पूरा number।"
+      ],
+      "set": {
+       "count": [
+        "{b}",
+        "int"
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "do": [
+       "{a} * {b} = {=a*b}, then keep it",
+       "{a} * {b} = {=a*b}, फिर रखो"
+      ],
+      "say": [
+       "int times int. *No tiny error* can come in.",
+       "int गुणा int। यहाँ *कोई ज़रा-सी ग़लती* नहीं आ सकती।"
+      ],
+      "set": {
+       "total": [
+        "{=a*b}",
+        "int"
+       ]
+      }
+     },
+     {
+      "l": 4,
+      "do": [
+       "divide by 100 and show",
+       "100 से भाग देकर दिखाओ"
+      ],
+      "say": [
+       "Only the last step goes back to rupees.",
+       "सिर्फ़ आख़िरी क़दम में वापस रुपये।"
+      ],
+      "out": "Rs {=(x=>Object.is(x,-0)?'0.0':Number.isInteger(x)?x+'.0':String(x))(a*b/100)}\n",
+      "from": "total"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "strange",
+   "level": 1,
+   "title": [
+    "See it yourself",
+    "ख़ुद देखिए"
+   ],
+   "goal": [
+    "Some sums look clean, some do not.",
+    "कुछ जोड़ साफ़ दिखते हैं, कुछ नहीं।"
+   ],
+   "code": "print(0.1 + 0.2)\nprint(0.1 + 0.3)\nprint(0.5 + 0.25)",
+   "lines": [
+    [
+     1,
+     [
+      "The famous one: 0.30000000000000004.",
+      "सबसे मशहूर: 0.30000000000000004।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Here you see nothing strange. The tiny differences happen to cancel out.",
+      "यहाँ कुछ अजीब नहीं दिखता। ज़रा-से फ़र्क़ संयोग से मिट गए।"
+     ]
+    ],
+    [
+     3,
+     [
+      "0.5 and 0.25 are stored exactly, so this is always clean.",
+      "0.5 और 0.25 एकदम सही रखे जाते हैं, इसलिए यह हमेशा साफ़ है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "round",
+   "level": 1,
+   "title": [
+    "round() makes it neat",
+    "round() से साफ़ जवाब"
+   ],
+   "goal": [
+    "A rope of 1000 cm is cut into 7 pieces. The second number says how many digits you want after the point.",
+    "1000 cm की रस्सी के 7 टुकड़े किए। दूसरा number बताता है कि point के बाद कितने digits चाहिए।"
+   ],
+   "code": "piece = 1000 / 7\nprint(piece)\nprint(round(piece, 2))\nprint(round(piece, 1))\nprint(round(piece))",
+   "lines": [
+    [
+     1,
+     [
+      "The full answer goes into the box.",
+      "पूरा जवाब box में गया।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Many digits.",
+      "बहुत सारे digits।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Two digits: 142.86.",
+      "दो digits: 142.86।"
+     ]
+    ],
+    [
+     4,
+     [
+      "One digit: 142.9.",
+      "एक digit: 142.9।"
+     ]
+    ],
+    [
+     5,
+     [
+      "No second number: a whole number, 143.",
+      "दूसरा number नहीं: पूरा number, 143।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "compare",
+   "level": 2,
+   "title": [
+    "Are they the same?",
+    "क्या दोनों एक जैसे हैं?"
+   ],
+   "goal": [
+    "Two equal signs ask a question. The answer is True or False.",
+    "दो बराबर के निशान सवाल पूछते हैं। जवाब True या False होता है।"
+   ],
+   "code": "walked = 0.1 + 0.2\nprint(walked == 0.3)\nprint(round(walked, 2) == 0.3)",
+   "lines": [
+    [
+     1,
+     [
+      "Two walks, in kilometres.",
+      "दो बार की सैर, kilometre में।"
+     ]
+    ],
+    [
+     2,
+     [
+      "False! The box has 0.30000000000000004.",
+      "False! box में 0.30000000000000004 है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Round first, then compare: True.",
+      "पहले round, फिर तुलना: True।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "paise",
+   "level": 3,
+   "title": [
+    "Money in whole paise",
+    "पैसे, पूरे paise में"
+   ],
+   "goal": [
+    "Three samosas at Rs 10.10. Compare both ways.",
+    "Rs 10.10 वाले तीन समोसे। दोनों तरीक़े मिलाकर देखिए।"
+   ],
+   "code": "print(\"Rupees:\", 10.10 * 3)\npaise = 1010 * 3\nprint(\"Paise:\", paise)\nprint(\"Rupees again:\", paise / 100)",
+   "lines": [
+    [
+     1,
+     [
+      "30.299999999999997. Nobody wants this on a bill.",
+      "30.299999999999997। bill पर यह कौन चाहेगा।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Whole numbers are exact.",
+      "पूरे numbers एकदम सही होते हैं।"
+     ]
+    ],
+    [
+     3,
+     [
+      "3030 paise.",
+      "3030 paise।"
+     ]
+    ],
+    [
+     4,
+     [
+      "30.3. Divide only at the end.",
+      "30.3। भाग सिर्फ़ अंत में दीजिए।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "decimal",
+   "level": 3,
+   "title": [
+    "Exact with Decimal",
+    "Decimal से एकदम सही"
+   ],
+   "goal": [
+    "Decimal calculates like you do on paper. It comes with Python, but you must bring it in first.",
+    "Decimal वैसे ही हिसाब करता है जैसे आप काग़ज़ पर करते हैं। यह Python के साथ आता है, पर पहले उसे लाना पड़ता है।"
+   ],
+   "code": "from decimal import Decimal\ntea = Decimal(\"0.1\")\nmilk = Decimal(\"0.2\")\nprint(tea + milk)\nprint(Decimal(0.1))",
+   "lines": [
+    [
+     1,
+     [
+      "Bring Decimal in. You will learn more about import later.",
+      "Decimal को लाइए। import के बारे में आगे सीखेंगे।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The number is given as text.",
+      "number text के रूप में दिया।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Here too.",
+      "यहाँ भी।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Exactly 0.3.",
+      "एकदम 0.3।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Without quotes you see what the float 0.1 really is.",
+      "quotes के बिना दिखता है कि float 0.1 असल में क्या है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "halves",
+   "level": 4,
+   "title": [
+    "round() has its own rule",
+    "round() का अपना नियम"
+   ],
+   "goal": [
+    "Exactly in the middle, Python goes to the even number. School rounding goes up.",
+    "ठीक बीच में हो, तो Python सम (even) number की तरफ़ जाता है। School में ऊपर जाते हैं।"
+   ],
+   "code": "print(round(2.5))\nprint(round(3.5))\nprint(round(4.5))\nprint(round(2.675, 2))",
+   "lines": [
+    [
+     1,
+     [
+      "2, not 3. The even neighbour is 2.",
+      "2, 3 नहीं। पास का even number 2 है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "4. The even neighbour is 4.",
+      "4। पास का even number 4 है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "4 again.",
+      "फिर 4।"
+     ]
+    ],
+    [
+     4,
+     [
+      "2.67, not 2.68. The float 2.675 is stored a tiny bit too small.",
+      "2.67, 2.68 नहीं। float 2.675 ज़रा-सा कम रखा गया है।"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# Find two decimal numbers with a strange sum. Try 0.7 + 0.1 or 1.1 + 2.2\nprint(0.4 + 0.2)\nprint(round(0.4 + 0.2, 2))",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "strange",
+   "title": [
+    "Let Python show the raw answer",
+    "Python का असली जवाब"
+   ],
+   "text": [
+    "Someone typed the answer from school: 0.8. Let Python really add 0.7 and 0.1.",
+    "किसी ने school वाला जवाब लिख दिया: 0.8। Python से सच में 0.7 और 0.1 जुड़वाइए।"
+   ],
+   "start": "print(\"0.7 + 0.1 =\")\nprint(0.8)\n",
+   "solution": "print(\"0.7 + 0.1 =\")\nprint(0.7 + 0.1)",
+   "hint": [
+    "Write the sum inside print().",
+    "जोड़ को print() के अंदर लिखिए।"
+   ],
+   "must": [
+    "0.7+0.1|0.1+0.7"
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "round",
+   "title": [
+    "A neat fever chart",
+    "बुख़ार का साफ़ chart"
+   ],
+   "text": [
+    "Show the temperature with one digit after the point.",
+    "temperature को point के बाद एक digit के साथ दिखाइए।"
+   ],
+   "start": "temperature = 37.46667\nprint(\"Now:\", temperature)\n",
+   "solution": "temperature = 37.46667\nprint(\"Now:\", round(temperature, 1))",
+   "hint": [
+    "round(temperature, ...) with the number of digits.",
+    "round(temperature, ...) में digits की गिनती लिखिए।"
+   ],
+   "cases": [
+    {
+     "temperature": "38.2401"
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "compare",
+   "title": [
+    "Is the bottle full?",
+    "क्या bottle भर गई?"
+   ],
+   "text": [
+    "Two cups go into a bottle of 0.8 litres. The program should say True. Round before you compare.",
+    "0.8 litre की bottle में दो cup डाले। program को True कहना चाहिए। तुलना से पहले round कीजिए।"
+   ],
+   "start": "poured = 0.7 + 0.1\nprint(poured == 0.8)\n",
+   "solution": "poured = 0.7 + 0.1\nprint(round(poured, 2) == 0.8)",
+   "hint": [
+    "Only the left side of == needs round().",
+    "round() सिर्फ़ == की बाईं तरफ़ चाहिए।"
+   ],
+   "cases": [
+    {
+     "poured": "0.5"
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "paise",
+   "title": [
+    "The exact bill",
+    "एकदम सही bill"
+   ],
+   "text": [
+    "The price is in paise. Show the cost of all bananas in rupees.",
+    "क़ीमत paise में है। सब केलों का दाम रुपयों में दिखाइए।"
+   ],
+   "start": "paise = 655\nbananas = 12\nprint(\"Rs\", paise)\n",
+   "solution": "paise = 655\nbananas = 12\nprint(\"Rs\", paise * bananas / 100)",
+   "hint": [
+    "Multiply first, then divide by 100.",
+    "पहले गुणा, फिर 100 से भाग।"
+   ],
+   "cases": [
+    {
+     "paise": "1999",
+     "bananas": "3"
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "decimal",
+   "title": [
+    "Repair it with Decimal",
+    "Decimal से ठीक कीजिए"
+   ],
+   "text": [
+    "The sum should be exactly 3.3. Use Decimal for both numbers.",
+    "जोड़ एकदम 3.3 आना चाहिए। दोनों numbers के लिए Decimal लीजिए।"
+   ],
+   "start": "from decimal import Decimal\na = 1.1\nb = 2.2\nprint(a + b)\n",
+   "solution": "from decimal import Decimal\na = Decimal(\"1.1\")\nb = Decimal(\"2.2\")\nprint(a + b)",
+   "hint": [
+    "Do not forget the quotes inside the brackets.",
+    "brackets के अंदर quotes मत भूलिए।"
+   ],
+   "must": [
+    "Decimal(\"1.1\")",
+    "Decimal(\"2.2\")"
+   ]
+  },
+  {
+   "id": "t6",
+   "like": "halves",
+   "title": [
+    "Share it, then check",
+    "बाँटिए, फिर जाँचिए"
+   ],
+   "text": [
+    "Friends share a bill. Show each share with two digits, and what is left over when all have paid that share, also with two digits.",
+    "दोस्त bill बाँटते हैं। हर हिस्सा दो digits के साथ दिखाइए, और सबके इतना देने पर कितना बचा, वह भी दो digits के साथ।"
+   ],
+   "start": "bill = 100\nfriends = 3\nshare = bill / friends\nprint(\"Each pays:\", share)\nprint(\"Left over:\", bill - share * friends)\n",
+   "solution": "bill = 100\nfriends = 3\nshare = round(bill / friends, 2)\nprint(\"Each pays:\", share)\nprint(\"Left over:\", round(bill - share * friends, 2))",
+   "hint": [
+    "Round the share when you make it. The last line needs round() too.",
+    "share बनाते समय ही round कीजिए। आख़िरी line में भी round() चाहिए।"
+   ],
+   "cases": [
+    {
+     "bill": "200",
+     "friends": "7"
+    }
+   ]
+  }
+ ],
+ "hero": "print(0.1 + 0.2)\nprint(round(0.1 + 0.2, 2))\nprint(0.5 + 0.5)"
+}
