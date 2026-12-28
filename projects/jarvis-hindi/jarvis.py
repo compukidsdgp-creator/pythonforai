@@ -16,9 +16,10 @@ NAME = "जार्विस"
 def called(text):
     """'जारविस, समय बताओ' → 'समय बताओ'. None if the first words are not the name."""
     words = text.replace(",", " ").replace("।", " ").split()
-    for i, w in enumerate(words[:3]):               # 'सुनो जार्विस …' also works
-        if SequenceMatcher(None, w, NAME).ratio() >= 0.7:
-            return " ".join(words[i + 1:])
+    for i in range(min(3, len(words))):             # 'सुनो जार्विस …' also works
+        for n in (1, 2):                            # Whisper sometimes writes 'जार विस'
+            if SequenceMatcher(None, "".join(words[i:i + n]), NAME).ratio() >= 0.7:
+                return " ".join(words[i + n:])
     return None
 
 

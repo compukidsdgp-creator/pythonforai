@@ -1,6 +1,8 @@
 """Skills: small jobs that Python does itself, so the answer is always exact."""
+import re
 import webbrowser
 from datetime import datetime
+from difflib import SequenceMatcher
 from pathlib import Path
 
 import requests
@@ -38,7 +40,7 @@ def weather(text):
 
 def open_site(text):
     for name, url in SITES.items():
-        if name in text:
+        if has(name, text):
             webbrowser.open(url)
             return f"{name} खोल रहा हूँ।"
     return None                                     # not a site we know: let the brain answer
@@ -46,7 +48,7 @@ def open_site(text):
 
 def save_note(text):
     note = text
-    for word in ("नोट करो", "नोट कर लो", "लिख लो", "याद रखो", "कि "):
+    for word in ("नोट करो", "नोट कर लो", "लिख लो", "याद रखो", " कि ", " की "):
         note = note.replace(word, " ")
     note = " ".join(note.split()).strip(" ,।")
     if not note:
@@ -65,18 +67,24 @@ def read_notes(text):
 
 # The first skill whose words are all in the sentence gets the job.
 SKILLS = [
-    (("नोट", "सुना"), read_notes),
-    (("नोट कर",), save_note), (("लिख लो",), save_note), (("याद रख",), save_note),
-    (("समय",), tell_time), (("टाइम",), tell_time), (("कितने बज",), tell_time),
-    (("तारीख",), tell_date), (("कौन सा दिन",), tell_date),
-    (("मौसम",), weather), (("तापमान",), weather),
-    (("खोल",), open_site),
+    (("नोट", "सुनाओ"), read_notes), (("नोट", "करो"), save_note), (("याद", "रखो"), save_note), (("लिख", "लो"), save_note),
+    (("समय", "हुआ"), tell_time), (("समय", "बताओ"), tell_time), (("टाइम", "बताओ"), tell_time), (("टाइम", "हुआ"), tell_time), (("तारीख",), tell_date),
+    (("मौसम",), weather), (("तापमान",), weather), (("खोलो",), open_site),
 ]
 
 
+def plain(text):
+    return re.sub(r"[^\w\s\u0900-\u097F]|[।़ँ]", " ", text.replace("़", "").replace("ँ", "ं")).split()
+
+
+def has(word, text):
+    """Is the word there, even if one letter was heard wrongly? 'ताइम' counts as 'टाइम'."""
+    word = plain(word)[0]
+    return any(SequenceMatcher(None, word, w).ratio() >= 0.74 for w in plain(text))
+
+
 def find(text):
-    plain = text.replace("़", "").replace("-", " ")
     for words, job in SKILLS:
-        if all(w.replace("़", "") in plain for w in words):
+        if all(has(w, text) for w in words):
             return job
     return None

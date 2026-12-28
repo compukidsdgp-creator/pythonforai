@@ -4,7 +4,7 @@ on:
     inputs:
       script: {description: "Script in projects/jarvis-hindi/tests/", default: "probe.py"}
 permissions:
-  contents: read
+  contents: write
 defaults:
   run:
     working-directory: projects/jarvis-hindi
@@ -18,8 +18,17 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install -q -r requirements.txt soundfile
       - run: which ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+      - run: sudo apt-get install -y -qq xvfb imagemagick fonts-noto-core libportaudio2 >/dev/null
       - run: curl -fsSL https://ollama.com/install.sh | sh >/dev/null 2>&1; (ollama serve >/dev/null 2>&1 &); sleep 5; ollama --version
-      - run: '[[ "$S" =~ ^[a-z_]+\.py$ ]] && PYTHONPATH=. python tests/$S'
+      - run: '[[ "$S" =~ ^[a-z_]+\.py$ ]] && PYTHONPATH=. xvfb-run -a -s "-screen 0 500x640x24" python tests/$S'
         env:
           S: ${{ inputs.script }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      - name: Save the talk
+        working-directory: .
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add studio/voice/pfa_jarvis projects/jarvis-hindi/tests
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Jarvis: the recorded talk [skip ci]"
+          for i in 1 2 3 4; do git pull -q --no-rebase origin main && git push -q && break; sleep 5; done

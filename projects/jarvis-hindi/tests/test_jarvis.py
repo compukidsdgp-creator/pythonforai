@@ -1,4 +1,6 @@
+import json
 from datetime import datetime
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -38,6 +40,7 @@ def test_right_skill_gets_the_job():
     assert skills.find("नोट करो कि कल फ़ीस जमा करनी है") is skills.save_note
     assert skills.find("मेरे नोट सुनाओ") is skills.read_notes
     assert skills.find("आसमान नीला क्यों दिखता है") is None
+    assert skills.find("परीक्षा के समय घबराहट क्यों होती है") is None
 
 
 def test_notes(tmp_path, monkeypatch):
@@ -82,3 +85,19 @@ def test_recording_stops_after_a_quiet_second():
 
 def test_voice_files_have_a_fixed_home():
     assert mouth.BASE.startswith("https://github.com/thewh1teagle/kokoro-onnx/releases/")
+
+
+def who(heard):
+    """Which part of Jarvis answers this sentence?"""
+    q = jarvis.called(heard)
+    job = skills.find(q) if q else None
+    return "nobody" if q is None else job.__name__ if job else "brain"
+
+
+HEARD = json.loads((Path(__file__).parent / "heard.json").read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("said, heard, job", HEARD["with word list"])
+def test_real_sentences_reach_the_right_job(said, heard, job):
+    """What Whisper really wrote for 12 Hindi sentences in two voices (28 Dec 2026)."""
+    assert who(said) == job and who(heard) == job

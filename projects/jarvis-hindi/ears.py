@@ -4,7 +4,8 @@ import numpy as np
 RATE = 16000
 BLOCK = 1600                    # 0.1 second
 SILENCE = 1.0                   # stop after this many quiet seconds
-MODEL = "small"                 # tiny, base, small, medium
+MODEL = "small"                 # tiny and base write Hindi badly, medium is better but slower
+WORDS = "जार्विस, अभी समय क्या हुआ है? मौसम, तारीख़, टाइम। नोट करो। यूट्यूब, गूगल, गिटहब खोलो।"     # words it should expect
 _model = None
 
 
@@ -44,6 +45,6 @@ def to_text(sound, language="hi"):
     if _model is None:
         from faster_whisper import WhisperModel
         _model = WhisperModel(MODEL, device="cpu", compute_type="int8")
-    parts, _ = _model.transcribe(sound, language=language, initial_prompt="जार्विस, आज मौसम कैसा है?",
+    parts, _ = _model.transcribe(sound, language=language, initial_prompt=WORDS,
                                  condition_on_previous_text=False, vad_filter=True)
     return " ".join(p.text.strip() for p in parts).strip()
