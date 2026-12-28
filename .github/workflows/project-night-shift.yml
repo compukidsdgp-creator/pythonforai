@@ -1,0 +1,31 @@
+name: "Project — Night Shift: test"
+on:
+  push:
+    branches: [main]
+    paths: ["projects/night-shift/**", ".github/workflows/project-night-shift.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: projects/night-shift
+jobs:
+  test:
+    strategy:
+      matrix: {os: [ubuntu-latest, windows-latest]}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: A normal morning, then a bad one, then the same again
+        run: |
+          python3 check_sites.py; cat report.md
+          python3 check_sites.py --break; cat report.md
+          python3 check_sites.py --break
