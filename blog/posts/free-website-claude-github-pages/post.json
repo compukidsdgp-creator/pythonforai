@@ -85,59 +85,59 @@
    "A website from three layers"
   ],
   [
-   25,
+   27,
    "The plan"
   ],
   [
-   50,
+   52,
    "Step 1: The first prompt"
   ],
   [
-   68,
+   70,
    "The second prompt: facts first"
   ],
   [
-   88,
+   91,
    "The third prompt: the look"
   ],
   [
-   111,
+   116,
    "Three files"
   ],
   [
-   137,
+   143,
    "On a phone"
   ],
   [
-   148,
+   153,
    "Step 2: Check it with Python"
   ],
   [
-   168,
+   176,
    "The mistake that hides on your laptop"
   ],
   [
-   195,
+   202,
    "Step 3: Upload to GitHub"
   ],
   [
-   214,
+   222,
    "Step 4: Live"
   ],
   [
-   229,
+   238,
    "Change it any time"
   ],
   [
-   248,
+   258,
    "The whole evening"
   ],
   [
-   263,
+   273,
    "Take the code"
   ],
   [
-   282,
+   291,
    "Your challenge"
   ]
  ],
@@ -148,5 +148,5 @@
  "turn": "Pick one thing from your work or hobby, a camera, a book, a spice box, and give your website that look. Then share its address.",
  "share": "A free website in one evening, with Claude and GitHub Pages: ",
  "needs": "A browser and a GitHub account. Python 3.10+ for the check",
- "seconds": 313
+ "seconds": 324
 }

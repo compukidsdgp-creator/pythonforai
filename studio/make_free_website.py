@@ -115,7 +115,7 @@ S.append(f'''<section class="scene" data-scene="plan">{prog()}{ch("WHAT WE BUILD
 
 # 4 ---- first try (real screenshot)
 S.append(f'''<section class="scene" data-scene="first">{prog(1)}{ch("PROMPT 1", "The lazy prompt")}
-{chat(70, 250, 800, 260, '<div style="background:#fff;border-radius:18px;padding:26px 30px;box-shadow:0 0 0 3px #d9a26b;font-size:36px">Make me a portfolio website.</div>', g(0, fx="pop"))}
+{chat(70, 250, 800, 260, '<div style="background:#fff;border-radius:18px;padding:26px 30px;box-shadow:0 0 0 3px #d9a26b;font-size:36px;min-height:92px"><span ' + g(0, w="पोर्टफ़ोलियो", fx="pop") + ' style="display:inline-block">Make me a portfolio website.</span></div>', g(0, fx="pop"))}
 {browser(1010, 240, 760, 790, "first-try/index.html", f'<img src="{PIC["first-try"]}">', g(1, w="बन गई", fx="pop"))}
 <div style="position:absolute;left:1160px;top:374px;width:460px;height:72px;border:7px solid #ff5a5a;border-radius:16px" {g(1, w="योर नेम", fx="pop")}></div>{tag(900, 300, "Who is this?", g(1, w="योर नेम", fx="pop"), "r", 34)}
 <div style="position:absolute;left:1052px;top:762px;width:234px;height:136px;border:7px solid #ff5a5a;border-radius:16px" {g(1, w="प्रोजेक्ट वन", fx="pop")}></div>{tag(1060, 912, "Which project?", g(1, w="प्रोजेक्ट वन", fx="pop"), "r", 34)}
@@ -231,6 +231,7 @@ S.append(f'''<section class="scene" data-scene="repo">{prog(None, (1, 2, 3, 4))}
 # 16 + 17 ---- challenge, outro
 idea = lambda x, e, t, p, w, bg: card(x, 260, 540, 440, f'<div style="height:190px;border-radius:20px;background:{bg};display:flex;align-items:center;justify-content:center;font-size:110px">{e}</div><h3 style="font-size:42px;margin-top:26px">{t}</h3><p style="font-size:29px;margin-top:8px">{p}</p>', g(0, w=w, fx="pop"), "padding:30px 34px")
 S.append(f'''<section class="scene" data-scene="challenge">{prog(None, (1, 2, 3, 4))}{ch("YOUR TURN", "Which thing is yours?")}
+{tag(1290, 190, "one thing you love", g(0, w="शौक़", fx="pop"), "", 34)}
 {idea(110, "📷", "A camera", "turn the lens, see the photos", "कैमरा", "linear-gradient(160deg,#4b5568,#1a202c)")}{idea(690, "📚", "A book", "turn the page, next project", "किताब", "linear-gradient(160deg,#a8553a,#5a2418)")}{idea(1270, "🌶️", "A spice box", "seven bowls, seven stories", "मसालेदानी", "radial-gradient(#f2c14e,#b5531c)")}
 <div class="card" style="left:110px;top:750px;width:1700px;padding:46px 50px" {g(1, fx="pop")}><p style="margin:0;font:600 28px Inter;color:#9fb3cf">💬 Comment when it is live</p><h3 style="font:600 42px JB;margin-top:16px">https://&lt;your-username&gt;.github.io</h3></div></section>''')
 S.append(f'''<section class="scene" data-scene="outro">{ch("TEACHER'S TIP", "&nbsp;")}
