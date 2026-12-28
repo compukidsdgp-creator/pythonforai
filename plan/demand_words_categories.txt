@@ -1,0 +1,76 @@
+gh_what|what is github
+gh_git_vs|git vs github
+gh_full|git and github full course
+gh_first_repo|how to create github repository and upload project
+gh_push|git add commit push tutorial
+gh_branch|git branch and merge tutorial
+gh_conflict|resolve merge conflict git
+gh_pr|github pull request tutorial
+gh_pages|host website on github pages free
+gh_domain|github pages custom domain
+gh_actions|github actions tutorial
+gh_profile|github profile readme
+gh_student|github student developer pack
+gh_codespaces|github codespaces tutorial
+gh_copilot|github copilot tutorial
+gh_agent|github copilot coding agent
+gh_opensource|open source contribution for beginners
+gh_undo|git undo commit reset revert
+gh_mistakes|github mistakes beginners
+gh_ssh|git install and setup vs code github
+ag_what|what are ai agents
+ag_first|build ai agent with python
+ag_langchain|langchain tutorial
+ag_langgraph|langgraph tutorial
+ag_crewai|crewai tutorial
+ag_autogen|autogen multi agent tutorial
+ag_memory|ai agent memory python
+ag_email|ai email agent
+ag_browser|ai browser agent automation
+ag_n8n|n8n ai agent
+ag_roadmap|ai agent roadmap
+lo_ollama|ollama tutorial
+lo_lmstudio|lm studio tutorial
+lo_lowend|run local llm on low end laptop
+lo_openwebui|open webui ollama chatgpt offline
+lo_quant|llm quantization explained
+lo_finetune|fine tune llm locally
+lo_code|local ai coding assistant ollama vs code
+rag_what|what is rag in ai
+rag_project|rag project python
+rag_vector|vector database explained
+rag_langchain|rag with langchain
+rag_agentic|agentic rag
+rag_eval|rag evaluation
+rag_website|chatbot for website using rag
+cv_opencv|opencv python full course
+cv_yolo|yolo object detection python
+cv_face_att|face recognition attendance system python
+cv_count|vehicle counting yolo
+cv_plate|number plate recognition python
+cv_scanner|document scanner opencv python
+cv_gesture|hand gesture recognition python
+n8_n8n|n8n tutorial
+n8_whatsapp|whatsapp ai automation
+n8_insta|instagram automation ai
+n8_sheets|chatgpt google sheets automation
+n8_make|make.com automation tutorial
+n8_sell|ai automation agency
+fs_fastapi|fastapi ai app tutorial
+fs_supabase|supabase tutorial
+fs_saas|build ai saas app
+fs_image|ai image generator website project
+dv_docker|docker tutorial for beginners
+dv_cicd|ci cd pipeline github actions project
+dv_deploy|deploy python app free render
+dv_roadmap|devops roadmap
+cr_portfolio|ai portfolio projects for resume
+cr_stock|stock price prediction machine learning project
+cr_mlproject|end to end machine learning project
+cr_intern|how to get internship first year
+pr_full|prompt engineering full course
+pr_context|context engineering
+pr_coding|prompts for coding chatgpt
+bp_linkedin|linkedin profile optimization students
+bp_portfolio|portfolio website for students
+bp_freelance|freelancing with ai skills

@@ -104,51 +104,51 @@
    "Jarvis answers"
   ],
   [
-   25,
+   28,
    "What we will build"
   ],
   [
-   56,
+   61,
    "How it works"
   ],
   [
-   84,
+   91,
    "Install and try it"
   ],
   [
-   112,
+   120,
    "Ears that hear Hindi"
   ],
   [
-   149,
+   158,
    "Exact skills"
   ],
   [
-   180,
+   190,
    "The common mistake"
   ],
   [
-   221,
+   235,
    "A brain on your laptop"
   ],
   [
-   266,
+   280,
    "Voice and face"
   ],
   [
-   298,
+   313,
    "The honest part"
   ],
   [
-   333,
+   351,
    "Inside Jarvis"
   ],
   [
-   361,
+   379,
    "Put it on GitHub"
   ],
   [
-   400,
+   416,
    "Your challenge"
   ]
  ],
@@ -159,5 +159,5 @@
  "turn": "Add an alarm, or a skill that reads today's timetable. Give your assistant its own name, then share what you built.",
  "share": "My own Jarvis in Hindi, with Python: ",
  "needs": "Python 3.10+, 8 GB memory, Ollama, a microphone",
- "seconds": 433
+ "seconds": 450
 }
