@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Builds templates/pfa_phone_app.html: an app made with only a phone. The phone is the stage; every app picture is real (shoot_phone_app.py)."""
+import base64
 import json
 import re
 from pathlib import Path
@@ -17,7 +18,7 @@ SAY = {s["id"]: s["say"] for s in SPEC["scenes"]}
 val = lambda x: x if isinstance(x, str) else next(iter(x.values()))
 APPICON = (PROJ / "app/icon.svg").read_text(encoding="utf-8").replace("sans-serif", "Inter,sans-serif").replace('width="512" height="512" viewBox', 'width="100%" height="100%" viewBox')
 LINES = len((PROJ / "first-version/index.html").read_text(encoding="utf-8").splitlines())
-pic = lambda n: f"../../assets/phone_app/{n}.jpg"
+PICS = sorted((HERE / "assets/phone_app").glob("*.jpg"))      # inside the page, so the reel cutter finds them too
 
 XCSS = """<style>
 .pf{position:absolute;background:#05080f;box-shadow:0 0 0 3px #46618f,0 40px 90px #000a}
@@ -44,6 +45,7 @@ XCSS = """<style>
 .pill{position:absolute;border-radius:999px;background:#ffd43b;color:#13213a;font-family:Inter;font-weight:800;white-space:nowrap;text-align:center}
 .xx{color:#ff8f8f}.okk{color:#58c17c}
 </style>"""
+XCSS += "<style>" + "".join(f".i-{p.stem}{{content:url(data:image/jpeg;base64,{base64.b64encode(p.read_bytes()).decode()})}}" for p in PICS) + "</style>"
 S = []
 card = lambda x, y, w, h, body, a, extra="": f'<div class="card" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;{extra}" {a}>{body}</div>'
 tag = lambda x, y, t, a, cls="", size=27: f'<div class="tag {cls}" style="left:{x}px;top:{y}px;font-size:{size}px{"" if cls else ";background:#2c4268;color:#cfe0f5"}" {a}>{t}</div>'
@@ -56,7 +58,7 @@ def phone(x, y, h, inner, a="", cls="", style=""):
     return f'<div class="pf {cls}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;border-radius:{h * .062:.0f}px;{style}" {a}><div class="sc" style="inset:{pad}px;border-radius:{h * .047:.0f}px">{inner}</div></div>'
 
 
-shot = lambda n, a="": f'<img src="{pic(n)}" {a}>'
+shot = lambda n, a="": f'<img class="i-{n}" {a}>'
 
 
 def home(w, mine=True, a="", name="Kharcha"):
@@ -148,7 +150,7 @@ bad = [("✈️", "No internet", "the app does not open", 1, "खुला ह�
 dino = '<div style="position:absolute;inset:0;background:#202124;color:#9aa0a6;font-family:Inter;padding:150px 34px"><div style="font-size:70px">🦖</div><div style="font:600 38px Inter;color:#e8eaed;margin:26px 0 14px">No internet</div><div style="font:600 20px JB">ERR_INTERNET_DISCONNECTED</div></div>'
 S.append(f'''<section class="scene" data-scene="mistake">{prog(3, (1, 2))}{ch("PART 3 · COMMON MISTAKE", "“It works, so it is ready”")}
 {phone(110, 230, 810, shot("v1_3") + f'<div style="position:absolute;inset:0" {g(1, w="इंटरनेट", dur=.15)}>{dino}</div>', g(0, fx="pop"))}
-{tag(180, 960, "✓ works with internet", g(0, w="चल रहा", until=1, fx="pop"), "g", 27)}
+{tag(180, 960, "✓ works with internet", g(0, d=.6, until=1, fx="pop"), "g", 27)}
 {"".join(card(590, 246 + i * 152, 1260, 134, f'<div style="display:flex;align-items:center;gap:30px"><span style="font-size:60px">{e}</span><div><h3 style="font-size:38px">{t}</h3><p style="margin:0;font-size:28px">{p}</p></div><span class="xx" style="margin-left:auto;font:900 50px Inter">✗</span></div>', g(k, w=w, fx="pop"), P) for i, (e, t, p, k, w) in enumerate(bad))}
 {card(590, 730, 610, 280, '<h3 style="font-size:34px" class="xx">Don’t</h3><p style="font-size:30px;margin-top:14px">search inside code that you did not write</p>', g(3, w="उलझिए", fx="pop"), "padding:34px 34px")}
 {card(1240, 730, 610, 280, '<h3 style="font-size:34px" class="okk">Do</h3><p style="font-size:30px;margin-top:14px;color:#eef3fb">tell the AI <b style="color:#ffd43b">what you saw</b>, one problem at a time</p>', g(3, w="वही बताइए", fx="pop"), "padding:34px 34px;box-shadow:inset 0 0 0 4px #58c17c")}</section>''')
@@ -166,8 +168,8 @@ S.append(f'''<section class="scene" data-scene="fix">{prog(4, (1, 2, 3))}{ch("PA
 menu = lambda rows: '<div style="position:absolute;right:14px;top:70px;width:300px;background:#f4f7fb;color:#13213a;border-radius:18px;padding:12px 0;font:600 23px Inter;box-shadow:0 20px 50px #000a">' + "".join(f'<div style="padding:13px 20px;{"background:#ffe58a;font-weight:800" if on else "color:#5b6a80"}" {a}>{t}</div>' for t, on, a in rows) + "</div>"
 S.append(f'''<section class="scene" data-scene="install">{prog(4, (1, 2, 3))}{ch("ON YOUR PHONE", "The app gets its own icon")}
 {phone(90, 240, 790, shot("v2_3") + f'<div {g(0, w="क्रोम", fx="pop")}>' + menu((("New tab", 0, ""), ("Bookmarks", 0, ""), ("Add to Home screen", 1, g(0, w="ऐड टू")), ("Desktop site", 0, ""))) + '</div>' + f'<div style="position:absolute;left:24px;right:24px;bottom:60px;background:#f4f7fb;color:#13213a;border-radius:20px;padding:24px;font:700 25px Inter" {g(0, w="इंस्टॉल", fx="pop")}>Kharcha<div style="margin-top:16px;background:#1a73e8;color:#fff;border-radius:999px;text-align:center;padding:12px">Install</div></div>', g(0, fx="pop"))}
-{card(520, 250, 620, 210, '<h3 style="font-size:32px">🤖 Android, Chrome</h3><p style="font-size:27px;color:#eef3fb;margin-top:10px">⋮ → Add to Home screen → Install</p><p style="font-size:23px;margin-top:8px">or: Install app / Install and create shortcut</p>', g(0, w="एंड्रॉयड", fx="pop"), "padding:26px 30px")}
-{card(520, 480, 620, 170, '<h3 style="font-size:32px">🍎 iPhone, Safari</h3><p style="font-size:27px;color:#eef3fb;margin-top:10px">Share → Add to Home Screen</p><p style="font-size:23px;margin-top:6px">keep “Open as Web App” on</p>', g(0, w="आईफ़ोन", fx="pop"), "padding:28px 30px")}
+{card(520, 250, 620, 210, f'<h3 style="font-size:32px">🤖 Android, Chrome</h3><p style="font-size:27px;color:#eef3fb;margin-top:10px">⋮ → Add to Home screen → Install</p><p style="font-size:23px;margin-top:8px" {g(0, w="कुछ फ़ोन")}>or: Install app / Install and create shortcut</p>', g(0, w="एंड्रॉयड", fx="pop"), "padding:26px 30px")}
+{card(520, 480, 620, 170, f'<h3 style="font-size:32px">🍎 iPhone, Safari</h3><p style="font-size:27px;color:#eef3fb;margin-top:10px" {g(0, w="शेयर")}>Share → Add to Home Screen</p><p style="font-size:23px;margin-top:6px" {g(0, w="ओपन")}>keep “Open as Web App” on</p>', g(0, w="आईफ़ोन", fx="pop"), "padding:28px 30px")}
 {card(520, 670, 620, 360, '<h3 style="font-size:34px">👆 Always open the icon</h3>' + f'<p style="font-size:27px;margin-top:18px;color:#eef3fb" {g(1, w="सफ़ारी की")}>iPhone: entries from Safari do not come along</p><p style="font-size:27px;margin-top:18px;color:#ffd43b" {g(1, w="एक एंट्री")}>Test: add an entry, internet off, open the icon</p>', g(1, until=2, fx="pop"), "padding:34px 30px")}
 {card(520, 670, 620, 170, '<h3 style="font-size:32px">💾 Backup</h3>' + f'<p style="font-size:26px;color:#eef3fb;margin-top:10px" {g(2, w="फ़ोन के बाहर")}>one file: keep it outside the phone too</p>', g(2, fx="pop"), "padding:28px 30px")}
 {card(520, 860, 620, 170, '<h3 style="font-size:32px">↩ Restore</h3><p style="font-size:26px;color:#eef3fb;margin-top:10px">brings everything back</p>', g(2, w="रीस्टोर", fx="pop"), "padding:28px 30px")}
@@ -181,8 +183,8 @@ S.append(f'''<section class="scene" data-scene="oldcopy">{prog(4, (1, 2, 3))}{ch
 {bx(640, 290, 300, 210, "📦", "Saved copy", "in the phone", g(1, w="कॉपी", fx="pop"))}{bx(640, 700, 300, 210, "🐙", "New copy", "from GitHub", g(1, w="नई", fx="pop"), "y")}
 <svg class="arr">{M.replace("pa1", "pa2")}{pth2("M632 395H505", 130, g(1, w="खोलता", fx="draw"))}{pth2("M790 692V512", 185, g(1, w="पीछे से", fx="draw"))}{pth2("M948 395C1130 395 1150 560 1290 600", 430, g(2, w="एक बार और", fx="draw"))}</svg>
 {tag(505, 325, "opens first", g(1, w="खोलता", fx="pop"), "", 25)}{tag(815, 585, "replaced quietly", g(1, w="पीछे से", fx="pop"), "", 25)}
-{phone(1330, 235, 790, shot("v2_3") + f'<div class="pill" style="left:47px;bottom:34px;width:280px;font-size:23px;padding:8px 0;background:#58c17c">with your change ✓</div>', g(2, w="नया ऐप", fx="pop"))}
-{card(985, 760, 310, 200, '<p style="margin:0;font-size:29px;color:#eef3fb;line-height:1.4">Wait, open, close,<br><b style="color:#ffd43b">open once more.</b></p>', g(2, w="बंद करके", fx="pop"), "padding:44px 26px")}</section>''')
+{phone(1330, 235, 790, shot("v2_3") + f'<div class="pill" style="left:47px;bottom:34px;width:280px;font-size:23px;padding:8px 0;background:#58c17c">with your change ✓</div>', g(2, w="एक बार और", fx="pop"))}
+{card(985, 760, 310, 200, '<p style="margin:0;font-size:29px;color:#eef3fb;line-height:1.4">Wait, open, close,<br><b style="color:#ffd43b">open once more.</b></p>', g(2, w="कमिट", fx="pop"), "padding:44px 26px")}</section>''')
 
 # 12 ---- cinematic: straight ahead, through one phone screen after the other
 N = {"msg": 0, "code": -2100, "hub": -4200, "home": -6300, "data": -8400}

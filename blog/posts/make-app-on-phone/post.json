@@ -78,7 +78,64 @@
    "text": "One line draws a dark square, the next writes a green ₹. You can write a picture like this on a phone."
   }
  ],
- "chapters": [],
+ "chapters": [
+  [
+   0,
+   "An app from your phone"
+  ],
+  [
+   28,
+   "What we will build"
+  ],
+  [
+   60,
+   "How it works"
+  ],
+  [
+   87,
+   "A clear prompt"
+  ],
+  [
+   124,
+   "The code the AI wrote"
+  ],
+  [
+   155,
+   "Put it online"
+  ],
+  [
+   196,
+   "The common mistake"
+  ],
+  [
+   222,
+   "Let the AI fix it"
+  ],
+  [
+   261,
+   "On your home screen"
+  ],
+  [
+   307,
+   "Old app after a change?"
+  ],
+  [
+   331,
+   "The whole journey"
+  ],
+  [
+   353,
+   "Python checks the app"
+  ],
+  [
+   385,
+   "Good to know"
+  ],
+  [
+   406,
+   "Your challenge"
+  ]
+ ],
  "run_lead": "Why does the app count in paise? Run this and look at the first line. Nothing to install.",
  "setup": "<li><b>Ask the AI</b>Copy prompt 1 from <code>prompts.md</code> on GitHub into any AI chat, or use our finished files from the <code>app</code> folder.</li>\n<li><b>Make a public repository</b>Open github.com in your phone's browser and create one with the name <code>kharcha</code>.</li>\n<li><b>Paste the code</b>Add a new file, call it exactly <code>index.html</code>, paste the code and commit.</li>\n<li><b>Switch on Pages</b>Settings, Pages, Deploy from a branch, then <code>main</code> and <code>/ (root)</code>, and Save. After a few minutes your link works: <code>https://YOUR-NAME.github.io/kharcha/</code></li>\n<li><b>Try the bad days, then send prompt 2</b>Replace the code in <code>index.html</code> with the pencil button, and add the three new files.</li>\n<li><b>Put it on your home screen</b>Android: Chrome menu, Add to Home screen, Install. iPhone: Safari, Share, Add to Home Screen, with Open as Web App on.</li>",
  "know": "<div><h3>Where are my expenses?</h3><p>Only in the browser of your phone. Clear the browser data or lose the phone, and they are gone. Tap Backup now and then, and keep the file outside the phone too.</p></div><div><h3>Is my code private?</h3><p>No. A free GitHub Pages site needs a public repository, and everybody can read it. Never write a password or private data in the code.</p></div><div><h3>I changed it, but I see the old app</h3><p>Wait a few minutes after the commit. Open the app, close it, and open it once more. The second time you see the new one.</p></div><div><h3>iPhone: my entries are missing</h3><p>The app on the home screen keeps its own list, separate from Safari. Always open it from the icon.</p></div><div><h3>A button is missing on GitHub</h3><p>Turn on Desktop site in the browser menu. Some buttons are hidden on small screens.</p></div><div><h3>Did you test it on a real phone?</h3><p>We used Chrome with the screen size of an Android phone and of an iPhone: 10 checks on each, all passed. Your AI will write slightly different code, so compare the total with your own sum once.</p></div>",
@@ -86,5 +143,5 @@
  "turn": "Ask the AI for one new thing: a limit for the month, or a total for each category. Then share your link.",
  "share": "I made my own app with only a phone: ",
  "needs": "A phone, a free AI chat account, a free GitHub account",
- "seconds": 420
+ "seconds": 438
 }
