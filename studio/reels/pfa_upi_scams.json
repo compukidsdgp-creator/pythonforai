@@ -1,0 +1,108 @@
+{
+ "id": "pfa_upi_scams",
+ "views": {},
+ "reels": [
+  {
+   "n": 1,
+   "kind": "hook",
+   "title": "This QR code says refund. It takes ₹4,999 😳 #shorts",
+   "text": "To receive money you never scan a QR code and never enter a PIN. A small Python tool reads the code before you pay. All names are invented.",
+   "tags": [
+    "upi",
+    "upisafety",
+    "python",
+    "cybersafety",
+    "qrcode"
+   ],
+   "say": [
+    "रिफ़ंड वाला क्यूआर, और पैसे कट गए!",
+    "मैसेज आता है — स्कैन करो, रिफ़ंड मिलेगा।",
+    "पर क्यूआर स्कैन करने पर पैसे जाते हैं, आते नहीं।",
+    "क्यूआर के अंदर असल में टेक्स्ट होता है।",
+    "पाइथन उसे पढ़कर बता देता है — आप पैसे देंगे।",
+    "नियम याद रखिए — पैसे लेने में न स्कैन, न पिन।",
+    "पर नाम सही हो, तब भी कोड नक़ली हो सकता है। कैसे?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "Refund QR? Money gone!",
+    "“Scan to get your refund”",
+    "A QR scan sends money",
+    "A QR code is only text",
+    "Python reads the truth",
+    "To receive: no scan, no PIN",
+    "Right name, fake code. How?",
+    "Full video + free code"
+   ],
+   "shots": []
+  },
+  {
+   "n": 2,
+   "kind": "value",
+   "title": "Same shop name, two QR codes. One is fake 👀 #shorts",
+   "text": "Anyone can write any name inside a QR code. Compare the UPI ID, and read the bank name in your app before the PIN. All names are invented.",
+   "tags": [
+    "qrcode",
+    "upi",
+    "python",
+    "shopkeeper",
+    "cybersafety"
+   ],
+   "say": [
+    "एक ही नाम, दो क्यूआर — एक नक़ली!",
+    "दोनों में लिखा है — आशा टी स्टॉल।",
+    "पर पैसे दो अलग लोगों को जाते हैं।",
+    "क्यूआर में नाम कोई भी लिख सकता है।",
+    "असली पहचान है यूपीआई आईडी।",
+    "और पिन से पहले, ऐप में बैंक वाला नाम पढ़िए।",
+    "ऐसे सात स्कैम हैं। क्या आप बाक़ी छह पहचानते हैं?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "Same name. One is fake",
+    "Both say Asha Tea Stall",
+    "Two different owners",
+    "Anyone can write a name",
+    "Check the UPI ID",
+    "Read the name before the PIN",
+    "7 scams. Know the other 6?",
+    "Full video + free code"
+   ],
+   "shots": []
+  },
+  {
+   "n": 3,
+   "kind": "teaser",
+   "title": "Payment done? The screenshot was fake 😬 #shorts",
+   "text": "A green tick on somebody's phone is not a payment. Look in your own bank app, not at a screenshot.",
+   "tags": [
+    "shopkeeper",
+    "upi",
+    "smallbusiness",
+    "python",
+    "cybersafety"
+   ],
+   "say": [
+    "पेमेंट हो गया? स्क्रीनशॉट नक़ली था!",
+    "ग्राहक की स्क्रीन पर हरा निशान था।",
+    "दुकानदार ने सामान दे दिया, पर पैसे आए ही नहीं।",
+    "स्क्रीनशॉट मत देखिए, अपना बैंक ऐप देखिए।",
+    "हर यूपीआई पेमेंट का बारह अंकों का नंबर होता है।",
+    "हमारा पाइथन टूल उसे स्टेटमेंट में ढूँढ लेता है।",
+    "और अगर पैसे सच में कट जाएँ? सबसे पहले एक काम…",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "Payment done? It was fake!",
+    "A green tick on the screen",
+    "The money never came",
+    "Check your own bank app",
+    "Every payment has 12 digits",
+    "Python finds it for you",
+    "Money gone? First do this…",
+    "Full video + free code"
+   ],
+   "shots": []
+  }
+ ]
+}

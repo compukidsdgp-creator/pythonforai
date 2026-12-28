@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+# never put a real bank statement or a real QR photo on GitHub
+my_*
+*.pdf
+*.xls*
