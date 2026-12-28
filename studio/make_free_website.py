@@ -209,13 +209,14 @@ S.append(f'''<section class="scene" data-scene="demo">{V2CSS}{prog(None, (1, 2, 
 <div class="n7" style="transform:translateY(60px) rotateX(90deg)"><div style="position:absolute;left:-4000px;top:-4000px;width:8000px;height:8000px;border-radius:50%;background:radial-gradient(#2a6a5e,#12353c 45%,#0b222c 70%)"></div></div>
 {"".join(f'<div class="n7" style="transform:rotateY({a}deg) translate3d(-60px,{60 - h}px,-{r}px)"><div style="width:{w}px;height:{h}px;background:#0d2a33"></div>' + "".join(f'<i style="position:absolute;left:{20 + (k * 47) % max(30, w - 50)}px;top:{26 + (k * 61) % max(40, h - 60)}px;width:20px;height:26px;background:#ffcf6b"></i>' for k in range(4)) + '</div>' for a, r, w, h in [(i * 24, 1500 + (i * 397) % 900, 160 + (i * 71) % 140, 150 + (i * 113) % 240) for i in range(15)])}
 {"".join(face(r) for r in (0, 90, 180, 270))}
-<div class="n7 top7" style="transform-style:flat;left:-900px;top:-1340px;width:1800px;height:1800px;transform-origin:900px 1340px"><div><div style="position:absolute;left:888px;top:920px;width:24px;height:420px;background:#ff8a5c"></div><div style="position:absolute;left:900px;top:900px">{'<div class="ring7"></div>' * 4}</div><div class="bc7" style="position:absolute;left:854px;top:854px;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle,#fff,#ffd43b 45%,#ff5a3c);box-shadow:0 0 140px 50px #ffb03c"></div></div></div>
 </div></div><div class="st3"><div class="w3 w3b">
 {pn(0, "Your true facts", '<p>📻 repairs old radios</p><p>💻 Morse, rain log, a game</p><p>🎓 second-year student</p><p style="color:#ffd43b;margin-top:18px">Nothing invented.</p>')}
 {pn(1, "", f'<div style="position:absolute;inset:0">{rad("full", 1280, 864, .625)}</div>')}
 {pn(2, "Three files", "".join(f'<div class="fl7" style="display:flex;align-items:center;gap:26px;height:104px;border-radius:18px;background:#0a2329;margin-bottom:16px;padding:0 30px;font:700 40px JB"><span style="width:44px;height:56px;border-radius:8px;background:{c}"></span>{n}</div>' for n, c in (("index.html", "#f08a4b"), ("style.css", "#58c17c"), ("dial.js", "#ffd43b"))))}
 {pn(3, "Python looks first", '<div style="font:600 40px/1.9 JB;background:#06141a;border-radius:18px;padding:26px 30px"><div>$ python check_site.py site</div><div class="ok7" style="color:#58e08a">Ready to publish: 37 KB.</div></div><p style="margin-top:24px">Files, letters, private details</p>')}
 {pn(4, "GitHub Pages", f'<div style="display:flex;gap:34px;align-items:center;margin-top:20px"><span style="width:150px;height:150px;flex:none">{icon("github", 150, "ffffff")}</span><p style="font-size:42px">public repository<br>Settings → Pages<br><span style="color:#58e08a">● live</span></p></div><div class="fd7" style="margin-top:34px;height:84px;line-height:84px;font-size:34px">https://you.github.io</div>')}
+</div></div><div class="st3"><div class="w3">
+<div class="n7 top7" style="transform-style:flat;left:-900px;top:-1340px;width:1800px;height:1800px;transform-origin:900px 1340px"><div><div style="position:absolute;left:888px;top:920px;width:24px;height:420px;background:#ff8a5c"></div><div style="position:absolute;left:900px;top:900px">{'<div class="ring7"></div>' * 4}</div><div class="bc7" style="position:absolute;left:854px;top:854px;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle,#fff,#ffd43b 45%,#ff5a3c);box-shadow:0 0 140px 50px #ffb03c"></div></div></div>
 </div></div><div class="you7" style="position:absolute;left:150px;top:430px;font:900 120px/1.05 'Inter Display',Inter;letter-spacing:-4px;color:#fff;z-index:31;opacity:0">You<br>are live.</div><div class="vig"></div>
 <svg class="grain" width="2020" height="1180"><defs><pattern id="gr9" width="512" height="512" patternUnits="userSpaceOnUse">{grain}</pattern></defs><rect class="grr" width="2020" height="1180" fill="url(#gr9)"/></svg>
 <div class="bars"><i class="bt" style="top:0"></i><i class="bb" style="bottom:0"></i></div><div class="capt"><b>01</b><span></span></div></div></section>''')
@@ -224,7 +225,7 @@ S.append(f'''<section class="scene" data-scene="demo">{V2CSS}{prog(None, (1, 2, 
 S.append(f'''<section class="scene" data-scene="repo">{prog(None, (1, 2, 3, 4))}{ch("THE CODE", "Free on GitHub")}
 <div class="gh" style="left:70px;top:250px;width:860px;height:440px" {g(0, fx="pop")}><div class="hd">{icon("github", 34, "e6edf3")} projects / <b>evening-website</b></div>{"".join(f'<div class="row" style="font-size:27px;padding:17px 28px" {g(0, w=w) if w else ""}><span>📄 {a}</span><span>{b}</span></div>' for a, b, w in (("site/", "the radio website", None), ("PROMPTS.md", "the three prompts", "प्रॉम्प्ट"), ("check_site.py", "the check", None), ("first-try/ · with-facts/", "prompts 1 and 2", None), ("README.md", "every step again", None)))}</div>
 {browser(970, 250, 880, 440, "take it, make it yours", rad("full", 1280, 803, .6875), g(0, w="रेडियो वाली", fx="pop") + " " + turn([0, 0, 88], [0, .6, 88], [0, .8, 103], [0, 1, 103]), "background:#0e3b36")}
-{term(70, 725, 1180, 290, "In the project folder", [tl(PS + "python check_site.py site", typed(1, w="पाइथन", n=26)), tl("Ready to publish: 37 KB.", typed(1, w="पी-वाय", n=24), "ok")], g(1, fx="pop"), 38)}
+{term(70, 725, 1180, 290, "In the project folder", [tl(PS + "python check_site.py site", typed(1, w="स्क्रीन", n=26)), tl("Ready to publish: 37 KB.", typed(1, w="चला", n=24), "ok")], g(1, fx="pop"), 38)}
 {card(1290, 725, 560, 290, f'<b style="font:900 110px/1 Inter Display,Inter;color:#58c17c;letter-spacing:-4px">37</b><p style="font-size:32px;margin-top:14px;color:#eef3fb">tests passed<br>on Windows and Linux</p>', g(0, w="सैंतीस", fx="pop"), "padding:44px 44px")}</section>''')
 
 # 16 + 17 ---- challenge, outro
@@ -259,16 +260,16 @@ window.LIVE.chook=function(el,t,s){
  const p=back(sm(e+.2,e+1.1,t));const h=q('.hp7');h.style.opacity=sm(e+.2,e+.5,t);h.style.transform=`translate3d(${560+(1-p)*900}px,-370px,330px) rotateY(${-14-(1-p)*40}deg)`;
  rings(el,t,sm(e+.3,e+1,t));q('.hl7').style.transform=`translateX(${Math.sin(t*.16)*420}px)`;
  place(q('.w3'),cam([[0,V(-190,-150,0,-560,-16,5)],[1.7,V(30,-60,0,-230,12,3)],[a-.4,V(0,0,0,130,0,0)],[a+1.1,V(-40,-60,-620,900,34,-6)],[a+L[1]*.34,V(0,-60,-620,820,26,-5)],[a+L[1]*.62,V(60,-60,-560,860,12,-4)],[a+L[1]*.8,V(0,0,0,240,0,0)],[e+.1,V(0,0,0,300,3,-1)],[e+2,V(170,30,0,720,11,-4)],[s.dur+1,V(170,30,0,620,-7,-3)]],t),t);
- cap(q('.hcap'),['A website, made this evening','Three layers','One website','On GitHub Pages'],[.3,a+.3,hit,e+.2],t,1-sm(e+L[2]*.25,e+L[2]*.33,t));
+ cap(q('.hcap'),['A website, made this evening','Three layers','One website','On GitHub Pages'],[a-1.3,a+.3,hit,e+.2],t,1-sm(e+L[2]*.25,e+L[2]*.33,t));
  el.querySelectorAll('.hchips .chip').forEach((c,i)=>{const at=e+L[2]*[.34,.46,.68][i],v=back(sm(at,at+.4,t));c.style.opacity=sm(at,at+.2,t);c.style.transform=`translateY(${(1-v)*40}px)`;});
 };
 window.LIVE.ccine=function(el,t,s){
  const st=s.steps,L=s.lens,on=sm(.05,.8,t),q=(x)=>el.querySelector(x),H=6000,Y=[-700,-1900,-3000,-4100,-5100],A=[0,75,150,235,310],rad=Math.PI/180,R=330;el.style.opacity=on;
  el.querySelectorAll('.bars i').forEach(b=>b.style.height=100*io(sm(.2,1.2,t))+'px');
- const at=[st[1]-.1,st[2]-.1,st[2]+L[2]*.5,st[3]-.1,st[3]+L[3]*.55],top=st[4]+.1,P=(a,y,d,p)=>({a,y,d,p});
+ const at=[st[1]-.1,st[2]-.7,st[2]+1.25,st[3]+.4,st[3]+L[3]*.76],top=st[4]+.4,P=(a,y,d,p)=>({a,y,d,p});
  // the camera climbs the mast in a spiral, looks into every panel, and at the top it flies back
  const K=[[0,P(-110,-900,3000,-10)],[at[0]+.3,P(0,Y[0],230,0)]];
- for(let i=1;i<5;i++){K.push([at[i]-.15,P(A[i-1]+5,Y[i-1]-24,200,1)]);K.push([at[i]+.75,P(A[i],Y[i],230,0)]);}
+ for(let i=1;i<5;i++){K.push([at[i]-.15,P(A[i-1]+5,Y[i-1]-24,200,1)]);K.push([at[i]+.55,P(A[i],Y[i],230,0)]);}
  K.push([top-.1,P(A[4]+5,Y[4]-24,200,1)]);K.push([top+1.4,P(400,-H-330,900,4)]);K.push([s.dur+.8,P(440,-H-300,1250,-2)]);
  const c=cam(K,t);el.querySelectorAll('.w3').forEach(w=>place(w,{x:0,y:c.y,z:0,d:c.d,yaw:-c.a,pitch:c.p},t));
  const up=cl(-c.y/H);q('.duskc').style.opacity=1-sm(.05,.7,up);q('.sky7').style.opacity=sm(.25,.9,up);q('.sky7').style.transform=`translate(${-((c.a+110)*5)%1500}px,${up*420}px)`;
