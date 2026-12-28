@@ -124,8 +124,9 @@ def tutorials(live, posts, plan, asset):
     js = lambda x: json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
     meta = (f'<meta name="description" content="{d}"><link rel="canonical" href="{u}"><meta property="og:site_name" content="Python for AI"><meta property="og:type" content="website"><meta property="og:title" content="Free video tutorials">'
             f'<meta property="og:description" content="{d}"><meta property="og:url" content="{u}"><meta property="og:image" content="{img}"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{js(ld)}</script>')
-    v = {"META": meta, "FONT": asset("inter.woff2", None), "LOGO": asset("logo.webp", LOGO), "V": js(V), "LIST": "".join(f'<li><a href="blog/{s}.html">{esc(p["title"])}</a></li>' for s, p, _ in live)}
-    return re.sub(r"%(META|FONT|LOGO|V|LIST)%", lambda m: v[m.group(1)], (ROOT / "blog/tutorials.html").read_text(encoding="utf-8"))
+    v = {"META": meta, "FONT": asset("inter.woff2", None), "LOGO": asset("logo.webp", LOGO), "V": js(V), "LIST": "".join(f'<li><a href="blog/{s}.html">{esc(p["title"])}</a></li>' for s, p, _ in live),
+         "DRUMCSS": (ROOT / "blog/drum.css").read_text(encoding="utf-8"), "DRUMJS": (ROOT / "blog/drum.js").read_text(encoding="utf-8")}
+    return re.sub(r"%(META|FONT|LOGO|V|LIST|DRUMCSS|DRUMJS)%", lambda m: v[m.group(1)], (ROOT / "blog/tutorials.html").read_text(encoding="utf-8"))
 
 
 def inject(page_html, name, block):
