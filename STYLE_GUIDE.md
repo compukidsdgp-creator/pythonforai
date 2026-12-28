@@ -106,6 +106,8 @@ Every new long video copies its structure, look, motion and sound. A change to t
 
 ## "Learn with ease" lessons (LOCKED, approved by the owner on 27 Dec 2026)
 
+Owner-approved change, 28 Dec 2026: when a program stops with an error, the player says "Python stops here."
+
 The approved sample is `learn/lessons/for-loops` built with `learn/template.html`. Every lesson keeps this design. Do not change it unless the owner asks.
 
 - **Order:** opening screen with a small live animation, then Explain, Watch, Programs, Run, Assignment.
