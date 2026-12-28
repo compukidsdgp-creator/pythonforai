@@ -41,15 +41,16 @@ class YouTube:
     def upload(self, file, t, publish_at):
         body = {"snippet": {"title": t["title"], "description": t["description"], "tags": t["tags"], "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": "hi"},
                 "status": {"privacyStatus": "private", "publishAt": publish_at, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
-        if t.get("hi"): body["localizations"] = {"hi": t["hi"]}
+        other = {k: t[k] for k in ("hi", "bn") if t.get(k)}
+        if other: body["localizations"] = other
         data = Path(file).read_bytes()
         _, h = http("POST", YTU + "videos?uploadType=resumable&part=" + ",".join(body), {**self.h, "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(len(data))}, json.dumps(body).encode(), want_headers=True)
         return http("PUT", h["Location"], {**self.h, "Content-Type": "video/mp4"}, data)["id"]
 
     def thumbnail(self, vid, jpg): http("POST", YTU + "thumbnails/set?videoId=" + vid, {**self.h, "Content-Type": "image/jpeg"}, Path(jpg).read_bytes())
 
-    def captions(self, vid, srt):
-        b = "----pfa7d1c"; meta = json.dumps({"snippet": {"videoId": vid, "language": "hi", "name": ""}})
+    def captions(self, vid, srt, lang="hi"):
+        b = "----pfa7d1c"; meta = json.dumps({"snippet": {"videoId": vid, "language": lang, "name": ""}})
         body = f"--{b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{meta}\r\n--{b}\r\nContent-Type: application/octet-stream\r\n\r\n{srt}\r\n--{b}--\r\n".encode()
         http("POST", YTU + "captions?uploadType=multipart&part=snippet", {**self.h, "Content-Type": "multipart/related; boundary=" + b}, body)
 

@@ -160,6 +160,10 @@ class Poster:
             import cut_reels; return cut_reels.captions(spec, x["n"])
         jobs = [("captions", lambda: self.yt().captions(vid, texts.srt(lines())))]
         if x["kind"] == "long": jobs.insert(0, ("thumbnail", lambda: self.yt().thumbnail(vid, jpg)))
+        if x["kind"] == "long":
+            try: more = texts.translated(x["id"], lines())
+            except (OSError, ValueError) as err: more = {}; self.say(f"{label(x)}: the translated subtitles could not be read ({err}).")
+            for lang, scenes in more.items(): jobs.append((f"captions ({lang})", lambda lang=lang, scenes=scenes: self.yt().captions(vid, texts.srt(scenes), lang)))
         for name, fn in jobs:
             try: fn()
             except (ApiError, OSError, TypeError, ValueError) as err: self.say(f"{label(x)}: the YouTube {name} could not be added ({err}).")

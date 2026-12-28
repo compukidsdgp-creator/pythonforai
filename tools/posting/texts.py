@@ -62,6 +62,11 @@ def cost_line(item, seo):
 def hashtags(seo, n): return " ".join("#" + re.sub(r"\W", "", t.title()) for t in seo["tags"][:n])
 
 
+NAMES = {"hi": "Hindi", "bn": "Bengali"}
+LOCAL = {"hi": {"Free code: ": "फ़्री कोड: ", "Written guide, with code you can run in the page: ": "लिखित गाइड: ", "More projects: ": "और प्रोजेक्ट: ", "The voice in this video is AI-generated.": "इस वीडियो की आवाज़ AI से बनी है।"},
+         "bn": {"Free code: ": "ফ্রি কোড: ", "Written guide, with code you can run in the page: ": "লিখিত গাইড: ", "More projects: ": "আরও প্রজেক্ট: ", "The voice in this video is AI-generated.": "এই ভিডিওর ভয়েস AI দিয়ে তৈরি।"}}
+
+
 def long_youtube(item, spec, scenes, total, root=ROOT):
     seo, (slug, post) = spec["seo"], guide(item["id"], root)
     if not slug: raise NotReady("its website guide has not been written yet")
@@ -77,9 +82,11 @@ def long_youtube(item, spec, scenes, total, root=ROOT):
         if size > 480: break
         tags.append(t)
     out = {"title": check(seo["title"], 100, "The title"), "description": check(d, 4900, "The description"), "tags": tags}
-    if "hi" in seo:                                   # shown to people who use YouTube in Hindi
-        h = d.replace("\n\n".join(seo["lead"]), "\n\n".join(seo["hi"]["lead"])).replace("Free code: ", "फ़्री कोड: ").replace("Written guide, with code you can run in the page: ", "लिखित गाइड: ").replace("More projects: ", "और प्रोजेक्ट: ").replace("The voice in this video is AI-generated.", "इस वीडियो की आवाज़ AI से बनी है।")
-        out["hi"] = {"title": check(seo["hi"]["title"], 100, "The Hindi title"), "description": check(h, 4900, "The Hindi description")}
+    for lang, words in LOCAL.items():                 # shown to people who use YouTube in that language
+        if lang not in seo: continue
+        h = d.replace("\n\n".join(seo["lead"]), "\n\n".join(seo[lang]["lead"]))
+        for a, b in words.items(): h = h.replace(a, b)
+        out[lang] = {"title": check(seo[lang]["title"], 100, f"The {NAMES[lang]} title"), "description": check(h, 4900, f"The {NAMES[lang]} description")}
     return out
 
 
@@ -113,8 +120,20 @@ def timing(spec, root=ROOT):
     return scenes, total
 
 
+def translated(vid, scenes, root=ROOT):
+    """Our own English and Bengali subtitles, for videos that have a script in studio/english or studio/bengali: {language: scenes}."""
+    out = {}
+    for lang, folder in (("en", "english"), ("bn", "bengali")):
+        f = root / "studio" / folder / f"{vid}.json"
+        if not f.exists(): continue
+        say = json.loads(f.read_text(encoding="utf-8"))
+        if all(len(say.get(s["id"], [])) == len([x for x in s["texts"] if x]) for s in scenes):       # a half-finished script is not used
+            out[lang] = [dict(s, texts=say.get(s["id"], [])) for s in scenes]
+    return out
+
+
 def srt(scenes):
-    """Hindi captions from the script. Long lines are split so that each caption is short enough to read."""
+    """Captions from the script. Long lines are split so that each caption is short enough to read."""
     def ts(t): ms = int(round(t * 1000)); return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
     out = []
     for s in scenes:

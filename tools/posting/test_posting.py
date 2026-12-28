@@ -104,6 +104,20 @@ def test_every_ready_text_is_allowed():
             assert "http" not in i["text"] and "#shorts" not in i["text"] and "#shorts" in y["title"] and "https://youtu.be/x" in y["description"]
 
 
+def test_other_languages_go_up_with_the_video(tmp_path, monkeypatch):
+    v = next(v for v in PLAN["longs"] if v["id"] == "pfa_phone_app"); s = json.loads((texts.ROOT / "studio/specs/pfa_phone_app.json").read_text(encoding="utf-8"))
+    s["seo"]["bn"] = {"title": "মোবাইল দিয়ে App বানান", "lead": ["প্রথম লাইন।"]}
+    sc, total = texts.timing(s); t = texts.long_youtube(v, s, sc, total)
+    assert t["bn"]["title"].startswith("মোবাইল") and t["bn"]["description"].startswith("প্রথম লাইন।") and "ফ্রি কোড: https" in t["bn"]["description"] and "फ़्री कोड: https" in t["hi"]["description"]
+    d = tmp_path / "studio/bengali"; d.mkdir(parents=True); full = {x["id"]: ["লাইন"] * len(x["say"]) for x in s["scenes"]}; f = d / "pfa_phone_app.json"
+    f.write_text(json.dumps(full), encoding="utf-8"); c = texts.translated("pfa_phone_app", sc, tmp_path); assert list(c) == ["bn"] and texts.srt(c["bn"]).count("-->") == sum(map(len, full.values()))
+    f.write_text(json.dumps({"hook": ["লাইন"]}), encoding="utf-8"); assert not texts.translated("pfa_phone_app", sc, tmp_path)      # half finished: not used
+    from apis import YouTube; import apis; sent = []; y = YouTube.__new__(YouTube); y.h = {}
+    def fake(m, u, h, data=None, want_headers=False): sent.append((u, data)); return ({}, {"Location": "https://x"}) if want_headers else {"id": "abc"}
+    monkeypatch.setattr(apis, "http", fake); f.write_text("x"); y.upload(f, t, "2027-02-05T12:30:00Z"); assert set(json.loads(sent[0][1])["localizations"]) == {"hi", "bn"}
+    y.captions("abc", "1", "bn"); assert b'"language": "bn"' in sent[-1][1]
+
+
 def test_banned_words_and_paid_tools():
     for bad in ("IPL match predictor", "Dream11 team", "satta tips", "guaranteed profit"):
         with pytest.raises(texts.NotReady): texts.check(bad, 99, "x")

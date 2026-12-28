@@ -161,3 +161,10 @@ The tutorials page and the Learn with ease page use one shared drum: `blog/drum.
 - Videos with English on the screen, and no rupee sign where it can be avoided.
 - Same checks as the English track: every line compared, stills beside the words, owner's approval, added by hand in YouTube Studio.
 - Early May 2027: compare watch time by audio language. 15% or more: grow. 5 to 15%: improve. Under 5%: stop new tracks. No fourth language before that.
+
+## Other languages without manual work (researched 28 Dec 2026)
+
+- YouTube has no API for adding an own audio track (checked: Data API reference and revision history). Robots that click in YouTube Studio are against YouTube's terms and need the owner's login: never use one.
+- Automatic and official: titles and descriptions (`seo.hi`, `seo.bn` in the spec) and our own subtitles (`studio/english`, `studio/bengali`; only used when the script is complete). `tools/posting` sends them with the video.
+- YouTube's own automatic dubbing makes Hindi to English and Hindi to Bengali. It cannot be edited. Whether it is used for the voice is the owner's decision.
+
