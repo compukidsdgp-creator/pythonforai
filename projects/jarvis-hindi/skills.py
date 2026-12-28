@@ -47,10 +47,8 @@ def open_site(text):
 
 
 def save_note(text):
-    note = text
-    for word in ("नोट करो", "नोट कर लो", "लिख लो", "याद रखो", " कि ", " की "):
-        note = note.replace(word, " ")
-    note = " ".join(note.split()).strip(" ,।")
+    note = re.sub(r"^.*?(नोट\s+क\S+|याद\s+रख\S*|लिख\s+लो)", "", text)          # keep only what comes after the order
+    note = re.sub(r"^\s*(कि|की)\s+", "", note).strip(" ,।")
     if not note:
         return "क्या लिखना है?"
     with NOTES.open("a", encoding="utf-8") as f:

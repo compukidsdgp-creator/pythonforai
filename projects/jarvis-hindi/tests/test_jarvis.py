@@ -48,6 +48,8 @@ def test_notes(tmp_path, monkeypatch):
     assert skills.read_notes("") == "अभी कोई नोट नहीं है।"
     assert skills.save_note("नोट करो कि कल फ़ीस जमा करनी है।") == "लिख लिया।"
     assert skills.read_notes("") == "आपके नोट: कल फ़ीस जमा करनी है।"
+    skills.save_note("नोट करो की मम्मी की दवाई लानी है")
+    assert "मम्मी की दवाई लानी है" in skills.read_notes("")
 
 
 def test_unknown_site_goes_to_the_brain(monkeypatch):
