@@ -122,3 +122,20 @@ The approved sample is `learn/lessons/for-loops` built with `learn/template.html
 - **Animations:** `learn/watch/`. `stage` with `look: type` (typing screen) or `box` (labelled boxes), and `ring` (loops). Look at `lessons/variables` for how to write the steps.
 - **Release:** the owner approves in the admin, Lessons. `learn/release.py` publishes only approved lessons whose date has come.
 - Every lesson must pass `PYODIDE_DIR=... python3 learn/test_all.py <lesson>` before it is shown. Nothing goes on the website without the owner's approval.
+
+## Quality gate for sprint builds (owner, 28 Dec 2026: "we must not compromise on quality")
+
+Quality comes before the number of videos or lessons. One build at a time. Never shorten or skip a check to reach the next slot. If a slot comes while a build is unfinished, finish that build first and let the queue move.
+
+**A video is marked finished only when all of these are true:**
+- The project was really run and its tests pass. Every number and screen in the video comes from that run.
+- Facts, prices, rules and free-plan limits were checked on the build day against the official source.
+- The independent checker found no open problem, and the SEO score is 90 or more.
+- Every voice line was checked against the script. Lines that sound wrong were recorded again.
+- Stills of every scene, the thumbnail and the reels were looked at: nothing cut off, no overlap, readable on a phone, "AI" in yellow.
+- It does not repeat the hook, the example or the scene order of the last three videos. Each one needs its own idea and its own camera moves.
+- Must-include notes, disclaimers and "Safe for ads" rules are met. No class advertising in the description.
+
+**A lesson is ready only when:** learn/test_all.py passes, every error text matches real Python, the Hindi reads naturally, the examples are its own, and the pictures were looked at.
+
+If something does not pass, leave it unfinished, say so plainly to the owner, and do not count it as done.
