@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: bengali-sample
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -44,10 +44,6 @@ jobs:
       - name: Save
         run: |
           rm -rf ref
-          for f in $(find out -name "*.wav" 2>/dev/null); do d=studio/voice/$(basename $(dirname $f)); mkdir -p $d; ffmpeg -loglevel error -y -i $f -c:a libopus -b:a 64k $d/$(basename ${f%.wav}).opus; done
-          git config user.name "github-actions[bot]"
-          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add studio/voice
-          git diff --cached --quiet && { echo "nothing new"; exit 0; }
-          git commit -q -m "voice: own-voice lines for ${{ inputs.spec }} [skip ci]"
-          for i in 1 2 3 4; do git pull -q --no-rebase origin main && git push -q && break; sleep 5; done
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add studio/bengali && git commit -qm "Bengali sample, own voice [skip ci]"
+          for i in 1 2 3 4; do git pull -q --no-rebase origin bengali-sample && git push -q origin HEAD:bengali-sample && break; sleep 5; done
