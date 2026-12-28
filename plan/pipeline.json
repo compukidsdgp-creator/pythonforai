@@ -52,11 +52,11 @@
    "group": "Data skills",
    "playlist": "Advanced Excel",
    "id": "pfa_power_query",
-   "date": "2027-08-03",
+   "date": "2028-02-15",
    "status": "Scheduled",
    "demand": "Low",
    "small": "Rarely",
-   "why": "Office skill, steady search"
+   "why": "Lower search. Moved to make room for stronger topics"
   },
   {
    "pl": 1,
@@ -340,11 +340,11 @@
    "group": "Automation",
    "playlist": "Python automation",
    "id": "pfa_sort_files",
-   "date": "2027-09-21",
+   "date": "2028-01-11",
    "status": "Scheduled",
    "demand": "Low",
    "small": "Rarely",
-   "why": "Everyday use",
+   "why": "Lower search. Moved to make room for stronger topics",
    "covers": [
     "Automate Tasks using Python"
    ]
@@ -445,11 +445,11 @@
    "group": "Automation",
    "playlist": "Excel automation",
    "id": "pfa_excel_merge",
-   "date": "2027-10-08",
+   "date": "2028-01-28",
    "status": "Scheduled",
    "demand": "Low",
    "small": "Rarely",
-   "why": "Office skill"
+   "why": "Lower search. Moved to make room for stronger topics"
   },
   {
    "pl": 6,
@@ -495,14 +495,17 @@
    "no": "7.1",
    "group": "Automation",
    "playlist": "GitHub automations",
-   "id": "",
-   "date": "",
-   "status": "In the pool",
+   "id": "pfa_github_actions",
+   "date": "2027-10-08",
+   "status": "Scheduled",
    "covers": [
     "What is GitHub Actions?",
     "Your first GitHub Action",
     "GitHub Actions Complete Guide"
-   ]
+   ],
+   "demand": "Good",
+   "small": "Sometimes",
+   "why": "Good demand, comes after the GitHub course"
   },
   {
    "pl": 7,
@@ -513,11 +516,11 @@
    "group": "Automation",
    "playlist": "GitHub automations",
    "id": "pfa_python_daily",
-   "date": "2027-10-01",
+   "date": "2028-03-03",
    "status": "Scheduled",
    "demand": "Low",
    "small": "Rarely",
-   "why": "Supports the automation videos",
+   "why": "Lower search. Moved to make room for stronger topics",
    "covers": [
     "Schedule AI Workflows"
    ]
@@ -627,11 +630,11 @@
    "group": "Automation",
    "playlist": "Streamlit apps",
    "id": "pfa_streamlit_deploy",
-   "date": "2027-09-17",
+   "date": "2028-02-04",
    "status": "Scheduled",
    "demand": "Low",
    "small": "Sometimes",
-   "why": "Helps earlier app videos"
+   "why": "Lower search. Moved to make room for stronger topics"
   },
   {
    "pl": 8,
@@ -729,12 +732,12 @@
    "group": "AI projects",
    "playlist": "Generative AI projects",
    "id": "pfa_chat_pdf",
-   "date": "2027-09-14",
+   "date": "2027-09-17",
    "status": "Scheduled",
-   "demand": "Low",
+   "demand": "Good",
    "small": "Rarely",
    "angle": "Ask your textbook anything",
-   "why": "Low demand under this name. Needs a fresh angle",
+   "why": "The build after \"What is RAG\". \"RAG project\" is a good search",
    "covers": [
     "Build Your First RAG Pipeline",
     "Document Q&A Application"
@@ -795,10 +798,11 @@
    "group": "AI projects",
    "playlist": "Generative AI projects",
    "id": "pfa_lecture_notes",
-   "date": "2027-10-22",
+   "date": "2028-01-21",
    "status": "Scheduled",
-   "demand": "Not measured",
-   "why": "Notes from your own material is a high-demand search"
+   "demand": "Low",
+   "why": "Lower search. Moved to make room for stronger topics",
+   "small": "Sometimes"
   },
   {
    "pl": 10,
@@ -905,11 +909,11 @@
    "group": "AI projects",
    "playlist": "Phone camera vision",
    "id": "pfa_person_alert",
-   "date": "2027-04-09",
+   "date": "2027-06-22",
    "status": "Approved",
    "demand": "Low",
    "small": "Sometimes",
-   "why": "Fills a build gap. Already finished",
+   "why": "Already finished. Moved so that GitHub starts in April",
    "covers": [
     "Person Detection + Alert System"
    ]
@@ -2855,11 +2859,11 @@
    "no": "22.2",
    "group": "Work and life",
    "playlist": "Digital marketing automation",
-   "date": "2027-09-24",
+   "date": "2028-02-25",
    "status": "Scheduled",
    "demand": "Low",
    "small": "Sometimes",
-   "why": "Website owners"
+   "why": "Lower search. Moved to make room for stronger topics"
   },
   {
    "pl": 22,
@@ -3073,11 +3077,11 @@
    "no": "23.7",
    "group": "Work and life",
    "playlist": "Business automation",
-   "date": "2027-08-17",
+   "date": "2028-01-18",
    "status": "Scheduled",
    "demand": "Low",
    "small": "Sometimes",
-   "why": "Small business"
+   "why": "Lower search. Moved to make room for stronger topics"
   },
   {
    "pl": 23,
@@ -3124,11 +3128,11 @@
    "no": "24.1",
    "group": "Work and life",
    "playlist": "Everyday life automation",
-   "date": "2027-09-10",
+   "date": "2028-02-11",
    "status": "Scheduled",
    "demand": "Low",
    "small": "Rarely",
-   "why": "Everyday use"
+   "why": "Lower search. Moved to make room for stronger topics"
   },
   {
    "pl": 24,
@@ -3139,11 +3143,11 @@
    "no": "24.2",
    "group": "Work and life",
    "playlist": "Everyday life automation",
-   "date": "2027-09-28",
+   "date": "2028-01-04",
    "status": "Scheduled",
    "demand": "Low",
    "small": "Rarely",
-   "why": "Everyday use"
+   "why": "Lower search. Moved to make room for stronger topics"
   },
   {
    "pl": 24,
@@ -3209,11 +3213,11 @@
    "no": "24.7",
    "group": "Work and life",
    "playlist": "Everyday life automation",
-   "date": "2027-08-27",
+   "date": "2028-01-25",
    "status": "Scheduled",
    "demand": "Low",
    "small": "Rarely",
-   "why": "Everyday use"
+   "why": "Lower search. Moved to make room for stronger topics"
   },
   {
    "pl": 24,
@@ -3236,12 +3240,12 @@
    "no": "24.9",
    "group": "Work and life",
    "playlist": "Everyday life automation",
-   "date": "2027-06-22",
+   "date": "2027-12-28",
    "status": "Scheduled",
    "demand": "Unclear",
    "small": null,
    "angle": "An AI agent that briefs me every morning",
-   "why": "AI agent angle for a daily job"
+   "why": "Lower search. Moved to make room for stronger topics"
   },
   {
    "pl": 24,
@@ -3383,7 +3387,7 @@
    "group": "Trending",
    "playlist": "Jarvis: your own voice assistant",
    "date": "2027-02-02",
-   "status": "Scheduled",
+   "status": "Approved",
    "demand": "Good",
    "small": "Often",
    "angle": "I built my own Jarvis in Hindi, free",
@@ -3417,11 +3421,11 @@
    "no": "26.3",
    "group": "Trending",
    "playlist": "Jarvis: your own voice assistant",
-   "date": "2027-08-31",
+   "date": "2028-01-07",
    "status": "Scheduled",
    "demand": "Low",
    "small": "Sometimes",
-   "why": "Third part of the Jarvis series",
+   "why": "Lower search. Moved to make room for stronger topics",
    "covers": [
     "Voice Assistant using Local LLM"
    ]
@@ -3546,11 +3550,11 @@
    "no": "27.4",
    "group": "Trending",
    "playlist": "Vibe coding and AI face-offs",
-   "date": "2027-06-29",
+   "date": "2028-01-14",
    "status": "Scheduled",
    "demand": "Low",
    "small": "Sometimes",
-   "why": "Follows the app-building videos"
+   "why": "Lower search. Moved to make room for stronger topics"
   },
   {
    "pl": 27,
@@ -3728,11 +3732,11 @@
    "no": "29.1",
    "group": "Trending",
    "playlist": "Python games and AI that plays them",
-   "date": "2027-06-25",
+   "date": "2027-12-31",
    "status": "Scheduled",
    "demand": "Unclear",
    "small": null,
-   "why": "Fun break. Best as reels"
+   "why": "Lower search. Moved to make room for stronger topics"
   },
   {
    "pl": 29,
@@ -3758,11 +3762,11 @@
    "no": "29.3",
    "group": "Trending",
    "playlist": "Python games and AI that plays them",
-   "date": "2027-10-12",
+   "date": "2028-02-01",
    "status": "Scheduled",
    "demand": "Low",
    "small": "Rarely",
-   "why": "Fun break. Best as reels"
+   "why": "Lower search. Moved to make room for stronger topics"
   },
   {
    "pl": 29,
@@ -3836,13 +3840,14 @@
    "group": "Trending",
    "playlist": "Jarvis: your own voice assistant",
    "id": "pfa_live_assistant",
-   "date": "2027-10-19",
+   "date": "2027-08-31",
    "status": "Scheduled",
-   "demand": "Not measured",
-   "why": "Next step after the Jarvis videos",
+   "demand": "High",
+   "why": "High demand, small channels often do well. Moved up",
    "covers": [
     "Create a Personal Assistant Agent"
-   ]
+   ],
+   "small": "Often"
   },
   {
    "pl": 27,
@@ -3855,8 +3860,9 @@
    "id": "pfa_ai_50",
    "date": "2027-10-26",
    "status": "Scheduled",
-   "demand": "Not measured",
-   "why": "Follow-up to the AI face-off, a high-demand search"
+   "demand": "High",
+   "why": "Follow-up to the AI face-off, a high-demand search",
+   "small": "Sometimes"
   },
   {
    "pl": 10,
@@ -3867,10 +3873,11 @@
    "group": "AI projects",
    "playlist": "Generative AI projects",
    "id": "pfa_answer_sheet",
-   "date": "2027-10-29",
+   "date": "2028-02-22",
    "status": "Scheduled",
-   "demand": "Not measured",
-   "why": "Useful for teachers in exam months"
+   "demand": "Low",
+   "why": "Lower search. Moved to make room for stronger topics",
+   "small": "Rarely"
   },
   {
    "pl": 23,
@@ -3881,10 +3888,11 @@
    "group": "Work and life",
    "playlist": "Business automation",
    "id": "pfa_financial_statement",
-   "date": "2027-11-05",
+   "date": "2028-02-08",
    "status": "Scheduled",
-   "demand": "Not measured",
-   "why": "Business and commerce viewers"
+   "demand": "Low",
+   "why": "Lower search. Moved to make room for stronger topics",
+   "small": "Sometimes"
   },
   {
    "pl": 10,
@@ -3895,10 +3903,11 @@
    "group": "AI projects",
    "playlist": "Generative AI projects",
    "id": "pfa_video_qa",
-   "date": "2027-11-09",
+   "date": "2028-02-18",
    "status": "Scheduled",
-   "demand": "Not measured",
-   "why": "AI demo that is easy to see"
+   "demand": "Low",
+   "why": "Lower search. Moved to make room for stronger topics",
+   "small": "Rarely"
   },
   {
    "pl": 21,
@@ -3927,10 +3936,11 @@
    "group": "AI projects",
    "playlist": "Generative AI projects",
    "id": "pfa_ai_tester",
-   "date": "2027-11-16",
+   "date": "2028-03-07",
    "status": "Scheduled",
-   "demand": "Not measured",
-   "why": "Low search under the word hallucination. Title says wrong answers"
+   "demand": "Low",
+   "why": "Lower search. Moved to make room for stronger topics",
+   "small": "Rarely"
   },
   {
    "pl": 9,
@@ -3983,13 +3993,14 @@
    "group": "AI projects",
    "playlist": "Machine learning projects",
    "id": "pfa_churn",
-   "date": "2027-11-30",
+   "date": "2028-02-29",
    "status": "Scheduled",
-   "demand": "Not measured",
-   "why": "Popular portfolio project",
+   "demand": "Low",
+   "why": "Lower search. Moved to make room for stronger topics",
    "covers": [
     "Customer Churn Prediction"
-   ]
+   ],
+   "small": "Rarely"
   },
   {
    "pl": 10,
@@ -4014,10 +4025,11 @@
    "group": "AI projects",
    "playlist": "Machine learning projects",
    "id": "pfa_flood_risk",
-   "date": "2027-12-07",
+   "date": "2028-03-10",
    "status": "Scheduled",
-   "demand": "Not measured",
-   "why": "Final-year project idea"
+   "demand": "Low",
+   "why": "Lower search. Moved to make room for stronger topics",
+   "small": "Rarely"
   },
   {
    "pl": 5,
@@ -4056,10 +4068,11 @@
    "group": "AI projects",
    "playlist": "Machine learning projects",
    "id": "pfa_traffic_forecast",
-   "date": "2027-12-17",
+   "date": "2028-03-14",
    "status": "Scheduled",
-   "demand": "Not measured",
-   "why": "Final-year project idea"
+   "demand": "Low",
+   "why": "Lower search. Moved to make room for stronger topics",
+   "small": "Rarely"
   },
   {
    "pl": 9,
@@ -4098,16 +4111,18 @@
    "group": "GitHub and DevOps",
    "playlist": "Git and GitHub from zero",
    "id": "pfa_github_start",
-   "date": "",
-   "status": "In the pool",
-   "demand_key": "gh_what",
+   "date": "2027-04-09",
+   "status": "Scheduled",
    "covers": [
     "What is GitHub?",
     "Git vs GitHub",
     "Create a GitHub account and profile",
     "Create your first repository",
     "Public vs private repositories"
-   ]
+   ],
+   "demand": "High",
+   "small": "Rarely",
+   "why": "\"What is GitHub\" is the biggest GitHub search"
   },
   {
    "pl": 30,
@@ -4120,12 +4135,13 @@
    "id": "pfa_git_push",
    "date": "",
    "status": "In the pool",
-   "demand_key": "gh_push",
    "covers": [
     "Install Git and first setup",
     "Clone, add, commit and push",
     "Understanding .gitignore"
-   ]
+   ],
+   "demand": "Low",
+   "small": "Rarely"
   },
   {
    "pl": 30,
@@ -4138,7 +4154,8 @@
    "id": "pfa_git_undo",
    "date": "",
    "status": "In the pool",
-   "demand_key": "gh_undo"
+   "demand": "Low",
+   "small": "Rarely"
   },
   {
    "pl": 30,
@@ -4151,12 +4168,13 @@
    "id": "pfa_git_branches",
    "date": "",
    "status": "In the pool",
-   "demand_key": "gh_branch",
    "covers": [
     "Git branching basics",
     "How pull requests work",
     "Create your first pull request"
-   ]
+   ],
+   "demand": "Low",
+   "small": "Rarely"
   },
   {
    "pl": 30,
@@ -4169,10 +4187,11 @@
    "id": "pfa_git_conflict",
    "date": "",
    "status": "In the pool",
-   "demand_key": "gh_conflict",
    "covers": [
     "Resolve merge conflicts"
-   ]
+   ],
+   "demand": "Low",
+   "small": "Rarely"
   },
   {
    "pl": 30,
@@ -4185,11 +4204,12 @@
    "id": "pfa_github_pages",
    "date": "",
    "status": "In the pool",
-   "demand_key": "gh_pages",
    "covers": [
     "Host a site from the gh-pages branch",
     "Host a site from the main branch"
-   ]
+   ],
+   "demand": "Low",
+   "small": "Rarely"
   },
   {
    "pl": 30,
@@ -4202,10 +4222,11 @@
    "id": "pfa_github_domain",
    "date": "",
    "status": "In the pool",
-   "demand_key": "gh_domain",
    "covers": [
     "Custom domain with GitHub Pages"
-   ]
+   ],
+   "demand": "Low",
+   "small": "Rarely"
   },
   {
    "pl": 30,
@@ -4218,12 +4239,13 @@
    "id": "pfa_pages_actions",
    "date": "",
    "status": "In the pool",
-   "demand_key": "gh_actions",
    "covers": [
     "Host a site with GitHub Actions",
     "Deploy React, Next.js or Python with Actions",
     "Deploy Website with GitHub Actions"
-   ]
+   ],
+   "demand": "Good",
+   "small": "Sometimes"
   },
   {
    "pl": 30,
@@ -4236,12 +4258,13 @@
    "id": "pfa_github_profile",
    "date": "",
    "status": "In the pool",
-   "demand_key": "gh_profile",
    "covers": [
     "README.md best practices",
     "GitHub profile README",
     "GitHub Profile Optimization for AI Roles"
-   ]
+   ],
+   "demand": "Low",
+   "small": "Sometimes"
   },
   {
    "pl": 30,
@@ -4254,12 +4277,13 @@
    "id": "pfa_github_team",
    "date": "",
    "status": "In the pool",
-   "demand_key": "gh_pr",
    "covers": [
     "Collaborate with many people",
     "Branch protection rules",
     "Issues for project management"
-   ]
+   ],
+   "demand": "Low",
+   "small": "Rarely"
   },
   {
    "pl": 30,
@@ -4272,10 +4296,11 @@
    "id": "pfa_github_release",
    "date": "",
    "status": "In the pool",
-   "demand_key": "gh_actions",
    "covers": [
     "GitHub Releases"
-   ]
+   ],
+   "demand": "Good",
+   "small": "Sometimes"
   },
   {
    "pl": 30,
@@ -4288,11 +4313,12 @@
    "id": "pfa_codespaces",
    "date": "",
    "status": "In the pool",
-   "demand_key": "gh_codespaces",
    "covers": [
     "GitHub Codespaces",
     "GitHub Codespaces"
-   ]
+   ],
+   "demand": "Low",
+   "small": "Rarely"
   },
   {
    "pl": 30,
@@ -4305,10 +4331,11 @@
    "id": "pfa_github_cli",
    "date": "",
    "status": "In the pool",
-   "demand_key": "gh_ssh",
    "covers": [
     "GitHub CLI (gh)"
-   ]
+   ],
+   "demand": "Low",
+   "small": "Sometimes"
   },
   {
    "pl": 30,
@@ -4321,11 +4348,12 @@
    "id": "pfa_github_mistakes",
    "date": "",
    "status": "In the pool",
-   "demand_key": "gh_mistakes",
    "covers": [
     "10 common GitHub mistakes",
     "Best Practices for Student Projects"
-   ]
+   ],
+   "demand": "Low",
+   "small": "Sometimes"
   },
   {
    "pl": 30,
@@ -4336,13 +4364,15 @@
    "group": "GitHub and DevOps",
    "playlist": "Git and GitHub from zero",
    "id": "pfa_open_source",
-   "date": "",
-   "status": "In the pool",
-   "demand_key": "gh_opensource",
+   "date": "2027-10-01",
+   "status": "Scheduled",
    "covers": [
     "First open source contribution",
     "Open Source Contribution Strategy"
-   ]
+   ],
+   "demand": "Low",
+   "small": "Sometimes",
+   "why": "October is open source month. Low search, but useful for students"
   },
   {
    "pl": 30,
@@ -4353,9 +4383,11 @@
    "group": "GitHub and DevOps",
    "playlist": "Git and GitHub from zero",
    "id": "pfa_student_pack",
-   "date": "",
-   "status": "In the pool",
-   "demand_key": "gh_student"
+   "date": "2027-06-25",
+   "status": "Scheduled",
+   "demand": "Good",
+   "small": "Often",
+   "why": "New college session. Small channels often do well"
   },
   {
    "pl": 30,
@@ -4366,9 +4398,11 @@
    "group": "GitHub and DevOps",
    "playlist": "Git and GitHub from zero",
    "id": "pfa_github_copilot",
-   "date": "",
-   "status": "In the pool",
-   "demand_key": "gh_copilot"
+   "date": "2027-08-27",
+   "status": "Scheduled",
+   "demand": "High",
+   "small": "Often",
+   "why": "High demand for AI coding agents"
   },
   {
    "pl": 30,
@@ -4379,13 +4413,15 @@
    "group": "GitHub and DevOps",
    "playlist": "Git and GitHub from zero",
    "id": "pfa_github_full",
-   "date": "",
-   "status": "In the pool",
-   "demand_key": "gh_full",
+   "date": "2027-09-21",
+   "status": "Scheduled",
    "covers": [
     "Complete GitHub for Beginners",
     "Advanced GitHub Features"
-   ]
+   ],
+   "demand": "High",
+   "small": "Rarely",
+   "why": "\"Git and GitHub full course\" is a strong search"
   },
   {
    "pl": 13,
@@ -4398,14 +4434,15 @@
    "id": "pfa_first_agent",
    "date": "",
    "status": "In the pool",
-   "demand_key": "ag_what",
    "covers": [
     "What are AI Agents? Complete Beginner Explanation",
     "Difference Between Chatbots and AI Agents",
     "Build Your First Simple AI Agent with Python",
     "Understanding Tools, Memory & Planning in Agents",
     "Create an AI Agent that can use Tools (Function Calling)"
-   ]
+   ],
+   "demand": "High",
+   "small": null
   },
   {
    "pl": 13,
@@ -4416,12 +4453,14 @@
    "group": "AI projects",
    "playlist": "AI agents and automation",
    "id": "pfa_langgraph",
-   "date": "",
-   "status": "In the pool",
-   "demand_key": "ag_langgraph",
+   "date": "2027-08-03",
+   "status": "Scheduled",
    "covers": [
     "Using LangChain for AI Agents"
-   ]
+   ],
+   "demand": "High",
+   "small": "Often",
+   "why": "High demand for agent courses, small channels do well"
   },
   {
    "pl": 13,
@@ -4434,10 +4473,11 @@
    "id": "pfa_crewai",
    "date": "",
    "status": "In the pool",
-   "demand_key": "ag_crewai",
    "covers": [
     "Using CrewAI to build Multi-Agent Teams"
-   ]
+   ],
+   "demand": "Low",
+   "small": "Rarely"
   },
   {
    "pl": 13,
@@ -4450,10 +4490,11 @@
    "id": "pfa_agent_frameworks",
    "date": "",
    "status": "In the pool",
-   "demand_key": "ag_autogen",
    "covers": [
     "Using AutoGen for Multi-Agent Conversations"
-   ]
+   ],
+   "demand": "Low",
+   "small": "Rarely"
   },
   {
    "pl": 13,
@@ -4466,10 +4507,11 @@
    "id": "pfa_agent_memory",
    "date": "",
    "status": "In the pool",
-   "demand_key": "ag_memory",
    "covers": [
     "Adding Memory to AI Agents"
-   ]
+   ],
+   "demand": "Low",
+   "small": "Rarely"
   },
   {
    "pl": 13,
@@ -4482,12 +4524,13 @@
    "id": "pfa_agent_reliable",
    "date": "",
    "status": "In the pool",
-   "demand_key": "ag_first",
    "covers": [
     "How to make AI Agents more reliable",
     "AI Agent with Human-in-the-loop",
     "Common Mistakes while building AI Agents"
-   ]
+   ],
+   "demand": "High",
+   "small": "Rarely"
   },
   {
    "pl": 13,
@@ -4500,10 +4543,11 @@
    "id": "pfa_form_agent",
    "date": "",
    "status": "In the pool",
-   "demand_key": "ag_browser",
    "covers": [
     "Build an AI Agent that can book tickets / fill forms"
-   ]
+   ],
+   "demand": "Good",
+   "small": "Sometimes"
   },
   {
    "pl": 13,
@@ -4516,10 +4560,11 @@
    "id": "pfa_agent_deploy",
    "date": "",
    "status": "In the pool",
-   "demand_key": "ag_first",
    "covers": [
     "Deploying AI Agents"
-   ]
+   ],
+   "demand": "High",
+   "small": "Rarely"
   },
   {
    "pl": 21,
@@ -4532,12 +4577,13 @@
    "id": "pfa_ollama_lmstudio",
    "date": "",
    "status": "In the pool",
-   "demand_key": "lo_ollama",
    "covers": [
     "Best Local LLM Tools in 2026 (Ollama, LM Studio, etc.)",
     "How to Download and Run Any Open Source Model",
     "LM Studio Complete Tutorial"
-   ]
+   ],
+   "demand": "Good",
+   "small": "Sometimes"
   },
   {
    "pl": 21,
@@ -4550,10 +4596,11 @@
    "id": "pfa_local_models",
    "date": "",
    "status": "In the pool",
-   "demand_key": "lo_ollama",
    "covers": [
     "Running Llama 3, Mistral, Gemma, Phi locally"
-   ]
+   ],
+   "demand": "Good",
+   "small": "Sometimes"
   },
   {
    "pl": 21,
@@ -4566,12 +4613,13 @@
    "id": "pfa_local_chat_ui",
    "date": "",
    "status": "In the pool",
-   "demand_key": "lo_openwebui",
    "covers": [
     "Using Local LLMs with Python",
     "Create a ChatGPT-like Interface for Local Models",
     "Building Complete Offline AI Apps"
-   ]
+   ],
+   "demand": "Low",
+   "small": "Sometimes"
   },
   {
    "pl": 21,
@@ -4582,13 +4630,15 @@
    "group": "AI projects",
    "playlist": "Offline AI (free, private)",
    "id": "pfa_low_end_ai",
-   "date": "",
-   "status": "In the pool",
-   "demand_key": "lo_lowend",
+   "date": "2027-06-29",
+   "status": "Scheduled",
    "covers": [
     "Running Local LLMs on Low-end Laptops",
     "Best Hardware for Running Local LLMs"
-   ]
+   ],
+   "demand": "High",
+   "small": "Often",
+   "why": "High demand, and small channels do well"
   },
   {
    "pl": 21,
@@ -4601,10 +4651,11 @@
    "id": "pfa_quantization",
    "date": "",
    "status": "In the pool",
-   "demand_key": "lo_quant",
    "covers": [
     "Quantization Explained (GGUF, GPTQ, AWQ)"
-   ]
+   ],
+   "demand": "Good",
+   "small": "Sometimes"
   },
   {
    "pl": 21,
@@ -4615,12 +4666,14 @@
    "group": "AI projects",
    "playlist": "Offline AI (free, private)",
    "id": "pfa_local_coding",
-   "date": "",
-   "status": "In the pool",
-   "demand_key": "lo_code",
+   "date": "2027-09-28",
+   "status": "Scheduled",
    "covers": [
     "Using Local LLMs for Coding"
-   ]
+   ],
+   "demand": "High",
+   "small": "Often",
+   "why": "High demand, small channels do well"
   },
   {
    "pl": 21,
@@ -4633,10 +4686,11 @@
    "id": "pfa_local_vision",
    "date": "",
    "status": "In the pool",
-   "demand_key": "lo_ollama",
    "covers": [
     "Running Multimodal Models Locally (Image + Text)"
-   ]
+   ],
+   "demand": "Good",
+   "small": "Sometimes"
   },
   {
    "pl": 21,
@@ -4649,10 +4703,11 @@
    "id": "pfa_local_agent",
    "date": "",
    "status": "In the pool",
-   "demand_key": "lo_ollama",
    "covers": [
     "Local AI Agents (Offline Agents)"
-   ]
+   ],
+   "demand": "Good",
+   "small": "Sometimes"
   },
   {
    "pl": 21,
@@ -4665,10 +4720,11 @@
    "id": "pfa_finetune_small",
    "date": "",
    "status": "In the pool",
-   "demand_key": "lo_finetune",
    "covers": [
     "Fine-tuning Small Models Locally"
-   ]
+   ],
+   "demand": "High",
+   "small": "Rarely"
   },
   {
    "pl": 31,
@@ -4679,13 +4735,15 @@
    "group": "AI projects",
    "playlist": "RAG: AI that answers from your own files",
    "id": "pfa_what_is_rag",
-   "date": "",
-   "status": "In the pool",
-   "demand_key": "rag_what",
+   "date": "2027-09-14",
+   "status": "Scheduled",
    "covers": [
     "What is RAG? Why ChatGPT Hallucinates",
     "RAG Architecture Explained Simply"
-   ]
+   ],
+   "demand": "High",
+   "small": null,
+   "why": "\"What is RAG\" is a very strong search"
   },
   {
    "pl": 31,
@@ -4698,10 +4756,11 @@
    "id": "pfa_embeddings",
    "date": "",
    "status": "In the pool",
-   "demand_key": "rag_vector",
    "covers": [
     "Embeddings Explained + Best Embedding Models"
-   ]
+   ],
+   "demand": "Good",
+   "small": "Sometimes"
   },
   {
    "pl": 31,
@@ -4714,10 +4773,11 @@
    "id": "pfa_vector_db",
    "date": "",
    "status": "In the pool",
-   "demand_key": "rag_vector",
    "covers": [
     "Vector Databases (Chroma, FAISS, Pinecone, Qdrant)"
-   ]
+   ],
+   "demand": "Good",
+   "small": "Sometimes"
   },
   {
    "pl": 31,
@@ -4730,11 +4790,12 @@
    "id": "pfa_rag_chunking",
    "date": "",
    "status": "In the pool",
-   "demand_key": "rag_project",
    "covers": [
     "Text Splitting Strategies (Chunking)",
     "Advanced Chunking Techniques"
-   ]
+   ],
+   "demand": "Good",
+   "small": "Rarely"
   },
   {
    "pl": 31,
@@ -4747,11 +4808,12 @@
    "id": "pfa_rag_frameworks",
    "date": "",
    "status": "In the pool",
-   "demand_key": "rag_langchain",
    "covers": [
     "Build RAG with LangChain",
     "Build RAG with LlamaIndex"
-   ]
+   ],
+   "demand": "Good",
+   "small": "Sometimes"
   },
   {
    "pl": 31,
@@ -4764,11 +4826,12 @@
    "id": "pfa_hybrid_rag",
    "date": "",
    "status": "In the pool",
-   "demand_key": "rag_agentic",
    "covers": [
     "Hybrid Search (Keyword + Semantic)",
     "Re-ranking in RAG"
-   ]
+   ],
+   "demand": "High",
+   "small": "Sometimes"
   },
   {
    "pl": 31,
@@ -4781,10 +4844,11 @@
    "id": "pfa_multimodal_rag",
    "date": "",
    "status": "In the pool",
-   "demand_key": "rag_project",
    "covers": [
     "Multi-Modal RAG (Images + Text)"
-   ]
+   ],
+   "demand": "Good",
+   "small": "Rarely"
   },
   {
    "pl": 31,
@@ -4797,10 +4861,11 @@
    "id": "pfa_rag_memory",
    "date": "",
    "status": "In the pool",
-   "demand_key": "rag_project",
    "covers": [
     "Conversational RAG (Chat with Memory)"
-   ]
+   ],
+   "demand": "Good",
+   "small": "Rarely"
   },
   {
    "pl": 31,
@@ -4813,12 +4878,13 @@
    "id": "pfa_rag_mistakes",
    "date": "",
    "status": "In the pool",
-   "demand_key": "rag_eval",
    "covers": [
     "Evaluating RAG Performance",
     "Common RAG Mistakes and How to Fix Them",
     "Prompt Engineering for RAG"
-   ]
+   ],
+   "demand": "Good",
+   "small": "Sometimes"
   },
   {
    "pl": 31,
@@ -4831,10 +4897,11 @@
    "id": "pfa_knowledge_base",
    "date": "",
    "status": "In the pool",
-   "demand_key": "rag_project",
    "covers": [
     "Building a Personal Knowledge Base with RAG"
-   ]
+   ],
+   "demand": "Good",
+   "small": "Rarely"
   },
   {
    "pl": 31,
@@ -4847,11 +4914,12 @@
    "id": "pfa_company_rag",
    "date": "",
    "status": "In the pool",
-   "demand_key": "rag_agentic",
    "covers": [
     "RAG for Company Documents",
     "Production-Level RAG System"
-   ]
+   ],
+   "demand": "High",
+   "small": "Sometimes"
   },
   {
    "pl": 31,
@@ -4862,9 +4930,11 @@
    "group": "AI projects",
    "playlist": "RAG: AI that answers from your own files",
    "id": "pfa_agentic_rag",
-   "date": "",
-   "status": "In the pool",
-   "demand_key": "rag_agentic"
+   "date": "2027-11-05",
+   "status": "Scheduled",
+   "demand": "High",
+   "small": "Sometimes",
+   "why": "High demand, follows the RAG videos"
   },
   {
    "pl": 12,
@@ -4877,13 +4947,14 @@
    "id": "pfa_opencv_start",
    "date": "",
    "status": "In the pool",
-   "demand_key": "cv_opencv",
    "covers": [
     "Introduction to Computer Vision with Python",
     "OpenCV Basics Every Beginner Must Know",
     "Image Processing Techniques",
     "Face Detection with OpenCV and MediaPipe"
-   ]
+   ],
+   "demand": "Low",
+   "small": "Rarely"
   },
   {
    "pl": 12,
@@ -4896,11 +4967,12 @@
    "id": "pfa_yolo_start",
    "date": "",
    "status": "In the pool",
-   "demand_key": "cv_yolo",
    "covers": [
     "Object Detection with YOLO",
     "Real-time Object Detection"
-   ]
+   ],
+   "demand": "Low",
+   "small": "Sometimes"
   },
   {
    "pl": 12,
@@ -4913,10 +4985,11 @@
    "id": "pfa_doc_scanner",
    "date": "",
    "status": "In the pool",
-   "demand_key": "cv_scanner",
    "covers": [
     "Document Scanner using Computer Vision"
-   ]
+   ],
+   "demand": "Low",
+   "small": "Rarely"
   },
   {
    "pl": 17,
@@ -4929,10 +5002,11 @@
    "id": "pfa_face_filters",
    "date": "",
    "status": "In the pool",
-   "demand_key": "cv_gesture",
    "covers": [
     "Real-time Face Filters"
-   ]
+   ],
+   "demand": "Low",
+   "small": "Sometimes"
   },
   {
    "pl": 12,
@@ -4945,10 +5019,11 @@
    "id": "pfa_cv_deploy",
    "date": "",
    "status": "In the pool",
-   "demand_key": "cv_yolo",
    "covers": [
     "End-to-End Computer Vision Project Deployment"
-   ]
+   ],
+   "demand": "Low",
+   "small": "Sometimes"
   },
   {
    "pl": 32,
@@ -4959,13 +5034,15 @@
    "group": "Automation",
    "playlist": "n8n and no-code AI workflows",
    "id": "pfa_n8n_start",
-   "date": "",
-   "status": "In the pool",
-   "demand_key": "n8_n8n",
+   "date": "2027-10-19",
+   "status": "Scheduled",
    "covers": [
     "What is AI Automation? Real Life Examples",
     "Introduction to n8n (No-code Automation)"
-   ]
+   ],
+   "demand": "High",
+   "small": "Sometimes",
+   "why": "High demand"
   },
   {
    "pl": 32,
@@ -4976,13 +5053,15 @@
    "group": "Automation",
    "playlist": "n8n and no-code AI workflows",
    "id": "pfa_n8n_agent",
-   "date": "",
-   "status": "In the pool",
-   "demand_key": "ag_n8n",
+   "date": "2027-11-30",
+   "status": "Scheduled",
    "covers": [
     "Build Your Own AI Automation Agent",
     "Multi-step Intelligent Workflows"
-   ]
+   ],
+   "demand": "High",
+   "small": "Sometimes",
+   "why": "High demand, second n8n video"
   },
   {
    "pl": 32,
@@ -4995,11 +5074,12 @@
    "id": "pfa_n8n_make_zapier",
    "date": "",
    "status": "In the pool",
-   "demand_key": "n8_make",
    "covers": [
     "Make.com + AI Integration",
     "Zapier + OpenAI"
-   ]
+   ],
+   "demand": "Good",
+   "small": "Sometimes"
   },
   {
    "pl": 32,
@@ -5012,10 +5092,11 @@
    "id": "pfa_ai_sheets",
    "date": "",
    "status": "In the pool",
-   "demand_key": "n8_sheets",
    "covers": [
     "Connect ChatGPT with Google Sheets"
-   ]
+   ],
+   "demand": "Low",
+   "small": "Rarely"
   },
   {
    "pl": 32,
@@ -5026,12 +5107,14 @@
    "group": "Automation",
    "playlist": "n8n and no-code AI workflows",
    "id": "pfa_whatsapp_bot",
-   "date": "",
-   "status": "In the pool",
-   "demand_key": "n8_whatsapp",
+   "date": "2027-10-29",
+   "status": "Scheduled",
    "covers": [
     "WhatsApp Automation with AI"
-   ]
+   ],
+   "demand": "High",
+   "small": "Sometimes",
+   "why": "High demand, business viewers"
   },
   {
    "pl": 32,
@@ -5042,12 +5125,14 @@
    "group": "Automation",
    "playlist": "n8n and no-code AI workflows",
    "id": "pfa_social_autopost",
-   "date": "",
-   "status": "In the pool",
-   "demand_key": "n8_insta",
+   "date": "2027-09-24",
+   "status": "Scheduled",
    "covers": [
     "Automate Instagram / LinkedIn Posts"
-   ]
+   ],
+   "demand": "High",
+   "small": "Often",
+   "why": "High demand, small channels do well"
   },
   {
    "pl": 32,
@@ -5060,10 +5145,11 @@
    "id": "pfa_web_digest",
    "date": "",
    "status": "In the pool",
-   "demand_key": "n8_n8n",
    "covers": [
     "Web Scraping + AI Summarization"
-   ]
+   ],
+   "demand": "High",
+   "small": "Sometimes"
   },
   {
    "pl": 32,
@@ -5076,10 +5162,11 @@
    "id": "pfa_ai_files",
    "date": "",
    "status": "In the pool",
-   "demand_key": "ag_first",
    "covers": [
     "AI-powered File Organization"
-   ]
+   ],
+   "demand": "High",
+   "small": "Rarely"
   },
   {
    "pl": 32,
@@ -5092,10 +5179,11 @@
    "id": "pfa_invoice_ai",
    "date": "",
    "status": "In the pool",
-   "demand_key": "n8_sheets",
    "covers": [
     "Automate Invoice Processing"
-   ]
+   ],
+   "demand": "Low",
+   "small": "Rarely"
   },
   {
    "pl": 32,
@@ -5108,10 +5196,11 @@
    "id": "pfa_automation_errors",
    "date": "",
    "status": "In the pool",
-   "demand_key": "n8_n8n",
    "covers": [
     "Error Handling in Automations"
-   ]
+   ],
+   "demand": "High",
+   "small": "Sometimes"
   },
   {
    "pl": 32,
@@ -5124,10 +5213,11 @@
    "id": "pfa_student_automation",
    "date": "",
    "status": "In the pool",
-   "demand_key": "n8_n8n",
    "covers": [
     "AI Automation for Students"
-   ]
+   ],
+   "demand": "High",
+   "small": "Sometimes"
   },
   {
    "pl": 33,
@@ -5138,13 +5228,15 @@
    "group": "AI projects",
    "playlist": "Full-stack AI apps",
    "id": "pfa_fullstack_start",
-   "date": "",
-   "status": "In the pool",
-   "demand_key": "fs_fastapi",
+   "date": "2027-08-17",
+   "status": "Scheduled",
    "covers": [
     "Architecture of Full Stack AI Applications",
     "Frontend + Backend + AI Integration"
-   ]
+   ],
+   "demand": "High",
+   "small": "Often",
+   "why": "FastAPI is a strong search in Hindi"
   },
   {
    "pl": 33,
@@ -5155,15 +5247,17 @@
    "group": "AI projects",
    "playlist": "Full-stack AI apps",
    "id": "pfa_supabase_app",
-   "date": "",
-   "status": "In the pool",
-   "demand_key": "fs_supabase",
+   "date": "2027-10-22",
+   "status": "Scheduled",
    "covers": [
     "Authentication in AI Apps",
     "Storing Chat History",
     "Using Supabase with AI",
     "Using Firebase with AI"
-   ]
+   ],
+   "demand": "High",
+   "small": "Sometimes",
+   "why": "High demand"
   },
   {
    "pl": 33,
@@ -5176,10 +5270,11 @@
    "id": "pfa_image_app",
    "date": "",
    "status": "In the pool",
-   "demand_key": "fs_image",
    "covers": [
     "AI Image Generator Web App"
-   ]
+   ],
+   "demand": "Unclear",
+   "small": null
   },
   {
    "pl": 33,
@@ -5192,10 +5287,11 @@
    "id": "pfa_ai_notes_app",
    "date": "",
    "status": "In the pool",
-   "demand_key": "fs_saas",
    "covers": [
     "AI-powered Notes App"
-   ]
+   ],
+   "demand": "Good",
+   "small": "Sometimes"
   },
   {
    "pl": 33,
@@ -5208,10 +5304,11 @@
    "id": "pfa_travel_planner",
    "date": "",
    "status": "In the pool",
-   "demand_key": "fs_saas",
    "covers": [
     "AI Travel Planner"
-   ]
+   ],
+   "demand": "Good",
+   "small": "Sometimes"
   },
   {
    "pl": 33,
@@ -5224,11 +5321,12 @@
    "id": "pfa_ai_writer_app",
    "date": "",
    "status": "In the pool",
-   "demand_key": "fs_saas",
    "covers": [
     "AI Content Generator Platform",
     "AI Powered Blog Generator"
-   ]
+   ],
+   "demand": "Good",
+   "small": "Sometimes"
   },
   {
    "pl": 33,
@@ -5241,10 +5339,11 @@
    "id": "pfa_razorpay_test",
    "date": "",
    "status": "In the pool",
-   "demand_key": "fs_saas",
    "covers": [
     "Payment Integration in AI Apps"
-   ]
+   ],
+   "demand": "Good",
+   "small": "Sometimes"
   },
   {
    "pl": 33,
@@ -5257,11 +5356,12 @@
    "id": "pfa_ai_app_production",
    "date": "",
    "status": "In the pool",
-   "demand_key": "fs_fastapi",
    "covers": [
     "Rate Limiting & Cost Control",
     "Making AI Apps Production Ready"
-   ]
+   ],
+   "demand": "High",
+   "small": "Often"
   },
   {
    "pl": 34,
@@ -5272,12 +5372,14 @@
    "group": "GitHub and DevOps",
    "playlist": "Docker, deploy and DevOps",
    "id": "pfa_docker_start",
-   "date": "",
-   "status": "In the pool",
-   "demand_key": "dv_docker",
+   "date": "2027-10-12",
+   "status": "Scheduled",
    "covers": [
     "Docker for Beginners"
-   ]
+   ],
+   "demand": "High",
+   "small": "Sometimes",
+   "why": "High demand, next step after GitHub"
   },
   {
    "pl": 34,
@@ -5290,11 +5392,12 @@
    "id": "pfa_docker_ai",
    "date": "",
    "status": "In the pool",
-   "demand_key": "dv_docker",
    "covers": [
     "Dockerize Python AI Applications",
     "GitHub Packages"
-   ]
+   ],
+   "demand": "High",
+   "small": "Sometimes"
   },
   {
    "pl": 34,
@@ -5307,10 +5410,11 @@
    "id": "pfa_cicd",
    "date": "",
    "status": "In the pool",
-   "demand_key": "dv_cicd",
    "covers": [
     "CI/CD Pipeline from Scratch"
-   ]
+   ],
+   "demand": "Good",
+   "small": "Sometimes"
   },
   {
    "pl": 34,
@@ -5323,11 +5427,12 @@
    "id": "pfa_deploy_compare",
    "date": "",
    "status": "In the pool",
-   "demand_key": "dv_deploy",
    "covers": [
     "Deploying Full Stack AI Apps",
     "Deploy on Vercel + Railway + Render"
-   ]
+   ],
+   "demand": "Low",
+   "small": "Sometimes"
   },
   {
    "pl": 34,
@@ -5340,11 +5445,12 @@
    "id": "pfa_cicd_env",
    "date": "",
    "status": "In the pool",
-   "demand_key": "dv_cicd",
    "covers": [
     "Blue-Green Deployment Concept",
     "Multi-environment Deployment"
-   ]
+   ],
+   "demand": "Good",
+   "small": "Sometimes"
   },
   {
    "pl": 34,
@@ -5357,10 +5463,11 @@
    "id": "pfa_self_runner",
    "date": "",
    "status": "In the pool",
-   "demand_key": "gh_actions",
    "covers": [
     "Self-hosted Runners"
-   ]
+   ],
+   "demand": "Good",
+   "small": "Sometimes"
   },
   {
    "pl": 34,
@@ -5373,10 +5480,11 @@
    "id": "pfa_app_logs",
    "date": "",
    "status": "In the pool",
-   "demand_key": "dv_deploy",
    "covers": [
     "Monitoring and Logging"
-   ]
+   ],
+   "demand": "Low",
+   "small": "Sometimes"
   },
   {
    "pl": 34,
@@ -5389,10 +5497,11 @@
    "id": "pfa_iac",
    "date": "",
    "status": "In the pool",
-   "demand_key": "dv_roadmap",
    "covers": [
     "Infrastructure as Code Basics"
-   ]
+   ],
+   "demand": "High",
+   "small": "Sometimes"
   },
   {
    "pl": 34,
@@ -5405,11 +5514,12 @@
    "id": "pfa_devops_roadmap",
    "date": "",
    "status": "In the pool",
-   "demand_key": "dv_roadmap",
    "covers": [
     "DevOps Roadmap for Students",
     "Building a Strong DevOps Portfolio"
-   ]
+   ],
+   "demand": "High",
+   "small": "Sometimes"
   },
   {
    "pl": 35,
@@ -5420,15 +5530,17 @@
    "group": "AI projects",
    "playlist": "Prompt and context engineering",
    "id": "pfa_prompt_start",
-   "date": "",
-   "status": "In the pool",
-   "demand_key": "pr_full",
+   "date": "2027-09-10",
+   "status": "Scheduled",
    "covers": [
     "Prompt Engineering Fundamentals",
     "Zero-shot, Few-shot and Chain-of-Thought",
     "Role Prompting Techniques",
     "Becoming a Prompt Engineer"
-   ]
+   ],
+   "demand": "High",
+   "small": "Often",
+   "why": "High demand, small channels do well"
   },
   {
    "pl": 35,
@@ -5441,10 +5553,11 @@
    "id": "pfa_system_prompt",
    "date": "",
    "status": "In the pool",
-   "demand_key": "pr_full",
    "covers": [
     "System Prompts Mastery"
-   ]
+   ],
+   "demand": "High",
+   "small": "Often"
   },
   {
    "pl": 35,
@@ -5455,12 +5568,14 @@
    "group": "AI projects",
    "playlist": "Prompt and context engineering",
    "id": "pfa_prompt_coding",
-   "date": "",
-   "status": "In the pool",
-   "demand_key": "pr_coding",
+   "date": "2027-11-16",
+   "status": "Scheduled",
    "covers": [
     "Prompting for Coding"
-   ]
+   ],
+   "demand": "High",
+   "small": null,
+   "why": "High demand"
   },
   {
    "pl": 35,
@@ -5473,12 +5588,13 @@
    "id": "pfa_prompt_reasoning",
    "date": "",
    "status": "In the pool",
-   "demand_key": "pr_full",
    "covers": [
     "Prompting for Reasoning",
     "Tree of Thoughts & Graph of Thoughts",
     "Self-Consistency Technique"
-   ]
+   ],
+   "demand": "High",
+   "small": "Often"
   },
   {
    "pl": 35,
@@ -5491,10 +5607,11 @@
    "id": "pfa_prompt_chain",
    "date": "",
    "status": "In the pool",
-   "demand_key": "pr_full",
    "covers": [
     "Prompt Chaining"
-   ]
+   ],
+   "demand": "High",
+   "small": "Often"
   },
   {
    "pl": 35,
@@ -5507,11 +5624,12 @@
    "id": "pfa_context_eng",
    "date": "",
    "status": "In the pool",
-   "demand_key": "pr_context",
    "covers": [
     "Agentic Prompting",
     "Industry-level Prompt Strategies"
-   ]
+   ],
+   "demand": "Good",
+   "small": null
   },
   {
    "pl": 35,
@@ -5524,11 +5642,12 @@
    "id": "pfa_prompt_test",
    "date": "",
    "status": "In the pool",
-   "demand_key": "pr_full",
    "covers": [
     "Evaluating Prompt Quality",
     "Prompt Optimization Techniques"
-   ]
+   ],
+   "demand": "High",
+   "small": "Often"
   },
   {
    "pl": 35,
@@ -5541,10 +5660,11 @@
    "id": "pfa_prompt_injection",
    "date": "",
    "status": "In the pool",
-   "demand_key": "pr_context",
    "covers": [
     "Jailbreaking & Safety"
-   ]
+   ],
+   "demand": "Good",
+   "small": null
   },
   {
    "pl": 35,
@@ -5557,10 +5677,11 @@
    "id": "pfa_prompt_images",
    "date": "",
    "status": "In the pool",
-   "demand_key": "pr_full",
    "covers": [
     "Multimodal Prompting"
-   ]
+   ],
+   "demand": "High",
+   "small": "Often"
   },
   {
    "pl": 35,
@@ -5573,12 +5694,13 @@
    "id": "pfa_prompt_library",
    "date": "",
    "status": "In the pool",
-   "demand_key": "pr_coding",
    "covers": [
     "Advanced Prompt Patterns",
     "Using Prompt Libraries",
     "Dynamic Prompting"
-   ]
+   ],
+   "demand": "High",
+   "small": null
   },
   {
    "pl": 14,
@@ -5591,10 +5713,11 @@
    "id": "pfa_resume_screen",
    "date": "",
    "status": "In the pool",
-   "demand_key": "cr_portfolio",
    "covers": [
     "AI Resume Screening System"
-   ]
+   ],
+   "demand": "High",
+   "small": "Rarely"
   },
   {
    "pl": 9,
@@ -5607,10 +5730,11 @@
    "id": "pfa_sentiment",
    "date": "",
    "status": "In the pool",
-   "demand_key": "cr_mlproject",
    "covers": [
     "Sentiment Analysis Dashboard"
-   ]
+   ],
+   "demand": "Unclear",
+   "small": null
   },
   {
    "pl": 9,
@@ -5623,10 +5747,11 @@
    "id": "pfa_stock_predict",
    "date": "",
    "status": "In the pool",
-   "demand_key": "cr_stock",
    "covers": [
     "Stock Price Prediction"
-   ]
+   ],
+   "demand": "Low",
+   "small": "Rarely"
   },
   {
    "pl": 9,
@@ -5639,11 +5764,12 @@
    "id": "pfa_ml_end_to_end",
    "date": "",
    "status": "In the pool",
-   "demand_key": "cr_mlproject",
    "covers": [
     "End-to-End ML Project Structure",
     "Model Deployment on Cloud"
-   ]
+   ],
+   "demand": "Unclear",
+   "small": null
   },
   {
    "pl": 36,
@@ -5654,13 +5780,15 @@
    "group": "Career",
    "playlist": "AI career: portfolio, internship, freelancing",
    "id": "pfa_ai_portfolio",
-   "date": "",
-   "status": "In the pool",
-   "demand_key": "cr_portfolio",
+   "date": "2027-11-09",
+   "status": "Scheduled",
    "covers": [
     "How to Build a Strong AI Portfolio",
     "10 Portfolio Projects that Get Interviews"
-   ]
+   ],
+   "demand": "High",
+   "small": "Rarely",
+   "why": "High demand from students"
   },
   {
    "pl": 36,
@@ -5673,12 +5801,13 @@
    "id": "pfa_project_page",
    "date": "",
    "status": "In the pool",
-   "demand_key": "cr_portfolio",
    "covers": [
     "Creating Project Case Studies",
     "Writing README for AI Projects",
     "Creating Case Studies"
-   ]
+   ],
+   "demand": "High",
+   "small": "Rarely"
   },
   {
    "pl": 36,
@@ -5691,10 +5820,11 @@
    "id": "pfa_project_interview",
    "date": "",
    "status": "In the pool",
-   "demand_key": "cr_portfolio",
    "covers": [
     "How to Present AI Projects in Interviews"
-   ]
+   ],
+   "demand": "High",
+   "small": "Rarely"
   },
   {
    "pl": 36,
@@ -5707,11 +5837,12 @@
    "id": "pfa_agent_roadmap",
    "date": "",
    "status": "In the pool",
-   "demand_key": "ag_roadmap",
    "covers": [
     "Future of AI Agents + Career Opportunities",
     "Long-term Career Strategy"
-   ]
+   ],
+   "demand": "High",
+   "small": null
   },
   {
    "pl": 36,
@@ -5722,9 +5853,8 @@
    "group": "Career",
    "playlist": "AI career: portfolio, internship, freelancing",
    "id": "pfa_first_internship",
-   "date": "",
-   "status": "In the pool",
-   "demand_key": "cr_intern",
+   "date": "2027-12-07",
+   "status": "Scheduled",
    "covers": [
     "From Project to Internship/Job",
     "Cold Outreach that Actually Works",
@@ -5732,7 +5862,10 @@
     "Email Writing for Opportunities",
     "Handling Rejections",
     "From Student to Professional"
-   ]
+   ],
+   "demand": "High",
+   "small": "Often",
+   "why": "High demand, small channels do well. For next summer's internships"
   },
   {
    "pl": 36,
@@ -5743,9 +5876,8 @@
    "group": "Career",
    "playlist": "AI career: portfolio, internship, freelancing",
    "id": "pfa_sell_automation",
-   "date": "",
-   "status": "In the pool",
-   "demand_key": "n8_sell",
+   "date": "2027-12-17",
+   "status": "Scheduled",
    "covers": [
     "AI Automation for Freelancers",
     "Selling AI Automation Services",
@@ -5753,7 +5885,10 @@
     "Freelancing Guide for Beginners",
     "Pricing Your Freelance Services",
     "Monetizing Your Knowledge"
-   ]
+   ],
+   "demand": "High",
+   "small": "Sometimes",
+   "why": "High demand from freelancers"
   },
   {
    "pl": 36,
@@ -5766,10 +5901,11 @@
    "id": "pfa_portfolio_site",
    "date": "",
    "status": "In the pool",
-   "demand_key": "bp_portfolio",
    "covers": [
     "Personal Website / Portfolio"
-   ]
+   ],
+   "demand": "Good",
+   "small": "Sometimes"
   },
   {
    "pl": 36,
@@ -5782,13 +5918,14 @@
    "id": "pfa_linkedin_student",
    "date": "",
    "status": "In the pool",
-   "demand_key": "bp_linkedin",
    "covers": [
     "Building Personal Brand as a Student",
     "LinkedIn Optimization for Tech",
     "Twitter/X Strategy for Developers",
     "Networking Strategies"
-   ]
+   ],
+   "demand": "Good",
+   "small": "Sometimes"
   },
   {
    "pl": 36,
@@ -5801,14 +5938,15 @@
    "id": "pfa_build_public",
    "date": "",
    "status": "In the pool",
-   "demand_key": "bp_linkedin",
    "covers": [
     "What is Build in Public?",
     "How to Document Your Learning Journey",
     "Creating Content While Learning",
     "Consistency System for Content",
     "Habits of Successful Tech Creators"
-   ]
+   ],
+   "demand": "Good",
+   "small": "Sometimes"
   }
  ]
 }
