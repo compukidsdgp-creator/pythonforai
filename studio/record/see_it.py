@@ -17,9 +17,9 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[2]
 PRO, OUT, TMP = ROOT / "projects", ROOT / "studio/screens/see_it", Path("/tmp/see_it")
 shutil.rmtree(TMP, ignore_errors=True)
-shutil.rmtree(OUT, ignore_errors=True)
-OUT.mkdir(parents=True)
-LOG, GOT = {"when": time.strftime("%Y-%m-%d"), "shots": []}, []
+OUT.mkdir(parents=True, exist_ok=True)                   # parts that are already in log.json are not recorded again
+OLD = json.loads((OUT / "log.json").read_text(encoding="utf-8")) if (OUT / "log.json").exists() else {}
+LOG, GOT = {"when": time.strftime("%Y-%m-%d"), "shots": [], **OLD}, []
 
 
 class Telegram(http.server.BaseHTTPRequestHandler):
@@ -84,34 +84,54 @@ def go(page, port):
 
 run = lambda folder, *a, **e: subprocess.run([sys.executable, *a], cwd=TMP / folder, capture_output=True, text=True, encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8", **e}).stdout.strip().split("\n")
 
-with sync_playwright() as p:
-    b = p.chromium.launch()
-    page = b.new_page(viewport={"width": 1280, "height": 900}, device_scale_factor=2)
-    # ---- rain: real forecast of today. The first city with rain on the way
+def rain(page):
+    """The real forecast of this day, for the first city with rain on the way."""
     import importlib.util
     spec = importlib.util.spec_from_file_location("weather", PRO / "rain-alert/weather.py")
     W = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(W)
+    LOG["city"] = None
     for city in ("Kolkata", "Chennai", "Kochi", "Port Blair", "Colombo", "Singapore", "Kuala Lumpur", "Jakarta", "Manila", "Bogor", "Medan", "Manaus"):
-        c = W.find_city(city)
-        d = W.get_forecast(c["latitude"], c["longitude"])
+        try:
+            c = W.find_city(city)
+            d = W.get_forecast(c["latitude"], c["longitude"])
+        except Exception as e:                                    # the free service is slow from here now and then
+            print(city, type(e).__name__)
+            time.sleep(5)
+            continue
         if W.rain_windows(d, W.local_now(d)):
+            LOG["city"] = city
             break
-    LOG["city"] = city
+    assert LOG["city"], "no city with rain found"
     q = start("rain-alert", 8511)
-    go(page, 8511)
+    page.goto("http://localhost:8511", timeout=60000)
+    page.get_by_text("Next rain").wait_for(timeout=120000)
+    page.wait_for_timeout(2500)
     shot(page, "rain_a")
-    page.get_by_label("City").fill(city)
+    page.get_by_label("City").fill(LOG["city"])
     shot(page, "rain_b")
     page.get_by_label("City").press("Enter")
-    page.wait_for_timeout(7000)
+    page.get_by_text(LOG["city"] + ",").wait_for(timeout=120000)
+    page.wait_for_timeout(2500)
     shot(page, "rain_c")
-    LOG["rain_run"] = run("rain-alert", "check.py", CITY=city, BOT_TOKEN="test", CHAT_ID="1")
-    LOG["rain_got"] = GOT[:]
+    for _ in range(5):
+        r = subprocess.run([sys.executable, "check.py"], cwd=TMP / "rain-alert", capture_output=True, text=True, encoding="utf-8", env={**os.environ, "CITY": LOG["city"], "BOT_TOKEN": "test", "CHAT_ID": "1", "PYTHONIOENCODING": "utf-8"})
+        print(r.returncode, r.stdout, r.stderr[-300:])
+        if r.returncode == 0 and r.stdout.strip():
+            break
+        time.sleep(10)
+    LOG["rain_run"], LOG["rain_got"] = r.stdout.strip().split("\n"), GOT[:]
     GOT.clear()
     q.terminate()
+
+
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    page = b.new_page(viewport={"width": 1280, "height": 900}, device_scale_factor=2)
+    if "rain_run" not in LOG:
+        rain(page)
     # ---- the two camera programs
-    if "person" in photos:
+    if "person_got" not in LOG:
         q = start("person-alert", 8512)
         go(page, 8512)
         page.get_by_label("Camera URL (IP Webcam app)").fill(str(TMP / "person.mp4"))
@@ -133,7 +153,7 @@ with sync_playwright() as p:
         LOG["person_got"] = GOT[:]
         GOT.clear()
         q.terminate()
-    if "phone" in photos:
+    if "phone_got" not in LOG:
         q = start("phone-distraction", 8513)
         go(page, 8513)
         slider = page.get_by_role("slider")
@@ -151,6 +171,9 @@ with sync_playwright() as p:
         LOG["phone_got"] = GOT[:]
         q.terminate()
     # ---- the night shift: real websites, then one broken page
+    (TMP / "night-shift/sites.csv").write_text("name,url,must_have\nPython,https://www.python.org/,Python\nPython docs,https://docs.python.org/3/,Tutorial\nPyPI,https://pypi.org/,Python Package Index\nGitHub,https://github.com/,GitHub\nPractice page,https://example.com/,Example Domain\n", encoding="utf-8")
+    f = TMP / "night-shift/check_sites.py"
+    f.write_text(f.read_text(encoding="utf-8").replace("https://pythonforai.in/this-page-is-missing", "https://docs.python.org/3/this-page-is-missing"), encoding="utf-8")
     LOG["night_1"] = run("night-shift", "check_sites.py")
     LOG["night_2"] = run("night-shift", "check_sites.py", "--break", BOT_TOKEN="", CHAT_ID="")
     LOG["night_report"] = (TMP / "night-shift/report.md").read_text(encoding="utf-8")
