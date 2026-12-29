@@ -2,12 +2,8 @@
 import difflib,json,re,subprocess,sys; import numpy as np; from pathlib import Path
 sys.path.insert(0,"tools"); from language_voice import key, FOLDER
 L=sys.argv[1]
-if L=="en":
-    from faster_whisper import WhisperModel
-    m=WhisperModel("large-v3-turbo",device="cpu",compute_type="int8"); hear=lambda a:" ".join(s.text.strip() for s in m.transcribe(a,language="en",beam_size=5)[0])
-else:                       # Whisper alone spells Bengali badly. This one was trained on speech from Bangladesh (Bengali.AI competition).
-    from transformers import pipeline
-    m=pipeline("automatic-speech-recognition","bengaliAI/tugstugi_bengaliai-asr_whisper-medium",device="cpu",chunk_length_s=20); hear=lambda a:m({"raw":a.copy(),"sampling_rate":16000},generate_kwargs={"max_new_tokens":260,"num_beams":4})["text"]
+from faster_whisper import WhisperModel      # Whisper alone spells Bengali badly: this one won the Bengali.AI competition (speech from Bangladesh)
+m=WhisperModel("large-v3-turbo" if L=="en" else "SayedShaun/bengali-whisper-medium-ct2",device="cpu",compute_type="int8"); hear=lambda a:" ".join(s.text.strip() for s in m.transcribe(a,language=L,beam_size=5)[0])
 P=lambda s:re.sub(r"[^a-z0-9\u0980-\u09ff ]","",s.lower().replace("-"," "))
 for v in sys.argv[2:]:
     D=json.load(open(f"studio/{FOLDER[L]}/{v}.json"))
