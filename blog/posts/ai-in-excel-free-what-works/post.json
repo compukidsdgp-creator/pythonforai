@@ -3,7 +3,7 @@
  "name": "Expense desk",
  "title": "AI in Excel free: what works and what fails",
  "h1": "Let AI read. Let Excel count.",
- "dek": "We gave 80 untidy office expenses to a small free AI model. It added them up badly, sorted them well, and wrote formulas that were half wrong. Here is how to use it safely.",
+ "dek": "We gave 80 untidy office expenses to a small free AI model. It added them up badly, sorted them well, and wrote formulas that were half wrong. Here is the prompt to copy, the free tool, and a test that catches wrong formulas.",
  "description": "AI in Excel free, tested on 80 rows: three free ways, why AI fails at adding, how it sorts notes, and a 6-row test that catches wrong AI formulas.",
  "card": "Three real tests of a free AI on one Excel sheet, and a safe way to use it.",
  "thumb_alt": "An owl with a postman's cap says 26,484 while a brass counting machine named Excel shows 63,914",
@@ -82,64 +82,64 @@
    "The owl adds 80 letters"
   ],
   [
-   28,
-   "What is free?"
+   27,
+   "See it work"
   ],
   [
-   58,
-   "80 untidy rows"
+   60,
+   "A real mistake: AI adds"
   ],
   [
-   75,
-   "Test 1: AI adds"
-  ],
-  [
-   106,
-   "Two jobs, two workers"
+   91,
+   "Four steps, and why"
   ],
   [
    123,
-   "Python cleans"
+   "Set it up"
   ],
   [
-   143,
-   "Test 2: AI reads"
+   158,
+   "The prompt to copy"
   ],
   [
-   167,
-   "The three misses"
+   195,
+   "77 of 80"
   ],
   [
-   185,
-   "Test 3: AI writes formulas"
+   224,
+   "AI writes formulas"
   ],
   [
-   211,
+   251,
    "The 6-row test"
   ],
   [
-   247,
-   "The finished sheet"
+   286,
+   "Make it your own"
   ],
   [
-   267,
-   "The night post office"
+   320,
+   "Before you use real data"
   ],
   [
-   281,
+   349,
+   "What you can do now"
+  ],
+  [
+   362,
    "Take the files"
   ],
   [
-   300,
+   370,
    "Your challenge"
   ]
  ],
  "run_lead": "The idea without any AI: Python cleans the amounts, and a tiny sheet tests a rule.",
- "setup": "<li><b>No Python? Start here</b>Use the free ChatGPT add-in for Excel, or give the file to a chat app. Ask it to sort or to write formulas, not to add. Then use the 6-row test above.</li>\n<li><b>Install Ollama</b>It runs AI models on your own computer. The model is a download of 3.3 GB.<div class=\"cmd\"><span>ollama pull qwen3.5:4b</span><button>Copy</button></div></li>\n<li><b>Make the practice sheet</b>Download the project and open a terminal in its folder.<div class=\"cmd\"><span>pip install -r requirements.txt</span><button>Copy</button></div><div class=\"cmd\"><span>python make_claims.py</span><button>Copy</button></div></li>\n<li><b>Sort it</b>The first row needs the headings Date, Name, Note and Amount. The result is a new file.<div class=\"cmd\"><span>python desk.py claims.xlsx</span><button>Copy</button></div></li>\n<li><b>Look at the yellow rows</b>Choose the right head from the list in column E. The sheet Summary changes by itself.</li>",
+ "setup": "<li><b>No Python? Start here</b>Copy <code>prompt.md</code> from the project into a free chat app, and add only your notes below it: no names, no amounts. Write the heads into your sheet next to the notes. Then let Excel add: <code>=SUMIF(E:E,\"Food\",D:D)</code>, first the heads, then the name, then the amounts. With our small model, 9 of 10 notes were right and one was marked Check.</li>\n<li><b>Install Ollama</b>It runs AI models on your own computer. Keep it open. The model is a download of 3.3 GB.<div class=\"cmd\"><span>ollama pull qwen3.5:4b</span><button>Copy</button></div></li>\n<li><b>Make the practice sheet</b>On GitHub press Code, then Download ZIP. Unzip it and open a terminal in projects/expense-desk.<div class=\"cmd\"><span>pip install -r requirements.txt</span><button>Copy</button></div><div class=\"cmd\"><span>python make_claims.py</span><button>Copy</button></div></li>\n<li><b>Sort it</b>The first row needs the headings Date, Name, Note and Amount. The result is a new file.<div class=\"cmd\"><span>python desk.py claims.xlsx</span><button>Copy</button></div></li>\n<li><b>Look at the heads</b>Yellow rows first: there the AI was not sure. Then look at the rest, because a wrong head is not always yellow. Choose the right one from the list in column E, and the sheet Summary changes by itself.</li>\n<li><b>Make it your own</b>Change <code>HEADS</code> in desk.py: the name of each head, then a few words about it. We tried it with a small shop: stock, rent and light, staff, transport. All 7 clear rows of 8 were right, and “about 120” stayed yellow, because it is not a number.</li>",
  "know": "<div><h3>What is free?</h3><p>Checked on 29 December 2026: the add-in ChatGPT for Excel and Google Sheets also works on the Free plan, with limits. The free plans of ChatGPT and Claude accept Excel files in the chat, with limits. A model on your own computer has no limit.</p></div><div><h3>What needs a plan?</h3><p>Copilot in Excel, Gemini in Google Sheets and Claude for Excel. Some office plans of Microsoft 365 include Copilot in Excel, so ask your office.</p></div><div><h3>Why does AI add wrongly?</h3><p>A language model writes the next likely piece of text. It does not calculate. Some chat apps can run Python for sums, and then the total is right. Ask: did you add it with code?</p></div><div><h3>Is ChatGPT also this bad at adding?</h3><p>We did not test it. Our numbers are for one small model, qwen3.5:4b, on one day. A bigger version, qwen3.5:9b, also failed at adding.</p></div><div><h3>Is my data safe?</h3><p>With a model on your own computer, nothing leaves it. Our tool gives the AI only the Note column. Do not send other people's data to a chat app without permission.</p></div><div><h3>SUMIF or SUMIFS?</h3><p>SUMIF looks at one condition. For two or more, use SUMIFS, and put the column to add first: <code style=\"overflow-wrap:anywhere\">=SUMIFS(D2:D81,B2:B81,\"Kabir\",E2:E81,\"Food\")</code></p></div><div><h3>Does it work on a phone?</h3><p>The Python tool needs a computer. Chat apps on a phone can read an Excel file.</p></div><div><h3>How long does it take?</h3><p>About 1 to 3 minutes for 80 notes on a computer with 4 processor cores and no graphics card.</p></div><div><h3>How was it tested?</h3><p>The formulas were calculated in LibreOffice, not in Microsoft Excel. Every answer of the AI is saved in the project, in <code>tests/real_run.json</code>.</p></div>",
  "github": "The tool, 50 tests, the practice sheet, the ten questions and every answer of the AI, under the MIT licence.",
- "turn": "Give the same ten questions to your own AI and try them on the six rows. How many were right?",
+ "turn": "Write twenty expenses of your own month and sort them with the prompt. How many heads were right?",
  "share": "AI in Excel free, tested on 80 rows: ",
  "needs": "Excel, Google Sheets or LibreOffice. For the tool: Python 3.10 or newer, Ollama",
- "seconds": 335
+ "seconds": 404
 }
