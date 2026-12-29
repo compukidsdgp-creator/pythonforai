@@ -23,5 +23,3 @@ jobs:
         env: {MODELS: "${{ inputs.models }}"}
       - run: python tests/real_run.py; ollama ps
         env: {MODELS: "${{ inputs.models }}", QUESTIONS: "${{ inputs.questions }}", PYTHONUNBUFFERED: "1"}
-      - uses: actions/upload-artifact@v4
-        with: {name: real, path: projects/research-agent/real}

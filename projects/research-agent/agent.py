@@ -19,14 +19,14 @@ STEPS = 14                                                   # it must stop at s
 RULES = """You are a careful research assistant. You answer one question with the help of Wikipedia.
 Do one thing at a time: search, read, note, then decide again.
 - Search with 2 to 4 simple words, not with the whole question.
+- A page comes back as numbered sentences. Save the numbers of the sentences that help to answer the question.
+- Save only sentences that really help. Also save what scientists do not know yet, or where they disagree.
 - Read at least 2 different pages.
-- Save a note for every fact that helps to answer the question. One fact in one note, in your own words, only what the page says.
-- Also note what scientists do not know yet, or where they disagree.
 - Call finish when you have at least 5 good notes."""
 
-WRITE = """Answer the question in simple English, in 5 to 7 short sentences. Use only these notes.
-End every sentence with the number of its source, like [1]. If something is not known for sure, say so.
-No title, no list."""
+WRITE = """Answer the question in simple English, in 5 to 7 short sentences. Use only the numbered quotes.
+One idea in one sentence. Stay close to the words of the quote, and end the sentence with its number, like [3].
+Say nothing that is not in a quote. If the quotes say that something is not sure, say that too. No title, no list."""
 
 
 def tool(name, text, **need):
@@ -35,8 +35,8 @@ def tool(name, text, **need):
 
 
 TOOLS = [tool("search", "Search Wikipedia. Returns page titles.", query="2 to 4 words"),
-         tool("read", "Read one Wikipedia page.", title="the exact title from a search"),
-         tool("note", "Save one fact.", fact="one short sentence", page="the title of the page it comes from"),
+         tool("read", "Read one Wikipedia page. Returns numbered sentences.", title="the exact title from a search", look_for="3 to 8 words that you are looking for on the page"),
+         tool("note", "Save sentences from a page that you have read.", page="the title of the page", lines="the numbers of the sentences, like 12, 15"),
          tool("finish", "You know enough. Stop the research.")]
 
 
@@ -48,14 +48,14 @@ def think(messages, with_tools=True):
     return r.json()["message"]
 
 
-def do(name, args, question, seen):
+def do(name, args, seen):
     """Run the tool that the AI has chosen. The answer goes back to the AI."""
     if (key := (name, json.dumps(args, sort_keys=True))) in seen: return "You did this already. Do something else."
     seen.add(key)
     try:
         if name == "search": return tools.search(args["query"])
-        if name == "read": return tools.read(args["title"], question)
-        if name == "note": return tools.note(args["fact"], args["page"])
+        if name == "read": return tools.read(args["title"], args["look_for"])
+        if name == "note": return tools.note(args["page"], args["lines"])
     except KeyError as e: return f"The value {e} is missing."
     except requests.RequestException as e: return f"The internet did not answer: {type(e).__name__}"
     return f"There is no tool {name}."
@@ -73,33 +73,44 @@ def research(question, show=print):
             if name == "finish":
                 if len({n["page"] for n in tools.notes}) >= 2 and len(tools.notes) >= 5: return tools.notes
                 result = f"Not yet. You have {len(tools.notes)} notes from {len({n['page'] for n in tools.notes})} pages. You need 5 notes from 2 pages."
-            else: result = do(name, args, question, seen)
+            else: result = do(name, args, seen)
             messages.append({"role": "tool", "tool_name": name, "content": result})
     return tools.notes
 
 
-def write(question, notes):
-    """A second, clean request: only the question and the notes. So the report cannot use anything else."""
-    names = list(dict.fromkeys(n["page"] for n in notes))
-    listed = "\n".join(f"[{names.index(n['page']) + 1}] {n['fact']}" for n in notes)
-    answer = think([{"role": "system", "content": WRITE}, {"role": "user", "content": f"Question: {question}\n\nNotes:\n{listed}"}], False)
-    return re.sub(r"\s+", " ", answer["content"]).strip(), names
+def write(question, notes, again=""):
+    """A new, clean request: only the question and the quotes. So the report cannot use anything else."""
+    quotes = "\n".join(f"[{i}] {n['quote']}" for i, n in enumerate(notes, 1))
+    talk = [{"role": "system", "content": WRITE}, {"role": "user", "content": f"Question: {question}\n\nQuotes:\n{quotes}{again}"}]
+    return re.sub(r"\s+", " ", think(talk, False)["content"]).strip()
+
+
+def report(question, notes, show=print):
+    """Write, check, repair once. What Python still cannot find in a quote is taken out."""
+    quotes = [n["quote"] for n in notes]
+    result = check(write(question, notes), quotes)
+    bad = [f"- {s} ({why})" for ok, s, why in result if not ok]
+    first = result
+    if bad:
+        show("\nPython found a problem, so the AI writes again:"); show("\n".join(bad))
+        result = check(write(question, notes, "\n\nYour last answer had sentences that are not in the quotes. Do not write them again:\n" + "\n".join(bad)), quotes)
+    return [r for r in result if r[0]], [r for r in result if not r[0]], first
 
 
 def main(question):
     start = time.time(); print("Question:", question, "\n")
     notes = research(question)
     if not notes: return print("\nNo notes, so no report. Try simpler words.")
-    report, names = write(question, notes)
-    result = check(report, [tools.pages[n] for n in names])
-    print("\nReport\n" + report + "\n")
-    for ok, sentence, reason in result: print("OK   " if ok else "CHECK", sentence, f"({reason})")
-    links = [f"[{i}] {n}, Wikipedia, https://en.wikipedia.org/wiki/{n.replace(' ', '_')}" for i, n in enumerate(names, 1)]
-    print("\n" + "\n".join(links)); print(f"\n{sum(ok for ok, *_ in result)} of {len(result)} sentences found in their source. {time.time() - start:.0f} seconds.")
+    good, out, first = report(question, notes)
+    text = " ".join(s for _, s, _ in good); used = sorted({int(n) for n in re.findall(r"\d+", " ".join(re.findall(r"\[[\d, ]+\]", text)))})
+    sources = [f"[{i}] “{notes[i - 1]['quote']}” {notes[i - 1]['page']}, https://en.wikipedia.org/wiki/{notes[i - 1]['page'].replace(' ', '_')}" for i in used]
+    print("\nReport\n" + text + "\n\n" + "\n".join(sources))
+    for _, s, why in out: print("Taken out:", s, f"({why})")
+    print(f"\n{len(good)} sentences, each with its quote. {len(out)} taken out. {time.time() - start:.0f} seconds.")
     Path("reports").mkdir(exist_ok=True)
-    lines = [f"# {question}", "", report, "", *(f"- Please check: {s} ({r})" for ok, s, r in result if not ok), "", "Sources (text under CC BY-SA 4.0):", *links]
+    lines = [f"# {question}", "", text, "", "## Quotes (Wikipedia, CC BY-SA 4.0)", *sources, "", "A small AI model wrote this. Python compared the words, not the meaning. Read the quotes before you use it."]
     (Path("reports") / (re.sub(r"\W+", "-", question.lower()).strip("-")[:50] + ".md")).write_text("\n".join(lines) + "\n", encoding="utf-8")
-    return {"question": question, "notes": notes, "report": report, "sources": names, "check": result, "seconds": round(time.time() - start)}
+    return {"question": question, "notes": notes, "good": good, "out": out, "first": first, "seconds": round(time.time() - start)}
 
 
 if __name__ == "__main__":

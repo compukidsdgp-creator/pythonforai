@@ -4,14 +4,14 @@ import re
 
 import requests
 
-from check import ENOUGH, passage, words
+from check import words
 
 API = "https://en.wikipedia.org/w/api.php"
 # Wikipedia wants to know who is asking. Put your own project page or e-mail here.
 HEADERS = {"User-Agent": "research-agent/1.0 (https://github.com/compukidsdgp-creator/pythonforai)"}
 
-pages = {}                                                   # title -> the whole text of the page
-notes = []                                                   # {"fact": ..., "page": ...}
+pages = {}                                                   # title -> the sentences of the page
+notes = []                                                   # {"quote": ..., "page": ..., "line": ...}
 
 
 def ask(**what):
@@ -27,25 +27,33 @@ def search(query):
     return "\n".join(f"- {p['title']}: {html.unescape(re.sub('<[^>]+>', '', p['snippet']))}" for p in found)
 
 
-def read(title, question, room=3500):
-    """Read one page. Only the parts that fit the question go to the AI, because its memory is small."""
+def cut(text):
+    """Cut a page into sentences. Headings and very short lines are left out."""
+    text = re.sub(r"\b([A-Z]|e\.g|i\.e|cf|al|c|ca|sp|spp|vs|Dr|St)\.\s", "\\1.\u00a0", text)
+    return [s.strip().replace("\u00a0", " ") for s in re.split(r"(?<=[.!?])\s+(?=[A-Z\"'(])|\n+", text) if len(s) > 40 and not s.startswith("=")]
+
+
+def read(title, look_for, room=3000):
+    """Read one page. Python numbers the sentences. Only those that fit go to the AI, because its memory is small."""
     page = (ask(prop="extracts", explaintext=1, redirects=1, titles=title).get("pages") or [{}])[0]
-    text = page.get("extract", "")
-    if not text: return f"There is no page {title}. Use a title from a search."
-    pages[page["title"]] = text
-    parts = [p.strip() for p in text.split("\n") if len(p) > 80]
-    want = words(question)
-    best = sorted(range(len(parts)), key=lambda i: -len(want & words(parts[i])))
+    if not page.get("extract"): return f"There is no page {title}. Use a title from a search."
+    lines = pages[page["title"]] = cut(page["extract"])
+    want = words(look_for)
+    score = lambda i: 2 * len(want & words(lines[i])) + sum(len(want & words(lines[k])) for k in (i - 1, i + 1) if 0 <= k < len(lines))
     take, used = [], 0
-    for i in best:
-        if used + len(parts[i]) <= room: take.append(i); used += len(parts[i])
-    return f"PAGE {page['title']}\n" + "\n".join(parts[i] for i in sorted(take))
+    for i in sorted(range(len(lines)), key=score, reverse=True):
+        if not score(i) or used + len(lines[i]) > room: break
+        take.append(i); used += len(lines[i])
+    if not take: return f"The page {page['title']} says nothing about: {look_for}"
+    return f"PAGE {page['title']}\n" + "\n".join(f"{i + 1}: {lines[i]}" for i in sorted(take))
 
 
-def note(fact, page):
-    """Keep one fact, together with the page it comes from."""
+def note(page, lines):
+    """Keep sentences of a page. The AI gives only their numbers, so a note is always a real quote."""
     if page not in pages: return f"You have not read {page}. Pages you have read: {', '.join(pages) or 'none'}"
-    if any(n["fact"] == fact for n in notes): return "You have this note already."
-    if passage(fact, pages[page])[0] < ENOUGH: return f"Not saved. I cannot find this in {page}. Save only what the page says, close to its words."
-    notes.append({"fact": fact.strip(), "page": page})
-    return f"Note {len(notes)} is saved."
+    said = []
+    for n in map(int, re.findall(r"\d+", str(lines))):
+        if not 1 <= n <= len(pages[page]): said.append(f"There is no sentence {n}.")
+        elif any(x["page"] == page and x["line"] == n for x in notes): said.append(f"You have sentence {n} already.")
+        else: notes.append({"quote": pages[page][n - 1], "page": page, "line": n}); said.append(f"Sentence {n} is saved.")
+    return " ".join(said or ["Give the numbers of the sentences."]) + f" You have {len(notes)} notes from {len({x['page'] for x in notes})} pages."
