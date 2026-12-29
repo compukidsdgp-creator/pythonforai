@@ -28,7 +28,7 @@ def machine(k=1.0, digits=5, label="EXCEL"):
     """The counting machine. JS writes into .dg and moves .lev."""
     wins = "".join(f'<div class="dw"><b class="dg">0</b></div>' for _ in range(digits))
     keys = "".join(f'<i style="background:{"#ffd43b" if i in (4, 14) else "#fff8e6"}"></i>' for i in range(15))
-    return f'''<div class="mach" style="transform:scale({k})"><div class="lever"><div class="lev"><u></u></div></div><div class="mb"><div class="ml">{label}</div><div class="mw"><em>₹</em>{wins}</div><div class="mk">{keys}</div></div><div class="mf"></div></div>'''
+    return f'''<div class="mach" style="transform:scale({k})"><div class="lever"><div class="lev"><u></u></div></div><div class="mb"><div class="ml">{label}</div><div class="mw"><em>₹</em>{wins}</div><div class="mky">{keys}</div></div><div class="mf"></div></div>'''
 
 
 def rack():
@@ -43,10 +43,9 @@ def room():
     """Wall, window with the moon, lamp light and the counter."""
     stars = "".join(f'<i style="position:absolute;left:{(i * 97) % 400}px;top:{(i * 61) % 420}px;width:5px;height:5px;border-radius:50%;background:#fff;opacity:.8"></i>' for i in range(16))
     win = lambda x: f'<div style="position:absolute;left:{x}px;top:360px;width:420px;height:560px;border-radius:210px 210px 14px 14px;overflow:hidden;background:linear-gradient(#0d1b45,#25408a);box-shadow:0 0 0 22px #3d2413">{stars}<i style="position:absolute;left:230px;top:110px;width:104px;height:104px;border-radius:50%;background:#fff3c4;box-shadow:0 0 70px #fff3c4"></i><i style="position:absolute;left:204px;top:0;width:12px;height:560px;background:#3d2413"></i><i style="position:absolute;left:0;top:300px;width:420px;height:12px;background:#3d2413"></i></div>'
-    return f'''<div class="p10" style="transform:translate3d(-2600px,-1500px,-520px)"><div style="position:absolute;width:5200px;height:2300px;background:radial-gradient(1500px 900px at 50% 50%,#2f8078,#1c5753 55%,#0d2f30)"><div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff08 0 4px,#0000 4px 130px)"></div>{win(420)}{win(4340)}</div></div>
+    return f'''<div class="p10" style="transform:translate3d(1600px,-1500px,-520px)">{win(0)}</div>
 <div class="p10" style="transform:translate3d(0,0,-460px)">{rack()}</div>
-<div class="p10" style="transform:translate3d(-2600px,420px,-520px) rotateX(80deg);transform-origin:0 0"><div style="position:absolute;width:5200px;height:900px;background:repeating-linear-gradient(90deg,#8a5529 0 260px,#7d4b23 260px 520px)"></div></div>
-<div class="p10" style="transform:translate3d(-2600px,570px,340px)"><div style="position:absolute;width:5200px;height:900px;background:linear-gradient(#5c3519,#3a1f0d);border-top:26px solid #a5682f"></div></div>'''
+<div class="p10" style="transform:translate3d(-2600px,421px,-522px)"><div style="position:absolute;width:5200px;height:1400px;background:#824f27"></div></div>{"".join(f'<div class="p10" style="transform:translate3d({-2600 + k * 650}px,420px,-520px) rotateX(80deg);transform-origin:0 0"><div style="position:absolute;width:652px;height:900px;background:repeating-linear-gradient(90deg,#8a5529 0 163px,#7d4b23 163px 326px)"></div></div><div class="p10" style="transform:translate3d({-2600 + k * 650}px,575px,352px)"><div style="position:absolute;width:652px;height:760px;background:linear-gradient(#5c3519,#3a1f0d);border-top:26px solid #a5682f"></div></div>' for k in range(8))}'''
 
 
 POSTCSS = """<style>.p10{position:absolute;transform-style:preserve-3d;font-family:Inter}
@@ -54,8 +53,9 @@ POSTCSS = """<style>.p10{position:absolute;transform-style:preserve-3d;font-fami
 .hole{position:absolute;width:330px;height:276px;border-radius:12px;background:linear-gradient(#24120a,#3a2010);box-shadow:inset 0 26px 50px #000c}.hole b{position:absolute;left:18px;right:18px;bottom:-4px;height:46px;border-radius:9px;background:#e7c069;color:#2d1a0a;font:800 28px/46px Inter;text-align:center;letter-spacing:-.02em;white-space:nowrap}.hole .in{position:absolute;left:26px;right:26px;bottom:44px;height:190px}.hole .in i{position:absolute;bottom:0;width:26px;border-radius:3px 3px 0 0;background:#fdf3dc;box-shadow:2px 0 4px #0008}
 .mach{position:absolute;left:-330px;top:-380px;width:660px;height:760px;transform-origin:50% 100%}.mb{position:absolute;inset:0 40px 60px 0;border-radius:120px 120px 30px 30px;background:linear-gradient(100deg,#b98526,#f3cf72 32%,#d9a441 60%,#8d6015);box-shadow:0 40px 90px #0009,inset 0 0 0 10px #a5741f}.mf{position:absolute;left:-26px;right:14px;bottom:0;height:74px;border-radius:18px;background:linear-gradient(#5c3519,#3a1f0d)}
 .ml{position:absolute;left:0;right:0;top:44px;text-align:center;font:900 62px 'Inter Display',Inter;letter-spacing:6px;color:#4a2f08}.mw{position:absolute;left:44px;right:44px;top:142px;height:168px;border-radius:20px;background:#1c1206;display:flex;gap:8px;padding:18px 16px;box-shadow:inset 0 8px 24px #000}.mw em{font:800 70px/132px Inter;color:#ffd43b;font-style:normal;width:58px;text-align:center}.dw{flex:1;border-radius:9px;background:linear-gradient(#cfc4ab,#fff8e6 40%,#fff8e6 60%,#cfc4ab);text-align:center;overflow:hidden}.dw b{display:block;font:800 104px/132px JB;color:#22180a}
-.mk{position:absolute;left:70px;right:70px;top:352px;display:grid;grid-template-columns:repeat(5,1fr);gap:20px 24px}.mk i{height:72px;border-radius:50%;box-shadow:0 9px 0 #7a5212,0 14px 20px #0006}
+.mky{position:absolute;left:70px;right:70px;top:352px;display:grid;grid-template-columns:repeat(5,1fr);gap:20px 24px}.mky i{height:72px;border-radius:50%;box-shadow:0 9px 0 #7a5212,0 14px 20px #0006}
 .lever{position:absolute;right:-26px;top:210px;width:60px;height:60px;border-radius:50%;background:#8d6015}.lev{position:absolute;left:22px;top:-170px;width:16px;height:200px;background:#c9c9d3;border-radius:8px;transform-origin:50% 100%}.lev u{position:absolute;left:-22px;top:-30px;width:60px;height:60px;border-radius:50%;background:#e2574c}
+.bub{position:absolute;border-radius:36px;background:#fff;color:#10253f;font:800 54px/1.25 'Noto Sans Devanagari',Inter;padding:30px 44px;box-shadow:0 30px 80px #000a;white-space:nowrap}.bub small{display:block;font:600 34px/1.3 Inter;color:#5a6b85;margin-top:8px}.bub.j{background:#10253f;color:#fff;box-shadow:0 0 0 5px #58c17c,0 30px 80px #000a}.bub.j small{color:#a9bdd8}
 .hi{font-family:'Noto Sans Devanagari',Inter}</style>"""
 
 POSTJS = r"""

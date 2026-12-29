@@ -80,38 +80,39 @@ WORLD = f'''{room()}<div class="p10 ow">{owl(1.5)}</div><div class="p10 mc">{mac
 {"".join(f'<div class="p10 pl" style="transform:translate3d({-1250 + i * 37 % 300}px,{530 - i * 13}px,{120 + i * 23 % 120}px) rotateX(72deg) rotate({i * 47 % 50 - 25}deg)">{letter("", 300, STAMPS[i % 4])}</div>' for i in range(12))}'''
 
 # 1 ---- cold open
-S.append(f"""<section class="scene" data-scene="hook">{HOOK_CSS}{POSTCSS}
-<div class="cine" data-live="ahook" style="background:#0d2f30"><div class="st3"><div class="w3">{WORLD}</div></div>
-<div class="abub" style="position:absolute;right:90px;top:150px;opacity:0"><div class="bub" style="position:relative;color:#b3261e">“{rs(AI[80])}”<small>The AI adds 80 expenses</small></div></div>
+S.append(f"""<section class="scene" data-scene="hook">{POSTCSS}{V2CSS}{HOOK_CSS}
+<div class="hk" data-live="ahook" style="background:radial-gradient(1500px 800px at 50% 34%,#2f8078,#1c5753 50%,#0d2f30)"><div class="st3"><div class="w3">{WORLD}</div></div>
+<div class="abub" style="position:absolute;right:90px;top:150px;opacity:0"><div class="bub" style="position:relative;color:#b3261e">“{rs(AI[80])}”<small>A small free AI adds 80 expenses</small></div></div>
 <div class="tru" style="position:absolute;right:90px;top:390px;opacity:0"><div class="bub j" style="position:relative">{rs(TOTAL)}<small>The real total</small></div></div>
-<div class="scr" style="position:absolute;right:90px;top:120px;opacity:0"><div class="bub j" style="position:relative;font-size:96px;padding:26px 54px"><span class="sn">0</span> / 80<small>notes sorted right</small></div></div>
+<div class="scr" style="position:absolute;right:90px;top:64px;opacity:0"><div class="bub j" style="position:relative;font-size:84px;padding:26px 54px"><span class="sn">0</span> / 80<small>notes sorted right</small></div></div>
 <div class="hcap"><b>01</b><span></span></div>
-<div class="hchips"><div class="chip"><i>🦉</i>AI reads</div><div class="chip"><i>🧮</i>Excel adds</div><div class="chip"><i>0</i>Free</div></div></div></section>""")
+<div class="hchips"><div class="chip y"><span class="ic">🦉</span>AI reads</div><div class="chip"><span class="ic">🧮</span>Excel adds</div><div class="chip y"><span class="ic">0</span>Free</div></div></div></section>""")
 S.append(INTRO)
 
 # 2 ---- what is free
-plan_ = lambda y, t, p, w: card(70, y, 860, 160, f'<div style="display:flex;justify-content:space-between;align-items:center"><div><h3 style="font-size:42px">{t}</h3><p style="font-size:30px;margin-top:8px;color:#dbe6f5">{p}</p></div><span style="background:#3a2430;color:{RED};border-radius:14px;padding:14px 24px;font:800 31px Inter;white-space:nowrap">needs a plan</span></div>', g(0, w=w, fx="pop"), "padding:30px 40px")
+plan_ = lambda y, t, p, w: card(70, y, 760, 150, f'<div style="display:flex;justify-content:space-between;align-items:center"><div><h3 style="font-size:40px">{t}</h3><p style="font-size:29px;margin-top:6px;color:#dbe6f5">{p}</p></div><span style="background:#3a2430;color:{RED};border-radius:14px;padding:14px 22px;font:800 29px Inter;white-space:nowrap">needs a plan</span></div>', g(0, w=w, fx="pop"), "padding:28px 36px")
+way = lambda y, n, t, p, a: card(890, y, 960, 226, f'<div style="display:flex;gap:34px;align-items:center"><span style="flex:none;width:96px;height:96px;border-radius:50%;background:{GRN};color:#0c2a17;font:900 56px/96px Inter;text-align:center">{n}</span><div><h3 style="font-size:46px">{t}</h3><p style="font-size:32px;line-height:1.4;margin-top:10px;color:#eef3fb">{p}</p></div></div>', a, "padding:46px 44px")
 S.append(f"""<section class="scene" data-scene="free">{prog()}{ch("FIRST, THE MONEY", "What is free?")}
-{plan_(250, "Copilot in Excel", "Microsoft 365", "को-पायलट")}{plan_(434, "Gemini in Google Sheets", "Google AI or Workspace", "जेमिनाई")}{plan_(618, "Claude for Excel", "Claude Pro and higher", "क्लॉड का")}
-{tag(70, 812, "Checked: 29 December 2026", g(0, w="प्लान", fx="pop"), "", 34)}<p style="position:absolute;left:70px;top:886px;width:860px;margin:0;font:500 29px/1.45 Inter;color:#b9c9e0" {g(0, w="प्लान", fx="pop", d=.3)}>Some office plans include Copilot in Excel. Ask your office.</p>
-{card(990, 250, 860, 350, f'<p style="margin:0;font:800 30px Inter;color:{GRN}">FREE, WAY 1</p><h3 style="font-size:52px;margin-top:14px">💬 A chat app</h3><p style="font-size:33px;line-height:1.5;margin-top:16px;color:#eef3fb">ChatGPT and Claude accept an Excel file on the free plan, with limits.</p>', g(1, w="चैट ऐप", fx="pop"), "padding:42px 48px")}
-{card(990, 630, 860, 350, f'<p style="margin:0;font:800 30px Inter;color:{GRN}">FREE, WAY 2</p><h3 style="font-size:52px;margin-top:14px">💻 A model on your laptop</h3><p style="font-size:33px;line-height:1.5;margin-top:16px;color:#eef3fb" {g(2, w="बाहर", fx="pop")}>The file stays with you.<br>Today: Ollama with {fx(D["model"])}</p>', g(2, fx="pop"), "padding:42px 48px")}</section>""")
+{plan_(250, "Copilot in Excel", "Microsoft 365", "को-पायलट")}{plan_(420, "Gemini in Google Sheets", "Google AI or Workspace", "जेमिनाई")}{plan_(590, "Claude for Excel", "Claude Pro and higher", "क्लॉड का")}
+<p style="position:absolute;left:70px;top:768px;width:760px;margin:0;font:500 29px/1.45 Inter;color:#b9c9e0" {g(0, w="प्लान", fx="pop", d=.3)}>Some office plans include Copilot in Excel. Ask your office.</p>{tag(70, 900, "Checked: 29 December 2026", g(0, w="प्लान", fx="pop"), "", 34)}
+{way(250, 1, "ChatGPT for Excel", "An add-in, also for Google Sheets. Free plan: yes, with limits", g(1, w="ऐड-इन", fx="pop"))}{way(500, 2, "The file in a chat app", "ChatGPT or Claude, free plan, with limits", g(1, w="चैट ऐप", fx="pop"))}
+{way(750, 3, "A model on your laptop", f"The file stays with you. Our test: {fx(D['model'])}", g(2, fx="pop"))}</section>""")
 
 # 3 ---- the sheet
 cell = lambda i: ["01/10/2026", "02 Oct 2026", "03/10/2026", "04-10-26", "05.10.2026", "06/10/2026"][i]
 from openpyxl import load_workbook  # noqa: E402
 raw = [[x if isinstance(x, str) else (f"{x:%d/%m/%Y}" if hasattr(x, "year") else x) for x in r] for r in load_workbook(PRO / "claims.xlsx").active.iter_rows(min_row=1, max_row=8, values_only=True)]
-rows = [(raw[0], "", "background:#1f3b33")] + [([f'<b style="color:#ffcf6b;font-weight:700">{r[0]}</b>', r[1], f'<b style="color:#8ce0ff;font-weight:600">{r[2]}</b>', f'<b style="color:#ffcf6b;font-weight:700">{r[3]}</b>'], g(0, .1, fx="pop", d=.12 * i), "") for i, r in enumerate(raw[1:])]
+rows = [(raw[0], "", "background:#1f3b33")] + [([f'<b style="color:#ffcf6b;font-weight:700">{r[0]}</b>', r[1], f'<b style="color:#8ce0ff;font-weight:600">{r[2]}</b>', f'<b style="color:#ffcf6b;font-weight:700">{r[3]}</b>'], g(0, .1 + .12 * i, fx="pop"), "") for i, r in enumerate(raw[1:])]
 S.append(f"""<section class="scene" data-scene="sheet">{prog()}{ch("THE JOB", "80 untidy expenses")}
-{grid(70, 250, 1240, (1.35, .9, 2.6, 1.15), rows, "", 32, 66)}
-{card(1350, 250, 500, 200, two("80 rows", "October to December, invented", "font-size:58px"), g(0, w="अस्सी", fx="pop"), "padding:40px 44px")}{card(1350, 480, 500, 170, two("5 ways", "to write a date", f"font-size:52px;color:#ffcf6b", 31), g(0, w="तारीख़", fx="pop"), "padding:30px 44px")}{card(1350, 680, 500, 170, two("5 ways", "to write rupees", f"font-size:52px;color:#ffcf6b", 31), g(0, w="रुपये", fx="pop"), "padding:30px 44px")}
+{grid(70, 250, 1240, (1.3, .8, 2.75, 1.15), rows, "", 32, 66)}
+{card(1350, 250, 500, 200, two("80 rows", "Oct to Dec, invented", "font-size:58px"), g(0, w="अस्सी", fx="pop"), "padding:40px 44px")}{card(1350, 480, 500, 170, two("5 ways", "to write a date", f"font-size:52px;color:#ffcf6b", 31), g(0, w="तारीख़", fx="pop"), "padding:30px 44px")}{card(1350, 680, 500, 170, two("5 ways", "to write rupees", f"font-size:52px;color:#ffcf6b", 31), g(0, w="रुपये", fx="pop"), "padding:30px 44px")}
 {tag(70, 880, "Hindi and English mixed", g(1, w="हिंदी", fx="pop"), "b", 38)}<div class="bub" style="left:640px;top:862px;font-size:46px;padding:22px 40px" {g(1, w="बॉस", fx="pop")}>“How much did we spend on what?”<small>The boss</small></div></section>""")
 
 # 4 ---- test 1
-bar = lambda i, n: f'<div style="display:grid;grid-template-columns:230px 300px 330px 70px;align-items:center;height:84px;border-top:2px solid #2c4570;font:700 40px JB" {g(0 if n < 20 else 1, w={5: "पाँच नंबर", 10: "दस नंबर", 20: "अस्सी", 40: "अस्सी", 80: "छब्बीस"}[n], fx="pop", d=0 if n not in (20, 40) else .25 * (i - 2))}><span style="font-family:Inter">{n} numbers</span><span style="color:#cfe0f5">{sum(c[3] for c in C[:n]):,}</span><span style="color:{GRN if AI[n] == sum(c[3] for c in C[:n]) else RED}">{AI[n]:,}</span><span>{"✅" if AI[n] == sum(c[3] for c in C[:n]) else "❌"}</span></div>'
+bar = lambda i, n: f'<div style="display:grid;grid-template-columns:270px 270px 330px 70px;align-items:center;height:84px;border-top:2px solid #2c4570;font:700 40px JB" {g(0 if n < 20 else 1, w={5: "पाँच नंबर", 10: "दस नंबर", 20: "अस्सी", 40: "अस्सी", 80: "छब्बीस"}[n], fx="pop", d=0 if n not in (20, 40) else .25 * (i - 2))}><span style="font-family:Inter;white-space:nowrap">{n} numbers</span><span style="color:#cfe0f5">{sum(c[3] for c in C[:n]):,}</span><span style="color:{GRN if AI[n] == sum(c[3] for c in C[:n]) else RED}">{AI[n]:,}</span><span>{"✅" if AI[n] == sum(c[3] for c in C[:n]) else "❌"}</span></div>'
 S.append(f"""<section class="scene" data-scene="sum">{prog(1)}{ch("TEST 1", "“Add up these amounts”")}
-{card(70, 250, 1060, 540, '<div style="display:grid;grid-template-columns:230px 300px 330px 70px;font:700 28px Inter;color:#9fb3cf;height:56px"><span>We gave</span><span>Real total</span><span>The AI said</span><span></span></div>' + "".join(bar(i, n) for i, n in enumerate((5, 10, 20, 40, 80))), g(0, fx="pop"), "padding:34px 48px")}
-{birdbox(1500, 545, .95, "count", g(0, .2, fx="pop"))}<div class="bub" style="left:1190px;top:812px;font-size:52px;padding:20px 40px;color:#b3261e" {g(1, w="तीन बार", fx="pop")}>“{rs(AI[80])}”<small>asked 3 times, the same answer</small></div>
+{card(70, 250, 1060, 540, '<div style="display:grid;grid-template-columns:270px 270px 330px 70px;font:700 28px Inter;color:#9fb3cf;height:56px"><span>We gave</span><span>Real total</span><span>The AI said</span><span></span></div>' + "".join(bar(i, n) for i, n in enumerate((5, 10, 20, 40, 80))), g(0, fx="pop"), "padding:34px 48px")}
+{birdbox(1500, 545, .95, "count", g(0, .2, fx="pop"))}<div class="bub" style="left:1190px;top:812px;font-size:52px;padding:20px 40px;color:#b3261e" {g(1, w="आधे से", fx="pop")}>“{rs(AI[80])}”<small>less than half of {rs(TOTAL)}</small></div>{tag(1190, 250, "Model: " + D["model"], g(0, .3, fx="pop"), "", 32)}
 {card(70, 820, 520, 200, two("It does not count", "it picks the next likely word", "font-size:42px", 31), g(2, w="गिनता नहीं", fx="pop"), "padding:44px 40px")}{card(610, 820, 520, 200, two("Ask a chat app:", "“Did you add it with code?”", f"font-size:42px;color:{YEL}", 33), g(2, w="पूछिए", fx="pop"), "padding:44px 40px")}</section>""")
 
 # 5 ---- who does what
@@ -124,8 +125,8 @@ S.append(f"""<section class="scene" data-scene="split">{prog()}{ch("THE PLAN", "
 # 6 ---- python cleans
 pair = lambda y, a, b, w, s=0, c=GRN: f'<div style="position:absolute;left:70px;top:{y}px;width:860px;display:grid;grid-template-columns:400px 90px 1fr;align-items:center;font:700 46px JB" {g(s, w=w, fx="pop")}><span style="background:#fdf3dc;color:#3a2a16;border-radius:12px;padding:16px 26px;text-align:center">{a}</span><span style="text-align:center;color:{YEL}">→</span><span style="color:{c}">{b}</span></div>'
 S.append(f"""<section class="scene" data-scene="clean">{prog()}{ch("NO AI NEEDED", "Python cleans dates and rupees")}
-{pair(250, "₹1,250", "1250", "निशान")}{pair(362, "Rs. 1,250/-", "1250", "कॉमा")}{pair(474, "1250/-", "1250", "स्लैश")}{pair(610, "03-10-26", "3 Oct 2026", "तारीख़")}{pair(722, "03.10.2026", "3 Oct 2026", "महीना")}
-{editor(990, 250, 860, 345, "desk.py", [('m = re.fullmatch(', g(0)), ('    r"(₹|rs\\.?)?\\s*(\\d[\\d,]*)\\s*(/-)?",', g(0)), ('    text, re.I)', g(0)), ('if not m:', g(1, w="समझ न")), ('    return None   <span class="c"># do not guess</span>', g(1, w="अंदाज़े"))], 31)}
+{pair(250, "₹1,250", "1250", "निशान")}{pair(362, "Rs. 1,250/-", "1250", "कॉमा")}{pair(474, "1250/-", "1250", "स्लैश")}{pair(610, "03-10-26", "3 Oct 2026", "तारीख़")}{pair(722, "03.10.2026", "3 Oct 2026", "महीना")}{tag(990, 885, "an example", g(1, w="थ्री", fx="pop"), "b", 32)}
+{editor(990, 250, 860, 345, "desk.py", [('m = re.fullmatch(', g(0)), ('    r"(₹|rs\\.?)?\\s*(\\d[\\d,]*)\\s*(/-)?",', g(0)), ('    text, re.I)', g(0)), ('if not m:', g(1, w="समझ न")), ('    return None   # do not guess', g(1, w="अंदाज़े"))], 31)}
 <div style="position:absolute;left:990px;top:640px;width:860px;border-radius:18px;background:#fff2b3;color:#3a2a16;padding:38px 44px;box-sizing:border-box" {g(1, w="पीली", fx="pop")}><div style="display:grid;grid-template-columns:1fr 1fr 1fr;font:700 40px JB"><span>tea</span><span>about 300</span><span style="font-family:Inter;font-weight:900">Check</span></div></div>
 {tag(990, 800, "You look at the yellow rows", g(1, w="आप देख", fx="pop"), "", 40)}{tag(70, 862, "Day first, the Indian way", g(0, w="भारत", fx="pop"), "b", 40)}</section>""")
 
@@ -134,19 +135,20 @@ sorted_ = lambda i, t, h, w: f'<div style="position:absolute;left:70px;top:{250 
 S.append(f"""<section class="scene" data-scene="sort">{prog(2, (1,))}{ch("TEST 2", "“Which head is this note?”")}
 {sorted_(0, "chai samosa, team meeting", "Food", "चाय समोसा")}{sorted_(1, "rickshaw bank gaya tha", "Travel", "रिक्शा")}{sorted_(2, "door lock new", "Repairs", "ताला")}
 {birdbox(1500, 480, .8, "read", g(0, .1, fx="pop"))}
-<div style="position:absolute;left:70px;top:812px;display:flex;gap:14px;font:800 29px Inter;white-space:nowrap" {g(1, w="छह मद", fx="pop")}>{"".join(f'<span style="background:#e7c069;color:#2d1a0a;border-radius:10px;padding:14px 20px">{h}</span>' for h in HOLES[:6])}<span style="background:{YEL};color:#10253f;border-radius:10px;padding:14px 20px;box-shadow:0 0 0 5px #fff" {g(1, w="चेक", fx="pop")}>Check = not sure</span></div>
-{card(1230, 700, 620, 320, f'<div style="font:900 128px/1 Inter Display,Inter;letter-spacing:-6px;color:{GRN}">{RIGHT} / 80</div><p style="font-size:36px;margin-top:22px;color:#eef3fb">notes sorted right</p>', g(1, w="सतहत्तर", fx="pop"), "padding:62px 48px;background:#17304f;z-index:3")}{tag(70, 930, "🔒 No names, no amounts sent to the AI", g(1, w="भेजी", fx="pop"), "b", 40)}</section>""")
+<div style="position:absolute;left:70px;top:812px;display:flex;gap:10px;font:800 25px Inter;white-space:nowrap" {g(1, w="छह मद", fx="pop")}>{"".join(f'<span style="background:#e7c069;color:#2d1a0a;border-radius:10px;padding:14px 15px">{h}</span>' for h in HOLES[:6])}<span style="background:{YEL};color:#10253f;border-radius:10px;padding:14px 15px;box-shadow:0 0 0 5px #fff" {g(1, w="चेक", fx="pop")}>Check?</span></div>
+{card(1230, 700, 620, 320, f'<div style="font:900 128px/1 Inter Display,Inter;letter-spacing:-6px;color:{GRN}">{RIGHT} / 80</div><p style="font-size:36px;margin-top:22px;color:#eef3fb">notes sorted right</p>', g(1, w="सतहत्तर", fx="pop"), "padding:62px 48px;background:#17304f;z-index:3")}{tag(70, 930, "🔒 The AI gets only the Note column", g(1, w="भेजे", fx="pop"), "b", 40)}</section>""")
 
 # 8 ---- three misses
 W = {w[1]: w for w in D["wrong"]}
+METRO = next(c for c in C if c[2] == "metro card recharge")
 assert W["metro card recharge"][3] == "Phone and internet" and W["landline bill"][3] == W["calculator for accounts"][3] == "Check"
 S.append(f"""<section class="scene" data-scene="miss">{prog(2, (1,))}{ch("TEST 2", "The three misses")}
 <div style="position:absolute;left:250px;top:350px" {g(0, w="दो में", fx="pop")}>{letter("landline bill", 340, STAMPS[1], size=36)}</div><div style="position:absolute;left:250px;top:570px" {g(0, w="दो में", fx="pop", d=.3)}>{letter("calculator for accounts", 340, STAMPS[2], size=32)}</div>
 {card(490, 300, 440, 330, f'<h3 style="font-size:66px;color:{YEL}">Check</h3><p style="font-size:34px;line-height:1.4;margin-top:18px;color:#eef3fb">“I am not sure.”<br>A good answer.</p>', g(0, w="चेक", fx="pop"), "padding:64px 46px")}
 <div style="position:absolute;left:1220px;top:360px" {g(1, w="मेट्रो", fx="pop")}>{letter("metro card <u style=\'text-decoration-thickness:5px;text-decoration-color:#e2574c\'>recharge</u>", 460, STAMPS[0], size=44)}</div>{birdbox(1660, 395, .6, "count", g(1, .1, fx="pop"))}
-<div class="bub" style="left:990px;top:528px;font-size:46px;padding:22px 40px;color:#b3261e" {g(1, w="फ़ोन के", fx="pop")}>“Phone and internet”<small>one word fooled it</small></div>
-{grid(70, 740, 1120, (1.1, .8, 2.1, .8, 1.7), [(["Date", "Name", "Note", "Amount", "Head"], "", "background:#1f3b33"), (["05/11/2026", "Asha", "metro card recharge", "171", f'<b {g(1, w="सही मद", fx="mark")} style="font-weight:800">Travel ▾</b>'], "", "")], g(1, w="शीट में", fx="pop"), 32, 72)}
-{card(1230, 740, 620, 216, two("The total follows", "change the head, Excel adds again", f"font-size:46px;color:{GRN}", 33), g(1, w="अपने आप", fx="pop"), "padding:52px 44px")}</section>""")
+<div class="bub" style="left:990px;top:528px;font-size:46px;padding:22px 40px;color:#b3261e" {g(1, w="फ़ोन के", fx="pop")}>“Phone and internet”<small>maybe one word fooled it</small></div>
+{grid(70, 740, 1120, (1.15, .75, 2.1, .95, 1.2), [(["Date", "Name", "Note", "Amount", "Head"], "", "background:#1f3b33"), ([f"{METRO[0]:%d/%m/%Y}", METRO[1], METRO[2], METRO[3], f'<b {g(1, w="सही मद", fx="mark")} style="font-weight:800">Travel ▾</b>'], "", "")], g(1, w="शीट में", fx="pop"), 32, 72)}
+{card(1230, 740, 620, 216, two("The total follows", "new head, new sum in Excel", f"font-size:46px;color:{GRN}", 33), g(1, w="अपने आप", fx="pop"), "padding:52px 44px")}</section>""")
 
 # 9 ---- test 3
 short = ["Total for Travel", "Claims above 1000", "Average for Food", "Food claimed by Kabir", "Travel in November", "Asha's biggest claim", "Who made the biggest claim", "How many different people", "Total on weekends", "Above 2000: ask the manager"]
@@ -163,27 +165,27 @@ S.append(f"""<section class="scene" data-scene="formula">{prog(3, (1, 2))}{ch("T
 
 # 10 ---- the 6-row test
 mini = [(["Date", "Name", "Note", "Amount", "Head"], "", "background:#1f3b33")] + [([f"{r[0]:%d/%m/%Y}", r[1], r[2], r[3], r[4]], g(0, w="छोटी शीट", fx="pop", d=.12 * i), "") for i, r in enumerate(MINI)]
-step = lambda x, n, t, a, c=GRN: card(x, 740, 270, 130, f'<div style="font:900 62px/1 Inter Display,Inter;color:{c}">{n}</div><p style="font-size:27px;margin-top:10px;color:#dbe6f5">{t}</p>', a, "padding:20px 32px")
+step = lambda x, n, t, a, c=GRN: card(x, 734, 270, 156, f'<div style="font:900 62px/1 Inter Display,Inter;color:{c}">{n}</div><p style="font-size:27px;margin-top:10px;color:#dbe6f5">{t}</p>', a, "padding:20px 32px")
 S.append(f"""<section class="scene" data-scene="six">{prog(4, (1, 2, 3))}{ch("THE CHECK", "The 6-row test")}
 {grid(70, 250, 1010, (1.35, .9, .9, 1, 1), mini, "", 32, 58)}
 {card(1120, 250, 730, 214, f'<p style="margin:0;font:700 31px Inter;color:#9fb3cf">How many different people?</p><p style="font-size:44px;margin-top:16px">In your head: <b style="color:{GRN}">3</b><br>The formula: <b style="color:{RED}">{R0[7]["mini"]}</b> ❌</p>', g(0, w="मन में", fx="pop"), "padding:30px 44px")}
-{card(1120, 490, 730, 224, f'<div style="display:flex;align-items:center;gap:32px"><div style="font:900 118px/1 Inter Display,Inter;letter-spacing:-5px;color:{GRN}">5 / 5</div><p style="margin:0;font-size:35px;line-height:1.35;color:#eef3fb">wrong formulas caught in our test</p></div>', g(1, w="पाँचों", fx="pop"), "padding:52px 44px")}
+{card(1120, 490, 730, 224, f'<div style="display:flex;align-items:center;gap:32px"><div style="font:900 118px/1 Inter Display,Inter;letter-spacing:-5px;white-space:nowrap;color:{GRN}">5 / 5</div><p style="margin:0;font-size:35px;line-height:1.35;color:#eef3fb">wrong formulas caught in our test</p></div>', g(1, w="पाँचों", fx="pop"), "padding:52px 44px")}
 {step(70, "5", "first try", g(1, w="ए-आई को", fx="pop"), YEL)}{arrow(352, 770, g(1, w="यह आया", fx="pop"), 86)}{step(440, "6", "told once", g(1, w="सही जवाब", fx="pop"), YEL)}{arrow(722, 770, g(1, w="दो बार", fx="pop"), 86)}{step(810, "7", "told twice", g(1, w="सात", fx="pop"))}
-<div class="bub" style="left:1120px;top:742px;font-size:36px;padding:20px 36px" {g(1, w="यह आया", fx="pop")}>“It shows 5. The right answer is 3.”<small>send this back to the AI</small></div>
-<div style="position:absolute;left:70px;top:912px;display:flex;align-items:center;gap:22px;font:800 40px JB;white-space:nowrap"><span style="background:#17304f;border-radius:14px;padding:22px 30px" {g(2, w="एक शर्त", fx="pop")}>SUMIF <em style="font:600 30px Inter;color:#b9c9e0">1 condition</em></span><span style="background:#17304f;border-radius:14px;padding:22px 30px;box-shadow:0 0 0 4px {YEL}" {g(2, w="दो शर्तों", fx="pop")}>SUMIF<b style="color:{YEL}">S</b> <em style="font:600 30px Inter;color:#b9c9e0">2 or more</em></span><span style="font-size:31px;color:#cfe0f5" {g(2, w="दो शर्तों", fx="pop", d=.5)}>=SUMIFS(D2:D81,B2:B81,"Kabir",E2:E81,"Food")</span></div></section>""")
+<div class="bub" style="left:1120px;top:738px;font-size:36px;padding:20px 36px" {g(1, w="यह आया", fx="pop")}>“It shows 5. The right answer is 3.”<small>send this back to the AI</small></div>
+<div style="position:absolute;left:70px;top:912px;display:flex;align-items:center;gap:22px;font:800 40px JB;white-space:nowrap"><span style="background:#17304f;border-radius:14px;padding:22px 30px" {g(2, w="सम-इफ़ लिखा", fx="pop")}>SUMIF <em style="font:600 30px Inter;color:#b9c9e0">1 condition</em></span><span style="background:#17304f;border-radius:14px;padding:22px 30px;box-shadow:0 0 0 4px {YEL}" {g(2, w="दो शर्तें", fx="pop")}>SUMIF<b style="color:{YEL}">S</b> <em style="font:600 30px Inter;color:#b9c9e0">2 or more</em></span><span style="font-size:31px;color:#cfe0f5" {g(2, w="रक़म वाला", fx="pop")}>=SUMIFS(<b style="color:{YEL}">D2:D81</b>,B2:B81,"Kabir",E2:E81,"Food")</span></div></section>""")
 
 # 11 ---- the finished sheet (after the three notes were put right by hand)
 tot = {h: sum(c[3] for c in C if c[4] == h) for h in HOLES[:6]}
 cnt = Counter(c[4] for c in C)
-res = [(["Head", "Total", "Claims"], "", "background:#1f3b33")] + [([h, f"{tot[h]:,}", cnt[h]], g(0, w="हर मद", fx="pop", d=.12 * i), "") for i, h in enumerate(HOLES[:6])] + [(["Check", "0", "0"], g(0, w="हर मद", fx="pop", d=.8), "color:#ffe08a"), (["All heads", f"{TOTAL:,}", "80"], g(0, w="सब मदों", fx="pop"), "font-weight:800"), (["All rows", f"{TOTAL:,}", "80"], g(0, w="सब लाइनों", fx="pop"), "font-weight:800"), (["Same?", '<b style="color:#58c17c;font-weight:900">OK</b>', '<b style="color:#58c17c;font-weight:900">OK</b>'], g(1, w="ओके", fx="pop"), "")]
+res = [(["Head", "Total", "Claims"], "", "background:#1f3b33")] + [([h, f"{tot[h]:,}", cnt[h]], g(0, w="हर मद", fx="pop", d=.12 * i), "") for i, h in enumerate(HOLES[:6])] + [(["Check", "0", "0"], g(0, w="हर मद", fx="pop", d=.8), "color:#ffe08a"), (["All heads", f"{TOTAL:,}", "80"], g(0, w="सब मदों", fx="pop"), "font-weight:800"), (["All rows", f"{TOTAL:,}", "80"], g(0, w="सब लाइनों", fx="pop"), "font-weight:800"), (["Not a number", "0", "amounts"], g(0, w="सब लाइनों", fx="pop", d=.4), "color:#ffe08a"), (["Same?", '<b style="color:#58c17c;font-weight:900">OK</b>', '<b style="color:#58c17c;font-weight:900">OK</b>'], g(1, w="ओके", fx="pop"), "")]
 S.append(f"""<section class="scene" data-scene="result">{prog(4, (1, 2, 3))}{ch("THE RESULT", "Every rupee has a head")}
-{grid(70, 250, 900, (1.7, 1, .8), res, "", 34, 64)}
-<div data-live="amach" style="position:absolute;left:1420px;top:560px" {g(0, .1, fx="pop")}>{machine(.72)}</div>
-{card(1010, 850, 410, 170, two("Same = OK", "no rupee is missing", f"font-size:44px;color:{GRN}", 32), g(1, w="छूटा नहीं", fx="pop"), "padding:36px 40px")}{card(1440, 850, 410, 170, two("🔒 A new file", "yours stays as it was", "font-size:44px", 32), g(1, w="असली फ़ाइल", fx="pop"), "padding:36px 40px")}</section>""")
+{grid(70, 250, 900, (1.7, 1, .8), res, "", 33, 60)}
+<div data-live="amach" style="position:absolute;left:1430px;top:470px" {g(0, .1, fx="pop")}>{machine(.7)}</div>
+{card(1010, 850, 410, 170, two("OK or CHECK", "CHECK = unread amount", f"font-size:42px;color:{GRN}", 28), g(1, w="चेक लिखा", fx="pop"), "padding:36px 40px")}{card(1440, 850, 410, 170, two("🔒 A new file", "yours stays as it was", "font-size:44px", 32), g(1, w="असली फ़ाइल", fx="pop"), "padding:36px 40px")}</section>""")
 
 # 12 ---- cinematic
 S.append(f"""<section class="scene" data-scene="demo">{V2CSS}{prog(None, (1, 2, 3, 4))}{ch("ONE NIGHT", "At the post office")}
-<div class="cine" data-live="acine" style="background:#0d2f30"><div class="st3"><div class="w3">{WORLD}</div></div><div class="capt" style="z-index:32"><b>01</b><span></span></div></div></section>""")
+<div class="cine" data-live="acine" style="background:radial-gradient(1500px 800px at 50% 34%,#2f8078,#1c5753 50%,#0d2f30)"><div class="st3"><div class="w3">{WORLD}</div></div><div class="capt" style="z-index:32"><b>01</b><span></span></div></div></section>""")
 
 # 13 ---- repo
 S.append(f"""<section class="scene" data-scene="repo">{prog(None, (1, 2, 3, 4))}{ch("THE CODE", "Free on GitHub")}
@@ -212,10 +214,11 @@ function world(el,t,t0,every,mode,num,roll,amt){
  const m=el.querySelector('.mc');m.style.transform=`translate3d(${MX}px,170px,40px)`;show(m,num,roll,t);m.querySelector('.lev').style.transform=`rotate(${roll?Math.abs(Math.sin(t*5))*70:0}deg)`;
  let got=[0,0,0,0,0,0,0];
  el.querySelectorAll('.lt').forEach((l,i)=>{const h=+l.dataset.h,u=(t-t0-i*every)/1.5;if(u>=1)got[h]++;if(u<=0||u>=1){l.style.opacity=0;return;}
-  const a=io(cl(u/.42)),b=io(cl((u-.42)/.58)),[hx,hy]=POS[h],x0=OX+140,y0=470,x1=OX+430,y1=40,x=u<.42?x0+(x1-x0)*a:x1+(hx-x1)*b,y=u<.42?y0+(y1-y0)*a:y1+(hy+10-y1)*b-Math.sin(b*Math.PI)*170,z=u<.42?240+60*a:300-720*b;
+  const a=io(cl(u/.42)),b=io(cl((u-.42)/.58)),[hx,hy]=POS[h],x0=OX+140,y0=400,x1=OX+430,y1=40,x=u<.42?x0+(x1-x0)*a:x1+(hx-x1)*b,y=u<.42?y0+(y1-y0)*a:y1+(hy+10-y1)*b-Math.sin(b*Math.PI)*170,z=u<.42?330:330-750*b;
   l.style.opacity=u>.95?(1-u)/.05:1;l.style.transform=`translate3d(${x}px,${y}px,${z}px) rotate(${Math.sin(u*7+i)*9*(1-b)}deg) scale(${1-.45*b})`;});
- el.querySelectorAll('.hole').forEach((x,i)=>{const n=got[i]*4+(amt||0);const k=x.querySelector('.in');if(k.dataset.n!=n){k.dataset.n=n;let s='';for(let j=0;j<Math.min(n,9);j++)s+=`<i style="left:${j*30}px;height:${120+(j*37+i*23)%60}px;transform:rotate(${(j*13+i*7)%9-4}deg)"></i>`;k.innerHTML=s;}
+ el.querySelectorAll('.hole').forEach((x,i)=>{const n=i===6?Math.min(2,got[i]*2):got[i]*4+(amt||0);const k=x.querySelector('.in');if(k.dataset.n!=n){k.dataset.n=n;let s='';for(let j=0;j<Math.min(n,9);j++)s+=`<i style="left:${j*30}px;height:${120+(j*37+i*23)%60}px;transform:rotate(${(j*13+i*7)%9-4}deg)"></i>`;k.innerHTML=s;}
   if(i===6)x.style.filter=mode==='check'?`brightness(${1.3+.5*Math.sin(t*7)})`:'none';});
+ el.querySelectorAll('.pl').forEach((l,i)=>{l.style.opacity=1-sm(t0+(11-i)*every,t0+(11-i)*every+.2,t);});
  const hm=el.querySelector('.hm'),hh=el.querySelector('.hh');hm.style.transform=`rotate(${t*60}deg)`;hh.style.transform=`rotate(${300+t*5}deg)`;}
 window.LIVE.aowl=function(el,t){owlLife(el,t,el.dataset.mode);};
 window.LIVE.amach=function(el,t,s){const a=s.steps[0]+.4,b=s.steps[0]+s.lens[0]*.45,r=t<b;show(el,r?0:TOTAL,r&&t>a,t);el.querySelector('.lev').style.transform=`rotate(${r&&t>a?Math.abs(Math.sin(t*5))*70:0}deg)`;};
@@ -242,7 +245,7 @@ for part_ in S:                                                            # eve
     for t in re.findall(r"<[^>]*data-s=[^>]*>", part_):
         s, w = re.search(r'data-s="(\d+)"', t)[1], re.search(r'data-w="([^"]+)"', t)
         if k != "intro" and (int(s) >= len(SAY[k]) or (w and w[1] not in val(SAY[k][int(s)]))): raise SystemExit(f"{k} line {s}: '{w and w[1]}' is not spoken")
-page = f'''<!doctype html><html><head><meta charset="utf-8"><style>{CSS}.brand{{z-index:40}}.ed .body,.term .body,.win,.card h3{{font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0}}.grid{{position:absolute;border-radius:14px;overflow:hidden;background:#10231c;box-shadow:0 24px 60px #0006;color:#eef7f1;font-family:Inter;font-weight:600}}.grid span{{display:flex;align-items:center;padding:0 16px;border-right:1px solid #2f5a47;border-top:1px solid #2f5a47;white-space:nowrap}}.grid .rn{{justify-content:center;padding:0;background:#214a36;color:#cfe8da;font-weight:700}}.bub.j{{background:#10253f}}.ed .body,.term .body{{font-family:JB,'Noto Sans Devanagari'}}</style></head><body><div class="bgfx"></div>
+page = f'''<!doctype html><html><head><meta charset="utf-8"><style>{CSS}.brand{{z-index:40}}.ed .body,.term .body,.win,.card h3{{font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0}}.grid{{position:absolute;border-radius:14px;overflow:hidden;background:#10231c;box-shadow:0 24px 60px #0006;color:#eef7f1;font-family:Inter;font-weight:600}}.grid span{{min-width:0;overflow:hidden;display:flex;align-items:center;padding:0 16px;border-right:1px solid #2f5a47;border-top:1px solid #2f5a47;white-space:nowrap}}.grid .rn{{justify-content:center;padding:0;background:#214a36;color:#cfe8da;font-weight:700}}.bub.j{{background:#10253f}}.hcap,.capt{{background:#0b1a2dd9;border-radius:16px;padding:14px 24px!important}}.ed .body,.term .body{{font-family:JB,'Noto Sans Devanagari'}}</style></head><body><div class="bgfx"></div>
 <div class="brand"><img src="../../assets/brand/logo_v2.png" style="height:56px">Python for <i>AI</i></div>
 {"".join(S)}<script>{LIVEJS}{JS}</script></body></html>'''
 (HERE / "templates" / "pfa_ai_excel.html").write_text(page, encoding="utf-8")
