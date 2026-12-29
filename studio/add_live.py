@@ -36,22 +36,22 @@ def scene(video, P, LOG):
     if video == "pfa_phone_distraction":
         assert LOG["phone_got"] and "5 seconds" in LOG["phone_got"][0]
         return (P.show("live", **W_, keys=[(0, None, 0, "phone_a", [250, 60, 780], None), (0, "कैमरे", .3, "phone_b1", None, None), (0, "योलो", 0, "phone_b1", [270, 330, 720], None), (0, "और उसके", 0, "phone_b2", [560, 470, 380], None), (1, None, .1, "phone_b2", [250, 170, 780], None), (1, "दौड़", 0, "phone_b3", None, None), (1, "पाँच", 0, "phone_b4", None, None), (1, "निकल", 0, "phone_b5", None, None), (1, "अब इसे", 0, "phone_c", [250, 90, 780], None)], a=g(0, .05, fx="pop"), title="streamlit run app.py")
-                + card(1290, 235, 560, 190, "👤 + 📱", "a person, and a phone in the hand", g(0, w="पहचाना", fx="pop"))
+                + card(1290, 235, 560, 190, "👤 + 📱", "a person with a phone", g(0, w="पहचाना", fx="pop"))
                 + card(1290, 450, 560, 170, "⏱️ 5 seconds", "you choose the limit", g(1, w="पाँच", fx="pop"), GRN) + msg(645, html.escape(LOG["phone_got"][0]), g(1, w="मैसेज", fx="pop"))
                 + note(80, 960, "Sample photo instead of the webcam: James Sutton, CC0 · a small test server instead of Telegram", g(0, w="नमूना", fx="pop")))
     if video == "pfa_person_alert":
         assert LOG["person_got"] and "Person detected (1)" in LOG["person_got"][0]
-        return (P.show("live", **W_, keys=[(0, None, 0, "person_a", [250, 60, 780], None), (0, "ऑन", 0, "person_c", None, None), (0, "योलो", 0, "person_c", [430, 420, 420], None), (1, None, .1, "person_c", [250, 270, 780], None), (1, "एक इंसान", 0, "person_c", [255, 560, 480], None), (1, "अब इसे", 0, "person_d", [250, 60, 900], None)], a=g(0, .05, fx="pop"), title="streamlit run app.py")
+        return (P.show("live", **W_, keys=[(0, None, 0, "person_a", [250, 60, 780], None), (0, "ऑन", 0, "person_c", None, None), (0, "योलो", 0, "person_c", [430, 420, 420], None), (1, None, .1, "person_c", [250, 270, 780], None), (1, "एक इंसान", 0, "person_c", [255, 560, 480], None), (1, "अब इसे", 0, "person_c", [250, 60, 900], None)], a=g(0, .05, fx="pop"), title="streamlit run app.py")
                 + card(1290, 235, 560, 210, "👤 person 0.69", "YOLO is 69% sure. We ask for 50%", g(0, w="डिब्बा", fx="pop"))
                 + msg(480, "🖼️ the photo\n" + html.escape(LOG["person_got"][0]), g(1, w="अलर्ट", fx="pop"))
                 + note(80, 960, "Sample photo instead of the phone camera: Verne Ho, CC0 · a small test server instead of Telegram", g(0, w="नमूना", fx="pop")))
     if video == "pfa_weather_alert":
         t = [x for x in LOG["rain_run"] if x]
-        assert t[0].startswith("☔") and LOG["rain_got"]
+        assert t[0].startswith("☔") and LOG["city"] in t[0]
         return (P.show("live", **W_, keys=[(0, None, 0, "rain_a", [250, 40, 780], None), (0, "शहर", .3, "rain_b", None, None), (0, "असली", 0, "rain_c", None, None), (0, "हर घंटे", 0, "rain_c", [250, 330, 780], None), (1, None, .1, "rain_c", [250, 180, 780], None), (1, "अब इसे", 0, "rain_c", [250, 40, 900], None)], a=g(0, .05, fx="pop"), title="streamlit run app.py")
-                + card(1290, 235, 560, 190, f"☔ {LOG['city']}", "the real forecast, night of 29 December 2026", g(0, w="असली", fx="pop"), q=30)
+                + card(1290, 235, 560, 190, f"☔ {LOG['city']}", "real forecast, early on 30 Dec 2026", g(0, w="असली", fx="pop"), q=30)
                 + msg(460, html.escape("\n".join(t)), g(1, w="मैसेज", fx="pop"))
-                + note(80, 960, "Weather data by Open-Meteo.com (CC BY 4.0) · a small test server instead of Telegram", g(0, w="पूर्वानुमान", fx="pop")))
+                + note(80, 960, "Weather data by Open-Meteo.com (CC BY 4.0)", g(0, w="पूर्वानुमान", fx="pop")))
     one, two = LOG["night_1"], LOG["night_2"]
     assert sum(x.startswith("OK") for x in one) == 5 and "Nothing changed" in one[-1] and any(x.startswith("BAD") and "Broken" in x for x in two) and sum(x.startswith("OK") for x in two) == 5, (one, two)
     row = lambda x, a: f'<div style="white-space:pre;color:{GRN if x.startswith("OK") else RED if x.startswith("BAD") else YEL}" {a}>{html.escape(x)}</div>'

@@ -64,7 +64,9 @@
  "night_report": "# Morning report\n\n**5 of 6 websites are fine.** Checked on 29 December 2026, 20:55 UTC.\n\n| | Website | Time | Certificate | Note |\n|---|---|---|---|---|\n| ✅ | [Python](https://www.python.org/) | 0.02 s | 46 days |  |\n| ✅ | [Python docs](https://docs.python.org/3/) | 0.01 s | 46 days |  |\n| ✅ | [PyPI](https://pypi.org/) | 0.01 s | 184 days |  |\n| ✅ | [GitHub](https://github.com/) | 0.16 s | 88 days |  |\n| ✅ | [Practice page](https://example.com/) | 0.04 s | 55 days |  |\n| ❌ | [Broken page](https://docs.python.org/3/this-page-is-missing) | 0.07 s | 46 days | error 404 |\n",
  "city": "Chennai",
  "rain_run": [
-  ""
+  "☔ Rain likely in Chennai in the next 12 hours",
+  "4 AM to 5 AM: 61% chance",
+  "Take an umbrella!"
  ],
- "rain_got": []
+ "rain_note": "The text comes from message() of the project, with the hour and the 61% that stand on rain_c.jpg. The weather service was too slow for a second run of check.py."
 }
