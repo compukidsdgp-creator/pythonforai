@@ -82,6 +82,13 @@ def test_it_stops(monkeypatch):
     n = []; monkeypatch.setattr(agent, "think", lambda m, t=True: n.append(1) or say("search", query="octopus")); assert agent.research("x", show=lambda *_: 0) == [] and len(n) == agent.STEPS
 
 
+def test_the_new_tool_from_the_readme(monkeypatch, tmp_path):
+    code = (Path(__file__).resolve().parents[1] / "README.md").read_text(encoding="utf-8").split("```python")[1].split("```")[0]; exec(code, tools.__dict__)
+    (tmp_path / "my notes").mkdir(); (tmp_path / "my notes" / "sea.txt").write_text("On Monday we saw a small octopus near the old harbour wall. It was as brown as the stones.", encoding="utf-8"); monkeypatch.chdir(tmp_path)
+    assert tools.my_notes("Octopus").startswith("PAGE sea.txt\n1: On Monday") and "saved" in tools.note("sea.txt", "1") and tools.my_notes("volcano") == "Nothing found." and agent.link("sea.txt") == "" and "wiki/Mimic_octopus" in agent.link("Mimic octopus")
+    del tools.my_notes
+
+
 def test_no_internet(monkeypatch):
     def broken(**_): raise requests.ConnectionError()
     monkeypatch.setattr(tools, "ask", broken); assert "did not answer: ConnectionError" in agent.do("search", {"query": "octopus"}, (seen := set())) and not seen

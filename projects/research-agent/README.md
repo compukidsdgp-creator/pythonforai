@@ -48,7 +48,23 @@ We built it this way after our first versions. One of them wrote that octopuses 
 - It asks Wikipedia only a few times for each question. Do not run hundreds of questions in a row.
 
 ## Add your own tool
-Write a function in `tools.py`, describe it in `TOOLS` in `agent.py`, and add one line to `do()`. The AI reads the description and decides when to use it.
+For example, a search in your own text files. The AI reads the description and decides when to use it. Your files stay on your computer.
+
+1. At the end of `tools.py`:
+```python
+from pathlib import Path
+def my_notes(word):
+    for f in Path('my notes').glob('*.txt'):
+        text = f.read_text('utf-8')
+        if word.lower() in text.lower():
+            pages[f.name] = cut(text)
+            return numbered(f.name)
+    return 'Nothing found.'
+```
+2. In `TOOLS` in `agent.py`: `tool("my_notes", "Search my own notes.", word="one word"),`
+3. In `do()`, below the line for `note`: `if name == "my_notes": return tools.my_notes(args["word"])`
+
+`pages` makes the sentences of your file quotable, exactly like a Wikipedia page.
 
 ## Tests
 `pip install pytest`, then `pytest -q`. No internet and no AI model needed. They run on Windows and Linux.
