@@ -93,7 +93,8 @@ S.append(f"""<section class="scene" data-scene="live">{SCRCSS}{ch("THE REAL PROG
 {P.show("live", 90, 225, 400, 790, [(0, None, 0, "f_a", [0, 30, 390], None)] + P.typing(0, "लिखती", 0, "f_n", .2) + P.typing(0, "लिखती", .9, "f_m", .12) + P.typing(0, "बहन", 0, "f_w", .22) + [(1, None, 0, "f_y", None, None), (1, "सेंड", .1, "f_y", None, [47, 435]), (1, "सेव", 0, "f_z", None, None)], g(0, .05, fx="pop"), "pho")}
 {P.show("live", 560, 300, 1290, 640, [(0, None, 0, "f_a", [0, 330, 390], None)] + P.typing(0, "लिखती", 0, "f_n", .2) + P.typing(0, "लिखती", .9, "f_m", .12) + [(0, "बहन", -.7, "f_m05", [0, 548, 390], None)] + P.typing(0, "बहन", 0, "f_w", .22), g(0, .3, fx="pop", until=1), title="a closer look", wide=(390, 780))}
 {tag(560, 230, "📱 The customer's phone, through a link", g(0, w="फ़ोन", fx="pop", until=1), "", 36)}{tag(1340, 230, "Invented name and enquiry", g(0, w="पूजा", fx="pop", until=1), "b", 34)}
-{mailcard(560, 235, 1290, 640, LOG["mail"], g(1, w="मेल भी", fx="pop", until=2), 36)}{tag(560, 910, "Written at once, without any AI", g(1, w="तुरंत", fx="pop", until=2), "b", 36)}
+{P.show("live", 560, 300, 1290, 640, [(1, None, 0, "f_y", [0, 240, 390], None), (1, "सेंड", .1, "f_y", None, [47, 435]), (1, "सेव", 0, "f_z", [0, 60, 390], None)], g(1, .05, fx="pop", until=2), title="a closer look", wide=(390, 780))}
+{mailcard(560, 235, 1290, 710, LOG["mail"], g(1, w="मेल भी", fx="pop", until=2), 36)}{tag(560, 960, "Written at once, without any AI", g(1, w="तुरंत", fx="pop", until=2), "b", 36)}
 {P.show("live", 540, 225, 1310, 790, [(2, None, 0, "board_pooja_new", FULL, None), (2, "बोर्ड", .4, "board_pooja_new", TOPB, None), (2, "सेकंड", 0, "board_pooja_hot", near(PO), None), (2, "क्या ए-आई", 0, "board_pooja_hot", [0, 0, 1280], None)], g(2, .05, fx="pop"), title="localhost:8502 · the board of the shop")}
 {tag(990, 860, "🔴 Hot = talk to her today", g(2, w="हॉट", fx="pop"), "", 44)}{tag(990, 940, "Is the AI always right?", g(2, w="हर बार", fx="pop"), "b", 40)}</section>""")
 
@@ -160,6 +161,7 @@ S.append(f"""<section class="scene" data-scene="client">{ch("MAKE IT YOUR OWN", 
 {card(70, 240, 1180, 130, '<h3 style="font-size:42px">📁 lead-desk → 📁 lead-desk-mithai</h3>', g(0, w="फ़ोल्डर", fx="pop"), "padding:40px 46px")}{tag(860, 278, "a clean copy for each shop", g(0, w="डेटा", fx="pop"), "", 28)}
 {editor(70, 400, 1180, 560, "client.toml", [(l, g(*((0, None, "एक फ़ाइल") if i == 0 else (1, None, w)))) for i, (l, w) in enumerate(zip(CT, ("नाम", "बेचती", "बेचती", "उदाहरण", "जवाब", "जवाब", "जवाब")))], 31)}
 {tag(90, 985, "👀 Let the owner read the reply once", g(1, w="पढ़वा", fx="pop"), "b", 36)}
+{P.show("client", 1380, 215, 400, 800, [(0, None, 0, "f_a", [0, 30, 390], None)], g(0, .1, fx="pop", until=2), "pho")}{tag(1290, 540, "the old shop", g(0, w="नया क्लाइंट", fx="pop", until=2), "", 34)}
 {P.show("client", 1380, 215, 400, 800, [(2, None, 0, "g_a", [0, 30, 390], None)] + P.typing(2, "कबीर", 0, "g_n", .16) + P.typing(2, "कबीर", .6, "g_m", .1) + P.typing(2, "पचास", 0, "g_w", .12) + [(2, "माँगी", .6, "g_z", None, None)], g(2, .05, fx="pop"), "pho")}
 {P.show("client", 70, 400, 1180, 560, [(2, None, 0, "board_b", [60, 90, 760], None)], g(2, w="इसी दुकान", fx="pop"), title="the board of the sweet shop")}</section>""")
 

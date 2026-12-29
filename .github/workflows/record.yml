@@ -36,4 +36,4 @@ jobs:
           git add studio/screens
           git diff --cached --quiet && exit 0
           git commit -q -m "record: real screens for $VIDEO [skip ci]"
-          for i in 1 2 3 4; do git pull -q --no-rebase origin main && git push -q && break; sleep 5; done
+          for i in 1 2 3 4; do git pull -q --no-rebase -X ours origin main && git push -q && break; sleep 5; done
