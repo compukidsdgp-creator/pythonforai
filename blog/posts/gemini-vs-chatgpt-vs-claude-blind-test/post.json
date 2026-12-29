@@ -73,55 +73,59 @@
    "Three cars, one road"
   ],
   [
-   25,
+   26,
    "The rules, and one confession"
   ],
   [
-   56,
+   59,
    "The prompt"
   ],
   [
-   74,
+   77,
    "Three apps, no names"
   ],
   [
-   96,
+   101,
    "Twelve tests on a phone screen"
   ],
   [
-   115,
+   120,
    "100 shared by three"
   ],
   [
-   133,
+   140,
    "Six friends, seven expenses"
   ],
   [
-   150,
+   159,
    "The question that two apps missed"
   ],
   [
-   177,
+   185,
    "How much does it matter?"
   ],
   [
-   194,
+   203,
+   "One weak spot in each app"
+  ],
+  [
+   222,
    "Who built which app?"
   ],
   [
-   219,
+   257,
    "Three lessons for your prompts"
   ],
   [
-   239,
+   280,
    "The whole road"
   ],
   [
-   253,
+   294,
    "Check it yourself"
   ],
   [
-   265,
+   306,
    "Your challenge"
   ]
  ],
@@ -132,5 +136,5 @@
  "turn": "Give the same prompt to your favourite AI and type in our trip. Did it say 5 or 4?",
  "share": "Gemini vs ChatGPT vs Claude, a blind test with open results: ",
  "needs": "Any AI chat. For the tests: Python 3.10 or newer",
- "seconds": 295
+ "seconds": 335
 }
