@@ -135,7 +135,7 @@ def answers():
     return [(title.strip(), text.strip()) for title, _, text in parts]
 
 
-RULES = """You sort WhatsApp messages of a clothing shop. The messages mix English and Hindi, often in English letters.
+RULES = f"""You sort WhatsApp messages of a {shop.CLIENT.get('kind', 'clothing shop')}. The messages mix English and Hindi, often in English letters.
 Below are the only answers that the shop has. Pick the number of the one answer that fully answers the message.
 Pick 0 when: no answer fits fully, the message asks two different things, it is an order, a complaint, a question about one special order,
 a wish for a discount, or anything that is not about these answers. When you are not sure, pick 0. A person will then help."""
