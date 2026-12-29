@@ -1,0 +1,163 @@
+{
+ "video": "pfa_lead_form",
+ "name": "Lead desk",
+ "title": "Python lead form with auto reply and AI lead scoring",
+ "h1": "Answer the customer first. Think later.",
+ "dek": "A free Python form that saves every enquiry, answers at once, lets a small AI sort hot, warm and cold, and reminds the shop owner every morning. Part 1 of our series for freelancers.",
+ "description": "Build a Python lead form with auto reply, AI lead scoring and follow-up reminders. Free code, tested: the reply left 0.1 seconds after the click.",
+ "card": "A form that answers at night, an AI that finds the buyers, and a list for the morning.",
+ "thumb_alt": "At night a lighthouse shines on a boat with a red sail. A mail symbol says 0.1 s",
+ "category": "Projects",
+ "tech": "Streamlit",
+ "stack": [
+  "Python",
+  "Streamlit",
+  "SQLite",
+  "Ollama"
+ ],
+ "level": "You can install a Python package and run a command.",
+ "project": "projects/lead-desk",
+ "files": [
+  "leads.py",
+  "form.py"
+ ],
+ "steps": [
+  {
+   "file": "form.py",
+   "lines": [
+    "source = st.query_params",
+    "source = st.query_params"
+   ],
+   "title": "One form, many links",
+   "text": "Put ?from=instagram at the end of the address. The enquiry remembers its way."
+  },
+  {
+   "file": "leads.py",
+   "lines": [
+    "        if old := con.execute",
+    "            return old[\"id\"], False"
+   ],
+   "title": "A double click is one enquiry",
+   "text": "The same person with the same words on the same day has one key. The database refuses the second one."
+  },
+  {
+   "file": "leads.py",
+   "lines": [
+    "        con.execute(\"INSERT INTO consents",
+    "        con.execute(\"INSERT INTO consents"
+   ],
+   "title": "The permission is saved",
+   "text": "With the exact words and the date, so you can show it later."
+  },
+  {
+   "file": "leads.py",
+   "lines": [
+    "def reply_text(name):",
+    "    hello ="
+   ],
+   "title": "The reply is a fixed text",
+   "text": "The owner has read it once. It never repeats the customer's message, so your form is a poor tool for spam."
+  },
+  {
+   "file": "leads.py",
+   "lines": [
+    "        if con.execute(count, (today,))",
+    "            return \"limit of the day\""
+   ],
+   "title": "A limit for each day",
+   "text": "At most 3 instant replies to one address, and 200 in all."
+  },
+  {
+   "file": "leads.py",
+   "lines": [
+    "    r = requests.post(OLLAMA",
+    "        raise ValueError"
+   ],
+   "title": "The AI fills in a form too",
+   "text": "It may only answer hot, warm or cold, with a short reason. A strange answer is left for a person."
+  },
+  {
+   "file": "leads.py",
+   "lines": [
+    "        done = con.execute(\"\"\"UPDATE enquiries SET heat",
+    "                              WHERE id = ?"
+   ],
+   "title": "A person wins",
+   "text": "The AI can never change what a person has chosen."
+  }
+ ],
+ "chapters": [
+  [
+   0,
+   "A light that never sleeps"
+  ],
+  [
+   27,
+   "Part 1 for freelancers"
+  ],
+  [
+   45,
+   "Four steps, in this order"
+  ],
+  [
+   63,
+   "The form"
+  ],
+  [
+   82,
+   "One form, many links"
+  ],
+  [
+   103,
+   "The instant reply"
+  ],
+  [
+   121,
+   "AI first or reply first?"
+  ],
+  [
+   143,
+   "Hot, warm or cold?"
+  ],
+  [
+   164,
+   "The AI can be wrong"
+  ],
+  [
+   181,
+   "The double click"
+  ],
+  [
+   197,
+   "The owner's board"
+  ],
+  [
+   219,
+   "Before a real shop uses it"
+  ],
+  [
+   247,
+   "One night at the harbour"
+  ],
+  [
+   260,
+   "Three questions for the shop"
+  ],
+  [
+   278,
+   "Take the code"
+  ],
+  [
+   292,
+   "Your challenge"
+  ]
+ ],
+ "run_lead": "The idea without any AI: save, reply, then sort. Simple word rules stand in for the AI.",
+ "setup": "<li><b>Get the project</b>Download it and open a terminal in its folder.<div class=\"cmd\"><span>pip install -r requirements.txt</span><button>Copy</button></div></li>\n<li><b>Install Ollama</b>It runs AI models on your own computer. The model is a download of 3.3 GB. Without it, everything except the sorting works.<div class=\"cmd\"><span>ollama pull qwen3.5:4b</span><button>Copy</button></div></li>\n<li><b>Fill it with practice data</b>30 invented enquiries. No email account is needed: every mail is written into the folder outbox.<div class=\"cmd\"><span>python practice.py</span><button>Copy</button></div></li>\n<li><b>Open the board</b>For the owner, only on this computer.<div class=\"cmd\"><span>streamlit run board.py --server.port 8502 --server.address localhost</span><button>Copy</button></div></li>\n<li><b>Open the form</b>In a second terminal, for the customer.<div class=\"cmd\"><span>streamlit run form.py</span><button>Copy</button></div></li>\n<li><b>Set the morning mail</b>Windows Task Scheduler or cron starts this file every day. The README has the exact lines.<div class=\"cmd\"><span>python remind.py</span><button>Copy</button></div></li>",
+ "know": "<div><h3>Can customers from Instagram open it?</h3><p>Not yet. On your own computer the form opens only in the same Wi-Fi. For customers outside it needs hosting where files stay, with https. Do not use Streamlit's free Community Cloud with this database file: it does not promise to keep local files.</p></div><div><h3>What does hot, warm and cold mean?</h3><p>Hot: ready to buy, with a date, a quantity or an order. Warm: asks about price, size or delivery. Cold: does not want to buy, for example a job request.</p></div><div><h3>How good is the AI?</h3><p>A small free model, qwen3.5:4b, sorted 25 of our 30 invented enquiries as we would, and it found all 10 hot ones. We wrote the examples ourselves, so real ones can be harder.</p></div><div><h3>Is the reply really that fast?</h3><p>The mail left the program 0.05 to 0.1 seconds after the click, with a test mail server on the same computer. With a real mail account it takes some more seconds.</p></div><div><h3>Can I send from Gmail?</h3><p>Yes, with 2-Step Verification and an app password. Google advises app passwords only when a program cannot use Sign in with Google. A normal Gmail account can send up to 500 mails a day.</p></div><div><h3>Why a permission box?</h3><p>Contact people only about what they asked. Offers and news need a separate permission. For the law in your country, ask an expert.</p></div><div><h3>What does a freelancer ask the shop?</h3><p>Where do enquiries come from? Who answers today, and when? How many are lost in a week? Write the answers down, and count again after two weeks.</p></div><div><h3>Is it ready for a real shop?</h3><p>It is a good start. A public form also needs https and a CAPTCHA, and the board needs a login before anyone else may open it.</p></div>",
+ "github": "The form, the board, the morning list, 30 practice enquiries, 34 tests and our real run, under the MIT licence.",
+ "turn": "Change one question and the reply for a shop you know. Then write ten enquiries. How many did the AI sort right?",
+ "share": "A Python form that answers customers at night, free: ",
+ "needs": "Python 3.11 or newer. For the sorting: Ollama",
+ "seconds": 324
+}
