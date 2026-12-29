@@ -20,7 +20,7 @@
   "App C has the shortest page, so you scroll less. And it shows the names for every expense. So, who built which one?"
  ],
  "tests": [
-  "Now, the tests. Playwright, a Python library, opened a phone-sized screen and used every app by itself. It added friends, and it added, changed and deleted expenses.",
+  "The tests. Playwright, a Python library, opened a phone-sized screen and used every app. It added friends, then wrote, changed and deleted expenses.",
   "It turned off the internet, reloaded the page, and typed in wrong amounts. All three apps passed eleven tests!"
  ],
  "hundred": [
@@ -28,7 +28,7 @@
   "All three apps count in the smallest coin, in whole numbers, and add the one that's left to one friend's share. That's why everything adds up to exactly zero."
  ],
  "trip": [
-  "Then, a bigger test. Six friends, seven expenses, five thousand one hundred fifty in total. All three apps found the same balance for every friend.",
+  "A bigger test. Six friends, seven expenses, five thousand one hundred fifty in total. All three apps found the same balance for everyone.",
   "Three people have to pay, and three get money back. So there's one question left. What's the fewest payments?"
  ],
  "mistake": [
