@@ -1,0 +1,21 @@
+# Everything that changes from client to client. The answers stand in the folder documents.
+shop = "Demo Kapda Ghar"
+kind = "clothing shop"
+sign = "Team Demo Kapda Ghar"
+open = 10                      # the clock for the deadlines runs only while the shop is open
+close = 20
+
+# After how many open hours must a person have answered?
+[hours]
+damaged = 4
+wrong_item = 4
+late = 4
+refund = 8
+exchange = 12
+question = 12
+other = 12
+
+# One of these words, and the ticket must be answered within 1 hour.
+[urgent]
+hours = 1
+words = ["today", "tomorrow", "wedding", "marriage", "function", "urgent", "aaj", "kal", "shaadi", "shadi", "आज", "कल", "शादी", "police", "court", "legal"]
