@@ -1,5 +1,7 @@
 """Every morning:  python remind.py
 One mail to the owner with all follow-ups of today. Nobody is contacted by this file."""
+import sys
+
 import leads
 import mail
 import shop
@@ -18,8 +20,10 @@ def main():
         print("Nothing to do today.")
         return
     body, s = text(rows), mail.settings()
-    print(body)
     how = mail.send(s.get("owner", s["address"]) if s else "owner@example.com", f"{len(rows)} follow-ups today - {shop.SHOP}", body)
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="replace")               # an old Windows terminal cannot show Hindi
+    print(body)
     with con:
         shop.log(con, "morning list", True, f"{len(rows)} rows, {how}")
 

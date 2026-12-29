@@ -4,6 +4,7 @@ import json
 import re
 import threading
 import time
+import unicodedata
 from datetime import date, datetime, timedelta
 
 import requests
@@ -12,13 +13,14 @@ import mail
 import shop
 
 TABLES = """
-CREATE TABLE IF NOT EXISTS enquiries (id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL REFERENCES customers, source TEXT NOT NULL, message TEXT NOT NULL, once TEXT NOT NULL UNIQUE,
+CREATE TABLE IF NOT EXISTS enquiries (id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL REFERENCES customers, name TEXT NOT NULL, phone TEXT, email TEXT, source TEXT NOT NULL, message TEXT NOT NULL, once TEXT NOT NULL UNIQUE,
   heat TEXT NOT NULL DEFAULT 'new' CHECK (heat IN ('new', 'hot', 'warm', 'cold')), heat_by TEXT, why TEXT, status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'done')),
-  follow_up TEXT NOT NULL, created TEXT NOT NULL);
+  follow_up TEXT NOT NULL, follow_by TEXT, created TEXT NOT NULL);
 """
 SOURCES = {"website": "Website", "instagram": "Instagram", "whatsapp": "WhatsApp", "google": "Google", "shop": "QR code in the shop"}
 PERMISSION = "You may contact me about this enquiry."
 DAYS = {"hot": 0, "warm": 2, "cold": 7}                        # follow up after so many days
+PER_PERSON, PER_DAY = 3, 200                                   # instant replies in one day. Gmail stops at 500 mails
 MODEL, OLLAMA = "qwen3.5:4b", "http://localhost:11434/api/chat"
 RULES = """You sort enquiries of a clothing shop. The messages mix English and Hindi.
 hot: the person wants to buy soon. There is a date, a number of pieces, or a clear wish to order.
@@ -60,16 +62,26 @@ def save(con, name, tel, email, message, source="website"):
             return old["id"], False
         who = shop.customer(con, name.strip(), tel, email)
         con.execute("INSERT INTO consents (customer_id, purpose, words, given) VALUES (?, 'enquiry', ?, ?)", (who, PERMISSION, shop.now()))
-        new = con.execute("INSERT INTO enquiries (customer_id, source, message, once, follow_up, created) VALUES (?, ?, ?, ?, ?, ?)",
-                          (who, source if source in SOURCES else "website", message, once, str(date.today()), shop.now())).lastrowid
+        new = con.execute("INSERT INTO enquiries (customer_id, name, phone, email, source, message, once, follow_up, created) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                          (who, name.strip(), tel, email, source if source in SOURCES else "website", message, once, str(date.today()), shop.now())).lastrowid
         shop.note(con, who, "enquiry", message[:200])
     return new, True
 
 
+def first_name(name):
+    """'आशा सेन' -> 'आशा'. Only letters, at most 20."""
+    out = ""
+    for ch in (name or "").strip()[:20]:
+        if unicodedata.category(ch)[0] not in "LM":            # a letter, or a sign that belongs to one
+            break
+        out += ch
+    return out
+
+
 def reply_text(name):
-    """A fixed text that the owner has approved once. No AI, and nothing that the customer typed except a clean first name."""
-    first = re.match(r"[^\W\d_]{1,20}", (name or "").strip())
-    return f"""Namaste{' ' + first[0] if first else ''},
+    """A fixed text that the owner has approved once. No AI. It never repeats the message of the customer."""
+    hello = f"Namaste {first_name(name)}".strip()
+    return f"""{hello},
 
 thank you for writing to {shop.SHOP}. We have your enquiry.
 A person from the shop will contact you by the next working day.
@@ -80,25 +92,28 @@ This is an automatic reply. You did not write to us? Then please ignore this mai
 
 
 def answer(con, enquiry, **how):
-    """The instant reply. Sent once, only to someone who gave an email address."""
-    e = con.execute("SELECT e.*, c.name, c.email FROM enquiries e JOIN customers c ON c.id = e.customer_id WHERE e.id = ?", (enquiry,)).fetchone()
+    """The instant reply. Sent once, to the address in this enquiry."""
+    e = con.execute("SELECT * FROM enquiries WHERE id = ?", (enquiry,)).fetchone()
     if not e["email"]:
         return "no email"
-    today = con.execute("SELECT count(*) FROM messages WHERE customer_id = ? AND channel = 'email' AND created >= ?", (e["customer_id"], str(date.today()))).fetchone()[0]
-    if today >= 3:
-        return "enough for today"                              # nobody can use the form to flood another person's inbox
-    body = reply_text(e["name"])
+    subject, body, today = f"We have your enquiry - {shop.SHOP}", reply_text(e["name"]), str(date.today())
     with con:
-        n = con.execute("INSERT OR IGNORE INTO messages (customer_id, channel, subject, body, status, once, created) VALUES (?, 'email', ?, ?, 'approved', ?, ?)",
-                        (e["customer_id"], f"We have your enquiry - {shop.SHOP}", body, f"reply-{enquiry}", shop.now()))
-        if not n.rowcount:
+        con.execute("BEGIN IMMEDIATE")                         # count and reserve in one step, also when 30 people press Send at once
+        if con.execute("SELECT 1 FROM messages WHERE once = ?", (f"reply-{enquiry}",)).fetchone():
             return "already sent"
+        count = "SELECT count(*) FROM messages m WHERE m.once LIKE 'reply-%' AND m.created >= ?"
+        if con.execute(count, (today,)).fetchone()[0] >= PER_DAY or con.execute(
+                count + " AND m.once IN (SELECT 'reply-' || id FROM enquiries WHERE email = ?)", (today, e["email"])).fetchone()[0] >= PER_PERSON:
+            shop.log(con, "instant reply", False, f"limit of the day, enquiry {enquiry}")
+            return "limit of the day"
+        n = con.execute("INSERT INTO messages (customer_id, channel, subject, body, status, once, created) VALUES (?, 'email', ?, ?, 'approved', ?, ?)",
+                        (e["customer_id"], subject, body, f"reply-{enquiry}", shop.now())).lastrowid
     try:
-        how_sent, error = mail.send(e["email"], f"We have your enquiry - {shop.SHOP}", body, **how), ""
+        how_sent, error = mail.send(e["email"], subject, body, **how), ""
     except Exception as x:                                     # the enquiry is safe, the owner sees the problem on the board
-        how_sent, error = "failed", f"{type(x).__name__}"
+        how_sent, error = "failed", type(x).__name__
     with con:
-        con.execute("UPDATE messages SET status = ?, sent = ? WHERE id = ?", ("failed" if error else "sent", None if error else shop.now(), n.lastrowid))
+        con.execute("UPDATE messages SET status = ?, sent = ? WHERE id = ?", ("failed" if error else "sent", None if error else shop.now(), n))
         shop.log(con, "instant reply", not error, error or f"enquiry {enquiry}")
     return how_sent
 
@@ -115,12 +130,12 @@ def think(message):
 
 
 def set_heat(con, enquiry, heat, by, why=""):
-    """A person's choice always wins over the AI."""
+    """The AI may never change what a person has chosen: neither the heat nor the day."""
     e = con.execute("SELECT * FROM enquiries WHERE id = ?", (enquiry,)).fetchone()
     day = datetime.fromisoformat(e["created"]).date() + timedelta(days=DAYS[heat])
     with con:
-        done = con.execute("UPDATE enquiries SET heat = ?, heat_by = ?, why = ?, follow_up = ? WHERE id = ? AND (? = 'person' OR heat_by IS NULL OR heat_by != 'person')",
-                           (heat, by, why, str(day), enquiry, by)).rowcount
+        done = con.execute("""UPDATE enquiries SET heat = ?, heat_by = ?, why = ?, follow_up = CASE WHEN follow_by = 'person' THEN follow_up ELSE ? END
+                              WHERE id = ? AND (? = 'person' OR heat_by IS NULL OR heat_by != 'person')""", (heat, by, why, str(day), enquiry, by)).rowcount
         if done:
             shop.note(con, e["customer_id"], "sorted", f"{heat} ({by})")
     return bool(done)
@@ -130,13 +145,18 @@ def sort_waiting(path=None):
     """Sort every enquiry that nobody has sorted yet. Without the AI they simply stay on top of the board as new."""
     con = connect(path)
     n = 0
-    for e in con.execute("SELECT id, message FROM enquiries WHERE heat = 'new' AND status = 'open' ORDER BY id").fetchall():
+    for e in con.execute("SELECT id, message FROM enquiries WHERE heat = 'new' AND heat_by IS NULL AND status = 'open' ORDER BY id").fetchall():
         try:
             heat, why = think(e["message"])
         except Exception as x:
+            off = isinstance(x, requests.RequestException)
             with con:
                 shop.log(con, "sort", False, f"{type(x).__name__}, enquiry {e['id']}")
-            break
+                if not off:                                    # a strange answer: leave this one to a person, go on with the next
+                    con.execute("UPDATE enquiries SET heat_by = 'nobody' WHERE id = ? AND heat_by IS NULL", (e["id"],))
+            if off:
+                break
+            continue
         n += set_heat(con, e["id"], heat, "ai", why)
     con.close()
     return n
@@ -170,7 +190,7 @@ def receive(con, name, tel, email, message, source="website", path=None, **how):
 
 def follow_up(con, enquiry, day):
     with con:
-        con.execute("UPDATE enquiries SET follow_up = ? WHERE id = ?", (str(day), enquiry))
+        con.execute("UPDATE enquiries SET follow_up = ?, follow_by = 'person' WHERE id = ?", (str(day), enquiry))
 
 
 def done(con, enquiry, what):
@@ -182,8 +202,8 @@ def done(con, enquiry, what):
 
 def board(con, status="open"):
     """New ones first, then hot, warm, cold; inside, the oldest follow-up first."""
-    return con.execute("""SELECT e.*, c.name, c.phone, c.email, (SELECT status FROM messages WHERE once = 'reply-' || e.id) AS reply FROM enquiries e JOIN customers c ON c.id = e.customer_id
-      WHERE e.status = ? ORDER BY CASE heat WHEN 'new' THEN 0 WHEN 'hot' THEN 1 WHEN 'warm' THEN 2 ELSE 3 END, follow_up, e.id""", (status,)).fetchall()
+    return con.execute("""SELECT e.*, (SELECT CASE WHEN status = 'approved' AND created < ? THEN 'failed' ELSE status END FROM messages WHERE once = 'reply-' || e.id) AS reply FROM enquiries e
+      WHERE e.status = ? ORDER BY CASE heat WHEN 'new' THEN 0 WHEN 'hot' THEN 1 WHEN 'warm' THEN 2 ELSE 3 END, follow_up, e.id""", ((datetime.now() - timedelta(minutes=2)).isoformat(timespec="seconds"), status)).fetchall()
 
 
 def due(con, day=None):

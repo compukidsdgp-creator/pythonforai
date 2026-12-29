@@ -30,17 +30,21 @@ def test_email(typed, want):
 
 
 def test_the_same_person_is_one_customer(con):
-    a = shop.customer(con, "Asha", tel="9876543210")
-    assert shop.customer(con, "Asha D", tel="9876543210", mail="asha@example.com") == a
-    assert shop.customer(con, "Asha", mail="asha@example.com") == a
+    a = shop.customer(con, "Asha", "9876543210", "asha@example.com")
+    assert shop.customer(con, "Asha D", "9876543210", "asha@example.com") == a == shop.customer(con, "Asha", tel="9876543210") == shop.customer(con, "Asha", mail="asha@example.com")
     assert shop.customer(con, "Ravi", mail="ravi@example.com") != a
-    assert con.execute("SELECT count(*) FROM customers").fetchone()[0] == 2
 
 
-def test_two_known_people_are_never_mixed(con):
-    a, b = shop.customer(con, "Asha", tel="9876543210"), shop.customer(con, "Ravi", mail="ravi@example.com")
-    assert shop.customer(con, "Asha", tel="9876543210", mail="ravi@example.com") == a
-    assert con.execute("SELECT email FROM customers WHERE id = ?", (a,)).fetchone()[0] is None and a != b
+def test_a_stranger_with_her_number_does_not_become_her(con):
+    a = shop.customer(con, "Asha", tel="9876543210")
+    m = shop.customer(con, "Mallory", "9876543210", "mallory@example.com")
+    assert m != a and shop.customer(con, "Asha", tel="9876543210") == a
+    assert con.execute("SELECT email FROM customers WHERE id = ?", (a,)).fetchone()[0] is None
+
+
+def test_the_file_does_not_depend_on_the_folder(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    assert shop.FILE.is_absolute() or "SHOP_DB" in shop.os.environ
 
 
 def test_a_message_is_sent_once(con):

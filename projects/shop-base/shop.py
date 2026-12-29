@@ -7,9 +7,11 @@ from datetime import datetime
 from pathlib import Path
 
 SHOP = "Demo Kapda Ghar"
-FILE = Path(os.environ.get("SHOP_DB", "shop.db"))
+FILE = Path(os.environ.get("SHOP_DB") or Path(__file__).resolve().with_name("shop.db"))          # always the same file, from whichever folder you start
 BASE = """
-CREATE TABLE IF NOT EXISTS customers (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT UNIQUE, email TEXT UNIQUE, created TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS customers (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT, email TEXT, created TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS customers_phone ON customers (phone);
+CREATE INDEX IF NOT EXISTS customers_email ON customers (email);
 CREATE TABLE IF NOT EXISTS consents (id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL REFERENCES customers, purpose TEXT NOT NULL, words TEXT NOT NULL, given TEXT NOT NULL, ended TEXT);
 CREATE TABLE IF NOT EXISTS activities (id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL REFERENCES customers, at TEXT NOT NULL, kind TEXT NOT NULL, note TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS messages (id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL REFERENCES customers, channel TEXT NOT NULL, subject TEXT, body TEXT NOT NULL,
@@ -45,14 +47,10 @@ def email(x):
 
 
 def customer(con, name, tel=None, mail=None):
-    """Find the customer by phone or email, or add a new one. Returns the id."""
-    row = con.execute("SELECT * FROM customers WHERE phone = ? OR email = ? ORDER BY phone = ? DESC", (tel, mail, tel)).fetchone()
-    if not row:
-        return con.execute("INSERT INTO customers (name, phone, email, created) VALUES (?, ?, ?, ?)", (name, tel, mail, now())).lastrowid
-    for column, value in (("phone", tel), ("email", mail)):
-        if value and not row[column] and not con.execute(f"SELECT 1 FROM customers WHERE {column} = ?", (value,)).fetchone():
-            con.execute(f"UPDATE customers SET {column} = ? WHERE id = ?", (value, row["id"]))
-    return row["id"]
+    """The known customer, or a new one. Everything that was typed must fit: a stranger who types Asha's phone number
+    with his own email gets his own card. Two cards of one person are joined later, by a person."""
+    row = con.execute("SELECT id FROM customers WHERE (? IS NULL OR phone = ?) AND (? IS NULL OR email = ?) AND (phone = ? OR email = ?) ORDER BY id", (tel, tel, mail, mail, tel, mail)).fetchone()
+    return row["id"] if row else con.execute("INSERT INTO customers (name, phone, email, created) VALUES (?, ?, ?, ?)", (name, tel, mail, now())).lastrowid
 
 
 def note(con, customer_id, kind, text):

@@ -8,9 +8,27 @@ import leads
 import shop
 
 st.set_page_config(page_title="Lead desk", page_icon="⚓", layout="wide")
+if st.get_option("server.address") not in ("localhost", "127.0.0.1"):
+    st.error("This page shows customer data. Start it only for this computer:  streamlit run board.py --server.port 8502 --server.address localhost")
+    st.stop()
+
+
+def change(what, enquiry, key=None):
+    """Runs at the moment of the click, so no choice gets lost while the AI is sorting."""
+    c = leads.connect()
+    value = st.session_state.get(key)
+    if what == "heat" and value:
+        leads.set_heat(c, enquiry, value, "person")
+    elif what == "day" and value:
+        leads.follow_up(c, enquiry, value)
+    elif what == "done":
+        leads.done(c, enquiry, "contacted")
+    c.close()
+
+
 con = leads.connect()
 rows, today = leads.board(con), date.today()
-if any(e["heat"] == "new" for e in rows) and not leads.busy.locked():
+if any(e["heat"] == "new" and not e["heat_by"] for e in rows) and not leads.busy.locked():
     leads.sort_later()
 st.title(f"Lead desk · {shop.SHOP}")
 a, b, c = st.columns(3)
@@ -26,20 +44,13 @@ with left:
             x.markdown(f"**{ICON[e['heat']]}**")
             x.text(e["message"])                                # text, so nothing that a stranger types can run here
             x.text(f"{e['name']} · {e['phone'] or ''} {e['email'] or ''}")
-            x.caption(f"From {leads.SOURCES[e['source']]}" + (f" · AI: {e['why']}" if e["heat_by"] == "ai" and e["why"] else " · your choice" if e["heat_by"] == "person" else ""))
+            x.text(f"From {leads.SOURCES[e['source']]}" + (f" · AI: {e['why']}" if e["heat_by"] == "ai" and e["why"] else " · your choice" if e["heat_by"] == "person" else ""))
             if e["reply"] == "failed":
                 x.warning("The instant reply did not go out. Please write or call.")
-            pick = y.segmented_control("Heat", ["hot", "warm", "cold"], default=e["heat"] if e["heat"] != "new" else None, format_func=str.title, key=f"h{e['id']}{e['heat']}")
-            if pick and pick != e["heat"]:
-                leads.set_heat(con, e["id"], pick, "person")
-                st.rerun()
-            day = y.date_input("Follow up on", date.fromisoformat(e["follow_up"]), key=f"d{e['id']}{e['follow_up']}")
-            if str(day) != e["follow_up"]:
-                leads.follow_up(con, e["id"], day)
-                st.rerun()
-            if y.button("Done", key=f"x{e['id']}"):
-                leads.done(con, e["id"], "contacted")
-                st.rerun()
+            h, d = f"h{e['id']}{e['heat']}", f"d{e['id']}{e['follow_up']}"
+            y.segmented_control("Heat", ["hot", "warm", "cold"], default=e["heat"] if e["heat"] != "new" else None, format_func=str.title, key=h, on_change=change, args=("heat", e["id"], h))
+            y.date_input("Follow up on", date.fromisoformat(e["follow_up"]), key=d, on_change=change, args=("day", e["id"], d))
+            y.button("Done", key=f"x{e['id']}", on_click=change, args=("done", e["id"]))
     if not rows:
         st.info("No open enquiries.")
 with right:

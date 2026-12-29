@@ -31,20 +31,27 @@ streamlit run board.py --server.port 8502 --server.address localhost
 
 ## Every morning
 
-`python remind.py` sends one mail to the owner with today's follow-ups: hot today, warm after 2 days, cold after 7 days. Nobody else gets a mail. Start it with Task Scheduler (Windows) or cron (Mac, Linux).
+`python remind.py` sends one mail to the owner with today's follow-ups: hot today, warm after 2 days, cold after 7 days. Nobody else gets a mail. It does not start by itself. Set it up once, with the full paths of your own computer:
+
+- Windows: `schtasks /create /tn "Lead desk" /sc daily /st 09:00 /tr "C:\path\to\python.exe C:\path\to\lead-desk\remind.py"`
+- Mac, Linux: `crontab -e`, then `0 9 * * * /path/to/python3 /path/to/lead-desk/remind.py`
+
+The computer must be on at that time.
 
 ## Rules in this project
 
 - The instant reply is a fixed text that the owner has read once. No AI writes to a customer.
-- It never repeats what was typed into the form, and one address gets at most 3 mails a day. So nobody can send spam through your form.
+- It never repeats the message from the form, only a first name of letters. One address gets at most 3 instant replies a day, all together 200 (`PER_PERSON` and `PER_DAY` in `leads.py`). This makes your form a poor tool for spam. It is not a full protection: a public form also needs a CAPTCHA.
+- The reply goes only to the address typed in this enquiry. Who types a known phone number with another email gets a card of his own.
 - The customer gives permission, and the words are saved with the date.
 - A person's choice always wins over the AI. If the AI is off, new enquiries simply stay on top.
 - The same person with the same words on the same day is one enquiry, also after a double click.
-- The board shows customer data and has no login yet, so it opens only on your own computer.
+- A reply that did not go out is shown on the board, and is not repeated by itself.
+- The board shows customer data and has no login yet, so it refuses to start without `--server.address localhost`.
 
 ## Where to run it
 
-On the shop's computer for now. The form then opens in the same Wi-Fi, not on the whole internet. Do not put it on the free Streamlit Community Cloud: files there, also `shop.db`, can be deleted at any time.
+On the shop's computer for now. The form then opens in the same Wi-Fi, not on the whole internet, and only while the computer is on. For customers outside, for example from Instagram, the form needs hosting where files stay, with https. That is a later part of the series. Do not put it on the free Streamlit Community Cloud: files there, also `shop.db`, can be deleted at any time.
 
 ## What we measured (29 December 2026, computer with 4 processor cores, no graphics card)
 

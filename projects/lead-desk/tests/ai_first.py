@@ -1,4 +1,4 @@
-"""Our first, wrong order, only for the measurement: the AI thinks before the customer gets the reply."""
+"""The wrong order, only for the measurement: the AI thinks before the customer gets the reply."""
 import runpy, sys
 from pathlib import Path
 R = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(R))

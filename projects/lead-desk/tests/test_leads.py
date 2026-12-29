@@ -86,14 +86,18 @@ def test_mail_server_down_keeps_the_enquiry(desk, monkeypatch):
     assert leads.board(desk)[0]["reply"] == "failed"
 
 
-def test_the_form_cannot_be_used_for_spam(desk, tmp_path):
+def test_the_form_cannot_be_used_for_spam(desk, tmp_path, monkeypatch):
     for i in range(6):
         leads.receive(desk, "Buy http://bad.example now", None, "victim@example.com", f"offer {i}")
     assert len(box(tmp_path)) == 3
+    monkeypatch.setattr(leads, "PER_DAY", 5)
+    for i in range(9):
+        leads.receive(desk, "X", None, f"victim+{i}@example.com", "offer")
+    assert len(box(tmp_path)) == 5
     assert all("http" not in f.read_text() and "offer" not in f.read_text() for f in box(tmp_path))
 
 
-@pytest.mark.parametrize("name,hello", [("Asha Sen", "Namaste Asha,"), ("आशा सेन", "Namaste"), ("<b>x</b>", "Namaste,"), ("http://bad.example", "Namaste http,"), ("", "Namaste,"), ("A" * 60, "Namaste " + "A" * 20 + ",")])
+@pytest.mark.parametrize("name,hello", [("Asha Sen", "Namaste Asha,"), ("आशा सेन", "Namaste आशा,"), ("प्रिया", "Namaste प्रिया,"), ("मीरा दास", "Namaste मीरा,"), ("<b>x</b>", "Namaste,"), ("http://bad.example", "Namaste http,"), ("", "Namaste,"), ("A" * 60, "Namaste " + "A" * 20 + ",")])
 def test_greeting(name, hello):
     assert leads.reply_text(name).startswith(hello)
 
@@ -111,6 +115,57 @@ def test_a_person_wins_over_the_ai(desk):
     assert leads.set_heat(desk, n, "cold", "person") and not leads.set_heat(desk, n, "hot", "ai")
     e = leads.board(desk)[0]
     assert (e["heat"], e["heat_by"], e["follow_up"]) == ("cold", "person", str(date.today() + timedelta(days=7)))
+
+
+def test_the_ai_keeps_the_day_of_a_person(desk):
+    n, _ = leads.save(desk, *ASHA)
+    leads.follow_up(desk, n, "2027-01-15")
+    assert leads.set_heat(desk, n, "hot", "ai") and leads.board(desk)[0]["follow_up"] == "2027-01-15"
+
+
+def test_a_stranger_gets_nothing_of_her(desk, tmp_path):
+    leads.receive(desk, "Mallory", "9876543210", "mallory@example.com", "hello there")
+    leads.receive(desk, *ASHA)
+    to = [f.read_text().split("To: ")[1].split("\n")[0] for f in box(tmp_path)]
+    assert sorted(to) == ["asha@example.com", "mallory@example.com"] and {e["name"] for e in leads.board(desk)} == {"Mallory", "Asha Sen"}
+    assert desk.execute("SELECT count(DISTINCT customer_id) FROM enquiries").fetchone()[0] == 2
+
+
+def test_thirty_at_once_stay_under_the_limit(desk, tmp_path):
+    def one(i):
+        c = leads.connect()
+        leads.receive(c, "X", None, "victim@example.com", f"text {i}")
+        c.close()
+    T = [threading.Thread(target=one, args=(i,)) for i in range(30)]
+    [t.start() for t in T], [t.join() for t in T]
+    assert len(box(tmp_path)) == 3 and len(leads.board(desk)) == 30
+
+
+def test_one_strange_answer_does_not_stop_the_others(desk, monkeypatch):
+    def think(m):
+        if "odd" in m:
+            raise ValueError("strange")
+        return "warm", "x"
+    monkeypatch.setattr(leads, "think", think)
+    for m in ("odd one", "second", "third"):
+        leads.save(desk, "A", None, "a@example.com", m)
+    leads.sort_waiting()
+    assert [e["heat"] for e in leads.board(desk)] == ["new", "warm", "warm"] and leads.sort_waiting() == 0
+
+
+def test_a_reply_that_hangs_is_shown(desk, monkeypatch):
+    n, _, _ = leads.receive(desk, *ASHA)
+    with desk:
+        desk.execute("UPDATE messages SET status = 'approved', created = '2026-01-01T10:00:00'")
+    assert leads.board(desk)[0]["reply"] == "failed"
+
+
+def test_morning_list_with_hindi_on_an_old_terminal(desk, tmp_path, monkeypatch):
+    import io
+    leads.save(desk, "आशा", None, "asha@example.com", "पाँच कुर्ते")
+    monkeypatch.setattr(sys, "stdout", io.TextIOWrapper(io.BytesIO(), encoding="cp1252"))
+    remind.main()
+    assert len(box(tmp_path)) == 1
 
 
 def test_order_due_and_done(desk):
@@ -175,6 +230,9 @@ def test_pages_open(desk, monkeypatch):
     at.button[0].click().run()
     assert not at.exception and "We have your enquiry" in at.success[0].value
     wait(desk)
+    assert "only for this computer" in T.from_file(str(ROOT / "board.py"), default_timeout=30).run().error[0].value
+    import streamlit
+    monkeypatch.setattr(streamlit, "get_option", lambda k, real=streamlit.get_option: "localhost" if k == "server.address" else real(k))
     b = T.from_file(str(ROOT / "board.py"), default_timeout=30).run()
     assert not b.exception and b.metric[1].value == "1" and any("5 kurta" in t.value for t in b.text)
     b.button[0].click().run()
