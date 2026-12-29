@@ -40,10 +40,15 @@ def windows():
 
 
 def shot(name):
-    for h, w in windows().items():                                # a message of this rented computer about its own memory, nothing of ours
-        if w == "System Properties":
-            u.PostMessageW(ctypes.c_void_p(h), 0x10, 0, 0)
-            time.sleep(1)
+    for _ in range(4):                                            # messages of this rented computer about its own memory, nothing of ours
+        extra = {h for h, w in windows().items() if w in ("System Properties", "Performance Options", "Virtual Memory")}
+        if not extra:
+            break
+        for h in extra:
+            pid = ctypes.c_ulong()
+            u.GetWindowThreadProcessId(ctypes.c_void_p(h), ctypes.byref(pid))
+            subprocess.run(["taskkill", "/F", "/PID", str(pid.value)], capture_output=True)
+        time.sleep(1.5)
     im = ImageGrab.grab().convert("RGB")
     im.save(OUT / f"{name}.jpg", quality=88)
     LOG["size"] = im.size
