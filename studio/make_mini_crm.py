@@ -158,7 +158,7 @@ S.append(f"""<section class="scene" data-scene="join">{prog(4, (1, 2, 3))}{ch("S
 {editor(70, 610, 800, 290, "same_person", [("customer_id   main_id", g(0, w="लिंक")), ("     2     ->    1", g(0, w="लिंक", d=.4)), ("     3     ->    1", g(0, w="लिंक", d=.8))], 38)}
 <div class="ui" style="left:910px;top:610px;width:940px;height:410px;padding:28px 42px;box-sizing:border-box" {g(1, w="पूरी कहानी", fx="pop")}><div style="font:800 34px Inter;margin-bottom:12px">Asha's story</div>{"".join(f'<div style="display:flex;align-items:center;gap:20px;height:74px;border-top:2px solid #dfe6ef;font:600 29px Inter;white-space:nowrap"><i style="width:16px;height:44px;border-radius:6px;background:{COL[c][0]}"></i><span style="width:150px;color:#6b7b93;font-size:25px">{d}</span>{t}</div>' for d, t, c in STORY)}</div>
 <div style="position:absolute;right:90px;top:596px;border-radius:14px;background:{YEL};color:#10253f;font:800 28px Inter;padding:12px 24px;white-space:nowrap;box-shadow:0 14px 40px #0008" {g(1, w="ईमेल", fx="pop")}>✉️ new mail from asha@example.com</div>
-{card(70, 920, 800, 100, f'<h3 style="font-size:35px;white-space:nowrap;color:{GRN}">↩️ Separate: exactly as before (tested)</h3>', g(2, w="सेपरेट", fx="pop"), "padding:30px 40px")}</section>""")
+{card(70, 920, 800, 100, f'<h3 style="font-size:35px;white-space:nowrap;color:{GRN}">↩️ Separate: as before <span {g(2, w="पहले जैसे", fx="pop")}>✅ tested</span></h3>', g(2, w="सेपरेट", fx="pop"), "padding:30px 40px")}</section>""")
 
 # 11 ---- the AI wrote it wrong
 S.append(f"""<section class="scene" data-scene="brief">{prog(5, (1, 2, 3, 4))}{ch("FIRST TRY", "We let the AI write")}
