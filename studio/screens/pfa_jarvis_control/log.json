@@ -15,7 +15,7 @@
    "name": "notepad",
    "said": "नोटपैड खोलो",
    "answer": "नोटपैड खोल रहा हूँ।",
-   "ms": 5,
+   "ms": 3,
    "new": [
     "Untitled - Notepad"
    ],
@@ -25,7 +25,7 @@
    "name": "paint",
    "said": "पेंट खोलो",
    "answer": "पेंट खोल रहा हूँ।",
-   "ms": 37,
+   "ms": 34,
    "new": [
     "Untitled - Paint"
    ],
@@ -35,7 +35,7 @@
    "name": "list",
    "said": "शॉपिंग लिस्ट खोलो",
    "answer": "मिल गई। फ़ाइल खोल रहा हूँ।",
-   "ms": 180,
+   "ms": 4024,
    "new": [
     "shopping list.txt - Notepad"
    ],
@@ -45,7 +45,7 @@
    "name": "resume",
    "said": "मेरा रिज़्यूमे खोलो",
    "answer": "मिल गई। फ़ाइल खोल रहा हूँ।",
-   "ms": 28,
+   "ms": 29,
    "new": [
     "resume.pdf - Profile 1 - Microsoft​ Edge"
    ],
@@ -55,9 +55,9 @@
    "name": "admit",
    "said": "एडमिट कार्ड खोलो",
    "answer": "मिल गई। फ़ाइल खोल रहा हूँ।",
-   "ms": 35,
+   "ms": 38,
    "new": [
-    "admit-card.pdf and 1 more page - Profile 1 - Microsoft​ Edge"
+    "admit-card.pdf - Profile 1 - Microsoft​ Edge"
    ],
    "playing": false
   },
@@ -65,7 +65,7 @@
    "name": "timetable",
    "said": "टाइम टेबल दिखाओ",
    "answer": "मिल गई। फ़ाइल खोल रहा हूँ।",
-   "ms": 30,
+   "ms": 29,
    "new": [
     "timetable - Paint"
    ],
@@ -95,7 +95,7 @@
    "name": "music",
    "said": "म्यूज़िक फ़ोल्डर खोलो",
    "answer": "फ़ोल्डर खोल रहा हूँ।",
-   "ms": 16,
+   "ms": 17,
    "new": [
     "Music - File Explorer"
    ],
@@ -105,7 +105,7 @@
    "name": "song",
    "said": "बारिश वाला गाना चलाओ",
    "answer": "गाना चला रहा हूँ।",
-   "ms": 137,
+   "ms": 59,
    "new": [],
    "playing": true
   },
@@ -113,7 +113,7 @@
    "name": "stop",
    "said": "गाना बंद करो",
    "answer": "गाना बंद कर दिया।",
-   "ms": 0,
+   "ms": 1,
    "new": [],
    "playing": false
   },
@@ -129,9 +129,9 @@
    "name": "chrome",
    "said": "क्रोम खोलो",
    "answer": "क्रोम खोल रहा हूँ।",
-   "ms": 3,
+   "ms": 2,
    "new": [
-    "Python & AI Course for Beginners | AI Automation Training - Google Chrome"
+    "Python 3.15.3 documentation - Google Chrome"
    ],
    "playing": false
   }
