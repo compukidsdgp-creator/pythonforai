@@ -48,8 +48,15 @@ def tunnel(port):
         time.sleep(1)
         m = re.search(r"https://[a-z0-9-]+\.trycloudflare\.com", (TMP / f"t{port}.log").read_text())
         if m:
-            time.sleep(12)                                     # the new name needs a moment until everybody knows it
-            return m[0]
+            host = m[0].split("//")[1]
+            for _ in range(40):                                # the new name needs a moment until everybody knows it
+                time.sleep(3)
+                r = subprocess.run(["curl", "-s", "-H", "accept: application/dns-json", f"https://1.1.1.1/dns-query?name={host}&type=A"], capture_output=True, text=True).stdout
+                ip = re.search(r'"data":"(\d+\.\d+\.\d+\.\d+)"', r)
+                if ip:
+                    print("tunnel", host, ip[1])
+                    return m[0], [f"--host-resolver-rules=MAP {host} {ip[1]}"]
+            print((TMP / f"t{port}.log").read_text()[-2500:])
     raise SystemExit("no tunnel: " + (TMP / f"t{port}.log").read_text()[-1500:])
 
 
@@ -71,7 +78,7 @@ def go(page, url):
             page.wait_for_selector("h1", timeout=25000)
             return settle(page, 1200)
         except Exception as x:
-            print("again", type(x).__name__)
+            print("again", str(x)[:200])
             time.sleep(6)
     raise SystemExit("page does not open")
 
@@ -124,7 +131,7 @@ def wait_sorted(d, limit=900):
 with sync_playwright() as p:
     b = p.chromium.launch()
     wide = b.new_page(viewport={"width": 1280, "height": 720}, device_scale_factor=1.5)
-    phone = b.new_context(viewport={"width": 390, "height": 780}, device_scale_factor=2, is_mobile=True, has_touch=True).new_page()
+    PHONE = dict(viewport={"width": 390, "height": 780}, device_scale_factor=2, is_mobile=True, has_touch=True)
     try:
         LOG["practice"] = py("a", "practice.py")
         start("a", "board.py", 8502, "--server.address", "localhost")
@@ -144,7 +151,8 @@ with sync_playwright() as p:
         go(wide, "http://localhost:8502")
         shot(wide, "board_done")
         start("a", "form.py", 8501)
-        link = tunnel(8501) if shutil.which("cloudflared") else "http://localhost:8501"
+        link, rules = tunnel(8501) if shutil.which("cloudflared") else ("http://localhost:8501", [])
+        phone = p.chromium.launch(args=rules).new_context(**PHONE).new_page()
         LOG["link"] = link
         go(phone, link + "/?from=instagram")
         order(phone, "f", "Pooja", "pooja@example.com", "Behen ki shaadi hai, 10 March se pehle 8 lehenga chahiye")
