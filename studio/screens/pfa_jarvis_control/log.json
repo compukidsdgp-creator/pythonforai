@@ -15,7 +15,7 @@
    "name": "notepad",
    "said": "नोटपैड खोलो",
    "answer": "नोटपैड खोल रहा हूँ।",
-   "ms": 4,
+   "ms": 5,
    "new": [
     "Untitled - Notepad"
    ],
@@ -25,7 +25,7 @@
    "name": "paint",
    "said": "पेंट खोलो",
    "answer": "पेंट खोल रहा हूँ।",
-   "ms": 39,
+   "ms": 37,
    "new": [
     "Untitled - Paint"
    ],
@@ -35,7 +35,7 @@
    "name": "list",
    "said": "शॉपिंग लिस्ट खोलो",
    "answer": "मिल गई। फ़ाइल खोल रहा हूँ।",
-   "ms": 203,
+   "ms": 180,
    "new": [
     "shopping list.txt - Notepad"
    ],
@@ -45,7 +45,7 @@
    "name": "resume",
    "said": "मेरा रिज़्यूमे खोलो",
    "answer": "मिल गई। फ़ाइल खोल रहा हूँ।",
-   "ms": 19,
+   "ms": 28,
    "new": [
     "resume.pdf - Profile 1 - Microsoft​ Edge"
    ],
@@ -55,7 +55,7 @@
    "name": "admit",
    "said": "एडमिट कार्ड खोलो",
    "answer": "मिल गई। फ़ाइल खोल रहा हूँ।",
-   "ms": 25,
+   "ms": 35,
    "new": [
     "admit-card.pdf and 1 more page - Profile 1 - Microsoft​ Edge"
    ],
@@ -65,7 +65,7 @@
    "name": "timetable",
    "said": "टाइम टेबल दिखाओ",
    "answer": "मिल गई। फ़ाइल खोल रहा हूँ।",
-   "ms": 21,
+   "ms": 30,
    "new": [
     "timetable - Paint"
    ],
@@ -75,7 +75,7 @@
    "name": "folder",
    "said": "डाउनलोड फ़ोल्डर खोलो",
    "answer": "फ़ोल्डर खोल रहा हूँ।",
-   "ms": 41,
+   "ms": 42,
    "new": [
     "Downloads - File Explorer"
    ],
@@ -85,7 +85,7 @@
    "name": "documents",
    "said": "डॉक्यूमेंट फ़ोल्डर खोलो",
    "answer": "फ़ोल्डर खोल रहा हूँ।",
-   "ms": 12,
+   "ms": 14,
    "new": [
     "Documents - File Explorer"
    ],
@@ -95,7 +95,7 @@
    "name": "music",
    "said": "म्यूज़िक फ़ोल्डर खोलो",
    "answer": "फ़ोल्डर खोल रहा हूँ।",
-   "ms": 14,
+   "ms": 16,
    "new": [
     "Music - File Explorer"
    ],
@@ -105,7 +105,7 @@
    "name": "song",
    "said": "बारिश वाला गाना चलाओ",
    "answer": "गाना चला रहा हूँ।",
-   "ms": 64,
+   "ms": 137,
    "new": [],
    "playing": true
   },
@@ -121,7 +121,7 @@
    "name": "delete",
    "said": "पुरानी फ़ाइलें डिलीट करो",
    "answer": "यह काम मैं आवाज़ से नहीं करता। इसे आप ख़ुद कीजिए।",
-   "ms": 1,
+   "ms": 0,
    "new": [],
    "playing": false
   },
@@ -129,7 +129,7 @@
    "name": "chrome",
    "said": "क्रोम खोलो",
    "answer": "क्रोम खोल रहा हूँ।",
-   "ms": 1,
+   "ms": 3,
    "new": [
     "Python & AI Course for Beginners | AI Automation Training - Google Chrome"
    ],
