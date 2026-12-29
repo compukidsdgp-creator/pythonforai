@@ -22,6 +22,7 @@ class Finding:
     problems: list = field(default_factory=list)
     index_match: str = ""
     xlookup: str = ""
+    slabs: list = field(default_factory=list)
     note: str = ""
 
 
@@ -63,26 +64,33 @@ def split_args(text, start):
     return args, 0
 
 
-def check(where, call, args):
-    """What can go wrong with one VLOOKUP, and the same lookup in two safer ways."""
+def check(where, call, args, alone=True):
+    """What can go wrong with one VLOOKUP, and the same lookup in two safer ways.
+    alone = the VLOOKUP is the whole formula. Inside IFERROR and others, #N/A must stay #N/A."""
     f = Finding(where, call)
     if len(args) not in (3, 4):
         return None
     value, table, number = args[:3]
     last = args[3].upper() if len(args) == 4 else None
     # VLOOKUP(a,b,3,) with an empty last part means FALSE. With no last part at all it means TRUE.
-    near = last is None or last in ("TRUE", "TRUE()", "1")
-    if near:
-        f.problems.append("The 4th part is missing, so Excel may give a price that is only near." if last is None
-                          else "The 4th part is TRUE: fine for slabs in order, wrong for codes and names.")
+    near = last is None or last in ("TRUE", "TRUE()") or bool(re.fullmatch(r"[-+]?\d+(\.\d+)?", last) and float(last))
+    if last is None:
+        f.problems.append("The 4th part is missing, so Excel may give a price that is only near.")
+    elif near:
+        f.problems.append(f"The 4th part is {last}: fine for slabs in order, wrong for codes and names.")
+    elif last not in ("FALSE", "FALSE()", "0", ""):
+        f.problems.append(f"The 4th part is {last}. Make sure that it gives FALSE for codes and names.")
     fixed = number.isdigit()
     if fixed and int(number) > 1:
         f.problems.append(f"It counts {number} columns. One new column inside the table, and it reads the wrong one.")
+    elif not fixed and not re.search(r"\b(MATCH|XMATCH|COLUMNS?)\(", number, re.I):
+        f.problems.append(f"The column number is {number}. After a new column, check what it reads.")
     m = RANGE.match(table)
     if not m or not fixed:
-        f.note = "" if not fixed else "This table has a name, so write the two columns yourself."
+        f.note = "" if m or not f.problems else "I cannot see the columns of this table, so write the two columns yourself."
         return f if f.problems else None
-    a, b = (column_index_from_string(m[k].replace("$", "")) for k in "ab")
+    ends = [(column_index_from_string(m[k].replace("$", "")), "$" if "$" in m[k] else "") for k in "ab"]
+    a, b = sorted(e[0] for e in ends)
     if not 1 <= int(number) <= b - a + 1:
         f.problems = [f"The table has {b - a + 1} columns, but the formula asks for number {number}. Excel shows an error."]
         return f
@@ -92,10 +100,14 @@ def check(where, call, args):
         return f"{m['sheet'] or ''}{name}{m['r1'] or ''}:{name}{m['r2'] or ''}"
 
     look, give = column(a), column(a + int(number) - 1)
+    text = ',"Not found"' if alone else ","
+    wild = bool(re.search(r"[*?]", value))                        # * and ? stand for any letters; XLOOKUP needs a 2 for them
     f.index_match = f"=INDEX({give},MATCH({value},{look},0))"
-    f.xlookup = f'=XLOOKUP({value},{look},{give},"Not found")'
+    f.xlookup = f"=XLOOKUP({value},{look},{give}{text},2)" if wild else f"=XLOOKUP({value},{look},{give}{text.rstrip(',')})"
     if near:
-        f.note = "For slabs in order (discount, grade, tax), keep TRUE. These two formulas look for the exact value."
+        f.slabs = [f"=INDEX({give},MATCH({value},{look},1))", f"=XLOOKUP({value},{look},{give}{text},-1)"]
+    if not alone:
+        f.note = "This VLOOKUP is inside another formula. Change only this part, without the = sign."
     return f if f.problems else None
 
 
@@ -111,7 +123,7 @@ def examine(path):
                 new += len(calls(text, "XLOOKUP")) + len(calls(text, "_XLFN.XLOOKUP"))
                 for call, args in calls(text):
                     total += 1
-                    f = check(f"{sheet.title}!{cell.coordinate}", call, args)
+                    f = check(f"{sheet.title}!{cell.coordinate}", call, args, alone=text[1:].strip().lstrip("+") == call)
                     if f:
                         found.append(f)
     return found, total, new
@@ -123,6 +135,8 @@ def report(found, total, new):
         out += ["", f"{f.where}   {f.formula}"] + [f"  ! {p}" for p in f.problems]
         if f.index_match:
             out += [f"  INDEX-MATCH  {f.index_match}", f"  XLOOKUP      {f.xlookup}"]
+        if f.slabs:
+            out += ["  Only for slabs in order (discount, grade, tax):", f"  INDEX-MATCH  {f.slabs[0]}", f"  XLOOKUP      {f.slabs[1]}"]
         if f.note:
             out.append(f"  Note: {f.note}")
     if new:

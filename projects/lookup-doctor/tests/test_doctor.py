@@ -32,6 +32,37 @@ def test_table_that_does_not_start_in_column_a_and_sheet_name_with_space_and_apo
     assert f.index_match == "=INDEX('Rahul''s list'!$E:$E,MATCH(B7,'Rahul''s list'!$C:$C,0))"
 
 
+def test_inside_iferror_the_error_must_stay_an_error(tmp_path):
+    w = Workbook()
+    w.active["A1"] = "=IFERROR(VLOOKUP(B1,D:F,3,FALSE),0)"
+    w.save(tmp_path / "a.xlsx")
+    (f,), *_ = doctor.examine(tmp_path / "a.xlsx")
+    assert f.xlookup == "=XLOOKUP(B1,$D:$D,$F:$F)" and "inside" in f.note
+
+
+def test_stars_need_a_2_in_xlookup():
+    assert one('=VLOOKUP("*"&A2&"*",$A$2:$C$9,3,FALSE)').xlookup == '=XLOOKUP("*"&A2&"*",$A$2:$A$9,$C$2:$C$9,"Not found",2)'
+
+
+def test_slabs_keep_the_near_match():
+    f = one("=VLOOKUP(B2,$A$2:$B$5,2,TRUE)")
+    assert f.slabs == ["=INDEX($B$2:$B$5,MATCH(B2,$A$2:$A$5,1))", '=XLOOKUP(B2,$A$2:$A$5,$B$2:$B$5,"Not found",-1)']
+
+
+def test_table_written_from_right_to_left():
+    assert one("=VLOOKUP(A2,$E$2:$A$13,5,0)").index_match == "=INDEX($E$2:$E$13,MATCH(A2,$A$2:$A$13,0))"
+
+
+@pytest.mark.parametrize("number, risky", [("1+1", True), ("{2,3}", True), ("COLUMN(C1)", False), ("COLUMNS($A:C)", False)])
+def test_column_number_that_is_not_a_plain_number(number, risky):
+    assert bool(one(f"=VLOOKUP(A2,$A:$E,{number},FALSE)")) == risky
+
+
+@pytest.mark.parametrize("last, words", [("2", "slabs"), ("-1", "slabs"), ("H1", "Make sure")])
+def test_other_values_in_the_fourth_part(last, words):
+    assert words in one(f"=VLOOKUP(A2,$A:$E,5,{last})").problems[0]
+
+
 def test_inside_other_functions_with_commas_and_brackets_in_text():
     got = doctor.calls('=IFERROR(VLOOKUP(TRIM(A2)&"a,b)",T!A:C,2,0),VLOOKUP(LEFT(B2,3),T!A:C,3))')
     assert [a[1] for a in got] == [['TRIM(A2)&"a,b)"', "T!A:C", "2", "0"], ["LEFT(B2,3)", "T!A:C", "3"]]
@@ -51,7 +82,7 @@ def test_number_found_with_match_is_safe_with_false():
 
 def test_table_with_a_name_gets_a_note_and_no_invented_formula():
     f = one("=VLOOKUP(A2,PriceList,3,FALSE)")
-    assert f.problems and not f.xlookup and "name" in f.note
+    assert f.problems and not f.xlookup and "yourself" in f.note
 
 
 def test_asking_for_more_columns_than_the_table_has():
