@@ -29,7 +29,7 @@ with sync_playwright() as p:
             for _ in range(60):
                 try: urllib.request.urlopen(f"http://127.0.0.1:{port}/_stcore/health"); break
                 except OSError: time.sleep(.5)
-            g = b.new_page(); g.goto(f"http://127.0.0.1:{port}/?from=instagram"); g.get_by_label("Your name").fill("Asha Sen"); g.get_by_label("Mobile number").fill("9000000001"); g.get_by_label("Email (for an instant reply)").fill(f"asha{k}@example.com"); g.get_by_label("What do you need?").fill(ASK)
+            g = b.new_page(); g.goto(f"http://127.0.0.1:{port}/?from=instagram"); g.get_by_label("Your name").fill("Asha Sen"); g.get_by_label("Email (for an instant reply)").fill(f"asha{k}@example.com"); g.get_by_label("What do you need?").fill(ASK)
             g.get_by_text(leads.PERMISSION).click(); time.sleep(1); got.clear(); t = time.time(); g.get_by_role("button", name="Send").dblclick() if k == 2 else g.get_by_role("button", name="Send").click()
             g.get_by_text("We have your enquiry").first.wait_for(timeout=180000); seen = time.time() - t; time.sleep(3); con = leads.connect(db); n = len(con.execute("SELECT id FROM enquiries").fetchall()); src = con.execute("SELECT source FROM enquiries").fetchone()[0]
             out["replies"].append({"order": order, "mail_s": round(got[0][0] - t, 2), "page_s": round(seen, 2), "mails": len(got), "enquiries": n, "source": src, "double": k == 2}); print("REPLY", json.dumps(out["replies"][-1]), flush=True)

@@ -35,9 +35,9 @@ PEOPLE = ["Asha", "Ravi", "Meera", "Kabir", "Nisha", "Farhan", "Tara", "Imran", 
 
 
 def person(i):
-    """Invented people. example.com belongs to nobody."""
+    """Invented people. example.com belongs to nobody. No phone numbers: every number could be a real one."""
     n = PEOPLE[i % 10]
-    return n, None if i % 3 == 0 else f"90000{i:05d}", f"{n.lower()}{i}@example.com" if i % 3 != 1 else None
+    return n, None, f"{n.lower()}{i}@example.com"
 
 
 if __name__ == "__main__":

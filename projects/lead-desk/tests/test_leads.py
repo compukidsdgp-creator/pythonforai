@@ -182,5 +182,4 @@ def test_pages_open(desk, monkeypatch):
 
 
 def test_practice_people_are_invented():
-    assert len(practice.LEADS) == 30 and all(e is None or e.endswith("@example.com") for _, _, e in map(practice.person, range(30)))
-    assert all(t or e for _, t, e in map(practice.person, range(30))) and all(shop.phone(t) for _, t, _ in map(practice.person, range(30)) if t)
+    assert len(practice.LEADS) == 30 and all(t is None and e.endswith("@example.com") for _, t, e in map(practice.person, range(30)))

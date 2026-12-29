@@ -29,7 +29,7 @@ with left:
             x.caption(f"From {leads.SOURCES[e['source']]}" + (f" · AI: {e['why']}" if e["heat_by"] == "ai" and e["why"] else " · your choice" if e["heat_by"] == "person" else ""))
             if e["reply"] == "failed":
                 x.warning("The instant reply did not go out. Please write or call.")
-            pick = y.segmented_control("Heat", ["hot", "warm", "cold"], default=e["heat"] if e["heat"] != "new" else None, format_func=lambda h: ICON[h].split()[0], key=f"h{e['id']}{e['heat']}")
+            pick = y.segmented_control("Heat", ["hot", "warm", "cold"], default=e["heat"] if e["heat"] != "new" else None, format_func=str.title, key=f"h{e['id']}{e['heat']}")
             if pick and pick != e["heat"]:
                 leads.set_heat(con, e["id"], pick, "person")
                 st.rerun()
