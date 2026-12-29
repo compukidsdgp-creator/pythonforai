@@ -108,7 +108,7 @@
    "One form, many links"
   ],
   [
-   107,
+   108,
    "The instant reply"
   ],
   [
@@ -116,7 +116,7 @@
    "AI first or reply first?"
   ],
   [
-   151,
+   152,
    "Hot, warm or cold?"
   ],
   [
@@ -140,7 +140,7 @@
    "One night at the harbour"
   ],
   [
-   270,
+   271,
    "Three questions for the shop"
   ],
   [
@@ -159,5 +159,5 @@
  "turn": "Change one question and the reply for a shop you know. Then write ten enquiries. How many did the AI sort right?",
  "share": "A Python form that answers customers at night, free: ",
  "needs": "Python 3.11 or newer. For the sorting: Ollama",
- "seconds": 335
+ "seconds": 336
 }
