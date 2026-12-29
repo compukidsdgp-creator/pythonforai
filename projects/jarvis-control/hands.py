@@ -28,7 +28,7 @@ FILES = {".pdf", ".txt", ".docx", ".xlsx", ".pptx", ".csv", ".jpg", ".jpeg", ".p
 SONGS = {".mp3", ".ogg", ".wav", ".flac"}
 MEANING = {"रसीद": "receipt", "बिजली": "electricity", "फोटो": "photo", "चिट्ठी": "letter"}      # words that sound different in English
 
-NEVER = ("डिलीट", "मिटाओ", "मिटा", "हटाओ", "हटा", "फॉर्मेट", "शटडाउन", "भेजो", "भेज", "खरीदो", "पेमेंट")
+NEVER = ("डिलीट", "दिलीट", "मिटाओ", "मिटा", "हटाओ", "हटा", "फॉर्मेट", "शटडाउन", "भेजो", "भेज", "खरीदो", "पेमेंट")
 OPEN, PLAY = ("खोलो", "खोल", "खोलिए", "दिखाओ", "ओपन"), ("चलाओ", "चला", "बजाओ", "बजा", "लगाओ", "सुनाओ")
 SONG = ("गाना", "गाने", "गीत", "भजन", "धुन", "संगीत")
 SMALL = set("जार्विस मेरा मेरी मेरे वाला वाली वाले फाइल फ़ाइल फोल्डर का की के को से में पर दो दीजिए करो कर जरा प्लीज वो वह एक और नाम है हैं कोई अब तो".split())
@@ -39,12 +39,13 @@ def plain(text):
     return re.sub(r"[^\w\s\u0900-\u097F]|[।]", " ", text.replace("़", "").replace("ँ", "ं")).split()
 
 
-def heard(options, text, need=0.8):
-    """The first option that is in the sentence, even if one letter was heard wrongly: 'दिलीट' counts as 'डिलीट'."""
+def heard(options, text, need=0.8, sound=False):
+    """The first option that is in the sentence, even if one letter was heard wrongly.
+    sound=True also compares the sounds. Only for names of things: 'कार्ड' and the order 'खरीदो' sound almost the same."""
     said = plain(text)
     for o in options:
         word = plain(o)[0]
-        if any(SequenceMatcher(None, word, w).ratio() >= need or (len(skeleton(word)) > 2 and alike(word, w) >= max(need, .85)) for w in said):
+        if any(SequenceMatcher(None, word, w).ratio() >= need or (sound and len(skeleton(word)) > 2 and alike(word, w) >= max(need, .85)) for w in said):
             return o
     return None
 
@@ -111,7 +112,7 @@ player = Player()
 
 
 def open_app(text):
-    app = heard(APPS, text)
+    app = heard(APPS, text, sound=True)
     try:
         start(app)
     except OSError:
@@ -120,7 +121,7 @@ def open_app(text):
 
 
 def open_folder(text):
-    name = heard(FOLDERS, text, .7)
+    name = heard(FOLDERS, text, .7, sound=True)
     if not (HOME / FOLDERS[name]).is_dir():
         return "यह फ़ोल्डर नहीं मिला।"
     show(HOME / FOLDERS[name])
@@ -171,9 +172,9 @@ def find(text):
         return play_song
     if not heard(OPEN, text, .85):
         return None
-    if heard(APPS, text):
+    if heard(APPS, text, sound=True):
         return open_app
-    if heard(("फोल्डर",), text) and heard(FOLDERS, text, .7):
+    if heard(("फोल्डर",), text) and heard(FOLDERS, text, .7, sound=True):
         return open_folder
     if heard(("फाइल",), text) or best(names(text), LOOK_IN, FILES):
         return open_file
