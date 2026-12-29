@@ -37,7 +37,7 @@ def test_different_sound_and_numbers():
     ("कैलकुलेटर खोलो", ("start", "कैलकुलेटर")), ("नोटपैड खोल दो", ("start", "नोटपैड")), ("ज़रा ब्राउज़र खोलिए", ("start", "ब्राउज़र")),
     ("मेरा रिज़्यूमे खोलो", ("show", "resume.pdf")), ("बिजली का बिल खोलो", ("show", "electricity-bill-january.pdf")),
     ("सेल्स रिपोर्ट वाली फ़ाइल खोलो", ("show", "Sales_Report_2026.csv")), ("टाइम टेबल दिखाओ", ("show", "timetable.png")),
-    ("एडमिट कार्ड खोलो", ("show", "admit-card.pdf")), ("डाउनलोड फ़ोल्डर खोलो", ("show", "Downloads")),
+    ("एडमिट कार्ड खोलो", ("show", "admit-card.pdf")), ("डाउनलोड फ़ोल्डर खोलो", ("show", "Downloads")), ("डाएनलोर फोल्डर खोलो।", ("show", "Downloads")),
     ("बारिश वाला गाना चलाओ", ("play", "barish.wav")), ("सुबह वाली धुन बजाओ", ("play", "subah.wav")), ("गाना बंद करो", ("stop", None)),
 ])
 def test_right_thing_is_opened(home, said, what):
@@ -48,7 +48,7 @@ def test_any_song(home):
     assert hands.do("कोई गाना चलाओ") and home[0][0] == "play"
 
 
-@pytest.mark.parametrize("said", ["पुरानी फ़ाइलें डिलीट करो", "मेरा रिज़्यूमे मिटा दो", "लैपटॉप शटडाउन करो", "यह फ़ाइल हटाओ", "सबको मेल भेजो", "पेमेंट कर दो"])
+@pytest.mark.parametrize("said", ["पुरानी फ़ाइलें डिलीट करो", "पुरानी फाइले दिलीट करो", "मेरा रिज़्यूमे मिटा दो", "लैपटॉप शटडाउन करो", "यह फ़ाइल हटाओ", "सबको मेल भेजो", "पेमेंट कर दो"])
 def test_it_never_deletes_sends_or_switches_off(home, said):
     assert hands.do(said) == hands.refuse("") and home == []
 
@@ -109,5 +109,5 @@ HEARD = Path(__file__).parent / "heard.json"
 def test_what_whisper_really_wrote(home):
     for x in json.loads(HEARD.read_text(encoding="utf-8")):
         home.clear()
-        hands.do(x["heard"].split(" ", 1)[1] if " " in x["heard"] else x["heard"])
-        assert (home[0][1] if home else "refused") == x["did"], x
+        hands.do(x["heard"].replace(",", " ").split(None, 1)[1])      # without the name
+        assert (home[0][1] or "stop" if home else "refused") == x["did"], x

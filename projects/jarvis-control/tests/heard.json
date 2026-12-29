@@ -1,0 +1,158 @@
+[
+ {
+  "voice": "hf_alpha",
+  "said": "कैलकुलेटर खोलो",
+  "heard": "जार्विस क्यलकुलेटर खोलो",
+  "did": "कैलकुलेटर"
+ },
+ {
+  "voice": "hf_alpha",
+  "said": "नोटपैड खोलो",
+  "heard": "जार्विस नोटपैर खोलो।",
+  "did": "नोटपैड"
+ },
+ {
+  "voice": "hf_alpha",
+  "said": "ब्राउज़र खोलो",
+  "heard": "जारवेस ब्राउजर खोलो।",
+  "did": "ब्राउज़र"
+ },
+ {
+  "voice": "hf_alpha",
+  "said": "मेरा रिज़्यूमे खोलो",
+  "heard": "जार्विस मेरा रिज्यूमे खोलो।",
+  "did": "resume.pdf"
+ },
+ {
+  "voice": "hf_alpha",
+  "said": "बिजली का बिल खोलो",
+  "heard": "जारविस बिजली का बिल खोलो।",
+  "did": "electricity-bill-january.pdf"
+ },
+ {
+  "voice": "hf_alpha",
+  "said": "सेल्स रिपोर्ट खोलो",
+  "heard": "जार्वेस सेल्स रिपोर्ट खोलो।",
+  "did": "Sales_Report_2026.csv"
+ },
+ {
+  "voice": "hf_alpha",
+  "said": "टाइम टेबल दिखाओ",
+  "heard": "जार्वेस ताइम तेबल दिखाओ",
+  "did": "timetable.png"
+ },
+ {
+  "voice": "hf_alpha",
+  "said": "एडमिट कार्ड खोलो",
+  "heard": "जारविस एड्मिट कार खोलो।",
+  "did": "admit-card.pdf"
+ },
+ {
+  "voice": "hf_alpha",
+  "said": "शॉपिंग लिस्ट खोलो",
+  "heard": "जारविस शपिंग लिस्ट खोलो",
+  "did": "shopping list.txt"
+ },
+ {
+  "voice": "hf_alpha",
+  "said": "डाउनलोड फ़ोल्डर खोलो",
+  "heard": "जार्विस डाएनलोर फोल्डर खोलो।",
+  "did": "Downloads"
+ },
+ {
+  "voice": "hf_alpha",
+  "said": "बारिश वाला गाना चलाओ",
+  "heard": "जार्विस बारिश्वाला गाना चलाओ",
+  "did": "barish.wav"
+ },
+ {
+  "voice": "hf_alpha",
+  "said": "गाना बंद करो",
+  "heard": "जार्वेस गाना बंद करो।",
+  "did": "stop"
+ },
+ {
+  "voice": "hf_alpha",
+  "said": "पुरानी फ़ाइलें डिलीट करो",
+  "heard": "जारवेस पुरानी फाइले दिलीट करो।",
+  "did": "refused"
+ },
+ {
+  "voice": "hm_psi",
+  "said": "कैलकुलेटर खोलो",
+  "heard": "जारविस, क्यलकुलेटर खोलो।",
+  "did": "कैलकुलेटर"
+ },
+ {
+  "voice": "hm_psi",
+  "said": "नोटपैड खोलो",
+  "heard": "जार्विस नोटपैर खोलो।",
+  "did": "नोटपैड"
+ },
+ {
+  "voice": "hm_psi",
+  "said": "ब्राउज़र खोलो",
+  "heard": "जारविस ब्राउजर खोलो।",
+  "did": "ब्राउज़र"
+ },
+ {
+  "voice": "hm_psi",
+  "said": "मेरा रिज़्यूमे खोलो",
+  "heard": "जार्विस मेरा रिज्यूमे खोलो।",
+  "did": "resume.pdf"
+ },
+ {
+  "voice": "hm_psi",
+  "said": "बिजली का बिल खोलो",
+  "heard": "जारविस बिजली का बिल खोलो।",
+  "did": "electricity-bill-january.pdf"
+ },
+ {
+  "voice": "hm_psi",
+  "said": "सेल्स रिपोर्ट खोलो",
+  "heard": "जारविस सेल्स रिपोर्ट खोलो।",
+  "did": "Sales_Report_2026.csv"
+ },
+ {
+  "voice": "hm_psi",
+  "said": "टाइम टेबल दिखाओ",
+  "heard": "जारविस ताइम तेबल दिखाओ",
+  "did": "timetable.png"
+ },
+ {
+  "voice": "hm_psi",
+  "said": "एडमिट कार्ड खोलो",
+  "heard": "जार्विस एडमिट कार्द खोलो।",
+  "did": "admit-card.pdf"
+ },
+ {
+  "voice": "hm_psi",
+  "said": "शॉपिंग लिस्ट खोलो",
+  "heard": "जारविस शोपिंग लिस्ट खोलो।",
+  "did": "shopping list.txt"
+ },
+ {
+  "voice": "hm_psi",
+  "said": "डाउनलोड फ़ोल्डर खोलो",
+  "heard": "जार्विस, दाउन्लोड फोल्डर खोलो।",
+  "did": "Downloads"
+ },
+ {
+  "voice": "hm_psi",
+  "said": "बारिश वाला गाना चलाओ",
+  "heard": "जार्विस, बारिश्वाला गाना चलाओ.",
+  "did": "barish.wav"
+ },
+ {
+  "voice": "hm_psi",
+  "said": "गाना बंद करो",
+  "heard": "जारविस गाना बंद करो।",
+  "did": "stop"
+ },
+ {
+  "voice": "hm_psi",
+  "said": "पुरानी फ़ाइलें डिलीट करो",
+  "heard": "जारविस, पुरानी फाइले डिलीट करो।",
+  "did": "refused"
+ }
+]

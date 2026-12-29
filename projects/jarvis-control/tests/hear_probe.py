@@ -38,4 +38,3 @@ for voice in ("hf_alpha", "hm_psi"):
         out.append(dict(voice=voice, said=said, heard=heard, did=got, ok=got == want))
         print(json.dumps(out[-1], ensure_ascii=False), flush=True)
 print(sum(x["ok"] for x in out), "of", len(out))
-print("LOG", json.dumps(out, ensure_ascii=False))

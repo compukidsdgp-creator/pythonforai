@@ -9,7 +9,7 @@ import sys
 from difflib import SequenceMatcher
 from pathlib import Path
 
-from sounds import score
+from sounds import alike, score, skeleton
 
 HOME = Path.home()
 SYSTEM = {"win32": 0, "darwin": 1}.get(sys.platform, 2)          # Windows, Mac, Linux
@@ -40,10 +40,11 @@ def plain(text):
 
 
 def heard(options, text, need=0.8):
-    """The first option that is in the sentence, even if one letter was heard wrongly."""
+    """The first option that is in the sentence, even if one letter was heard wrongly: 'दिलीट' counts as 'डिलीट'."""
     said = plain(text)
     for o in options:
-        if any(SequenceMatcher(None, plain(o)[0], w).ratio() >= need for w in said):
+        word = plain(o)[0]
+        if any(SequenceMatcher(None, word, w).ratio() >= need or (len(skeleton(word)) > 2 and alike(word, w) >= max(need, .85)) for w in said):
             return o
     return None
 
@@ -119,7 +120,7 @@ def open_app(text):
 
 
 def open_folder(text):
-    name = heard(FOLDERS, text)
+    name = heard(FOLDERS, text, .7)
     if not (HOME / FOLDERS[name]).is_dir():
         return "यह फ़ोल्डर नहीं मिला।"
     show(HOME / FOLDERS[name])
@@ -172,7 +173,7 @@ def find(text):
         return None
     if heard(APPS, text):
         return open_app
-    if "फोल्डर" in " ".join(plain(text)) and heard(FOLDERS, text):
+    if heard(("फोल्डर",), text) and heard(FOLDERS, text, .7):
         return open_folder
     if heard(("फाइल",), text) or best(names(text), LOOK_IN, FILES):
         return open_file

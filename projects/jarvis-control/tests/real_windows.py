@@ -36,7 +36,9 @@ def picture(name):
     im = ImageGrab.grab().convert("RGB")
     im.thumbnail((1100, 900))
     im.save(name + ".jpg", quality=70)
-    print("PIC", name, base64.b64encode(Path(name + ".jpg").read_bytes()).decode())
+    data = base64.b64encode(Path(name + ".jpg").read_bytes()).decode()
+    for i in range(0, len(data), 3000):                           # long lines break GitHub's log
+        print("PIC", name, i // 3000, data[i:i + 3000])
 
 
 log = []
@@ -54,4 +56,3 @@ for said in ("कैलकुलेटर खोलो", "नोटपैड ख
     print(json.dumps(log[-1], ensure_ascii=False), flush=True)
     if said.split()[0] in ("पेंट", "मेरा", "डाउनलोड", "ब्राउज़र"):
         picture("win" + str(len(log)))
-print("LOG", json.dumps(log, ensure_ascii=False))
