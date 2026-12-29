@@ -90,47 +90,47 @@
    "80 untidy rows"
   ],
   [
-   76,
+   75,
    "Test 1: AI adds"
   ],
   [
-   104,
+   106,
    "Two jobs, two workers"
   ],
   [
-   119,
+   123,
    "Python cleans"
   ],
   [
-   140,
+   143,
    "Test 2: AI reads"
   ],
   [
-   162,
+   167,
    "The three misses"
   ],
   [
-   181,
+   185,
    "Test 3: AI writes formulas"
   ],
   [
-   207,
+   211,
    "The 6-row test"
   ],
   [
-   239,
+   247,
    "The finished sheet"
   ],
   [
-   259,
+   267,
    "The night post office"
   ],
   [
-   274,
+   281,
    "Take the files"
   ],
   [
-   293,
+   300,
    "Your challenge"
   ]
  ],
@@ -141,5 +141,5 @@
  "turn": "Give the same ten questions to your own AI and try them on the six rows. How many were right?",
  "share": "AI in Excel free, tested on 80 rows: ",
  "needs": "Excel, Google Sheets or LibreOffice. For the tool: Python 3.10 or newer, Ollama",
- "seconds": 327
+ "seconds": 335
 }
