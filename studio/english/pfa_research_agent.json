@@ -1,0 +1,72 @@
+{
+ "hook": [
+  "Octopuses are thought to be color-blind. And yet they vanish into the colors around them! How?",
+  "We asked our own AI agent. It searches by itself, reads by itself, and brings a source for every claim.",
+  "Today you'll build one too. In Python, completely free, and on your own computer."
+ ],
+ "intro": [],
+ "idea": [
+  "A chatbot takes one question and gives one answer. An agent goes around in a loop. Think, do something, look at the result, think again.",
+  "Ours can do three things. Search, read, and take notes. When to do what, it decides by itself.",
+  "Its brain is Qwen, an open model that runs on your computer with Ollama. And its book is Wikipedia. Both are free."
+ ],
+ "setup": [
+  "First, get ready. Install Python and Ollama, then run these two commands. The model is a little over three gigabytes, and you download it only once.",
+  "Your computer should have eight gigabytes of memory. Sixteen is better. In our test, the model used about four."
+ ],
+ "tools": [
+  "Now the agent's hands: three small Python functions. The first one is search. It brings back the names of five Wikipedia pages.",
+  "The second is read. Python gives every sentence on the page a number, and sends the AI only the sentences that matter.",
+  "The third is note, and here's the trick. The AI doesn't write the sentence. It only gives the number. So every note is a real sentence from the page."
+ ],
+ "loop": [
+  "And here's the heart of it, the agent's loop. Just a few lines! The AI says what the next step is, and Python takes that step.",
+  "The result goes back to the AI, and it thinks again. It may stop only when it has two pages and five notes.",
+  "And there's a limit: fourteen rounds at most. Without it, an agent could go around forever."
+ ],
+ "run": [
+  "Let's ask the octopus question. First it searched Wikipedia, and opened the right page.",
+  "Then it picked one page all by itself: the mimic octopus, an octopus that imitates other animals. We never told it that name!",
+  "Seven steps, two pages, eleven notes. With no graphics card, the report was ready in under four minutes."
+ ],
+ "answer": [
+  "So what's the answer? Some cells in the skin of an octopus reflect the light around it. That may be how it matches the color.",
+  "And there's evidence that the skin can sense light even without the eyes. Look at the number after each sentence. That's its source."
+ ],
+ "mistake": [
+  "Now, the most important part. In an earlier version, the AI wrote: an octopus can hide perfectly, even in the dark.",
+  "It sounds right. But it wasn't in any of the agent's notes! The AI had made it up."
+ ],
+ "check": [
+  "So after the report, Python picks up a red pen. At least half of the key words in each sentence must be found in one single source.",
+  "If the source number is wrong, Python fixes it. If there's no source, the AI gets one more try. Still nothing? The sentence is out!",
+  "But remember, Python only matches words. It doesn't understand them. When it matters, read the source yourself."
+ ],
+ "more": [
+  "Ask more questions. Why do cats purr? Why do we yawn? Both times, the agent didn't stop by itself. The limit of fourteen rounds stopped it.",
+  "But don't use it for breaking news, or for health or money advice. Wikipedia can be wrong too."
+ ],
+ "change": [
+  "Make it your own. Write one new Python function, for example, one that searches the folder with your own notes.",
+  "Then tell the AI what this tool does, and add it to the agent with one line. When to use it, the agent decides."
+ ],
+ "demo": [
+  "The whole journey of one question.",
+  "First the search, and the right page.",
+  "Then it reads, and takes real notes.",
+  "The report, and Python's red pen.",
+  "And at the end, an answer with its sources."
+ ],
+ "repo": [
+  "All the code, the tests and our three runs are on GitHub. The link is in the description.",
+  "Download the code, open a terminal in that folder, and put your own question into the line on the screen."
+ ],
+ "challenge": [
+  "Your challenge: ask the agent something strange. Then read one of its sources yourself. Does it really say that?",
+  "Tell us in the comments. Did your agent pass, or fail?"
+ ],
+ "outro": [
+  "One small piece of advice. Don't ask an AI only for an answer. Ask for the source too. Trust is built on proof.",
+  "We're also thinking about a video on connecting AI with Excel. Subscribe, and see you in the next one."
+ ]
+}
