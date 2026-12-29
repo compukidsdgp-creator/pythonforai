@@ -2,6 +2,7 @@ import re
 import sqlite3
 import subprocess
 import sys
+import threading
 from datetime import date
 from pathlib import Path
 
@@ -173,6 +174,73 @@ def test_a_family_with_one_phone_stays_two_people(week):
     assert len(crm.cards(week, pairs[2][0])) == 1
 
 
+def test_the_answer_two_people_holds_for_the_whole_group(week):
+    a, b = 7, 8
+    crm.different(week, a, b)
+    c = who(week, "Sunita Devi", "9000000005", "sunita@example.com")
+    assert c not in (a, b)
+    crm.join(week, a, c)
+    assert not [p for p in crm.maybe_same(week) if b in p[:2]]
+    with pytest.raises(ValueError, match="two people"):
+        crm.join(week, c, b)
+    crm.ask_again(week, b, a)
+    assert crm.join(week, c, b)
+
+
+def test_a_card_leaves_with_its_own_cards(con):
+    a, b, c = (who(con, n, t) for n, t in (("A", "9000000001"), ("B", "9000000002"), ("C", "9000000003")))
+    crm.join(con, b, c), crm.join(con, a, b), crm.separate(con, b)
+    assert crm.cards(con, a) == [a] and crm.cards(con, c) == [b, c]
+
+
+def test_two_joins_at_the_same_moment(tmp_path):
+    for k in range(25):
+        f = tmp_path / f"{k}.db"
+        con = crm.connect(f)
+        ids = [who(con, n, t) for n, t in (("A", "9000000001"), ("B", "9000000002"), ("D", "9000000004"))]
+        gate = threading.Barrier(2)
+
+        def go(x, y):
+            c = crm.connect(f)
+            gate.wait()
+            crm.join(c, x, y)
+            c.close()
+        t = [threading.Thread(target=go, args=p) for p in ((ids[0], ids[1]), (ids[1], ids[2]))]
+        [x.start() for x in t], [x.join() for x in t]
+        assert crm.cards(con, ids[2]) == ids == crm.cards(con, ids[0])
+        con.close()
+
+
+# ---- nothing is cut in silence
+def test_long_texts(con):
+    d = crm.start(con, who(con), "5 kurta", "Call", date.today())
+    with pytest.raises(ValueError, match="1000"):
+        crm.talked(con, d, "x" * 1001, "talking", "Call", date.today())
+    with pytest.raises(ValueError, match="120"):
+        crm.talked(con, d, "", "talking", "x" * 121, date.today())
+    crm.talked(con, d, "x" * 1000, "talking", "Call", date.today())
+    assert any(len(s["note"]) == 1000 for s in crm.story(con, 1))
+
+
+def test_a_long_enquiry_is_complete_in_the_story(con):
+    a = who(con)
+    with con:
+        con.execute("INSERT INTO enquiries (customer_id, name, source, message, once, follow_up, created) VALUES (?, 'Asha', 'website', ?, 'k', 'd', '2026-01-01')", (a, "y" * 900))
+        shop.note(con, a, "enquiry", "y" * 200)
+    assert [len(s["note"]) for s in crm.story(con, a)] == [900]
+
+
+def test_open_again(con):
+    d = crm.start(con, who(con), "5 kurta", "Call", date.today())
+    crm.talked(con, d, "", "won", value=245000)
+    assert crm.numbers(con)["month"] == (1, 245000) and crm.open_again(con, d) and not crm.open_again(con, d)
+    assert crm.numbers(con)["month"] == (0, 0) and len(crm.today(con)) == 1
+
+
+def test_search_by_phone_in_any_writing(week):
+    assert [c["name"] for c in crm.find(week, "+91 90000 00003")] == ["Meera Pal"] == [c["name"] for c in crm.find(week, "00003")]
+
+
 # ---- the AI only points, the words are ours
 @pytest.mark.parametrize("raw,want", [([2, 5, 1], [2, 5, 1]), ([2, 2, 9], [2, 9]), ([0, 11, -1, 3], [3]), (["2", True, None, 4.0], []), ("2", []), ([1, 2, 3, 4], [1, 2, 3])])
 def test_only_notes_that_exist(raw, want):
@@ -238,6 +306,18 @@ def test_the_page(tmp_path, monkeypatch):
     n = len(crm.maybe_same(c))
     press("j")
     assert not app.exception and len(crm.maybe_same(c)) == n - 1
+    app.text_area[0].set_value("Said yes on the phone")
+    [i for i in app.text_input if i.label == "Next step"][-1].set_value("Send the bill")
+    save = lambda: [b for b in app.button if b.label == "Save the talk"][0].click().run()
+    save()
+    assert not app.exception and app.text_area[0].value == "" and app.error == []
+    save()                                                                         # a second click has nothing to save, and says so
+    assert app.error and c.execute("SELECT count(*) FROM activities WHERE note = 'Said yes on the phone'").fetchone()[0] == 1
+    with c:
+        shop.customer(c, "![a](http://127.0.0.1:9/t.png) :red[x]", "9222222222")
+    app.run()
+    label = [b.label for b in app.button if "127" in b.label][0]
+    assert "\\!\\[a\\]\\(http\\:" in label
     c.close()
 
 

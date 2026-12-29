@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS deals (id INTEGER PRIMARY KEY, customer_id INTEGER NO
   next_step TEXT, next_on TEXT, why TEXT, created TEXT NOT NULL, closed TEXT,
   CHECK (stage IN ('won', 'lost') OR (next_step IS NOT NULL AND next_on IS NOT NULL)));
 CREATE TABLE IF NOT EXISTS moves (id INTEGER PRIMARY KEY, deal_id INTEGER NOT NULL REFERENCES deals, at TEXT NOT NULL, old TEXT, new TEXT NOT NULL);
-CREATE TABLE IF NOT EXISTS same_person (customer_id INTEGER PRIMARY KEY REFERENCES customers, main_id INTEGER NOT NULL REFERENCES customers, at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS same_person (customer_id INTEGER PRIMARY KEY REFERENCES customers, main_id INTEGER NOT NULL REFERENCES customers, via INTEGER NOT NULL, at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS not_same (a INTEGER NOT NULL, b INTEGER NOT NULL, PRIMARY KEY (a, b));
 """
 STAGES = {"new": "New", "talking": "Talking", "price": "Price given", "won": "Sold", "lost": "Not now"}
@@ -67,32 +67,47 @@ def cards(con, customer):
     return [m] + [r["customer_id"] for r in con.execute("SELECT customer_id FROM same_person WHERE main_id = ? ORDER BY customer_id", (m,))]
 
 
+def _said_different(con, a, b):
+    """Did a person say that somebody in group a and somebody in group b are two people?"""
+    return any(con.execute("SELECT 1 FROM not_same WHERE a = ? AND b = ?", (min(x, y), max(x, y))).fetchone() for x in a for y in b)
+
+
 def join(con, keep, other):
     """Only a link. Nothing is copied and nothing is deleted, so a mistake can be taken back."""
-    keep, group = main(con, keep), cards(con, other)
-    if keep in group:
-        return False
     with con:
-        for c in group:
-            con.execute("INSERT INTO same_person VALUES (?, ?, ?) ON CONFLICT (customer_id) DO UPDATE SET main_id = excluded.main_id, at = excluded.at", (c, keep, shop.now()))
+        con.execute("BEGIN IMMEDIATE")                         # read and write in one step, also when two people press Join
+        keep, group = main(con, keep), cards(con, other)
+        if keep in group:
+            return False
+        if _said_different(con, cards(con, keep), group):
+            raise ValueError("You said that there are two people in this group. Press Ask again there first.")
+        con.execute("UPDATE same_person SET main_id = ? WHERE main_id = ?", (keep, group[0]))
+        con.execute("INSERT INTO same_person VALUES (?, ?, ?, ?)", (group[0], keep, keep, shop.now()))
     return True
 
 
 def separate(con, customer):
-    """Take a join back. The card is on its own again, with everything that was its own."""
+    """Take a join back. The card leaves with everything that was its own, also the cards that were joined to it before."""
     with con:
-        return bool(con.execute("DELETE FROM same_person WHERE customer_id = ?", (customer,)).rowcount)
+        con.execute("BEGIN IMMEDIATE")
+        if not con.execute("DELETE FROM same_person WHERE customer_id = ?", (customer,)).rowcount:
+            return False
+        mine = {customer}
+        while more := {r["customer_id"] for r in con.execute("SELECT customer_id, via FROM same_person") if r["via"] in mine} - mine:
+            mine |= more
+        con.executemany("UPDATE same_person SET main_id = ? WHERE customer_id = ?", [(customer, c) for c in mine - {customer}])
+    return True
 
 
 def maybe_same(con):
     """Pairs of cards with the same phone or the same email. It only asks. A family can share one phone."""
     out, seen = [], set()
-    for r in con.execute("""SELECT a.id a, b.id b, a.phone = b.phone AS tel FROM customers a JOIN customers b ON a.id < b.id AND (a.phone = b.phone OR a.email = b.email)
-                            WHERE NOT EXISTS (SELECT 1 FROM not_same n WHERE n.a = a.id AND n.b = b.id) ORDER BY a.id, b.id"""):
+    for r in con.execute("""SELECT a.id a, b.id b, a.phone = b.phone AS tel FROM customers a JOIN customers b ON a.id < b.id AND (a.phone = b.phone OR a.email = b.email) ORDER BY a.id, b.id""").fetchall():
         pair = tuple(sorted((main(con, r["a"]), main(con, r["b"]))))
         if pair[0] != pair[1] and pair not in seen:
             seen.add(pair)
-            out.append((r["a"], r["b"], "phone number" if r["tel"] else "email"))
+            if not _said_different(con, cards(con, pair[0]), cards(con, pair[1])):
+                out.append((r["a"], r["b"], "phone number" if r["tel"] else "email"))
     return out
 
 
@@ -101,30 +116,53 @@ def different(con, a, b):
         con.execute("INSERT OR IGNORE INTO not_same VALUES (?, ?)", (min(a, b), max(a, b)))
 
 
+def ask_again(con, a, b):
+    with con:
+        con.execute("DELETE FROM not_same WHERE a = ? AND b = ?", (min(a, b), max(a, b)))
+
+
 # ---- deals
+def _short(text, most, what):
+    """Say it when a text is too long. Never cut it in silence."""
+    text = (text or "").strip()
+    if len(text) > most:
+        raise ValueError(f"{what}: please use at most {most} letters.")
+    return text
+
+
 def _next(step, on):
-    step = (step or "").strip()
+    step = _short(step, 120, "Next step")
     if not step or not on:
         raise ValueError("What is the next step, and on which day?")
-    return step[:120], str(date.fromisoformat(str(on)))
+    return step, str(date.fromisoformat(str(on)))
 
 
-def start(con, customer, what, step, on, value=None, enquiry=None):
-    step, on = _next(step, on)
-    if not (what or "").strip():
-        raise ValueError("What does the customer want?")
-    with con:
-        n = con.execute("INSERT INTO deals (customer_id, enquiry_id, what, value, stage, next_step, next_on, created) VALUES (?, ?, ?, ?, 'new', ?, ?, ?)",
-                        (customer, enquiry, what.strip()[:200], value, step, on, shop.now())).lastrowid
-        con.execute("INSERT INTO moves (deal_id, at, new) VALUES (?, ?, 'new')", (n, shop.now()))
-        if enquiry:
-            con.execute("UPDATE enquiries SET status = 'done' WHERE id = ?", (enquiry,))
+def _start(con, customer, what, step, on, value=None, enquiry=None):
+    n = con.execute("INSERT INTO deals (customer_id, enquiry_id, what, value, stage, next_step, next_on, created) VALUES (?, ?, ?, ?, 'new', ?, ?, ?)",
+                    (customer, enquiry, what, value, step, on, shop.now())).lastrowid
+    con.execute("INSERT INTO moves (deal_id, at, new) VALUES (?, ?, 'new')", (n, shop.now()))
+    if enquiry:
+        con.execute("UPDATE enquiries SET status = 'done' WHERE id = ?", (enquiry,))
     return n
 
 
+def _what(what):
+    what = _short(what, 200, "What the customer wants")
+    if not what:
+        raise ValueError("What does the customer want?")
+    return what
+
+
+def start(con, customer, what, step, on, value=None, enquiry=None):
+    (step, on), what = _next(step, on), _what(what)
+    with con:
+        return _start(con, customer, what, step, on, value, enquiry)
+
+
 def add(con, name, tel, mail, what, step, on):
-    """A customer who called or came to the shop."""
-    if not re.search(r"\w", name or ""):
+    """A customer who called or came to the shop. Card and deal are saved together, or nothing."""
+    name = _short(name, 60, "Name")
+    if not re.search(r"\w", name):
         raise ValueError("Please write the name.")
     if (tel or "").strip() and not shop.phone(tel):
         raise ValueError("The mobile number needs 10 digits.")
@@ -132,13 +170,12 @@ def add(con, name, tel, mail, what, step, on):
         raise ValueError("Please check the email address.")
     if not shop.phone(tel) and not shop.email(mail):
         raise ValueError("A mobile number or an email address is needed.")
-    _next(step, on)
-    if not (what or "").strip():
-        raise ValueError("What does the customer want?")
+    (step, on), what = _next(step, on), _what(what)
     with con:
-        who = shop.customer(con, name.strip()[:60], shop.phone(tel), shop.email(mail))
-        shop.note(con, who, "talk", f"Asked for: {what.strip()[:200]}")
-    start(con, who, what, step, on)
+        con.execute("BEGIN IMMEDIATE")
+        who = shop.customer(con, name, shop.phone(tel), shop.email(mail))
+        shop.note(con, who, "talk", f"Asked for: {what}")
+        _start(con, who, what, step, on)
     return who
 
 
@@ -150,7 +187,8 @@ def talked(con, deal, note, stage, step=None, on=None, value=None, why=""):
         step, on = _next(step, on)
     else:
         step = on = None
-    if stage == "lost" and not (why or "").strip():
+    note, why = _short(note, 1000, "What was said"), _short(why, 80, "Why")
+    if stage == "lost" and not why:
         raise ValueError("Why not? One word is enough.")
     with con:
         con.execute("BEGIN IMMEDIATE")
@@ -161,12 +199,25 @@ def talked(con, deal, note, stage, step=None, on=None, value=None, why=""):
         if stage in ("price", "won") and value is None:
             raise ValueError("Please write the price.")
         con.execute("UPDATE deals SET stage = ?, next_step = ?, next_on = ?, value = ?, why = ?, closed = ? WHERE id = ?",
-                    (stage, step, on, value, (why or "").strip()[:80] or None, None if stage in OPEN else shop.now(), deal))
-        if (note or "").strip():
-            shop.note(con, d["customer_id"], "talk", note.strip()[:500])
+                    (stage, step, on, value, why if stage == "lost" else None, None if stage in OPEN else shop.now(), deal))
+        if note:
+            shop.note(con, d["customer_id"], "talk", note)
         if stage != d["stage"]:
             con.execute("INSERT INTO moves (deal_id, at, old, new) VALUES (?, ?, ?, ?)", (deal, shop.now(), d["stage"], stage))
-            shop.note(con, d["customer_id"], "deal", f"{d['what']}: {STAGES[stage]}" + (f", {rupees(value)}" if stage in ("price", "won") else "") + (f" ({why.strip()[:80]})" if stage == "lost" else ""))
+            shop.note(con, d["customer_id"], "deal", f"{d['what']}: {STAGES[stage]}" + (f", {rupees(value)}" if stage in ("price", "won") else "") + (f" ({why})" if stage == "lost" else ""))
+
+
+def open_again(con, deal):
+    """Sold or Not now was a mistake, or the customer came back."""
+    with con:
+        con.execute("BEGIN IMMEDIATE")
+        d = con.execute("SELECT * FROM deals WHERE id = ?", (deal,)).fetchone()
+        if d["stage"] in OPEN:
+            return False
+        con.execute("UPDATE deals SET stage = 'talking', next_step = 'Look at this order again', next_on = ?, why = NULL, closed = NULL WHERE id = ?", (str(date.today()), deal))
+        con.execute("INSERT INTO moves (deal_id, at, old, new) VALUES (?, ?, ?, 'talking')", (deal, shop.now(), d["stage"]))
+        shop.note(con, d["customer_id"], "deal", f"{d['what']}: open again")
+    return True
 
 
 def deals(con, customer=None):
@@ -193,7 +244,7 @@ def answered(con, enquiry):
     with con:
         e = con.execute("SELECT customer_id, message FROM enquiries WHERE id = ?", (enquiry,)).fetchone()
         con.execute("UPDATE enquiries SET status = 'done' WHERE id = ?", (enquiry,))
-        shop.note(con, e["customer_id"], "done", f"Answered: {e['message'][:200]}")
+        shop.note(con, e["customer_id"], "done", f"Answered: {e['message']}")
 
 
 # ---- the card
@@ -202,17 +253,17 @@ def story(con, customer):
     ids = cards(con, customer)
     q = ",".join("?" * len(ids))
     return con.execute(f"""SELECT at, kind, note FROM (
-        SELECT at, kind, note, id FROM activities WHERE customer_id IN ({q})
+        SELECT at, kind, note, id FROM activities WHERE customer_id IN ({q}) AND kind != 'enquiry'
+        UNION ALL SELECT created, 'enquiry', message, id FROM enquiries WHERE customer_id IN ({q})
         UNION ALL SELECT coalesce(sent, created), 'mail', subject || ' [' || status || ']', id FROM messages WHERE customer_id IN ({q})
-        UNION ALL SELECT given, 'permission', words, id FROM consents WHERE customer_id IN ({q}) AND ended IS NULL) ORDER BY at DESC, id DESC""", ids * 3).fetchall()
+        UNION ALL SELECT given, 'permission', words, id FROM consents WHERE customer_id IN ({q}) AND ended IS NULL) ORDER BY at DESC, id DESC""", ids * 4).fetchall()
 
 
 def find(con, words=""):
     """People, one line for each. Search by name, phone or email."""
     words = words.strip().lower()
-    out = {}
+    out, tel = {}, shop.phone(words) or re.sub(r"\D", "", words)
     for c in con.execute("SELECT * FROM customers ORDER BY name COLLATE NOCASE, id"):
-        tel = re.sub(r"\D", "", words)
         if not words or words in c["name"].lower() or words in (c["email"] or "") or (len(tel) >= 4 and tel in (c["phone"] or "")):
             m = main(con, c["id"])
             out.setdefault(m, con.execute("SELECT * FROM customers WHERE id = ?", (m,)).fetchone())

@@ -1,5 +1,7 @@
 """The desk of the owner:  streamlit run desk.py --server.address localhost
 It shows customer data, so it opens only on this computer."""
+import re
+import sqlite3
 from datetime import date
 
 import streamlit as st
@@ -22,19 +24,22 @@ def day(iso):
     return {0: "today", 1: "tomorrow", -1: "yesterday"}.get(d, f"{-d} days ago" if d < 0 else f"in {d} days")
 
 
+def plain(text):
+    """Buttons and headings read Markdown. A name from the form must not become a link or a picture."""
+    return re.sub(r"([\\`*_\[\](){}!#<>:$~|+.&-])", r"\\\1", " ".join(str(text).split()).replace("://", ":\u200b//").replace("www.", "www\u200b."))
+
+
 def show(customer):
     st.session_state.card = customer
 
 
-def link(what, a, b):
+def do(work, *what):
+    """One click on a button."""
     c = crm.connect()
-    (crm.join if what == "join" else crm.different)(c, a, b)
-    c.close()
-
-
-def apart(customer):
-    c = crm.connect()
-    crm.separate(c, customer)
+    try:
+        work(c, *what)
+    except (ValueError, sqlite3.Error) as x:
+        st.session_state.oops = str(x)
     c.close()
 
 
@@ -42,19 +47,24 @@ def save(work):
     """Do it, or show the reason in plain words. Nothing is saved halfway."""
     try:
         work()
-    except ValueError as x:
+    except (ValueError, sqlite3.Error) as x:
         st.error(str(x))
     else:
+        st.session_state.turn = turn + 1                       # new empty forms, so a second click cannot save it twice
         st.rerun()
 
 
-n = crm.numbers(con)
+n, turn = crm.numbers(con), st.session_state.get("turn", 0)
 st.title(f"Mini CRM · {shop.SHOP}")
 box = st.columns(4)
 box[0].metric("To do today", len(crm.today(con)), f"{n['late']} late" if n["late"] else None, delta_color="inverse")
 box[1].metric("Open deals", sum(n["stages"][s][0] for s in crm.OPEN))
 box[2].metric("Prices given", crm.rupees(n["stages"]["price"][1]))
 box[3].metric("Sold this month", crm.rupees(n["month"][1]))
+if n["lost"]:
+    st.text("Not now, because of: " + ", ".join(f"{why} ({k})" for why, k in n["lost"]))
+if "oops" in st.session_state:
+    st.error(st.session_state.pop("oops"))
 left, right = st.columns([2, 3], gap="large")
 
 with left:
@@ -76,8 +86,8 @@ with left:
                 b.button("Open", key=f"e{e['id']}", on_click=show, args=(e["customer_id"],))
     with people:
         for c in crm.find(con, st.text_input("Search by name, phone or email")):
-            st.button(f"{c['name']} · {c['phone'] or c['email']}", key=f"p{c['id']}", on_click=show, args=(c["id"],), width="stretch")
-        with st.form("add", clear_on_submit=False):
+            st.button(plain(f"{c['name']} · {c['phone'] or c['email']}"), key=f"p{c['id']}", on_click=show, args=(c["id"],), width="stretch")
+        with st.form(f"add-{turn}"):
             st.markdown("**Add a customer by hand**")
             name, tel, mail = st.text_input("Name"), st.text_input("Mobile number"), st.text_input("Email")
             what, step, on = st.text_input("What does the customer want?"), st.text_input("Next step"), st.date_input("On", crm.in_days(1))
@@ -92,10 +102,14 @@ with left:
                     r = con.execute("SELECT * FROM customers WHERE id = ?", (x,)).fetchone()
                     st.text(f"{r['name']} · {r['phone'] or 'no phone'} · {r['email'] or 'no email'}")
                 x, y = st.columns(2)
-                x.button("One person: join", key=f"j{a}-{b}", on_click=link, args=("join", a, b))
-                y.button("Two people", key=f"d{a}-{b}", on_click=link, args=("different", a, b))
+                x.button("One person: join", key=f"j{a}-{b}", on_click=do, args=(crm.join, a, b))
+                y.button("Two people", key=f"d{a}-{b}", on_click=do, args=(crm.different, a, b))
         if not pairs:
             st.info("No pairs to check.")
+        for p in con.execute("SELECT n.*, a.name x, b.name y FROM not_same n JOIN customers a ON a.id = n.a JOIN customers b ON b.id = n.b").fetchall():
+            a, b = st.columns([3, 1])
+            a.text(f"Two people: {p['x']}, {p['y']}")
+            b.button("Ask again", key=f"a{p['a']}-{p['b']}", on_click=do, args=(crm.ask_again, p["a"], p["b"]))
     if st.button("Save a copy of shop.db"):
         st.success(f"Saved: backup/{crm.backup(con).name}")
 
@@ -105,19 +119,20 @@ with right:
         st.stop()
     ids = crm.cards(con, st.session_state.card)
     all_ = [con.execute("SELECT * FROM customers WHERE id = ?", (i,)).fetchone() for i in ids]
-    st.header(all_[0]["name"], divider="gray")
+    st.header(plain(all_[0]["name"]), divider="gray", anchor=False)
     for i, r in enumerate(all_):
         a, b = st.columns([4, 1])
         a.text(" · ".join(x for x in (r["name"], r["phone"], r["email"]) if x))
         if i:
-            b.button("Separate", key=f"s{r['id']}", on_click=apart, args=(r["id"],))
+            b.button("Separate", key=f"s{r['id']}", on_click=do, args=(crm.separate, r["id"]))
 
     if st.button("🤖 Three notes before the call"):
         try:
             with st.spinner("The AI on this computer is reading …"):
-                for x in brief.before_call(con, ids[0]):
-                    st.text(f"{day(x['at'])}: {x['note']}")
-            st.caption("The AI only chose the notes. The words are yours. It can miss one: the whole story is below.")
+                few, picked = len(brief.notes(con, ids[0])) <= 3, brief.before_call(con, ids[0])
+            for x in picked:
+                st.text(f"{day(x['at'])}: {x['note']}")
+            st.caption("Only a few notes, so no AI was needed." if few else "The AI only chose the notes. The words are yours. It can miss one: the whole story is below." if picked else "The AI did not choose a note. The whole story is below.")
         except Exception as x:                                          # no AI, no problem: the story is right below
             st.warning(f"The AI did not answer ({type(x).__name__}). The whole story is below.")
     st.subheader("The whole story")
@@ -128,7 +143,7 @@ with right:
             b.text(f"{KIND.get(s['kind'], s['kind'])}: {s['note']}")
 
     for e in [e for e in crm.waiting(con) if e["customer_id"] in ids]:
-        with st.form(f"new{e['id']}"):
+        with st.form(f"new{e['id']}-{turn}"):
             st.text(f"New enquiry: {e['message']}")
             what = st.text_input("What does the customer want?", e["message"][:200])
             a, b = st.columns(2)
@@ -141,12 +156,14 @@ with right:
 
     for d in crm.deals(con, ids[0]):
         if d["stage"] not in crm.OPEN:
-            st.text(f"{'🏁' if d['stage'] == 'won' else '⏸️'} {crm.STAGES[d['stage']]}: {d['what']} · {crm.rupees(d['value']) if d['stage'] == 'won' else d['why']}")
+            a, b = st.columns([4, 1])
+            b.button("Open again", key=f"o{d['id']}", on_click=do, args=(crm.open_again, d["id"]))
+            a.text(f"{'🏁' if d['stage'] == 'won' else '⏸️'} {crm.STAGES[d['stage']]}: {d['what']} · {crm.rupees(d['value']) if d['stage'] == 'won' else d['why']}")
             continue
-        with st.form(f"deal{d['id']}"):
+        with st.form(f"deal{d['id']}-{turn}"):
             st.text(f"{d['what']} · {crm.STAGES[d['stage']]} · {crm.rupees(d['value'])}")
             st.text(f"Next: {d['next_step']}, {day(d['next_on'])}")
-            said = st.text_area("What was said?", height=80)
+            said = st.text_area("What was said?", height=80, max_chars=1000)
             stage = st.segmented_control("Where does it stand?", list(crm.STAGES), default=d["stage"], format_func=crm.STAGES.get)
             a, b, c = st.columns([2, 1, 1])
             step, on, price = a.text_input("Next step"), b.date_input("On", crm.in_days(2)), c.text_input("Price in rupees")

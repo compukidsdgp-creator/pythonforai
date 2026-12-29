@@ -64,4 +64,4 @@ On the shop's computer for now. The form then opens in the same Wi-Fi, not on th
 
 The mail server was on the same computer. A real mail needs some more seconds to arrive. We wrote the 30 enquiries and the right answers ourselves, so real ones can be harder. The record is in `tests/real_run.json`.
 
-`shop.py` is the same file in every project of the series.
+`shop.py` is the same file in every project of the series. To let two parts use one file, set `SHOP_DB` to its path in every terminal before you start a program.

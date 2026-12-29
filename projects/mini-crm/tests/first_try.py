@@ -1,4 +1,4 @@
-"""The first try, only for the record: here the AI WROTE the three lines itself. Every number was right, but some words were wrong. See first_try.json.
+"""The first try, only for the record: here the AI WROTE the three lines itself. Every number was in the story, but some meanings were wrong. See first_try.json.
 Before a call: the AI on this computer reads the whole story and writes three short lines for the owner.
 Python then checks every number in them against the story. A line with a number that is not there is thrown away."""
 import json

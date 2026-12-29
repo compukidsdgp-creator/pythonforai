@@ -1,0 +1,207 @@
+{
+ "id": "pfa_mini_crm",
+ "views": {},
+ "reels": [
+  {
+   "n": 1,
+   "kind": "hook",
+   "title": "A ₹14,500 order that everybody forgot 🚂 #shorts",
+   "text": "A small Python CRM gives every open order a next step and a day. Each morning it shows who is waiting. Sample shop, invented numbers.",
+   "tags": [
+    "python",
+    "crm",
+    "smallbusiness",
+    "freelancer",
+    "automation"
+   ],
+   "say": [
+    "चौदह हज़ार का ऑर्डर, और दुकान भूल गई!",
+    "ग्राहक ने दाम पूछा, और दुकान ने बता दिया।",
+    "फिर किसी ने अगली तारीख़ नहीं लिखी। पाँच दिन निकल गए।",
+    "यह पाइथन का एक छोटा-सा सी-आर-एम है।",
+    "यहाँ हर खुले ऑर्डर का अगला क़दम और तारीख़ रहती है।",
+    "और लिस्ट बताती है, आज किससे बात करनी है।",
+    "पर एक ही ग्राहक के तीन कार्ड बन जाएँ, तो?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "A big order. Forgotten!",
+    "The price was given",
+    "No day written. 5 days gone",
+    "A small CRM in Python",
+    "Every open order: next step + day",
+    "Who is waiting today?",
+    "And three cards for one person?",
+    "Full video + free code"
+   ],
+   "shots": [
+    [
+     "late",
+     "sign"
+    ],
+    [
+     "said",
+     "price"
+    ],
+    [
+     "days",
+     "night"
+    ],
+    [
+     "what",
+     "pull"
+    ],
+    [
+     "rule",
+     "row"
+    ],
+    [
+     "list",
+     "row"
+    ],
+    [
+     "three",
+     "pair"
+    ],
+    [
+     "end",
+     "repo"
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "kind": "value",
+   "title": "The database said NO. And that is good 🛡️ #shorts",
+   "text": "One CHECK in SQLite: an open order without a next step and a day cannot be saved, even if your code has a bug.",
+   "tags": [
+    "python",
+    "sqlite",
+    "database",
+    "codingtips",
+    "sql"
+   ],
+   "say": [
+    "डेटाबेस ने मना किया, और यही चाहिए था!",
+    "ऑर्डर खुला है, पर अगली तारीख़ नहीं लिखी।",
+    "ऐसा ऑर्डर आज की लिस्ट में आएगा ही नहीं।",
+    "इलाज, टेबल के अंदर एक नियम लिखिए। नाम है चेक।",
+    "ऑर्डर खुला है, तो अगला क़दम और तारीख़ ज़रूरी है।",
+    "कोड में ग़लती हो जाए, तब भी यह सेव नहीं होगा।",
+    "और जब ए-आई ने उल्टी बात लिख दी, तब क्या हुआ?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "The database said NO",
+    "Open order, but no next day",
+    "Then no list will show it",
+    "Put a CHECK in the table",
+    "Open? Then step + day",
+    "Bug in the code? Still NO",
+    "And when the AI wrote the opposite?",
+    "Full video + free code"
+   ],
+   "shots": [
+    [
+     "err",
+     "rule"
+    ],
+    [
+     "form",
+     "night"
+    ],
+    [
+     "list",
+     "late"
+    ],
+    [
+     "code",
+     "form"
+    ],
+    [
+     "code",
+     "stages"
+    ],
+    [
+     "shield",
+     "err"
+    ],
+    [
+     "ai",
+     "plan"
+    ],
+    [
+     "end",
+     "repo"
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "kind": "teaser",
+   "title": "The AI wrote the exact opposite 😮 #shorts",
+   "text": "Every number was in the story, but some meanings were wrong. So now the AI only points at notes, and the words stay yours.",
+   "tags": [
+    "python",
+    "ai",
+    "ollama",
+    "automation",
+    "aitips"
+   ],
+   "say": [
+    "ए-आई ने बिल्कुल उल्टी बात लिख दी!",
+    "हमें एक ग्राहक को फ़ोटो भेजनी थी।",
+    "ए-आई ने लिखा, उस दिन के बाद तक मत भेजिए!",
+    "हैरानी की बात, नंबर की जाँच में वो पास हो गया।",
+    "अब ए-आई लिखता नहीं। वो सिर्फ़ नोट चुनता है।",
+    "शब्द वही रहते हैं, जो आपने ख़ुद लिखे थे।",
+    "सोलह ज़रूरी नोट में से उसने कितने पकड़े?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "AI wrote the opposite!",
+    "Our plan: send photos",
+    "AI: “Do not send … until after”",
+    "But it passed our number check",
+    "Now the AI only picks notes",
+    "The words stay yours",
+    "How many of 16 did it find?",
+    "Full video + free code"
+   ],
+   "shots": [
+    [
+     "ai",
+     "plan"
+    ],
+    [
+     "plan",
+     "photos"
+    ],
+    [
+     "ai",
+     "words"
+    ],
+    [
+     "words",
+     "nums"
+    ],
+    [
+     "marks",
+     "only"
+    ],
+    [
+     "own",
+     "marks"
+    ],
+    [
+     "hit",
+     "marks"
+    ],
+    [
+     "end",
+     "repo"
+    ]
+   ]
+  }
+ ]
+}
