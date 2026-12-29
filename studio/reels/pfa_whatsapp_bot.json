@@ -72,8 +72,8 @@
   {
    "n": 2,
    "kind": "value",
-   "title": "WhatsApp replies are not all free any more 💸 #shorts",
-   "text": "Since October 2026: 1,000 free replies a month for each number, then about 0.115 rupees each in India, before tax. Checked on 29 December 2026.",
+   "title": "WhatsApp API replies are not all free any more 💸 #shorts",
+   "text": "Only for the WhatsApp Business Platform (API). The normal app is not affected. Since October 2026: 1,000 free replies a month for each number, then about 0.115 rupees each in India, before tax. Checked on 29 December 2026.",
    "tags": [
     "whatsapp",
     "whatsappbusiness",
@@ -82,21 +82,21 @@
     "business"
    ],
    "say": [
-    "वॉट्सऐप के जवाब अब हमेशा फ़्री नहीं!",
+    "वॉट्सऐप ए-पी-आई के जवाब अब हमेशा फ़्री नहीं!",
     "यह नियम अक्टूबर दो हज़ार छब्बीस में बदला।",
     "ग्राहक आपको लिखे, तो वो फ़्री है।",
     "महीने के पहले एक हज़ार जवाब भी फ़्री हैं।",
-    "उसके बाद भारत में हर जवाब के क़रीब साढ़े ग्यारह पैसे।",
+    "उसके बाद भारत में हर जवाब के लगभग बारह पैसे।",
     "इसलिए हमारा बॉट नौ सौ पर ही रुक जाता है।",
     "और जो मुफ़्त टूल क्यू-आर कोड माँगता है, उसका क्या?",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "Not all replies are free now",
+    "API replies: not all free now",
     "Changed in October 2026",
     "A customer writes: free",
     "First 1,000 replies: free",
-    "Then about ₹0.115 each",
+    "Then ₹0.115 each",
     "Our bot stops at 900",
     "And the free QR code tools?",
     "Full video + free code"
@@ -140,7 +140,7 @@
    "n": 3,
    "kind": "teaser",
    "title": "My bot sent the worst possible answer 😬 #shorts",
-   "text": "40 test messages, 37 right, 2 wrong. One wrong answer went to an angry customer. What we changed.",
+   "text": "40 test messages, 37 right, 2 wrong. One wrong answer was for a torn kurta. What we changed. All messages are invented.",
    "tags": [
     "python",
     "ai",
@@ -150,22 +150,22 @@
    ],
    "say": [
     "बॉट ने सबसे बुरा जवाब भेज दिया!",
-    "ग्राहक ने लिखा, कुर्ता फटा हुआ है।",
+    "टेस्ट में हमने लिखा, कुर्ता फटा हुआ है।",
     "और बॉट ने एक्सचेंज के नियम भेज दिए।",
     "चालीस में सैंतीस जवाब सही थे, पर यह नहीं।",
     "अब कुछ शब्द आते ही घंटी बजती है।",
     "फटा, टूटा, रिफ़ंड। सीधा इंसान के पास।",
-    "पर इंसान सो रहा हो, तो बॉट क्या कहता है?",
+    "पर ग्राहक को तब क्या लिखा जाता है?",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
     "The worst possible answer!",
-    "“My kurta is torn”",
+    "Our test: “My kurta is torn”",
     "Bot: the exchange rules",
     "37 of 40 were right. Not this",
     "Now some words ring a bell",
     "Torn, broken, refund: a person",
-    "And if the person sleeps?",
+    "And what does the customer read?",
     "Full video + free code"
    ],
    "shots": [

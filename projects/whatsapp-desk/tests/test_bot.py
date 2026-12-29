@@ -95,7 +95,7 @@ def test_stop_and_start(con, out):
     assert come(con, out, "Stop.", NOW + timedelta(minutes=1)) == "stop" and out.all[-1][1] == bot.STOPPED
     n = len(out.all)
     for t in ("open? 1", "person", "STOP"):
-        assert come(con, out, t, NOW + timedelta(minutes=2)) == "quiet"
+        assert come(con, out, t, NOW + timedelta(minutes=2)) == ("stop" if t == "STOP" else "quiet")
     assert len(out.all) == n
     assert come(con, out, "START", NOW + timedelta(minutes=3)) == "start" and chat(con)["mode"] == "bot"
 
@@ -116,6 +116,62 @@ def test_the_word_rule_covers_both_mistakes_of_the_real_run_and_breaks_no_right_
     wrong = [r["text"] for r in rows if r["ai"] not in (0, r["ours"])]
     assert len(rows) == 40 and len(wrong) == 2 and all(bot.trouble(t) for t in wrong)
     assert not any(bot.trouble(r["text"]) for r in rows if r["ai"] and r["ai"] == r["ours"])
+
+
+@pytest.mark.parametrize("text", ["कुर्ता फटा हुआ है", "कल वाला कुर्ता फट गया", "ख़राब निकला", "खराब निकला", "रिफ़ंड चाहिए", "मेरे पैसे वापस करो", "kurta phat gaya", "ye tuta hua hai", "it is defective"])
+def test_trouble_in_hindi_letters_too(con, out, text):
+    assert come(con, out, text) == "person"
+
+
+def test_hindi_letters_make_no_false_alarm():
+    assert not any(map(bot.trouble, ["संडे को खुला है?", "फटाफट भेज दो", "कुर्ता कितने का है?", "फ़ोटो भेजिए"]))
+
+
+@pytest.mark.parametrize("word,mode", [("स्टॉप", "stop"), ("Stop please", "stop"), ("इंसान", "person"), ("I cannot stop smiling 1", "bot")])
+def test_stop_and_person_in_hindi(con, out, word, mode):
+    come(con, out, word)
+    assert chat(con)["mode"] == mode
+
+
+def test_hello_and_thanks_do_not_close_the_bot(con, out):
+    assert come(con, out, "Hello!") == "hello" and TITLES[0] in out.all[0][1] and bot.HELLO in out.all[0][1]
+    assert come(con, out, "ok thanks", NOW + timedelta(minutes=1)) == "quiet" and len(out.all) == 1
+    assert come(con, out, "price 3", NOW + timedelta(minutes=2)) == TITLES[2]
+
+
+def test_stop_counts_at_once(con, out, monkeypatch):
+    """STOP comes while the AI still thinks about the older question."""
+    def slow(*a):
+        bot.save(con, "later", USER, NUMBER, "Asha", "STOP", NOW)
+        return 1
+    monkeypatch.setattr(bot, "pick", slow)
+    assert come(con, out, "open?") == "quiet" and not out.all
+    bot.work(con, 2, out, NOW)
+    assert [w for _, w in out.all] == [bot.STOPPED] and chat(con)["mode"] == "stop"
+
+
+@pytest.mark.parametrize("bad", ["", "## Hours\nWe are open.\n\n## Payment\n", "no title here"])
+def test_a_mistake_in_the_answers_file_loses_nobody(con, out, tmp_path, monkeypatch, bad):
+    f = tmp_path / "answers.md"; f.write_text(bad, encoding="utf-8")
+    monkeypatch.setattr(bot, "ANSWERS", f)
+    with pytest.raises(ValueError, match="answers.md"): bot.answers()
+    assert come(con, out, "open? 1") == "person"
+
+
+def test_answers_saved_by_windows_notepad(tmp_path, monkeypatch):
+    f = tmp_path / "answers.md"; f.write_text("## A\none\n## B\ntwo", encoding="utf-8-sig")
+    monkeypatch.setattr(bot, "ANSWERS", f)
+    assert bot.answers() == [("A", "one"), ("B", "two")]
+
+
+def test_any_other_mistake_calls_a_person(con, out, monkeypatch):
+    now = datetime.now()
+    line = bot.save(con, "a", USER, NUMBER, "Asha", "open? 1", now)
+    monkeypatch.setattr(bot, "decide", lambda *a: 1 / 0)
+    assert bot.handle(con, line, out) == "person" and chat(con)["mode"] == "person"
+    bot.save(con, "b", USER, NUMBER, "Asha", "hello?", now)
+    bot.catch_up(con, out)
+    assert not con.execute("SELECT 1 FROM chat_lines WHERE status IN ('new', 'working')").fetchone()
 
 
 # ---- time
@@ -145,6 +201,19 @@ def test_two_bots_do_not_talk_forever(con, out):
     for i in range(50):
         come(con, out, "ping 1", NOW + timedelta(seconds=i))
     assert len(out.all) == bot.PER_CHAT + 1 and chat(con)["mode"] == "person"
+
+
+def test_nothing_gets_past_the_brake(con, out, monkeypatch):
+    monkeypatch.setattr(bot, "MONTH_CAP", 2)
+    for i, t in enumerate(["open? 1", "open? 1", "STOP", "START", "person", "torn", None, "hello"] * 3):
+        come(con, out, t, user=f"IN.{i}", number=None)
+    assert len(out.all) == 2
+
+
+def test_stop_and_start_forever(con, out):
+    for i in range(60):
+        come(con, out, ("STOP", "START")[i % 2], NOW + timedelta(seconds=i))
+    assert len(out.all) == bot.PER_CHAT + 1 and chat(con)["mode"] == "bot"
 
 
 # ---- once, and never lost
@@ -185,7 +254,7 @@ def test_a_person_takes_over_while_the_ai_thinks(con, out, monkeypatch):
 def test_not_sent_is_seen(con, out):
     def broken(to, words): raise ConnectionError
     come(con, broken, "open? 1")
-    assert chat(con)["mode"] == "person" and con.execute("SELECT status FROM chat_lines WHERE by = 'bot'").fetchone()[0] == "failed" and bot.sent_this_month(con, "2027-02-01") == 0
+    assert chat(con)["mode"] == "person" and con.execute("SELECT status FROM chat_lines WHERE by = 'bot'").fetchone()[0] == "failed" and bot.sent_this_month(con, NOW) == 0
     come(con, out, "x 1", user="IN.5", number="919000000005")
     bot.report(con, "out-1", "failed")
     assert con.execute("SELECT mode FROM chats WHERE user_id = 'IN.5'").fetchone()[0] == "person"
@@ -240,6 +309,23 @@ def test_only_numbers_from_the_list(monkeypatch, raw, want):
         json = lambda s: {"message": {"content": json.dumps({"answer": raw})}}
     monkeypatch.setattr(bot.requests, "post", lambda *a, **k: R())
     assert bot.pick("hi", bot.answers()) == want
+
+
+def test_what_is_not_a_question_is_skipped_and_what_is_broken_hides_nothing():
+    d = payload("open?")
+    ms = d["entry"][0]["changes"][0]["value"]["messages"]
+    good = dict(ms[0])
+    ms[:0] = [{**good, "type": "reaction", "reaction": {"emoji": "👍"}}, {**good, "type": "system"}, {"id": "x", "type": "text"}, {**good, "text": None}, {k: v for k, v in good.items() if k != "timestamp"}, "?"]
+    ms += [{**good, "id": "p", "type": "image", "image": {"caption": "is this torn?"}}, {**good, "id": "s", "text": {"body": "a\ud800b"}}]
+    got = list(bot.read(d))
+    assert [(g[0], g[4]) for g in got] == [("wamid.1", "open?"), ("p", bot.NO_TEXT + " is this torn?"), ("s", "a?b")]
+    assert list(bot.read([])) == list(bot.reports([])) == []
+
+
+def test_practice_goes_on(tmp_path):
+    import os, subprocess
+    r = subprocess.run([sys.executable, "practice.py"], cwd=ROOT, env={**os.environ, "SHOP_DB": str(tmp_path / "shop.db"), "PYTHONIOENCODING": "utf-8"}, input="torn\nhello\n\n", capture_output=True, text=True, encoding="utf-8")
+    assert r.returncode == 0 and "Practice goes on" in r.stdout and "You can ask about" in r.stdout
 
 
 # ---- the whole way through the server
@@ -301,11 +387,12 @@ def test_desk(tmp_path, monkeypatch, out):
     c = bot.connect()
     come(c, out, "Torn!", datetime.now())
     app = AppTest.from_file(str(ROOT / "desk.py"), default_timeout=30).run()
-    assert not app.exception and app.metric[0].value == "1"
+    assert not app.exception and app.metric[0].value == "1" and "Asha Sen" in app.toast[0].value          # the bell
+    assert not app.run().toast                                                      # and it rings once
     [b for b in app.button if (b.key or "").startswith("c")][0].click().run()
-    app.text_area[0].set_value("Sorry! Please send us a photo.")
+    app.text_area[0].set_value("Sorry! Please bring it to the shop.")
     [b for b in app.button if b.label == "Send"][0].click().run()
-    assert not app.exception and out.all[-1][1] == "Sorry! Please send us a photo." and app.text_area[0].value == ""
+    assert not app.exception and out.all[-1][1] == "Sorry! Please bring it to the shop." and app.text_area[0].value == ""
     [b for b in app.button if b.label.startswith("Finished")][0].click().run()
     assert chat(c)["mode"] == "bot"
     c.close()

@@ -13,8 +13,13 @@ def outbox(to, words):
 
 
 if __name__ == "__main__":
-    con, me = bot.connect(shop.FILE.with_name("practice.db")), f"practice-{int(time.time())}"
+    bot.answers()                                              # a mistake in answers.md is told now
+    con, me = bot.connect(shop.FILE.with_name("practice.db")), f"practice-{time.time_ns()}"
     print("Write as a customer. Try: Sunday ko khula hai?   An empty line ends it.")
     while text := input("you> ").strip():
         line = bot.save(con, f"{me}-{time.time_ns()}", me, None, "Practice customer", text, datetime.now())
-        print("  (" + bot.work(con, line, outbox) + ")")
+        what = bot.work(con, line, outbox)
+        print(f"  ({what})")
+        if what == "person":                                   # in a real chat the bot is quiet from here on
+            print("  A person was called. Practice goes on with a new customer.")
+            me = f"practice-{time.time_ns()}"

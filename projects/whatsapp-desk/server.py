@@ -1,4 +1,4 @@
-"""The door for Meta:  uvicorn server:app --port 8000
+"""The door for Meta:  uvicorn server:app --port 8000 --no-access-log
 Meta gets its 200 at once. The thinking happens afterwards, one message at a time."""
 import json
 import os
@@ -8,12 +8,17 @@ import threading
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request, Response
+from fastapi.concurrency import run_in_threadpool
 
 import bot
 import meta
 
 if meta.missing():
     sys.exit("Please set first: " + ", ".join(meta.missing()) + ". No Meta account yet? Try: python practice.py")
+try:
+    bot.answers()
+except ValueError as x:
+    sys.exit(str(x))
 jobs = queue.Queue()
 
 
@@ -22,9 +27,9 @@ def worker():
     bot.catch_up(con, meta.send)
     while (line := jobs.get()) is not None:
         try:
-            bot.work(con, line, meta.send)
-        except Exception as x:                                 # one bad message must not stop the desk
-            print("message", line, "failed:", type(x).__name__)
+            bot.handle(con, line, meta.send)
+        except Exception as x:                                 # one bad message must not stop the bot. After a restart it is tried again
+            print("message", line, "waits:", type(x).__name__)
     con.close()
 
 
@@ -52,9 +57,18 @@ def hello(request: Request):
 @app.post("/webhook")
 async def message(request: Request):
     body = await request.body()
-    if len(body) > 1_000_000 or not bot.genuine(body, request.headers.get("X-Hub-Signature-256"), os.environ["WA_APP_SECRET"]):
+    if len(body) > 4_000_000 or not bot.genuine(body, request.headers.get("X-Hub-Signature-256"), os.environ["WA_APP_SECRET"]):
         return Response(status_code=403)
-    data, con = json.loads(body), bot.connect()
+    try:
+        data = json.loads(body)
+    except ValueError:
+        return Response(status_code=200)                       # signed but broken. Sending it again would not help
+    await run_in_threadpool(take, data)
+    return Response(status_code=200)
+
+
+def take(data):
+    con = bot.connect()
     try:
         for m in bot.read(data):
             line = bot.save(con, *m)
@@ -64,4 +78,3 @@ async def message(request: Request):
             bot.report(con, meta_id, status)
     finally:
         con.close()
-    return Response(status_code=200)

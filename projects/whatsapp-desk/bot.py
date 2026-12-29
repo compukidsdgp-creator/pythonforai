@@ -5,6 +5,7 @@ import hashlib
 import hmac
 import json
 import re
+import unicodedata
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -23,7 +24,14 @@ CALLED = "Thank you. A person from the shop will answer you here."
 NO_TEXT = "(a picture, a voice message or a file)"
 STOPPED = "All right, no more messages from us. Write START if you need us again."
 # These words always call a person, before the AI is asked. Our test showed why: "The kurta I got yesterday is torn" got the exchange rules.
-TROUBLE = ("torn", "broken", "damaged", "defect", "refund", "money back", "complaint", "wrong size", "phata", "fata", "toota", "kharab", "paise wapas", "paisa wapas", "shikayat")
+TROUBLE = ("torn", "broken", "damage", "damaged", "defect", "defective", "refund", "money back", "complaint", "wrong size",
+           "phat", "phata", "phati", "fata", "toota", "tuta", "tooti", "kharab", "paise wapas", "paisa wapas", "shikayat",
+           "फट", "फटा", "फटी", "फटे", "टूट", "टूटा", "टूटी", "ख़राब", "रिफ़ंड", "रिफंड", "डैमेज", "शिकायत", "पैसे वापस", "पैसा वापस")
+STOP = ("stop", "stop please", "please stop", "स्टॉप")
+START = ("start", "स्टार्ट")
+PERSON = ("person", "human", "agent", "insaan", "insan", "इंसान", "इन्सान")
+GREETING = ("hi", "hello", "hey", "namaste", "नमस्ते", "हेलो", "हैलो")
+THANKS = ("ok", "okay", "thanks", "thank you", "ok thanks", "ok thank you", "dhanyavad", "shukriya", "धन्यवाद", "शुक्रिया")
 TABLES = """
 CREATE TABLE IF NOT EXISTS chats (id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL REFERENCES customers, user_id TEXT UNIQUE, number TEXT, mode TEXT NOT NULL DEFAULT 'bot' CHECK (mode IN ('bot', 'person', 'stop')), last_in TEXT);
 CREATE INDEX IF NOT EXISTS chats_number ON chats (number);
@@ -43,27 +51,41 @@ def genuine(body, header, secret):
     return bool(secret) and hmac.compare_digest(mine.encode(), (header or "").encode())
 
 
+def _changes(data):
+    for entry in data.get("entry", []) if isinstance(data, dict) else []:
+        for change in entry.get("changes", []):
+            yield change.get("value", {})
+
+
+def _clean(text):
+    return str(text).encode("utf-8", "replace").decode()
+
+
 def read(data):
     """All customer messages in one delivery of Meta: (id, user_id, number, name, text or None, time)."""
-    for entry in data.get("entry", []):
-        for change in entry.get("changes", []):
-            v = change.get("value", {})
-            names = {c.get("user_id") or c.get("wa_id"): c.get("profile", {}).get("name") for c in v.get("contacts", [])}
-            for m in v.get("messages", []):
-                if m.get("type") == "system" or not m.get("id"):
+    for v in _changes(data):
+        names = {c.get("user_id") or c.get("wa_id"): c.get("profile", {}).get("name") for c in v.get("contacts", [])}
+        for m in v.get("messages", []):
+            try:
+                kind = m["type"]
+                if kind in ("system", "reaction", "request_welcome"):         # a thumbs-up is not a question
                     continue
                 who, number = m.get("from_user_id"), m.get("from")           # somebody with a username can come without a number
+                text = _clean(m["text"]["body"]) if kind == "text" else None
+                if text is None and (m.get(kind) or {}).get("caption"):
+                    text = f"{NO_TEXT} {_clean(m[kind]['caption'])}"
+                name = _clean(names.get(who or number) or names.get(number) or "WhatsApp customer")
                 if who or number:
-                    text = m["text"]["body"] if m.get("type") == "text" else None
-                    yield m["id"], who, number, names.get(who or number) or names.get(number) or "WhatsApp customer", text, datetime.fromtimestamp(int(m["timestamp"]))
+                    yield m["id"], who, number, name, text, datetime.fromtimestamp(int(m["timestamp"]))
+            except (KeyError, TypeError, ValueError, AttributeError) as x:   # one broken message must not hide the good ones
+                print("a message that we cannot read:", type(x).__name__)
 
 
 def reports(data):
     """What became of our own messages: (id, sent / delivered / read / failed)."""
-    for entry in data.get("entry", []):
-        for change in entry.get("changes", []):
-            for s in change.get("value", {}).get("statuses", []):
-                yield s.get("id"), s.get("status")
+    for v in _changes(data):
+        for one in v.get("statuses", []):
+            yield one.get("id"), one.get("status")
 
 
 # ---- save first, think later
@@ -85,6 +107,8 @@ def save(con, meta_id, user_id, number, name, text, at):
             chat = con.execute("INSERT INTO chats (customer_id, user_id, number, last_in) VALUES (?, ?, ?, ?)", (who, user_id, number, stamp)).lastrowid
         said = text if text is not None else NO_TEXT
         line = con.execute("INSERT INTO chat_lines (chat_id, meta_id, by, text, status, at) VALUES (?, ?, 'customer', ?, 'new', ?)", (chat, meta_id, said, stamp)).lastrowid
+        if plain(said) in STOP:                                # at once, also when the AI is still busy with an older question
+            con.execute("UPDATE chats SET mode = 'stop' WHERE id = ?", (chat,))
         _story(con, chat, f"WhatsApp, customer: {said}")
     return line
 
@@ -98,14 +122,17 @@ def report(con, meta_id, status):
         with con:
             r = con.execute("UPDATE chat_lines SET status = 'failed' WHERE meta_id = ? AND by != 'customer' RETURNING chat_id", (meta_id,)).fetchone()
             if r:
-                con.execute("UPDATE chats SET mode = 'person' WHERE id = ? AND mode = 'bot'", (r["chat_id"],))
+                _person(con, r["chat_id"])
 
 
 # ---- pick an answer
 def answers():
     """[(title, text)] from answers.md, in the words of the owner."""
-    parts = re.split(r"^## +", ANSWERS.read_text(encoding="utf-8"), flags=re.M)[1:]
-    return [(p.split("\n", 1)[0].strip(), p.split("\n", 1)[1].strip()) for p in parts]
+    parts = [p.partition("\n") for p in re.split(r"^## +", ANSWERS.read_text(encoding="utf-8-sig"), flags=re.M)[1:]]
+    empty = [title.strip() for title, _, text in parts if not text.strip()]
+    if empty or not parts:
+        raise ValueError(f"answers.md: no text below the title {empty[0]}" if empty else "answers.md: no answer found. Each one starts with ## and a title")
+    return [(title.strip(), text.strip()) for title, _, text in parts]
 
 
 RULES = """You sort WhatsApp messages of a clothing shop. The messages mix English and Hindi, often in English letters.
@@ -125,45 +152,56 @@ def pick(text, all_):
     return n if type(n) is int and 0 <= n <= len(all_) else 0
 
 
+def plain(text):
+    """Small letters, no signs, one space between words. Hindi letters keep their vowel signs, and फ़ becomes फ."""
+    t = unicodedata.normalize("NFKC", text or "").lower().replace("\u093c", "")
+    return " ".join(re.findall(r"[\w\u0900-\u0963]+", t))
+
+
+STOP, START, PERSON, GREETING, THANKS, TROUBLE = (tuple(map(plain, x)) for x in (STOP, START, PERSON, GREETING, THANKS, TROUBLE))
+
+
 def trouble(text):
     """A complaint in the owner's list of words? Whole words only."""
-    t = " " + " ".join(re.findall(r"\w+", text.lower())) + " "
+    t = f" {plain(text)} "
     return any(f" {w} " in t for w in TROUBLE)
 
 
 # ---- what to do with one message
 def decide(con, chat, text, at, now):
-    """Returns (what, words). what = 'answer', 'person', 'stop', 'start' or 'quiet'."""
-    word = re.sub(r"[^\w]", "", text or "").lower()
-    if word == "stop":
-        return ("stop", STOPPED) if chat["mode"] != "stop" else ("quiet", None)
-    if word == "start" and chat["mode"] == "stop":
+    """Returns (what, words). what = the title of an answer, or 'hello', 'person', 'stop', 'start', 'quiet'."""
+    word = plain(text)
+    if word in STOP:
+        last = con.execute("SELECT text FROM chat_lines WHERE chat_id = ? AND by = 'bot' ORDER BY id DESC LIMIT 1", (chat["id"],)).fetchone()
+        return "stop", None if last and last["text"] == STOPPED else STOPPED
+    if word in START and chat["mode"] == "stop":
         return "start", HELLO
-    if chat["mode"] != "bot":                                  # a person is already here, or the customer said STOP
+    if chat["mode"] != "bot" or word in THANKS:                # a person is already here, or the customer said STOP, or there is nothing to answer
         return "quiet", None
-    if word in ("person", "human", "agent", "insaan", "insan") or text is None or now - at > FRESH or trouble(text):
+    if word in PERSON or text is None or now - at > FRESH or trouble(text):
         return "person", CALLED
-    day, month = str(now.date()), str(now.date().replace(day=1))
-    if con.execute("SELECT count(*) FROM chat_lines WHERE chat_id = ? AND by = 'bot' AND at >= ?", (chat["id"], day)).fetchone()[0] >= PER_CHAT:
+    if sent_today(con, chat["id"], now) >= PER_CHAT or sent_this_month(con, now) >= MONTH_CAP:
         return "person", CALLED
-    if sent_this_month(con, month) >= MONTH_CAP:
-        return "person", None                                  # no automatic words any more this month, the owner sees it on the desk
-    all_ = answers()
-    try:
-        n = pick(text, all_)
-    except Exception as x:                                     # no AI, no guess
+    try:                                                       # no AI, or a mistake in answers.md: no guess
+        all_ = answers()
+        n = None if word in GREETING else pick(text, all_)
+    except Exception as x:
         with con:
             shop.log(con, "whatsapp pick", False, type(x).__name__)
         n = 0
-    if not n:
+    if n == 0:
         return "person", CALLED
-    title, words = all_[n - 1]
-    known = con.execute("SELECT 1 FROM chat_lines WHERE chat_id = ? AND by = 'bot' AND at > ?", (chat["id"], (now - WINDOW).isoformat(timespec="seconds"))).fetchone()
+    title, words = ("hello", "Hello! You can ask about: " + ", ".join(t for t, _ in all_) + ".") if n is None else all_[n - 1]
+    known = con.execute("SELECT 1 FROM chat_lines WHERE chat_id = ? AND by = 'bot' AND at > ? AND instr(text, ?)", (chat["id"], (now - WINDOW).isoformat(timespec="seconds"), HELLO)).fetchone()
     return title, words if known else f"{words}\n\n{HELLO}"
 
 
-def sent_this_month(con, month=None):
-    month = month or str(datetime.now().date().replace(day=1))
+def sent_today(con, chat_id, now):
+    return con.execute("SELECT count(*) FROM chat_lines WHERE chat_id = ? AND by = 'bot' AND at >= ?", (chat_id, str(now.date()))).fetchone()[0]
+
+
+def sent_this_month(con, now=None):
+    month = str((now or datetime.now()).date().replace(day=1))
     return con.execute("SELECT count(*) FROM chat_lines WHERE by != 'customer' AND status IN ('sending', 'sent') AND at >= ?", (month,)).fetchone()[0]
 
 
@@ -175,18 +213,19 @@ def work(con, line, send, now=None):
     if not got:
         return "already done"
     chat = con.execute("SELECT * FROM chats WHERE id = ?", (got["chat_id"],)).fetchone()
-    text = None if got["text"] == NO_TEXT else got["text"]
+    text = None if got["text"].startswith(NO_TEXT) else got["text"]
     what, words = decide(con, chat, text, datetime.fromisoformat(got["at"]), now)
     with con:
         con.execute("BEGIN IMMEDIATE")
         if con.execute("SELECT mode FROM chats WHERE id = ?", (chat["id"],)).fetchone()[0] != chat["mode"]:
             what, words = "quiet", None                        # a person took over while the AI was still thinking
         con.execute("UPDATE chat_lines SET answer = ? WHERE id = ?", (what, line))
-        mode = {"person": "person", "stop": "stop", "start": "bot"}.get(what)
-        if mode:
-            con.execute("UPDATE chats SET mode = ? WHERE id = ?", (mode, chat["id"]))
         if what == "person":
-            _enquiry(con, chat, got)
+            _person(con, chat["id"], got)
+        elif what in ("stop", "start"):
+            con.execute("UPDATE chats SET mode = ? WHERE id = ?", ("stop" if what == "stop" else "bot", chat["id"]))
+        if sent_this_month(con, now) >= MONTH_CAP or sent_today(con, chat["id"], now) > PER_CHAT:
+            words = None                                       # the brake for every automatic word, whatever the reason
     if words and now - datetime.fromisoformat(got["at"]) < WINDOW:
         say(con, chat["id"], words, "bot", send, what, now)
     with con:
@@ -194,10 +233,29 @@ def work(con, line, send, now=None):
     return what
 
 
-def _enquiry(con, chat, got):
-    """For the mini CRM of part 2: a new line in its list, when both parts share one shop.db."""
-    if con.execute("SELECT 1 FROM sqlite_master WHERE name = 'enquiries'").fetchone():
-        c = con.execute("SELECT * FROM customers WHERE id = ?", (chat["customer_id"],)).fetchone()
+def handle(con, line, send):
+    """work(), but a mistake never loses a customer: then a person gets the chat."""
+    try:
+        return work(con, line, send)
+    except Exception as x:
+        print("message", line, "failed:", type(x).__name__)
+        _give_up(con, line)
+        return "person"
+
+
+def _give_up(con, line):
+    with con:
+        got = con.execute("UPDATE chat_lines SET status = 'done', answer = 'person' WHERE id = ? RETURNING *", (line,)).fetchone()
+        _person(con, got["chat_id"], got)
+
+
+def _person(con, chat_id, got=None):
+    """The bell. From now on a person answers, and the mini CRM of part 2 gets a new line, when both parts share one shop.db."""
+    if not con.execute("UPDATE chats SET mode = 'person' WHERE id = ? AND mode = 'bot'", (chat_id,)).rowcount:
+        return
+    got = got or con.execute("SELECT * FROM chat_lines WHERE chat_id = ? AND by = 'customer' ORDER BY id DESC LIMIT 1", (chat_id,)).fetchone()
+    if got and con.execute("SELECT 1 FROM sqlite_master WHERE name = 'enquiries'").fetchone():
+        c = con.execute("SELECT * FROM customers WHERE id = (SELECT customer_id FROM chats WHERE id = ?)", (chat_id,)).fetchone()
         con.execute("INSERT OR IGNORE INTO enquiries (customer_id, name, phone, email, source, message, once, follow_up, created) VALUES (?, ?, ?, ?, 'whatsapp', ?, ?, ?, ?)",
                     (c["id"], c["name"], c["phone"], c["email"], got["text"][:1000], got["meta_id"], got["at"][:10], shop.now()))
 
@@ -225,7 +283,7 @@ def say(con, chat_id, words, by, send, answer=None, now=None):
         con.execute("UPDATE chat_lines SET status = ?, meta_id = ? WHERE id = ?", ("failed" if bad else "sent", meta_id, n))
         shop.log(con, "whatsapp", not bad, bad or f"chat {chat_id}")
         if bad:
-            con.execute("UPDATE chats SET mode = 'person' WHERE id = ? AND mode = 'bot'", (chat_id,))
+            _person(con, chat_id)
         else:
             _story(con, chat_id, f"WhatsApp, {by}: {words}")
     return bad
@@ -234,8 +292,7 @@ def say(con, chat_id, words, by, send, answer=None, now=None):
 def catch_up(con, send):
     """After a restart. What nobody has started is handled now. What was cut in the middle goes to a person:
     the answer may already be out, and nobody should get it twice."""
-    with con:
-        con.execute("UPDATE chats SET mode = 'person' WHERE mode = 'bot' AND id IN (SELECT chat_id FROM chat_lines WHERE status = 'working')")
-        con.execute("UPDATE chat_lines SET status = 'done', answer = 'person' WHERE status = 'working'")
+    for r in con.execute("SELECT id FROM chat_lines WHERE status = 'working' ORDER BY id").fetchall():
+        _give_up(con, r["id"])
     for r in con.execute("SELECT id FROM chat_lines WHERE by = 'customer' AND status = 'new' ORDER BY id").fetchall():
-        work(con, r["id"], send)
+        handle(con, r["id"], send)

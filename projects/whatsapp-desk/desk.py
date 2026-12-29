@@ -1,6 +1,9 @@
 """The desk of the owner:  streamlit run desk.py --server.address localhost
 Here a person answers what the bot must not answer."""
-from datetime import datetime
+import io
+import math
+import struct
+import wave
 
 import streamlit as st
 
@@ -15,11 +18,16 @@ if st.get_option("server.address") not in ("localhost", "127.0.0.1"):
 
 con, turn = bot.connect(), st.session_state.get("turn", 0)
 send = meta.send if not meta.missing() else None
-chats = con.execute("SELECT h.*, c.name FROM chats h JOIN customers c ON c.id = h.customer_id ORDER BY (mode = 'person') DESC, last_in DESC").fetchall()
 
 
-def show(chat):
-    st.session_state.chat = chat
+@st.cache_data
+def ding():
+    """The bell: one second of sound, made with a little maths."""
+    rate, f = 22050, io.BytesIO()
+    with wave.open(f, "wb") as w:
+        w.setparams((1, 2, rate, 0, "NONE", ""))
+        w.writeframes(b"".join(struct.pack("<h", int(12000 * math.exp(-4 * i / rate) * math.sin(2 * math.pi * 1320 * i / rate))) for i in range(rate)))
+    return f.getvalue()
 
 
 def mode(chat, to):
@@ -30,32 +38,55 @@ def mode(chat, to):
 
 
 st.title(f"WhatsApp desk · {shop.SHOP}")
-box = st.columns(3)
-box[0].metric("Waiting for a person", sum(c["mode"] == "person" for c in chats))
-box[1].metric("Replies this month", f"{bot.sent_this_month(con)} of 1,000 free")
-box[2].metric("Bot stops at", bot.MONTH_CAP)
 if not send:
-    st.info("Practice: no Meta account is set, so nothing can be sent from here.")
+    st.info("Practice: no Meta account is set in this window, so nothing can be sent from here.")
 left, right = st.columns([2, 3], gap="large")
-with left:
+
+
+@st.fragment(run_every="5s")                                   # looks again every 5 seconds, and your half-written answer stays
+def overview():
+    c2 = bot.connect()
+    chats = c2.execute("""SELECT h.*, c.name, (SELECT text FROM chat_lines WHERE chat_id = h.id AND by = 'customer' ORDER BY id DESC LIMIT 1) AS last
+                          FROM chats h JOIN customers c ON c.id = h.customer_id ORDER BY (mode = 'person') DESC, last_in DESC LIMIT 100""").fetchall()
+    waiting = {c["id"]: c["name"] for c in chats if c["mode"] == "person"}
+    fresh = set(waiting) - st.session_state.get("rung", set())
+    st.session_state.rung = set(waiting)
+    if fresh:
+        st.toast("🔔 " + ", ".join(waiting[i] for i in fresh))
+        st.audio(ding(), format="audio/wav", autoplay=True)
+    st.metric("Waiting for a person", len(waiting))
+    st.metric("Replies this month", f"{bot.sent_this_month(c2)} of 1,000 free", f"the bot stops at {bot.MONTH_CAP}", delta_color="off")
     for c in chats:
         with st.container(border=True):
             a, b = st.columns([3, 1])
             a.text({"person": "🔔 ", "bot": "🤖 ", "stop": "⛔ "}[c["mode"]] + c["name"])
-            last = con.execute("SELECT text FROM chat_lines WHERE chat_id = ? AND by = 'customer' ORDER BY id DESC", (c["id"],)).fetchone()
-            a.text(last["text"][:80] if last else "")
-            b.button("Open", key=f"c{c['id']}", on_click=show, args=(c["id"],))
+            a.text((c["last"] or "")[:80])
+            if b.button("Open", key=f"c{c['id']}"):
+                st.session_state.chat = c["id"]
+                st.rerun()
+    c2.close()
+
+
+@st.fragment(run_every="5s")
+def lines(chat):
+    c2 = bot.connect()
+    with st.container(height=380):
+        for x in c2.execute("SELECT * FROM chat_lines WHERE chat_id = ? ORDER BY id", (chat,)):
+            with st.chat_message("user" if x["by"] == "customer" else "assistant", avatar={"customer": "🙂", "bot": "🤖", "person": "🧑"}[x["by"]]):
+                st.text(x["text"] + {"failed": " ⚠️ not sent", "sending": " ⏳ maybe sent"}.get(x["status"], ""))
+    c2.close()
+
+
+with left:
+    overview()
 with right:
-    c = next((c for c in chats if c["id"] == st.session_state.get("chat")), None)
+    c = con.execute("SELECT h.*, c.name FROM chats h JOIN customers c ON c.id = h.customer_id WHERE h.id = ?", (st.session_state.get("chat"),)).fetchone()
     if not c:
         st.info("Open a chat on the left.")
         st.stop()
     hours = bot.left(c).total_seconds() / 3600
     st.text(f"{c['name']} · {c['number'] or 'no number, only a username'} · " + (f"{hours:.0f} hours left to answer freely" if hours else "24 hours are over: only an approved template"))
-    with st.container(height=380):
-        for x in con.execute("SELECT * FROM chat_lines WHERE chat_id = ? ORDER BY id", (c["id"],)):
-            with st.chat_message("user" if x["by"] == "customer" else "assistant", avatar={"customer": "🙂", "bot": "🤖", "person": "🧑"}[x["by"]]):
-                st.text(x["text"] + (" ⚠️ not sent" if x["status"] == "failed" else ""))
+    lines(c["id"])
     if c["mode"] != "stop":
         with st.form(f"reply-{c['id']}-{turn}"):
             words = st.text_area("Your answer", max_chars=1000)
