@@ -4,6 +4,15 @@ from datetime import date
 SHEET = """An Excel sheet "Clean" has one expense claim in each row. Headings in row 1, data in rows 2 to 81:
 A Date (real Excel dates), B Name (text), C Note (text), D Amount (number), E Head (text, for example Travel or Food).
 Reply with one Excel formula only. It starts with =. No explanation, no code block."""
+BETTER = """You write one formula for Excel 365. The sheet is called Clean. Row 1 holds the headings, the data is in rows 2 to 81.
+Column A = Date, real Excel dates
+Column B = Name, text
+Column C = Note, text
+Column D = Amount, number
+Column E = Head, text
+Two made-up rows: 05/10/2026 | Tina | tea | 40 | Food    and    07/10/2026 | Omar | bus | 900 | Travel
+Rules: write every range with the sheet name and rows, like Clean!$D$2:$D$81. For two or more conditions use SUMIFS, COUNTIFS, AVERAGEIFS or MAXIFS: the range to add comes first.
+Reply with the formula only. It starts with =. No explanation, no code block."""
 ASKS = [
     ("Total amount of the head Travel", lambda R: sum(r[3] for r in R if r[4] == "Travel")),
     ("Number of claims above 1000", lambda R: sum(r[3] > 1000 for r in R)),
