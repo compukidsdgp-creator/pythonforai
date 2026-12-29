@@ -1,0 +1,105 @@
+{
+ "id": "pfa_research_agent",
+ "views": {},
+ "reels": [
+  {
+   "n": 1,
+   "kind": "hook",
+   "title": "An octopus question for our AI agent 🐙 #shorts",
+   "text": "Octopuses are thought to be colour-blind, and still match the colours around them. Our free research agent in Python found an answer, with real quotes from Wikipedia.",
+   "tags": [
+    "aiagent",
+    "python",
+    "octopus",
+    "science",
+    "coding"
+   ],
+   "say": [
+    "ऑक्टोपस को रंग नहीं दिखते। फिर भी?",
+    "वो आसपास के रंगों में घुल जाता है!",
+    "हमने यह सवाल अपने ए-आई एजेंट को दिया।",
+    "उसने ख़ुद खोजा, चार पन्ने पढ़े, और सोलह नोट लिए।",
+    "जवाब — त्वचा की कुछ कोशिकाएँ आसपास की रोशनी लौटाती हैं।",
+    "शायद रंग इसी से मिलता है। वैज्ञानिक भी शायद ही कहते हैं।",
+    "ऐसा एजेंट पाइथन में कैसे बनता है?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "Octopuses see no colours. And yet?",
+    "They match the colours around them",
+    "We asked our AI agent",
+    "4 pages, 16 notes, by itself",
+    "Skin cells reflect the light around",
+    "Maybe that is how. Nobody is sure",
+    "How do you build such an agent?",
+    "Full video + free code"
+   ]
+  },
+  {
+   "n": 2,
+   "kind": "value",
+   "title": "Chatbot or AI agent? The difference 🔁 #shorts",
+   "text": "A chatbot answers once. An agent works in a loop: think, act, look at the result, think again.",
+   "tags": [
+    "aiagent",
+    "chatbot",
+    "python",
+    "ollama",
+    "coding"
+   ],
+   "say": [
+    "चैटबॉट और एजेंट में फ़र्क़ क्या है?",
+    "चैटबॉट एक सवाल पर एक जवाब देता है।",
+    "एजेंट एक चक्कर में काम करता है।",
+    "सोचो, कुछ करो, नतीजा देखो, फिर सोचो।",
+    "उसके हाथ हैं पाइथन के छोटे फ़ंक्शन।",
+    "खोजो, पढ़ो, नोट लो। कब क्या, वो ख़ुद तय करता है।",
+    "पर वो रुकेगा कब? यह भी हमें लिखना पड़ता है।",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "Chatbot or agent?",
+    "A chatbot: one question, one answer",
+    "An agent works in a loop",
+    "Think, act, look, think again",
+    "Its hands: small Python functions",
+    "Search, read, note. It decides",
+    "But when does it stop?",
+    "Full video + free code"
+   ]
+  },
+  {
+   "n": 3,
+   "kind": "teaser",
+   "title": "The AI added a sentence nobody said 😳 #shorts",
+   "text": "It sounded right, but none of its notes said it. So Python now looks for the proof of every sentence.",
+   "tags": [
+    "ai",
+    "aihallucination",
+    "python",
+    "aiagent",
+    "coding"
+   ],
+   "say": [
+    "ए-आई ने यह बात ख़ुद से जोड़ दी!",
+    "ऑक्टोपस अँधेरे में भी पूरी तरह छिप जाता है।",
+    "सुनने में सही लगता है, है ना?",
+    "पर उसके किसी भी नोट में यह नहीं था।",
+    "अब पाइथन हर वाक्य का सबूत ढूँढता है।",
+    "सबूत नहीं मिला, तो वाक्य बाहर।",
+    "और नोट ए-आई लिखता ही नहीं। तो फिर कौन लिखता है?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "The AI made this up!",
+    "“They hide perfectly even in the dark”",
+    "Sounds right, does it not?",
+    "None of its notes said that",
+    "Now Python looks for the proof",
+    "No proof? The sentence is out",
+    "And who writes the notes?",
+    "Full video + free code"
+   ]
+  }
+ ]
+}

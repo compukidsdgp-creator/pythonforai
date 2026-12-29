@@ -1,0 +1,633 @@
+[
+ {
+  "question": "Octopuses are colour-blind. How do they still match the colours around them?",
+  "notes": [
+   {
+    "quote": "Coleoid cephalopods (octopus, squid, cuttlefish) have a single photoreceptor type and lack the ability to determine color by comparing detected photon intensity across multiple spectral channels.",
+    "page": "Cephalopod",
+    "line": 38
+   },
+   {
+    "quote": "When camouflaging themselves, they use their chromatophores to change brightness and pattern according to the background they see, but their ability to match the specific color of a background may come from cells such as iridophores and leucophores that reflect light from the environment.",
+    "page": "Cephalopod",
+    "line": 39
+   },
+   {
+    "quote": "Cephalopods can change their colors and patterns in milliseconds, whether for signalling (both within the species and for warning) or active camouflage, as their chromatophores are expanded or contracted.",
+    "page": "Cephalopod",
+    "line": 57
+   },
+   {
+    "quote": "Although color changes appear to rely primarily on vision input, there is evidence that skin cells, specifically chromatophores, can detect light and adjust to light conditions independently of the eyes.",
+    "page": "Cephalopod",
+    "line": 58
+   },
+   {
+    "quote": "Mature chromatophores are grouped into subclasses based on their colour under white light: xanthophores (yellow), erythrophores (red), iridophores (reflective / iridescent), leucophores (white), melanophores (black/brown), and cyanophores (blue).",
+    "page": "Chromatophore",
+    "line": 4
+   },
+   {
+    "quote": "While most chromatophores contain pigments that absorb specific wavelengths of light, the color of leucophores and iridophores is produced by their respective scattering and optical interference properties.",
+    "page": "Chromatophore",
+    "line": 5
+   },
+   {
+    "quote": "For example, brightly coloured chromatophores with undefined pigments are found in both poison dart frogs and glass frogs, and atypical dichromatic chromatophores, named erythro-iridophores have been described in Pseudochromis diadema.",
+    "page": "Chromatophore",
+    "line": 72
+   },
+   {
+    "quote": "Coleoid cephalopods (including octopuses, squids and cuttlefish) have complex multicellular organs that they use to change colour rapidly, producing a wide variety of bright colours and patterns.",
+    "page": "Chromatophore",
+    "line": 121
+   },
+   {
+    "quote": "Several types of cephalopods, most notably squid and octopuses, and potentially cuttlefish, have eyes that can distinguish the orientation of polarized light.",
+    "page": "Cephalopod eye",
+    "line": 12
+   },
+   {
+    "quote": "This sensitivity is due to the orthogonal organization of neighboring photoreceptors.",
+    "page": "Cephalopod eye",
+    "line": 13
+   },
+   {
+    "quote": "Because of their orthogonal organization, the opsins in cephalopod eyes have the highest light absorption when aligned properly with the light e-vector axis, allowing sensitivity to differences in polarization.",
+    "page": "Cephalopod eye",
+    "line": 16
+   },
+   {
+    "quote": "The precise function of this ability has not been proven, but it is hypothesized to be for prey detection, navigation, and possibly communication among the color-changing cephalopods.",
+    "page": "Cephalopod eye",
+    "line": 17
+   },
+   {
+    "quote": "Although cuttlefish cannot see color, they can perceive the polarization of light, which enhances their perception of contrast.",
+    "page": "Cuttlefish",
+    "line": 64
+   },
+   {
+    "quote": "Cuttlefish are sometimes referred to as the \"chameleons of the sea\" because of their ability to rapidly alter their skin color – this can occur within one second.",
+    "page": "Cuttlefish",
+    "line": 93
+   },
+   {
+    "quote": "Cuttlefish change color and pattern (including the polarization of the reflected light waves), and the shape of the skin to communicate to other cuttlefish, to camouflage themselves, and as a deimatic display to warn off potential predators.",
+    "page": "Cuttlefish",
+    "line": 94
+   },
+   {
+    "quote": "Although cuttlefish (and most other cephalopods) lack color vision, high-resolution polarisation vision may provide an alternative mode of receiving contrast information that is just as defined.",
+    "page": "Cuttlefish",
+    "line": 97
+   }
+  ],
+  "good": [
+   "Octopuses cannot determine color by comparing light across multiple spectral channels [1].",
+   "They use cells like iridophores and leucophores to reflect light from the environment when camouflaging [2].",
+   "Some skin cells can detect light and adjust independently of the eyes [4].",
+   "While most chromatophores contain pigments, others rely on scattering and optical interference for color [6].",
+   "Cuttlefish cannot see color but can perceive the polarization of light which enhances their perception of contrast [13].",
+   "High-resolution polarisation vision may provide an alternative mode of receiving contrast information that is just as defined [16]."
+  ],
+  "out": [],
+  "seconds": 143,
+  "model": "qwen3.5:4b",
+  "pages": {
+   "Cephalopod": 459,
+   "Chromatophore": 136,
+   "Cephalopod eye": 33,
+   "Cuttlefish": 229
+  },
+  "steps": [
+   {
+    "t": 0.0,
+    "calls": [
+     {
+      "tool": "search",
+      "query": "octopus color vision camouflage"
+     }
+    ]
+   },
+   {
+    "t": 15.2,
+    "calls": [
+     {
+      "tool": "read",
+      "title": "Cephalopod",
+      "look_for": "color vision camouflage chromatophores"
+     }
+    ]
+   },
+   {
+    "t": 22.5,
+    "calls": [
+     {
+      "tool": "note",
+      "page": "Cephalopod",
+      "lines": "38, 39, 57, 58, 61, 72, 74, 75, 76, 78"
+     }
+    ]
+   },
+   {
+    "t": 39.9,
+    "calls": [
+     {
+      "tool": "search",
+      "query": "octopus skin cells light detection"
+     }
+    ]
+   },
+   {
+    "t": 44.9,
+    "calls": [
+     {
+      "tool": "read",
+      "title": "Chromatophore",
+      "look_for": "light detection color change octopus"
+     }
+    ]
+   },
+   {
+    "t": 52.4,
+    "calls": [
+     {
+      "tool": "read",
+      "title": "Cephalopod eye",
+      "look_for": "color vision light detection polarization"
+     }
+    ]
+   },
+   {
+    "t": 67.9,
+    "calls": [
+     {
+      "tool": "note",
+      "page": "Chromatophore",
+      "lines": "4, 5, 72, 121, 127"
+     }
+    ]
+   },
+   {
+    "t": 80.6,
+    "calls": [
+     {
+      "tool": "note",
+      "page": "Cephalopod eye",
+      "lines": "12, 13, 16, 17"
+     }
+    ]
+   },
+   {
+    "t": 87.1,
+    "calls": [
+     {
+      "tool": "search",
+      "query": "octopus camouflage polarization light"
+     }
+    ]
+   },
+   {
+    "t": 91.4,
+    "calls": [
+     {
+      "tool": "read",
+      "title": "Cuttlefish",
+      "look_for": "polarized light camouflage color change"
+     }
+    ]
+   },
+   {
+    "t": 99.7,
+    "calls": [
+     {
+      "tool": "note",
+      "page": "Cuttlefish",
+      "lines": "64, 93, 94, 97, 125, 126, 132, 164"
+     }
+    ]
+   },
+   {
+    "t": 118.3,
+    "calls": [
+     {
+      "tool": "finish"
+     }
+    ]
+   },
+   {
+    "t": 122.1,
+    "calls": []
+   }
+  ]
+ },
+ {
+  "question": "Why do cats purr?",
+  "notes": [
+   {
+    "quote": "Animals purr for a variety of reasons, chiefly to express happiness, but also as a defense mechanism for pain.",
+    "page": "Purr",
+    "line": 5
+   },
+   {
+    "quote": "Cats also purr to manage pain and soothe themselves.",
+    "page": "Purr",
+    "line": 6
+   },
+   {
+    "quote": "The intensity and length of the purr can also vary depending on the level of arousal of the animal.",
+    "page": "Purr",
+    "line": 9
+   },
+   {
+    "quote": "Purring may be a signaling mechanism of reassurance between mother cats and nursing kittens.",
+    "page": "Purr",
+    "line": 33
+   },
+   {
+    "quote": "Purring – Commonly associated with relaxation and contentment in cats.",
+    "page": "Cat behavior",
+    "line": 8
+   },
+   {
+    "quote": "Cats purr during activities such as: eating and resting, as well as when they are experiencing stress, pain, or illness.",
+    "page": "Cat behavior",
+    "line": 9
+   },
+   {
+    "quote": "Studies have shown that these cats provide many physiological and psychological benefits for the owner.",
+    "page": "Cat behavior",
+    "line": 213
+   },
+   {
+    "quote": "It has also been suggested that purring can act as a soothing mechanism and can promote healing.",
+    "page": "Cat communication",
+    "line": 35
+   },
+   {
+    "quote": "Scientists from the University of Vienna researching cat vocalizations found that the larynxes made a purring sound when air was passed through them, meaning that muscle contraction is not required.",
+    "page": "Cat communication",
+    "line": 36
+   },
+   {
+    "quote": "One hypothesis, supported by electromyographic studies, is that cats produce the purring noise by using the vocal folds and/or the muscles of the larynx to alternately dilate and constrict the glottis rapidly, causing air vibrations during inhalation and exhalation.",
+    "page": "Cat communication",
+    "line": 39
+   }
+  ],
+  "good": [
+   "Cats purr chiefly to express happiness [1].",
+   "They also purr as a defense mechanism for pain [1].",
+   "Purring helps cats manage pain and soothe themselves [2].",
+   "The sound can vary depending on the animal's level of arousal [3].",
+   "It may act as a reassurance signal between mother cats and kittens [4].",
+   "Cats purr during activities like eating, resting, or experiencing stress [6].",
+   "Purring is commonly associated with relaxation and contentment in cats [5]."
+  ],
+  "out": [],
+  "seconds": 98,
+  "model": "qwen3.5:4b",
+  "pages": {
+   "Purr": 53,
+   "Cat behavior": 261,
+   "Cat communication": 249
+  },
+  "steps": [
+   {
+    "t": 0.0,
+    "calls": [
+     {
+      "tool": "search",
+      "query": "cats purr why"
+     }
+    ]
+   },
+   {
+    "t": 12.0,
+    "calls": [
+     {
+      "tool": "read",
+      "title": "Purr",
+      "look_for": "why do cats purr reasons"
+     }
+    ]
+   },
+   {
+    "t": 18.9,
+    "calls": [
+     {
+      "tool": "read",
+      "title": "Cat behavior",
+      "look_for": "purring pain healing benefits"
+     }
+    ]
+   },
+   {
+    "t": 34.9,
+    "calls": [
+     {
+      "tool": "note",
+      "page": "Purr",
+      "lines": "5, 6, 9, 33, 46"
+     },
+     {
+      "tool": "note",
+      "page": "Cat behavior",
+      "lines": "8, 9, 213"
+     }
+    ]
+   },
+   {
+    "t": 52.2,
+    "calls": [
+     {
+      "tool": "search",
+      "query": "cat purr healing medical"
+     }
+    ]
+   },
+   {
+    "t": 57.9,
+    "calls": [
+     {
+      "tool": "read",
+      "title": "Cat communication",
+      "look_for": "purring healing medical benefits"
+     }
+    ]
+   },
+   {
+    "t": 65.1,
+    "calls": [
+     {
+      "tool": "note",
+      "page": "Cat communication",
+      "lines": "35, 36, 39"
+     }
+    ]
+   },
+   {
+    "t": 81.7,
+    "calls": [
+     {
+      "tool": "finish"
+     }
+    ]
+   },
+   {
+    "t": 84.5,
+    "calls": []
+   }
+  ]
+ },
+ {
+  "question": "Why do we yawn?",
+  "notes": [
+   {
+    "quote": "Yawning (oscitation) most often occurs in adults immediately before and after sleep, during tedious activities and as a result of its contagious quality.",
+    "page": "Yawn",
+    "line": 5
+   },
+   {
+    "quote": "It is commonly associated with tiredness, stress, sleepiness, boredom, or even hunger.",
+    "page": "Yawn",
+    "line": 6
+   },
+   {
+    "quote": "There are a number of theories that attempt to explain why humans and other animals yawn.",
+    "page": "Yawn",
+    "line": 19
+   },
+   {
+    "quote": "One study states that yawning occurs when one's blood contains increased amounts of carbon dioxide and therefore becomes in need of the influx of oxygen (or expulsion of carbon dioxide) that a yawn can provide.",
+    "page": "Yawn",
+    "line": 20
+   },
+   {
+    "quote": "Research by Garrett Norris (2013) involving monitoring the behaviour of students kept waiting in a reception area indicates a connection (supported by neuro-imaging research) between empathic ability and yawning.",
+    "page": "Yawn",
+    "line": 43
+   },
+   {
+    "quote": "\"We believe that contagious yawning indicates empathy.",
+    "page": "Yawn",
+    "line": 44
+   },
+   {
+    "quote": "The relationship between yawn contagion and empathy is strongly supported by a 2011 behavioural study, conducted by Ivan Norscia and Elisabetta Palagi (University of Pisa, Italy).",
+    "page": "Yawn",
+    "line": 55
+   },
+   {
+    "quote": "The study revealed that—among other variables such as nationality, gender, and sensory modality—only social bonding predicted the occurrence, frequency, and latency of yawn contagion.",
+    "page": "Yawn",
+    "line": 56
+   },
+   {
+    "quote": "Another notion states that yawning is the body's way of controlling brain temperature.",
+    "page": "Yawn",
+    "line": 29
+   },
+   {
+    "quote": "In 2007, researchers, including a professor of psychology from the SUNY Albany (US), proposed yawning may be a means to keep the brain cool.",
+    "page": "Yawn",
+    "line": 30
+   },
+   {
+    "quote": "Mammalian brains operate best within a narrow temperature range.",
+    "page": "Yawn",
+    "line": 31
+   },
+   {
+    "quote": "Guttmann and Dopart determined that a yawn causes one of three possible situations to occur: the brain cools down due to an influx or outflux of oxygen; pressure in the brain is reduced by an outflux of oxygen; or the pressure of the brain is increased by an influx of air caused by increased cranial space.",
+    "page": "Yawn",
+    "line": 35
+   },
+   {
+    "quote": "In fact, the autistic children actually yawned less during the videos of yawning than during the control videos.",
+    "page": "Yawn",
+    "line": 54
+   },
+   {
+    "quote": "Autism spectrum disorder (ASD) is a developmental disorder which severely affects social and communicative development, including empathy.",
+    "page": "Yawn",
+    "line": 91
+   },
+   {
+    "quote": "The results of various studies have shown a diminished susceptibility to contagious yawn, compared to the control group of typically developing children.",
+    "page": "Yawn",
+    "line": 92
+   },
+   {
+    "quote": "Since atypical development of empathy is reported in autism spectrum disorder, results support the claim that contagious yawning and the capacity of empathy share common neural and cognitive mechanisms.",
+    "page": "Yawn",
+    "line": 93
+   }
+  ],
+  "good": [
+   "Yawning most often occurs before or after sleep [1].",
+   "It is commonly associated with tiredness, stress, sleepiness, boredom, or even hunger [2].",
+   "There are a number of theories that attempt to explain why humans and other animals yawn [3].",
+   "One study states that yawning occurs when one's blood contains increased amounts of carbon dioxide [4].",
+   "Research by Garrett Norris (2013) indicates a connection between empathic ability and yawning [5].",
+   "We believe that contagious yawning indicates empathy [6].",
+   "The relationship between yawn contagion and empathy is strongly supported by a 2011 behavioural study [7].",
+   "The study revealed that only social bonding predicted the occurrence, frequency, and latency of yawn contagion [8].",
+   "Another notion states that yawning is the body's way of controlling brain temperature [9].",
+   "In 2007, researchers proposed yawning may be a means to keep the brain cool [10].",
+   "Mammalian brains operate best within a narrow temperature range [11].",
+   "Guttmann and Dopart determined that a yawn causes one of three possible situations to occur [12].",
+   "In fact, the autistic children actually yawned less during the videos of yawning than during the control videos [13].",
+   "Autism spectrum disorder is a developmental disorder which severely affects social and communicative development, including empathy [14].",
+   "The results of various studies have shown a diminished susceptibility to contagious yawn, compared to the control group of typically developing children [15].",
+   "Since atypical development of empathy is reported in autism spectrum disorder, results support the claim that contagious yawning and the capacity of empathy share common neural and cognitive mechanisms [16]."
+  ],
+  "out": [],
+  "seconds": 172,
+  "model": "qwen3.5:4b",
+  "pages": {
+   "Yawn": 136
+  },
+  "steps": [
+   {
+    "t": 0.0,
+    "calls": [
+     {
+      "tool": "search",
+      "query": "why do we yawn"
+     }
+    ]
+   },
+   {
+    "t": 11.7,
+    "calls": [
+     {
+      "tool": "search",
+      "query": "yawn function theory"
+     }
+    ]
+   },
+   {
+    "t": 18.8,
+    "calls": [
+     {
+      "tool": "read",
+      "title": "Yawn",
+      "look_for": "why do we yawn function theory"
+     }
+    ]
+   },
+   {
+    "t": 26.4,
+    "calls": [
+     {
+      "tool": "read",
+      "title": "Yawn",
+      "look_for": "carbon dioxide oxygen sleep fatigue"
+     }
+    ]
+   },
+   {
+    "t": 41.3,
+    "calls": [
+     {
+      "tool": "note",
+      "page": "Yawn",
+      "lines": "5, 6, 19, 20, 21, 41, 42, 55, 56, 60, 76, 113, 117"
+     }
+    ]
+   },
+   {
+    "t": 59.9,
+    "calls": [
+     {
+      "tool": "read",
+      "title": "Yawn",
+      "look_for": "sleepiness fatigue contagious empathy"
+     }
+    ]
+   },
+   {
+    "t": 65.7,
+    "calls": [
+     {
+      "tool": "note",
+      "page": "Yawn",
+      "lines": "43, 44, 55, 56, 57, 91, 92, 93, 98, 99"
+     }
+    ]
+   },
+   {
+    "t": 82.1,
+    "calls": [
+     {
+      "tool": "read",
+      "title": "Yawn",
+      "look_for": "carbon dioxide oxygen brain cooling"
+     }
+    ]
+   },
+   {
+    "t": 88.0,
+    "calls": [
+     {
+      "tool": "note",
+      "page": "Yawn",
+      "lines": "29, 30, 31, 35, 50, 70"
+     }
+    ]
+   },
+   {
+    "t": 104.2,
+    "calls": [
+     {
+      "tool": "search",
+      "query": "yawn contagious empathy autism"
+     }
+    ]
+   },
+   {
+    "t": 109.0,
+    "calls": [
+     {
+      "tool": "read",
+      "title": "Yawn",
+      "look_for": "autism contagious yawn empathy"
+     }
+    ]
+   },
+   {
+    "t": 114.7,
+    "calls": [
+     {
+      "tool": "note",
+      "page": "Yawn",
+      "lines": "54, 91, 92, 93, 98, 99"
+     }
+    ]
+   },
+   {
+    "t": 131.5,
+    "calls": [
+     {
+      "tool": "finish"
+     }
+    ]
+   },
+   {
+    "t": 134.9,
+    "calls": [
+     {
+      "tool": "search",
+      "query": "yawn brain temperature cooling"
+     }
+    ]
+   },
+   {
+    "t": 138.8,
+    "calls": []
+   }
+  ]
+ }
+]

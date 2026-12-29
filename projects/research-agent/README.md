@@ -1,0 +1,57 @@
+# A research agent that shows its proof
+
+Ask a question. The agent decides by itself what to search, what to read and what to write down. Then it writes a short report, and **every sentence stands next to a real quote**. No API key, no bill: the AI model runs on your own computer, the pages come from Wikipedia.
+
+| File | What it is |
+|---|---|
+| `agent.py` | The loop: ask the AI for the next step, do it, tell the AI the result. At most 14 rounds |
+| `tools.py` | The hands: `search`, `read`, `note` |
+| `check.py` | The red pen: Python looks for every sentence of the report in the quotes |
+| `tests/real_run.json` | Our three real runs, with every step |
+
+## You need
+- Python 3.10 or newer, and 8 GB RAM, better 16. The model took about 4 GB in our run
+- [Ollama](https://ollama.com/download) and the open model Qwen 3.5 with 4 billion parameters, a download of 3.3 GB
+
+## Start
+```
+pip install requests
+ollama pull qwen3.5:4b
+python agent.py "Why do cats purr?"
+```
+Before you use it often, put your own project page or e-mail into `HEADERS` in `tools.py`. Wikipedia wants to know who is asking.
+The report is also saved in the folder `reports`.
+
+## Our run on 29 December 2026
+On a computer with 4 processor cores and without a graphics card:
+
+| Question | Steps | Pages | Sentences | Time |
+|---|---|---|---|---|
+| Octopuses are colour-blind. How do they still match the colours around them? | 12 | 4 | 6 | 143 s |
+| Why do cats purr? | 8 | 3 | 7 | 98 s |
+| Why do we yawn? | 14 | 1 | 16 | 172 s |
+
+Your time and your report will be different.
+
+## Why it cannot invent a quote
+`read` gives every sentence of a page a number. The AI does not write the note, it only names the number, and Python copies the sentence. At the end `check.py` compares the words:
+- a wrong quote number is corrected,
+- a sentence without proof goes back to the AI once,
+- what still has no proof is taken out.
+
+We built it this way after our first versions. One of them wrote that octopuses "hide perfectly even in the dark". No note said that.
+
+## Good to know
+- **Python compares words, not the meaning.** A sentence can use the words of a quote and still be wrong. For anything important, read the quotes.
+- Wikipedia can be wrong or old. This agent is not for news, and not for health, legal or money questions.
+- A small model is not always clever. In the third run it read only one page.
+- It asks Wikipedia only a few times for each question. Do not run hundreds of questions in a row.
+
+## Add your own tool
+Write a function in `tools.py`, describe it in `TOOLS` in `agent.py`, and add one line to `do()`. The AI reads the description and decides when to use it.
+
+## Tests
+`pip install pytest`, then `pytest -q`. No internet and no AI model needed. They run on Windows and Linux.
+
+## Credits and licence
+Code: MIT licence. [Qwen 3.5](https://ollama.com/library/qwen3.5) by Alibaba (Apache 2.0), [Ollama](https://ollama.com) (MIT). Quotes in the reports and in `tests/real_run.json`: Wikipedia authors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), from the pages Cephalopod, Chromatophore, Cephalopod eye, Cuttlefish, Purr, Cat behavior, Cat communication and Yawn.
