@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trip Splitter</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #1c242b;
+      --muted: #5f6c7b;
+      --border: #dce2e8;
+      --primary: #0f766e;
+      --primary-hover: #0d5e58;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --pos: #15803d;
+      --pos-bg: #f0fdf4;
+      --neg: #b91c1c;
+      --neg-bg: #fef2f2;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      padding: 12px;
+      padding-bottom: 40px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    header {
+      text-align: center;
+      padding: 8px 0 4px;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus,
+    select:focus {
+      outline: 2px solid var(--primary);
+      border-color: transparent;
+    }
+
+    button {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+
+    button:hover {
+      background: var(--primary-hover);
+    }
+
+    button.secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    button.secondary:hover {
+      background: #cbd5e1;
+    }
+
+    button.danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    button.small {
+      padding: 5px 10px;
+      font-size: 0.82rem;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e6f4f1;
+      color: #0b4f4a;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .chip button {
+      background: none;
+      color: #0b4f4a;
+      padding: 0 2px;
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .checkbox-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 0.9rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-item input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+    }
+
+    .error {
+      color: var(--danger);
+      font-size: 0.85rem;
+      margin-top: 6px;
+    }
+
+    .summary-total {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      gap: 8px;
+    }
+
+    .item-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .item-title {
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .item-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .item-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .badge {
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .badge.pos {
+      color: var(--pos);
+      background: var(--pos-bg);
+    }
+
+    .badge.neg {
+      color: var(--neg);
+      background: var(--neg-bg);
+    }
+
+    .badge.zero {
+      color: var(--muted);
+      background: #f1f5f9;
+    }
+
+    .settle-item {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .empty {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-style: italic;
+    }
+
+    .split-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .link-btn {
+      background: none;
+      color: var(--primary);
+      padding: 0;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .link-btn:hover {
+      background: none;
+      text-decoration: underline;
+    }
+
+    .footer-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Trip Splitter</h1>
+      <p>Track shared expenses in ₹ and settle up cleanly.</p>
+    </header>
+
+    <!-- Friends Section -->
+    <section class="card">
+      <h2>Friends</h2>
+      <div class="row">
+        <input id="friendNameInput" type="text" placeholder="Enter friend's name" />
+        <button id="addFriendBtn" type="button">Add</button>
+      </div>
+      <div id="friendError" class="error"></div>
+      <div id="friendsList" class="chips"></div>
+    </section>
+
+    <!-- Add / Edit Expense Section -->
+    <section class="card">
+      <h2 id="expenseFormTitle">Add Expense</h2>
+      <form id="expenseForm" class="form-grid">
+        <div>
+          <label for="expDesc">What was it?</label>
+          <input id="expDesc" type="text" placeholder="e.g., Dinner, Cab, Hotel" />
+        </div>
+        <div class="row">
+          <div style="flex: 1;">
+            <label for="expAmount">Amount (₹)</label>
+            <input id="expAmount" type="number" step="0.01" min="0.01" inputmode="decimal" placeholder="0.00" />
+          </div>
+          <div style="flex: 1;">
+            <label for="expPayer">Who paid?</label>
+            <select id="expPayer"></select>
+          </div>
+        </div>
+        <div>
+          <div class="split-header">
+            <label style="margin: 0;">Shared equally by</label>
+            <button type="button" id="toggleAllBtn" class="link-btn">Select all</button>
+          </div>
+          <div id="expShares" class="checkbox-group"></div>
+        </div>
+        <div id="expenseError" class="error"></div>
+        <div class="row">
+          <button id="saveExpenseBtn" type="submit" style="flex: 1;">Add Expense</button>
+          <button id="cancelEditBtn" type="button" class="secondary" style="display: none;">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Summary & Balances -->
+    <section class="card">
+      <h2>Total &amp; Balances</h2>
+      <div id="totalAmount" class="summary-total">₹0.00</div>
+      <div id="balancesList" class="list"></div>
+    </section>
+
+    <!-- Settlements -->
+    <section class="card">
+      <h2>Who Pays Whom</h2>
+      <div id="settlementsList" class="list"></div>
+    </section>
+
+    <!-- Expenses History -->
+    <section class="card">
+      <h2>Expenses <span id="expenseCount" style="color: var(--muted); font-size: 0.9rem; font-weight: 500;">(0)</span></h2>
+      <div id="expensesList" class="list"></div>
+    </section>
+
+    <div class="footer-actions">
+      <button id="resetAllBtn" type="button" class="danger small">Reset Entire Trip</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "trip_splitter_state_v1";
+
+    let state = {
+      friends: [],
+      expenses: []
+    };
+
+    let editingId = null;
+
+    // DOM Elements
+    const friendNameInput = document.getElementById("friendNameInput");
+    const addFriendBtn = document.getElementById("addFriendBtn");
+    const friendError = document.getElementById("friendError");
+    const friendsList = document.getElementById("friendsList");
+
+    const expenseForm = document.getElementById("expenseForm");
+    const expenseFormTitle = document.getElementById("expenseFormTitle");
+    const expDesc = document.getElementById("expDesc");
+    const expAmount = document.getElementById("expAmount");
+    const expPayer = document.getElementById("expPayer");
+    const expShares = document.getElementById("expShares");
+    const toggleAllBtn = document.getElementById("toggleAllBtn");
+    const expenseError = document.getElementById("expenseError");
+    const saveExpenseBtn = document.getElementById("saveExpenseBtn");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
+
+    const totalAmount = document.getElementById("totalAmount");
+    const balancesList = document.getElementById("balancesList");
+    const settlementsList = document.getElementById("settlementsList");
+    const expensesList = document.getElementById("expensesList");
+    const expenseCount = document.getElementById("expenseCount");
+    const resetAllBtn = document.getElementById("resetAllBtn");
+
+    // Persistence
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.friends) && Array.isArray(parsed.expenses)) {
+            state = parsed;
+          }
+        }
+      } catch (e) {
+        console.error("Could not load state:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error("Could not save state:", e);
+      }
+    }
+
+    // Money helpers (integer paise to guarantee exact math)
+    function toPaise(rupeeStr) {
+      const val = Number(rupeeStr);
+      if (!Number.isFinite(val)) return NaN;
+      return Math.round(val * 100);
+    }
+
+    function formatINR(paise) {
+      const abs = Math.abs(paise) / 100;
+      return "₹" + abs.toFixed(2);
+    }
+
+    function generateId() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    }
+
+    function getFriendName(id) {
+      const f = state.friends.find(fr => fr.id === id);
+      return f ? f.name : "Unknown";
+    }
+
+    // Split paise equally; distribute remainder paise (1 paisa each) deterministically
+    function splitEqually(totalPaise, participantIds) {
+      const count = participantIds.length;
+      const base = Math.floor(totalPaise / count);
+      const rem = totalPaise % count;
+      // Sort IDs so remainder distribution is stable
+      const sorted = [...participantIds].sort();
+      const shares = {};
+      sorted.forEach((id, idx) => {
+        shares[id] = base + (idx < rem ? 1 : 0);
+      });
+      return shares;
+    }
+
+    function computeBalances() {
+      const balances = {};
+      state.friends.forEach(f => {
+        balances[f.id] = 0;
+      });
+
+      let totalPaise = 0;
+      state.expenses.forEach(exp => {
+        totalPaise += exp.amountPaise;
+        if (balances.hasOwnProperty(exp.payerId)) {
+          balances[exp.payerId] += exp.amountPaise;
+        }
+        const validParticipants = exp.participants.filter(id => balances.hasOwnProperty(id));
+        if (validParticipants.length > 0) {
+          const shares = splitEqually(exp.amountPaise, validParticipants);
+          for (const [id, share] of Object.entries(shares)) {
+            balances[id] -= share;
+          }
+        }
+      });
+
+      return { totalPaise, balances };
+    }
+
+    // Greedy settlement minimizing number of transactions (exact in paise)
+    function computeSettlements(balances) {
+      const debtors = [];
+      const creditors = [];
+
+      for (const [id, bal] of Object.entries(balances)) {
+        if (bal < 0) debtors.push({ id, amount: -bal });
+        else if (bal > 0) creditors.push({ id, amount: bal });
+      }
+
+      // Largest first minimizes transfers well for trip groups
+      debtors.sort((a, b) => b.amount - a.amount);
+      creditors.sort((a, b) => b.amount - a.amount);
+
+      const transfers = [];
+      let i = 0;
+      let j = 0;
+
+      while (i < debtors.length && j < creditors.length) {
+        const pay = Math.min(debtors[i].amount, creditors[j].amount);
+        if (pay > 0) {
+          transfers.push({
+            from: debtors[i].id,
+            to: creditors[j].id,
+            amountPaise: pay
+          });
+        }
+        debtors[i].amount -= pay;
+        creditors[j].amount -= pay;
+        if (debtors[i].amount === 0) i++;
+        if (creditors[j].amount === 0) j++;
+      }
+
+      return transfers;
+    }
+
+    // Actions: Friends
+    function addFriend() {
+      friendError.textContent = "";
+      const name = friendNameInput.value.trim();
+      if (!name) {
+        friendError.textContent = "Please enter a name.";
+        return;
+      }
+      if (state.friends.some(f => f.name.toLowerCase() === name.toLowerCase())) {
+        friendError.textContent = "That friend is already added.";
+        return;
+      }
+      state.friends.push({ id: generateId(), name });
+      friendNameInput.value = "";
+      saveState();
+      render();
+    }
+
+    function removeFriend(id) {
+      friendError.textContent = "";
+      const usedInExpense = state.expenses.some(
+        exp => exp.payerId === id || exp.participants.includes(id)
+      );
+      if (usedInExpense) {
+        friendError.textContent = "Cannot remove a friend who is part of an expense. Edit or delete their expenses first.";
+        return;
+      }
+      state.friends = state.friends.filter(f => f.id !== id);
+      saveState();
+      render();
+    }
+
+    // Actions: Expenses
+    function resetExpenseForm() {
+      editingId = null;
+      expenseFormTitle.textContent = "Add Expense";
+      saveExpenseBtn.textContent = "Add Expense";
+      cancelEditBtn.style.display = "none";
+      expDesc.value = "";
+      expAmount.value = "";
+      expenseError.textContent = "";
+      // Check all friends by default
+      const checkboxes = expShares.querySelectorAll('input[type="checkbox"]');
+      checkboxes.forEach(cb => { cb.checked = true; });
+    }
+
+    function startEditExpense(id) {
+      const exp = state.expenses.find(e => e.id === id);
+      if (!exp) return;
+      editingId = id;
+      expenseFormTitle.textContent = "Edit Expense";
+      saveExpenseBtn.textContent = "Update Expense";
+      cancelEditBtn.style.display = "inline-block";
+      expenseError.textContent = "";
+
+      expDesc.value = exp.description;
+      expAmount.value = (exp.amountPaise / 100).toFixed(2);
+      expPayer.value = exp.payerId;
+
+      const checkboxes = expShares.querySelectorAll('input[type="checkbox"]');
+      checkboxes.forEach(cb => {
+        cb.checked = exp.participants.includes(cb.value);
+      });
+
+      expenseForm.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function deleteExpense(id) {
+      if (!confirm("Delete this expense?")) return;
+      state.expenses = state.expenses.filter(e => e.id !== id);
+      if (editingId === id) {
+        resetExpenseForm();
+      }
+      saveState();
+      render();
+    }
+
+    function handleExpenseSubmit(e) {
+      e.preventDefault();
+      expenseError.textContent = "";
+
+      if (state.friends.length === 0) {
+        expenseError.textContent = "Add at least one friend first.";
+        return;
+      }
+
+      const description = expDesc.value.trim();
+      const amountPaise = toPaise(expAmount.value);
+      const payerId = expPayer.value;
+      const participants = Array.from(
+        expShares.querySelectorAll('input[type="checkbox"]:checked')
+      ).map(cb => cb.value);
+
+      if (!description) {
+        expenseError.textContent = "Please enter what the expense was for.";
+        return;
+      }
+      if (!Number.isFinite(amountPaise) || amountPaise <= 0) {
+        expenseError.textContent = "Please enter a valid amount greater than 0.";
+        return;
+      }
+      if (!payerId) {
+        expenseError.textContent = "Please select who paid.";
+        return;
+      }
+      if (participants.length === 0) {
+        expenseError.textContent = "Select at least one friend to share this expense.";
+        return;
+      }
+
+      if (editingId) {
+        const idx = state.expenses.findIndex(e => e.id === editingId);
+        if (idx !== -1) {
+          state.expenses[idx] = {
+            ...state.expenses[idx],
+            description,
+            amountPaise,
+            payerId,
+            participants
+          };
+        }
+      } else {
+        state.expenses.unshift({
+          id: generateId(),
+          description,
+          amountPaise,
+          payerId,
+          participants
+        });
+      }
+
+      saveState();
+      resetExpenseForm();
+      render();
+    }
+
+    function toggleAllShares() {
+      const checkboxes = Array.from(expShares.querySelectorAll('input[type="checkbox"]'));
+      if (checkboxes.length === 0) return;
+      const allChecked = checkboxes.every(cb => cb.checked);
+      checkboxes.forEach(cb => { cb.checked = !allChecked; });
+    }
+
+    function resetAll() {
+      if (!confirm("Clear all friends and expenses? This cannot be undone.")) return;
+      state = { friends: [], expenses: [] };
+      saveState();
+      resetExpenseForm();
+      render();
+    }
+
+    // Rendering
+    function render() {
+      // Preserve currently selected payer & shares across friend list updates
+      const prevPayer = expPayer.value;
+      const prevChecked = new Set(
+        Array.from(expShares.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value)
+      );
+      const hadCheckboxes = expShares.children.length > 0;
+
+      // 1. Friends chips
+      friendsList.innerHTML = "";
+      if (state.friends.length === 0) {
+        friendsList.innerHTML = '<span class="empty">No friends added yet.</span>';
+      } else {
+        state.friends.forEach(f => {
+          const chip = document.createElement("span");
+          chip.className = "chip";
+          chip.textContent = f.name + " ";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.title = "Remove " + f.name;
+          btn.textContent = "×";
+          btn.addEventListener("click", () => removeFriend(f.id));
+          chip.appendChild(btn);
+          friendsList.appendChild(chip);
+        });
+      }
+
+      // 2. Expense form dropdown & checkboxes
+      expPayer.innerHTML = "";
+      expShares.innerHTML = "";
+      if (state.friends.length === 0) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "Add friends first";
+        expPayer.appendChild(opt);
+        expShares.innerHTML = '<span class="empty">Add friends to select who shares.</span>';
+      } else {
+        state.friends.forEach(f => {
+          const opt = document.createElement("option");
+          opt.value = f.id;
+          opt.textContent = f.name;
+          expPayer.appendChild(opt);
+
+          const label = document.createElement("label");
+          label.className = "checkbox-item";
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.value = f.id;
+          cb.checked = hadCheckboxes ? prevChecked.has(f.id) : true;
+          label.appendChild(cb);
+          label.appendChild(document.createTextNode(f.name));
+          expShares.appendChild(label);
+        });
+
+        if (state.friends.some(f => f.id === prevPayer)) {
+          expPayer.value = prevPayer;
+        }
+      }
+
+      // 3. Totals & Balances
+      const { totalPaise, balances } = computeBalances();
+      totalAmount.textContent = formatINR(totalPaise);
+
+      balancesList.innerHTML = "";
+      if (state.friends.length === 0) {
+        balancesList.innerHTML = '<span class="empty">Add friends to see balances.</span>';
+      } else {
+        state.friends.forEach(f => {
+          const bal = balances[f.id] || 0;
+          const item = document.createElement("div");
+          item.className = "item";
+
+          const left = document.createElement("div");
+          left.className = "item-main";
+          const name = document.createElement("span");
+          name.className = "item-title";
+          name.textContent = f.name;
+          const sub = document.createElement("span");
+          sub.className = "item-sub";
+          if (bal > 0) sub.textContent = "Should receive";
+          else if (bal < 0) sub.textContent = "Should pay";
+          else sub.textContent = "All settled";
+          left.appendChild(name);
+          left.appendChild(sub);
+
+          const badge = document.createElement("span");
+          badge.className = "badge " + (bal > 0 ? "pos" : bal < 0 ? "neg" : "zero");
+          badge.textContent = (bal > 0 ? "+" : bal < 0 ? "-" : "") + formatINR(bal);
+
+          item.appendChild(left);
+          item.appendChild(badge);
+          balancesList.appendChild(item);
+        });
+      }
+
+      // 4. Settlements
+      const settlements = computeSettlements(balances);
+      settlementsList.innerHTML = "";
+      if (state.expenses.length === 0) {
+        settlementsList.innerHTML = '<span class="empty">Add expenses to see who pays whom.</span>';
+      } else if (settlements.length === 0) {
+        settlementsList.innerHTML = '<span class="empty">Everyone is completely settled up!</span>';
+      } else {
+        settlements.forEach(s => {
+          const div = document.createElement("div");
+          div.className = "settle-item";
+          const text = document.createElement("span");
+          text.innerHTML = "<strong>" + escapeHtml(getFriendName(s.from)) +
+            "</strong> pays <strong>" + escapeHtml(getFriendName(s.to)) + "</strong>";
+          const amt = document.createElement("span");
+          amt.className = "badge pos";
+          amt.textContent = formatINR(s.amountPaise);
+          div.appendChild(text);
+          div.appendChild(amt);
+          settlementsList.appendChild(div);
+        });
+      }
+
+      // 5. Expenses list
+      expenseCount.textContent = "(" + state.expenses.length + ")";
+      expensesList.innerHTML = "";
+      if (state.expenses.length === 0) {
+        expensesList.innerHTML = '<span class="empty">No expenses recorded yet.</span>';
+      } else {
+        state.expenses.forEach(exp => {
+          const item = document.createElement("div");
+          item.className = "item";
+
+          const left = document.createElement("div");
+          left.className = "item-main";
+          const title = document.createElement("span");
+          title.className = "item-title";
+          title.textContent = exp.description + " · " + formatINR(exp.amountPaise);
+
+          const sharedNames = exp.participants.map(getFriendName).join(", ");
+          const sub = document.createElement("span");
+          sub.className = "item-sub";
+          sub.textContent = "Paid by " + getFriendName(exp.payerId) + " • Split: " + sharedNames;
+
+          left.appendChild(title);
+          left.appendChild(sub);
+
+          const actions = document.createElement("div");
+          actions.className = "item-actions";
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "secondary small";
+          editBtn.textContent = "Edit";
+          editBtn.addEventListener("click", () => startEditExpense(exp.id));
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "danger small";
+          delBtn.textContent = "Del";
+          delBtn.addEventListener("click", () => deleteExpense(exp.id));
+
+          actions.appendChild(editBtn);
+          actions.appendChild(delBtn);
+
+          item.appendChild(left);
+          item.appendChild(actions);
+          expensesList.appendChild(item);
+        });
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, ch => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    // Event listeners
+    addFriendBtn.addEventListener("click", addFriend);
+    friendNameInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        addFriend();
+      }
+    });
+    expenseForm.addEventListener("submit", handleExpenseSubmit);
+    cancelEditBtn.addEventListener("click", resetExpenseForm);
+    toggleAllBtn.addEventListener("click", toggleAllShares);
+    resetAllBtn.addEventListener("click", resetAll);
+
+    // Init
+    loadState();
+    render();
+  </script>
+</body>
+</html>
