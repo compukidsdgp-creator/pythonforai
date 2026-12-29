@@ -10,7 +10,7 @@ from pathlib import Path
 
 import requests
 from openpyxl import Workbook, load_workbook
-from openpyxl.styles import Font, PatternFill
+from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.worksheet.datavalidation import DataValidation
 
 MODEL = "qwen3.5:4b"
@@ -139,6 +139,9 @@ def write(rows, heads, path):
             c.font = Font(bold=True)
     for r in ws.iter_rows(min_row=2, max_col=1):
         r[0].number_format = "dd/mm/yyyy"
+    for r in ws.iter_rows():                                     # a little space next to the numbers
+        for c in (r[1], r[4], r[5]):
+            c.alignment = Alignment(indent=1, horizontal="left")
     for s, widths in ((ws, (13, 10, 36, 11, 20, 14)), (su, (20, 12, 10))):
         for col, w in zip("ABCDEF", widths):
             s.column_dimensions[col].width = w
