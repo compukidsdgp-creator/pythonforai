@@ -170,7 +170,17 @@ def page_html(sid, scenes):
     tpl = (HERE / "templates" / f"{sid}.html").read_text(encoding="utf-8")
     eng = (HERE / "engine.js").read_text(encoding="utf-8")
     inject = f"<script>window.__TL={json.dumps({'scenes': scenes})};</script><script>{eng}</script>"
+    tpl = tpl.replace('src="../../', f'src="{HERE.as_uri()}/')     # the page may lie in any folder, and the pictures must still load
     return tpl.replace("</body>", inject + "</body>")
+
+
+def pictures_ready(pg):
+    """Every picture is loaded and decoded. A missing one stops the video, or it would be a white box."""
+    bad = pg.evaluate("""async () => { const bad = [];
+        for (const m of document.images) { try { await m.decode(); } catch (e) { bad.push(m.src.slice(0, 200)); } }
+        return bad; }""")
+    if bad:
+        raise SystemExit(f"[pfa] {len(bad)} pictures do not load, first: {bad[0]}")
 
 
 STING = HERE / "assets" / "sting.mp4"
@@ -217,6 +227,7 @@ def main():
         warns = []
         pg.on("console", lambda m: warns.append(m.text) if m.type == "warning" else None)
         pg.goto((work / "page.html").as_uri())
+        pictures_ready(pg)
         pg.wait_for_timeout(400)
         for w in warns:
             print("[pfa] WARN", w)

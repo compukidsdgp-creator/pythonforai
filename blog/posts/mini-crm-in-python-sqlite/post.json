@@ -3,7 +3,7 @@
  "name": "Mini CRM",
  "title": "Mini CRM in Python: customer cards, follow-up dates and SQLite",
  "h1": "No open order without a next step.",
- "dek": "A free CRM in Python and SQLite: one card for each customer with the whole story, a next step with a day for every open order, and a list for today. Part 2 of our series for freelancers.",
+ "dek": "A free CRM in Python and SQLite: one card for each customer with the whole story, a next step with a day for every open order, and a list for today. You see it work on real screens, learn why each step is there, and prepare it for your own client. Part 2 of our series for freelancers.",
  "description": "Build a mini CRM in Python with SQLite and Streamlit: customer cards, follow-up dates, a list for today and joining two cards. Free, tested code.",
  "card": "Customer cards, a next step for every open order, and one database rule that holds it all together.",
  "thumb_alt": "A red train with the price 14,500 rupees stands at a red signal at night. A sign says 5 days late",
@@ -80,79 +80,67 @@
  "chapters": [
   [
    0,
-   "The order that nobody remembered"
+   "A forgotten order"
   ],
   [
-   27,
-   "How an order gets lost"
+   30,
+   "See it work"
   ],
   [
-   43,
-   "A diary of customers"
+   64,
+   "Four habits of a CRM"
   ],
   [
-   65,
-   "Four main tables"
+   97,
+   "Set it up"
   ],
   [
-   84,
-   "One rule in the database"
+   140,
+   "No open order without a next step"
   ],
   [
-   109,
-   "After every talk"
-  ],
-  [
-   128,
-   "The list of today"
-  ],
-  [
-   145,
+   179,
    "Three cards, one person"
   ],
   [
-   163,
-   "One phone, two people"
+   214,
+   "Can we trust the AI?"
   ],
   [
-   181,
-   "Join without deleting"
+   251,
+   "A new client"
   ],
   [
-   204,
-   "The AI wrote it wrong"
+   286,
+   "A demo in five minutes"
   ],
   [
-   225,
-   "Now the AI only points"
+   315,
+   "Agree on this in writing"
   ],
   [
-   248,
-   "Count money in paise"
-  ],
-  [
-   267,
+   355,
    "One day on the railway"
   ],
   [
-   281,
-   "In a real shop"
+   369,
+   "What you can do now"
   ],
   [
-   307,
+   389,
    "Take the code"
   ],
   [
-   326,
+   411,
    "Your challenge"
   ]
  ],
  "run_lead": "The rule at work: SQLite refuses an open deal without a day. Change the lines and try to trick it.",
- "setup": "<li><b>Get the project</b>Download it and open a terminal in its folder.<div class=\"cmd\"><span>pip install -r requirements.txt</span><button>Copy</button></div></li>\n<li><b>Fill it with practice data</b>18 invented enquiries. Do you have part 1, the lead form? Then leave this step out and let both programs use one file. The README shows how.<div class=\"cmd\"><span>python practice.py</span><button>Copy</button></div></li>\n<li><b>Open the desk</b>It opens only on this computer.<div class=\"cmd\"><span>streamlit run desk.py --server.address localhost</span><button>Copy</button></div></li>\n<li><b>Optional: the free AI</b>Install Ollama and get the model, a download of 3.3 GB. Everything else works without it.<div class=\"cmd\"><span>ollama pull qwen3.5:4b</span><button>Copy</button></div></li>",
- "know": "<div><h3>What is a CRM?</h3><p>Customer relationship management: a diary of your customers. Who is it, what do they want, what was said, and what comes next?</p></div><div><h3>Is it free?</h3><p>Yes. Python, SQLite and Streamlit are free, and the AI model runs on your own computer.</p></div><div><h3>Can I use it on my phone?</h3><p>Not in this version. The page shows customer data and has no login yet, so it opens only on the computer where it runs.</p></div><div><h3>Why not a spreadsheet?</h3><p>A spreadsheet is fine for a start. But it does not refuse a row without a date, and it does not notice two cards of one person.</p></div><div><h3>How do I add a customer who calls?</h3><p>Under People there is a small form: name, mobile number or email, what they want, the next step and the day.</p></div><div><h3>What does the AI do?</h3><p>In a long story it points at three notes to read before a call. In our test it found 12 of 16 important notes, so the whole story stays right below. It never writes a note itself.</p></div><div><h3>How do I make a backup?</h3><p>Press Save a copy of shop.db. Copying the open file by hand can miss the newest lines, because SQLite keeps them in a second file for a while.</p></div><div><h3>What should I not write down?</h3><p>Illness, religion, family matters or gossip. Keep only what you need for the sale. This version has no delete button yet, so think before you save.</p></div><div><h3>Is it ready for a real shop?</h3><p>For one person on one computer it is a good start. More people need a login and a server first.</p></div>",
- "github": "The desk, the tables, 18 practice enquiries, 54 tests and both AI runs, under the MIT licence.",
+ "setup": "<li><b>Get the project</b>On GitHub press Code, then Download ZIP. Unzip it and open a terminal in projects/mini-crm.<div class=\"cmd\"><span>pip install -r requirements.txt</span><button>Copy</button></div></li>\n<li><b>Fill it with practice data</b>18 invented enquiries. Do you have part 1, the lead form? Then leave this step out and let both programs use one file. The README shows how.<div class=\"cmd\"><span>python practice.py</span><button>Copy</button></div></li>\n<li><b>Open the desk</b>It opens only on this computer.<div class=\"cmd\"><span>streamlit run desk.py --server.address localhost</span><button>Copy</button></div></li>\n<li><b>Optional: the free AI</b>Install Ollama and get the model, a download of 3.3 GB. Everything else works without it.<div class=\"cmd\"><span>ollama pull qwen3.5:4b</span><button>Copy</button></div></li>\n<li><b>Make it your own</b>Take a clean copy of the folder for each client. Write the name and the kind of business into <code>client.toml</code>, leave the practice data out, and add the first customer by hand.</li>",
+ "know": "<div><h3>What is a CRM?</h3><p>Customer relationship management: a diary of your customers. Who is it, what do they want, what was said, and what comes next?</p></div><div><h3>Is it free?</h3><p>Yes. Python, SQLite and Streamlit are free, and the AI model runs on your own computer.</p></div><div><h3>Can I use it on my phone?</h3><p>Not in this version. The page shows customer data and has no login yet, so it opens only on the computer where it runs.</p></div><div><h3>Why not a spreadsheet?</h3><p>A spreadsheet is fine for a start. But it does not refuse a row without a date, and it does not notice two cards of one person.</p></div><div><h3>How do I add a customer who calls?</h3><p>Under People there is a small form: name, mobile number or email, what they want, the next step and the day.</p></div><div><h3>What does the AI do?</h3><p>In a long story it points at three notes to read before a call. In our test it found 12 of 16 important notes, so the whole story stays right below. It never writes a note itself.</p></div><div><h3>How do I show it to a client?</h3><p>Open an empty copy. Ask for three orders that still wait for an answer, change the names, and give each one a next step for today. His own three jobs are now on the list. Then ask how many orders were lost like this last month.</p></div><div><h3>How do I make a backup?</h3><p>Press Save a copy of shop.db. Copying the open file by hand can miss the newest lines, because SQLite keeps them in a second file for a while.</p></div><div><h3>What should I not write down?</h3><p>Illness, religion, family matters or gossip. Keep only what you need for the sale. This version has no delete button yet, so think before you save.</p></div><div><h3>Is it ready for a real shop?</h3><p>For one person on one computer it is a good start. It sends no reminders, so somebody must open the page every morning. More people need a login and a server first. Write down with the client who keeps the copies and who may see the data.</p></div>",
+ "github": "The desk, the tables, 18 practice enquiries, 58 tests and both AI runs, under the MIT licence.",
  "turn": "Ask a shop owner for ten open orders. Give each one a next step and a day. How many had no day at all?",
  "share": "A mini CRM in Python that does not let you forget an order, free: ",
  "needs": "Python 3.11 or newer",
- "seconds": 359
+ "seconds": 448
 }

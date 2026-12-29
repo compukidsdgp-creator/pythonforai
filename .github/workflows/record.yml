@@ -22,7 +22,7 @@ jobs:
         with: {python-version: "3.12"}
       - run: |
           [[ "$VIDEO" =~ ^[a-z_]+$ && "$PROJECT" =~ ^[a-z-]+$ ]]
-          pip install -q -r "projects/$PROJECT/requirements.txt" playwright
+          pip install -q -r "projects/$PROJECT/requirements.txt" playwright pillow
           playwright install --with-deps chromium >/dev/null 2>&1
           sudo apt-get install -y -q fonts-noto-core fonts-noto-color-emoji >/dev/null
       - run: |

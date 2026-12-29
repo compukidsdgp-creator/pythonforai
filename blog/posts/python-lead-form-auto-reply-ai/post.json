@@ -97,59 +97,59 @@
    "See it work"
   ],
   [
-   57,
+   61,
    "Four steps, and why this order"
   ],
   [
-   95,
+   100,
    "Set it up: two commands"
   ],
   [
-   128,
+   135,
    "Start the board and the form"
   ],
   [
-   158,
+   167,
    "The AI sorts the list"
   ],
   [
-   189,
+   199,
    "The AI can be wrong"
   ],
   [
-   217,
+   229,
    "The morning list"
   ],
   [
-   240,
+   254,
    "A test link for a phone"
   ],
   [
-   276,
+   290,
    "A new client is one file"
   ],
   [
-   309,
+   324,
    "A demo in five minutes"
   ],
   [
-   336,
+   351,
    "Agree on this in writing"
   ],
   [
-   361,
+   379,
    "One night at the harbour"
   ],
   [
-   374,
+   391,
    "What you can do now"
   ],
   [
-   395,
+   414,
    "Take the code"
   ],
   [
-   408,
+   428,
    "Your challenge"
   ]
  ],
@@ -160,5 +160,5 @@
  "turn": "Change one question and the reply for a shop you know. Then write ten enquiries. How many did the AI sort right?",
  "share": "A Python form that answers customers at night, free: ",
  "needs": "Python 3.11 or newer. For the sorting: Ollama",
- "seconds": 444
+ "seconds": 465
 }
