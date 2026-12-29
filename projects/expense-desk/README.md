@@ -14,7 +14,7 @@
 | After telling the AI twice what was wrong | 7 right |
 | A longer prompt with the column list and two sample rows | 6 right, and still 6 after two corrections |
 
-This is one small model on one day. Big chat apps can run Python for sums and may do better. Other models give other numbers: `qwen3.5:9b` also failed at adding, even with 5 numbers, and also sorted 77 of 80. The full records are in `tests/real_run.json` and `tests/real_run-qwen3-5-9b.json`. The formulas were calculated in LibreOffice, not in Microsoft Excel.
+This is one small model on one day. Big chat apps can run Python for sums and may do better. Other models give other numbers: the bigger `qwen3.5:9b` also failed at adding, even with 5 numbers. It sorted 76 of 80 and wrote 7 of 10 formulas right, 8 after corrections. The full records are in `tests/real_run.json` and `tests/real_run-qwen3-5-9b.json`. The formulas were calculated in LibreOffice, not in Microsoft Excel.
 
 ## Use it
 
