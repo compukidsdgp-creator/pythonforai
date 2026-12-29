@@ -85,35 +85,35 @@
  "board_new": [
   [
    15,
-   29
-  ],
-  [
-   29,
    28
   ],
   [
-   44,
+   29,
    26
   ],
   [
+   43,
+   24
+  ],
+  [
    58,
-   25
-  ],
-  [
-   73,
-   23
-  ],
-  [
-   87,
    22
   ],
   [
-   102,
-   20
+   72,
+   19
   ],
   [
-   116,
-   18
+   86,
+   17
+  ],
+  [
+   101,
+   14
+  ],
+  [
+   115,
+   12
   ]
  ],
  "a_sorted": [
@@ -608,7 +608,7 @@
    "whatsapp"
   ]
  ],
- "link": "https://royal-november-johnston-prizes.trycloudflare.com",
+ "link": "https://watches-headlines-crawford-doom.trycloudflare.com",
  "f_answer_s": 0.21,
  "pooja_first": [
   31,
@@ -618,7 +618,21 @@
   null,
   "instagram"
  ],
- "mail": "From: shop@example.com\nTo: pooja@example.com\nSubject: We have your enquiry - Demo Kapda Ghar\nMessage-ID: <179857204585.4412.7485402914713385814@shop.local>\nAuto-Submitted: auto-replied\nContent-Type: text/plain; charset=\"utf-8\"\nContent-Transfer-Encoding: quoted-printable\nMIME-Version: 1.0\n\nNamaste Pooja,\n\nthank you for writing to Demo Kapda Ghar. We have your enquiry.\nA person from the shop will contact you by the next working day.\n\nThis is an automatic reply. You did not write to us? Then please ignore this =\nmail.\n\nDemo Kapda Ghar\n",
+ "places": {
+  "Behen ki shaadi hai": [
+   96,
+   334.203125,
+   356.796875,
+   51.1875
+  ],
+  "Lehenga ki range": [
+   96,
+   346.765625,
+   161,
+   25.59375
+  ]
+ },
+ "mail": "From: shop@example.com\nTo: pooja@example.com\nSubject: We have your enquiry - Demo Kapda Ghar\nMessage-ID: <179857393005.4011.17816235526517327784@shop.local>\nAuto-Submitted: auto-replied\nContent-Type: text/plain; charset=\"utf-8\"\nContent-Transfer-Encoding: quoted-printable\nMIME-Version: 1.0\n\nNamaste Pooja,\n\nthank you for writing to Demo Kapda Ghar. We have your enquiry.\nA person from the shop will contact you by the next working day.\n\nThis is an automatic reply. You did not write to us? Then please ignore this =\nmail.\n\nDemo Kapda Ghar\n",
  "warm_button": {
   "x": 539.796875,
   "y": 337.984375,
@@ -626,7 +640,7 @@
   "height": 22.390625
  },
  "remind": "11 to contact today\n\n[HOT ] Asha, asha0@example.com: 5 cotton kurta chahiye, 20 February ko shaadi hai\n[HOT ] Ravi, ravi1@example.com: Need 40 T-shirts with print for college fest next Friday\n[HOT ] Meera, meera2@example.com: red silk saree ka order dena hai, aaj delivery ho sakti hai?\n[HOT ] Kabir, kabir3@example.com: I want to buy 3 school uniforms, size 30, before Monday\n[HOT ] Nisha, nisha4@example.com: Papa ke liye 2 formal shirt size 42, kal shop aa raha hoon lene\n[HOT ] Farhan, farhan5@example.com: 20 aprons for our cafe, please send the bill, we need them this week\n[HOT ] Tara, tara6@example.com: Wedding on 2 March, need sherwani and 6 matching pagdi\n[HOT ] Imran, imran7@example.com: Yeh blue lehenga book kar dijiye, advance kaise bhejun?\n[HOT ] Leela, leela8@example.com: 100 pcs plain dupatta chahiye wholesale, 10 din mein\n[HOT ] Joseph, joseph9@example.com: Please keep the black jacket in size L for me, I will pay today\n[HOT ] Pooja, pooja@example.com: Behen ki shaadi hai, 10 March se pehle 8 lehenga chahiye\n",
- "g_answer_s": 0.12,
+ "g_answer_s": 0.21,
  "b_sorted": [
   [
    1,
@@ -637,19 +651,5 @@
    "whatsapp"
   ]
  ],
- "mail_b": "From: shop@example.com\nTo: kabir@example.com\nSubject: We have your enquiry - Demo Mithai Ghar\nMessage-ID: <179857208538.7397.7055515410409124936@shop.local>\nAuto-Submitted: auto-replied\nContent-Type: text/plain; charset=\"utf-8\"\nContent-Transfer-Encoding: quoted-printable\nMIME-Version: 1.0\n\nNamaste Kabir,\n\nthank you for writing to Demo Mithai Ghar. We have your enquiry.\nA person from the shop will contact you by the next working day.\n\nThis is an automatic reply. You did not write to us? Then please ignore this =\nmail.\n\nDemo Mithai Ghar\n",
- "places": {
-  "Behen ki shaadi hai": [
-   96,
-   385,
-   356,
-   51
-  ],
-  "Lehenga ki range": [
-   96,
-   385,
-   154,
-   25
-  ]
- }
+ "mail_b": "From: shop@example.com\nTo: kabir@example.com\nSubject: We have your enquiry - Demo Mithai Ghar\nMessage-ID: <179857396801.6046.6745839985573597580@shop.local>\nAuto-Submitted: auto-replied\nContent-Type: text/plain; charset=\"utf-8\"\nContent-Transfer-Encoding: quoted-printable\nMIME-Version: 1.0\n\nNamaste Kabir,\n\nthank you for writing to Demo Mithai Ghar. We have your enquiry.\nA person from the shop will contact you by the next working day.\n\nThis is an automatic reply. You did not write to us? Then please ignore this =\nmail.\n\nDemo Mithai Ghar\n"
 }
