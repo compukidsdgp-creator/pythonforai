@@ -22,6 +22,8 @@ HELLO = "This is an automatic answer. Write PERSON to reach a human."
 CALLED = "Thank you. A person from the shop will answer you here."
 NO_TEXT = "(a picture, a voice message or a file)"
 STOPPED = "All right, no more messages from us. Write START if you need us again."
+# These words always call a person, before the AI is asked. Our test showed why: "The kurta I got yesterday is torn" got the exchange rules.
+TROUBLE = ("torn", "broken", "damaged", "defect", "refund", "money back", "complaint", "wrong size", "phata", "fata", "toota", "kharab", "paise wapas", "paisa wapas", "shikayat")
 TABLES = """
 CREATE TABLE IF NOT EXISTS chats (id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL REFERENCES customers, user_id TEXT UNIQUE, number TEXT, mode TEXT NOT NULL DEFAULT 'bot' CHECK (mode IN ('bot', 'person', 'stop')), last_in TEXT);
 CREATE INDEX IF NOT EXISTS chats_number ON chats (number);
@@ -123,6 +125,12 @@ def pick(text, all_):
     return n if type(n) is int and 0 <= n <= len(all_) else 0
 
 
+def trouble(text):
+    """A complaint in the owner's list of words? Whole words only."""
+    t = " " + " ".join(re.findall(r"\w+", text.lower())) + " "
+    return any(f" {w} " in t for w in TROUBLE)
+
+
 # ---- what to do with one message
 def decide(con, chat, text, at, now):
     """Returns (what, words). what = 'answer', 'person', 'stop', 'start' or 'quiet'."""
@@ -133,7 +141,7 @@ def decide(con, chat, text, at, now):
         return "start", HELLO
     if chat["mode"] != "bot":                                  # a person is already here, or the customer said STOP
         return "quiet", None
-    if word in ("person", "human", "agent", "insaan", "insan") or text is None or now - at > FRESH:
+    if word in ("person", "human", "agent", "insaan", "insan") or text is None or now - at > FRESH or trouble(text):
         return "person", CALLED
     day, month = str(now.date()), str(now.date().replace(day=1))
     if con.execute("SELECT count(*) FROM chat_lines WHERE chat_id = ? AND by = 'bot' AND at >= ?", (chat["id"], day)).fetchone()[0] >= PER_CHAT:

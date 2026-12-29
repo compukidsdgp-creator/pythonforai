@@ -106,6 +106,18 @@ def test_without_ai_a_person_answers(con, out, monkeypatch):
     assert come(con, out, "open? 1") == "person"
 
 
+@pytest.mark.parametrize("text,yes", [("The kurta I got yesterday is torn", True), ("Can I return it and get my money back?", True), ("Kurta PHATA nikla!!", True), ("unbroken 1", False), ("tornado print 1", False), ("Exchange 1", False)])
+def test_trouble_never_reaches_the_ai(con, out, text, yes):
+    assert (come(con, out, text) == "person" and out.all[-1][1] == bot.CALLED) if yes else not bot.trouble(text)
+
+
+def test_the_word_rule_covers_both_mistakes_of_the_real_run_and_breaks_no_right_answer():
+    rows = json.loads((ROOT / "tests/real_run.json").read_text(encoding="utf-8"))["rows"]
+    wrong = [r["text"] for r in rows if r["ai"] not in (0, r["ours"])]
+    assert len(rows) == 40 and len(wrong) == 2 and all(bot.trouble(t) for t in wrong)
+    assert not any(bot.trouble(r["text"]) for r in rows if r["ai"] and r["ai"] == r["ours"])
+
+
 # ---- time
 def test_a_late_message_is_for_a_person_and_a_very_late_one_gets_no_words(con, out):
     assert come(con, out, "open? 1", NOW, now=NOW + timedelta(hours=2)) == "person" and len(out.all) == 1

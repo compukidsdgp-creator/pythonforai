@@ -1,0 +1,207 @@
+{
+ "id": "pfa_whatsapp_bot",
+ "views": {},
+ "reels": [
+  {
+   "n": 1,
+   "kind": "hook",
+   "title": "The shop answered at 11 at night 🛎️ #shorts",
+   "text": "A WhatsApp bot in Python with a free AI: the owner writes the answers, the AI only picks one. Made-up shop.",
+   "tags": [
+    "python",
+    "whatsapp",
+    "ai",
+    "smallbusiness",
+    "automation"
+   ],
+   "say": [
+    "रात ग्यारह बजे सवाल, और तुरंत जवाब!",
+    "दुकान बंद थी, मालिक सो रहा था।",
+    "ग्राहक ने पूछा, संडे को खुला है?",
+    "एक फ़्री ए-आई ने सही जवाब का नंबर चुना।",
+    "जवाब मालिक का लिखा हुआ था, हूबहू।",
+    "इसलिए दाम भी वही जाता है, जो मालिक ने लिखा।",
+    "पर ग्राहक ने लिखा, कुर्ता फटा है। तब क्या हुआ?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "11 pm. An answer at once!",
+    "The shop is closed",
+    "“Open on Sunday?”",
+    "The AI picks a number",
+    "The owner's own words",
+    "The price is always his price",
+    "And “My kurta is torn”?",
+    "Full video + free code"
+   ],
+   "shots": [
+    [
+     "night",
+     "ask"
+    ],
+    [
+     "night",
+     "lobby"
+    ],
+    [
+     "ask",
+     "pick"
+    ],
+    [
+     "pick",
+     "file"
+    ],
+    [
+     "words",
+     "ask"
+    ],
+    [
+     "file",
+     "words"
+    ],
+    [
+     "torn",
+     "bell"
+    ],
+    [
+     "end",
+     "repo"
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "kind": "value",
+   "title": "WhatsApp replies are not all free any more 💸 #shorts",
+   "text": "Since October 2026: 1,000 free replies a month for each number, then about 0.115 rupees each in India, before tax. Checked on 29 December 2026.",
+   "tags": [
+    "whatsapp",
+    "whatsappbusiness",
+    "python",
+    "api",
+    "business"
+   ],
+   "say": [
+    "वॉट्सऐप के जवाब अब हमेशा फ़्री नहीं!",
+    "यह नियम अक्टूबर दो हज़ार छब्बीस में बदला।",
+    "ग्राहक आपको लिखे, तो वो फ़्री है।",
+    "महीने के पहले एक हज़ार जवाब भी फ़्री हैं।",
+    "उसके बाद भारत में हर जवाब के क़रीब साढ़े ग्यारह पैसे।",
+    "इसलिए हमारा बॉट नौ सौ पर ही रुक जाता है।",
+    "और जो मुफ़्त टूल क्यू-आर कोड माँगता है, उसका क्या?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "Not all replies are free now",
+    "Changed in October 2026",
+    "A customer writes: free",
+    "First 1,000 replies: free",
+    "Then about ₹0.115 each",
+    "Our bot stops at 900",
+    "And the free QR code tools?",
+    "Full video + free code"
+   ],
+   "shots": [
+    [
+     "meter",
+     "oct"
+    ],
+    [
+     "oct",
+     "meter"
+    ],
+    [
+     "free",
+     "meter"
+    ],
+    [
+     "meter",
+     "free"
+    ],
+    [
+     "paid",
+     "meter"
+    ],
+    [
+     "brake",
+     "meter"
+    ],
+    [
+     "qr",
+     "ban"
+    ],
+    [
+     "end",
+     "repo"
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "kind": "teaser",
+   "title": "My bot sent the worst possible answer 😬 #shorts",
+   "text": "40 test messages, 37 right, 2 wrong. One wrong answer went to an angry customer. What we changed.",
+   "tags": [
+    "python",
+    "ai",
+    "chatbot",
+    "whatsapp",
+    "aitips"
+   ],
+   "say": [
+    "बॉट ने सबसे बुरा जवाब भेज दिया!",
+    "ग्राहक ने लिखा, कुर्ता फटा हुआ है।",
+    "और बॉट ने एक्सचेंज के नियम भेज दिए।",
+    "चालीस में सैंतीस जवाब सही थे, पर यह नहीं।",
+    "अब कुछ शब्द आते ही घंटी बजती है।",
+    "फटा, टूटा, रिफ़ंड। सीधा इंसान के पास।",
+    "पर इंसान सो रहा हो, तो बॉट क्या कहता है?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "The worst possible answer!",
+    "“My kurta is torn”",
+    "Bot: the exchange rules",
+    "37 of 40 were right. Not this",
+    "Now some words ring a bell",
+    "Torn, broken, refund: a person",
+    "And if the person sleeps?",
+    "Full video + free code"
+   ],
+   "shots": [
+    [
+     "torn",
+     "score"
+    ],
+    [
+     "torn",
+     "ask"
+    ],
+    [
+     "torn",
+     "score"
+    ],
+    [
+     "score",
+     "torn"
+    ],
+    [
+     "rule",
+     "bell"
+    ],
+    [
+     "rule",
+     "code"
+    ],
+    [
+     "bell",
+     "desk"
+    ],
+    [
+     "end",
+     "repo"
+    ]
+   ]
+  }
+ ]
+}
