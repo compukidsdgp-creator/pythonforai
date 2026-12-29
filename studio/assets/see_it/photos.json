@@ -1,0 +1,17 @@
+{
+ "person": {
+  "file": "person.jpg",
+  "title": "Massey Hall entrance",
+  "by": "Verne Ho",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Massey_Hall_entrance_(Unsplash).jpg"
+ },
+ "phone": {
+  "file": "phone.jpg",
+  "other": "phone_b.jpg",
+  "title": "File:Person looks down at phone (Unsplash).jpg",
+  "by": "James Sutton",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Person_looks_down_at_phone_(Unsplash).jpg"
+ }
+}
