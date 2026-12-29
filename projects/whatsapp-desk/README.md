@@ -11,6 +11,15 @@ pip install -r requirements.txt
 python practice.py
 ```
 
+See the same chats on the desk, in a second terminal in this folder:
+
+```
+set SHOP_DB=practice.db
+streamlit run desk.py --server.address localhost
+```
+
+In PowerShell the first line is `$env:SHOP_DB="practice.db"`, on Mac and Linux `export SHOP_DB=practice.db`. Click once on the page, or the browser keeps the bell silent. Does every question go to a person? Then Ollama is not running.
+
 You are the customer. Your words go through the same code as a real message, but nothing leaves your computer. Without Ollama every question goes to a person.
 
 Your own answers: edit `answers.md`. A line with `##` is the title, the text below it is sent word for word. The first answer in 24 hours also says "This is an automatic answer. Write PERSON to reach a human."

@@ -25,8 +25,9 @@ NO_TEXT = "(a picture, a voice message or a file)"
 STOPPED = "All right, no more messages from us. Write START if you need us again."
 # These words always call a person, before the AI is asked. Our test showed why: "The kurta I got yesterday is torn" got the exchange rules.
 TROUBLE = ("torn", "broken", "damage", "damaged", "defect", "defective", "refund", "money back", "complaint", "wrong size",
-           "phat", "phata", "phati", "fata", "toota", "tuta", "tooti", "kharab", "paise wapas", "paisa wapas", "shikayat",
-           "फट", "फटा", "फटी", "फटे", "टूट", "टूटा", "टूटी", "ख़राब", "रिफ़ंड", "रिफंड", "डैमेज", "शिकायत", "पैसे वापस", "पैसा वापस")
+           "phat", "phata", "phati", "phate", "fata", "fati", "fat gaya", "fat gayi", "toot", "toota", "tooti", "toote", "tuta", "tuti", "tut gaya", "tut gayi", "kharab",
+           "paise wapas", "paisa wapas", "paise lauta", "paisa lauta", "shikayat",
+           "फट", "फटा", "फटी", "फटे", "टूट", "टूटा", "टूटी", "टूटे", "ख़राब", "रिफ़ंड", "रिफंड", "डैमेज", "शिकायत", "पैसे वापस", "पैसा वापस", "पैसे लौटा", "पैसा लौटा")
 STOP = ("stop", "stop please", "please stop", "स्टॉप")
 START = ("start", "स्टार्ट")
 PERSON = ("person", "human", "agent", "insaan", "insan", "इंसान", "इन्सान")
