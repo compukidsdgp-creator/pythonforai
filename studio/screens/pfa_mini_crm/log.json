@@ -1,0 +1,132 @@
+{
+ "when": "2026-12-29",
+ "shots": [
+  "home",
+  "before_neha",
+  "neha",
+  "neha_form",
+  "neha_s00",
+  "neha_s01",
+  "neha_s02",
+  "neha_s03",
+  "neha_s04",
+  "neha_s05",
+  "neha_s06",
+  "neha_s07",
+  "neha_s08",
+  "neha_s09",
+  "neha_s10",
+  "neha_nostep",
+  "neha_refused",
+  "neha_t00",
+  "neha_t01",
+  "neha_t02",
+  "neha_t03",
+  "neha_t04",
+  "neha_t05",
+  "neha_t06",
+  "neha_ready",
+  "neha_saved",
+  "same",
+  "same_1",
+  "same_2",
+  "family",
+  "family_done",
+  "before_asha",
+  "asha",
+  "asha_story",
+  "ai_reading",
+  "ai_notes",
+  "backup",
+  "coach_a",
+  "coach_n00",
+  "coach_n01",
+  "coach_e00",
+  "coach_e01",
+  "coach_e02",
+  "coach_e03",
+  "coach_w00",
+  "coach_w01",
+  "coach_w02",
+  "coach_w03",
+  "coach_w04",
+  "coach_w05",
+  "coach_w06",
+  "coach_s00",
+  "coach_s01",
+  "coach_s02",
+  "coach_s03",
+  "coach_s04",
+  "coach_s05",
+  "coach_ready",
+  "coach_done"
+ ],
+ "places": {
+  "open Neha Gupta": [
+   392,
+   571.0,
+   59,
+   40
+  ],
+  "said": [
+   576,
+   348.8,
+   91,
+   22.4
+  ],
+  "save": [
+   576,
+   680.0,
+   104,
+   40
+  ],
+  "refused": [
+   576,
+   332.0,
+   608,
+   56
+  ],
+  "save2": [
+   576,
+   276.0,
+   104,
+   40
+  ],
+  "join": [
+   96,
+   561.4,
+   124,
+   40
+  ],
+  "two people": [
+   296,
+   561.4,
+   99,
+   40
+  ],
+  "open Asha Sen": [
+   392,
+   1035.4,
+   59,
+   40
+  ],
+  "story": [
+   560,
+   371.2,
+   190.9,
+   37
+  ],
+  "ai": [
+   560,
+   584.2,
+   203,
+   40
+  ]
+ },
+ "practice": "18 invented enquiries are in shop.db. 7 deals are waiting for you today.\n",
+ "refused": "What is the next step, and on which day?",
+ "pairs": 3,
+ "pairs_1": 2,
+ "pairs_2": 1,
+ "ai_s": 10.6
+}
