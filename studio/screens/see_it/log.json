@@ -14,7 +14,10 @@
   "phone_b6",
   "phone_b7",
   "phone_b8",
-  "phone_c"
+  "phone_c",
+  "rain_a",
+  "rain_b",
+  "rain_c"
  ],
  "phone_seen": "[True, True]",
  "person_line": "29 Dec, 08:42:35 PM — 1 person(s) — alert sent ✅",
@@ -40,5 +43,28 @@
    "licence": "CC0",
    "page": "https://commons.wikimedia.org/wiki/File:Person_looks_down_at_phone_(Unsplash).jpg"
   }
- }
+ },
+ "night_1": [
+  "OK   Python          0.04 s  ",
+  "OK   Python docs     0.01 s  ",
+  "OK   PyPI            0.01 s  ",
+  "OK   GitHub          0.16 s  ",
+  "OK   Practice page   0.05 s  ",
+  "Nothing changed, so no message."
+ ],
+ "night_2": [
+  "OK   Python          0.02 s  ",
+  "OK   Python docs     0.01 s  ",
+  "OK   PyPI            0.01 s  ",
+  "OK   GitHub          0.16 s  ",
+  "OK   Practice page   0.04 s  ",
+  "BAD  Broken page     0.07 s  error 404",
+  "Message: 🔴 Broken page: error 404 (Telegram is not set up)"
+ ],
+ "night_report": "# Morning report\n\n**5 of 6 websites are fine.** Checked on 29 December 2026, 20:55 UTC.\n\n| | Website | Time | Certificate | Note |\n|---|---|---|---|---|\n| ✅ | [Python](https://www.python.org/) | 0.02 s | 46 days |  |\n| ✅ | [Python docs](https://docs.python.org/3/) | 0.01 s | 46 days |  |\n| ✅ | [PyPI](https://pypi.org/) | 0.01 s | 184 days |  |\n| ✅ | [GitHub](https://github.com/) | 0.16 s | 88 days |  |\n| ✅ | [Practice page](https://example.com/) | 0.04 s | 55 days |  |\n| ❌ | [Broken page](https://docs.python.org/3/this-page-is-missing) | 0.07 s | 46 days | error 404 |\n",
+ "city": "Chennai",
+ "rain_run": [
+  ""
+ ],
+ "rain_got": []
 }
