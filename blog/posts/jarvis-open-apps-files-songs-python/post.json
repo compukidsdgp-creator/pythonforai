@@ -1,0 +1,151 @@
+{
+ "video": "pfa_jarvis_control",
+ "name": "Jarvis with hands",
+ "title": "Jarvis opens apps, files and songs by voice",
+ "h1": "Say it, and your laptop opens it",
+ "dek": "We give our Hindi voice assistant three hands: one for apps, one for files, one for songs. And one rule: he can never delete anything.",
+ "description": "Voice control for your laptop in Python: open apps, find files with English names from Hindi words, and play songs. Free and safe.",
+ "card": "Open apps, files and songs with your voice, in Python.",
+ "thumb_alt": "Two string puppets, a file and a radio, hang from a ring of light with the name Jarvis",
+ "category": "Projects",
+ "tech": "AI agents",
+ "stack": [
+  "Python",
+  "Whisper",
+  "pygame-ce"
+ ],
+ "level": "You know functions, lists and dictionaries in Python.",
+ "project": "projects/jarvis-control",
+ "files": [
+  "hands.py",
+  "sounds.py",
+  "jarvis_with_hands.py"
+ ],
+ "steps": [
+  {
+   "file": "hands.py",
+   "lines": [
+    "APPS = {",
+    "LOOK_IN ="
+   ],
+   "title": "The list of apps",
+   "text": "The left side is what you say, the right side is the command for Windows, Mac and Linux. Nothing else can be started."
+  },
+  {
+   "file": "hands.py",
+   "lines": [
+    "NEVER = set",
+    "PAY, COMPUTER"
+   ],
+   "title": "What he never does",
+   "text": "These orders are refused at once. There is also no code in this project that could delete, send or switch off."
+  },
+  {
+   "file": "sounds.py",
+   "lines": [
+    "def skeleton",
+    "return re.sub(r\"([a-z])"
+   ],
+   "title": "The sound of a word",
+   "text": "Take the vowels out and count close sounds as one. रिज़्यूमे and resume both become rsm."
+  },
+  {
+   "file": "sounds.py",
+   "lines": [
+    "def score",
+    "return max(each"
+   ],
+   "title": "How well does a file fit?",
+   "text": "Every spoken word needs a partner in the name of the file, and a year must be exactly right. A wrong file is worse than no file."
+  },
+  {
+   "file": "hands.py",
+   "lines": [
+    "def best(",
+    "return max(good)"
+   ],
+   "title": "The best file",
+   "text": "If two names are equally good, the newest file is opened."
+  },
+  {
+   "file": "hands.py",
+   "lines": [
+    "class Player",
+    "self.on = True"
+   ],
+   "title": "Songs",
+   "text": "pygame plays songs from your own Music folder, quietly."
+  },
+  {
+   "file": "jarvis_with_hands.py",
+   "lines": [
+    "jarvis.answer = lambda",
+    "jarvis.called ="
+   ],
+   "title": "Join the hands to Jarvis",
+   "text": "Every sentence goes to the hands first. If it is not their job, the old Jarvis answers."
+  }
+ ],
+ "chapters": [
+  [
+   0,
+   "Jarvis gets hands"
+  ],
+  [
+   26,
+   "What Jarvis has, what he gets"
+  ],
+  [
+   44,
+   "One rule first"
+  ],
+  [
+   67,
+   "Hand 1: apps"
+  ],
+  [
+   91,
+   "Hand 2: files"
+  ],
+  [
+   116,
+   "Match the sound, not the letters"
+  ],
+  [
+   145,
+   "The funny mistake"
+  ],
+  [
+   170,
+   "Hand 3: songs"
+  ],
+  [
+   196,
+   "Give Jarvis his hands"
+  ],
+  [
+   216,
+   "The real test on Windows"
+  ],
+  [
+   236,
+   "One sentence, three hands"
+  ],
+  [
+   250,
+   "Take the code"
+  ],
+  [
+   265,
+   "Your challenge"
+  ]
+ ],
+ "run_lead": "The sound trick alone: four Hindi words, four English names. Nothing to install.",
+ "setup": "<li><b>Build the first Jarvis</b>The hands need his ears and his voice. Our first Jarvis video and guide show it step by step.</li>\n<li><b>Try the hands alone</b>Download the project and open a terminal in its folder. <code>sample_files.py</code> puts a few practice files and two tunes into your folders, and never replaces a file of yours.<div class=\"cmd\"><span>pip install pygame-ce</span><button>Copy</button></div><div class=\"cmd\"><span>python sample_files.py</span><button>Copy</button></div><div class=\"cmd\"><span>python hands.py</span><button>Copy</button></div></li>\n<li><b>Type a command</b>Write <code>मेरा रिज़्यूमे खोलो</code>. Then try your own files.</li>\n<li><b>Give the hands to Jarvis</b>Copy <code>hands.py</code>, <code>sounds.py</code> and <code>jarvis_with_hands.py</code> into the folder of the first Jarvis.<div class=\"cmd\"><span>python jarvis_with_hands.py</span><button>Copy</button></div></li>\n<li><b>Add an app</b>One new line in <code>APPS</code> in <code>hands.py</code>: your Hindi word, then the command.</li>",
+ "know": "<div><h3>Can he delete or send something by mistake?</h3><p>No. There is no code for it, and such orders are refused. He can open a wrong file or app, and that is the worst that can happen.</p></div><div><h3>Is it free? Does it need the internet?</h3><p>It is free, without a key. The models are downloaded once. After that, opening apps, files and songs works without the internet. The browser needs it, of course.</p></div><div><h3>He opens the wrong file, or none</h3><p>The terminal shows which file he opened. Say more words of the name, or rename the file. For words that sound different in English, add a pair to <code>MEANING</code>, such as रसीद and receipt.</p></div><div><h3>He does not hear me while a song plays</h3><p>Use headphones. Without them the microphone hears the song and not you.</p></div><div><h3>How fast is he?</h3><p>On a computer with 4 processor cores, Whisper needed about 2 to 3 seconds for one spoken order. Finding and opening took well under a second with our few practice files.</p></div><div><h3>Does it work on a Mac or Linux?</h3><p>The tests pass on Windows, Mac and Linux. The real run with open windows was on Windows. On Linux the app names are the ones of the Gnome desktop.</p></div><div><h3>Does it work on a phone?</h3><p>No. It opens programs on a computer.</p></div><div><h3>How was it tested?</h3><p>Two computer voices said 26 orders: 24 were right the first time, and after two repairs all 26. On Windows we typed 12 orders, and all 12 did the right thing. Your voice and your room can give other results.</p></div>",
+ "github": "The hands, 79 tests, the practice files and our real runs, under the MIT licence.",
+ "turn": "Add your favourite app to the list. Which one was it, and did Jarvis hear it right the first time?",
+ "share": "Open apps, files and songs with your voice, in Python: ",
+ "needs": "The first Jarvis project, Python 3.10 to 3.13, a microphone (or type)",
+ "seconds": 296
+}
