@@ -40,6 +40,10 @@ def windows():
 
 
 def shot(name):
+    for h, w in windows().items():                                # a message of this rented computer about its own memory, nothing of ours
+        if w == "System Properties":
+            u.PostMessageW(ctypes.c_void_p(h), 0x10, 0, 0)
+            time.sleep(1)
     im = ImageGrab.grab().convert("RGB")
     im.save(OUT / f"{name}.jpg", quality=88)
     LOG["size"] = im.size
