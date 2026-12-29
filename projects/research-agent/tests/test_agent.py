@@ -36,12 +36,17 @@ def test_a_note_is_a_real_quote():
     assert "not read" in tools.note("Octopus", "3"); tools.read("Octopus", "eyes")
     assert "3 is saved. There is no sentence 99. You have 1 notes" in tools.note("Octopus", "3, 99") and tools.notes == [{"quote": EYE, "page": "Octopus", "line": 3}]
     assert "already" in tools.note("Octopus", [3]) and "Give the numbers" in tools.note("Octopus", "all") and len(tools.notes) == 1
+    assert "Only 4 at a time" in tools.note("Octopus", "1 2 3 4 5") and len(tools.notes) == 4
 
 
 def test_check():
     a, b = tools.cut(SKIN)
-    out = check("Octopuses have one type of light cell [1]. Muscles open the color bags in less than 1 second. [3] They live for 90 years [1]. They hide perfectly even in the dark [2]. Nobody has seen it yet. This is a strange claim [7]. The skin has small bags that muscles pull [2, 3].", [EYE, a, b])
-    assert [o[0] for o in out] == [True, True, False, False, False, False, True] and "number 90" in out[2][2] and out[4][2] == "no source" and "does not exist" in out[5][2]
+    out = check("Octopuses have one type of light cell [1]. Muscles open the color bags in less than 1 second. [3] They live for 90 years [1]. They hide perfectly even in the dark [2]. Nobody has seen it yet. The skin has small bags that muscles pull [2, 3].", [EYE, a, b])
+    assert [o[0] for o in out] == [True, True, False, False, False, True] and out[5][1].endswith("pull [2][3].") and out[4][1] == "Nobody has seen it yet."
+
+
+def test_a_wrong_or_missing_number_is_repaired():
+    a, b = tools.cut(SKIN); assert [o[1] for o in check("Muscles pull the bags open, [1]. Octopuses have one type of light cell. The skin has thousands of small bags [9].", [EYE, a, b])] == ["Muscles pull the bags open [3].", "Octopuses have one type of light cell [1].", "The skin has thousands of small bags [2]."]
 
 
 def test_sentences_keep_their_source(): assert sentences("They see grey light only. [1] The skin has small bags [1][2].") == ["They see grey light only [1].", "The skin has small bags [1][2]."]
@@ -60,7 +65,7 @@ def test_the_whole_way(monkeypatch, tmp_path, capsys):
     assert "did this already" in told[1] and "Not yet. You have 0 notes" in told[3] and "no tool fly" in told[5] and "missing" in told[6]
     assert len(heard[-1]) == 2 and f"[3] {EYE}" in heard[-1][1]["content"] and "They hide in the dark" in heard[-1][1]["content"] and len(r["good"]) == 2 and len(r["out"]) == 1
     f = next((tmp_path / "reports").glob("*.md")).read_text(encoding="utf-8"); shown = capsys.readouterr().out
-    assert "CC BY-SA" in f and "wiki/Octopus" in f and "magic" not in f and "Taken out: It is magic" in shown and "2 sentences, each with its quote. 1 taken out" in shown
+    assert "CC BY-SA" in f and "wiki/Octopus" in f and "magic" not in f and "Taken out: It is magic" in shown and "2 sentence(s), each with its quote. 1 taken out" in shown
 
 
 def test_it_stops(monkeypatch):

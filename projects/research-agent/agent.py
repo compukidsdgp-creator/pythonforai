@@ -20,7 +20,7 @@ RULES = """You are a careful research assistant. You answer one question with th
 Do one thing at a time: search, read, note, then decide again.
 - Search with 2 to 4 simple words, not with the whole question.
 - A page comes back as numbered sentences. Save the numbers of the sentences that help to answer the question.
-- Save only sentences that really help. Also save what scientists do not know yet, or where they disagree.
+- Save only the 1 to 4 best sentences of a page. Also save what scientists do not know yet, or where they disagree.
 - Read at least 2 different pages.
 - Call finish when you have at least 5 good notes."""
 
@@ -36,14 +36,14 @@ def tool(name, text, **need):
 
 TOOLS = [tool("search", "Search Wikipedia. Returns page titles.", query="2 to 4 words"),
          tool("read", "Read one Wikipedia page. Returns numbered sentences.", title="the exact title from a search", look_for="3 to 8 words that you are looking for on the page"),
-         tool("note", "Save sentences from a page that you have read.", page="the title of the page", lines="the numbers of the sentences, like 12, 15"),
+         tool("note", "Save sentences from a page that you have read.", page="the title of the page", lines="the numbers of the 1 to 4 best sentences, like 12, 15"),
          tool("finish", "You know enough. Stop the research.")]
 
 
 def think(messages, with_tools=True):
     """Send everything so far to the AI model and get its next message."""
     r = requests.post(OLLAMA, timeout=900, json={"model": MODEL, "messages": messages, "stream": False, "think": False,
-                                                 "tools": TOOLS if with_tools else [], "options": {"temperature": 0.2, "num_ctx": 16384}})
+                                                 "tools": TOOLS if with_tools else [], "options": {"temperature": 0.2, "num_ctx": 16384, "seed": 7}})
     r.raise_for_status()
     return r.json()["message"]
 
@@ -85,6 +85,11 @@ def write(question, notes, order=""):
     return re.sub(r"\s+", " ", think(talk, False)["content"]).strip()
 
 
+def cited(sentence):
+    """The quote numbers of a sentence, so the report does not say the same thing twice."""
+    return re.findall(r"\[(\d+)\]", sentence)
+
+
 def report(question, notes, show=print):
     """Write, check, repair once. What Python still cannot find in a quote is taken out."""
     quotes = [n["quote"] for n in notes]
@@ -94,7 +99,7 @@ def report(question, notes, show=print):
         show(f"\nPython found a problem, so the AI must repair it:\n{bad}")
         order = f"\n\nPython could not find these sentences in the quotes:\n{bad}\n\nWrite only these sentences again, one for each, closer to the words of a quote. Leave a sentence out if no quote says it."
         for ok, s, why in check(write(question, notes, order), quotes):
-            if ok and s not in good: good.append(s)
+            if ok and cited(s) not in map(cited, good): good.append(s)
             elif not ok: out.append((s, why))
     return good, out, first
 
@@ -104,11 +109,11 @@ def main(question):
     notes = research(question)
     if not notes: return print("\nNo notes, so no report. Try simpler words.")
     good, out, first = report(question, notes)
-    text = " ".join(good); used = sorted({int(n) for n in re.findall(r"\d+", " ".join(re.findall(r"\[[\d, ]+\]", text)))})
+    text = " ".join(good); used = sorted({int(n) for n in cited(text)})
     sources = [f"[{i}] “{notes[i - 1]['quote']}” {notes[i - 1]['page']}, https://en.wikipedia.org/wiki/{notes[i - 1]['page'].replace(' ', '_')}" for i in used]
     print("\nReport\n" + text + "\n\n" + "\n".join(sources))
     for s, why in out: print("Taken out:", s, f"({why})")
-    print(f"\n{len(good)} sentences, each with its quote. {len(out)} taken out. {time.time() - start:.0f} seconds.")
+    print(f"\n{len(good)} sentence(s), each with its quote. {len(out)} taken out. {time.time() - start:.0f} seconds.")
     Path("reports").mkdir(exist_ok=True)
     lines = [f"# {question}", "", text, "", "## Quotes (Wikipedia, CC BY-SA 4.0)", *sources, "", "A small AI model wrote this. Python compared the words, not the meaning. Read the quotes before you use it."]
     (Path("reports") / (re.sub(r"\W+", "-", question.lower()).strip("-")[:50] + ".md")).write_text("\n".join(lines) + "\n", encoding="utf-8")

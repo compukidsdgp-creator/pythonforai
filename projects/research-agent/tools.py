@@ -10,6 +10,7 @@ API = "https://en.wikipedia.org/w/api.php"
 # Wikipedia wants to know who is asking. Put your own project page or e-mail here.
 HEADERS = {"User-Agent": "research-agent/1.0 (https://github.com/compukidsdgp-creator/pythonforai)"}
 
+BEST = 4                                                     # more notes at once make a small AI model careless
 pages = {}                                                   # title -> the sentences of the page
 notes = []                                                   # {"quote": ..., "page": ..., "line": ...}
 
@@ -51,8 +52,9 @@ def read(title, look_for, room=3000):
 def note(page, lines):
     """Keep sentences of a page. The AI gives only their numbers, so a note is always a real quote."""
     if page not in pages: return f"You have not read {page}. Pages you have read: {', '.join(pages) or 'none'}"
-    said = []
-    for n in map(int, re.findall(r"\d+", str(lines))):
+    said, wanted = [], [int(n) for n in re.findall(r"\d+", str(lines))]
+    if len(wanted) > BEST: said.append(f"Only {BEST} at a time, the first ones count.")
+    for n in wanted[:BEST]:
         if not 1 <= n <= len(pages[page]): said.append(f"There is no sentence {n}.")
         elif any(x["page"] == page and x["line"] == n for x in notes): said.append(f"You have sentence {n} already.")
         else: notes.append({"quote": pages[page][n - 1], "page": page, "line": n}); said.append(f"Sentence {n} is saved.")
