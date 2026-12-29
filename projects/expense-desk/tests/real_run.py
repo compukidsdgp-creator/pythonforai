@@ -35,4 +35,5 @@ make_claims.main(R / "claims.xlsx"); t = time.time(); heads = desk.main(R / "cla
 out["heads"] = heads; out["wrong"] = [[i + 2, c[2], c[4], h, c[3]] for i, (c, h) in enumerate(zip(C, heads)) if c[4] != h]
 print("SORT", sum(c[4] == h for c, h in zip(C, heads)), "of", len(C), out["sort_seconds"], "s")
 for w in out["wrong"]: print("WRONG", json.dumps(w, ensure_ascii=False))
-Path(R / "tests/real_run.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+name = "real_run.json" if desk.MODEL == "qwen3.5:4b" else "real_run-" + re.sub(r"\W+", "-", desk.MODEL) + ".json"
+(R / "tests" / name).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8"); (R / "tests/_last.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")

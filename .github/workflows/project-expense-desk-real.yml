@@ -22,4 +22,4 @@ jobs:
       - run: '[[ "$MODEL" =~ ^[a-z0-9.:/_-]+$ ]] && ollama pull "$MODEL" >/dev/null 2>&1; ollama list; nproc; free -h | head -2'
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq libreoffice-calc >/dev/null; soffice --version
       - run: python tests/real_run.py "$MODEL"
-      - run: python -c "import base64,gzip;s=base64.b64encode(gzip.compress(open('tests/real_run.json','rb').read())).decode();[print('B64',s[i:i+3000]) for i in range(0,len(s),3000)]"
+      - run: python -c "import base64,gzip;s=base64.b64encode(gzip.compress(open('tests/_last.json','rb').read())).decode();[print('B64',s[i:i+3000]) for i in range(0,len(s),3000)]"

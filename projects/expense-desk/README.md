@@ -7,13 +7,14 @@
 | Test | Result |
 |---|---|
 | AI adds 5 numbers | right |
-| AI adds 10, 20, 40 or 80 numbers | wrong. For 80 it said 26,484, the total is 63,914. Three times the same |
+| AI adds 10, 20, 40 or 80 numbers, answer only | wrong each time. For 40 it was close (40,080 instead of 40,160). For 80 it said 26,484, the total is 63,914 |
 | AI sorts 80 notes into 6 heads | 77 right, 2 marked "Check" by the AI itself, 1 wrong |
 | AI writes 10 formulas from plain questions | 5 right. 3 show an error, 2 are wrong without an error |
 | The same 10 on a tiny sheet of 6 rows | all 5 wrong formulas were caught |
 | After telling the AI twice what was wrong | 7 right |
+| A longer prompt with the column list and two sample rows | 6 right, and still 6 after two corrections |
 
-This is one small model on one day. Big chat apps can run Python for sums and may do better. Other models give other numbers: `qwen3.5:9b` also failed at adding, even with 5 numbers, and also sorted 77 of 80. The full record is in `tests/real_run.json`. The formulas were calculated in LibreOffice, not in Microsoft Excel.
+This is one small model on one day. Big chat apps can run Python for sums and may do better. Other models give other numbers: `qwen3.5:9b` also failed at adding, even with 5 numbers, and also sorted 77 of 80. The full records are in `tests/real_run.json` and `tests/real_run-qwen3-5-9b.json`. The formulas were calculated in LibreOffice, not in Microsoft Excel.
 
 ## Use it
 
@@ -26,12 +27,12 @@ python make_claims.py
 python desk.py claims.xlsx
 ```
 
-`make_claims.py` writes the practice sheet. For your own sheet, the first row needs the headings Date, Name, Note and Amount. `desk.py` writes a new file, `claims-sorted.xlsx`. It never changes yours. It reads values, so a sheet with formulas must have been saved in Excel once.
+`make_claims.py` writes the practice sheet. For your own sheet, the first row needs the headings Date, Name, Note and Amount. `desk.py` writes a new file, `claims-sorted.xlsx`. It never changes yours, and a second run writes `claims-sorted-2.xlsx`, so your corrections stay. It reads values, so a sheet with formulas must have been saved in Excel once.
 
 - **Clean:** dates (day first) and amounts as real values, and a head for each note. Yellow rows need your eyes. Change a head with the list in column E.
-- **Summary:** live SUMIFS formulas and a check that no rupee is missing.
+- **Summary:** live SUMIFS formulas and a check. It says OK only when all heads add up to all rows and every amount is a number.
 
-The AI gets only the notes. Names and amounts are not sent to it, and everything stays on your computer.
+The AI gets only the Note column, not the columns with names and amounts. A name inside a note is still there. Everything stays on your computer.
 
 Your own heads: change `HEADS` in `desk.py`.
 
@@ -45,7 +46,14 @@ Two conditions need SUMIFS, with an S, and the range to add comes first: `=SUMIF
 
 ## What is free
 
-Checked on 29 December 2026: Copilot inside Excel, Gemini inside Google Sheets and Claude for Excel need a plan. Some office plans of Microsoft 365 include Copilot in Excel. The free plans of ChatGPT and Claude accept Excel files in the chat, with limits. Do not upload other people's data to a chat app without permission.
+Checked on 29 December 2026:
+
+- **ChatGPT for Excel and Google Sheets**, an add-in, also works on the Free plan of ChatGPT, with limits ([OpenAI](https://help.openai.com/en/articles/20001063-chatgpt-for-excel-and-google-sheets)).
+- **Chat apps:** the free plans of ChatGPT and Claude accept Excel files in the chat, with limits.
+- **A model on your own computer**, as here.
+- **Need a plan:** Copilot in Excel (Microsoft 365, some office plans include it), Gemini in Google Sheets, Claude for Excel.
+
+We tested only the third way. Do not send other people's data to a chat app without permission.
 
 ## Tests
 

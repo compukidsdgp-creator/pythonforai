@@ -2,3 +2,4 @@ _calc.xlsx
 _out/
 __pycache__/
 *-sorted.xlsx
+tests/_last.json
