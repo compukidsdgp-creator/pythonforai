@@ -1,4 +1,12 @@
 {
+ "arithmetic-operators": {
+  "day": "2026-12-29",
+  "mark": "360f234cbb86c333"
+ },
+ "assignment-operators": {
+  "day": "2026-12-29",
+  "mark": "1aa563c9caa22262"
+ },
  "booleans": {
   "day": "2026-12-28",
   "mark": "d9a81975ccfb1ab2"
@@ -15,6 +23,10 @@
   "day": "2026-12-28",
   "mark": "5c7e3e7f0bc1acf6"
  },
+ "floor-division-remainder-and-power": {
+  "day": "2026-12-29",
+  "mark": "cb3cc695317abe2a"
+ },
  "for-loops": {
   "day": "2026-12-27",
   "mark": "72967bf5f42c2a5f"
@@ -22,6 +34,10 @@
  "indentation": {
   "day": "2026-12-28",
   "mark": "1e2cd6343ee97656"
+ },
+ "input": {
+  "day": "2026-12-29",
+  "mark": "e8afb2183f7557ee"
  },
  "install-python-and-vs-code": {
   "day": "2026-12-28",
@@ -42,6 +58,10 @@
  "none": {
   "day": "2026-12-28",
   "mark": "7a5fa0529ea1375d"
+ },
+ "numbers-from-input": {
+  "day": "2026-12-29",
+  "mark": "9e5203c87fa3ba7d"
  },
  "print-with-sep-and-end": {
   "day": "2026-12-28",
