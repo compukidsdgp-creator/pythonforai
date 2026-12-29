@@ -10,12 +10,81 @@
   "board_6",
   "board_7",
   "board_8",
-  "board_done"
+  "board_done",
+  "f_a",
+  "f_n00",
+  "f_n01",
+  "f_n02",
+  "f_m00",
+  "f_m01",
+  "f_m02",
+  "f_m03",
+  "f_m04",
+  "f_m05",
+  "f_w00",
+  "f_w01",
+  "f_w02",
+  "f_w03",
+  "f_w04",
+  "f_w05",
+  "f_w06",
+  "f_w07",
+  "f_w08",
+  "f_w09",
+  "f_w10",
+  "f_w11",
+  "f_w12",
+  "f_w13",
+  "f_w14",
+  "f_w15",
+  "f_w16",
+  "f_w17",
+  "f_w18",
+  "f_x",
+  "f_y",
+  "f_z",
+  "board_pooja_new",
+  "board_pooja_hot",
+  "change_a",
+  "change_b",
+  "chart",
+  "g_a",
+  "g_n00",
+  "g_n01",
+  "g_n02",
+  "g_m00",
+  "g_m01",
+  "g_m02",
+  "g_m03",
+  "g_m04",
+  "g_m05",
+  "g_w00",
+  "g_w01",
+  "g_w02",
+  "g_w03",
+  "g_w04",
+  "g_w05",
+  "g_w06",
+  "g_w07",
+  "g_w08",
+  "g_w09",
+  "g_w10",
+  "g_w11",
+  "g_w12",
+  "g_w13",
+  "g_w14",
+  "g_w15",
+  "g_w16",
+  "g_w17",
+  "g_w18",
+  "g_y",
+  "g_z",
+  "board_b"
  ],
  "practice": "30 practice enquiries are in shop.db. Now: streamlit run board.py --server.port 8502 --server.address localhost\n",
  "board_new": [
   [
-   14,
+   15,
    29
   ],
   [
@@ -23,7 +92,7 @@
    28
   ],
   [
-   43,
+   44,
    26
   ],
   [
@@ -31,7 +100,7 @@
    25
   ],
   [
-   72,
+   73,
    23
   ],
   [
@@ -39,12 +108,12 @@
    22
   ],
   [
-   101,
+   102,
    20
   ],
   [
-   115,
-   19
+   116,
+   18
   ]
  ],
  "a_sorted": [
@@ -287,6 +356,14 @@
    "Asking hello without specific order.",
    "ai",
    "whatsapp"
+  ],
+  [
+   31,
+   "Behen ki shaadi hai, 10 March se pehle 8 lehenga chahiye",
+   "hot",
+   "Specific date and quantity requested.",
+   "ai",
+   "instagram"
   ]
  ],
  "a_30": [
@@ -531,5 +608,34 @@
    "whatsapp"
   ]
  ],
- "link": "https://relying-gmt-require-detroit.trycloudflare.com"
+ "link": "https://royal-november-johnston-prizes.trycloudflare.com",
+ "f_answer_s": 0.21,
+ "pooja_first": [
+  31,
+  "Behen ki shaadi hai, 10 March se pehle 8 lehenga chahiye",
+  "new",
+  null,
+  null,
+  "instagram"
+ ],
+ "mail": "From: shop@example.com\nTo: pooja@example.com\nSubject: We have your enquiry - Demo Kapda Ghar\nMessage-ID: <179857204585.4412.7485402914713385814@shop.local>\nAuto-Submitted: auto-replied\nContent-Type: text/plain; charset=\"utf-8\"\nContent-Transfer-Encoding: quoted-printable\nMIME-Version: 1.0\n\nNamaste Pooja,\n\nthank you for writing to Demo Kapda Ghar. We have your enquiry.\nA person from the shop will contact you by the next working day.\n\nThis is an automatic reply. You did not write to us? Then please ignore this =\nmail.\n\nDemo Kapda Ghar\n",
+ "warm_button": {
+  "x": 539.796875,
+  "y": 337.984375,
+  "width": 34,
+  "height": 22.390625
+ },
+ "remind": "11 to contact today\n\n[HOT ] Asha, asha0@example.com: 5 cotton kurta chahiye, 20 February ko shaadi hai\n[HOT ] Ravi, ravi1@example.com: Need 40 T-shirts with print for college fest next Friday\n[HOT ] Meera, meera2@example.com: red silk saree ka order dena hai, aaj delivery ho sakti hai?\n[HOT ] Kabir, kabir3@example.com: I want to buy 3 school uniforms, size 30, before Monday\n[HOT ] Nisha, nisha4@example.com: Papa ke liye 2 formal shirt size 42, kal shop aa raha hoon lene\n[HOT ] Farhan, farhan5@example.com: 20 aprons for our cafe, please send the bill, we need them this week\n[HOT ] Tara, tara6@example.com: Wedding on 2 March, need sherwani and 6 matching pagdi\n[HOT ] Imran, imran7@example.com: Yeh blue lehenga book kar dijiye, advance kaise bhejun?\n[HOT ] Leela, leela8@example.com: 100 pcs plain dupatta chahiye wholesale, 10 din mein\n[HOT ] Joseph, joseph9@example.com: Please keep the black jacket in size L for me, I will pay today\n[HOT ] Pooja, pooja@example.com: Behen ki shaadi hai, 10 March se pehle 8 lehenga chahiye\n",
+ "g_answer_s": 0.12,
+ "b_sorted": [
+  [
+   1,
+   "50 box kaju katli chahiye, 10 March ko office party hai",
+   "hot",
+   "Order for specific date",
+   "ai",
+   "whatsapp"
+  ]
+ ],
+ "mail_b": "From: shop@example.com\nTo: kabir@example.com\nSubject: We have your enquiry - Demo Mithai Ghar\nMessage-ID: <179857208538.7397.7055515410409124936@shop.local>\nAuto-Submitted: auto-replied\nContent-Type: text/plain; charset=\"utf-8\"\nContent-Transfer-Encoding: quoted-printable\nMIME-Version: 1.0\n\nNamaste Kabir,\n\nthank you for writing to Demo Mithai Ghar. We have your enquiry.\nA person from the shop will contact you by the next working day.\n\nThis is an automatic reply. You did not write to us? Then please ignore this =\nmail.\n\nDemo Mithai Ghar\n"
 }
