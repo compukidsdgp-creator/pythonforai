@@ -15,6 +15,10 @@
   "day": "2026-12-28",
   "mark": "5d2066c00b26c533"
  },
+ "comparison-operators": {
+  "day": "2026-12-30",
+  "mark": "d3a44303de656964"
+ },
  "data-types-and-type": {
   "day": "2026-12-28",
   "mark": "0956f48d9570985f"
@@ -47,6 +51,10 @@
   "day": "2026-12-28",
   "mark": "46938714c6b69975"
  },
+ "logical-operators": {
+  "day": "2026-12-30",
+  "mark": "53021e10d1995528"
+ },
  "many-variables-in-one-line-and-swapping": {
   "day": "2026-12-28",
   "mark": "ea825c0336c3775e"
@@ -70,6 +78,10 @@
  "reading-error-messages": {
   "day": "2026-12-28",
   "mark": "b64ab6d1c3caa90c"
+ },
+ "truthy-and-falsy-values": {
+  "day": "2026-12-30",
+  "mark": "fd3710440eba1005"
  },
  "type-conversion": {
   "day": "2026-12-28",
