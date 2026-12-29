@@ -93,55 +93,55 @@
    "The question"
   ],
   [
-   28,
+   29,
    "Chatbot or agent?"
   ],
   [
-   55,
+   58,
    "Get ready"
   ],
   [
-   73,
+   77,
    "Three tools"
   ],
   [
-   99,
+   105,
    "The loop"
   ],
   [
-   123,
+   131,
    "The real run"
   ],
   [
-   146,
+   156,
    "The answer"
   ],
   [
-   164,
+   175,
    "The sentence that nobody said"
   ],
   [
-   182,
+   192,
    "Python takes the red pen"
   ],
   [
-   208,
+   220,
    "More questions"
   ],
   [
-   227,
+   239,
    "Give it a new tool"
   ],
   [
-   244,
+   257,
    "The whole journey"
   ],
   [
-   258,
+   271,
    "Take the code"
   ],
   [
-   272,
+   285,
    "Your challenge"
   ]
  ],
@@ -152,5 +152,5 @@
  "turn": "Ask your agent something strange. Then read one quote yourself and tell us: did it pass or fail?",
  "share": "A free AI research agent in Python that proves every sentence: ",
  "needs": "Python 3.10+, Ollama, 8 GB RAM, about 4 GB of free space",
- "seconds": 300
+ "seconds": 315
 }
