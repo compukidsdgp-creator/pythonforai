@@ -35,6 +35,11 @@ def test_the_same_person_is_one_customer(con):
     assert shop.customer(con, "Ravi", mail="ravi@example.com") != a
 
 
+def test_one_phone_two_people(con):
+    wife = shop.customer(con, "Sunita Devi", tel="9000000005")
+    assert shop.customer(con, "Rakesh Devi", tel="9000000005") != wife == shop.customer(con, "sunita", tel="9000000005")
+
+
 def test_a_stranger_with_her_number_does_not_become_her(con):
     a = shop.customer(con, "Asha", tel="9876543210")
     m = shop.customer(con, "Mallory", "9876543210", "mallory@example.com")

@@ -42,7 +42,7 @@ The computer must be on at that time.
 
 - The instant reply is a fixed text that the owner has read once. No AI writes to a customer.
 - It never repeats the message from the form, only a first name of letters. One address gets at most 3 instant replies a day, all together 200 (`PER_PERSON` and `PER_DAY` in `leads.py`). This makes your form a poor tool for spam. It is not a full protection: a public form also needs a CAPTCHA.
-- The reply goes only to the address typed in this enquiry. Who types a known phone number with another email gets a card of his own.
+- The reply goes only to the address typed in this enquiry. Who types a known phone number with another email or another first name gets a card of his own.
 - The customer gives permission, and the words are saved with the date.
 - A person's choice always wins over the AI. If the AI is off, new enquiries simply stay on top.
 - The same person with the same words on the same day is one enquiry, also after a double click.

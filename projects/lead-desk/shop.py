@@ -47,10 +47,13 @@ def email(x):
 
 
 def customer(con, name, tel=None, mail=None):
-    """The known customer, or a new one. Everything that was typed must fit: a stranger who types Asha's phone number
-    with his own email gets his own card. Two cards of one person are joined later, by a person."""
-    row = con.execute("SELECT id FROM customers WHERE (? IS NULL OR phone = ?) AND (? IS NULL OR email = ?) AND (phone = ? OR email = ?) ORDER BY id", (tel, tel, mail, mail, tel, mail)).fetchone()
-    return row["id"] if row else con.execute("INSERT INTO customers (name, phone, email, created) VALUES (?, ?, ?, ?)", (name, tel, mail, now())).lastrowid
+    """The known customer, or a new one. Everything that was typed must fit, also the first name: a stranger who types Asha's
+    phone number with his own email gets his own card, and so does her husband. Two cards of one person are joined later, by a person."""
+    first = lambda x: (x.casefold().split() or [""])[0]
+    for r in con.execute("SELECT id, name FROM customers WHERE (? IS NULL OR phone = ?) AND (? IS NULL OR email = ?) AND (phone = ? OR email = ?) ORDER BY id", (tel, tel, mail, mail, tel, mail)):
+        if first(r["name"]) == first(name):
+            return r["id"]
+    return con.execute("INSERT INTO customers (name, phone, email, created) VALUES (?, ?, ?, ?)", (name, tel, mail, now())).lastrowid
 
 
 def note(con, customer_id, kind, text):
