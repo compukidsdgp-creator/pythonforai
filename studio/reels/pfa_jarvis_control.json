@@ -1,0 +1,105 @@
+{
+ "id": "pfa_jarvis_control",
+ "views": {},
+ "reels": [
+  {
+   "n": 1,
+   "kind": "hook",
+   "title": "My laptop listens to my voice now 🎙️ #shorts",
+   "text": "Say it in Hindi, and the laptop opens the app, the file or the song. Built in Python, free, and it can never delete anything.",
+   "tags": [
+    "jarvis",
+    "python",
+    "voiceassistant",
+    "pythonproject",
+    "coding"
+   ],
+   "say": [
+    "बस बोला, और लैपटॉप ने फ़ाइल खोल दी!",
+    "न माउस छुआ, न कीबोर्ड।",
+    "मैंने कहा — मेरा रिज़्यूमे खोलो।",
+    "जार्विस ने फ़ाइल ख़ुद खोजी, और खोल दी।",
+    "कैलकुलेटर भी खुलता है, और गाना भी चलता है।",
+    "और यह सब आपके अपने लैपटॉप पर, फ़्री।",
+    "पर एक काम वो कभी नहीं करता। कौन-सा?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "I said it. It opened!",
+    "No mouse. No keyboard",
+    "“Open my resume”",
+    "It found the file by itself",
+    "Calculator? Song? Yes",
+    "Free, on your own laptop",
+    "One thing it never does",
+    "Full video + free code"
+   ]
+  },
+  {
+   "n": 2,
+   "kind": "value",
+   "title": "How to match Hindi with English names 🧠 #shorts",
+   "text": "Do not compare letters, compare sounds: take the vowels out, and both words become the same.",
+   "tags": [
+    "python",
+    "pythontips",
+    "hindi",
+    "coding",
+    "programming"
+   ],
+   "say": [
+    "हिंदी का रिज़्यूमे, अंग्रेज़ी की फ़ाइल!",
+    "पाइथन के लिए ये दो अलग शब्द हैं।",
+    "एक भी अक्षर एक जैसा नहीं।",
+    "तरकीब — अक्षर नहीं, आवाज़ मिलाइए।",
+    "स्वर हटा दीजिए। हिंदी से बचा — आर, एस, एम।",
+    "अंग्रेज़ी से भी बचा — आर, एस, एम। मिल गया!",
+    "पर इसी तरकीब से एक मज़ेदार गड़बड़ भी हुई।",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "रिज़्यूमे = resume ?",
+    "For Python: two different words",
+    "Not one letter is the same",
+    "Match the sound, not the letters",
+    "No vowels: R S M",
+    "English too: R S M ✓",
+    "But then it went wrong …",
+    "Full video + free code"
+   ]
+  },
+  {
+   "n": 3,
+   "kind": "teaser",
+   "title": "Jarvis refused to open my admit card 😂 #shorts",
+   "text": "Two Hindi words sound almost the same without their vowels. So the voice assistant thought that we wanted to buy something.",
+   "tags": [
+    "jarvis",
+    "python",
+    "codingfunny",
+    "voiceassistant",
+    "debugging"
+   ],
+   "say": [
+    "जार्विस ने एडमिट कार्ड नहीं खोला!",
+    "कमांड बिल्कुल सही था।",
+    "फिर भी उसने साफ़ मना कर दिया।",
+    "वजह — कार्ड और ख़रीदो।",
+    "स्वर हटाओ, तो दोनों बन जाते हैं — के, आर, डी।",
+    "जार्विस समझा, हम कुछ ख़रीदना चाहते हैं!",
+    "एक छोटे-से नियम ने इसे ठीक किया। वो नियम क्या है?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "Jarvis said NO to my admit card",
+    "The command was right",
+    "But it refused",
+    "कार्ड … ख़रीदो",
+    "Without vowels: K R D",
+    "It thought: we want to buy!",
+    "One small rule fixed it",
+    "Full video + free code"
+   ]
+  }
+ ]
+}
