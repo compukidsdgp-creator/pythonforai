@@ -25,7 +25,7 @@
  "code": [
   "Back came a hundred and thirty lines of code. You don't need to understand it all, but look at three places.",
   "First, local storage. That's what keeps your entries on your phone.",
-  "Second, the app counts in paise, India's cents. Forty-five fifty is stored as four thousand five hundred fifty. Whole numbers add up without decimal mistakes.",
+  "Second, the app counts in paise, India's cents. Forty-five and a half rupees become four thousand five hundred fifty paise. Whole numbers add up without decimal mistakes.",
   "Third, if you type zero or a negative number, it won't save the entry. We checked, and that really works."
  ],
  "publish": [
