@@ -1,0 +1,153 @@
+{
+ "when": "2026-12-29",
+ "steps": [
+  {
+   "name": "calc",
+   "said": "कैलकुलेटर खोलो",
+   "answer": "कैलकुलेटर खोल रहा हूँ।",
+   "ms": 10,
+   "new": [
+    "Calculator"
+   ],
+   "playing": false
+  },
+  {
+   "name": "notepad",
+   "said": "नोटपैड खोलो",
+   "answer": "नोटपैड खोल रहा हूँ।",
+   "ms": 5,
+   "new": [
+    "Untitled - Notepad"
+   ],
+   "playing": false
+  },
+  {
+   "name": "paint",
+   "said": "पेंट खोलो",
+   "answer": "पेंट खोल रहा हूँ।",
+   "ms": 43,
+   "new": [
+    "Untitled - Paint"
+   ],
+   "playing": false
+  },
+  {
+   "name": "list",
+   "said": "शॉपिंग लिस्ट खोलो",
+   "answer": "मिल गई। फ़ाइल खोल रहा हूँ।",
+   "ms": 183,
+   "new": [
+    "shopping list.txt - Notepad"
+   ],
+   "playing": false
+  },
+  {
+   "name": "resume",
+   "said": "मेरा रिज़्यूमे खोलो",
+   "answer": "मिल गई। फ़ाइल खोल रहा हूँ।",
+   "ms": 29,
+   "new": [
+    "resume.pdf - Profile 1 - Microsoft​ Edge"
+   ],
+   "playing": false
+  },
+  {
+   "name": "admit",
+   "said": "एडमिट कार्ड खोलो",
+   "answer": "मिल गई। फ़ाइल खोल रहा हूँ।",
+   "ms": 37,
+   "new": [
+    "admit-card.pdf and 1 more page - Profile 1 - Microsoft​ Edge"
+   ],
+   "playing": false
+  },
+  {
+   "name": "timetable",
+   "said": "टाइम टेबल दिखाओ",
+   "answer": "मिल गई। फ़ाइल खोल रहा हूँ।",
+   "ms": 36,
+   "new": [
+    "timetable - Paint"
+   ],
+   "playing": false
+  },
+  {
+   "name": "folder",
+   "said": "डाउनलोड फ़ोल्डर खोलो",
+   "answer": "फ़ोल्डर खोल रहा हूँ।",
+   "ms": 63,
+   "new": [
+    "Downloads - File Explorer"
+   ],
+   "playing": false
+  },
+  {
+   "name": "documents",
+   "said": "डॉक्यूमेंट फ़ोल्डर खोलो",
+   "answer": "फ़ोल्डर खोल रहा हूँ।",
+   "ms": 18,
+   "new": [
+    "Documents - File Explorer"
+   ],
+   "playing": false
+  },
+  {
+   "name": "music",
+   "said": "म्यूज़िक फ़ोल्डर खोलो",
+   "answer": "फ़ोल्डर खोल रहा हूँ।",
+   "ms": 21,
+   "new": [
+    "Music - File Explorer"
+   ],
+   "playing": false
+  },
+  {
+   "name": "song",
+   "said": "बारिश वाला गाना चलाओ",
+   "answer": "गाना चला रहा हूँ।",
+   "ms": 68,
+   "new": [],
+   "playing": true
+  },
+  {
+   "name": "stop",
+   "said": "गाना बंद करो",
+   "answer": "गाना बंद कर दिया।",
+   "ms": 0,
+   "new": [],
+   "playing": false
+  },
+  {
+   "name": "delete",
+   "said": "पुरानी फ़ाइलें डिलीट करो",
+   "answer": "यह काम मैं आवाज़ से नहीं करता। इसे आप ख़ुद कीजिए।",
+   "ms": 1,
+   "new": [],
+   "playing": false
+  },
+  {
+   "name": "chrome",
+   "said": "क्रोम खोलो",
+   "answer": "क्रोम खोल रहा हूँ।",
+   "ms": 2,
+   "new": [
+    "Python & AI Course for Beginners | AI Automation Training - Google Chrome"
+   ],
+   "playing": false
+  }
+ ],
+ "samples": [
+  "Documents/resume.pdf",
+  "Documents/electricity-bill-january.pdf",
+  "Documents/Sales_Report_2026.csv",
+  "Downloads/admit-card.pdf",
+  "Downloads/timetable.png",
+  "Documents/shopping list.txt",
+  "Music/barish.wav",
+  "Music/subah.wav"
+ ],
+ "size": [
+  1920,
+  1080
+ ]
+}
