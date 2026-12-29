@@ -1,0 +1,1034 @@
+{
+ "updated": "2026-12-29",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "16-minute lesson, then 6 challenges",
+  "16 minute का lesson, फिर 6 challenges"
+ ],
+ "play_input": "",
+ "slug": "comparison-operators",
+ "title": "Python comparison operators: == != < > <= >= explained",
+ "name": "Comparison operators",
+ "description": "Compare numbers and texts in Python with ==, !=, <, >, <= and >=, and check a range with 13 <= age <= 19. Animation, 6 programs, 6 challenges. Free, in English and Hindi.",
+ "h1": [
+  "Ask Python: which one is bigger?",
+  "Python से पूछिए: बड़ा कौन?"
+ ],
+ "dek": [
+  "Six small signs, and each one is a question. The answer is always True or False.",
+  "छह छोटे निशान, और हर निशान एक सवाल है। जवाब हमेशा True या False।"
+ ],
+ "need": [
+  "You should know variables, True and False, and a simple if block.",
+  "आपको variables, True और False, और एक आसान if block आना चाहिए।"
+ ],
+ "explain": [
+  "Two values, one question",
+  "दो values, एक सवाल"
+ ],
+ "intro": [
+  [
+   "A comparison puts a sign between two values: 48 < 50. Python reads it as a question. Is 48 less than 50? The answer here is True.",
+   "comparison में दो values के बीच एक निशान होता है: 48 < 50। Python इसे सवाल की तरह पढ़ता है। क्या 48, 50 से कम है? यहाँ जवाब True है।"
+  ],
+  [
+   "There are six signs. == asks if both are equal, != asks if they are different. < and > do not count the edge itself. <= and >= do count it. Many mistakes in programs happen exactly at the edge.",
+   "निशान छह हैं। == पूछता है कि दोनों बराबर हैं या नहीं, != पूछता है कि अलग हैं या नहीं। < और > में ठीक सीमा वाली value नहीं गिनी जाती। <= और >= में गिनी जाती है। programs की बहुत-सी ग़लतियाँ ठीक इसी सीमा पर होती हैं।"
+  ],
+  [
+   "Python can also check a range in one go, as in mathematics: 13 <= age <= 19. And it can compare texts. Then it goes letter by letter, like a dictionary, and all capital letters come before the small ones.",
+   "Python एक ही बार में पूरी range भी जाँच सकता है, जैसे maths में लिखते हैं: 13 <= age <= 19। texts भी compare होते हैं। तब Python dictionary की तरह एक-एक अक्षर देखता है, और सारे बड़े अक्षर छोटे अक्षरों से पहले आते हैं।"
+  ]
+ ],
+ "anatomy": {
+  "code": "13 <= age <= 19",
+  "parts": [
+   [
+    "13 <=",
+    [
+     "The lower edge. 13 itself is still inside.",
+     "नीचे की सीमा। 13 ख़ुद भी अंदर है।"
+    ]
+   ],
+   [
+    "age",
+    [
+     "The value that we ask about.",
+     "जिस value के बारे में पूछ रहे हैं।"
+    ]
+   ],
+   [
+    "<= 19",
+    [
+     "The upper edge. Both parts must be True.",
+     "ऊपर की सीमा। दोनों हिस्से True होने चाहिए।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "All six signs",
+   "छहों निशान"
+  ],
+  "text": [
+   "a is 5 and b is 8. Say the answer before you look.",
+   "a में 5 है और b में 8। देखने से पहले जवाब बोलिए।"
+  ],
+  "rows": [
+   [
+    "a == b",
+    [
+     "False"
+    ]
+   ],
+   [
+    "a != b",
+    [
+     "True"
+    ]
+   ],
+   [
+    "a < b",
+    [
+     "True"
+    ]
+   ],
+   [
+    "a > b",
+    [
+     "False"
+    ]
+   ],
+   [
+    "a <= 5",
+    [
+     "True"
+    ]
+   ],
+   [
+    "b >= 9",
+    [
+     "False"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "marks = 90\nif marks = 90:\n    print(\"Great\")",
+   "good": "marks = 90\nif marks == 90:\n    print(\"Great\")",
+   "text": [
+    "One = puts a value into a box, it does not ask. Python stops with a SyntaxError and even suggests ==.",
+    "एक = box में value रखता है, पूछता नहीं। Python SyntaxError देकर रुकता है, और == लिखने की सलाह भी देता है।"
+   ]
+  },
+  {
+   "bad": "age = 20\nprint(age => 18)",
+   "good": "age = 20\nprint(age >= 18)",
+   "text": [
+    "The = always comes second: >= and <=. The sign => is a SyntaxError.",
+    "= हमेशा बाद में आता है: >= और <=। => लिखने पर SyntaxError आता है।"
+   ]
+  },
+  {
+   "bad": "typed = \"9\"\nprint(typed > 5)",
+   "good": "typed = \"9\"\nprint(int(typed) > 5)",
+   "text": [
+    "Bigger or smaller works only between values of a similar kind. A text and a number: TypeError. Use int() first.",
+    "बड़ा या छोटा सिर्फ़ एक तरह की values में पूछ सकते हैं। text और number साथ हों, तो TypeError। पहले int() लगाइए।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "road",
+  "title": [
+   "Watch the road split",
+   "सड़क को बँटते देखिए"
+  ],
+  "lead": [
+   "The car stops at each question. The answer decides which road it takes. Change the values, and try the edges.",
+   "गाड़ी हर सवाल पर रुकती है। जवाब तय करता है कि वह किस सड़क पर जाएगी। values बदलिए, और ठीक सीमा वाली values भी डालिए।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "One question",
+     "एक सवाल"
+    ],
+    "code": "a = {a}\nb = {b}\nif a {o} b:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "a",
+       "a"
+      ],
+      "value": 7,
+      "num": 1
+     },
+     {
+      "id": "o",
+      "label": [
+       "Sign",
+       "निशान"
+      ],
+      "value": "<=",
+      "pick": [
+       [
+        "==",
+        "=="
+       ],
+       [
+        "!=",
+        "!="
+       ],
+       [
+        "<",
+        "<"
+       ],
+       [
+        ">",
+        ">"
+       ],
+       [
+        "<=",
+        "<="
+       ],
+       [
+        ">=",
+        ">="
+       ]
+      ]
+     },
+     {
+      "id": "b",
+      "label": [
+       "b",
+       "b"
+      ],
+      "value": 7,
+      "num": 1
+     }
+    ],
+    "road": {
+     "forks": [
+      {
+       "q": "a {o} b",
+       "v": "{a} {o} {b}",
+       "leave": "False"
+      }
+     ],
+     "main": [
+      "Yes",
+      "Yes"
+     ],
+     "exit": [
+      "No",
+      "No"
+     ]
+    },
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "The first value goes into the box *a*.",
+       "पहली value *a* नाम के box में गई।"
+      ],
+      "set": {
+       "a": "{a}"
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "The second value goes into the box *b*.",
+       "दूसरी value *b* नाम के box में गई।"
+      ],
+      "set": {
+       "b": "{b}"
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "Is {a} {=({'==':['equal to','के बराबर'],'!=':['not equal to','के बराबर नहीं'],'<':['less than','से कम'],'>':['more than','से ज़्यादा'],'<=':['at most','से ज़्यादा नहीं'],'>=':['at least','या उससे ज़्यादा']})[o][0]} {b}? *True*. The car goes straight on.",
+       "{a} {o} {b}, यानी क्या यह सही है? *True*। गाड़ी सीधी जाएगी।"
+      ],
+      "fork": 0,
+      "ans": "True",
+      "when": "({'==':a===b,'!=':a!==b,'<':a<b,'>':a>b,'<=':a<=b,'>=':a>=b})[o]"
+     },
+     {
+      "l": 3,
+      "say": [
+       "Is {a} {=({'==':['equal to','के बराबर'],'!=':['not equal to','के बराबर नहीं'],'<':['less than','से कम'],'>':['more than','से ज़्यादा'],'<=':['at most','से ज़्यादा नहीं'],'>=':['at least','या उससे ज़्यादा']})[o][0]} {b}? *False*. The car has to turn.",
+       "{a} {o} {b}, यानी क्या यह सही है? *False*। गाड़ी को मुड़ना होगा।"
+      ],
+      "fork": 0,
+      "ans": "False",
+      "when": "!({'==':a===b,'!=':a!==b,'<':a<b,'>':a>b,'<=':a<=b,'>=':a>=b})[o]"
+     },
+     {
+      "l": 4,
+      "say": [
+       "Only the block under *if* runs. Now try another sign with the same numbers.",
+       "सिर्फ़ *if* के नीचे वाला block चला। अब इन्हीं numbers के साथ दूसरा निशान चुनिए।"
+      ],
+      "end": 1,
+      "when": "({'==':a===b,'!=':a!==b,'<':a<b,'>':a>b,'<=':a<=b,'>=':a>=b})[o]",
+      "out": "Yes\n"
+     },
+     {
+      "l": 6,
+      "say": [
+       "Only the block under *else* runs. Now try another sign with the same numbers.",
+       "सिर्फ़ *else* के नीचे वाला block चला। अब इन्हीं numbers के साथ दूसरा निशान चुनिए।"
+      ],
+      "end": 1,
+      "when": "!({'==':a===b,'!=':a!==b,'<':a<b,'>':a>b,'<=':a<=b,'>=':a>=b})[o]",
+      "out": "No\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Two edges",
+     "दो सीमाएँ"
+    ],
+    "code": "age = {a}\nif 13 <= age <= 19:\n    print(\"Teenager\")\nelse:\n    print(\"Not a teenager\")",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "age",
+       "age"
+      ],
+      "value": 16,
+      "num": 1
+     }
+    ],
+    "road": {
+     "forks": [
+      {
+       "q": "13 <= age",
+       "v": "13 <= {a}",
+       "leave": "False"
+      },
+      {
+       "q": "age <= 19",
+       "v": "{a} <= 19",
+       "leave": "False"
+      }
+     ],
+     "main": [
+      "Teenager",
+      "Teenager"
+     ],
+     "exit": [
+      "Not a teen",
+      "Teen नहीं"
+     ]
+    },
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "Try 13, 19 and 20 later. The edges are the interesting part.",
+       "बाद में 13, 19 और 20 भी डालिए। असली मज़ा सीमाओं पर है।"
+      ],
+      "set": {
+       "age": "{a}"
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "First question: is 13 at most {a}? *{=13<=a?'True':'False'}*.",
+       "पहला सवाल: क्या 13, {a} से ज़्यादा नहीं है? *{=13<=a?'True':'False'}*।"
+      ],
+      "fork": 0,
+      "ans": "{=(13<=a)?'True':'False'}"
+     },
+     {
+      "l": 2,
+      "say": [
+       "The first answer was True, so Python asks the second question: *{=a<=19?'True':'False'}*.",
+       "पहला जवाब True था, इसलिए Python दूसरा सवाल पूछता है: *{=a<=19?'True':'False'}*।"
+      ],
+      "fork": 1,
+      "ans": "{=(a<=19)?'True':'False'}",
+      "when": "13<=a"
+     },
+     {
+      "l": 3,
+      "say": [
+       "Both answers are True. The value is *between the edges*.",
+       "दोनों जवाब True हैं। value *सीमाओं के बीच* है।"
+      ],
+      "end": 1,
+      "when": "13<=a&&a<=19",
+      "out": "Teenager\n"
+     },
+     {
+      "l": 5,
+      "say": [
+       "One False is enough to leave the road. {=a<13?'The second question was *not even asked*.':'The *upper* edge stopped it.'}",
+       "सड़क छोड़ने के लिए एक False काफ़ी है। {=a<13?'दूसरा सवाल *पूछा ही नहीं गया*।':'*ऊपर वाली* सीमा ने रोक दिया।'}"
+      ],
+      "end": 1,
+      "when": "a<13||a>19",
+      "out": "Not a teenager\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Texts",
+     "Texts"
+    ],
+    "code": "x = {x}\ny = {y}\nif x < y:\n    print(\"x comes first\")\nelse:\n    print(\"x does not\")",
+    "fields": [
+     {
+      "id": "x",
+      "label": [
+       "x",
+       "x"
+      ],
+      "value": "\"mango\"",
+      "pick": [
+       [
+        "\"mango\"",
+        "\"mango\""
+       ],
+       [
+        "\"Mango\"",
+        "\"Mango\""
+       ],
+       [
+        "\"9\"",
+        "\"9\""
+       ],
+       [
+        "\"mat\"",
+        "\"mat\""
+       ]
+      ]
+     },
+     {
+      "id": "y",
+      "label": [
+       "y",
+       "y"
+      ],
+      "value": "\"apple\"",
+      "pick": [
+       [
+        "\"apple\"",
+        "\"apple\""
+       ],
+       [
+        "\"mango\"",
+        "\"mango\""
+       ],
+       [
+        "\"10\"",
+        "\"10\""
+       ],
+       [
+        "\"man\"",
+        "\"man\""
+       ]
+      ]
+     }
+    ],
+    "road": {
+     "forks": [
+      {
+       "q": "x < y",
+       "v": "{x} < {y}",
+       "leave": "False"
+      }
+     ],
+     "main": [
+      "x is first",
+      "x पहले"
+     ],
+     "exit": [
+      "not first",
+      "पहले नहीं"
+     ]
+    },
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "A text. Look at its *first letter*.",
+       "एक text। इसका *पहला अक्षर* देखिए।"
+      ],
+      "set": {
+       "x": "{x}"
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "The second text.",
+       "दूसरा text।"
+      ],
+      "set": {
+       "y": "{y}"
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "Python compares letter by letter, *like a dictionary*: {x} comes first. *True*.",
+       "Python *dictionary की तरह* एक-एक अक्षर देखता है: {x} पहले आता है। *True*।"
+      ],
+      "fork": 0,
+      "ans": "True",
+      "when": "x<y"
+     },
+     {
+      "l": 3,
+      "say": [
+       "Letter by letter, {x} does *not* come before {y}. *False*.",
+       "एक-एक अक्षर देखें, तो {x}, {y} से पहले *नहीं* आता। *False*।"
+      ],
+      "fork": 0,
+      "ans": "False",
+      "when": "!(x<y)"
+     },
+     {
+      "l": 4,
+      "say": [
+       "{=x[1]==='M'?'A *capital* letter comes before every small letter.':'In a text, digits are only characters, not a number.'}",
+       "{=x[1]==='M'?'*बड़ा* अक्षर हर छोटे अक्षर से पहले आता है।':'text के अंदर अंक सिर्फ़ characters हैं, number नहीं।'}"
+      ],
+      "end": 1,
+      "when": "x<y&&(x[1]==='M'||x[1]==='9'||y[1]==='1')",
+      "out": "x comes first\n"
+     },
+     {
+      "l": 4,
+      "say": [
+       "The first letters that are different decide.",
+       "जो पहला अक्षर अलग है, वही फ़ैसला करता है।"
+      ],
+      "end": 1,
+      "when": "x<y&&!(x[1]==='M'||x[1]==='9'||y[1]==='1')",
+      "out": "x comes first\n"
+     },
+     {
+      "l": 6,
+      "say": [
+       "{=x==='\"9\"'?'As a text, 9 comes after 1. The number 10 is *not* seen.':x===y?'Both are equal, so neither comes first.':'The first letters that are different decide.'}",
+       "{=x==='\"9\"'?'text में 9, 1 के बाद आता है। Python को यहाँ number 10 *दिखता ही नहीं*।':x===y?'दोनों बराबर हैं, इसलिए कोई पहले नहीं आता।':'जो पहला अक्षर अलग है, वही फ़ैसला करता है।'}"
+      ],
+      "end": 1,
+      "when": "!(x<y)",
+      "out": "x does not\n"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "chase",
+   "level": 1,
+   "title": [
+    "The last over",
+    "आख़िरी over"
+   ],
+   "goal": [
+    "Four questions about the same two numbers.",
+    "उन्हीं दो numbers पर चार सवाल।"
+   ],
+   "code": "runs = 148\ntarget = 151\nprint(runs == target)\nprint(runs != target)\nprint(runs < target)\nprint(runs + 6 > target)",
+   "lines": [
+    [
+     1,
+     [
+      "The runs so far.",
+      "अब तक के runs।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The runs to win.",
+      "जीतने के लिए runs।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Equal? False.",
+      "बराबर? False।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Different? True.",
+      "अलग? True।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Less? True.",
+      "कम? True।"
+     ]
+    ],
+    [
+     6,
+     [
+      "After a six it is 154, and 154 > 151 is True.",
+      "एक छक्के के बाद 154, और 154 > 151 है: True।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "limit",
+   "level": 1,
+   "title": [
+    "Exactly at the limit",
+    "ठीक सीमा पर"
+   ],
+   "goal": [
+    "The sign says 60. Is 60 too fast? It depends on one small =.",
+    "बोर्ड पर 60 लिखा है। क्या 60 ज़्यादा है? यह एक छोटे-से = पर टिका है।"
+   ],
+   "code": "speed = 60\nprint(speed > 60)\nprint(speed >= 60)\nif speed > 60:\n    print(\"Slow down!\")\nelse:\n    print(\"Good driving\")",
+   "lines": [
+    [
+     1,
+     [
+      "Exactly the limit.",
+      "ठीक सीमा जितनी।"
+     ]
+    ],
+    [
+     2,
+     [
+      "More than 60? False.",
+      "60 से ज़्यादा? False।"
+     ]
+    ],
+    [
+     3,
+     [
+      "60 or more? True.",
+      "60 या ज़्यादा? True।"
+     ]
+    ],
+    [
+     4,
+     [
+      "We use >, so 60 is still fine.",
+      "हमने > लिखा है, इसलिए 60 तक ठीक है।"
+     ]
+    ],
+    [
+     7,
+     [
+      "The else block runs.",
+      "else वाला block चला।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fridge",
+   "level": 2,
+   "title": [
+    "A good place for milk",
+    "दूध के लिए सही जगह"
+   ],
+   "goal": [
+    "One line checks both edges. Milk keeps well between 1 and 5 degrees.",
+    "एक ही line दोनों सीमाएँ जाँचती है। दूध 1 से 5 डिग्री के बीच अच्छा रहता है।"
+   ],
+   "code": "degrees = 4\nprint(\"Good:\", 1 <= degrees <= 5)\ndegrees = 9\nprint(\"Good:\", 1 <= degrees <= 5)\nprint(\"Too warm:\", degrees > 5)",
+   "lines": [
+    [
+     1,
+     [
+      "The fridge is cold.",
+      "fridge ठंडा है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "1 <= 4 and 4 <= 5: True.",
+      "1 <= 4 और 4 <= 5: True।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Somebody left the door open.",
+      "किसी ने दरवाज़ा खुला छोड़ दिया।"
+     ]
+    ],
+    [
+     4,
+     [
+      "9 is over the upper edge: False.",
+      "9 ऊपर वाली सीमा से बाहर है: False।"
+     ]
+    ],
+    [
+     5,
+     [
+      "This tells us on which side.",
+      "इससे पता चलता है कि किस तरफ़।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "names",
+   "level": 2,
+   "title": [
+    "Which name comes first?",
+    "कौन-सा नाम पहले?"
+   ],
+   "goal": [
+    "Texts are compared letter by letter.",
+    "texts एक-एक अक्षर करके compare होते हैं।"
+   ],
+   "code": "print(\"Anu\" < \"Bela\")\nprint(\"Meena\" < \"Meera\")\nprint(\"Tea\" == \"tea\")\nprint(\"Zoo\" < \"ant\")",
+   "lines": [
+    [
+     1,
+     [
+      "A comes before B: True.",
+      "A, B से पहले आता है: True।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The first three letters are the same. Then n comes before r: True.",
+      "पहले तीन अक्षर एक जैसे हैं। फिर n, r से पहले है: True।"
+     ]
+    ],
+    [
+     3,
+     [
+      "A capital T is another character: False.",
+      "बड़ा T अलग character है: False।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Capital letters come before small ones, so this is True.",
+      "बड़े अक्षर छोटे अक्षरों से पहले आते हैं, इसलिए True।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "locker",
+   "level": 3,
+   "title": [
+    "Is it the same 7?",
+    "क्या यह वही 7 है?"
+   ],
+   "goal": [
+    "== also looks at the kind of value. A text is never equal to a number.",
+    "== यह भी देखता है कि value किस तरह की है। text कभी number के बराबर नहीं होता।"
+   ],
+   "code": "locker = 7\ntyped = \"7\"\nprint(locker == typed)\nprint(locker == int(typed))\nprint(locker == 7.0)\nprint(typed != \"07\")",
+   "lines": [
+    [
+     1,
+     [
+      "A number.",
+      "एक number।"
+     ]
+    ],
+    [
+     2,
+     [
+      "A text, as it comes from input().",
+      "एक text, जैसा input() से आता है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "No error, just False.",
+      "कोई error नहीं, बस False।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Now both are numbers: True.",
+      "अब दोनों numbers हैं: True।"
+     ]
+    ],
+    [
+     5,
+     [
+      "int and float may be equal: True.",
+      "int और float बराबर हो सकते हैं: True।"
+     ]
+    ],
+    [
+     6,
+     [
+      "As texts, 7 and 07 are different: True.",
+      "text में 7 और 07 अलग हैं: True।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "sides",
+   "level": 4,
+   "title": [
+    "Can these sticks make a triangle?",
+    "क्या इन लकड़ियों से triangle बनेगा?"
+   ],
+   "goal": [
+    "Sums on both sides of a comparison. Python works them out first.",
+    "comparison के दोनों तरफ़ हिसाब हो सकता है। Python पहले हिसाब करता है।"
+   ],
+   "code": "a = 6\nb = 8\nc = 10\nprint(\"In order:\", 0 < a <= b <= c)\nprint(\"Triangle:\", a + b > c)\nprint(\"Right angle:\", a**2 + b**2 == c**2)\nif a == b == c:\n    print(\"All sides equal\")\nelse:\n    print(\"Not all equal\")",
+   "lines": [
+    [
+     1,
+     [
+      "The shortest stick.",
+      "सबसे छोटी लकड़ी।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The middle one.",
+      "बीच वाली।"
+     ]
+    ],
+    [
+     3,
+     [
+      "The longest one.",
+      "सबसे लंबी।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Three comparisons in one line: True.",
+      "एक line में तीन comparisons: True।"
+     ]
+    ],
+    [
+     5,
+     [
+      "14 > 10 is True. With 6, 8 and 20 it would be False.",
+      "14 > 10 है: True। 6, 8 और 20 होते, तो False।"
+     ]
+    ],
+    [
+     6,
+     [
+      "36 + 64 is 100, and 10 ** 2 is 100: True.",
+      "36 + 64 यानी 100, और 10 ** 2 भी 100: True।"
+     ]
+    ],
+    [
+     7,
+     [
+      "6 == 8 is already False.",
+      "6 == 8 ही False है।"
+     ]
+    ],
+    [
+     10,
+     [
+      "So the else block runs.",
+      "इसलिए else वाला block चला।"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# Change temp until all three lines say True.\ntemp = 30\nprint(temp > 20)\nprint(temp != 30)\nprint(25 <= temp < 28)",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "chase",
+   "title": [
+    "The full bucket",
+    "भरी हुई बाल्टी"
+   ],
+   "text": [
+    "The bucket is full with 15 litres or more. Exactly 15 should also say True. Repair one sign.",
+    "15 litre या ज़्यादा हो, तो बाल्टी भरी है। ठीक 15 पर भी True आना चाहिए। एक निशान ठीक कीजिए।"
+   ],
+   "start": "litres = 15\nprint(\"Full:\", litres > 15)\n",
+   "solution": "litres = 15\nprint(\"Full:\", litres >= 15)",
+   "hint": [
+    "Which sign also counts the edge?",
+    "कौन-सा निशान सीमा को भी गिनता है?"
+   ],
+   "cases": [
+    {
+     "litres": "14"
+    },
+    {
+     "litres": "18"
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "limit",
+   "title": [
+    "Free bus ride",
+    "bus में मुफ़्त सफ़र"
+   ],
+   "text": [
+    "Children under 5 travel free. A child who is exactly 5 needs a ticket. Repair the if line.",
+    "5 साल से छोटे बच्चे मुफ़्त जाते हैं। ठीक 5 साल का बच्चा ticket लेगा। if वाली line ठीक कीजिए।"
+   ],
+   "start": "age = 5\nif age <= 5:\n    print(\"Free ride\")\nelse:\n    print(\"Ticket, please\")\n",
+   "solution": "age = 5\nif age < 5:\n    print(\"Free ride\")\nelse:\n    print(\"Ticket, please\")",
+   "hint": [
+    "Under 5 means: 5 itself is not inside.",
+    "5 से छोटे का मतलब: 5 ख़ुद अंदर नहीं है।"
+   ],
+   "cases": [
+    {
+     "age": "4"
+    },
+    {
+     "age": "9"
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "fridge",
+   "title": [
+    "Is the shop open?",
+    "दुकान खुली है?"
+   ],
+   "text": [
+    "The shop opens at 9 and closes at 18. At 18 it is already closed. The program forgets the evening.",
+    "दुकान 9 बजे खुलती है और 18 बजे बंद होती है। ठीक 18 पर वह बंद है। program शाम को भूल जाता है।"
+   ],
+   "start": "hour = 21\nprint(\"Open:\", 9 <= hour)\n",
+   "solution": "hour = 21\nprint(\"Open:\", 9 <= hour < 18)",
+   "hint": [
+    "Add the second edge to the same line: 9 <= hour < ...",
+    "उसी line में दूसरी सीमा जोड़िए: 9 <= hour < ..."
+   ],
+   "cases": [
+    {
+     "hour": "9"
+    },
+    {
+     "hour": "18"
+    },
+    {
+     "hour": "8"
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "names",
+   "title": [
+    "The order in the class list",
+    "class list का क्रम"
+   ],
+   "text": [
+    "Say True when first really comes before second in the list. Now it says the opposite.",
+    "जब first सच में list में second से पहले आए, तब True दिखाइए। अभी उल्टा दिखता है।"
+   ],
+   "start": "first = \"Kabir\"\nsecond = \"Leela\"\nprint(\"Right order:\", first > second)\n",
+   "solution": "first = \"Kabir\"\nsecond = \"Leela\"\nprint(\"Right order:\", first < second)",
+   "hint": [
+    "Earlier in the dictionary means smaller.",
+    "dictionary में पहले आने का मतलब है छोटा।"
+   ],
+   "cases": [
+    {
+     "first": "\"Tara\""
+    },
+    {
+     "second": "\"Asha\""
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "locker",
+   "title": [
+    "The token number",
+    "token number"
+   ],
+   "text": [
+    "The token was typed, so it is a text. The answer should be True. Turn it into a number inside the comparison.",
+    "token type किया गया है, इसलिए वह text है। जवाब True आना चाहिए। comparison के अंदर ही उसे number बनाइए।"
+   ],
+   "start": "typed = \"36\"\ncalled = 36\nprint(\"Your turn:\", typed == called)\n",
+   "solution": "typed = \"36\"\ncalled = 36\nprint(\"Your turn:\", int(typed) == called)",
+   "hint": [
+    "int(typed) makes a number out of the text.",
+    "int(typed) text को number बना देता है।"
+   ],
+   "cases": [
+    {
+     "typed": "\"35\""
+    },
+    {
+     "called": "40"
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "like": "sides",
+   "title": [
+    "Three equal glasses",
+    "तीन बराबर glasses"
+   ],
+   "text": [
+    "Show True only when all three glasses hold the same. The program looks at two of them only.",
+    "तीनों glasses में बराबर हो, तभी True दिखाइए। program सिर्फ़ दो को देखता है।"
+   ],
+   "start": "left = 200\nmiddle = 200\nright = 180\nprint(\"Fair:\", left == middle)\n",
+   "solution": "left = 200\nmiddle = 200\nright = 180\nprint(\"Fair:\", left == middle == right)",
+   "hint": [
+    "You can put a second == into the same line.",
+    "उसी line में दूसरा == भी लिख सकते हैं।"
+   ],
+   "cases": [
+    {
+     "right": "200"
+    },
+    {
+     "left": "150",
+     "right": "200"
+    }
+   ]
+  }
+ ],
+ "hero": "age = 15\nif 13 <= age <= 19:\n    print(\"Teenager\")\nelse:\n    print(\"Not a teenager\")"
+}

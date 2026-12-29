@@ -42,6 +42,7 @@ def stage(slug, g):
                     else: x.fill(["7", "-3"][turn - 1] if x.get_attribute("type") == "number" else ["Tara", "9 to 5"][turn - 1])
             code, out, inp, bad = (g.evaluate(f"WS.{k}()") for k in ("code", "out", "inputs", "bad")); real, err = tracer.run(code, inp)
             ck(slug, f"animation tab {i + 1}, values {turn + 1}", out == real and bool(err) == bad, f"{code!r} shows {out!r}, Python {real!r} {err}")
+            for q, a in g.evaluate("WS.asked ? WS.asked() : []"): ck(slug, f"road tab {i + 1}, values {turn + 1}", str(bool(eval(q, {}))) == a, f"{q} is not {a}")      # the road: every answer on a sign is Python's answer
         n = 0
         while g.is_enabled("#mnext") and n < 60: g.click("#mnext"); n += 1
         ck(slug, f"animation tab {i + 1} ends", 0 < n < 60)
@@ -51,7 +52,7 @@ def lesson(slug, b):
     L, F = ALL[slug], f"{U}{slug}-lesson.html"; er = []; alike(slug)
     g = b.new_page(viewport=dict(width=1280, height=900)); g.on("pageerror", lambda e: er.append(str(e))); g.goto(F); g.add_style_tag(content="html{scroll-behavior:auto!important}"); g.wait_for_timeout(300)
     W = lambda: g.wait_for_function("!document.querySelector('#go').disabled", timeout=120000)
-    if L["watch"]["kind"] == "stage": stage(slug, g)
+    if L["watch"]["kind"] != "ring": stage(slug, g)
     for p in L["programs"]:
         g.click(f"#pt-{p['id']}"); a = f"#p-{p['id']} "; n = int(g.get_attribute(a + "input[type=range]", "max")); g.click(a + ".nx"); [g.keyboard.press("ArrowRight") for _ in range(n - 1)]
         ck(slug, f"program {p['id']}", g.inner_text(a + ".po pre").rstrip() == tracer.run(p["code"], p.get("inputs", []))[0].rstrip())
@@ -64,7 +65,7 @@ def lesson(slug, b):
     for w, h in ((1280, 900), (820, 1100), (390, 844), (320, 640)):
         m = b.new_page(viewport=dict(width=w, height=h)); m.on("pageerror", lambda e: er.append(str(e))); m.goto(F); m.add_style_tag(content="html{scroll-behavior:auto!important}")
         for lang in ("en", "hi"):
-            for i in range(3 if L["watch"]["kind"] == "stage" else 1): m.click("#mnext") if m.is_enabled("#mnext") else 0
+            for i in range(3 if L["watch"]["kind"] != "ring" else 1): m.click("#mnext") if m.is_enabled("#mnext") else 0
             m.evaluate("document.querySelector('#mach').scrollIntoView()"); m.wait_for_timeout(700); m.screenshot(path=pics / f"{slug}-{w}-{lang}.png")
             ck(slug, f"width {w} {lang}", m.evaluate("document.documentElement.scrollWidth") <= w, m.evaluate("document.documentElement.scrollWidth")); m.click("#lng"); m.click("#mreset")
         m.close()

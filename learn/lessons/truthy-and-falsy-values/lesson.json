@@ -1,0 +1,975 @@
+{
+ "updated": "2026-12-29",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "16-minute lesson, then 6 challenges",
+  "16 minute का lesson, फिर 6 challenges"
+ ],
+ "play_input": "",
+ "slug": "truthy-and-falsy-values",
+ "title": "Truthy and falsy values in Python, with simple examples",
+ "name": "Truthy and falsy values",
+ "description": "if unread: works without any comparison. Learn which Python values count as False, how or gives a spare value, and where 0 is a trap. Animation, 6 programs, 6 challenges. Free, English and Hindi.",
+ "h1": [
+  "Is there something in the box?",
+  "box में कुछ है क्या?"
+ ],
+ "dek": [
+  "You can give any value to if. Python only looks: is there something, or nothing?",
+  "if को कोई भी value दे सकते हैं। Python बस देखता है: कुछ है, या कुछ नहीं?"
+ ],
+ "need": [
+  "You should know if, None, and the words and, or, not.",
+  "आपको if, None और and, or, not आने चाहिए।"
+ ],
+ "explain": [
+  "Nothing counts as False",
+  "ख़ाली यानी False"
+ ],
+ "intro": [
+  [
+   "Until now you gave if a question such as unread > 0. But if also takes a plain value: if unread: Python then decides for itself whether the value counts as True or as False.",
+   "अब तक आपने if को unread > 0 जैसा सवाल दिया। पर if एक सादी value भी ले लेता है: if unread: तब Python ख़ुद तय करता है कि value True मानी जाए या False।"
+  ],
+  [
+   "The rule is short. Zero, an empty text, None and False count as False. We call them falsy. Everything else that you know so far is truthy, also a negative number, a space, and the text \"0\".",
+   "नियम छोटा है। शून्य, ख़ाली text, None और False, ये False माने जाते हैं। इन्हें falsy कहते हैं। अब तक आपने जो भी सीखा, बाक़ी सब truthy है: negative number भी, एक space भी, और text \"0\" भी।"
+  ],
+  [
+   "This makes code short: name or \"Guest\" gives the name, or Guest when the name is empty. But be careful with 0. Sometimes 0 is not nothing: zero degrees is a real temperature. Then ask exactly: is not None.",
+   "इससे code छोटा होता है: name or \"Guest\" से नाम मिलता है, और नाम ख़ाली हो तो Guest। पर 0 से सावधान। कभी-कभी 0 का मतलब \"कुछ नहीं\" नहीं होता: शून्य डिग्री एक असली तापमान है। तब ठीक-ठीक पूछिए: is not None।"
+  ]
+ ],
+ "anatomy": {
+  "code": "name = typed or \"Guest\"",
+  "parts": [
+   [
+    "typed",
+    [
+     "If there is something in it, this is the answer.",
+     "इसमें कुछ है, तो यही जवाब है।"
+    ]
+   ],
+   [
+    "or",
+    [
+     "Otherwise take the next one.",
+     "नहीं तो अगला लो।"
+    ]
+   ],
+   [
+    "\"Guest\"",
+    [
+     "The spare value.",
+     "काम चलाने वाली value।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "Falsy or truthy?",
+   "Falsy या truthy?"
+  ],
+  "text": [
+   "Think first. Two of them surprise nearly every beginner.",
+   "पहले सोचिए। इनमें से दो पर ज़्यादातर नए लोग चौंकते हैं।"
+  ],
+  "rows": [
+   [
+    "0",
+    [
+     "falsy"
+    ]
+   ],
+   [
+    "\"\"",
+    [
+     "falsy"
+    ]
+   ],
+   [
+    "None",
+    [
+     "falsy"
+    ]
+   ],
+   [
+    "\"0\"",
+    [
+     "truthy"
+    ]
+   ],
+   [
+    "\" \"",
+    [
+     "truthy"
+    ]
+   ],
+   [
+    "-5",
+    [
+     "truthy"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "reply = \"yes\"\nif reply == True:\n    print(\"She said yes\")",
+   "good": "reply = \"yes\"\nif reply:\n    print(\"There is a reply\")",
+   "text": [
+    "A text is never equal to True, so nothing is shown. To ask if there is something, write only if reply:",
+    "text कभी True के बराबर नहीं होता, इसलिए कुछ नहीं दिखता। कुछ है या नहीं, यह पूछना हो तो बस if reply: लिखिए।"
+   ]
+  },
+  {
+   "bad": "typed = \"0\"\nif typed:\n    print(\"More than zero\")",
+   "good": "typed = \"0\"\nif int(typed):\n    print(\"More than zero\")",
+   "text": [
+    "\"0\" is a text with one character, so it is truthy. Make a number first, then 0 is falsy.",
+    "\"0\" एक character वाला text है, इसलिए truthy है। पहले number बनाइए, तब 0 falsy होगा।"
+   ]
+  },
+  {
+   "bad": "degrees = 0\nprint(degrees or \"not measured\")",
+   "good": "degrees = 0\nif degrees is None:\n    print(\"not measured\")\nelse:\n    print(degrees)",
+   "text": [
+    "Zero degrees was measured! or throws it away, because 0 is falsy. Ask for None.",
+    "शून्य डिग्री तो नापा गया है! or उसे हटा देता है, क्योंकि 0 falsy है। None के बारे में पूछिए।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "road",
+  "title": [
+   "Watch Python look into the box",
+   "देखिए Python box में कैसे झाँकता है"
+  ],
+  "lead": [
+   "No comparison on the sign, only a value. Choose one, guess the road, then press Play.",
+   "board पर कोई comparison नहीं, सिर्फ़ एक value। value चुनिए, सड़क का अंदाज़ा लगाइए, फिर Play दबाइए।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "if value",
+     "if value"
+    ],
+    "code": "x = {v}\nif x:\n    print(\"Something\")\nelse:\n    print(\"Nothing\")",
+    "fields": [
+     {
+      "id": "v",
+      "label": [
+       "x",
+       "x"
+      ],
+      "value": "\"0\"",
+      "pick": [
+       [
+        "\"0\"",
+        "\"0\""
+       ],
+       [
+        "0",
+        "0"
+       ],
+       [
+        "25",
+        "25"
+       ],
+       [
+        "-1",
+        "-1"
+       ],
+       [
+        "0.0",
+        "0.0"
+       ],
+       [
+        "\"hi\"",
+        "\"hi\""
+       ],
+       [
+        "\"\"",
+        "\"\" (empty text)"
+       ],
+       [
+        "\" \"",
+        "\" \" (one space)"
+       ],
+       [
+        "None",
+        "None"
+       ],
+       [
+        "False",
+        "False"
+       ]
+      ]
+     }
+    ],
+    "road": {
+     "forks": [
+      {
+       "q": "x",
+       "v": "{v}",
+       "leave": "False"
+      }
+     ],
+     "main": [
+      "Something",
+      "कुछ है"
+     ],
+     "exit": [
+      "Nothing",
+      "कुछ नहीं"
+     ]
+    },
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "One value goes into the box. *Guess the road.*",
+       "एक value box में गई। *सड़क का अंदाज़ा लगाइए।*"
+      ],
+      "set": {
+       "x": "{v}"
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "Python looks at {v}: it counts as *{=['0','0.0','\"\"','None','False'].includes(v)?'False':'True'}*.",
+       "Python {v} को देखता है: यह *{=['0','0.0','\"\"','None','False'].includes(v)?'False':'True'}* माना जाता है।"
+      ],
+      "fork": 0,
+      "ans": "{=['0','0.0','\"\"','None','False'].includes(v)?'False':'True'}"
+     },
+     {
+      "l": 3,
+      "say": [
+       "{=v==='\"0\"'?'It is a *text* with one character. Python does not read it as a number.':v==='\" \"'?'A space is a character too, so the text is *not empty*.':v==='-1'?'Below zero is *not* nothing.':'There is something in it.'}",
+       "{=v==='\"0\"'?'यह एक character वाला *text* है। Python इसे number नहीं समझता।':v==='\" \"'?'space भी एक character है, इसलिए text *ख़ाली नहीं* है।':v==='-1'?'शून्य से कम होना *कुछ नहीं* होना नहीं है।':'इसमें कुछ है।'}"
+      ],
+      "end": 1,
+      "when": "!['0','0.0','\"\"','None','False'].includes(v)",
+      "out": "Something\n"
+     },
+     {
+      "l": 5,
+      "say": [
+       "{=v==='\"\"'?'Two quotes and nothing between them.':v==='None'?'None means: no value.':v==='False'?'False is False.':'Zero counts as nothing, with or without a point.'} *Falsy*.",
+       "{=v==='\"\"'?'दो quotes, बीच में कुछ नहीं।':v==='None'?'None यानी कोई value नहीं।':v==='False'?'False तो False ही है।':'शून्य यानी कुछ नहीं, point हो या न हो।'} *Falsy*।"
+      ],
+      "end": 1,
+      "when": "['0','0.0','\"\"','None','False'].includes(v)",
+      "out": "Nothing\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "The spare name",
+     "काम चलाने वाला नाम"
+    ],
+    "code": "typed = {v}\nname = typed or \"Guest\"\nprint(\"Hello\", name)",
+    "fields": [
+     {
+      "id": "v",
+      "label": [
+       "typed",
+       "typed"
+      ],
+      "value": "\"\"",
+      "pick": [
+       [
+        "\"\"",
+        "\"\" (empty text)"
+       ],
+       [
+        "\"Asha\"",
+        "\"Asha\""
+       ],
+       [
+        "\" \"",
+        "\" \" (one space)"
+       ],
+       [
+        "None",
+        "None"
+       ]
+      ]
+     }
+    ],
+    "road": {
+     "forks": [
+      {
+       "q": "typed",
+       "v": "{v}",
+       "leave": "True"
+      }
+     ],
+     "main": [
+      "\"Guest\"",
+      "\"Guest\""
+     ],
+     "exit": [
+      "{v}",
+      "{v}"
+     ]
+    },
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "This was typed, or not.",
+       "यह type किया गया, या नहीं।"
+      ],
+      "set": {
+       "typed": "{v}"
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "or looks at the left side: *{=['0','0.0','\"\"','None','False'].includes(v)?'falsy':'truthy'}*.",
+       "or बाईं तरफ़ देखता है: *{=['0','0.0','\"\"','None','False'].includes(v)?'falsy':'truthy'}*।"
+      ],
+      "fork": 0,
+      "ans": "{=['0','0.0','\"\"','None','False'].includes(v)?'False':'True'}"
+     },
+     {
+      "l": 2,
+      "say": [
+       "Truthy: or gives back *this value itself*, not True. Guest is not needed.",
+       "Truthy: or *यही value* लौटाता है, True नहीं। Guest की ज़रूरत नहीं।"
+      ],
+      "set": {
+       "name": "{v}"
+      },
+      "end": 1,
+      "when": "!['0','0.0','\"\"','None','False'].includes(v)"
+     },
+     {
+      "l": 2,
+      "say": [
+       "Falsy: or takes the *right side*.",
+       "Falsy: or *दाईं तरफ़* वाली value लेता है।"
+      ],
+      "set": {
+       "name": "\"Guest\""
+      },
+      "end": 1,
+      "when": "['0','0.0','\"\"','None','False'].includes(v)"
+     },
+     {
+      "l": 3,
+      "say": [
+       "{=v==='\" \"'?'A space is truthy, so the greeting looks *empty*. This happens in real forms.':'Now there is *always* a name to show.'}",
+       "{=v==='\" \"'?'space truthy है, इसलिए नमस्ते के बाद *कुछ नहीं दिखता*। असली forms में ऐसा होता है।':'अब दिखाने के लिए *हमेशा* एक नाम है।'}"
+      ],
+      "out": "Hello {=['0','0.0','\"\"','None','False'].includes(v)?'Guest':v.slice(1,-1)}\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Safe sharing",
+     "सुरक्षित बँटवारा"
+    ],
+    "code": "people = {v}\nshare = people and 60 // people\nprint(share)",
+    "fields": [
+     {
+      "id": "v",
+      "label": [
+       "people",
+       "people"
+      ],
+      "value": "4",
+      "pick": [
+       [
+        "4",
+        "4"
+       ],
+       [
+        "0",
+        "0"
+       ],
+       [
+        "7",
+        "7"
+       ]
+      ]
+     }
+    ],
+    "road": {
+     "forks": [
+      {
+       "q": "people",
+       "v": "{v}",
+       "leave": "False"
+      }
+     ],
+     "main": [
+      "60 // {v}",
+      "60 // {v}"
+     ],
+     "exit": [
+      "0",
+      "0"
+     ]
+    },
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "60 laddoos wait. How many *people*?",
+       "60 लड्डू रखे हैं। *लोग* कितने?"
+      ],
+      "set": {
+       "people": "{v}"
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "and looks at the left side: {v} is *{=['0','0.0','\"\"','None','False'].includes(v)?'falsy':'truthy'}*.",
+       "and बाईं तरफ़ देखता है: {v} है *{=['0','0.0','\"\"','None','False'].includes(v)?'falsy':'truthy'}*।"
+      ],
+      "fork": 0,
+      "ans": "{=['0','0.0','\"\"','None','False'].includes(v)?'False':'True'}"
+     },
+     {
+      "l": 2,
+      "say": [
+       "Truthy, so and goes on and gives back the *right side*.",
+       "Truthy है, इसलिए and आगे जाता है और *दाईं तरफ़* का जवाब देता है।"
+      ],
+      "set": {
+       "share": "{=Math.floor(60/Math.max(1,+v))}"
+      },
+      "end": 1,
+      "when": "!['0','0.0','\"\"','None','False'].includes(v)"
+     },
+     {
+      "l": 2,
+      "say": [
+       "Falsy: and stops here and gives back the *0 itself*. Nothing is divided by 0.",
+       "Falsy: and यहीं रुकता है और *वही 0* लौटाता है। 0 से भाग हुआ ही नहीं।"
+      ],
+      "set": {
+       "share": "0"
+      },
+      "end": 1,
+      "when": "['0','0.0','\"\"','None','False'].includes(v)"
+     },
+     {
+      "l": 3,
+      "say": [
+       "and and or give back *one of the two values*.",
+       "and और or *दोनों में से एक value* लौटाते हैं।"
+      ],
+      "out": "{=+v?Math.floor(60/+v):0}\n"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "unread",
+   "level": 1,
+   "title": [
+    "New messages?",
+    "नए messages हैं?"
+   ],
+   "goal": [
+    "A number is enough for if. No comparison is needed.",
+    "if के लिए एक number काफ़ी है। comparison की ज़रूरत नहीं।"
+   ],
+   "code": "unread = 2\nif unread:\n    print(\"Unread messages:\", unread)\nunread -= 2\nif unread:\n    print(\"Still something to read\")\nelse:\n    print(\"All done\")",
+   "lines": [
+    [
+     1,
+     [
+      "Two messages.",
+      "दो messages।"
+     ]
+    ],
+    [
+     2,
+     [
+      "2 is truthy.",
+      "2 truthy है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "The block runs.",
+      "block चला।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Both are read: 0.",
+      "दोनों पढ़ लिए: 0।"
+     ]
+    ],
+    [
+     5,
+     [
+      "0 is falsy.",
+      "0 falsy है।"
+     ]
+    ],
+    [
+     8,
+     [
+      "So else runs.",
+      "इसलिए else चला।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "city",
+   "level": 1,
+   "title": [
+    "Did they write anything?",
+    "कुछ लिखा भी?"
+   ],
+   "goal": [
+    "Somebody just pressed Enter. An empty text is falsy.",
+    "किसी ने बस Enter दबा दिया। ख़ाली text falsy है।"
+   ],
+   "code": "city = input(\"Your city: \")\nif city:\n    print(\"Greetings to\", city)\nelse:\n    print(\"You kept it a secret\")",
+   "lines": [
+    [
+     1,
+     [
+      "Only Enter: the text is empty.",
+      "सिर्फ़ Enter: text ख़ाली है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Is there something in city? No.",
+      "city में कुछ है? नहीं।"
+     ]
+    ],
+    [
+     5,
+     [
+      "The else block runs.",
+      "else वाला block चला।"
+     ]
+    ]
+   ],
+   "inputs": [
+    ""
+   ]
+  },
+  {
+   "id": "surprise",
+   "level": 2,
+   "title": [
+    "They only look empty",
+    "ये बस ख़ाली दिखते हैं"
+   ],
+   "goal": [
+    "bool() shows how Python sees a value. Guess each line before you press the arrow.",
+    "bool() दिखाता है कि Python value को कैसे देखता है। arrow दबाने से पहले हर line का अंदाज़ा लगाइए।"
+   ],
+   "code": "print(bool(\"0\"))\nprint(bool(0))\nprint(bool(\" \"))\nprint(bool(\"\" + \"\"))\nprint(bool(4 - 4))\nprint(bool(\"4 - 4\"))",
+   "lines": [
+    [
+     1,
+     [
+      "A text with one character: True.",
+      "एक character वाला text: True।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The number zero: False.",
+      "number शून्य: False।"
+     ]
+    ],
+    [
+     3,
+     [
+      "A space is a character: True.",
+      "space भी एक character है: True।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Nothing plus nothing is still empty: False.",
+      "ख़ाली और ख़ाली मिलकर भी ख़ाली: False।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Python works it out first: 0, so False.",
+      "Python पहले हिसाब करता है: 0, इसलिए False।"
+     ]
+    ],
+    [
+     6,
+     [
+      "In quotes nothing is worked out. It is a text: True.",
+      "quotes के अंदर हिसाब नहीं होता। यह text है: True।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "rain",
+   "level": 3,
+   "title": [
+    "Zero rain is also an answer",
+    "शून्य बारिश भी एक जवाब है"
+   ],
+   "goal": [
+    "0 and None are both falsy, but they do not mean the same.",
+    "0 और None दोनों falsy हैं, पर मतलब एक नहीं है।"
+   ],
+   "code": "rain = 0\nif rain:\n    print(\"It rained\", rain, \"mm\")\nelse:\n    print(\"No rain, or not measured?\")\nif rain is not None:\n    print(\"Measured:\", rain, \"mm\")",
+   "lines": [
+    [
+     1,
+     [
+      "Measured this morning: nothing in the glass.",
+      "सुबह नापा: glass में कुछ नहीं था।"
+     ]
+    ],
+    [
+     2,
+     [
+      "0 is falsy.",
+      "0 falsy है।"
+     ]
+    ],
+    [
+     5,
+     [
+      "This does not tell us enough.",
+      "इससे पूरी बात पता नहीं चलती।"
+     ]
+    ],
+    [
+     6,
+     [
+      "0 is not None, so this is True.",
+      "0, None नहीं है, इसलिए यह True है।"
+     ]
+    ],
+    [
+     7,
+     [
+      "The exact question gives the exact answer.",
+      "ठीक सवाल पूछा, तो ठीक जवाब मिला।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "spare",
+   "level": 3,
+   "title": [
+    "A spare value with or",
+    "or से काम चलाने वाली value"
+   ],
+   "goal": [
+    "or gives back the first truthy value. If there is none, it gives the last one.",
+    "or पहली truthy value लौटाता है। कोई न हो, तो आख़िरी वाली।"
+   ],
+   "code": "mobile = \"\"\nhome = \"0343-250100\"\nprint(\"Call:\", mobile or home)\nmobile = \"90000-12345\"\nprint(\"Call:\", mobile or home)\nprint(\"Note:\", \"\" or None or \"no note\")",
+   "lines": [
+    [
+     1,
+     [
+      "No mobile number.",
+      "mobile number नहीं है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "A home number.",
+      "घर का number है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "The left side is empty, so the home number.",
+      "बाईं तरफ़ ख़ाली है, इसलिए घर का number।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Now there is one.",
+      "अब है।"
+     ]
+    ],
+    [
+     5,
+     [
+      "The left side is truthy. Python does not look further.",
+      "बाईं तरफ़ truthy है। Python आगे नहीं देखता।"
+     ]
+    ],
+    [
+     6,
+     [
+      "Two falsy values, then the text.",
+      "दो falsy values, फिर text।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "share",
+   "level": 4,
+   "title": [
+    "Sweets for nobody",
+    "कोई नहीं, तो मिठाई किसे?"
+   ],
+   "goal": [
+    "and gives back the first falsy value, or the last one. That protects a division.",
+    "and पहली falsy value लौटाता है, या आख़िरी वाली। इससे भाग सुरक्षित रहता है।"
+   ],
+   "code": "sweets = 45\nguests = 0\neach = guests and sweets // guests\nprint(\"Each guest gets\", each)\nguests = 6\neach = guests and sweets // guests\nprint(\"Each guest gets\", each)\nleft = sweets % guests\nprint(\"Left over:\", left or \"nothing\")",
+   "lines": [
+    [
+     1,
+     [
+      "45 sweets.",
+      "45 मिठाइयाँ।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Nobody is here yet.",
+      "अभी कोई नहीं आया।"
+     ]
+    ],
+    [
+     3,
+     [
+      "0 is falsy, so each becomes 0. No division.",
+      "0 falsy है, इसलिए each में 0। भाग नहीं हुआ।"
+     ]
+    ],
+    [
+     4,
+     [
+      "0",
+      "0"
+     ]
+    ],
+    [
+     5,
+     [
+      "Six guests come.",
+      "छह मेहमान आए।"
+     ]
+    ],
+    [
+     6,
+     [
+      "6 is truthy, so 45 // 6: 7.",
+      "6 truthy है, इसलिए 45 // 6: 7।"
+     ]
+    ],
+    [
+     7,
+     [
+      "7",
+      "7"
+     ]
+    ],
+    [
+     8,
+     [
+      "45 % 6 is 3.",
+      "45 % 6 यानी 3।"
+     ]
+    ],
+    [
+     9,
+     [
+      "3 is truthy, so 3. With 0 it would say nothing.",
+      "3 truthy है, इसलिए 3। 0 होता, तो nothing दिखता।"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# Which of these are shown? Decide first, then run it.\nif \"False\":\n    print(\"A\")\nif 0.0:\n    print(\"B\")\nif None or \"tea\":\n    print(\"C\")\nif not \"\":\n    print(\"D\")",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "unread",
+   "title": [
+    "Likes on a photo",
+    "photo पर likes"
+   ],
+   "text": [
+    "The photo has 12 likes, but the program says: No likes yet. Repair the if line, without any ==.",
+    "photo पर 12 likes हैं, पर program कहता है: No likes yet। if वाली line ठीक कीजिए, == के बिना।"
+   ],
+   "start": "likes = 12\nif likes == True:\n    print(\"Likes:\", likes)\nelse:\n    print(\"No likes yet\")\n",
+   "solution": "likes = 12\nif likes:\n    print(\"Likes:\", likes)\nelse:\n    print(\"No likes yet\")",
+   "hint": [
+    "12 is truthy, but it is not equal to True.",
+    "12 truthy है, पर True के बराबर नहीं है।"
+   ],
+   "cases": [
+    {
+     "likes": "0"
+    },
+    {
+     "likes": "1"
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "city",
+   "title": [
+    "The suggestion box",
+    "सुझाव पेटी"
+   ],
+   "text": [
+    "Say thank you only when something was written. input() never gives None, so the question is wrong.",
+    "कुछ लिखा हो, तभी धन्यवाद दीजिए। input() कभी None नहीं देता, इसलिए सवाल ही ग़लत है।"
+   ],
+   "start": "idea = input(\"Your idea: \")\nif idea is not None:\n    print(\"Thank you!\")\nelse:\n    print(\"Maybe next time\")\n",
+   "solution": "idea = input(\"Your idea: \")\nif idea:\n    print(\"Thank you!\")\nelse:\n    print(\"Maybe next time\")",
+   "hint": [
+    "Without an answer, idea holds an empty text. What does if do with it?",
+    "जवाब न मिले, तो idea में ख़ाली text होता है। if उसके साथ क्या करता है?"
+   ],
+   "in": [
+    ""
+   ],
+   "cases": [
+    {
+     "in": [
+      "More trees"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "surprise",
+   "title": [
+    "Goals in the match",
+    "match में goals"
+   ],
+   "text": [
+    "0 goals were typed. The program is happy anyway. Make a number out of the text first.",
+    "0 goals type किए गए। program फिर भी ख़ुश है। पहले text से number बनाइए।"
+   ],
+   "start": "typed = \"0\"\nif typed:\n    print(\"Goals!\")\nelse:\n    print(\"No goals today\")\n",
+   "solution": "typed = \"0\"\nif int(typed):\n    print(\"Goals!\")\nelse:\n    print(\"No goals today\")",
+   "hint": [
+    "\"0\" is truthy, but int(\"0\") is falsy.",
+    "\"0\" truthy है, पर int(\"0\") falsy है।"
+   ],
+   "cases": [
+    {
+     "typed": "\"3\""
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "rain",
+   "title": [
+    "Floor 0 is a floor",
+    "floor 0 भी एक floor है"
+   ],
+   "text": [
+    "The lift is on floor 0, but the program says it is broken. Only None means broken.",
+    "lift floor 0 पर है, पर program उसे ख़राब बताता है। ख़राब का मतलब सिर्फ़ None है।"
+   ],
+   "start": "floor = 0\nif floor:\n    print(\"The lift is on floor\", floor)\nelse:\n    print(\"The lift is broken\")\n",
+   "solution": "floor = 0\nif floor is not None:\n    print(\"The lift is on floor\", floor)\nelse:\n    print(\"The lift is broken\")",
+   "hint": [
+    "Ask exactly for None: is not None",
+    "ठीक None के बारे में पूछिए: is not None"
+   ],
+   "cases": [
+    {
+     "floor": "None"
+    },
+    {
+     "floor": "4"
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "spare",
+   "title": [
+    "No title, no problem",
+    "title नहीं, तो भी ठीक"
+   ],
+   "text": [
+    "A song without a title should show Unknown song. Change one line, with or.",
+    "बिना title वाले गाने की जगह Unknown song दिखना चाहिए। एक line बदलिए, or के साथ।"
+   ],
+   "start": "title = \"\"\nprint(\"Now playing:\", title)\n",
+   "solution": "title = \"\"\nprint(\"Now playing:\", title or \"Unknown song\")",
+   "hint": [
+    "title or \"...\" takes the text when title is empty.",
+    "title ख़ाली हो, तो title or \"...\" text ले लेता है।"
+   ],
+   "cases": [
+    {
+     "title": "\"Morning Raga\""
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "like": "share",
+   "title": [
+    "Marks per question",
+    "हर सवाल के marks"
+   ],
+   "text": [
+    "There are no questions yet, and Python stops with an error. Show 0 in that case, with and.",
+    "अभी कोई सवाल नहीं है, और Python error देकर रुकता है। ऐसे में 0 दिखाइए, and के साथ।"
+   ],
+   "start": "questions = 0\nmarks = 80\neach = marks // questions\nprint(\"Marks for each:\", each)\n",
+   "solution": "questions = 0\nmarks = 80\neach = questions and marks // questions\nprint(\"Marks for each:\", each)",
+   "hint": [
+    "Put the number that may be 0 first: questions and ...",
+    "जो number 0 हो सकता है, उसे पहले रखिए: questions and ..."
+   ],
+   "cases": [
+    {
+     "questions": "16"
+    }
+   ]
+  }
+ ],
+ "hero": "name = \"\"\nif name:\n    print(\"Hello\", name)\nelse:\n    print(\"No name yet\")\nprint(name or \"Guest\")"
+}

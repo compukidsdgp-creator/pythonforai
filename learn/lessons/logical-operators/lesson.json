@@ -1,0 +1,983 @@
+{
+ "updated": "2026-12-29",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "17-minute lesson, then 6 challenges",
+  "17 minute का lesson, फिर 6 challenges"
+ ],
+ "play_input": "",
+ "slug": "logical-operators",
+ "title": "Python logical operators: and, or, not with examples",
+ "name": "Logical operators",
+ "description": "Join two questions in Python with and, or and not. See why Python sometimes does not ask the second question at all. Animation, 6 programs, 6 challenges. Free, in English and Hindi.",
+ "h1": [
+  "Two questions, one answer",
+  "दो सवाल, एक जवाब"
+ ],
+ "dek": [
+  "Have you got a ticket and are you old enough? With and, or and not, Python can put questions together, just as we do.",
+  "ticket है और उम्र भी पूरी है? and, or और not से Python सवालों को वैसे ही जोड़ता है, जैसे हम बोलते हैं।"
+ ],
+ "need": [
+  "You should know comparisons such as age >= 5, and a simple if block.",
+  "आपको age >= 5 जैसे comparison और एक आसान if block आना चाहिए।"
+ ],
+ "explain": [
+  "and, or, not",
+  "and, or, not"
+ ],
+ "intro": [
+  [
+   "and is strict: both sides must be True. or is generous: one True is enough. not turns the answer around: True becomes False, and False becomes True.",
+   "and सख़्त है: दोनों तरफ़ True चाहिए। or नरम है: एक True काफ़ी है। not जवाब को पलट देता है: True का False, और False का True।"
+  ],
+  [
+   "Python is also a little lazy, in a good way. It reads from left to right and stops as soon as the answer is clear. After False and ... nothing can save it. After True or ... nothing can spoil it. So the second question is not asked at all. This is called short-circuit.",
+   "Python थोड़ा आलसी भी है, पर अच्छे अर्थ में। वह बाएँ से दाएँ पढ़ता है, और जवाब साफ़ होते ही रुक जाता है। False and ... के बाद कुछ नहीं बदल सकता। True or ... के बाद भी नहीं। इसलिए दूसरा सवाल पूछा ही नहीं जाता। इसे short-circuit कहते हैं।"
+  ],
+  [
+   "When all three stand in one line, not comes first, then and, then or. You do not have to remember it: brackets make the order clear for everybody who reads your code.",
+   "तीनों एक ही line में हों, तो पहले not, फिर and, फिर or। यह याद रखना ज़रूरी नहीं: brackets लगाइए, तो पढ़ने वाले को भी क्रम साफ़ दिखता है।"
+  ]
+ ],
+ "anatomy": {
+  "code": "if has_ticket and age >= 5:",
+  "parts": [
+   [
+    "has_ticket",
+    [
+     "The first question. Already True or False.",
+     "पहला सवाल। इसमें पहले से True या False है।"
+    ]
+   ],
+   [
+    "and",
+    [
+     "Both sides must be True.",
+     "दोनों तरफ़ True चाहिए।"
+    ]
+   ],
+   [
+    "age >= 5",
+    [
+     "The second question. A complete one!",
+     "दूसरा सवाल। पूरा सवाल लिखिए!"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "Every case",
+   "हर हालत"
+  ],
+  "text": [
+   "and needs two True, or needs one.",
+   "and को दो True चाहिए, or को एक।"
+  ],
+  "rows": [
+   [
+    "True and True",
+    [
+     "True"
+    ]
+   ],
+   [
+    "True and False",
+    [
+     "False"
+    ]
+   ],
+   [
+    "True or False",
+    [
+     "True"
+    ]
+   ],
+   [
+    "False or False",
+    [
+     "False"
+    ]
+   ],
+   [
+    "not True",
+    [
+     "False"
+    ]
+   ],
+   [
+    "not False",
+    [
+     "True"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "colour = \"blue\"\nif colour == \"red\" or \"green\":\n    print(\"Stop or go\")",
+   "good": "colour = \"blue\"\nif colour == \"red\" or colour == \"green\":\n    print(\"Stop or go\")",
+   "text": [
+    "The text \"green\" alone counts as True, so the block always runs. Write a complete question on both sides.",
+    "अकेला \"green\" True माना जाता है, इसलिए block हमेशा चलता है। दोनों तरफ़ पूरा सवाल लिखिए।"
+   ]
+  },
+  {
+   "bad": "age = 15\nif age > 12 and < 20:\n    print(\"Teen group\")",
+   "good": "age = 15\nif age > 12 and age < 20:\n    print(\"Teen group\")",
+   "text": [
+    "The second question has lost its name: SyntaxError. You can also write 12 < age < 20.",
+    "दूसरे सवाल में नाम छूट गया: SyntaxError। आप 12 < age < 20 भी लिख सकते हैं।"
+   ]
+  },
+  {
+   "bad": "sunny = True\nwarm = True\nprint(sunny && warm)",
+   "good": "sunny = True\nwarm = True\nprint(sunny and warm)",
+   "text": [
+    "&& comes from other languages. Python uses the word and: SyntaxError.",
+    "&& दूसरी भाषाओं का निशान है। Python में शब्द and लिखते हैं: SyntaxError।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "road",
+  "title": [
+   "Watch which question is asked",
+   "देखिए कौन-सा सवाल पूछा जाता है"
+  ],
+  "lead": [
+   "Two questions stand on the road. Sometimes the car never reaches the second one.",
+   "सड़क पर दो सवाल हैं। कभी-कभी गाड़ी दूसरे सवाल तक पहुँचती ही नहीं।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "and",
+     "and"
+    ],
+    "code": "ticket = {t}\nage = {a}\nif ticket and age >= 5:\n    print(\"Come in\")\nelse:\n    print(\"Sorry\")",
+    "fields": [
+     {
+      "id": "t",
+      "label": [
+       "ticket",
+       "ticket"
+      ],
+      "value": "True",
+      "pick": [
+       [
+        "True",
+        "True"
+       ],
+       [
+        "False",
+        "False"
+       ]
+      ]
+     },
+     {
+      "id": "a",
+      "label": [
+       "age",
+       "age"
+      ],
+      "value": 12,
+      "num": 1
+     }
+    ],
+    "road": {
+     "forks": [
+      {
+       "q": "ticket",
+       "v": "{t}",
+       "leave": "False"
+      },
+      {
+       "q": "age >= 5",
+       "v": "{a} >= 5",
+       "leave": "False"
+      }
+     ],
+     "main": [
+      "Come in",
+      "Come in"
+     ],
+     "exit": [
+      "Sorry",
+      "Sorry"
+     ]
+    },
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "Has the visitor got a *ticket*?",
+       "क्या आने वाले के पास *ticket* है?"
+      ],
+      "set": {
+       "ticket": "{t}"
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "And the *age*.",
+       "और *उम्र*।"
+      ],
+      "set": {
+       "age": "{a}"
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "First question: is ticket True? *{t}*.",
+       "पहला सवाल: क्या ticket में True है? *{t}*।"
+      ],
+      "fork": 0,
+      "ans": "{t}"
+     },
+     {
+      "l": 3,
+      "say": [
+       "Only now does Python ask the second question: *{=a>=5?'True':'False'}*.",
+       "अब जाकर Python दूसरा सवाल पूछता है: *{=a>=5?'True':'False'}*।"
+      ],
+      "fork": 1,
+      "ans": "{=(a>=5)?'True':'False'}",
+      "when": "t==='True'"
+     },
+     {
+      "l": 4,
+      "say": [
+       "True and True: the car stayed on the main road.",
+       "True and True: गाड़ी मुख्य सड़क पर ही रही।"
+      ],
+      "end": 1,
+      "when": "t==='True'&&a>=5",
+      "out": "Come in\n"
+     },
+     {
+      "l": 6,
+      "say": [
+       "{=t==='True'?'The second answer was False. *One False is enough* for and.':'After the first False, the age *does not matter*. Python did not even ask.'}",
+       "{=t==='True'?'दूसरा जवाब False था। and के लिए *एक False काफ़ी है*।':'पहले False के बाद उम्र से *फ़र्क़ नहीं पड़ता*। Python ने पूछा ही नहीं।'}"
+      ],
+      "end": 1,
+      "when": "!(t==='True'&&a>=5)",
+      "out": "Sorry\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "or",
+     "or"
+    ],
+    "code": "sunday = {t}\nholiday = {h}\nif sunday or holiday:\n    print(\"Sleep longer\")\nelse:\n    print(\"Off to school\")",
+    "fields": [
+     {
+      "id": "t",
+      "label": [
+       "sunday",
+       "sunday"
+      ],
+      "value": "False",
+      "pick": [
+       [
+        "True",
+        "True"
+       ],
+       [
+        "False",
+        "False"
+       ]
+      ]
+     },
+     {
+      "id": "h",
+      "label": [
+       "holiday",
+       "holiday"
+      ],
+      "value": "True",
+      "pick": [
+       [
+        "True",
+        "True"
+       ],
+       [
+        "False",
+        "False"
+       ]
+      ]
+     }
+    ],
+    "road": {
+     "forks": [
+      {
+       "q": "sunday",
+       "v": "{t}",
+       "leave": "True"
+      },
+      {
+       "q": "holiday",
+       "v": "{h}",
+       "leave": "True"
+      }
+     ],
+     "main": [
+      "To school",
+      "School"
+     ],
+     "exit": [
+      "Sleep",
+      "सोइए"
+     ]
+    },
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "Is it *Sunday*?",
+       "क्या *रविवार* है?"
+      ],
+      "set": {
+       "sunday": "{t}"
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "Is it a *holiday*?",
+       "क्या *छुट्टी* है?"
+      ],
+      "set": {
+       "holiday": "{h}"
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "First question: *{t}*. {=t==='True'?'With or, one True is enough.':'Not yet lost: there is a second question.'}",
+       "पहला सवाल: *{t}*। {=t==='True'?'or के लिए एक True काफ़ी है।':'अभी उम्मीद है: दूसरा सवाल बाक़ी है।'}"
+      ],
+      "fork": 0,
+      "ans": "{t}"
+     },
+     {
+      "l": 3,
+      "say": [
+       "Second question: *{h}*.",
+       "दूसरा सवाल: *{h}*।"
+      ],
+      "fork": 1,
+      "ans": "{h}",
+      "when": "!(t==='True')"
+     },
+     {
+      "l": 4,
+      "say": [
+       "{=t==='True'?'The holiday question was *not asked*. The answer was already clear.':'The second True opened the way.'}",
+       "{=t==='True'?'छुट्टी वाला सवाल *पूछा ही नहीं गया*। जवाब पहले से साफ़ था।':'दूसरे True ने रास्ता खोल दिया।'}"
+      ],
+      "end": 1,
+      "when": "t==='True'||h==='True'",
+      "out": "Sleep longer\n"
+     },
+     {
+      "l": 6,
+      "say": [
+       "*Two* times False. Only then does or give up.",
+       "*दो* बार False। or तभी हार मानता है।"
+      ],
+      "end": 1,
+      "when": "!(t==='True')&&h!=='True'",
+      "out": "Off to school\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "not",
+     "not"
+    ],
+    "code": "locked = {t}\nif not locked:\n    print(\"Open the door\")\nelse:\n    print(\"Find the key\")",
+    "fields": [
+     {
+      "id": "t",
+      "label": [
+       "locked",
+       "locked"
+      ],
+      "value": "True",
+      "pick": [
+       [
+        "True",
+        "True"
+       ],
+       [
+        "False",
+        "False"
+       ]
+      ]
+     }
+    ],
+    "road": {
+     "forks": [
+      {
+       "q": "not locked",
+       "v": "not {t}",
+       "leave": "False"
+      }
+     ],
+     "main": [
+      "Open it",
+      "खोलिए"
+     ],
+     "exit": [
+      "Find a key",
+      "चाबी"
+     ]
+    },
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "What is in the box?",
+       "box में क्या है?"
+      ],
+      "set": {
+       "locked": "{t}"
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "not turns it around: not {t} is *{=t==='True'?'False':'True'}*.",
+       "not इसे पलट देता है: not {t} यानी *{=t==='True'?'False':'True'}*।"
+      ],
+      "fork": 0,
+      "ans": "{=(!(t==='True'))?'True':'False'}"
+     },
+     {
+      "l": 3,
+      "say": [
+       "Read it aloud: *if not locked*. It sounds like a sentence.",
+       "ज़ोर से पढ़िए: *if not locked*। यह एक वाक्य जैसा लगता है।"
+      ],
+      "end": 1,
+      "when": "!(t==='True')",
+      "out": "Open the door\n"
+     },
+     {
+      "l": 5,
+      "say": [
+       "The box still holds True. not changes the *answer*, not the box.",
+       "box में अब भी True है। not *जवाब* को बदलता है, box को नहीं।"
+      ],
+      "end": 1,
+      "when": "t==='True'",
+      "out": "Find the key\n"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "boat",
+   "level": 1,
+   "title": [
+    "Can the boat leave?",
+    "क्या नाव चल सकती है?"
+   ],
+   "goal": [
+    "A driver and enough people. Both are needed.",
+    "चालक भी, और काफ़ी लोग भी। दोनों चाहिए।"
+   ],
+   "code": "driver = True\npeople = 4\nprint(driver and people >= 6)\npeople += 3\nprint(driver and people >= 6)",
+   "lines": [
+    [
+     1,
+     [
+      "The driver is here.",
+      "चालक आ गया है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Four people are waiting.",
+      "चार लोग इंतज़ार में हैं।"
+     ]
+    ],
+    [
+     3,
+     [
+      "True and False: False.",
+      "True and False: False।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Three more come: 7.",
+      "तीन और आए: 7।"
+     ]
+    ],
+    [
+     5,
+     [
+      "True and True: True.",
+      "True and True: True।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "delivery",
+   "level": 1,
+   "title": [
+    "Free delivery",
+    "मुफ़्त delivery"
+   ],
+   "goal": [
+    "A big bill or a member card. One of them is enough.",
+    "बड़ा bill या member card। दोनों में से एक काफ़ी है।"
+   ],
+   "code": "bill = 320\nmember = True\nif bill >= 500 or member:\n    print(\"Delivery is free\")\nelse:\n    print(\"Delivery: 40 rupees\")",
+   "lines": [
+    [
+     1,
+     [
+      "The bill is small.",
+      "bill छोटा है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "But she has the card.",
+      "पर उसके पास card है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "False or True: True.",
+      "False or True: True।"
+     ]
+    ],
+    [
+     4,
+     [
+      "So the first block runs.",
+      "इसलिए पहला block चला।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fan",
+   "level": 2,
+   "title": [
+    "Turn the switch around",
+    "switch को पलटिए"
+   ],
+   "goal": [
+    "not makes the opposite. You can also put it back into the box.",
+    "not उल्टा बना देता है। उसे box में वापस भी रख सकते हैं।"
+   ],
+   "code": "fan_on = False\nif not fan_on:\n    print(\"It is hot in here\")\nfan_on = not fan_on\nprint(\"Fan:\", fan_on)\nfan_on = not fan_on\nprint(\"Fan:\", fan_on)",
+   "lines": [
+    [
+     1,
+     [
+      "The fan is off.",
+      "पंखा बंद है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "not False is True.",
+      "not False यानी True।"
+     ]
+    ],
+    [
+     3,
+     [
+      "The block runs.",
+      "block चला।"
+     ]
+    ],
+    [
+     4,
+     [
+      "The opposite goes into the box: True.",
+      "उल्टा जवाब box में गया: True।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Fan: True",
+      "Fan: True"
+     ]
+    ],
+    [
+     6,
+     [
+      "The same line again: back to False.",
+      "वही line फिर: वापस False।"
+     ]
+    ],
+    [
+     7,
+     [
+      "Fan: False",
+      "Fan: False"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "brackets",
+   "level": 3,
+   "title": [
+    "Brackets change the answer",
+    "brackets से जवाब बदल जाता है"
+   ],
+   "goal": [
+    "Without brackets, and is done before or.",
+    "brackets न हों, तो and पहले होता है, or बाद में।"
+   ],
+   "code": "teacher = True\nstudent = False\ncard = False\nprint(teacher or student and card)\nprint((teacher or student) and card)",
+   "lines": [
+    [
+     1,
+     [
+      "A teacher is at the library door.",
+      "library के दरवाज़े पर एक teacher हैं।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Not a student.",
+      "student नहीं।"
+     ]
+    ],
+    [
+     3,
+     [
+      "The card is at home.",
+      "card घर पर है।"
+     ]
+    ],
+    [
+     4,
+     [
+      "First: False and False. Then True or False: True.",
+      "पहले False and False। फिर True or False: True।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Now the card is needed from everybody: False.",
+      "अब card सबसे माँगा जाता है: False।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "lazy",
+   "level": 3,
+   "title": [
+    "The question that is never asked",
+    "सवाल जो पूछा ही नहीं गया"
+   ],
+   "goal": [
+    "Dividing by 0 stops a program. Here and protects us.",
+    "0 से भाग देने पर program रुक जाता है। यहाँ and हमें बचाता है।"
+   ],
+   "code": "children = 0\ntoffees = 40\nif children != 0 and toffees // children >= 2:\n    print(\"Two for everybody\")\nelse:\n    print(\"Keep them for tomorrow\")\nprint(\"The program is still running\")",
+   "lines": [
+    [
+     1,
+     [
+      "Nobody has come.",
+      "कोई नहीं आया।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Forty toffees.",
+      "चालीस toffees।"
+     ]
+    ],
+    [
+     3,
+     [
+      "children != 0 is False. Python stops here, so nothing is divided by 0.",
+      "children != 0 का जवाब False है। Python यहीं रुकता है, इसलिए 0 से भाग हुआ ही नहीं।"
+     ]
+    ],
+    [
+     6,
+     [
+      "The else block runs.",
+      "else वाला block चला।"
+     ]
+    ],
+    [
+     7,
+     [
+      "No ZeroDivisionError.",
+      "कोई ZeroDivisionError नहीं।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fish",
+   "level": 4,
+   "title": [
+    "Too cold or too warm for the fish",
+    "मछलियों के लिए पानी ठंडा या गरम"
+   ],
+   "goal": [
+    "Not between two edges is the same as below one or above the other.",
+    "दो सीमाओं के बीच न होना, यानी एक से नीचे या दूसरी से ऊपर होना।"
+   ],
+   "code": "water = 31\ngood = 24 <= water <= 28\nprint(\"Good:\", good)\nprint(\"Help them:\", not good)\nprint(\"Help them:\", water < 24 or water > 28)\nnight = True\nif not good and not night:\n    print(\"Call the shop\")\nelse:\n    print(\"Add cool water slowly\")",
+   "lines": [
+    [
+     1,
+     [
+      "Degrees in the fish tank.",
+      "मछली के tank का तापमान।"
+     ]
+    ],
+    [
+     2,
+     [
+      "31 is over the edge: False.",
+      "31 सीमा से ऊपर है: False।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Good: False",
+      "Good: False"
+     ]
+    ],
+    [
+     4,
+     [
+      "not False: True.",
+      "not False: True।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Another way to say the same: True.",
+      "यही बात दूसरे ढंग से: True।"
+     ]
+    ],
+    [
+     6,
+     [
+      "It is night.",
+      "रात है।"
+     ]
+    ],
+    [
+     7,
+     [
+      "not good is True, not night is False. Together: False.",
+      "not good है True, not night है False। साथ में: False।"
+     ]
+    ],
+    [
+     10,
+     [
+      "So we help them ourselves.",
+      "इसलिए ख़ुद मदद करते हैं।"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# Change only the first two lines. Can you get True three times?\na = True\nb = False\nprint(a and b)\nprint(a or b)\nprint(not a or b)",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "boat",
+   "title": [
+    "The deep end of the pool",
+    "pool का गहरा हिस्सा"
+   ],
+   "text": [
+    "Only for people who are at least 10 and can swim. The program forgets the swimming.",
+    "सिर्फ़ उनके लिए, जो कम से कम 10 साल के हैं और तैरना जानते हैं। program तैरना भूल गया।"
+   ],
+   "start": "age = 12\ncan_swim = False\nprint(\"Deep end:\", age >= 10)\n",
+   "solution": "age = 12\ncan_swim = False\nprint(\"Deep end:\", age >= 10 and can_swim)",
+   "hint": [
+    "Both must be True. Which word joins them?",
+    "दोनों True होने चाहिए। कौन-सा शब्द जोड़ेगा?"
+   ],
+   "cases": [
+    {
+     "can_swim": "True"
+    },
+    {
+     "age": "8",
+     "can_swim": "True"
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "delivery",
+   "title": [
+    "Weekend at last",
+    "आख़िर weekend आया"
+   ],
+   "text": [
+    "Saturday or Sunday: no alarm. Now the alarm rings on every day. Why? Repair the if line.",
+    "Saturday हो या Sunday: alarm नहीं। अभी alarm हर दिन बजता है। क्यों? if वाली line ठीक कीजिए।"
+   ],
+   "start": "day = \"Sunday\"\nif day == \"Saturday\" and day == \"Sunday\":\n    print(\"No alarm\")\nelse:\n    print(\"Alarm at 6\")\n",
+   "solution": "day = \"Sunday\"\nif day == \"Saturday\" or day == \"Sunday\":\n    print(\"No alarm\")\nelse:\n    print(\"Alarm at 6\")",
+   "hint": [
+    "One day can never be both. One True should be enough.",
+    "एक ही दिन दोनों नहीं हो सकता। एक True काफ़ी होना चाहिए।"
+   ],
+   "cases": [
+    {
+     "day": "\"Saturday\""
+    },
+    {
+     "day": "\"Monday\""
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "fan",
+   "title": [
+    "The empty seat",
+    "ख़ाली seat"
+   ],
+   "text": [
+    "taken says if somebody sits there. Show if the seat is free.",
+    "taken बताता है कि कोई बैठा है या नहीं। दिखाइए कि seat ख़ाली है या नहीं।"
+   ],
+   "start": "taken = False\nprint(\"Free:\", taken)\n",
+   "solution": "taken = False\nprint(\"Free:\", not taken)",
+   "hint": [
+    "Free is the opposite of taken.",
+    "ख़ाली, taken का उल्टा है।"
+   ],
+   "cases": [
+    {
+     "taken": "True"
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "brackets",
+   "title": [
+    "Mango or lemon, but cold",
+    "आम या नींबू, पर ठंडा"
+   ],
+   "text": [
+    "He wants mango or lemon juice, and it must be cold in both cases. Now warm mango juice says True. Add brackets.",
+    "उसे आम या नींबू का juice चाहिए, और दोनों हालत में ठंडा। अभी गरम आम के juice पर भी True आता है। brackets लगाइए।"
+   ],
+   "start": "mango = True\nlemon = False\ncold = False\nprint(\"Buy it:\", mango or lemon and cold)\n",
+   "solution": "mango = True\nlemon = False\ncold = False\nprint(\"Buy it:\", (mango or lemon) and cold)",
+   "hint": [
+    "Which two belong together? Put them into brackets.",
+    "कौन-से दो साथ हैं? उन्हें brackets में रखिए।"
+   ],
+   "cases": [
+    {
+     "cold": "True"
+    },
+    {
+     "mango": "False",
+     "lemon": "True",
+     "cold": "True"
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "lazy",
+   "title": [
+    "Runs in one over",
+    "एक over में runs"
+   ],
+   "text": [
+    "The match has not started, overs is 0. Python stops with an error. Change the order of the two questions.",
+    "match शुरू नहीं हुआ, overs में 0 है। Python error देकर रुकता है। दोनों सवालों का क्रम बदलिए।"
+   ],
+   "start": "overs = 0\nruns = 0\nfast = runs / overs > 8 and overs > 0\nprint(\"Fast start:\", fast)\n",
+   "solution": "overs = 0\nruns = 0\nfast = overs > 0 and runs / overs > 8\nprint(\"Fast start:\", fast)",
+   "hint": [
+    "The question that protects you must come first.",
+    "जो सवाल बचाता है, उसे पहले आना चाहिए।"
+   ],
+   "cases": [
+    {
+     "overs": "2",
+     "runs": "25"
+    },
+    {
+     "overs": "5",
+     "runs": "20"
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "like": "fish",
+   "title": [
+    "A user name that does not fit",
+    "user name जो ठीक नहीं"
+   ],
+   "text": [
+    "A user name needs 4 to 12 letters. Show True when it is too short or too long. Now it never says True.",
+    "user name में 4 से 12 अक्षर चाहिए। बहुत छोटा या बहुत लंबा हो, तो True दिखाइए। अभी True कभी नहीं आता।"
+   ],
+   "start": "name = \"Al\"\nprint(\"Wrong length:\", len(name) < 4 and len(name) > 12)\n",
+   "solution": "name = \"Al\"\nprint(\"Wrong length:\", len(name) < 4 or len(name) > 12)",
+   "hint": [
+    "Can a name be too short and too long at the same time?",
+    "क्या नाम एक साथ बहुत छोटा और बहुत लंबा हो सकता है?"
+   ],
+   "cases": [
+    {
+     "name": "\"Meenakshi\""
+    },
+    {
+     "name": "\"SuperCricketFan\""
+    }
+   ]
+  }
+ ],
+ "hero": "ticket = True\nage = 3\nif ticket and age >= 5:\n    print(\"Come in\")\nelse:\n    print(\"Sorry\")"
+}
