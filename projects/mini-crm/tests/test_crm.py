@@ -93,6 +93,12 @@ def test_one_enquiry_gives_one_deal(week):
         crm.start(week, e["customer_id"], e["message"], "Call", date.today(), enquiry=e["id"])
 
 
+def test_only_a_question_leaves_the_list_and_stays_in_the_story(week):
+    e = crm.waiting(week)[1]
+    crm.answered(week, e["id"])
+    assert e["id"] not in [x["id"] for x in crm.waiting(week)] and crm.story(week, e["customer_id"])[0]["note"] == f"Answered: {e['message']}"
+
+
 # ---- the list of the day
 def test_today_has_the_longest_waiting_first(week):
     t = crm.today(week)

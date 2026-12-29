@@ -106,14 +106,33 @@ with right:
         if i:
             b.button("Separate", key=f"s{r['id']}", on_click=apart, args=(r["id"],))
 
+    if st.button("🤖 Three lines before the call"):
+        try:
+            with st.spinner("The AI on this computer is reading …"):
+                good, bad = brief.before_call(con, ids[0])
+            for k, line in good.items():
+                st.text(f"{k}: {line}")
+            st.caption("Written by an AI from the story below. Every number was checked by Python." + (f" {len(bad)} line(s) with a wrong number were left out." if bad else ""))
+        except Exception as x:                                          # no AI, no problem: the story is right below
+            st.warning(f"The AI did not answer ({type(x).__name__}). The whole story is below.")
+    st.subheader("The whole story")
+    with st.container(height=300):
+        for s in crm.story(con, ids[0]):
+            a, b = st.columns([1, 4])
+            a.caption(day(s["at"]))
+            b.text(f"{KIND.get(s['kind'], s['kind'])}: {s['note']}")
+
     for e in [e for e in crm.waiting(con) if e["customer_id"] in ids]:
         with st.form(f"new{e['id']}"):
             st.text(f"New enquiry: {e['message']}")
             what = st.text_input("What does the customer want?", e["message"][:200])
             a, b = st.columns(2)
             step, on = a.text_input("Next step", "Call"), b.date_input("On", now)
-            if st.form_submit_button("Start a deal"):
+            a, b = st.columns(2)
+            if a.form_submit_button("Start a deal"):
                 save(lambda: crm.start(con, e["customer_id"], what, step, on, enquiry=e["id"]))
+            if b.form_submit_button("Only a question: answered"):
+                save(lambda: crm.answered(con, e["id"]))
 
     for d in crm.deals(con, ids[0]):
         if d["stage"] not in crm.OPEN:
@@ -130,18 +149,4 @@ with right:
             if st.form_submit_button("Save the talk"):
                 save(lambda: crm.talked(con, d["id"], said, stage, step, on, crm.paise(price), why))
 
-    if st.button("🤖 Three lines before the call"):
-        try:
-            with st.spinner("The AI on this computer is reading …"):
-                good, bad = brief.before_call(con, ids[0])
-            for k, line in good.items():
-                st.text(f"{k}: {line}")
-            st.caption("Written by an AI from the story below. Every number was checked by Python." + (f" {len(bad)} line(s) with a wrong number were left out." if bad else ""))
-        except Exception as x:                                          # no AI, no problem: the story is right below
-            st.warning(f"The AI did not answer ({type(x).__name__}). The whole story is below.")
-    st.subheader("The whole story")
-    for s in crm.story(con, ids[0]):
-        a, b = st.columns([1, 4])
-        a.caption(f"{day(s['at'])}")
-        b.text(f"{KIND.get(s['kind'], s['kind'])}: {s['note']}")
 con.close()

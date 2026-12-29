@@ -168,6 +168,14 @@ def waiting(con):
     return con.execute("SELECT * FROM enquiries e WHERE status = 'open' AND NOT EXISTS (SELECT 1 FROM deals WHERE enquiry_id = e.id) ORDER BY id").fetchall()
 
 
+def answered(con, enquiry):
+    """Only a question, no new deal. It leaves the list and stays in the story."""
+    with con:
+        e = con.execute("SELECT customer_id, message FROM enquiries WHERE id = ?", (enquiry,)).fetchone()
+        con.execute("UPDATE enquiries SET status = 'done' WHERE id = ?", (enquiry,))
+        shop.note(con, e["customer_id"], "done", f"Answered: {e['message'][:200]}")
+
+
 # ---- the card
 def story(con, customer):
     """Everything that ever happened with this person, on all of his cards. The newest first."""
