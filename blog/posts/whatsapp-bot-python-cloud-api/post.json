@@ -103,27 +103,27 @@
    "Forty messages, two mistakes"
   ],
   [
-   182,
+   181,
    "Some words always call a person"
   ],
   [
-   207,
+   206,
    "When a person takes over"
   ],
   [
-   233,
+   232,
    "Two doors to WhatsApp"
   ],
   [
-   259,
+   258,
    "What Meta charges"
   ],
   [
-   279,
+   278,
    "Three rules of Meta"
   ],
   [
-   296,
+   295,
    "The server, safe and calm"
   ],
   [
@@ -131,11 +131,11 @@
    "Connect the real test number"
   ],
   [
-   361,
+   360,
    "A new client is two files"
   ],
   [
-   389,
+   388,
    "A demo in five minutes"
   ],
   [
@@ -143,7 +143,7 @@
    "Agree on this in writing"
   ],
   [
-   423,
+   422,
    "What you can do now"
   ],
   [
@@ -151,7 +151,7 @@
    "Take the code"
   ],
   [
-   446,
+   445,
    "Your challenge"
   ]
  ],
@@ -162,5 +162,5 @@
  "turn": "Write seven answers for a shop that you know. Ask the bot twenty questions. How many were right?",
  "share": "A WhatsApp bot in Python that only sends the owner's own words, free: ",
  "needs": "Python 3.11 or newer",
- "seconds": 477
+ "seconds": 476
 }
