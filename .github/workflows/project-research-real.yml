@@ -1,0 +1,27 @@
+name: "Project — Research agent: real run"
+on:
+  workflow_dispatch:
+    inputs:
+      models: {description: "Ollama models, with spaces", default: "qwen3.5:4b"}
+      questions: {description: "Questions, with |", default: "Octopuses are colour-blind. How do they still match the colours around them?"}
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: projects/research-agent
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -r requirements.txt
+      - run: curl -fsSL https://ollama.com/install.sh | sh >/dev/null 2>&1; (ollama serve >/dev/null 2>&1 &); sleep 5; ollama --version
+      - run: for m in $MODELS; do [[ "$m" =~ ^[a-z0-9.:/_-]+$ ]] && ollama pull "$m" >/dev/null 2>&1; done; ollama list; nproc; free -h | head -2
+        env: {MODELS: "${{ inputs.models }}"}
+      - run: python tests/real_run.py; ollama ps
+        env: {MODELS: "${{ inputs.models }}", QUESTIONS: "${{ inputs.questions }}", PYTHONUNBUFFERED: "1"}
+      - uses: actions/upload-artifact@v4
+        with: {name: real, path: projects/research-agent/real}
