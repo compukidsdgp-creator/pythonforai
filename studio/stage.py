@@ -62,5 +62,7 @@ STAGEJS = r"""
 const RC={sleep:'#3b5b8c',listen:'#22d3ff',think:'#ffd43b',speak:'#58c17c',no:'#ff5a5a'};
 function ringLife(el,t,st){el.querySelectorAll('.rng').forEach(r=>{const c=RC[st],sp={sleep:1,listen:4,think:6,speak:5,no:7}[st];r.querySelector('g').setAttribute('stroke',c);r.querySelector('.in').setAttribute('stroke',c);r.querySelectorAll('stop').forEach(s=>s.setAttribute('stop-color',c));
  r.querySelectorAll('line').forEach((l,i)=>{const w=Math.abs(Math.sin(t*sp+i*(st==='speak'?.52:.26)));let g=14+(st==='listen'||st==='speak'||st==='no'?46:18)*w;if(st==='think')g=14+46*(((i/48-t*.9)%1+1)%1);l.setAttribute('y2',-118-g);});});}
+// where a hand is: the arm turns round the shoulder
+function hand(s,t,ph,dance){const a=(s<0?1:-1)*Math.sin(t*(3+dance*4)+ph+(s<0?0:.8))*(9+dance*22)*Math.PI/180,x=s*58,y=-56;return [s*66+x*Math.cos(a)-y*Math.sin(a),-78+x*Math.sin(a)+y*Math.cos(a)];}
 function pupLife(p,t,ph,dance){p.querySelectorAll('.armL').forEach(a=>a.setAttribute('transform',`rotate(${Math.sin(t*(3+dance*4)+ph)*(9+dance*22)} -66 -78)`));p.querySelectorAll('.armR').forEach(a=>a.setAttribute('transform',`rotate(${-Math.sin(t*(3+dance*4)+ph+.8)*(9+dance*22)} 66 -78)`));p.querySelectorAll('.spk').forEach((a,i)=>a.setAttribute('r',30+dance*5*Math.abs(Math.sin(t*9+i))));}
 """

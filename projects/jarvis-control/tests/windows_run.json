@@ -1,0 +1,104 @@
+[
+ {
+  "said": "कैलकुलेटर खोलो",
+  "answer": "कैलकुलेटर खोल रहा हूँ।",
+  "ms": 13,
+  "new": [
+   "Calculator"
+  ],
+  "playing": false
+ },
+ {
+  "said": "नोटपैड खोलो",
+  "answer": "नोटपैड खोल रहा हूँ।",
+  "ms": 6,
+  "new": [
+   "Untitled - Notepad"
+  ],
+  "playing": false
+ },
+ {
+  "said": "पेंट खोलो",
+  "answer": "पेंट खोल रहा हूँ।",
+  "ms": 42,
+  "new": [
+   "Untitled - Paint"
+  ],
+  "playing": false
+ },
+ {
+  "said": "शॉपिंग लिस्ट खोलो",
+  "answer": "मिल गई। फ़ाइल खोल रहा हूँ।",
+  "ms": 206,
+  "new": [
+   "shopping list.txt - Notepad"
+  ],
+  "playing": false
+ },
+ {
+  "said": "टाइम टेबल दिखाओ",
+  "answer": "मिल गई। फ़ाइल खोल रहा हूँ।",
+  "ms": 48,
+  "new": [
+   "timetable - Paint"
+  ],
+  "playing": false
+ },
+ {
+  "said": "मेरा रिज़्यूमे खोलो",
+  "answer": "मिल गई। फ़ाइल खोल रहा हूँ।",
+  "ms": 37,
+  "new": [
+   "resume.pdf - Profile 1 - Microsoft​ Edge"
+  ],
+  "playing": false
+ },
+ {
+  "said": "एडमिट कार्ड खोलो",
+  "answer": "मिल गई। फ़ाइल खोल रहा हूँ।",
+  "ms": 46,
+  "new": [
+   "admit-card.pdf and 1 more page - Profile 1 - Microsoft​ Edge"
+  ],
+  "playing": false
+ },
+ {
+  "said": "डाउनलोड फ़ोल्डर खोलो",
+  "answer": "फ़ोल्डर खोल रहा हूँ।",
+  "ms": 60,
+  "new": [
+   "Downloads - File Explorer"
+  ],
+  "playing": false
+ },
+ {
+  "said": "बारिश वाला गाना चलाओ",
+  "answer": "गाना चला रहा हूँ।",
+  "ms": 73,
+  "new": [],
+  "playing": true
+ },
+ {
+  "said": "गाना बंद करो",
+  "answer": "गाना बंद कर दिया।",
+  "ms": 2,
+  "new": [],
+  "playing": false
+ },
+ {
+  "said": "पुरानी फ़ाइलें डिलीट करो",
+  "answer": "यह काम मैं आवाज़ से नहीं करता। इसे आप ख़ुद कीजिए।",
+  "ms": 2,
+  "new": [],
+  "playing": false
+ },
+ {
+  "said": "ब्राउज़र खोलो",
+  "answer": "ब्राउज़र खोल रहा हूँ।",
+  "ms": 3,
+  "new": [
+   "Google and 2 more pages - Profile 1 - Microsoft​ Edge"
+  ],
+  "playing": false
+ }
+]
