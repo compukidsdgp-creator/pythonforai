@@ -35,12 +35,6 @@ load = lambda f: np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "
 ears.to_text(np.zeros(16000, np.float32))
 mouth.make("तैयार")
 log, wrong = [], 0
-for ask in ["जार्विस, मेरा रेज़्यूमे खोलो।", "जार्विस, मेरा रेज्यूमे खोलो।", "जार्विस, रिज़्यूमे खोलो।", "जार्विस, सेल्स रिपोर्ट खोलो।"]:
-    f = OUT / (clips.key("rohit", ask) + ".opus")
-    if f.exists():
-        did.clear()
-        heard = ears.to_text(load(f))
-        print(json.dumps(dict(said="TRY " + ask, heard=heard, answer=hands.do(jarvis.called(heard) or ""), did=did), ensure_ascii=False), flush=True)
 for scene in SPEC["scenes"]:
     for ask, reply in zip(scene["say"], scene["say"][1:]):
         if not (isinstance(reply, dict) and "jarvis" in reply):
