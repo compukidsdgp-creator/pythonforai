@@ -123,6 +123,30 @@ The approved sample is `learn/lessons/for-loops` built with `learn/template.html
 - **Release:** the owner approves in the admin, Lessons. `learn/release.py` publishes only approved lessons whose date has come.
 - Every lesson must pass `PYODIDE_DIR=... python3 learn/test_all.py <lesson>` before it is shown. Nothing goes on the website without the owner's approval.
 
+## Practical protocol (LOCKED by the owner, 30 Dec 2026)
+
+"We are teaching professional applications." Every new or remade video must engage through its practical use, and students must learn the workflow and why each step matters. No change to this section without the owner's OK.
+
+**Before writing (the plan):** write the block `practical` in the spec: the real problem and who has it, what the student can do afterwards, the workflow with a reason for every step, the setup commands, the limits, and what a viewer changes for his own use or client. If the problem or the use is weak, choose another example first.
+
+**In the video:**
+1. The real program is seen working within the first 75 seconds. Recorded screens (`studio/record/`), not drawn pages. Drawn worlds only for the cold open, short explanations and the run-through.
+2. The workflow is shown as numbered steps in order. For every step: what happens, why it is needed, and what goes wrong without it.
+3. The whole setup is on the screen, every command, in the order in which a beginner types it.
+4. One real mistake, its effect, and the repair.
+5. The limits are said honestly: what a real business still needs. Nothing is shown early that is taken back later.
+6. "Make it your own": what to change, how to test it, and for freelancer videos how to demo it and hand it over. No income promises.
+7. Difficult words are explained in the sentence where they first appear. More than half of the time is doing, not talking about it.
+
+**Checks (all three, for every video):**
+- A. The automatic check passes: `tools/practical/check.py`. A test refuses a finished video without it.
+- B. A reviewer who has not seen the build reads only the script and pictures as a student, and must be able to answer: Which problem is solved, and for whom? What are the steps, in order? Why this order? Can I install and run it with only this video? What can go wrong? What would I change for my own shop, office or client? What is still missing for real use? Each question without a clear answer sends the script back.
+- C. The setup is followed from an empty folder on a fresh computer (GitHub), with exactly the commands of the video.
+
+**After every four videos:** compare them with this list, look at the viewers' comments and the watch time when they exist, and write what must improve into `plan/practical_rework.md`.
+
+Drawn screens and simulations are allowed only where a real recording is impossible (for example a paid account), and then the video says so.
+
 ## Quality gate for sprint builds (owner, 28 Dec 2026: "we must not compromise on quality")
 
 Quality comes before the number of videos or lessons. One build at a time. Never shorten or skip a check to reach the next slot. If a slot comes while a build is unfinished, finish that build first and let the queue move.
@@ -133,7 +157,7 @@ Quality comes before the number of videos or lessons. One build at a time. Never
 - The independent checker found no open problem, and the SEO score is 90 or more.
 - Every voice line was checked against the script. Lines that sound wrong were recorded again.
 - Stills of every scene, the thumbnail and the reels were looked at: nothing cut off, no overlap, readable on a phone, "AI" in yellow.
-- Practical (owner, 30 Dec 2026): the real program is recorded and shown, the whole setup is on screen, and freelancer videos show how to change, demo and hand over the project. See `plan/practical_rework.md`.
+- The practical protocol below is met: `python3 tools/practical/check.py <video id>` passes, and the reviewer could answer all seven questions.
 - It does not repeat the hook, the example or the scene order of the last three videos. Each one needs its own idea and its own camera moves.
 - Must-include notes, disclaimers and "Safe for ads" rules are met. No class advertising in the description.
 

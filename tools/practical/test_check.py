@@ -1,0 +1,33 @@
+import copy
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).parent))
+import check as C
+
+LONG = "x" * 200
+GOOD = {"scenes": [{"id": i, "say": [LONG]} for i in ("hook", "live", "setup", "flow", "wrong", "limits", "own", "outro")],
+        "practical": {"problem": "A small shop loses enquiries that come in at night.", "learn": "The student can build and explain the four steps.", "your_own": "Change the name, the goods and the reply in client.toml.",
+                      "workflow": [["Save", "first, so that nothing is lost"], ["Reply", "at once, the customer is waiting"], ["Sort", "later, because the AI is slow"]],
+                      "roles": {"see_it": ["live"], "setup": ["setup"], "workflow": ["flow"], "mistake": ["wrong"], "limits": ["limits"], "your_own": ["own"]},
+                      "setup": ["python a.py"], "screens": "none: this video has no program with a window, only a terminal"}}
+
+
+def test_good():
+    assert C.problems(GOOD, "<span>python</span> a.py", "python a.py") == []
+
+
+@pytest.mark.parametrize("change,word", [
+    (lambda s: s.pop("practical"), "no block"), (lambda s: s["practical"].update(problem="sales"), "problem"), (lambda s: s["practical"]["workflow"].pop(), "workflow"),
+    (lambda s: s["practical"]["roles"].pop("mistake"), "mistake"), (lambda s: s["practical"]["roles"].update(see_it=["nothing"]), "does not exist"), (lambda s: s["practical"]["roles"].update(see_it=["own"]), "running program"),
+    (lambda s: s["practical"].update(screens="nowhere"), "no pictures"), (lambda s: s["practical"].update(setup=["ollama pull x"]), "not on the screen"), (lambda s: s["scenes"].extend({"id": f"t{i}", "say": [LONG]} for i in range(6)), "doing")])
+def test_bad(change, word):
+    s = copy.deepcopy(GOOD)
+    change(s)
+    assert any(word in x for x in C.problems(s, "<span>python</span> a.py", "python a.py"))
+
+
+def test_every_finished_video_since_the_rule():
+    assert {v: C.check(v) for v in C.due() if C.check(v)} == {}

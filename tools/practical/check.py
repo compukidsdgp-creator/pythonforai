@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""The practical check (locked by the owner, 30 December 2026):  python3 tools/practical/check.py <video id>
+Every video teaches a professional application. A new or remade video is not finished until this passes.
+The spec carries a block "practical":
+  problem   who has which problem today, in one sentence
+  learn     what the student can do or explain afterwards
+  workflow  [[step, why it is there and why at this place], ...]  3 to 7 steps, in order
+  roles     {"see_it": [scene ids], "setup": [...], "workflow": [...], "mistake": [...], "limits": [...], "your_own": [...]}
+  setup     every command that a viewer needs, exactly as on the screen
+  screens   folder in studio/screens with pictures of the real program (or "none: reason")
+  your_own  what the viewer changes to use it for himself or a client"""
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SINCE = "2026-12-30"
+ROLES = ("see_it", "setup", "workflow", "mistake", "limits", "your_own")
+SEE_BY, HANDS_ON = 75, .55                                     # the running program within 75 seconds; more than half of the time is doing, not talking
+
+
+def seconds(scene):
+    return sum(len(x if isinstance(x, str) else next(iter(x.values()))) for x in scene["say"]) * .075 + scene.get("hold", 0)
+
+
+def problems(spec, page="", readme=""):
+    p, out = spec.get("practical"), []
+    if not p:
+        return ["the spec has no block 'practical'"]
+    for k in ("problem", "learn", "your_own"):
+        if len(str(p.get(k, ""))) < 30:
+            out.append(f"{k}: say it in a full sentence")
+    w = p.get("workflow", [])
+    if not 3 <= len(w) <= 7 or any(len(x) != 2 or len(x[1]) < 20 for x in w):
+        out.append("workflow: 3 to 7 steps, each with the reason why it is there")
+    ids, at, t = {s["id"]: s for s in spec["scenes"]}, {}, 0
+    for s in spec["scenes"]:
+        at[s["id"]] = t
+        t += seconds(s)
+    roles = p.get("roles", {})
+    for r in ROLES:
+        if not roles.get(r):
+            out.append(f"no scene for: {r}")
+        out += [f"{r}: scene {i} does not exist" for i in roles.get(r, []) if i not in ids]
+    seen = [at[i] for i in roles.get("see_it", []) if i in at]
+    if seen and min(seen) > SEE_BY:
+        out.append(f"the running program comes only after {min(seen):.0f} seconds, the limit is {SEE_BY}")
+    doing = {i for r in ROLES if r != "limits" for i in roles.get(r, []) if i in ids}
+    share = sum(seconds(ids[i]) for i in doing) / max(t, 1)
+    if share < HANDS_ON:
+        out.append(f"only {share:.0%} of the video is doing, at least {HANDS_ON:.0%} is needed")
+    if not p.get("setup"):
+        out.append("setup: no commands")
+    flat = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", page)))
+    for c in p.get("setup", []):
+        if page and c not in flat:
+            out.append(f"this command is not on the screen: {c}")
+        if readme and c not in readme:
+            out.append(f"this command is not in the README: {c}")
+    s = str(p.get("screens", ""))
+    if s.startswith("none:"):
+        if len(s) < 30:
+            out.append("screens: give the reason why there are none")
+    elif not s or not list((ROOT / "studio/screens" / s).glob("*.jpg")):
+        out.append("screens: no pictures of the real program")
+    elif page and f"screens/{s}/" not in page:
+        out.append("screens: the video does not show the recorded pictures")
+    return out
+
+
+def check(video):
+    spec = json.loads((ROOT / f"studio/specs/{video}.json").read_text(encoding="utf-8"))
+    page, project = ROOT / f"studio/templates/{video}.html", spec.get("practical", {}).get("project")
+    readme = ROOT / f"projects/{project}/README.md" if project else None
+    return problems(spec, page.read_text(encoding="utf-8") if page.exists() else "", readme.read_text(encoding="utf-8") if readme and readme.exists() else "")
+
+
+def due():
+    """Videos that were finished since the rule began."""
+    plan = json.loads((ROOT / "posting/plan.json").read_text(encoding="utf-8"))
+    return [v["id"] for v in plan["longs"] if v.get("finished", "") >= SINCE]
+
+
+if __name__ == "__main__":
+    bad = 0
+    for v in sys.argv[1:] or due():
+        found = check(v)
+        bad += bool(found)
+        print(f"{v}: " + ("practical check passed" if not found else "NOT READY"))
+        [print("  -", x) for x in found]
+    sys.exit(bool(bad))

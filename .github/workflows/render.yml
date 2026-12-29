@@ -19,6 +19,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check the video id
         run: '[[ "$VIDEO_ID" =~ ^[a-z0-9_]+$ ]] && test -f "studio/specs/$VIDEO_ID.json" && test -f "studio/templates/$VIDEO_ID.html"'
+      - name: The practical check (locked by the owner, 30 Dec 2026). Videos that he approved before stay as they are
+        run: jq -e --arg v "$VIDEO_ID" '.approved[$v]' posting/ledger.json >/dev/null || python3 tools/practical/check.py "$VIDEO_ID"
       - name: Install
         timeout-minutes: 8
         run: |
