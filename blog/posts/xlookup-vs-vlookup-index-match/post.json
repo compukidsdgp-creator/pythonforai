@@ -92,55 +92,55 @@
    "One new column"
   ],
   [
-   26,
+   27,
    "The practice file"
   ],
   [
-   42,
+   45,
    "VLOOKUP: four parts"
   ],
   [
-   63,
+   67,
    "Trap 1: no FALSE"
   ],
   [
-   95,
+   99,
    "Trap 2: a new column"
   ],
   [
-   116,
+   121,
    "INDEX-MATCH: a team of two"
   ],
   [
-   135,
+   141,
    "XLOOKUP: straight to the answer"
   ],
   [
-   155,
+   162,
    "Left, and from the end"
   ],
   [
-   177,
+   186,
    "When all three fail"
   ],
   [
-   195,
+   204,
    "Which one to use"
   ],
   [
-   222,
+   233,
    "Lookup Doctor"
   ],
   [
-   244,
+   254,
    "Three ways to one price"
   ],
   [
-   262,
+   272,
    "Take the files"
   ],
   [
-   278,
+   287,
    "Your challenge"
   ]
  ],
@@ -151,5 +151,5 @@
  "turn": "Add a column to the practice file and see who breaks. Then check one real file and tell us: how many formulas were at risk?",
  "share": "One new column, and VLOOKUP reads the wrong price. A free practice file: ",
  "needs": "Excel, Google Sheets or LibreOffice 24.8+. Python 3.10+ only for the tool",
- "seconds": 314
+ "seconds": 323
 }
