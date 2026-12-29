@@ -34,7 +34,7 @@ hands.player.stop = lambda: did.append("stop") or True
 load = lambda f: np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(f), "-f", "f32le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout, np.float32)
 ears.to_text(np.zeros(16000, np.float32))
 mouth.make("तैयार")
-log = []
+log, wrong = [], 0
 for scene in SPEC["scenes"]:
     for ask, reply in zip(scene["say"], scene["say"][1:]):
         if not (isinstance(reply, dict) and "jarvis" in reply):
@@ -50,7 +50,7 @@ for scene in SPEC["scenes"]:
         t3 = time.time()
         log.append(dict(said=ask, heard=heard, did=did[0] if did else None, answer=answer, hear=round(t1 - t0, 1), find=round(t2 - t1, 2), make=round(t3 - t2, 1)))
         print(json.dumps(log[-1], ensure_ascii=False), flush=True)
-        assert answer == reply["jarvis"], f"Jarvis said {answer!r}"
+        wrong += answer != reply["jarvis"]
         if "चला रहा" in reply["jarvis"]:                          # in the video we also hear the song: our own tune
             with wave.open(str(hands.HOME / "Music/barish.wav")) as w:
                 tune = np.frombuffer(w.readframes(int(w.getframerate() * 4)), np.int16) / 32768 * 1.1
@@ -59,4 +59,5 @@ for scene in SPEC["scenes"]:
             sound = np.concatenate([sound, np.zeros(int(rate * .15)), tune])
         sf.write("a.wav", sound, rate)
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", "a.wav", "-c:a", "libopus", "-b:a", "64k", str(OUT / (clips.key("jarvis", reply["jarvis"]) + ".opus"))], check=True)
+assert not wrong, f"{wrong} orders were not understood"
 (HERE / "real_talk.json").write_text(json.dumps(dict(day=time.strftime("%d %b %Y"), ears=ears.MODEL, voice=mouth.VOICE, talk=log), ensure_ascii=False, indent=1), encoding="utf-8")
