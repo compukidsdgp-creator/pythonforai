@@ -1,0 +1,535 @@
+{
+ "when": "2026-12-29",
+ "shots": [
+  "board_0",
+  "board_1",
+  "board_2",
+  "board_3",
+  "board_4",
+  "board_5",
+  "board_6",
+  "board_7",
+  "board_8",
+  "board_done"
+ ],
+ "practice": "30 practice enquiries are in shop.db. Now: streamlit run board.py --server.port 8502 --server.address localhost\n",
+ "board_new": [
+  [
+   14,
+   29
+  ],
+  [
+   29,
+   28
+  ],
+  [
+   43,
+   26
+  ],
+  [
+   58,
+   25
+  ],
+  [
+   72,
+   23
+  ],
+  [
+   87,
+   22
+  ],
+  [
+   101,
+   20
+  ],
+  [
+   115,
+   19
+  ]
+ ],
+ "a_sorted": [
+  [
+   1,
+   "5 cotton kurta chahiye, 20 February ko shaadi hai",
+   "hot",
+   "Wedding date and quantity specified.",
+   "ai",
+   "instagram"
+  ],
+  [
+   2,
+   "Need 40 T-shirts with print for college fest next Friday",
+   "hot",
+   "Specific date and quantity requested.",
+   "ai",
+   "website"
+  ],
+  [
+   3,
+   "red silk saree ka order dena hai, aaj delivery ho sakti hai?",
+   "hot",
+   "Customer wants to buy today.",
+   "ai",
+   "whatsapp"
+  ],
+  [
+   4,
+   "I want to buy 3 school uniforms, size 30, before Monday",
+   "hot",
+   "Specific date and quantity requested.",
+   "ai",
+   "google"
+  ],
+  [
+   5,
+   "Papa ke liye 2 formal shirt size 42, kal shop aa raha hoon lene",
+   "hot",
+   "Buying today for father",
+   "ai",
+   "whatsapp"
+  ],
+  [
+   6,
+   "20 aprons for our cafe, please send the bill, we need them this week",
+   "hot",
+   "Order with delivery date",
+   "ai",
+   "website"
+  ],
+  [
+   7,
+   "Wedding on 2 March, need sherwani and 6 matching pagdi",
+   "hot",
+   "Specific date and quantity requested.",
+   "ai",
+   "instagram"
+  ],
+  [
+   8,
+   "Yeh blue lehenga book kar dijiye, advance kaise bhejun?",
+   "hot",
+   "Customer wants to book now.",
+   "ai",
+   "instagram"
+  ],
+  [
+   9,
+   "100 pcs plain dupatta chahiye wholesale, 10 din mein",
+   "hot",
+   "Specific quantity and deadline requested.",
+   "ai",
+   "google"
+  ],
+  [
+   10,
+   "Please keep the black jacket in size L for me, I will pay today",
+   "hot",
+   "Customer wants to buy now.",
+   "ai",
+   "shop"
+  ],
+  [
+   11,
+   "cotton saree ka price kya hai?",
+   "warm",
+   "Asking about price.",
+   "ai",
+   "instagram"
+  ],
+  [
+   12,
+   "Do you have kids kurta in yellow?",
+   "warm",
+   "Asking about product details.",
+   "ai",
+   "website"
+  ],
+  [
+   13,
+   "Is this dress available in XL?",
+   "warm",
+   "Asking about size availability.",
+   "ai",
+   "instagram"
+  ],
+  [
+   14,
+   "Kya aap Asansol mein delivery karte ho?",
+   "warm",
+   "Asking about delivery location.",
+   "ai",
+   "whatsapp"
+  ],
+  [
+   15,
+   "What is the rate for woollen shawls?",
+   "warm",
+   "Asking price only.",
+   "ai",
+   "google"
+  ],
+  [
+   16,
+   "Lehenga ki range batao",
+   "cold",
+   "Only asking for information.",
+   "ai",
+   "instagram"
+  ],
+  [
+   17,
+   "Can you stitch blouse also? charges?",
+   "cold",
+   "Not interested in buying now.",
+   "ai",
+   "shop"
+  ],
+  [
+   18,
+   "Do you give a discount on two sarees?",
+   "warm",
+   "Asking about price and deal.",
+   "ai",
+   "website"
+  ],
+  [
+   19,
+   "size chart bhej sakte ho kya",
+   "warm",
+   "Asking for size chart.",
+   "ai",
+   "whatsapp"
+  ],
+  [
+   20,
+   "Which fabric is better for summer, linen or cotton? Looking for shirts",
+   "cold",
+   "Just asking, no order.",
+   "ai",
+   "google"
+  ],
+  [
+   21,
+   "Mujhe job chahiye sales ka, 2 saal experience",
+   "cold",
+   "Job request, not buying clothes.",
+   "ai",
+   "website"
+  ],
+  [
+   22,
+   "We make websites at low cost. Interested?",
+   "cold",
+   "Not interested in clothing.",
+   "ai",
+   "website"
+  ],
+  [
+   23,
+   "bas dekh raha tha, abhi kuch nahi chahiye",
+   "cold",
+   "No wish to buy now.",
+   "ai",
+   "instagram"
+  ],
+  [
+   24,
+   "Nice collection!",
+   "warm",
+   "Interested but no order.",
+   "ai",
+   "instagram"
+  ],
+  [
+   25,
+   "Wrong number sorry",
+   "cold",
+   "No interest in clothing.",
+   "ai",
+   "whatsapp"
+  ],
+  [
+   26,
+   "Do you repair mobile phones?",
+   "cold",
+   "Not about clothes.",
+   "ai",
+   "google"
+  ],
+  [
+   27,
+   "Your shop needs a loan? Call us today",
+   "cold",
+   "Job request, not buying clothes.",
+   "ai",
+   "website"
+  ],
+  [
+   28,
+   "Agle saal shayad kuch lenge, abhi budget nahi hai",
+   "cold",
+   "No immediate purchase intent.",
+   "ai",
+   "whatsapp"
+  ],
+  [
+   29,
+   "Internship for my college project please",
+   "cold",
+   "Not interested in buying clothes.",
+   "ai",
+   "website"
+  ],
+  [
+   30,
+   "hi",
+   "warm",
+   "Asking hello without specific order.",
+   "ai",
+   "whatsapp"
+  ]
+ ],
+ "a_30": [
+  [
+   1,
+   "5 cotton kurta chahiye, 20 February ko shaadi hai",
+   "hot",
+   "Wedding date and quantity specified.",
+   "ai",
+   "instagram"
+  ],
+  [
+   2,
+   "Need 40 T-shirts with print for college fest next Friday",
+   "hot",
+   "Specific date and quantity requested.",
+   "ai",
+   "website"
+  ],
+  [
+   3,
+   "red silk saree ka order dena hai, aaj delivery ho sakti hai?",
+   "hot",
+   "Customer wants to buy today.",
+   "ai",
+   "whatsapp"
+  ],
+  [
+   4,
+   "I want to buy 3 school uniforms, size 30, before Monday",
+   "hot",
+   "Specific date and quantity requested.",
+   "ai",
+   "google"
+  ],
+  [
+   5,
+   "Papa ke liye 2 formal shirt size 42, kal shop aa raha hoon lene",
+   "hot",
+   "Buying today for father",
+   "ai",
+   "whatsapp"
+  ],
+  [
+   6,
+   "20 aprons for our cafe, please send the bill, we need them this week",
+   "hot",
+   "Order with delivery date",
+   "ai",
+   "website"
+  ],
+  [
+   7,
+   "Wedding on 2 March, need sherwani and 6 matching pagdi",
+   "hot",
+   "Specific date and quantity requested.",
+   "ai",
+   "instagram"
+  ],
+  [
+   8,
+   "Yeh blue lehenga book kar dijiye, advance kaise bhejun?",
+   "hot",
+   "Customer wants to book now.",
+   "ai",
+   "instagram"
+  ],
+  [
+   9,
+   "100 pcs plain dupatta chahiye wholesale, 10 din mein",
+   "hot",
+   "Specific quantity and deadline requested.",
+   "ai",
+   "google"
+  ],
+  [
+   10,
+   "Please keep the black jacket in size L for me, I will pay today",
+   "hot",
+   "Customer wants to buy now.",
+   "ai",
+   "shop"
+  ],
+  [
+   11,
+   "cotton saree ka price kya hai?",
+   "warm",
+   "Asking about price.",
+   "ai",
+   "instagram"
+  ],
+  [
+   12,
+   "Do you have kids kurta in yellow?",
+   "warm",
+   "Asking about product details.",
+   "ai",
+   "website"
+  ],
+  [
+   13,
+   "Is this dress available in XL?",
+   "warm",
+   "Asking about size availability.",
+   "ai",
+   "instagram"
+  ],
+  [
+   14,
+   "Kya aap Asansol mein delivery karte ho?",
+   "warm",
+   "Asking about delivery location.",
+   "ai",
+   "whatsapp"
+  ],
+  [
+   15,
+   "What is the rate for woollen shawls?",
+   "warm",
+   "Asking price only.",
+   "ai",
+   "google"
+  ],
+  [
+   16,
+   "Lehenga ki range batao",
+   "cold",
+   "Only asking for information.",
+   "ai",
+   "instagram"
+  ],
+  [
+   17,
+   "Can you stitch blouse also? charges?",
+   "cold",
+   "Not interested in buying now.",
+   "ai",
+   "shop"
+  ],
+  [
+   18,
+   "Do you give a discount on two sarees?",
+   "warm",
+   "Asking about price and deal.",
+   "ai",
+   "website"
+  ],
+  [
+   19,
+   "size chart bhej sakte ho kya",
+   "warm",
+   "Asking for size chart.",
+   "ai",
+   "whatsapp"
+  ],
+  [
+   20,
+   "Which fabric is better for summer, linen or cotton? Looking for shirts",
+   "cold",
+   "Just asking, no order.",
+   "ai",
+   "google"
+  ],
+  [
+   21,
+   "Mujhe job chahiye sales ka, 2 saal experience",
+   "cold",
+   "Job request, not buying clothes.",
+   "ai",
+   "website"
+  ],
+  [
+   22,
+   "We make websites at low cost. Interested?",
+   "cold",
+   "Not interested in clothing.",
+   "ai",
+   "website"
+  ],
+  [
+   23,
+   "bas dekh raha tha, abhi kuch nahi chahiye",
+   "cold",
+   "No wish to buy now.",
+   "ai",
+   "instagram"
+  ],
+  [
+   24,
+   "Nice collection!",
+   "warm",
+   "Interested but no order.",
+   "ai",
+   "instagram"
+  ],
+  [
+   25,
+   "Wrong number sorry",
+   "cold",
+   "No interest in clothing.",
+   "ai",
+   "whatsapp"
+  ],
+  [
+   26,
+   "Do you repair mobile phones?",
+   "cold",
+   "Not about clothes.",
+   "ai",
+   "google"
+  ],
+  [
+   27,
+   "Your shop needs a loan? Call us today",
+   "cold",
+   "Job request, not buying clothes.",
+   "ai",
+   "website"
+  ],
+  [
+   28,
+   "Agle saal shayad kuch lenge, abhi budget nahi hai",
+   "cold",
+   "No immediate purchase intent.",
+   "ai",
+   "whatsapp"
+  ],
+  [
+   29,
+   "Internship for my college project please",
+   "cold",
+   "Not interested in buying clothes.",
+   "ai",
+   "website"
+  ],
+  [
+   30,
+   "hi",
+   "warm",
+   "Asking hello without specific order.",
+   "ai",
+   "whatsapp"
+  ]
+ ],
+ "link": "https://relying-gmt-require-detroit.trycloudflare.com"
+}
