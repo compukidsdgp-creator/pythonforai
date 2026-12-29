@@ -92,51 +92,51 @@
    "Jarvis gets hands"
   ],
   [
-   26,
+   30,
    "What Jarvis has, what he gets"
   ],
   [
-   44,
+   49,
    "One rule first"
   ],
   [
-   67,
+   73,
    "Hand 1: apps"
   ],
   [
-   91,
+   98,
    "Hand 2: files"
   ],
   [
-   116,
+   121,
    "Match the sound, not the letters"
   ],
   [
-   145,
+   151,
    "The funny mistake"
   ],
   [
-   170,
+   178,
    "Hand 3: songs"
   ],
   [
-   196,
+   203,
    "Give Jarvis his hands"
   ],
   [
-   216,
+   224,
    "The real test on Windows"
   ],
   [
-   236,
+   246,
    "One sentence, three hands"
   ],
   [
-   250,
+   260,
    "Take the code"
   ],
   [
-   265,
+   275,
    "Your challenge"
   ]
  ],
@@ -147,5 +147,5 @@
  "turn": "Add your favourite app to the list. Which one was it, and did Jarvis hear it right the first time?",
  "share": "Open apps, files and songs with your voice, in Python: ",
  "needs": "The first Jarvis project, Python 3.10 to 3.13, a microphone (or type)",
- "seconds": 296
+ "seconds": 307
 }

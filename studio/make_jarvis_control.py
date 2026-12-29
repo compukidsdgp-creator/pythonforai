@@ -117,7 +117,7 @@ S.append(f"""<section class="scene" data-scene="mistake">{prog(2, (1,))}{ch("OUR
 <div style="position:absolute;left:1700px;top:235px;font-size:150px;line-height:1.1" {g(0, w="मज़ेदार", fx="pop")}>😅</div>
 {word9(70, "कार्ड", "card", g(1, w="कार्ड", fx="pop"), g(1, w="के, आर", fx="pop"))}{word9(670, "ख़रीदो", "buy it!", g(1, w="ख़रीदो", fx="pop"), g(1, w="आर, डी", fx="pop"))}
 {card(1270, 470, 580, 350, f'<div style="font-size:92px;line-height:1">🛒</div><h3 style="font-size:46px;margin-top:22px;color:{RED}">“They want to buy something. No!”</h3>', g(1, w="समझा", fx="pop"), "padding:42px 44px")}
-{card(70, 855, 860, 165, two("Names of things: by sound", "card, resume, report", f"font-size:44px;color:{GRN}", 32), g(2, w="नाम", fx="pop"), "padding:34px 44px")}{card(960, 855, 890, 165, two("Orders: by letters", "delete, buy, send", f"font-size:44px;color:{YEL}", 32), g(2, w="अक्षर", fx="pop"), "padding:34px 44px")}</section>""")
+{card(70, 855, 860, 165, two("Names of things: by sound", "card, resume, report", f"font-size:44px;color:{GRN}", 32), g(2, 1.0, fx="pop"), "padding:34px 44px")}{card(960, 855, 890, 165, two("Orders: by letters", "delete, buy, send", f"font-size:44px;color:{YEL}", 32), g(2, w="अक्षर", fx="pop"), "padding:34px 44px")}</section>""")
 
 # 9 ---- songs
 S.append(f"""<section class="scene" data-scene="songs">{prog(3, (1, 2))}{ch("HAND 3", "Songs from your own folder")}
@@ -162,7 +162,7 @@ S.append(f"""<section class="scene" data-scene="challenge">{prog(None, (1, 2, 3,
 {card(110, 690, 830, 320, '<p style="margin:0;font:600 30px Inter;color:#9fb3cf">💬 Comment</p><h3 style="font-size:54px;margin-top:22px">Which app did you add?</h3>', g(1, w="कौन-सा", fx="pop"), "padding:66px 50px")}{card(980, 690, 830, 320, '<p style="margin:0;font:600 30px Inter;color:#9fb3cf">👂 And</p><h3 style="font-size:54px;margin-top:22px">Did he hear it right the first time?</h3>', g(1, w="पहली बार", fx="pop"), "padding:66px 50px")}</section>""")
 S.append(f"""<section class="scene" data-scene="outro">{ch("TEACHER'S TIP", "&nbsp;")}
 <div class="quote" style="left:130px;top:280px;width:1660px;font-size:70px" {g(0, w="ताक़त")}>“Before you give a program power,</div><div class="quote" style="left:130px;top:400px;width:1660px;color:#ffd43b;font-size:70px" {g(0, w="तय")}>decide <span {g(0, w="कभी नहीं")}>what it must never do.”</span></div>
-{card(130, 770, 1000, 150, '<p style="margin:0">Ideas for later</p><h3>An assistant that takes bookings by voice</h3>', g(1, w="बुकिंग", fx="pop"), "padding:22px 30px")}<div class="sbtn" style="left:1250px;top:800px" {g(1, w="सब्सक्राइब", fx="pulse")}>▶ Subscribe</div></section>""")
+{card(130, 770, 1000, 150, '<p style="margin:0">Ideas for later</p><h3>An assistant that takes bookings by voice</h3>', g(1, .1, fx="pop"), "padding:22px 30px")}<div class="sbtn" style="left:1250px;top:800px" {g(1, w="सब्सक्राइब", fx="pulse")}>▶ Subscribe</div></section>""")
 
 JS = "(function(){" + STAGEJS + """
 const cl=(x)=>Math.max(0,Math.min(1,x)),eo=(x)=>1-Math.pow(1-cl(x),3),io=(x)=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},sm=(a,b,x)=>cl((x-a)/(b-a));

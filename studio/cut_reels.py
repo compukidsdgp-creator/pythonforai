@@ -54,9 +54,9 @@ def plan(spec, reel, estimate=False):
         f = fit(ids, room)
         if f > 1.15: raise ValueError(f"reel {reel['n']}: lines {[i + 1 for i in ids]} are too long ({sum(map(L, ids)):.1f} s, room {room})")
         for i in ids: v[i] = faster(v[i], f)
-    t, at = .05, []
-    for a in v: at.append(round(t, 3)); t += len(a) / SR + GAP
-    total = t - GAP + .75; return v, at, round(total - END, 3), round(total, 3)
+    t, at, gap = .05, [], reel.get("gap", GAP)          # a very short reel may breathe a little longer
+    for a in v: at.append(round(t, 3)); t += len(a) / SR + gap
+    total = t - gap + .75; return v, at, round(total - END, 3), round(total, 3)
 
 
 def check(reel, at, end, total, cuts):
@@ -140,6 +140,8 @@ def make(spec, reel, views, scenes, out, b, src, stills=False, estimate=False):
     def grab(t, crops, first):
         r = src.evaluate(f"seek({t:.4f})"); key = (r["sig"], str(crops))
         if r["anim"] or first or cache.get("k") != key:
+            if first:          # after a jump, Chrome may not have drawn every part of a 3D stage yet
+                for _ in range(2): src.screenshot(type="jpeg"); src.wait_for_timeout(150)
             cache.update(k=key, im=[cv2.imdecode(np.frombuffer(src.screenshot(type="jpeg", quality=93, clip=dict(x=x, y=y, width=w, height=h)), np.uint8), 1) for x, y, w, h in crops])
         return cache["im"]
     def frame(t):
