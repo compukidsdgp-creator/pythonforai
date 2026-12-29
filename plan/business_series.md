@@ -7,6 +7,7 @@ Owner, 29 Dec: well before June. It runs from 12 February to 14 May 2027. 17 vid
 Made-up clothing shop, made-up people, no real phone numbers. All parts share one SQLite file and one module, `projects/shop-base` (schema, sample data, tests).
 The first part that is BUILT (lead form) creates it; later parts only add tables. Tables: customers, enquiries, activities, quotations, quotation_items, orders, order_items, products, stock_moves, invoices, payments, deliveries, tickets, messages (draft, approved, sent), consents, users, job_log.
 Built in part 2 (mini CRM, projects/mini-crm): `deals`, `moves`, `same_person` (two cards of one person are only linked, never merged: use `crm.cards()` to read all cards) and `not_same`. All parts can open one file with SHOP_DB. The AI only points at notes, it does not write them.
+Built in part 3 (WhatsApp desk, projects/whatsapp-desk): `chats` (mode bot, person or stop) and `chat_lines` (every WhatsApp message in and out). A chat that needs a person becomes a line in `enquiries` with source whatsapp. The AI only picks the number of an answer in answers.md; words of trouble (`TROUBLE`) go to a person first. The support desk (part 4) should read `chats` with mode person, and respect mode stop.
 Rules: money in paise as whole numbers; every status change has a time; an order cannot be handled twice (unique key); nothing is sent before a person approves; Python calculates, AI only sorts and writes drafts; each part also runs alone.
 
 ## The final video (pfa_business_os, 25 to 35 minutes)

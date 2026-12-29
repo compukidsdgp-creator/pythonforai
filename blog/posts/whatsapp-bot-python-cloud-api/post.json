@@ -103,43 +103,43 @@
    "Forty messages, two mistakes"
   ],
   [
-   150,
+   153,
    "Some words always call a person"
   ],
   [
-   168,
+   172,
    "When a person takes over"
   ],
   [
-   184,
+   192,
    "Only real messages get in"
   ],
   [
-   199,
+   206,
    "Save first, answer later"
   ],
   [
-   217,
+   225,
    "The bot has a brake"
   ],
   [
-   233,
+   241,
    "One evening in the lobby"
   ],
   [
-   246,
+   255,
    "Try it without Meta"
   ],
   [
-   259,
+   271,
    "Connect the real test number"
   ],
   [
-   288,
+   300,
    "Take the code"
   ],
   [
-   304,
+   316,
    "Your challenge"
   ]
  ],
@@ -150,5 +150,5 @@
  "turn": "Write seven answers for a shop that you know. Ask the bot twenty questions. How many were right?",
  "share": "A WhatsApp bot in Python that only sends the owner's own words, free: ",
  "needs": "Python 3.11 or newer",
- "seconds": 334
+ "seconds": 346
 }
