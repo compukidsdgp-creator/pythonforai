@@ -1,0 +1,136 @@
+{
+ "when": "2026-12-29",
+ "shots": [
+  "desk_empty",
+  "desk_two",
+  "desk_bell",
+  "desk_asha",
+  "desk_t00",
+  "desk_t01",
+  "desk_t02",
+  "desk_sent",
+  "desk_finished",
+  "desk_free"
+ ],
+ "places": {
+  "open": [
+   392,
+   467.796875,
+   59,
+   40
+  ],
+  "send": [
+   576,
+   737.390625,
+   57,
+   40
+  ],
+  "finished": [
+   560,
+   520.390625,
+   236,
+   40
+  ]
+ },
+ "practice": [
+  [
+   "Hello",
+   [
+    "  bot> Hello! You can ask about: Opening hours, Address, Kurta price, Sizes, Delivery, Exchange, Payment.",
+    "  bot> This is an automatic answer. Write PERSON to reach a human.",
+    "  (hello)"
+   ]
+  ],
+  [
+   "Sunday ko khula hai?",
+   [
+    "  bot> We are open every day from 10 am to 8 pm, also on Sunday.",
+    "  (Opening hours)"
+   ]
+  ],
+  [
+   "UPI chalega?",
+   [
+    "  bot> Cash, UPI and cards in the shop. For home delivery: UPI or cash.",
+    "  (Payment)"
+   ]
+  ],
+  [
+   "cotton kurta kitne ka hai?",
+   [
+    "  bot> Cotton kurta: 490 rupees each. For 5 or more: 450 rupees each.",
+    "  (Kurta price)"
+   ]
+  ],
+  [
+   "mera kurta phata hua nikla",
+   [
+    "  bot> Thank you. A person from the shop will answer you here.",
+    "  (person)",
+    "  A person was called. Practice goes on with a new customer."
+   ]
+  ]
+ ],
+ "coaching_file": "## Batches\nNew Python batches start on the 1st and the 15th of every month.\n\n## Fees\nPlease visit us for the fees of each course. The first class is free.\n\n## Address\nDemo Coaching, Main Road, first floor.\n",
+ "coaching": [
+  [
+   "naya batch kab se hai?",
+   [
+    "  bot> New Python batches start on the 1st and the 15th of every month.",
+    "  bot> This is an automatic answer. Write PERSON to reach a human.",
+    "  (Batches)"
+   ]
+  ],
+  [
+   "address bhejiye",
+   [
+    "  bot> Demo Coaching, Main Road, first floor.",
+    "  (Address)"
+   ]
+  ],
+  [
+   "fees kam ho sakti hai?",
+   [
+    "  bot> Thank you. A person from the shop will answer you here.",
+    "  (person)",
+    "  A person was called. Practice goes on with a new customer."
+   ]
+  ]
+ ],
+ "wrong_signature": 403,
+ "codes": [
+  200,
+  200,
+  200
+ ],
+ "answer_s": 6.6,
+ "answers_for_three_copies": 1,
+ "toast": 1,
+ "quiet": true,
+ "sent": [
+  [
+   {
+    "to": "919000000002"
+   },
+   "Cash, UPI and cards in the shop. For home delivery: UPI or cash.\n\nThis is an automatic answer. Write PERSON to reach a human."
+  ],
+  [
+   {
+    "to": "919000000003"
+   },
+   "We are open every day from 10 am to 8 pm, also on Sunday.\n\nThis is an automatic answer. Write PERSON to reach a human."
+  ],
+  [
+   {
+    "to": "919000000001"
+   },
+   "Thank you. A person from the shop will answer you here."
+  ],
+  [
+   {
+    "to": "919000000001"
+   },
+   "Sorry Asha ji! Kal dukaan le aaiye, hum badal denge."
+  ]
+ ]
+}
