@@ -130,7 +130,7 @@ The approved sample is `learn/lessons/for-loops` built with `learn/template.html
 **Before writing (the plan):** write the block `practical` in the spec: the real problem and who has it, what the student can do afterwards, the workflow with a reason for every step, the setup commands, the limits, and what a viewer changes for his own use or client. If the problem or the use is weak, choose another example first.
 
 **In the video:**
-1. The real program is seen working within the first 75 seconds. Recorded screens (`studio/record/`), not drawn pages. Drawn worlds only for the cold open, short explanations and the run-through.
+1. The real program is seen working within the first 45 seconds. Recorded screens (`studio/record/`), not drawn pages. Drawn worlds only for the cold open, short explanations and the run-through.
 2. The workflow is shown as numbered steps in order. For every step: what happens, why it is needed, and what goes wrong without it.
 3. The whole setup is on the screen, every command, in the order in which a beginner types it.
 4. One real mistake, its effect, and the repair.
@@ -142,6 +142,16 @@ The approved sample is `learn/lessons/for-loops` built with `learn/template.html
 - A. The automatic check passes: `tools/practical/check.py`. A test refuses a finished video without it.
 - B. A reviewer who has not seen the build reads only the script and pictures as a student, and must be able to answer: Which problem is solved, and for whom? What are the steps, in order? Why this order? Can I install and run it with only this video? What can go wrong? What would I change for my own shop, office or client? What is still missing for real use? Each question without a clear answer sends the script back.
 - C. The setup is followed from an empty folder on a fresh computer (GitHub), with exactly the commands of the video.
+
+**Keeping the viewer (locked by the owner, 30 Dec 2026).** The goal: at the end the viewer feels, "I have learnt a practical way to build something interesting, and it was worth my time."
+- **Result first.** The hook shows the finished result, and the real program runs right after it. Theory comes after the first proof. The title, the thumbnail and the first 30 seconds promise the same thing.
+- **A small win at least every 100 seconds:** it runs, the first own enquiry is sorted, a mistake is repaired, it carries my own name. Each win is seen, not only said.
+- **One open question** early in the video, answered later. Never a false one, and never something that the video does not answer.
+- **One running story** with the same person or shop, not a list of topics. Cut everything that does not move it forward.
+- **Easy to find the place again:** step pills, chapters and one clear heading for each step, because learners pause, go back and skip in tutorials.
+- **5 to 8 minutes.** Longer topics become a series.
+- **The end gives satisfaction:** a recap "you have now built ..., you can now ...", one challenge that takes 15 minutes, and what it can be used for. Then the subscribe line, once.
+- Sources read on 30 Dec 2026: YouTube Help on key moments (the first 30 seconds; bring strong moments forward), Guo, Kim and Rubin 2014 (6.9 million sessions: at most 6 minutes of attention in the middle case, tutorials are paused and revisited), and the order of well-known tutorials (Tech With Tim: overview, demo at 0:35, setup at 1:38). We copy no video, only the order. Our own watch time after 2 Feb decides over all of this.
 
 **After every four videos:** compare them with this list, look at the viewers' comments and the watch time when they exist, and write what must improve into `plan/practical_rework.md`.
 

@@ -89,6 +89,46 @@
    "cloudflared tunnel --url http://localhost:8501",
    "python remind.py"
   ],
+  "wins": [
+   [
+    "live",
+    "an enquiry is saved, answered and sorted, on real screens"
+   ],
+   [
+    "way",
+    "the student can explain the order of the four steps"
+   ],
+   [
+    "start",
+    "the board and the form run on the student's own computer"
+   ],
+   [
+    "sort",
+    "30 enquiries are sorted and all 10 buyers are found"
+   ],
+   [
+    "wrong",
+    "one click repairs the mistake of the AI"
+   ],
+   [
+    "link",
+    "the form opens on any phone"
+   ],
+   [
+    "client",
+    "the same program carries the name of another shop"
+   ],
+   [
+    "recap",
+    "the student hears what he can build and show now"
+   ]
+  ],
+  "loop": [
+   "live",
+   "wrong",
+   "Is the AI always right about who will buy?"
+  ],
+  "recap": "recap",
   "screens": "pfa_lead_form",
   "your_own": "Change the shop's name, what it sells, the example and the reply in client.toml, then test with ten questions of your own."
  },
@@ -157,7 +197,7 @@
    "say": [
     "पहले इसे चलते हुए देखिए। यह ग्राहक के फ़ोन वाला फ़ॉर्म है। पूजा लिखती है, बहन की शादी है, दस मार्च से पहले आठ लहँगे चाहिए।",
     "सेंड दबाया, और पूछताछ सेव हो गई। पूजा ने ईमेल लिखा था, तो जवाब का मेल भी तुरंत बन गया। सिर्फ़ नंबर दिया होता, तो दुकानदार ख़ुद फ़ोन करता।",
-    "यह दुकानदार का बोर्ड है। कुछ सेकंड बाद ए-आई ने पूजा के आगे लिखा, हॉट। यानी, इनसे आज ही बात कीजिए।"
+    "यह दुकानदार का बोर्ड है। कुछ सेकंड बाद ए-आई ने पूजा के आगे लिखा, हॉट। यानी, इनसे आज ही बात कीजिए। पर क्या ए-आई हर बार सही होता है? यह भी देखेंगे।"
    ],
    "sfx": [
     [
@@ -280,41 +320,11 @@
    ]
   },
   {
-   "id": "demo",
-   "label": "One night at the harbour",
+   "id": "recap",
+   "label": "What you can do now",
    "say": [
-    "रात को एक ग्राहक ने पूछा।",
-    "लाइट-हाउस ने उसी पल जवाब दिया।",
-    "फिर ए-आई ने तीन रंग दिए।",
-    "कोई भी पीछे नहीं छूटा।",
-    "और सुबह, सबसे पहले हॉट।"
-   ],
-   "sfx": [
-    [
-     0,
-     0,
-     "riser"
-    ],
-    [
-     1,
-     -0.2,
-     "whoosh"
-    ],
-    [
-     2,
-     -0.2,
-     "swish"
-    ],
-    [
-     3,
-     -0.2,
-     "whoosh"
-    ],
-    [
-     4,
-     0.6,
-     "impact"
-    ]
+    "तो आज आपने क्या बनाया? एक फ़ॉर्म, जो पूछताछ खोने नहीं देता। एक ए-आई, जो ख़रीदने वाले पहचानता है। और एक बोर्ड, जहाँ आख़िरी फ़ैसला इंसान का है।",
+    "अब आप यही काम किसी कोचिंग, सलून या मिठाई की दुकान के लिए दिखा सकते हैं। और यह भी समझा सकते हैं कि हर क़दम क्यों है।"
    ]
   },
   {

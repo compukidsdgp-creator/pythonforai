@@ -8,7 +8,10 @@ The spec carries a block "practical":
   roles     {"see_it": [scene ids], "setup": [...], "workflow": [...], "mistake": [...], "limits": [...], "your_own": [...]}
   setup     every command that a viewer needs, exactly as on the screen
   screens   folder in studio/screens with pictures of the real program (or "none: reason")
-  your_own  what the viewer changes to use it for himself or a client"""
+  your_own  what the viewer changes to use it for himself or a client
+  wins      [[scene id, what the viewer has or understands at this point], ...]  the small rewards on the way
+  loop      [scene id where a question is opened, scene id where it is answered, the question]
+  recap     scene id where the viewer hears what he has built and can do now"""
 import html
 import json
 import re
@@ -18,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SINCE = "2026-12-30"
 ROLES = ("see_it", "setup", "workflow", "mistake", "limits", "your_own")
-SEE_BY, HANDS_ON = 75, .55                                     # the running program within 75 seconds; more than half of the time is doing, not talking
+SEE_BY, HANDS_ON, WIN_GAP = 45, .55, 100                       # the running program within 45 seconds; more than half of the time is doing; never longer than this without a win for the viewer
 
 
 def seconds(scene):
@@ -51,6 +54,19 @@ def problems(spec, page="", readme=""):
     share = sum(seconds(ids[i]) for i in doing) / max(t, 1)
     if share < HANDS_ON:
         out.append(f"only {share:.0%} of the video is doing, at least {HANDS_ON:.0%} is needed")
+    wins = [w for w in p.get("wins", []) if len(w) == 2 and w[0] in ids and len(w[1]) >= 15]
+    if len(wins) < 4:
+        out.append("wins: at least 4 small rewards, each with its scene")
+    else:
+        times = sorted(at[w[0]] for w in wins) + [t]
+        gap = max(b - a for a, b in zip([0] + times, times))
+        if gap > WIN_GAP:
+            out.append(f"wins: {gap:.0f} seconds without a reward, the limit is {WIN_GAP}")
+    loop = p.get("loop", [])
+    if len(loop) != 3 or loop[0] not in ids or loop[1] not in ids or at[loop[1]] - at[loop[0]] < 45:
+        out.append("loop: open one question early and answer it at least 45 seconds later")
+    if p.get("recap") not in ids:
+        out.append("recap: no scene tells the viewer what he can do now")
     if not p.get("setup"):
         out.append("setup: no commands")
     flat = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", page)))

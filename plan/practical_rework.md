@@ -9,3 +9,4 @@ The owner found the lead form video easy but not practical enough for a freelanc
 
 Order: 1 pfa_lead_form (remake), 2 pfa_mini_crm (remake), 3 pfa_whatsapp_bot (real screens, freelancer part, then first render), 4 pfa_ai_excel (real sheet, exact prompt, setup), 5 pfa_jarvis_control (real Windows screens), 6 pfa_ai_faceoff (only the missing install command on screen). Then new videos, built to the same standard.
 Done: (none yet)
+7. Approved videos (owner said yes, 30 Dec 2026): add a "See it working" part of about 20 seconds right after the intro in pfa_phone_distraction, pfa_person_alert, pfa_weather_alert, pfa_claude_cronjob. Leave everything else unchanged. Real recordings; the two camera videos use a sample picture and say so on screen. They need his approval again.
