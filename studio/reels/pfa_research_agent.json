@@ -15,20 +15,20 @@
     "coding"
    ],
    "say": [
-    "ऑक्टोपस को रंग नहीं दिखते। फिर भी?",
-    "वो आसपास के रंगों में घुल जाता है!",
+    "माना जाता है, ऑक्टोपस को रंग नहीं दिखते।",
+    "फिर भी वो आसपास के रंगों में घुल जाता है!",
     "हमने यह सवाल अपने ए-आई एजेंट को दिया।",
-    "उसने ख़ुद खोजा, चार पन्ने पढ़े, और सोलह नोट लिए।",
+    "उसने ख़ुद खोजा, दो पन्ने पढ़े, और ग्यारह नोट लिए।",
     "जवाब — त्वचा की कुछ कोशिकाएँ आसपास की रोशनी लौटाती हैं।",
-    "शायद रंग इसी से मिलता है। वैज्ञानिक भी शायद ही कहते हैं।",
+    "शायद रंग इसी से मिलता है। पक्का अभी किसी को नहीं पता।",
     "ऐसा एजेंट पाइथन में कैसे बनता है?",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "Octopuses see no colours. And yet?",
+    "Colour-blind octopus. And yet?",
     "They match the colours around them",
     "We asked our AI agent",
-    "4 pages, 16 notes, by itself",
+    "2 pages, 11 notes, by itself",
     "Skin cells reflect the light around",
     "Maybe that is how. Nobody is sure",
     "How do you build such an agent?",
@@ -50,7 +50,7 @@
    "say": [
     "चैटबॉट और एजेंट में फ़र्क़ क्या है?",
     "चैटबॉट एक सवाल पर एक जवाब देता है।",
-    "एजेंट एक चक्कर में काम करता है।",
+    "एजेंट बार-बार चक्कर लगाता है।",
     "सोचो, कुछ करो, नतीजा देखो, फिर सोचो।",
     "उसके हाथ हैं पाइथन के छोटे फ़ंक्शन।",
     "खोजो, पढ़ो, नोट लो। कब क्या, वो ख़ुद तय करता है।",
@@ -92,7 +92,7 @@
    ],
    "screen": [
     "The AI made this up!",
-    "“They hide perfectly even in the dark”",
+    "“hide perfectly even in the dark”",
     "Sounds right, does it not?",
     "None of its notes said that",
     "Now Python looks for the proof",

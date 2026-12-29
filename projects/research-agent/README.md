@@ -27,11 +27,11 @@ On a computer with 4 processor cores and without a graphics card:
 
 | Question | Steps | Pages | Sentences | Time |
 |---|---|---|---|---|
-| Octopuses are colour-blind. How do they still match the colours around them? | 12 | 4 | 6 | 143 s |
-| Why do cats purr? | 8 | 3 | 7 | 98 s |
-| Why do we yawn? | 14 | 1 | 16 | 172 s |
+| Octopuses are colour-blind. How do they still match the colours around them? | 7 | 2 | 6 | 217 s |
+| Why do cats purr? | 14 | 5 | 6 | 356 s |
+| Why do we yawn? | 14 | 1 | 13 | 495 s |
 
-Your time and your report will be different.
+Your time and your report will be different. An almost identical version needed only 98 to 172 seconds a few hours earlier.
 
 ## Why it cannot invent a quote
 `read` gives every sentence of a page a number. The AI does not write the note, it only names the number, and Python copies the sentence. At the end `check.py` compares the words:
@@ -44,7 +44,7 @@ We built it this way after our first versions. One of them wrote that octopuses 
 ## Good to know
 - **Python compares words, not the meaning.** A sentence can use the words of a quote and still be wrong. For anything important, read the quotes.
 - Wikipedia can be wrong or old. This agent is not for news, and not for health, legal or money questions.
-- A small model is not always clever. In the third run it read only one page.
+- A small model is not always clever. In the third run it read only one page, and twice the limit of 14 rounds had to stop it.
 - It asks Wikipedia only a few times for each question. Do not run hundreds of questions in a row.
 
 ## Add your own tool
@@ -54,4 +54,4 @@ Write a function in `tools.py`, describe it in `TOOLS` in `agent.py`, and add on
 `pip install pytest`, then `pytest -q`. No internet and no AI model needed. They run on Windows and Linux.
 
 ## Credits and licence
-Code: MIT licence. [Qwen 3.5](https://ollama.com/library/qwen3.5) by Alibaba (Apache 2.0), [Ollama](https://ollama.com) (MIT). Quotes in the reports and in `tests/real_run.json`: Wikipedia authors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), from the pages Cephalopod, Chromatophore, Cephalopod eye, Cuttlefish, Purr, Cat behavior, Cat communication and Yawn.
+Code: MIT licence. [Qwen 3.5](https://ollama.com/library/qwen3.5) by Alibaba (Apache 2.0), [Ollama](https://ollama.com) (MIT). Quotes in the reports and in `tests/real_run.json`: Wikipedia authors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), from the pages Cephalopod, Mimic octopus, Purr, Cat communication, Human interaction with cats, Infrasound and Yawn.
