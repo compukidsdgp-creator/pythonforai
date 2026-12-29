@@ -99,8 +99,8 @@ def chat(q, s, w, d2=1.0, wide=200):
 # ---- see it work
 S.append(f"""<section class="scene" data-scene="live">{SCRCSS}{ch("THE REAL PROGRAM", "See it work")}
 {term(70, 235, 1780, 600, "python practice.py · you are the customer", chat("Sunday ko khula hai?", 0, "संडे", 2.2) + chat("UPI chalega?", 1, "यूपीआई", .9) + chat("mera kurta phata hua nikla", 1, "मेरा कुर्ता", 1.6), g(0, .05, fx="pop"), 34)}
-{tag(70, 880, "✍️ The owner’s own words", g(0, w="अपने शब्दों", fx="pop", until=1), "b", 44)}{tag(70, 880, "🔔 This one goes to a person", g(1, w="इंसान", fx="pop", until=2), "", 44)}
-{P.show("live", 330, 225, 1260, 790, [(2, None, 0, "desk_two", FULL, None), (2, "घंटी", .1, "desk_bell", FULL, None), (2, "आशा", 0, "desk_bell", [60, 380, 620], None), (2, "पर बॉट", 0, "desk_bell", [40, 60, 900], None)], g(2, .05, fx="pop"), title="the desk of the shop · invented customers")}
+{tag(1210, 880, "🏪 An invented shop. You are the customer", g(0, w="काल्पनिक", fx="pop", until=1), "", 30)}{tag(70, 880, "✍️ The owner’s own words", g(0, w="अपने शब्दों", fx="pop", until=1), "b", 44)}{tag(70, 880, "🔔 This one goes to a person", g(1, w="इंसान", fx="pop", until=2), "", 44)}
+{P.show("live", 330, 225, 1260, 790, [(2, None, 0, "desk_two", FULL, None), (2, "घंटी", .1, "desk_bell", FULL, None), (2, "आशा", 0, "desk_bell", [60, 380, 620], None), (2, "पर बॉट", 0, "desk_bell", [40, 60, 900], None), (2, "वो भी", -1.2, "desk_bell", FULL, None)], g(2, .05, fx="pop"), title="the desk of the shop · invented customers")}
 {tag(700, 955, "How does it know when to be quiet?", g(2, w="ख़ुद जवाब", fx="pop"), "", 40)}</section>""")
 
 # ---- the four steps
@@ -174,8 +174,8 @@ S.append(f"""<section class="scene" data-scene="price">{prog(4, (1, 2, 3))}{ch("
 <div style="position:absolute;left:1160px;top:276px;transform:rotate(-4deg);background:#ef4444;color:#fff;font:900 44px Inter;border-radius:14px;padding:14px 30px" {g(0, w="अक्टूबर", fx="pop", until=1)}>Changed: October 2026</div>
 {row(420, "↩️", "Your first 1,000 replies in a month", "for each number, within 24 hours", "free", GRN, g(1, w="एक हज़ार", fx="pop"))}
 {row(590, "↩️", "Every reply after that", "by the bot or by a person", "₹0.115", YEL, g(1, w="उसके बाद", fx="pop"))}
-{row(760, "📣", "A template with advertising", "only with permission, not in this project", "₹0.8631", RED, g(2, w="विज्ञापन", fx="pop"))}
-{tag(70, 940, "Before tax. Checked on 29 December 2026", g(2, w="उनतीस", fx="pop"), "b", 34)}{tag(830, 940, "Look at Meta's price page before you start", g(2, w="पेज", fx="pop"), "", 34)}</section>""")
+{row(760, "📣", "A template with advertising", "only with permission, not in this project", "₹0.8631", RED, g(1, w="बारह पैसे", d=.8, fx="pop"))}
+{tag(70, 940, "Before tax. Checked on 29 December 2026", g(1, w="थोड़ा कम", d=1, fx="pop"), "b", 34)}{tag(830, 940, "Look at Meta's price page before you start", g(1, w="टैक्स", d=.6, fx="pop"), "", 34)}</section>""")
 S.append(f"""<section class="scene" data-scene="rules">{prog(4, (1, 2, 3))}{ch("RULE BOOK", "Three rules of Meta")}
 {card(70, 250, 565, 700, f'<div style="height:290px">{hg}</div><h3 style="font-size:62px;margin-top:24px;color:{YEL}">24 hours</h3><p style="font-size:35px;line-height:1.45;margin-top:18px;color:#dbe6f5">Free text only within 24 hours after the last message of the customer.</p><p style="font-size:32px;margin-top:22px;color:#9fb3cf" {g(0, w="खुलकर", fx="pop")}>Later: an approved template</p>', g(0, w="आख़िरी", fx="pop"), "padding:44px 46px")}
 {card(677, 250, 565, 700, f'<div style="position:relative;height:290px"><div style="position:absolute;left:120px;top:290px">{owner(.84)}</div></div><h3 style="font-size:62px;margin-top:24px;color:{GRN}">A person</h3><p style="font-size:35px;line-height:1.45;margin-top:18px;color:#dbe6f5">Every customer can reach a human.</p><p style="font:700 32px JB;margin-top:22px;color:#ffd43b" {g(1, w="पहुँचने", fx="pop")}>Write PERSON</p>', g(1, .1, fx="pop"), "padding:44px 46px")}
@@ -184,8 +184,8 @@ S.append(f"""<section class="scene" data-scene="rules">{prog(4, (1, 2, 3))}{ch("
 S.append(f"""<section class="scene" data-scene="server">{prog(5, (1, 2, 3, 4))}{ch("THE SERVER", "Safe and calm")}
 {nook(70, 240, 860, 400, put(230, 390, door(.56)) + put(400, 130, seal(.8), a=g(0, w="सिग्नेचर", fx="pop")) + put(620, 392, guest("green", .8)), g(0, w="सर्वर", fx="pop"))}{nook(990, 240, 860, 400, put(230, 390, door(.56, "CLOSED", False)) + put(620, 392, guest("purple", .8)) + put(620, 80, seal(.66, False)), g(0, w="नक़ली", fx="pop"))}
 {tag(1010, 585, "wrong signature: 403, not let in", g(0, w="अलग", fx="pop"), "", 34)}
-{term(70, 680, 1780, 350, "our test with the real server", [tl("POST /webhook  wamid.same   200", g(1, w="तीन बार")), tl("POST /webhook  wamid.same   200", g(1, w="तीन बार", d=.4)), tl("POST /webhook  wamid.same   200", g(1, w="तीन बार", d=.8)), tl("answers sent: 1", g(1, w="एक ही"), "ok")], g(1, .1, fx="pop"), 40)}
-{tag(1130, 800, "Save first → no double answer", g(1, w="सेव", fx="pop"), "b", 38)}</section>""")
+{tag(90, 585, "server = a program that takes messages", g(0, w="यानी इंटरनेट", fx="pop"), "b", 32)}{term(70, 680, 1780, 350, "our test with the real server", [tl("POST /webhook  wamid.same   200", g(1, w="तीन बार")), tl("POST /webhook  wamid.same   200", g(1, w="तीन बार", d=.4)), tl("POST /webhook  wamid.same   200", g(1, w="तीन बार", d=.8)), tl("answers sent: 1", g(1, w="एक ही"), "ok")], g(1, .1, fx="pop"), 40)}
+{tag(1130, 890, "📨 No quick answer? Meta sends it again", g(1, w="वरना", fx="pop"), "", 32)}{tag(1130, 780, "Save first → no double answer", g(1, w="सेव", fx="pop"), "b", 38)}</section>""")
 
 S.append(f"""<section class="scene" data-scene="connect">{ch("THE REAL THING", "Meta's test number")}
 {card(70, 250, 860, 250, two("developers.facebook.com", "make an app: “Connect with customers through WhatsApp”", "font:800 46px JB", 36), g(0, w="डेवलपर", fx="pop"), "padding:52px 50px")}{card(990, 250, 860, 250, f'<div style="display:flex;align-items:center;gap:40px"><span style="font:900 130px/1 Inter Display,Inter;color:{YEL}">5</span><p style="font-size:40px;line-height:1.35;margin:0">numbers that you add<br>can get test messages</p></div>', g(0, w="पाँच", fx="pop"), "padding:56px 54px")}
@@ -198,7 +198,7 @@ S.append(f"""<section class="scene" data-scene="client">{ch("MAKE IT YOUR OWN", 
 {editor(70, 240, 860, 200, "client.toml", [('shop = "Demo Coaching"', g(0, w="नाम")), ('kind = "coaching centre"', g(0, w="नाम", d=.3))], 34)}{editor(70, 470, 860, 330, "answers.md", [(l[:46] + ("…" if len(l) > 46 else ""), g(0, w="उनके जवाब", d=round(.3 * i, 2))) for i, l in enumerate(CF)], 28)}
 {tag(70, 840, "📁 A clean copy of the folder for each client", g(0, w="फ़ोल्डर", fx="pop"), "", 36)}{tag(70, 925, "✍️ The owner reads each answer with you", g(0, w="जवाब", fx="pop"), "b", 36)}
 {term(990, 240, 860, 620, "python practice.py", chat("naya batch kab se hai?", 1, "नया बैच", 1.2, 44) + chat("fees kam ho sakti hai?", 1, "फ़ीस", 1.4, 44), g(1, .05, fx="pop"), 29)}
-{tag(1010, 900, "Same code. Check the trouble words", g(1, w="कोड वही", fx="pop"), "", 40)}</section>""")
+{tag(1010, 900, "Same code", g(1, w="कोड वही", fx="pop"), "b", 40)}{tag(1270, 900, "Check the trouble words", g(1, w="शिकायत", fx="pop"), "", 40)}</section>""")
 
 # ---- a demo
 st4 = lambda i, t, p, s, w: f'<div style="position:absolute;left:{70 + (i % 2) * 900}px;top:{250 + (i // 2) * 250}px;width:870px;height:225px;border-radius:20px;background:#192c4b;padding:36px 42px;box-sizing:border-box;display:flex;gap:34px;align-items:center" {g(s, w=w, fx="pop")}><span style="flex:none;width:100px;height:100px;border-radius:50%;background:{YEL};color:#10253f;font:900 56px/100px Inter;text-align:center">{i + 1}</span><div><h3 style="font:800 44px Inter;margin:0">{t}</h3><p style="font:500 34px/1.3 Inter;margin:10px 0 0;color:#cfe0f5">{p}</p></div></div>'
