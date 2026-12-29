@@ -637,5 +637,19 @@
    "whatsapp"
   ]
  ],
- "mail_b": "From: shop@example.com\nTo: kabir@example.com\nSubject: We have your enquiry - Demo Mithai Ghar\nMessage-ID: <179857208538.7397.7055515410409124936@shop.local>\nAuto-Submitted: auto-replied\nContent-Type: text/plain; charset=\"utf-8\"\nContent-Transfer-Encoding: quoted-printable\nMIME-Version: 1.0\n\nNamaste Kabir,\n\nthank you for writing to Demo Mithai Ghar. We have your enquiry.\nA person from the shop will contact you by the next working day.\n\nThis is an automatic reply. You did not write to us? Then please ignore this =\nmail.\n\nDemo Mithai Ghar\n"
+ "mail_b": "From: shop@example.com\nTo: kabir@example.com\nSubject: We have your enquiry - Demo Mithai Ghar\nMessage-ID: <179857208538.7397.7055515410409124936@shop.local>\nAuto-Submitted: auto-replied\nContent-Type: text/plain; charset=\"utf-8\"\nContent-Transfer-Encoding: quoted-printable\nMIME-Version: 1.0\n\nNamaste Kabir,\n\nthank you for writing to Demo Mithai Ghar. We have your enquiry.\nA person from the shop will contact you by the next working day.\n\nThis is an automatic reply. You did not write to us? Then please ignore this =\nmail.\n\nDemo Mithai Ghar\n",
+ "places": {
+  "Behen ki shaadi hai": [
+   96,
+   385,
+   356,
+   51
+  ],
+  "Lehenga ki range": [
+   96,
+   385,
+   154,
+   25
+  ]
+ }
 }

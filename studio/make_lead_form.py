@@ -90,11 +90,12 @@ near = lambda b: [60, max(0, b[1] - 150), 700]
 
 # 2 ---- see it work
 S.append(f"""<section class="scene" data-scene="live">{SCRCSS}{ch("THE REAL PROGRAM", "See it work")}
-{P.show("live", 90, 215, 400, 800, [(0, None, 0, "f_a", [0, 30, 390], None)] + P.typing(0, "लिखती", 0, "f_n", .2) + P.typing(0, "लिखती", .9, "f_m", .12) + P.typing(0, "बहन", 0, "f_w", .22) + [(1, None, 0, "f_y", None, None), (1, "सेंड", .1, "f_y", None, [47, 435]), (1, "सेव", 0, "f_z", None, None)], g(0, .05, fx="pop"), "pho")}
-{tag(560, 250, "📱 On the customer's phone, through a link", g(0, w="फ़ोन", fx="pop", until=1), "", 40)}{tag(560, 335, "Invented name, invented enquiry", g(0, w="पूजा", fx="pop", until=1), "b", 34)}
+{P.show("live", 90, 225, 400, 790, [(0, None, 0, "f_a", [0, 30, 390], None)] + P.typing(0, "लिखती", 0, "f_n", .2) + P.typing(0, "लिखती", .9, "f_m", .12) + P.typing(0, "बहन", 0, "f_w", .22) + [(1, None, 0, "f_y", None, None), (1, "सेंड", .1, "f_y", None, [47, 435]), (1, "सेव", 0, "f_z", None, None)], g(0, .05, fx="pop"), "pho")}
+{P.show("live", 560, 300, 1290, 640, [(0, None, 0, "f_a", [0, 330, 390], None)] + P.typing(0, "लिखती", 0, "f_n", .2) + P.typing(0, "लिखती", .9, "f_m", .12) + [(0, "बहन", -.7, "f_m05", [0, 548, 390], None)] + P.typing(0, "बहन", 0, "f_w", .22), g(0, .3, fx="pop", until=1), title="a closer look", wide=(390, 780))}
+{tag(560, 230, "📱 The customer's phone, through a link", g(0, w="फ़ोन", fx="pop", until=1), "", 36)}{tag(1340, 230, "Invented name and enquiry", g(0, w="पूजा", fx="pop", until=1), "b", 34)}
 {mailcard(560, 235, 1290, 640, LOG["mail"], g(1, w="मेल भी", fx="pop", until=2), 36)}{tag(560, 910, "Written at once, without any AI", g(1, w="तुरंत", fx="pop", until=2), "b", 36)}
 {P.show("live", 540, 225, 1310, 790, [(2, None, 0, "board_pooja_new", FULL, None), (2, "बोर्ड", .4, "board_pooja_new", TOPB, None), (2, "सेकंड", 0, "board_pooja_hot", near(PO), None), (2, "क्या ए-आई", 0, "board_pooja_hot", [0, 0, 1280], None)], g(2, .05, fx="pop"), title="localhost:8502 · the board of the shop")}
-{tag(990, 905, "🔴 Hot = talk to her today", g(2, w="हॉट", fx="pop"), "", 44)}{tag(990, 960, "Is the AI always right?", g(2, w="हर बार", fx="pop"), "b", 40)}</section>""")
+{tag(990, 860, "🔴 Hot = talk to her today", g(2, w="हॉट", fx="pop"), "", 44)}{tag(990, 940, "Is the AI always right?", g(2, w="हर बार", fx="pop"), "b", 40)}</section>""")
 
 # 3 ---- the way, with a reason for each step
 why = lambda i, s, t, p, bad, w, w2, c: card(70 + i * 455, 440, 415, 560, f'<div style="width:86px;height:86px;border-radius:50%;background:{c};color:#10253f;font:900 50px/86px Inter;text-align:center">{i + 1}</div><h3 style="font-size:56px;margin-top:22px">{t}</h3><p style="font-size:34px;line-height:1.35;margin-top:12px;color:#dbe6f5">{p}</p><div style="position:absolute;left:34px;right:34px;bottom:34px;border-radius:14px;background:#3a1a26;color:#ffb3ad;font:600 29px/1.35 Inter;padding:20px 22px" {g(s, w=w2, fx="pop")}><b>Without it:</b> {bad}</div>', g(s, w=w, fx="pop"), "padding:36px 36px")
@@ -106,28 +107,29 @@ S.append(f"""<section class="scene" data-scene="way">{prog()}{ch("THE WORKFLOW",
 # 4 ---- install
 cmd = lambda x, y, w, n, c, t, a, size=38: f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px" {a}>{num(-14, -22, n)}<div class="win term" style="position:relative;left:0;top:0;width:{w}px;height:150px"><div class="body" style="font-size:{size}px;line-height:1.6;padding:44px 30px 0 84px;white-space:nowrap">{PS}{c}</div></div><div style="font:600 32px Inter;color:#cfe0f5;margin:14px 0 0 24px">{t}</div></div>'
 S.append(f"""<section class="scene" data-scene="install">{ch("SET IT UP", "Five commands. Here are the first two")}
-{card(70, 250, 860, 200, two("🐍 Python 3.11 or newer", "python.org · free", "font-size:48px", 36), g(0, w="पाइथन", fx="pop"), "padding:46px 50px")}{card(990, 250, 860, 200, two("🦙 Ollama", "ollama.com · free, the AI stays on your computer", "font-size:48px", 36), g(0, w="ओलामा", fx="pop"), "padding:46px 50px")}
+{card(70, 250, 860, 200, two("🐍 Python 3.11 or newer", "python.org · free", "font-size:48px", 36), g(0, w="पाइथन", fx="pop"), "padding:46px 50px")}{card(990, 250, 860, 200, two("🦙 Ollama", "ollama.com · free, runs on your computer", "font-size:48px", 36), g(0, w="ओलामा", fx="pop"), "padding:46px 50px")}
 <div class="gh" style="left:70px;top:490px;width:1780px;height:200px" {g(1, .1, fx="pop")}><div class="hd">{icon("github", 34, "e6edf3")} compukidsdgp-creator / pythonforai / projects / <b>lead-desk</b></div><div style="display:flex;gap:40px;align-items:center;padding:26px 34px;font:700 36px Inter;color:#e6edf3"><span style="background:#238636;border-radius:10px;padding:14px 28px" {g(1, w="डाउनलोड", fx="pulse")}>Code ▾ Download ZIP</span><span {g(1, w="फ़ोल्डर", fx="pop")}>→ unzip → open the folder <b style="color:{YEL}">lead-desk</b> → open a terminal there</span></div></div>
-{cmd(84, 760, 830, 1, "pip install -r requirements.txt", "libraries = ready-made code of others", g(2, w="पहली", fx="pop"))}{cmd(1004, 760, 846, 2, "ollama pull qwen3.5:4b", "the model = the brain of the AI, 3.3 GB", g(2, w="दूसरी", fx="pop"))}</section>""")
+{cmd(84, 760, 830, 1, "pip install -r requirements.txt", "libraries = ready-made code of others", g(2, w="पहली", fx="pop"), 35)}{cmd(1004, 760, 846, 2, "ollama pull qwen3.5:4b", "the model = the brain of the AI, 3.3 GB", g(2, w="दूसरी", fx="pop"))}</section>""")
 
 # 5 ---- start
 S.append(f"""<section class="scene" data-scene="start">{ch("SET IT UP", "Three more, and it runs")}
 {cmd(84, 260, 800, 3, "python practice.py", "30 invented enquiries", g(0, w="तीसरी", fx="pop"), 36)}
-<div style="position:absolute;left:84px;top:510px;width:800px" {g(0, w="चौथी", fx="pop")}>{num(-14, -22, 4)}<div class="win term" style="position:relative;left:0;top:0;width:800px;height:190px"><div class="body" style="font-size:33px;line-height:1.6;padding:38px 26px 0 84px">{PS}streamlit run board.py --server.port 8502 --server.address localhost</div></div><div style="font:600 32px Inter;color:#cfe0f5;margin:14px 0 0 24px">the board, only for the shop</div></div>
+<div style="position:absolute;left:84px;top:510px;width:800px" {g(0, w="चौथी", fx="pop")}>{num(-14, -22, 4)}<div class="win term" style="position:relative;left:0;top:0;width:800px;height:190px"><div class="body" style="font-size:26px;line-height:1.75;padding:42px 10px 0 84px;white-space:pre-line">{PS}streamlit run board.py
+--server.port 8502 --server.address localhost</div></div><div style="font:600 32px Inter;color:#cfe0f5;margin:14px 0 0 24px">the board, only for the shop</div></div>
 {cmd(84, 800, 800, 5, "streamlit run form.py", "a second terminal: the form for customers", g(1, w="पाँचवीं", fx="pop"), 36)}
-{P.show("start", 940, 235, 910, 556, [(0, "बोर्ड खुलता", 0, "board_0", FULL, None)], g(0, w="बोर्ड खुलता", fx="pop"), title="localhost:8502")}
+{P.show("start", 940, 235, 910, 500, [(0, "बोर्ड खुलता", 0, "board_0", FULL, None)], g(0, w="बोर्ड खुलता", fx="pop"), title="localhost:8502")}
 {P.show("start", 1500, 330, 350, 690, [(1, "फ़ॉर्म", 0, "f_a", [0, 30, 390], None)], g(1, w="फ़ॉर्म", fx="pop", until=2), "pho")}
 <div class="gh" style="left:940px;top:830px;width:910px;height:180px" {g(2, .1, fx="pop")}><div class="hd">📁 lead-desk / <b>outbox</b></div><div style="padding:24px 34px;font:600 33px JB;color:#e6edf3" {g(2, w="हर मेल", fx="pop")}>✉️ {SUBJ(LOG["mail"])}</div></div>
-{tag(960, 740, "📖 README = the guide next to the code", g(2, w="रीडमी", fx="pop"), "", 38)}</section>""")
+{tag(960, 758, "📖 README = the guide next to the code", g(2, w="रीडमी", fx="pop"), "", 38)}</section>""")
 
 # 6 ---- the AI sorts
 hc = lambda i, n, c, t, q, s, w: f'<div style="position:absolute;left:1290px;top:{250 + i * 196}px;width:560px;height:176px;border-radius:20px;background:#192c4b;border-left:16px solid {c};padding:26px 34px;box-sizing:border-box" {g(s, w=w, fx="pop")}><div style="font:900 46px Inter;color:{c}">{n}</div><div style="font:600 31px/1.35 Inter;margin-top:8px">{t}<br><span style="color:#9fb3cf">{q}</span></div></div>'
 S.append(f"""<section class="scene" data-scene="sort">{prog(3, (1, 2))}{ch("STEP 3", "The AI reads, one after the other")}
 {P.show("sort", 70, 235, 1170, 700, [(0, None, 0, "board_0", FULL, None), (0, "ऊपर", 0, "board_1", [60, 95, 620], None), (0, "गिनती", .2, "board_2", None, None), (0, "दो,", .5, "board_4", None, None), (0, "फिर आठ", 0, "board_6", None, None), (0, "फिर दस", 0, "board_done", None, None), (1, None, .2, "board_done", FULL, None), (1, "तारीख़", .6, "board_done", [60, 260, 660], None)], g(0, .05, fx="pop"), title="localhost:8502")}
-{tag(90, 955, "⏩ Speeded up. About 9 seconds for each enquiry on our computer", g(0, w="असल", fx="pop"), "", 32)}
+{tag(90, 955, "⏩ Speeded up. About 9 seconds for each enquiry on our computer", g(0, w="असल", fx="pop", until=2), "", 32)}
 {hc(0, "Hot", HEAT["hot"], "a date and a number", "“5 cotton kurta, 20 February”", 1, "तारीख़")}{hc(1, "Warm", HEAT["warm"], "asks the price or the size", "“cotton saree ka price kya hai?”", 1, "दाम")}{hc(2, "Cold", HEAT["cold"], "does not want to buy", "“Mujhe job chahiye”", 1, "ख़रीदना")}
 <div style="position:absolute;left:1290px;top:850px;width:560px;height:150px;border-radius:20px;background:#173a2a;display:flex;align-items:center;gap:26px;padding:0 34px;box-sizing:border-box" {g(1, w="दसों", fx="pop")}><b style="font:900 82px Inter Display,Inter;color:{GRN}">{HOTS}/10</b><span style="font:700 34px/1.25 Inter">hot customers<br>found</span></div>
-{tag(700, 880, "☎️ The first call goes to them", g(2, w="पहला फ़ोन", fx="pop"), "b", 40)}</section>""")
+{tag(90, 955, "☎️ The first call goes to them", g(2, w="पहला फ़ोन", fx="pop"), "b", 40)}</section>""")
 
 # 7 ---- wrong
 S.append(f"""<section class="scene" data-scene="wrong">{prog(3, (1, 2))}{ch("A REAL MISTAKE", "So: is the AI always right?")}
@@ -139,14 +141,14 @@ S.append(f"""<section class="scene" data-scene="wrong">{prog(3, (1, 2))}{ch("A R
 # 8 ---- the morning
 rem = [html.escape(x) for x in LOG["remind"].split("\n") if x.strip()]
 S.append(f"""<section class="scene" data-scene="morning">{prog(4, (1, 2, 3))}{ch("STEP 4", "The list for the morning")}
-{term(70, 250, 1160, 560, "a new terminal, in the same folder", [tl(PS + "python remind.py", typed(0, w="कमांड", n=20))] + [tl(x[:62] + ("…" if len(x) > 62 else ""), g(0, w="लिस्ट", d=round(.15 * i, 2)), "ok" if i == 0 else "") for i, x in enumerate(rem[:8])], g(0, .1, fx="pop"), 30)}
+{term(70, 250, 1160, 560, "a new terminal, in the same folder", [tl(PS + "python remind.py", typed(0, w="कमांड", n=20))] + [tl(x[:58] + ("…" if len(x) > 58 else ""), g(0, w="लिस्ट", d=round(.15 * i, 2)), "ok" if i == 0 else "") for i, x in enumerate(rem[:8])], g(0, .1, fx="pop"), 30)}
 {"".join(f'<div style="position:absolute;left:1280px;top:{250 + i * 192}px;width:570px;height:172px;border-radius:20px;background:{HEAT[h]};color:#fff;padding:32px 40px;box-sizing:border-box" {g(0, w=w, fx="pop")}><div style="font:900 50px Inter">{n}</div><div style="font:700 38px Inter;margin-top:8px">{t}</div></div>' for i, (h, n, t, w) in enumerate((("hot", "Hot", "today", "हॉट आज"), ("warm", "Warm", "in 2 days", "वॉर्म"), ("cold", "Cold", "in 7 days", "कोल्ड"))))}
 {card(70, 850, 1780, 160, '<div style="display:flex;align-items:center;gap:34px"><span style="font-size:76px">⏰</span><div><h3 style="font-size:42px">Windows Task Scheduler, every day at 9:00</h3><p style="font-size:33px;margin-top:8px">the exact line is in the README · Mac and Linux: cron · the computer must be on</p></div></div>', g(1, w="टास्क", fx="pop"), "padding:34px 46px")}</section>""")
 
 # 9 ---- the link
 S.append(f"""<section class="scene" data-scene="link">{ch("SHOW IT TO SOMEBODY", "A test link for any phone")}
 {card(70, 240, 1230, 150, two("Install cloudflared", "free, from Cloudflare. The download page is linked in the README", "font-size:44px", 34), g(0, w="इंस्टॉल", fx="pop"), "padding:30px 46px")}
-{term(70, 420, 1230, 250, "a third terminal", [tl(PS + "cloudflared tunnel --url http://localhost:8501", typed(0, w="तीसरे", n=40)), tl("https://" + LINK, g(0, w="लिंक मिल", fx="pop"), "ok")], g(0, w="तीसरे", fx="pop"), 38)}
+{term(70, 420, 1230, 250, "a third terminal", [tl(PS + "cloudflared tunnel --url http://localhost:8501", typed(0, w="तीसरे", n=40)), tl("https://" + LINK, g(0, w="लिंक मिल", fx="pop"), "ok")], g(0, w="तीसरे", fx="pop"), 33)}
 <div style="position:absolute;left:70px;top:700px;width:1230px;font:700 36px JB;display:grid;gap:16px">{"".join(f'<div style="background:#192c4b;border-radius:16px;padding:20px 30px;white-space:nowrap" {g(1, w=w, fx="pop")}>…trycloudflare.com<b style="color:{YEL}">/?from={n}</b></div>' for n, w in (("instagram", "इंस्टाग्राम"), ("whatsapp", "वॉट्सऐप")))}</div>
 {P.show("link", 1420, 225, 400, 790, [(0, "लिंक मिल", 0, "f_a", [0, 30, 390], None)], g(0, w="लिंक मिल", fx="pop", until=1), "pho")}
 {P.show("link", 1330, 225, 520, 440, [(1, None, 0, "chart", [765, 280, 480], None)], g(1, w="बोर्ड", fx="pop"), title="on the board")}
@@ -156,7 +158,7 @@ S.append(f"""<section class="scene" data-scene="link">{ch("SHOW IT TO SOMEBODY",
 CT = [l for l in (PRO / "client.toml").read_text(encoding="utf-8").replace("Demo Kapda Ghar", "Demo Mithai Ghar").replace("clothing shop", "sweet shop").replace('"clothes"', '"sweets"').replace("For example: 5 cotton kurtas for a wedding on 20 February", "For example: 20 boxes of kaju katli …").split("\n") if l and not l.startswith("#")][:7]
 S.append(f"""<section class="scene" data-scene="client">{ch("MAKE IT YOUR OWN", "A new client is one file")}
 {card(70, 240, 1180, 130, '<h3 style="font-size:42px">📁 lead-desk → 📁 lead-desk-mithai</h3>', g(0, w="फ़ोल्डर", fx="pop"), "padding:40px 46px")}{tag(860, 278, "a clean copy for each shop", g(0, w="डेटा", fx="pop"), "", 28)}
-{editor(70, 400, 1180, 560, "client.toml", [(html.escape(l), g(*((0, None, "एक फ़ाइल") if i == 0 else (1, None, w)))) for i, (l, w) in enumerate(zip(CT, ("नाम", "बेचती", "बेचती", "उदाहरण", "जवाब", "जवाब", "जवाब")))], 31)}
+{editor(70, 400, 1180, 560, "client.toml", [(l, g(*((0, None, "एक फ़ाइल") if i == 0 else (1, None, w)))) for i, (l, w) in enumerate(zip(CT, ("नाम", "बेचती", "बेचती", "उदाहरण", "जवाब", "जवाब", "जवाब")))], 31)}
 {tag(90, 985, "👀 Let the owner read the reply once", g(1, w="पढ़वा", fx="pop"), "b", 36)}
 {P.show("client", 1380, 215, 400, 800, [(2, None, 0, "g_a", [0, 30, 390], None)] + P.typing(2, "कबीर", 0, "g_n", .16) + P.typing(2, "कबीर", .6, "g_m", .1) + P.typing(2, "पचास", 0, "g_w", .12) + [(2, "माँगी", .6, "g_z", None, None)], g(2, .05, fx="pop"), "pho")}
 {P.show("client", 70, 400, 1180, 560, [(2, None, 0, "board_b", [60, 90, 760], None)], g(2, w="इसी दुकान", fx="pop"), title="the board of the sweet shop")}</section>""")
@@ -165,7 +167,7 @@ S.append(f"""<section class="scene" data-scene="client">{ch("MAKE IT YOUR OWN", 
 qs = lambda i, t, p, w: card(970, 250 + i * 180, 880, 160, f'<div style="display:flex;gap:30px;align-items:center"><span style="flex:none;width:84px;height:84px;border-radius:50%;background:{YEL};color:#10253f;font:900 46px/84px Inter;text-align:center">{i + 1}</span><div><h3 style="font-size:38px">{t}</h3><p style="font-size:30px;margin-top:6px">{p}</p></div></div>', g(1, w=w, fx="pop"), "padding:36px 40px")
 S.append(f"""<section class="scene" data-scene="show">{ch("FOR FREELANCERS", "A demo in five minutes")}
 {P.show("show", 90, 225, 390, 770, [(0, None, 0, "f_a", [0, 30, 390], None), (0, "सवाल", 0, "f_w18", None, None), (0, "लैपटॉप", 0, "f_z", None, None)], g(0, .05, fx="pop"), "pho")}
-{"".join(f'<div style="position:absolute;left:520px;top:{250 + i * 180}px;width:410px;height:160px;border-radius:18px;background:#192c4b;padding:28px 30px;box-sizing:border-box;font:700 33px/1.3 Inter" {g(0, w=w, fx="pop")}><span style="color:{YEL}">{m}</span><br>{t}</div>' for i, (m, t, w) in enumerate((("Minute 1", "the link on his phone", "फ़ोन पर"), ("Minute 2", "his own daily question", "सवाल"), ("Rule", "invented names only", "बनावटी"), ("Minute 3 to 5", "the board on your laptop", "लैपटॉप"))))}
+{"".join(f'<div style="position:absolute;left:520px;top:{250 + i * 180}px;width:410px;height:160px;border-radius:18px;background:#192c4b;padding:28px 30px;box-sizing:border-box;font:700 30px/1.3 Inter" {g(0, w=w, fx="pop")}><span style="color:{YEL}">{m}</span><br>{t}</div>' for i, (m, t, w) in enumerate((("Minute 1", "the link on his phone", "फ़ोन पर"), ("Minute 2", "his own daily question", "सवाल"), ("Rule", "invented names only", "बनावटी"), ("Minute 3 to 5", "the board on your laptop", "लैपटॉप"))))}
 {qs(0, "Where do enquiries come from?", "each place gets its own link", "कहाँ-कहाँ")}{qs(1, "Who answers today, and when?", "the text of the instant reply", "कौन")}{qs(2, "How many get lost in a week?", "count now, and again after 2 weeks", "कितनी")}{tag(990, 830, "This number shows if it helped", g(1, w="फ़र्क़", fx="pop"), "", 42)}</section>""")
 
 # 12 ---- agree

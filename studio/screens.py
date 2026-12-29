@@ -12,7 +12,7 @@ SCRJS = r"""(function(){const cl=x=>Math.max(0,Math.min(1,x)),io=x=>{x=cl(x);ret
 window.LIVE.lscr=function(el,t,s){const K=el.__k||(el.__k=JSON.parse(el.dataset.k).map(k=>({...k,at:s.steps[Math.min(k.s,s.steps.length-1)]+(s.lens[Math.min(k.s,s.lens.length-1)]||0)*k.f+k.d})).sort((a,b)=>a.at-b.at));
  const W=+el.dataset.w,P=el.querySelector('.pl'),T=el.querySelector('.tp'),bw=el.clientWidth;let i=0,z=K[0].z;K.forEach((k,n)=>{if(t>=k.at)i=n;});
  el.querySelectorAll('img').forEach(m=>{const v=m.dataset.n===K[i].n?'visible':'hidden';if(m.style.visibility!==v)m.style.visibility=v;});
- for(let n=1;n<=i;n++)if(K[n].z){const u=io((t-K[n].at)/.9);z=z.map((a,j)=>a+(K[n].z[j]-a)*u);}
+ for(let n=1;n<=i;n++)if(K[n].z){const u=io((t-K[n].at)/.8);z=z.map((a,j)=>a+(K[n].z[j]-a)*u);}
  const q=bw/z[2];P.style.transform=`scale(${q}) translate(${-z[0]}px,${-z[1]}px)`;
  let o=0;K.forEach(k=>{if(k.p){const u=(t-k.at+.55)/.9;if(u>0&&u<1){o=Math.sin(u*Math.PI);T.style.left=k.p[0]+'px';T.style.top=k.p[1]+'px';T.style.transform=`scale(${(1.5-.7*u)*Math.min(1.4,bw/W/q*1.1+.4)})`;}}});T.style.opacity=o;};})();"""
 

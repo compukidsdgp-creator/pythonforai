@@ -19,7 +19,8 @@
  "project": "projects/lead-desk",
  "files": [
   "leads.py",
-  "form.py"
+  "form.py",
+  "client.toml"
  ],
  "steps": [
   {
@@ -53,10 +54,10 @@
    "file": "leads.py",
    "lines": [
     "def reply_text(name):",
-    "    hello ="
+    "    return shop.CLIENT"
    ],
    "title": "The reply is a fixed text",
-   "text": "The owner has read it once. It never repeats the customer's message, so your form is a poor tool for spam."
+   "text": "It stands in client.toml, and the owner has read it once. It never repeats the customer's message, so your form is a poor tool for spam."
   },
   {
    "file": "leads.py",
@@ -92,72 +93,72 @@
    "A light that never sleeps"
   ],
   [
-   26,
-   "Part 1 for freelancers"
+   25,
+   "See it work"
   ],
   [
-   46,
-   "Four steps, in this order"
+   57,
+   "Four steps, and why this order"
   ],
   [
-   65,
-   "The form"
+   95,
+   "Set it up: two commands"
   ],
   [
-   86,
-   "One form, many links"
+   128,
+   "Start the board and the form"
   ],
   [
-   108,
-   "The instant reply"
+   158,
+   "The AI sorts the list"
   ],
   [
-   127,
-   "AI first or reply first?"
-  ],
-  [
-   152,
-   "Hot, warm or cold?"
-  ],
-  [
-   173,
+   189,
    "The AI can be wrong"
   ],
   [
-   191,
-   "The double click"
+   217,
+   "The morning list"
   ],
   [
-   209,
-   "The owner's board"
+   240,
+   "A test link for a phone"
   ],
   [
-   230,
-   "Before a real shop uses it"
+   276,
+   "A new client is one file"
   ],
   [
-   258,
+   309,
+   "A demo in five minutes"
+  ],
+  [
+   336,
+   "Agree on this in writing"
+  ],
+  [
+   361,
    "One night at the harbour"
   ],
   [
-   271,
-   "Three questions for the shop"
+   374,
+   "What you can do now"
   ],
   [
-   289,
+   395,
    "Take the code"
   ],
   [
-   304,
+   408,
    "Your challenge"
   ]
  ],
  "run_lead": "The idea without any AI: save, reply, then sort. Simple word rules stand in for the AI.",
- "setup": "<li><b>Get the project</b>Download it and open a terminal in its folder.<div class=\"cmd\"><span>pip install -r requirements.txt</span><button>Copy</button></div></li>\n<li><b>Install Ollama</b>It runs AI models on your own computer. The model is a download of 3.3 GB. Without it, everything except the sorting works.<div class=\"cmd\"><span>ollama pull qwen3.5:4b</span><button>Copy</button></div></li>\n<li><b>Fill it with practice data</b>30 invented enquiries. No email account is needed: every mail is written into the folder outbox.<div class=\"cmd\"><span>python practice.py</span><button>Copy</button></div></li>\n<li><b>Open the board</b>For the owner, only on this computer.<div class=\"cmd\"><span>streamlit run board.py --server.port 8502 --server.address localhost</span><button>Copy</button></div></li>\n<li><b>Open the form</b>In a second terminal, for the customer.<div class=\"cmd\"><span>streamlit run form.py</span><button>Copy</button></div></li>\n<li><b>Set the morning mail</b>Windows Task Scheduler or cron starts this file every day. The README has the exact lines.<div class=\"cmd\"><span>python remind.py</span><button>Copy</button></div></li>",
- "know": "<div><h3>Can customers from Instagram open it?</h3><p>Not yet. On your own computer the form opens only in the same Wi-Fi. For customers outside it needs hosting where files stay, with https. Do not use Streamlit's free Community Cloud with this database file: it does not promise to keep local files.</p></div><div><h3>What does hot, warm and cold mean?</h3><p>Hot: ready to buy, with a date, a quantity or an order. Warm: asks about price, size or delivery. Cold: does not want to buy, for example a job request.</p></div><div><h3>How good is the AI?</h3><p>A small free model, qwen3.5:4b, sorted 25 of our 30 invented enquiries as we would, and it found all 10 hot ones. We wrote the examples ourselves, so real ones can be harder.</p></div><div><h3>Is the reply really that fast?</h3><p>The mail left the program 0.05 to 0.1 seconds after the click, with a test mail server on the same computer. With a real mail account it takes some more seconds.</p></div><div><h3>Can I send from Gmail?</h3><p>Yes, with 2-Step Verification and an app password. Google advises app passwords only when a program cannot use Sign in with Google. A normal Gmail account can send up to 500 mails a day.</p></div><div><h3>Why a permission box?</h3><p>Contact people only about what they asked. Offers and news need a separate permission. For the law in your country, ask an expert.</p></div><div><h3>What does a freelancer ask the shop?</h3><p>Where do enquiries come from? Who answers today, and when? How many are lost in a week? Write the answers down, and count again after two weeks.</p></div><div><h3>Is it ready for a real shop?</h3><p>It is a good start. A public form also needs https and a CAPTCHA, and the board needs a login before anyone else may open it.</p></div>",
- "github": "The form, the board, the morning list, 30 practice enquiries, 34 tests and our real run, under the MIT licence.",
+ "setup": "<li><b>Get the project</b>Download it and open a terminal in its folder.<div class=\"cmd\"><span>pip install -r requirements.txt</span><button>Copy</button></div></li>\n<li><b>Install Ollama</b>It runs AI models on your own computer. The model is a download of 3.3 GB. Without it, everything except the sorting works.<div class=\"cmd\"><span>ollama pull qwen3.5:4b</span><button>Copy</button></div></li>\n<li><b>Fill it with practice data</b>30 invented enquiries. No email account is needed: every mail is written into the folder outbox.<div class=\"cmd\"><span>python practice.py</span><button>Copy</button></div></li>\n<li><b>Open the board</b>For the owner, only on this computer.<div class=\"cmd\"><span>streamlit run board.py --server.port 8502 --server.address localhost</span><button>Copy</button></div></li>\n<li><b>Open the form</b>In a second terminal, for the customer.<div class=\"cmd\"><span>streamlit run form.py</span><button>Copy</button></div></li>\n<li><b>Show it on a phone</b>Install cloudflared (the README has the link) and run this in a third terminal. You get a free test link. Send only the form, never the board.<div class=\"cmd\"><span>cloudflared tunnel --url http://localhost:8501</span><button>Copy</button></div></li>\n<li><b>Make it your own</b>Copy the clean folder for each shop, then change client.toml: the name, what the shop sells, the example and the reply. Start the programs again.</li>\n<li><b>Set the morning mail</b>Windows Task Scheduler or cron starts this file every day. The README has the exact lines.<div class=\"cmd\"><span>python remind.py</span><button>Copy</button></div></li>",
+ "know": "<div><h3>Can customers from Instagram open it?</h3><p>For a demo, yes, with a free test link from cloudflared. It works only while your windows are open, and Cloudflare offers it for tests only. For real customers the form needs a permanent address with https and a computer where files stay. Do not use Streamlit's free Community Cloud with this database file: it does not promise to keep local files.</p></div><div><h3>What does hot, warm and cold mean?</h3><p>Hot: ready to buy, with a date, a quantity or an order. Warm: asks about price, size or delivery. Cold: does not want to buy, for example a job request.</p></div><div><h3>How good is the AI?</h3><p>A small free model, qwen3.5:4b, sorted 25 of our 30 invented enquiries as we would, and it found all 10 hot ones. We wrote the examples ourselves, so real ones can be harder.</p></div><div><h3>Is the reply really that fast?</h3><p>The mail left the program 0.05 to 0.1 seconds after the click, with a test mail server on the same computer. With a real mail account it takes some more seconds.</p></div><div><h3>Can I send from Gmail?</h3><p>Yes, with 2-Step Verification and an app password. Google advises app passwords only when a program cannot use Sign in with Google. A normal Gmail account can send up to 500 mails a day.</p></div><div><h3>Why a permission box?</h3><p>Contact people only about what they asked. Offers and news need a separate permission. For the law in your country, ask an expert.</p></div><div><h3>How do I show it to a client?</h3><p>Open the link on the client's phone, let him type a question that his customers often ask, with an invented name, and show the board on your laptop. It takes five minutes.</p></div><div><h3>What should we agree on in writing?</h3><p>Who pays the monthly cost, whose email account sends the reply, who sees the customers' data and when it is deleted, and who repairs it when something stops.</p></div><div><h3>What does a freelancer ask the shop?</h3><p>Where do enquiries come from? Who answers today, and when? How many are lost in a week? Write the answers down, and count again after two weeks.</p></div><div><h3>Is it ready for a real shop?</h3><p>It is a good start. A public form also needs https and a CAPTCHA, and the board needs a login before anyone else may open it.</p></div>",
+ "github": "The form, the board, the morning list, 30 practice enquiries, 36 tests and our real run, under the MIT licence.",
  "turn": "Change one question and the reply for a shop you know. Then write ten enquiries. How many did the AI sort right?",
  "share": "A Python form that answers customers at night, free: ",
  "needs": "Python 3.11 or newer. For the sorting: Ollama",
- "seconds": 336
+ "seconds": 444
 }
