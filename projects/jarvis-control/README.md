@@ -29,7 +29,7 @@ python hands.py
 | Say | It opens |
 |---|---|
 | कैलकुलेटर खोलो, नोटपैड खोलो, पेंट खोलो, ब्राउज़र खोलो | the app |
-| मेरा रिज़्यूमे खोलो, बिजली का बिल खोलो, टाइम टेबल दिखाओ | the file whose name sounds most like it. If two are equally good, the newest |
+| मेरा रिज़्यूमे खोलो, बिजली का बिल खोलो, टाइम टेबल दिखाओ | the file whose name sounds like it. If two are equally good, the newest |
 | डाउनलोड फ़ोल्डर खोलो | Downloads, Documents, Desktop, Pictures or Music |
 | बारिश वाला गाना चलाओ, कोई गाना चलाओ, गाना बंद करो | a song from your Music folder |
 
@@ -46,11 +46,14 @@ python hands.py
 ## How we tested
 
 - `tests/test_hands.py`: on Windows, Mac and Linux. `tests/heard.json` has what Whisper wrote for 26 commands in two computer voices on 29 December 2026. The first version did 24 of them right, this one does all 26. Your voice, your microphone and noise can give other results.
-- `tests/real_windows.py`: a real run on Windows Server 2025. The apps, the files, the folder and the song really opened.
+- `tests/real_windows.py`: a real run on Windows Server 2025. The commands were typed. Three apps, a text file, a picture, a PDF, a folder and the browser really opened, and the song started (that computer has no speaker).
 
 ## Good to know
 
-- Loud music hides your voice. The songs play quietly, and headphones are best.
+- Use headphones for songs. Without them the microphone hears the song and not you.
+- Desktop and Documents are found even if Windows keeps them inside OneDrive.
+- A name that is not there is better than a wrong file: Jarvis opens a file only if every word fits, and a year must be exactly right. The terminal shows which file it opens.
+- With tens of thousands of files, the search takes some seconds.
 - On Linux the four apps are the ones of the Gnome desktop. Change them if you use another one.
 
 Libraries: [pygame-ce](https://github.com/pygame-community/pygame-ce) (LGPL). Code in this folder: MIT licence. Python for AI, https://pythonforai.in

@@ -2,13 +2,12 @@
 
     python sample_files.py           puts them into your Documents, Downloads and Music folders (it never replaces a file)
     python sample_files.py folder    puts them into another folder"""
+import math
 import struct
 import sys
 import wave
 import zlib
 from pathlib import Path
-
-import math
 
 DOCS = {"Documents/resume.pdf": "Resume (sample)", "Documents/electricity-bill-january.pdf": "Electricity bill, January (sample)", "Documents/Sales_Report_2026.csv": "Month,Sales\nJan,120\nFeb,135\n",
         "Downloads/admit-card.pdf": "Admit card (sample)", "Downloads/timetable.png": None, "Documents/shopping list.txt": "Milk\nSoap\nPencils\n"}
@@ -46,10 +45,15 @@ def tune(path, notes, rate=22050):
         w.writeframes(bytes(data))
 
 
-def make(home):
+def make(home=None):
     made = []
     for name, what in {**DOCS, **TUNES}.items():
-        f = Path(home) / name
+        folder, file = name.split("/")
+        if home:
+            f = Path(home) / folder / file
+        else:
+            from hands import place                               # your real folders, also inside OneDrive
+            f = place(folder) / file
         if f.exists():
             continue
         f.parent.mkdir(parents=True, exist_ok=True)
@@ -62,4 +66,4 @@ def make(home):
 
 
 if __name__ == "__main__":
-    print("Made:", ", ".join(make(sys.argv[1] if len(sys.argv) > 1 else Path.home())) or "nothing, the files are already there")
+    print("Made:", ", ".join(make(sys.argv[1] if len(sys.argv) > 1 else None)) or "nothing, the files are already there")

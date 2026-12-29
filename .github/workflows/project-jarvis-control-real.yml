@@ -15,6 +15,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q pygame-ce pillow
+      - run: reg add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v HideFirstRunExperience /t REG_DWORD /d 1 /f   # no welcome pages in front of our files
       - run: python projects/jarvis-control/tests/real_windows.py
         env: {PYTHONUTF8: "1"}
   hear:

@@ -43,11 +43,14 @@ def words_of(name):
 
 
 def score(spoken, name):
-    """How well do the spoken words fit this name? Every spoken word looks for its best partner.
+    """How well do the spoken words fit this name? Every spoken word looks for its best partner, and no word may be left alone.
     'टाइम टेबल' and 'timetable' are cut differently, so all the words together get a try too."""
     have = words_of(name)
     if not spoken or not have:
         return 0.0
-    each = sum(max(alike(w, h) for h in have) for w in spoken) / len(spoken)
+    if {skeleton(w) for w in spoken if w.isdigit()} - {skeleton(h) for h in have if h.isdigit()}:
+        return 0.0                                                 # a year or a number must be exactly right
+    each = [max(alike(w, h) for h in have) for w in spoken]
+    each = sum(each) / len(each) if min(each) >= 0.6 else 0.0      # 'फरवरी का बिल' must not open the bill of January
     whole = alike(" ".join(spoken), " ".join(have)) if len(spoken) > 1 else 0.0
     return max(each, whole)

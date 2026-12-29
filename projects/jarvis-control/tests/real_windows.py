@@ -13,7 +13,8 @@ os.environ.setdefault("SDL_AUDIODRIVER", "dummy")                 # GitHub's com
 import hands
 import sample_files
 
-print("Samples:", sample_files.make(Path.home()))
+print("Folders:", *(hands.place(n) for n in hands.FOLDERS.values()))
+print("Samples:", sample_files.make())
 
 
 def windows():
@@ -42,7 +43,7 @@ def picture(name):
 
 
 log = []
-for said in ("कैलकुलेटर खोलो", "नोटपैड खोलो", "पेंट खोलो", "शॉपिंग लिस्ट खोलो", "टाइम टेबल दिखाओ", "मेरा रिज़्यूमे खोलो", "डाउनलोड फ़ोल्डर खोलो", "बारिश वाला गाना चलाओ", "गाना बंद करो", "पुरानी फ़ाइलें डिलीट करो", "ब्राउज़र खोलो"):
+for said in ("कैलकुलेटर खोलो", "नोटपैड खोलो", "पेंट खोलो", "शॉपिंग लिस्ट खोलो", "टाइम टेबल दिखाओ", "मेरा रिज़्यूमे खोलो", "एडमिट कार्ड खोलो", "डाउनलोड फ़ोल्डर खोलो", "बारिश वाला गाना चलाओ", "गाना बंद करो", "पुरानी फ़ाइलें डिलीट करो", "ब्राउज़र खोलो"):
     before = windows()
     t = time.time()
     try:

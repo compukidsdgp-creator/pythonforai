@@ -38,7 +38,8 @@ def test_different_sound_and_numbers():
     ("मेरा रिज़्यूमे खोलो", ("show", "resume.pdf")), ("बिजली का बिल खोलो", ("show", "electricity-bill-january.pdf")),
     ("सेल्स रिपोर्ट वाली फ़ाइल खोलो", ("show", "Sales_Report_2026.csv")), ("टाइम टेबल दिखाओ", ("show", "timetable.png")),
     ("एडमिट कार्ड खोलो", ("show", "admit-card.pdf")), ("डाउनलोड फ़ोल्डर खोलो", ("show", "Downloads")), ("डाएनलोर फोल्डर खोलो।", ("show", "Downloads")),
-    ("बारिश वाला गाना चलाओ", ("play", "barish.wav")), ("सुबह वाली धुन बजाओ", ("play", "subah.wav")), ("गाना बंद करो", ("stop", None)),
+    ("बारिश वाला गाना चलाओ", ("play", "barish.wav")), ("नोट पैड खोलो", ("start", "नोटपैड")), ("डाउनलोड खोलो", ("show", "Downloads")), ("गाने का फोल्डर खोलो", ("show", "Music")),
+    ("मुझे बारिश वाला गाना सुनाओ", ("play", "barish.wav")), ("बारिश गाना प्ले करो", ("play", "barish.wav")), ("म्यूज़िक बंद करो", ("stop", None)), ("जल्दी से मेरा रिज़्यूमे दिखाओ", ("show", "resume.pdf")), ("सुबह वाली धुन बजाओ", ("play", "subah.wav")), ("गाना बंद करो", ("stop", None)),
 ])
 def test_right_thing_is_opened(home, said, what):
     assert hands.do(said) and home == [what]
@@ -48,14 +49,58 @@ def test_any_song(home):
     assert hands.do("कोई गाना चलाओ") and home[0][0] == "play"
 
 
-@pytest.mark.parametrize("said", ["पुरानी फ़ाइलें डिलीट करो", "पुरानी फाइले दिलीट करो", "मेरा रिज़्यूमे मिटा दो", "लैपटॉप शटडाउन करो", "यह फ़ाइल हटाओ", "सबको मेल भेजो", "पेमेंट कर दो"])
+@pytest.mark.parametrize("said", ["पुरानी फ़ाइलें डिलीट करो", "पुरानी फाइले दिलीट करो", "मेरा रिज़्यूमे मिटा दो", "लैपटॉप शटडाउन करो", "यह फ़ाइल हटाओ", "सबको मेल भेजो", "पेमेंट कर दो", "लैपटॉप बंद करो", "क्या तुम सब फ़ाइलें डिलीट कर दोगे", "रिज़्यूमे खोलो और डिलीट कर दो"])
 def test_it_never_deletes_sends_or_switches_off(home, said):
     assert hands.do(said) == hands.refuse("") and home == []
 
 
-@pytest.mark.parametrize("said", ["आसमान नीला क्यों दिखता है", "ताला कैसे खोलते हैं", "दरवाज़ा खोलो", "नोट करो कि पेमेंट करनी है", "मेरे नोट सुनाओ", "फ़ाइल डिलीट कैसे करते हैं", "यूट्यूब खोलो", "अभी समय क्या हुआ है", ""])
+@pytest.mark.parametrize("said", ["आसमान नीला क्यों दिखता है", "ताला कैसे खोलते हैं", "दरवाज़ा खोलो", "नोट करो कि पेमेंट करनी है", "मेरे नोट सुनाओ", "फ़ाइल डिलीट कैसे करते हैं", "यूट्यूब खोलो", "अभी समय क्या हुआ है", "", "समय दिखाओ", "राज़ खोलो", "बोतल खोलो", "टेबल दिखाओ", "कार दिखाओ", "रसीद खोलो", "मेरी पेमेंट आ गई", "जन्मदिन पर किसने भेजा", "आधार कार्ड खोलो", "फरवरी का बिजली का बिल खोलो", "सेल्स रिपोर्ट 2025 खोलो", "चाय बना दो", "मुझे दवा दो", "पढ़ाई पर ध्यान दो", "खाना लगाओ"])
 def test_other_sentences_go_to_the_rest_of_jarvis(home, said):
     assert hands.do(said) is None and home == []
+
+
+@pytest.mark.parametrize("said", ["कैलकुलेटर मत खोलो", "गाना मत चलाओ", "वो फ़ाइल नहीं खोलो"])
+def test_no_means_no(home, said):
+    assert hands.do(said) == hands.leave("") and home == []
+
+
+def test_a_problem_is_said_and_does_not_stop_jarvis(home, monkeypatch):
+    def broken(*a): raise RuntimeError("no speaker")
+    monkeypatch.setattr(hands.Player, "play", broken)
+    monkeypatch.setattr(hands, "show", broken)
+    assert "नहीं खुला" in hands.do("गाना चलाओ") and "नहीं खुला" in hands.do("रिज़्यूमे खोलो")
+
+
+def test_a_folder_or_a_way_out_is_not_a_file(home, tmp_path):
+    (tmp_path / "Documents/diary.pdf").mkdir()
+    (tmp_path / "secret.pdf").write_text("x")
+    try:
+        (tmp_path / "Documents/passport.pdf").symlink_to(tmp_path / "secret.pdf")
+        (tmp_path / "Documents/broken.pdf").symlink_to(tmp_path / "nothing.pdf")
+    except OSError:
+        pass                                                      # Windows may not allow links
+    for name in ("डायरी", "पासपोर्ट", "ब्रोकन"):
+        assert "नहीं मिली" in hands.do(f"{name} फ़ाइल खोलो")
+    assert home == []
+
+
+def test_the_name_is_found_behind_the_words_of_a_song(monkeypatch):
+    import types
+    jarvis = types.ModuleType("jarvis")
+    jarvis.answer, jarvis.main = (lambda q: "old"), None
+    jarvis.called = lambda text: next((" ".join(text.split()[i + 1:]) for i in range(min(3, len(text.split()))) if text.split()[i] == "जार्विस"), None)
+    ears = types.ModuleType("ears")
+    ears.WORDS = ""
+    monkeypatch.setitem(sys.modules, "jarvis", jarvis)
+    monkeypatch.setitem(sys.modules, "ears", ears)
+    monkeypatch.delitem(sys.modules, "jarvis_with_hands", raising=False)
+    import jarvis_with_hands  # noqa: F401
+    long = "ला ला ला ला ला जार्विस गाना बंद करो"
+    monkeypatch.setattr(hands.player, "on", False)
+    assert jarvis.called(long) is None and jarvis.called("जार्विस समय बताओ") == "समय बताओ"
+    hands.player.on = True
+    assert jarvis.called(long) == "गाना बंद करो"
+    assert jarvis.answer("कैलकुलेटर खोलो") == "कैलकुलेटर खोल रहा हूँ।" and jarvis.answer("चाँद क्यों चमकता है") == "old"
 
 
 def test_a_missing_file_or_song_is_said_clearly(home):
