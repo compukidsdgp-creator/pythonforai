@@ -1,0 +1,16 @@
+# Everything that changes from client to client. Change it, save it, start the programs again.
+shop = "Demo Kapda Ghar"
+kind = "clothing shop"
+goods = "clothes"
+example = "For example: 5 cotton kurtas for a wedding on 20 February"
+
+# The instant reply. {name} becomes the first name, {shop} the name above. Let the owner read it once.
+reply = """
+Namaste {name},
+
+thank you for writing to {shop}. We have your enquiry.
+A person from the shop will contact you by the next working day.
+
+This is an automatic reply. You did not write to us? Then please ignore this mail.
+
+{shop}"""

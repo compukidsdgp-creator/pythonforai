@@ -22,10 +22,11 @@ PERMISSION = "You may contact me about this enquiry."
 DAYS = {"hot": 0, "warm": 2, "cold": 7}                        # follow up after so many days
 PER_PERSON, PER_DAY = 3, 200                                   # instant replies in one day. Gmail stops at 500 mails
 MODEL, OLLAMA = "qwen3.5:4b", "http://localhost:11434/api/chat"
-RULES = """You sort enquiries of a clothing shop. The messages mix English and Hindi.
+KIND, GOODS = shop.CLIENT.get("kind", "clothing shop"), shop.CLIENT.get("goods", "clothes")
+RULES = f"""You sort enquiries of a {KIND}. The messages mix English and Hindi.
 hot: the person wants to buy soon. There is a date, a number of pieces, or a clear wish to order.
 warm: the person is interested and asks about price, size, colour or delivery, but has no date and no clear order.
-cold: no wish to buy now. Only looking, a job request, selling something to the shop, or not about clothes.
+cold: no wish to buy now. Only looking, a job request, selling something to the shop, or not about {GOODS}.
 Give the reason in at most 8 simple English words."""
 FORM = {"type": "object", "required": ["heat", "why"], "properties": {"heat": {"type": "string", "enum": ["hot", "warm", "cold"]}, "why": {"type": "string"}}}
 
@@ -78,17 +79,20 @@ def first_name(name):
     return out
 
 
-def reply_text(name):
-    """A fixed text that the owner has approved once. No AI. It never repeats the message of the customer."""
-    hello = f"Namaste {first_name(name)}".strip()
-    return f"""{hello},
+REPLY = """
+Namaste {name},
 
-thank you for writing to {shop.SHOP}. We have your enquiry.
+thank you for writing to {shop}. We have your enquiry.
 A person from the shop will contact you by the next working day.
 
 This is an automatic reply. You did not write to us? Then please ignore this mail.
 
-{shop.SHOP}"""
+{shop}"""
+
+
+def reply_text(name):
+    """The text from client.toml, which the owner has approved once. No AI. It never repeats the message of the customer."""
+    return shop.CLIENT.get("reply", REPLY).strip().replace("{name}", first_name(name)).replace("{shop}", shop.SHOP).replace("Namaste ,", "Namaste,")
 
 
 def answer(con, enquiry, **how):

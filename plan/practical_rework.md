@@ -1,0 +1,11 @@
+# Practical rework (owner, 30 Dec 2026: "yes and if needed re-work on the other un-approved videos")
+
+The owner found the lead form video easy but not practical enough for a freelancer. New standard for every project video that is not approved yet:
+1. The REAL program is seen running (recorded by `studio/record/<video>.py` with record.yml), not drawn pages. Drawn worlds stay for the cold open and the run-through.
+2. The full setup is shown early and step by step, with every command (also Ollama).
+3. Nothing is promised that the setup cannot do. A test link for a phone is shown, and what a permanent setup needs.
+4. Series "for freelancers": at least one minute on the client: what to change (client.toml), a 5-minute demo, what to agree in writing. No income promises.
+5. Difficult words are explained in the sentence where they first appear.
+
+Order: 1 pfa_lead_form (remake), 2 pfa_mini_crm (remake), 3 pfa_whatsapp_bot (real screens, freelancer part, then first render), 4 pfa_ai_excel (real sheet, exact prompt, setup), 5 pfa_jarvis_control (real Windows screens), 6 pfa_ai_faceoff (only the missing install command on screen). Then new videos, built to the same standard.
+Done: (none yet)

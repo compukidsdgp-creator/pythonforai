@@ -3,11 +3,23 @@ Each part only adds its own tables. This file is the same in every project."""
 import os
 import re
 import sqlite3
+import tomllib
 from datetime import datetime
 from pathlib import Path
 
-SHOP = "Demo Kapda Ghar"
 FILE = Path(os.environ.get("SHOP_DB") or Path(__file__).resolve().with_name("shop.db"))          # always the same file, from whichever folder you start
+
+
+def _client():
+    """client.toml: everything that changes from shop to shop. It lies next to shop.db, or next to this file."""
+    for f in (FILE.with_name("client.toml"), Path(__file__).resolve().with_name("client.toml")):
+        if f.exists():
+            return tomllib.loads(f.read_text(encoding="utf-8-sig"))
+    return {}
+
+
+CLIENT = _client()
+SHOP = CLIENT.get("shop", "Demo Kapda Ghar")
 BASE = """
 CREATE TABLE IF NOT EXISTS customers (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT, email TEXT, created TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS customers_phone ON customers (phone);

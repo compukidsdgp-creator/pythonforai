@@ -251,3 +251,18 @@ def test_numbers_of_the_video():
     assert sum(x["ai"] == x["ours"] for x in s) == 25 and all((x["ai"] == "hot") == (x["ours"] == "hot") for x in s)
     first, late = [[r["mail_s"] for r in d["replies"] if r["order"] == o] for o in ("reply first", "AI first")]
     assert max(first) <= .1 and min(late) > 3.4 and all(r["mails"] == r["enquiries"] == 1 and r["source"] == "instagram" for r in d["replies"])
+
+
+def test_a_new_client_is_one_file(tmp_path):
+    """The shop's name, the reply and the rules of the AI come from client.toml next to shop.db."""
+    import os, subprocess
+    (tmp_path / "client.toml").write_text('shop = "Demo Mithai Ghar"\nkind = "sweet shop"\ngoods = "sweets"\nreply = "Hello {name}, {shop} here."', encoding="utf-8-sig")
+    code = "import leads, shop; print(shop.SHOP, '|', leads.reply_text('Asha Sen'), '|', 'sweet shop' in leads.RULES and 'about sweets' in leads.RULES)"
+    r = subprocess.run([sys.executable, "-c", code], cwd=ROOT, env={**os.environ, "SHOP_DB": str(tmp_path / "shop.db")}, capture_output=True, text=True)
+    assert r.stdout.strip() == "Demo Mithai Ghar | Hello Asha, Demo Mithai Ghar here. | True", r.stderr
+
+
+def test_the_file_in_the_project_says_the_same_as_the_program():
+    import tomllib
+    c = tomllib.loads((ROOT / "client.toml").read_text(encoding="utf-8"))
+    assert c["reply"].strip() == leads.REPLY.strip() and leads.RULES.startswith("You sort enquiries of a clothing shop.") and "not about clothes." in leads.RULES

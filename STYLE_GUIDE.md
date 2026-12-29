@@ -133,6 +133,7 @@ Quality comes before the number of videos or lessons. One build at a time. Never
 - The independent checker found no open problem, and the SEO score is 90 or more.
 - Every voice line was checked against the script. Lines that sound wrong were recorded again.
 - Stills of every scene, the thumbnail and the reels were looked at: nothing cut off, no overlap, readable on a phone, "AI" in yellow.
+- Practical (owner, 30 Dec 2026): the real program is recorded and shown, the whole setup is on screen, and freelancer videos show how to change, demo and hand over the project. See `plan/practical_rework.md`.
 - It does not repeat the hook, the example or the scene order of the last three videos. Each one needs its own idea and its own camera moves.
 - Must-include notes, disclaimers and "Safe for ads" rules are met. No class advertising in the description.
 

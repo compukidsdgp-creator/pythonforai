@@ -18,7 +18,7 @@ with st.form("ask"):
     name = st.text_input("Your name", max_chars=60)
     tel = st.text_input("Mobile number", max_chars=20)
     email = st.text_input("Email (for an instant reply)", max_chars=100)
-    message = st.text_area("What do you need?", max_chars=1000, placeholder="For example: 5 cotton kurtas for a wedding on 20 February")
+    message = st.text_area("What do you need?", max_chars=1000, placeholder=shop.CLIENT.get("example", ""))
     permission = st.checkbox(leads.PERMISSION)
     sent = st.form_submit_button("Send", type="primary")
 if sent:

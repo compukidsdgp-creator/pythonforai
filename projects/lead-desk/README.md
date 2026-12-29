@@ -19,6 +19,20 @@ streamlit run board.py --server.port 8502 --server.address localhost
 
 `practice.py` puts 30 invented enquiries into `shop.db`. The board sorts them in the background, one after the other. In a second terminal, open the form: `streamlit run form.py`. Without `secrets.toml` no mail is sent. Every mail is written into the folder `outbox`, so you can read it.
 
+## Show it to a client: a link for the phone
+
+The form runs on your computer, so a phone outside cannot open it yet. [cloudflared](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/) gives you a free link for a test, without an account:
+
+```
+cloudflared tunnel --url http://localhost:8501
+```
+
+It shows an address that ends in `trycloudflare.com`. Send it with `/?from=whatsapp` at the end. The link works only while both windows are open, it changes every time, and Cloudflare says it is for testing only. Share the form (8501), never the board (8502).
+
+## A new client is one file
+
+`client.toml` holds the name of the shop, the example in the form, the instant reply, and the two words that tell the AI what the shop sells. Change it and start the programs again. Keep one folder with its own `client.toml` and `shop.db` for each client.
+
 ## Real emails
 
 1. Turn on 2-Step Verification in the Google account of the shop, then create an app password at myaccount.google.com/apppasswords. Google advises app passwords only for programs that cannot use "Sign in with Google". This small program cannot.
@@ -51,7 +65,7 @@ The computer must be on at that time.
 
 ## Where to run it
 
-On the shop's computer for now. The form then opens in the same Wi-Fi, not on the whole internet, and only while the computer is on. For customers outside, for example from Instagram, the form needs hosting where files stay, with https. That is a later part of the series. Do not put it on the free Streamlit Community Cloud: files there, also `shop.db`, can be deleted at any time.
+On the shop's computer for now. The form then opens in the same Wi-Fi, not on the whole internet, and only while the computer is on. For customers outside, for example from Instagram, the form needs hosting where files stay, with https. Do not put it on the free Streamlit Community Cloud: files there, also `shop.db`, can be deleted at any time.
 
 ## What we measured (29 December 2026, computer with 4 processor cores, no graphics card)
 

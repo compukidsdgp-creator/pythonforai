@@ -28,6 +28,18 @@ def change(what, enquiry, key=None):
 
 con = leads.connect()
 rows, today = leads.board(con), date.today()
+
+
+@st.fragment(run_every="5s")                                   # a new enquiry, or a new answer of the AI? Then show the page again
+def watch(shown):
+    c2 = leads.connect()
+    if shown != [(e["id"], e["heat"], e["reply"]) for e in leads.board(c2)]:
+        c2.close()
+        st.rerun()
+    c2.close()
+
+
+watch([(e["id"], e["heat"], e["reply"]) for e in rows])
 if any(e["heat"] == "new" and not e["heat_by"] for e in rows) and not leads.busy.locked():
     leads.sort_later()
 st.title(f"Lead desk · {shop.SHOP}")
