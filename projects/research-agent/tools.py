@@ -4,10 +4,11 @@ import re
 
 import requests
 
+from check import ENOUGH, passage, words
+
 API = "https://en.wikipedia.org/w/api.php"
 # Wikipedia wants to know who is asking. Put your own project page or e-mail here.
 HEADERS = {"User-Agent": "research-agent/1.0 (https://github.com/compukidsdgp-creator/pythonforai)"}
-SMALL = set("the and for are was were with that this from have has had how why what when does did not but they their them there which who can into than then also its it's you your about being been still".split())
 
 pages = {}                                                   # title -> the whole text of the page
 notes = []                                                   # {"fact": ..., "page": ...}
@@ -17,11 +18,6 @@ def ask(**what):
     r = requests.get(API, params={"action": "query", "format": "json", "formatversion": 2, **what}, headers=HEADERS, timeout=20)
     r.raise_for_status()
     return r.json().get("query", {})
-
-
-def words(text):
-    """The words that matter, cut to 5 letters: octopus and octopuses count as the same."""
-    return {w[:5] for w in re.findall(r"[a-z]{3,}", text.lower()) if w not in SMALL}
 
 
 def search(query):
@@ -50,5 +46,6 @@ def note(fact, page):
     """Keep one fact, together with the page it comes from."""
     if page not in pages: return f"You have not read {page}. Pages you have read: {', '.join(pages) or 'none'}"
     if any(n["fact"] == fact for n in notes): return "You have this note already."
+    if passage(fact, pages[page])[0] < ENOUGH: return f"Not saved. I cannot find this in {page}. Save only what the page says, close to its words."
     notes.append({"fact": fact.strip(), "page": page})
     return f"Note {len(notes)} is saved."
