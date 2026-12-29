@@ -3,7 +3,7 @@
  "name": "WhatsApp bot",
  "title": "WhatsApp bot in Python with the official Cloud API and a free AI",
  "h1": "The bot picks. The owner's words go out.",
- "dek": "A WhatsApp bot for a small shop on Meta's official Cloud API. A free AI picks one of your own answers, and every hard message goes to a person. Part 3 of our series for freelancers.",
+ "dek": "A WhatsApp bot for a small shop on Meta's official Cloud API. A free AI picks one of your own answers, and every hard message goes to a person. See it work on real screens, learn why each step is there, and prepare it for your own client. Part 3 of our series for freelancers.",
  "description": "Build a WhatsApp bot in Python with Meta's Cloud API and a free local AI: your own answers, a person for hard cases, prices for India. Tested code.",
  "card": "The AI only picks a number. Your own words go out, and a bell calls a person for everything else.",
  "thumb_alt": "A friendly robot in a blue hotel uniform stands behind a reception desk with a golden bell. A guest asks at 11 pm if the shop is open on Sunday",
@@ -83,72 +83,84 @@
    "A question at eleven at night"
   ],
   [
-   29,
-   "Two doors to WhatsApp"
+   28,
+   "See it work"
   ],
   [
-   53,
-   "What Meta charges"
+   66,
+   "Four steps, and why this order"
   ],
   [
-   80,
-   "Three rules of Meta"
+   92,
+   "Set it up"
   ],
   [
-   102,
+   125,
    "The owner writes, the AI picks"
   ],
   [
-   127,
+   152,
    "Forty messages, two mistakes"
   ],
   [
-   153,
+   182,
    "Some words always call a person"
   ],
   [
-   172,
+   207,
    "When a person takes over"
   ],
   [
-   192,
-   "Only real messages get in"
+   233,
+   "Two doors to WhatsApp"
   ],
   [
-   206,
-   "Save first, answer later"
+   259,
+   "What Meta charges"
   ],
   [
-   225,
-   "The bot has a brake"
+   279,
+   "Three rules of Meta"
   ],
   [
-   241,
-   "One evening in the lobby"
+   296,
+   "The server, safe and calm"
   ],
   [
-   255,
-   "Try it without Meta"
-  ],
-  [
-   271,
+   327,
    "Connect the real test number"
   ],
   [
-   300,
+   361,
+   "A new client is two files"
+  ],
+  [
+   389,
+   "A demo in five minutes"
+  ],
+  [
+   408,
+   "Agree on this in writing"
+  ],
+  [
+   423,
+   "What you can do now"
+  ],
+  [
+   438,
    "Take the code"
   ],
   [
-   316,
+   446,
    "Your challenge"
   ]
  ],
  "run_lead": "A wrong signature, a real message and the same message again. Change the secret of the stranger and look at what happens.",
- "setup": "<li><b>Get the project</b>Download it and open a terminal in its folder.<div class=\"cmd\"><span>pip install -r requirements.txt</span><button>Copy</button></div></li>\n<li><b>Get the free AI</b>Install Ollama and get the model, a download of 3.3 GB.<div class=\"cmd\"><span>ollama pull qwen3.5:4b</span><button>Copy</button></div></li>\n<li><b>Write to the bot yourself</b>No Meta account needed. You are the customer, in the terminal.<div class=\"cmd\"><span>python practice.py</span><button>Copy</button></div></li>\n<li><b>Put in your own answers</b>Open answers.md. A line with ## is the title, the text below it is sent word for word.</li>\n<li><b>Open the desk</b>A bell rings when a chat needs a person. To answer from here, set the four secrets of the next step in this window too.<div class=\"cmd\"><span>streamlit run desk.py --server.address localhost</span><button>Copy</button></div></li>\n<li><b>Later: Meta's test number</b>The README shows the whole way: the app, the four secrets and the https address. The test number can write to up to 5 numbers that you add.</li>",
- "know": "<div><h3>What does it cost in India?</h3><p>On 29 December 2026: messages from customers are free, and so are the first 1,000 replies a month for each number. After that a reply costs 0.115 rupees, before tax. Look at <a href=\"https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing\" rel=\"noopener\">Meta's price page</a> before you start.</p></div><div><h3>Were replies not free?</h3><p>Until 30 September 2026, yes. Many older videos and articles still say so.</p></div><div><h3>Can I use a QR code tool instead?</h3><p>We do not. Such tools drive a normal WhatsApp from behind. That is against WhatsApp's terms, and the number can be banned.</p></div><div><h3>Is an AI bot allowed?</h3><p>A bot that answers about your own shop is allowed. Since 15 January 2026 Meta does not allow a general AI assistant that chats about everything.</p></div><div><h3>How good is the AI?</h3><p>In our test of 40 messages it picked right 37 times. Two answers were wrong, and one message went to a person without need. After that test we added the word rule.</p></div><div><h3>Can the bot invent a price?</h3><p>No. It can only send a text that you wrote. It can still pick the wrong text, so read the chats of the first weeks.</p></div><div><h3>What if two bots write to each other?</h3><p>After 12 bot answers in one chat in one day a person is called. And the bot stops at 900 replies a month.</p></div><div><h3>Did you test it with a real business number?</h3><p>No. We tested the whole way with messages in Meta's format. Start with Meta's test number before you give it to a client.</p></div><div><h3>Is it ready for a real shop?</h3><p>The computer must be on all the time, and you need your own business number and a lasting token. The desk has no login, so keep it on your own computer.</p></div>",
- "github": "The bot, the desk, the practice chat, 70 tests and the AI test with 40 messages, under the MIT licence.",
+ "setup": "<li><b>Get the project</b>On GitHub press Code, then Download ZIP. Unzip it and open a terminal in projects/whatsapp-desk.<div class=\"cmd\"><span>pip install -r requirements.txt</span><button>Copy</button></div></li>\n<li><b>Get the free AI</b>Install Ollama and get the model, a download of 3.3 GB.<div class=\"cmd\"><span>ollama pull qwen3.5:4b</span><button>Copy</button></div></li>\n<li><b>Write to the bot yourself</b>No Meta account needed. You are the customer, in the terminal.<div class=\"cmd\"><span>python practice.py</span><button>Copy</button></div></li>\n<li><b>Put in your own answers</b>Open answers.md. A line with ## is the title, the text below it is sent word for word.</li>\n<li><b>Open the desk</b>A second terminal in the same folder. The first line lets it show your practice chats. PowerShell: <code>$env:SHOP_DB=\"practice.db\"</code>, Mac and Linux: <code>export SHOP_DB=practice.db</code>. Click once on the page, or the browser keeps the bell silent.<div class=\"cmd\"><span>set SHOP_DB=practice.db</span><button>Copy</button></div><div class=\"cmd\"><span>streamlit run desk.py --server.address localhost</span><button>Copy</button></div></li>\n<li><b>Make it your own</b>Take a clean copy of the folder for each client. Change <code>client.toml</code> and <code>answers.md</code>, and check the list of trouble words in bot.py. Then ask twenty questions together with the owner.</li>\n<li><b>Later: Meta's test number</b>The README shows the whole way: the app, the four secrets and the https address. The test number can write to up to 5 numbers that you add.</li>",
+ "know": "<div><h3>What does it cost in India?</h3><p>On 29 December 2026: messages from customers are free, and so are the first 1,000 replies a month for each number. After that a reply costs 0.115 rupees, before tax. Look at <a href=\"https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing\" rel=\"noopener\">Meta's price page</a> before you start.</p></div><div><h3>Were replies not free?</h3><p>Until 30 September 2026, yes. Many older videos and articles still say so.</p></div><div><h3>Can I use a QR code tool instead?</h3><p>We do not. Such tools drive a normal WhatsApp from behind. That is against WhatsApp's terms, and the number can be banned.</p></div><div><h3>Is an AI bot allowed?</h3><p>A bot that answers about your own shop is allowed. Since 15 January 2026 Meta does not allow a general AI assistant that chats about everything.</p></div><div><h3>How good is the AI?</h3><p>In our test of 40 messages it picked right 37 times. Two answers were wrong, and one message went to a person without need. After that test we added the word rule.</p></div><div><h3>Can the bot invent a price?</h3><p>No. It can only send a text that you wrote. It can still pick the wrong text, so read the chats of the first weeks.</p></div><div><h3>What if two bots write to each other?</h3><p>After 12 bot answers in one chat in one day a person is called. And the bot stops at 900 replies a month.</p></div><div><h3>How do I show it to a client?</h3><p>Write seven answers together, in his own words. Give him your laptop and let him ask twenty questions as a customer. Count the right ones together. Then ask who answers the messages at night today.</p></div><div><h3>What should we agree on first?</h3><p>Who keeps the computer on? On whose name is the bill of Meta? Who changes old answers? Who may read the chats, and when are they deleted? This version has no delete button.</p></div><div><h3>Did you test it with a real business number?</h3><p>No. We tested the whole way with messages in Meta's format. Start with Meta's test number before you give it to a client.</p></div><div><h3>Is it ready for a real shop?</h3><p>The computer must be on all the time, and you need your own business number and a lasting token. The desk has no login, so keep it on your own computer.</p></div>",
+ "github": "The bot, the desk, the practice chat, 76 tests and the AI test with 40 messages, under the MIT licence.",
  "turn": "Write seven answers for a shop that you know. Ask the bot twenty questions. How many were right?",
  "share": "A WhatsApp bot in Python that only sends the owner's own words, free: ",
  "needs": "Python 3.11 or newer",
- "seconds": 346
+ "seconds": 477
 }
