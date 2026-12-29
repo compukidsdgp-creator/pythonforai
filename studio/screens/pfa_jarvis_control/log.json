@@ -5,7 +5,7 @@
    "name": "calc",
    "said": "कैलकुलेटर खोलो",
    "answer": "कैलकुलेटर खोल रहा हूँ।",
-   "ms": 10,
+   "ms": 14,
    "new": [
     "Calculator"
    ],
@@ -25,7 +25,7 @@
    "name": "paint",
    "said": "पेंट खोलो",
    "answer": "पेंट खोल रहा हूँ।",
-   "ms": 34,
+   "ms": 33,
    "new": [
     "Untitled - Paint"
    ],
@@ -35,7 +35,7 @@
    "name": "list",
    "said": "शॉपिंग लिस्ट खोलो",
    "answer": "मिल गई। फ़ाइल खोल रहा हूँ।",
-   "ms": 4024,
+   "ms": 170,
    "new": [
     "shopping list.txt - Notepad"
    ],
@@ -45,7 +45,7 @@
    "name": "resume",
    "said": "मेरा रिज़्यूमे खोलो",
    "answer": "मिल गई। फ़ाइल खोल रहा हूँ।",
-   "ms": 29,
+   "ms": 20,
    "new": [
     "resume.pdf - Profile 1 - Microsoft​ Edge"
    ],
@@ -55,9 +55,9 @@
    "name": "admit",
    "said": "एडमिट कार्ड खोलो",
    "answer": "मिल गई। फ़ाइल खोल रहा हूँ।",
-   "ms": 38,
+   "ms": 25,
    "new": [
-    "admit-card.pdf - Profile 1 - Microsoft​ Edge"
+    "admit-card.pdf and 1 more page - Profile 1 - Microsoft​ Edge"
    ],
    "playing": false
   },
@@ -65,7 +65,7 @@
    "name": "timetable",
    "said": "टाइम टेबल दिखाओ",
    "answer": "मिल गई। फ़ाइल खोल रहा हूँ।",
-   "ms": 29,
+   "ms": 30,
    "new": [
     "timetable - Paint"
    ],
@@ -75,7 +75,7 @@
    "name": "folder",
    "said": "डाउनलोड फ़ोल्डर खोलो",
    "answer": "फ़ोल्डर खोल रहा हूँ।",
-   "ms": 42,
+   "ms": 34,
    "new": [
     "Downloads - File Explorer"
    ],
@@ -85,7 +85,7 @@
    "name": "documents",
    "said": "डॉक्यूमेंट फ़ोल्डर खोलो",
    "answer": "फ़ोल्डर खोल रहा हूँ।",
-   "ms": 14,
+   "ms": 12,
    "new": [
     "Documents - File Explorer"
    ],
@@ -95,7 +95,7 @@
    "name": "music",
    "said": "म्यूज़िक फ़ोल्डर खोलो",
    "answer": "फ़ोल्डर खोल रहा हूँ।",
-   "ms": 17,
+   "ms": 13,
    "new": [
     "Music - File Explorer"
    ],
@@ -105,7 +105,7 @@
    "name": "song",
    "said": "बारिश वाला गाना चलाओ",
    "answer": "गाना चला रहा हूँ।",
-   "ms": 59,
+   "ms": 45,
    "new": [],
    "playing": true
   },
