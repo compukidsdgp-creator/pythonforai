@@ -54,7 +54,7 @@ ps("(New-Object -ComObject Shell.Application).MinimizeAll()")
 time.sleep(3)
 u.SetCursorPos(1900, 700)
 shot("desktop")
-hands.APPS["क्रोम"] = (["cmd", "/c", "start", "chrome", "--no-first-run", "--no-default-browser-check", "https://pythonforai.in"], [], [])      # the line of the lesson 'add your own app'
+hands.APPS["क्रोम"] = (["cmd", "/c", "start", "chrome", "--no-first-run", "--no-default-browser-check", "--window-size=1500,900", "https://pythonforai.in"], [], [])      # the line of the lesson 'add your own app'
 JOBS = [("calc", "कैलकुलेटर खोलो"), ("notepad", "नोटपैड खोलो"), ("paint", "पेंट खोलो"), ("list", "शॉपिंग लिस्ट खोलो"), ("resume", "मेरा रिज़्यूमे खोलो"), ("admit", "एडमिट कार्ड खोलो"),
         ("timetable", "टाइम टेबल दिखाओ"), ("folder", "डाउनलोड फ़ोल्डर खोलो"), ("documents", "डॉक्यूमेंट फ़ोल्डर खोलो"), ("music", "म्यूज़िक फ़ोल्डर खोलो"), ("song", "बारिश वाला गाना चलाओ"), ("stop", "गाना बंद करो"), ("delete", "पुरानी फ़ाइलें डिलीट करो"), ("chrome", "क्रोम खोलो")]
 for name, said in JOBS:
@@ -65,7 +65,7 @@ for name, said in JOBS:
         answer = f"ERROR {type(e).__name__}: {e}"
     ms = round((time.time() - t) * 1000)
     playing = bool(hands.player.mixer and hands.player.mixer.music.get_busy())
-    time.sleep(9 if name in ("resume", "admit", "chrome", "calc") else 6)
+    time.sleep(25 if name == "chrome" else 9 if name in ("resume", "admit", "calc") else 6)
     new = {h: w for h, w in windows().items() if h not in before}
     LOG["steps"].append(dict(name=name, said=said, answer=answer, ms=ms, new=list(new.values()), playing=playing))
     print(json.dumps(LOG["steps"][-1], ensure_ascii=False), flush=True)
