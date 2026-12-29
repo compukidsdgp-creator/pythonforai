@@ -54,7 +54,7 @@ ps("(New-Object -ComObject Shell.Application).MinimizeAll()")
 time.sleep(3)
 u.SetCursorPos(1900, 700)
 shot("desktop")
-hands.APPS["क्रोम"] = (["cmd", "/c", "start", "chrome", "--no-first-run", "--no-default-browser-check", "--window-size=1500,900", "https://pythonforai.in"], [], [])      # the line of the lesson 'add your own app'
+hands.APPS["क्रोम"] = (["cmd", "/c", "start", "chrome", "--no-first-run", "--no-default-browser-check", "--window-size=1500,900", "https://docs.python.org/3/"], [], [])      # the line of the lesson 'add your own app'
 JOBS = [("calc", "कैलकुलेटर खोलो"), ("notepad", "नोटपैड खोलो"), ("paint", "पेंट खोलो"), ("list", "शॉपिंग लिस्ट खोलो"), ("resume", "मेरा रिज़्यूमे खोलो"), ("admit", "एडमिट कार्ड खोलो"),
         ("timetable", "टाइम टेबल दिखाओ"), ("folder", "डाउनलोड फ़ोल्डर खोलो"), ("documents", "डॉक्यूमेंट फ़ोल्डर खोलो"), ("music", "म्यूज़िक फ़ोल्डर खोलो"), ("song", "बारिश वाला गाना चलाओ"), ("stop", "गाना बंद करो"), ("delete", "पुरानी फ़ाइलें डिलीट करो"), ("chrome", "क्रोम खोलो")]
 for name, said in JOBS:

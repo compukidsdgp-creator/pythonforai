@@ -311,5 +311,89 @@
     "आगे दुकान के लिए एक वॉट्सऐप बॉट बनाने की सोच रहे हैं। चैनल सब्सक्राइब कीजिए, मिलते हैं अगले वीडियो में।"
    ]
   }
- ]
+ ],
+ "practical": {
+  "project": "ai-faceoff",
+  "problem": "Friends on a trip pay different things, and people trust an AI-made app without testing its sums.",
+  "learn": "The student can give one clear prompt to an AI, test the app with an example whose answer he knows, and send the mistake back.",
+  "workflow": [
+   [
+    "Write one clear prompt with numbers",
+    "what is written with numbers comes out right"
+   ],
+   [
+    "Use the app like a person",
+    "only then you see what it really does"
+   ],
+   [
+    "Try an example with a known answer",
+    "a nice screen can hide a wrong result"
+   ],
+   [
+    "Send the same example back to the AI",
+    "it shows exactly what must change"
+   ]
+  ],
+  "roles": {
+   "see_it": [
+    "hook",
+    "apps"
+   ],
+   "setup": [
+    "repo"
+   ],
+   "workflow": [
+    "prompt",
+    "tests",
+    "hundred",
+    "trip"
+   ],
+   "mistake": [
+    "mistake"
+   ],
+   "limits": [
+    "honest",
+    "weak"
+   ],
+   "your_own": [
+    "lesson",
+    "challenge"
+   ]
+  },
+  "setup": [
+   "pip install -r requirements.txt",
+   "playwright install chromium",
+   "python faceoff.py"
+  ],
+  "wins": [
+   [
+    "apps",
+    "the three real apps, unchanged"
+   ],
+   [
+    "hundred",
+    "how to share 100 by three without losing a paisa"
+   ],
+   [
+    "mistake",
+    "why four payments are enough"
+   ],
+   [
+    "reveal",
+    "the names behind A, B and C"
+   ],
+   [
+    "lesson",
+    "three rules for his own prompts"
+   ]
+  ],
+  "loop": [
+   "hook",
+   "reveal",
+   "Who built which app?"
+  ],
+  "recap": "lesson",
+  "screens": "none: the real pictures of the three apps are inside the page, taken by the test program itself",
+  "your_own": "Give the same prompt to your own favourite AI, type in the trip with 7 expenses, and see if it needs four payments or five."
+ }
 }

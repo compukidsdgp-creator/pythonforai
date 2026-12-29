@@ -138,7 +138,7 @@ S.append(f"""<section class="scene" data-scene="answers">{prog(1)}{ch("THE ANSWE
 # 6 ---- the test
 okc = sum(r["ai"] == r["ours"] for r in ROWS)
 def dot(i, r):
-    s, w, d, c, m = (1, "सैंतीस", round(i * .03, 2), GRN, "✓") if r["ai"] == r["ours"] else (2, "दो ग़लत", 0, RED, "✗") if r["ai"] else (1, "बिना", 0, YEL, "🔔")
+    s, w, d, c, m = (1, "सैंतीस", round(i * .03, 2), GRN, "✓") if r["ai"] == r["ours"] else (2, "दो ग़लत", 0, RED, "✗") if r["ai"] else (1, "बेवजह", 0, YEL, "🔔")
     box = "border-radius:16px;display:flex;align-items:center;justify-content:center"
     return f'<i style="width:72px;height:72px;{box};font:900 38px Inter;font-style:normal;color:#10253f;background:#2b426a;position:relative"><b style="position:absolute;inset:0;{box};background:{c}" {g(s, d, w=w, fx="pop")}>{m}</b></i>'
 
