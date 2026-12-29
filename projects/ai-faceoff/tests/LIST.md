@@ -1,6 +1,6 @@
 # The twelve tests
 
-Written on 29 December 2026 by a separate Claude helper that had seen only the prompt, not the three apps. All tests: a phone screen of 390 x 844 px, touch, a fresh start each time. A different design, other words, a confirmation question or a clear refusal never counts as a mistake.
+Written on 29 December 2026 by a separate Claude helper that had seen only the prompt, not the three apps. This is a shorter copy; rules and numbers are the same. All tests: a phone screen of 390 x 844 px, touch, a fresh start each time. A different design, other words, a confirmation question or a clear refusal never counts as a mistake.
 
 | # | Test | From the prompt | Passed when |
 |---|---|---|---|

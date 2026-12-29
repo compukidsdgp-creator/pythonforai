@@ -1,5 +1,5 @@
 """Twelve tests, the same for all three apps, on a phone-size screen:  python faceoff.py
-The list was written by a helper that had seen only the prompt, before any app was run (tests/LIST.md)."""
+The list was written by a helper that had seen only the prompt (tests/LIST.md)."""
 import json
 import sys
 from itertools import combinations
@@ -66,7 +66,7 @@ def t1(a):
     ok(a.balances() == want, a.balances())
     a.remove_friend("Meera")
     ok(a.balances() == want or "Meera" not in a.balances() and sum(a.balances().values()) == 0, a.balances())
-    return "keeps a friend who is in an expense, and says why"
+    return "keeps a friend who is in an expense"
 
 
 def t2(a):

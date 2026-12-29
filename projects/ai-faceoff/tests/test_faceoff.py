@@ -39,3 +39,8 @@ def test_three_real_answers():
     now, saved = f.run(), json.loads((ROOT / "tests/real_run.json").read_text(encoding="utf-8"))["results"]
     assert {n: [x["ok"] for x in r] for n, r in now.items()} == {n: [x["ok"] for x in r] for n, r in saved.items()}
     assert {n: sum(x["ok"] for x in r) for n, r in now.items()} == {"ChatGPT": 11, "Gemini": 11, "Claude": 12}
+
+
+def test_weak_spots_outside_the_list():
+    import weak_spots
+    assert all(weak for _, weak in weak_spots.run().values())
