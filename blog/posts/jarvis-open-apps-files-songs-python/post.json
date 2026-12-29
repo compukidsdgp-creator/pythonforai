@@ -100,55 +100,55 @@
    "Try it now"
   ],
   [
-   76,
+   79,
    "Four steps, and why"
   ],
   [
-   101,
+   104,
    "One rule first"
   ],
   [
-   124,
+   127,
    "Hand 1: apps"
   ],
   [
-   150,
+   153,
    "Hand 2: files"
   ],
   [
-   174,
+   176,
    "Match the sound, not the letters"
   ],
   [
-   212,
+   215,
    "The funny mistake"
   ],
   [
-   238,
+   241,
    "Hand 3: songs"
   ],
   [
-   264,
+   266,
    "Add your own app"
   ],
   [
-   289,
+   292,
    "Give Jarvis his hands"
   ],
   [
-   316,
+   318,
    "The real test on Windows"
   ],
   [
-   340,
+   343,
    "What you can do now"
   ],
   [
-   353,
+   356,
    "Take the code"
   ],
   [
-   364,
+   367,
    "Your challenge"
   ]
  ],
@@ -159,5 +159,5 @@
  "turn": "Add your favourite app to the list. Which one was it, and did Jarvis hear it right the first time?",
  "share": "Open apps, files and songs with your voice, in Python: ",
  "needs": "The first Jarvis project, Python 3.10 to 3.13, a microphone (or type)",
- "seconds": 397
+ "seconds": 399
 }
