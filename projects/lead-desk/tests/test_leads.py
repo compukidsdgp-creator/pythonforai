@@ -183,3 +183,13 @@ def test_pages_open(desk, monkeypatch):
 
 def test_practice_people_are_invented():
     assert len(practice.LEADS) == 30 and all(t is None and e.endswith("@example.com") for _, t, e in map(practice.person, range(30)))
+
+
+def test_numbers_of_the_video():
+    """The recorded real run: the words of the video must match it."""
+    d = json.loads((ROOT / "tests/real_run.json").read_text(encoding="utf-8"))
+    s = d["sorted"]
+    assert [x["text"] for x in s] == [t for t, _, _ in practice.LEADS] and [x["ours"] for x in s] == [h for _, _, h in practice.LEADS]
+    assert sum(x["ai"] == x["ours"] for x in s) == 25 and all((x["ai"] == "hot") == (x["ours"] == "hot") for x in s)
+    first, late = [[r["mail_s"] for r in d["replies"] if r["order"] == o] for o in ("reply first", "AI first")]
+    assert max(first) <= .1 and min(late) > 3.4 and all(r["mails"] == r["enquiries"] == 1 and r["source"] == "instagram" for r in d["replies"])

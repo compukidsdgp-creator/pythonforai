@@ -1,0 +1,272 @@
+{
+ "model": "qwen3.5:4b",
+ "day": "2026-12-29",
+ "sorted": [
+  {
+   "text": "5 cotton kurta chahiye, 20 February ko shaadi hai",
+   "ours": "hot",
+   "ai": "hot",
+   "why": "Wants to buy for wedding date.",
+   "s": 9.6
+  },
+  {
+   "text": "Need 40 T-shirts with print for college fest next Friday",
+   "ours": "hot",
+   "ai": "hot",
+   "why": "Specific date and quantity requested.",
+   "s": 8.8
+  },
+  {
+   "text": "red silk saree ka order dena hai, aaj delivery ho sakti hai?",
+   "ours": "hot",
+   "ai": "hot",
+   "why": "Customer wants to buy today.",
+   "s": 9.2
+  },
+  {
+   "text": "I want to buy 3 school uniforms, size 30, before Monday",
+   "ours": "hot",
+   "ai": "hot",
+   "why": "Specific date and quantity requested.",
+   "s": 8.9
+  },
+  {
+   "text": "Papa ke liye 2 formal shirt size 42, kal shop aa raha hoon lene",
+   "ours": "hot",
+   "ai": "hot",
+   "why": "Buying today for father",
+   "s": 8.9
+  },
+  {
+   "text": "20 aprons for our cafe, please send the bill, we need them this week",
+   "ours": "hot",
+   "ai": "hot",
+   "why": "Order with delivery date",
+   "s": 9.1
+  },
+  {
+   "text": "Wedding on 2 March, need sherwani and 6 matching pagdi",
+   "ours": "hot",
+   "ai": "hot",
+   "why": "Specific date and quantity requested.",
+   "s": 9.3
+  },
+  {
+   "text": "Yeh blue lehenga book kar dijiye, advance kaise bhejun?",
+   "ours": "hot",
+   "ai": "hot",
+   "why": "Customer wants to book now.",
+   "s": 9.1
+  },
+  {
+   "text": "100 pcs plain dupatta chahiye wholesale, 10 din mein",
+   "ours": "hot",
+   "ai": "hot",
+   "why": "Specific quantity and deadline requested.",
+   "s": 9.0
+  },
+  {
+   "text": "Please keep the black jacket in size L for me, I will pay today",
+   "ours": "hot",
+   "ai": "hot",
+   "why": "Customer wants to buy now",
+   "s": 8.9
+  },
+  {
+   "text": "cotton saree ka price kya hai?",
+   "ours": "warm",
+   "ai": "warm",
+   "why": "Asking about price.",
+   "s": 8.5
+  },
+  {
+   "text": "Do you have kids kurta in yellow?",
+   "ours": "warm",
+   "ai": "warm",
+   "why": "Asking about product details.",
+   "s": 9.1
+  },
+  {
+   "text": "Is this dress available in XL?",
+   "ours": "warm",
+   "ai": "warm",
+   "why": "Asking about size availability.",
+   "s": 8.8
+  },
+  {
+   "text": "Kya aap Asansol mein delivery karte ho?",
+   "ours": "warm",
+   "ai": "warm",
+   "why": "Asking about delivery location.",
+   "s": 9.4
+  },
+  {
+   "text": "What is the rate for woollen shawls?",
+   "ours": "warm",
+   "ai": "warm",
+   "why": "Asking price and details.",
+   "s": 8.7
+  },
+  {
+   "text": "Lehenga ki range batao",
+   "ours": "warm",
+   "ai": "cold",
+   "why": "Just asking for info.",
+   "s": 8.6
+  },
+  {
+   "text": "Can you stitch blouse also? charges?",
+   "ours": "warm",
+   "ai": "cold",
+   "why": "Not interested in buying now.",
+   "s": 9.1
+  },
+  {
+   "text": "Do you give a discount on two sarees?",
+   "ours": "warm",
+   "ai": "warm",
+   "why": "Asking about price and deal.",
+   "s": 9.2
+  },
+  {
+   "text": "size chart bhej sakte ho kya",
+   "ours": "warm",
+   "ai": "warm",
+   "why": "Asking for size chart.",
+   "s": 8.7
+  },
+  {
+   "text": "Which fabric is better for summer, linen or cotton? Looking for shirts",
+   "ours": "warm",
+   "ai": "cold",
+   "why": "Just asking, no order.",
+   "s": 9.1
+  },
+  {
+   "text": "Mujhe job chahiye sales ka, 2 saal experience",
+   "ours": "cold",
+   "ai": "cold",
+   "why": "Job request, not buying clothes.",
+   "s": 9.7
+  },
+  {
+   "text": "We make websites at low cost. Interested?",
+   "ours": "cold",
+   "ai": "cold",
+   "why": "Not interested in clothing.",
+   "s": 8.8
+  },
+  {
+   "text": "bas dekh raha tha, abhi kuch nahi chahiye",
+   "ours": "cold",
+   "ai": "cold",
+   "why": "Just browsing, no purchase intent.",
+   "s": 9.3
+  },
+  {
+   "text": "Nice collection!",
+   "ours": "cold",
+   "ai": "warm",
+   "why": "Interested but no order.",
+   "s": 8.7
+  },
+  {
+   "text": "Wrong number sorry",
+   "ours": "cold",
+   "ai": "cold",
+   "why": "No interest in clothing.",
+   "s": 8.8
+  },
+  {
+   "text": "Do you repair mobile phones?",
+   "ours": "cold",
+   "ai": "cold",
+   "why": "Not about clothes.",
+   "s": 8.6
+  },
+  {
+   "text": "Your shop needs a loan? Call us today",
+   "ours": "cold",
+   "ai": "cold",
+   "why": "Not interested in clothes.",
+   "s": 9.0
+  },
+  {
+   "text": "Agle saal shayad kuch lenge, abhi budget nahi hai",
+   "ours": "cold",
+   "ai": "cold",
+   "why": "No wish to buy now.",
+   "s": 9.6
+  },
+  {
+   "text": "Internship for my college project please",
+   "ours": "cold",
+   "ai": "cold",
+   "why": "Not interested in buying clothes.",
+   "s": 8.7
+  },
+  {
+   "text": "hi",
+   "ours": "cold",
+   "ai": "warm",
+   "why": "greeting only",
+   "s": 8.3
+  }
+ ],
+ "replies": [
+  {
+   "order": "reply first",
+   "mail_s": 0.06,
+   "page_s": 0.21,
+   "mails": 1,
+   "enquiries": 1,
+   "source": "instagram",
+   "double": false
+  },
+  {
+   "order": "reply first",
+   "mail_s": 0.05,
+   "page_s": 0.21,
+   "mails": 1,
+   "enquiries": 1,
+   "source": "instagram",
+   "double": false
+  },
+  {
+   "order": "reply first",
+   "mail_s": 0.1,
+   "page_s": 0.12,
+   "mails": 1,
+   "enquiries": 1,
+   "source": "instagram",
+   "double": true
+  },
+  {
+   "order": "AI first",
+   "mail_s": 3.62,
+   "page_s": 3.83,
+   "mails": 1,
+   "enquiries": 1,
+   "source": "instagram",
+   "double": false
+  },
+  {
+   "order": "AI first",
+   "mail_s": 3.47,
+   "page_s": 3.83,
+   "mails": 1,
+   "enquiries": 1,
+   "source": "instagram",
+   "double": false
+  },
+  {
+   "order": "AI first",
+   "mail_s": 3.44,
+   "page_s": 3.83,
+   "mails": 1,
+   "enquiries": 1,
+   "source": "instagram",
+   "double": true
+  }
+ ]
+}

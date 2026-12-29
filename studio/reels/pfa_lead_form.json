@@ -1,0 +1,105 @@
+{
+ "id": "pfa_lead_form",
+ "views": {},
+ "reels": [
+  {
+   "n": 1,
+   "kind": "hook",
+   "title": "The shop is closed. The customer got a reply 🌙 #shorts",
+   "text": "A Python form saves each enquiry and answers at once, also at night. A free AI then finds the buyers.",
+   "tags": [
+    "python",
+    "automation",
+    "smallbusiness",
+    "freelancer",
+    "ai"
+   ],
+   "say": [
+    "दुकान बंद थी, फिर भी जवाब चला गया!",
+    "रात ग्यारह बजे एक ग्राहक ने फ़ॉर्म भरा।",
+    "मालिक सो रहा था। पर मेल उसी पल निकल गया।",
+    "यह पाइथन का एक छोटा-सा फ़ॉर्म है।",
+    "जवाब पहले से लिखा है, और दुकानदार ने मंज़ूर किया है।",
+    "फिर ए-आई बताता है, कौन ख़रीदने को तैयार है।",
+    "पर पहली बार में हमने एक बड़ी ग़लती की थी।",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "Closed. But it answered!",
+    "11 PM: a customer writes",
+    "The owner sleeps. The mail is out",
+    "A small Python form",
+    "The owner approved the text once",
+    "Then AI finds the buyers",
+    "Our first version had a mistake …",
+    "Full video + free code"
+   ]
+  },
+  {
+   "n": 2,
+   "kind": "value",
+   "title": "Never put AI before the reply ⏱️ #shorts",
+   "text": "AI first: 3.5 seconds. Reply first: 0.1 seconds. Same code, other order, measured on our own computer.",
+   "tags": [
+    "python",
+    "ai",
+    "automation",
+    "codingtips",
+    "freelancer"
+   ],
+   "say": [
+    "एक लाइन ऊपर की, और जवाब हो गया तेज़!",
+    "पहले हमारा ए-आई सोचता था, फिर जवाब जाता था।",
+    "ग्राहक को साढ़े तीन सेकंड रुकना पड़ा।",
+    "तरकीब आसान है। पहले सेव करो, फिर जवाब दो।",
+    "ए-आई को पीछे, अलग धागे में चलाओ, यानी थ्रेड में।",
+    "अब जवाब ज़ीरो पॉइंट वन सेकंड में निकलता है।",
+    "और अगर ए-आई बंद हो जाए, तो क्या होगा?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "One line moved. Much faster!",
+    "Before: AI first, then the reply",
+    "The customer waits 3.5 seconds",
+    "Save first, then reply",
+    "AI works later, in a thread",
+    "Now: 0.1 seconds",
+    "And if the AI is off?",
+    "Full video + free code"
+   ]
+  },
+  {
+   "n": 3,
+   "kind": "teaser",
+   "title": "This form could send spam in your name 😨 #shorts",
+   "text": "Many auto-replies repeat what was typed into the form. Then a stranger can send any text to anyone, from your address.",
+   "tags": [
+    "python",
+    "security",
+    "automation",
+    "webdev",
+    "freelancer"
+   ],
+   "say": [
+    "आपके फ़ॉर्म से कोई और स्पैम भेज सकता है!",
+    "ऑटो-रिप्लाई में लिखा होता है, आपने यह पूछा था।",
+    "अब कोई किसी और का ईमेल डाले, तो?",
+    "उसका मैसेज आपके नाम से उस आदमी को पहुँच गया!",
+    "इलाज, जवाब में ग्राहक का लिखा कभी वापस मत भेजिए।",
+    "और एक पते पर दिन में तीन से ज़्यादा मेल नहीं।",
+    "ग्राहक ने बटन दो बार दबा दिया, तो क्या होगा?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "Your form can send spam!",
+    "“You asked: …” in the reply",
+    "Someone types another person's email",
+    "Their text, sent in your name",
+    "Never repeat what was typed",
+    "At most 3 mails a day per address",
+    "And if someone clicks twice?",
+    "Full video + free code"
+   ]
+  }
+ ]
+}
