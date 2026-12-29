@@ -92,63 +92,63 @@
    "A light that never sleeps"
   ],
   [
-   27,
+   26,
    "Part 1 for freelancers"
   ],
   [
-   45,
+   46,
    "Four steps, in this order"
   ],
   [
-   63,
+   65,
    "The form"
   ],
   [
-   82,
+   86,
    "One form, many links"
   ],
   [
-   103,
+   107,
    "The instant reply"
   ],
   [
-   121,
+   127,
    "AI first or reply first?"
   ],
   [
-   143,
+   151,
    "Hot, warm or cold?"
   ],
   [
-   164,
+   173,
    "The AI can be wrong"
   ],
   [
-   181,
+   191,
    "The double click"
   ],
   [
-   197,
+   209,
    "The owner's board"
   ],
   [
-   219,
+   230,
    "Before a real shop uses it"
   ],
   [
-   247,
+   258,
    "One night at the harbour"
   ],
   [
-   260,
+   270,
    "Three questions for the shop"
   ],
   [
-   278,
+   289,
    "Take the code"
   ],
   [
-   292,
+   304,
    "Your challenge"
   ]
  ],
@@ -159,5 +159,5 @@
  "turn": "Change one question and the reply for a shop you know. Then write ten enquiries. How many did the AI sort right?",
  "share": "A Python form that answers customers at night, free: ",
  "needs": "Python 3.11 or newer. For the sorting: Ollama",
- "seconds": 324
+ "seconds": 335
 }
