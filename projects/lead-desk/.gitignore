@@ -1,0 +1,5 @@
+secrets.toml
+shop.db*
+outbox/
+__pycache__/
+tests/_*.db*
