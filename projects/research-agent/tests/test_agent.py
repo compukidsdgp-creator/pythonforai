@@ -21,7 +21,7 @@ def web(monkeypatch):
     monkeypatch.setattr(tools, "ask", ask)
 
 
-def test_search(): assert tools.search("octopus") == "- Octopus: An octopus & more" and "simpler" in tools.search("xyz")
+def test_search(): assert tools.search("octopus") == "- Octopus (An octopus & more)" and "simpler" in tools.search("xyz")
 
 
 def test_read_numbers_the_sentences_that_fit():
@@ -52,7 +52,7 @@ def say(name=None, text="", **args): return {"role": "assistant", "content": tex
 
 def test_the_whole_way(monkeypatch, tmp_path, capsys):
     script = [say("search", query="octopus"), say("search", query="octopus"), say("read", title="Octopus", look_for="eyes light"), say("finish"), say(text="I think I know it."), say("read", title="Skin", look_for="bags"), say("fly"), say("note", page="Skin"),
-              say("note", page="Skin", lines="1, 2"), say("note", page="Octopus", lines="3 4 5"), say("finish"), say(text="Muscles pull the bags open [2]. They hide in the dark [1]."), say(text="Muscles pull the bags open [2].\nThey have one type of light cell [3]. It is magic [1].")]
+              say("note", page="Skin", lines="1, 2"), say("note", page="Octopus", lines="3 4 5"), say("finish"), say(text="Muscles pull the bags open [2]. They hide in the dark [1]."), say(text="They have one type of light cell [3]. It is magic [1].")]
     heard = []
     def think(messages, with_tools=True): heard.append([dict(m) for m in messages]); return script[len(heard) - 1]
     monkeypatch.setattr(agent, "think", think); monkeypatch.setattr(agent, "STEPS", 20); monkeypatch.chdir(tmp_path)

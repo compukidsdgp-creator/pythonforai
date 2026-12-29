@@ -24,7 +24,7 @@ def search(query):
     """Search Wikipedia. Gives the titles of up to 5 pages."""
     found = ask(list="search", srsearch=query, srlimit=5).get("search", [])
     if not found: return "Nothing found. Use fewer and simpler words."
-    return "\n".join(f"- {p['title']}: {html.unescape(re.sub('<[^>]+>', '', p['snippet']))}" for p in found)
+    return "\n".join(f"- {p['title']} ({html.unescape(re.sub('<[^>]+>', '', p['snippet']))})" for p in found)
 
 
 def cut(text):

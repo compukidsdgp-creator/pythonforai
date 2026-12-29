@@ -78,23 +78,25 @@ def research(question, show=print):
     return tools.notes
 
 
-def write(question, notes, again=""):
+def write(question, notes, order=""):
     """A new, clean request: only the question and the quotes. So the report cannot use anything else."""
     quotes = "\n".join(f"[{i}] {n['quote']}" for i, n in enumerate(notes, 1))
-    talk = [{"role": "system", "content": WRITE}, {"role": "user", "content": f"Question: {question}\n\nQuotes:\n{quotes}{again}"}]
+    talk = [{"role": "system", "content": WRITE}, {"role": "user", "content": f"Question: {question}\n\nQuotes:\n{quotes}{order}"}]
     return re.sub(r"\s+", " ", think(talk, False)["content"]).strip()
 
 
 def report(question, notes, show=print):
     """Write, check, repair once. What Python still cannot find in a quote is taken out."""
     quotes = [n["quote"] for n in notes]
-    result = check(write(question, notes), quotes)
-    bad = [f"- {s} ({why})" for ok, s, why in result if not ok]
-    first = result
+    first = check(write(question, notes), quotes); good = [s for ok, s, _ in first if ok]; out = []
+    bad = "\n".join(f"- {s} ({why})" for ok, s, why in first if not ok)
     if bad:
-        show("\nPython found a problem, so the AI writes again:"); show("\n".join(bad))
-        result = check(write(question, notes, "\n\nYour last answer had sentences that are not in the quotes. Do not write them again:\n" + "\n".join(bad)), quotes)
-    return [r for r in result if r[0]], [r for r in result if not r[0]], first
+        show(f"\nPython found a problem, so the AI must repair it:\n{bad}")
+        order = f"\n\nPython could not find these sentences in the quotes:\n{bad}\n\nWrite only these sentences again, one for each, closer to the words of a quote. Leave a sentence out if no quote says it."
+        for ok, s, why in check(write(question, notes, order), quotes):
+            if ok and s not in good: good.append(s)
+            elif not ok: out.append((s, why))
+    return good, out, first
 
 
 def main(question):
@@ -102,10 +104,10 @@ def main(question):
     notes = research(question)
     if not notes: return print("\nNo notes, so no report. Try simpler words.")
     good, out, first = report(question, notes)
-    text = " ".join(s for _, s, _ in good); used = sorted({int(n) for n in re.findall(r"\d+", " ".join(re.findall(r"\[[\d, ]+\]", text)))})
+    text = " ".join(good); used = sorted({int(n) for n in re.findall(r"\d+", " ".join(re.findall(r"\[[\d, ]+\]", text)))})
     sources = [f"[{i}] “{notes[i - 1]['quote']}” {notes[i - 1]['page']}, https://en.wikipedia.org/wiki/{notes[i - 1]['page'].replace(' ', '_')}" for i in used]
     print("\nReport\n" + text + "\n\n" + "\n".join(sources))
-    for _, s, why in out: print("Taken out:", s, f"({why})")
+    for s, why in out: print("Taken out:", s, f"({why})")
     print(f"\n{len(good)} sentences, each with its quote. {len(out)} taken out. {time.time() - start:.0f} seconds.")
     Path("reports").mkdir(exist_ok=True)
     lines = [f"# {question}", "", text, "", "## Quotes (Wikipedia, CC BY-SA 4.0)", *sources, "", "A small AI model wrote this. Python compared the words, not the meaning. Read the quotes before you use it."]
