@@ -84,6 +84,10 @@ def go(page, port):
 
 run = lambda folder, *a, **e: subprocess.run([sys.executable, *a], cwd=TMP / folder, capture_output=True, text=True, encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8", **e}).stdout.strip().split("\n")
 
+def save():
+    (OUT / "log.json").write_text(json.dumps(LOG, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def rain(page):
     """The real forecast of this day, for the first city with rain on the way."""
     import importlib.util
@@ -97,15 +101,22 @@ def rain(page):
             d = W.get_forecast(c["latitude"], c["longitude"])
         except Exception as e:                                    # the free service is slow from here now and then
             print(city, type(e).__name__)
-            time.sleep(5)
+            time.sleep(20)
             continue
+        print(city, "asked", flush=True)
         if W.rain_windows(d, W.local_now(d)):
             LOG["city"] = city
             break
     assert LOG["city"], "no city with rain found"
     q = start("rain-alert", 8511)
-    page.goto("http://localhost:8511", timeout=60000)
-    page.get_by_text("Next rain").wait_for(timeout=120000)
+    for n in range(8):
+        page.goto("http://localhost:8511", timeout=60000)
+        try:
+            page.get_by_text("Next rain").wait_for(timeout=60000)
+            break
+        except Exception:
+            print("try", n, page.inner_text("body")[-300:], flush=True)
+            time.sleep(45)
     page.wait_for_timeout(2500)
     shot(page, "rain_a")
     page.get_by_label("City").fill(LOG["city"])
@@ -128,6 +139,15 @@ def rain(page):
 with sync_playwright() as p:
     b = p.chromium.launch()
     page = b.new_page(viewport={"width": 1280, "height": 900}, device_scale_factor=2)
+    # ---- the night shift: real websites, then one broken page
+    if "night_1" not in LOG:
+        (TMP / "night-shift/sites.csv").write_text("name,url,must_have\nPython,https://www.python.org/,Python\nPython docs,https://docs.python.org/3/,Tutorial\nPyPI,https://pypi.org/,Python Package Index\nGitHub,https://github.com/,GitHub\nPractice page,https://example.com/,Example Domain\n", encoding="utf-8")
+        f = TMP / "night-shift/check_sites.py"
+        f.write_text(f.read_text(encoding="utf-8").replace("https://pythonforai.in/this-page-is-missing", "https://docs.python.org/3/this-page-is-missing"), encoding="utf-8")
+        LOG["night_1"] = run("night-shift", "check_sites.py")
+        LOG["night_2"] = run("night-shift", "check_sites.py", "--break", BOT_TOKEN="", CHAT_ID="")
+        LOG["night_report"] = (TMP / "night-shift/report.md").read_text(encoding="utf-8")
+    save()
     if "rain_run" not in LOG:
         rain(page)
     # ---- the two camera programs
@@ -170,15 +190,8 @@ with sync_playwright() as p:
         shot(page, "phone_c")
         LOG["phone_got"] = GOT[:]
         q.terminate()
-    # ---- the night shift: real websites, then one broken page
-    (TMP / "night-shift/sites.csv").write_text("name,url,must_have\nPython,https://www.python.org/,Python\nPython docs,https://docs.python.org/3/,Tutorial\nPyPI,https://pypi.org/,Python Package Index\nGitHub,https://github.com/,GitHub\nPractice page,https://example.com/,Example Domain\n", encoding="utf-8")
-    f = TMP / "night-shift/check_sites.py"
-    f.write_text(f.read_text(encoding="utf-8").replace("https://pythonforai.in/this-page-is-missing", "https://docs.python.org/3/this-page-is-missing"), encoding="utf-8")
-    LOG["night_1"] = run("night-shift", "check_sites.py")
-    LOG["night_2"] = run("night-shift", "check_sites.py", "--break", BOT_TOKEN="", CHAT_ID="")
-    LOG["night_report"] = (TMP / "night-shift/report.md").read_text(encoding="utf-8")
     b.close()
 LOG["photos"] = photos
-(OUT / "log.json").write_text(json.dumps(LOG, ensure_ascii=False, indent=1), encoding="utf-8")
+save()
 print(json.dumps(LOG, ensure_ascii=False, indent=1))
 os._exit(0)
