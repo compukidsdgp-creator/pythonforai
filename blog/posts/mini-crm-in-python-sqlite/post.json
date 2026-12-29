@@ -35,7 +35,7 @@
    "file": "crm.py",
    "lines": [
     "def _next(step, on):",
-    "    return step[:120]"
+    "    return step, str("
    ],
    "title": "The same rule in plain words",
    "text": "The page asks for the step and the day before the database has to refuse."
@@ -52,8 +52,8 @@
   {
    "file": "crm.py",
    "lines": [
-    "def join(con, keep, other):",
-    "    keep, group ="
+    "        con.execute(\"UPDATE same_person SET main_id",
+    "        con.execute(\"INSERT INTO same_person"
    ],
    "title": "Joining is only a link",
    "text": "Nothing is copied and nothing is deleted. So a wrong join can be taken back."
@@ -87,72 +87,72 @@
    "How an order gets lost"
   ],
   [
-   42,
+   43,
    "A diary of customers"
   ],
   [
-   62,
+   65,
    "Four main tables"
   ],
   [
-   79,
+   84,
    "One rule in the database"
   ],
   [
-   100,
+   109,
    "After every talk"
   ],
   [
-   116,
+   128,
    "The list of today"
   ],
   [
-   132,
+   145,
    "Three cards, one person"
   ],
   [
-   149,
+   163,
    "One phone, two people"
   ],
   [
-   165,
+   181,
    "Join without deleting"
   ],
   [
-   187,
+   204,
    "The AI wrote it wrong"
   ],
   [
-   205,
+   225,
    "Now the AI only points"
   ],
   [
-   226,
+   248,
    "Count money in paise"
   ],
   [
-   242,
+   267,
    "One day on the railway"
   ],
   [
-   255,
+   281,
    "In a real shop"
   ],
   [
-   278,
+   307,
    "Take the code"
   ],
   [
-   294,
+   326,
    "Your challenge"
   ]
  ],
  "run_lead": "The rule at work: SQLite refuses an open deal without a day. Change the lines and try to trick it.",
  "setup": "<li><b>Get the project</b>Download it and open a terminal in its folder.<div class=\"cmd\"><span>pip install -r requirements.txt</span><button>Copy</button></div></li>\n<li><b>Fill it with practice data</b>18 invented enquiries. Do you have part 1, the lead form? Then leave this step out and let both programs use one file. The README shows how.<div class=\"cmd\"><span>python practice.py</span><button>Copy</button></div></li>\n<li><b>Open the desk</b>It opens only on this computer.<div class=\"cmd\"><span>streamlit run desk.py --server.address localhost</span><button>Copy</button></div></li>\n<li><b>Optional: the free AI</b>Install Ollama and get the model, a download of 3.3 GB. Everything else works without it.<div class=\"cmd\"><span>ollama pull qwen3.5:4b</span><button>Copy</button></div></li>",
- "know": "<div><h3>What is a CRM?</h3><p>Customer relationship management: a diary of your customers. Who is it, what do they want, what was said, and what comes next?</p></div><div><h3>Is it free?</h3><p>Yes. Python, SQLite and Streamlit are free, and the AI model runs on your own computer.</p></div><div><h3>Can I use it on my phone?</h3><p>Not in this version. The page shows customer data and has no login yet, so it opens only on the computer where it runs.</p></div><div><h3>Why not a spreadsheet?</h3><p>A spreadsheet is fine for a start. But it does not refuse a row without a date, and it does not notice two cards of one person.</p></div><div><h3>How do I add a customer who calls?</h3><p>Under People there is a small form: name, mobile number or email, what they want, the next step and the day.</p></div><div><h3>What does the AI do?</h3><p>In a long story it points at three notes to read before a call. In our test it found 12 of 16 important notes, so the whole story stays right below. It never writes a note itself.</p></div><div><h3>How do I make a backup?</h3><p>Press Save a copy of shop.db. Copying the open file by hand can miss the newest lines, because SQLite keeps them in a second file for a while.</p></div><div><h3>What should I not write down?</h3><p>Illness, religion, family matters or gossip. Keep only what you need for the sale, and delete what you no longer need.</p></div><div><h3>Is it ready for a real shop?</h3><p>For one person on one computer it is a good start. More people need a login and a server first.</p></div>",
+ "know": "<div><h3>What is a CRM?</h3><p>Customer relationship management: a diary of your customers. Who is it, what do they want, what was said, and what comes next?</p></div><div><h3>Is it free?</h3><p>Yes. Python, SQLite and Streamlit are free, and the AI model runs on your own computer.</p></div><div><h3>Can I use it on my phone?</h3><p>Not in this version. The page shows customer data and has no login yet, so it opens only on the computer where it runs.</p></div><div><h3>Why not a spreadsheet?</h3><p>A spreadsheet is fine for a start. But it does not refuse a row without a date, and it does not notice two cards of one person.</p></div><div><h3>How do I add a customer who calls?</h3><p>Under People there is a small form: name, mobile number or email, what they want, the next step and the day.</p></div><div><h3>What does the AI do?</h3><p>In a long story it points at three notes to read before a call. In our test it found 12 of 16 important notes, so the whole story stays right below. It never writes a note itself.</p></div><div><h3>How do I make a backup?</h3><p>Press Save a copy of shop.db. Copying the open file by hand can miss the newest lines, because SQLite keeps them in a second file for a while.</p></div><div><h3>What should I not write down?</h3><p>Illness, religion, family matters or gossip. Keep only what you need for the sale. This version has no delete button yet, so think before you save.</p></div><div><h3>Is it ready for a real shop?</h3><p>For one person on one computer it is a good start. More people need a login and a server first.</p></div>",
  "github": "The desk, the tables, 18 practice enquiries, 54 tests and both AI runs, under the MIT licence.",
  "turn": "Ask a shop owner for ten open orders. Give each one a next step and a day. How many had no day at all?",
  "share": "A mini CRM in Python that does not let you forget an order, free: ",
  "needs": "Python 3.11 or newer",
- "seconds": 325
+ "seconds": 359
 }

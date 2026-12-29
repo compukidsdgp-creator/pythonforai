@@ -56,7 +56,7 @@ Measured on 29 December 2026 (computer with 4 processor cores, no graphics card)
 - All money is stored in whole paise. Python adds it up, never the AI.
 - "Save a copy of shop.db" uses SQLite's own backup. Copying the open file by hand can miss the newest lines. Keep a copy on another disk too.
 - The page shows customer data and has no login yet, so it refuses to start without `--server.address localhost`.
-- Write only what you need for the sale. No health, no religion, no gossip.
+- Write only what you need for the sale. No health, no religion, no gossip. There is no delete button yet.
 - Nothing is sent to a customer here. That comes in later parts, and only after a person approves it.
 
 Tests: `pip install pytest`, then `pytest`.
