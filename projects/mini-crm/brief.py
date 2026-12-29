@@ -1,60 +1,47 @@
-"""Before a call: the AI on this computer reads the whole story and writes three short lines for the owner.
-Python then checks every number in them against the story. A line with a number that is not there is thrown away."""
+"""Before a call: which three lines of a long story matter most?
+The AI on this computer only points at lines. It never writes one: what you see are your own notes, word for word."""
 import json
-import re
-from datetime import date
 
 import requests
 
 import crm
 
 MODEL, OLLAMA = "qwen3.5:4b", "http://localhost:11434/api/chat"
-RULES = """You help the owner of a clothing shop before a phone call. You get the story of one customer, the newest line first.
-Write three short lines in simple English, each at most 14 words:
-wants: what the customer wants to buy
-last: what happened last
-care: one thing to be careful about, for example a date, a complaint or a wish
-A planned step has not happened yet. Never write that it is done.
-Use only facts from the story. Copy numbers and dates exactly. If something is not in the story, write "not known"."""
-KEYS = ("wants", "last", "care")
-FORM = {"type": "object", "required": list(KEYS), "properties": {k: {"type": "string"} for k in KEYS}}
+RULES = """You help the owner of a clothing shop before a phone call with one customer. You get the numbered notes about this customer, the newest note first.
+Pick the 3 notes that the owner must read before the call. The most important first:
+1. a complaint, a promise of the shop, or a wish that is easy to get wrong
+2. a limit: money, date, size, colour, material, or when to call
+3. what the customer wants now
+Leave out thanks, greetings and what is finished. Answer only with the numbers of the notes."""
+FORM = {"type": "object", "required": ["notes"], "properties": {"notes": {"type": "array", "items": {"type": "integer"}, "minItems": 1, "maxItems": 3}}}
 
 
-def text(con, customer):
-    """What the AI gets to read. No phone number and no email address: it does not need them."""
-    lines = [f"{d['what']}: {crm.STAGES[d['stage']]}, {crm.rupees(d['value'])}" + (f", planned for {d['next_on']}: {d['next_step']}" if d["next_on"] else "") for d in crm.deals(con, customer)]
-    story = [f"{s['at'][:10]} {s['kind']}: {s['note']}" for s in crm.story(con, customer) if s["kind"] not in ("permission", "mail")][:25]
-    return f"Today is {date.today()}.\nDeals:\n" + "\n".join(lines) + "\n\nStory:\n" + "\n".join(story)
+def notes(con, customer):
+    """What people said and wrote. No phone number and no email address of the card: the AI does not need them."""
+    return [s for s in crm.story(con, customer) if s["kind"] in ("enquiry", "talk")][:40]
 
 
-WORDS = "one two three four five six seven eight nine ten eleven twelve".split()
-
-
-def figures(t):
-    """'₹2,450 for 5 kurta' -> {'2450', '5'}. Small numbers in words count too."""
-    t = re.sub(r"(?<=\d),(?=\d)", "", t.lower())
-    return {n.lstrip("0") or "0" for n in re.findall(r"\d+", t)} | {str(i + 1) for i, w in enumerate(WORDS[1:], 1) if re.search(rf"\b{w}\b", t)}
-
-
-def check(answer, story):
-    """Keep the lines whose numbers are all in the story."""
-    known = figures(story)
-    good, bad = {}, {}
-    for k in KEYS:
-        line = " ".join(str(answer.get(k, "")).split())[:140]
-        if line and "not known" not in line.lower():
-            (good if figures(line) <= known else bad)[k] = line
-    return good, bad
-
-
-def think(story):
-    r = requests.post(OLLAMA, timeout=300, json={"model": MODEL, "stream": False, "think": False, "format": FORM, "options": {"temperature": 0, "seed": 7},
-                                                 "messages": [{"role": "system", "content": RULES}, {"role": "user", "content": story[:6000]}]})
+def think(lines):
+    """Ask the AI model on this computer. It gives back numbers of notes."""
+    text = "\n".join(f"{i}. {x}" for i, x in enumerate(lines, 1))
+    r = requests.post(OLLAMA, timeout=300, json={"model": MODEL, "stream": False, "think": False, "format": FORM, "options": {"temperature": 0, "seed": 7, "num_ctx": 8192},
+                                                 "messages": [{"role": "system", "content": RULES}, {"role": "user", "content": text}]})
     r.raise_for_status()
-    return json.loads(r.json()["message"]["content"])
+    return json.loads(r.json()["message"]["content"])["notes"]
+
+
+def check(picked, count):
+    """Only numbers of notes that exist, each one once, at most three."""
+    out = []
+    for n in picked if isinstance(picked, list) else []:
+        if type(n) is int and 1 <= n <= count and n not in out:
+            out.append(n)
+    return out[:3]
 
 
 def before_call(con, customer):
-    """Returns (good lines, lines thrown away). The story below stays the truth, the AI only helps to read it faster."""
-    story = text(con, customer)
-    return check(think(story), story)
+    """The three notes, exactly as they were written. A short story needs no AI."""
+    all_ = notes(con, customer)
+    if len(all_) <= 3:
+        return all_
+    return [all_[n - 1] for n in check(think([s["note"] for s in all_]), len(all_))]

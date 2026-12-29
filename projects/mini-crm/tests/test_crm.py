@@ -1,5 +1,6 @@
 import re
 import sqlite3
+import subprocess
 import sys
 from datetime import date
 from pathlib import Path
@@ -93,6 +94,27 @@ def test_one_enquiry_gives_one_deal(week):
         crm.start(week, e["customer_id"], e["message"], "Call", date.today(), enquiry=e["id"])
 
 
+def test_add_by_hand(con):
+    a = crm.add(con, "Gita", "98765 43210", "", "2 sarees", "Call", date.today())
+    assert crm.deals(con, a)[0]["what"] == "2 sarees" and crm.story(con, a)[0]["note"] == "Asked for: 2 sarees"
+    for bad in (("", "9876543210", "", "x", "Call"), ("Gita", "123", "", "x", "Call"), ("Gita", "", "", "x", "Call"), ("Gita", "9876543210", "", "", "Call"), ("Gita", "9876543210", "", "x", "")):
+        with pytest.raises(ValueError):
+            crm.add(con, *bad, date.today())
+    assert len(crm.find(con)) == len(crm.deals(con)) == 1
+
+
+def test_the_file_of_part_1_opens_here(tmp_path):
+    lead = ROOT.parent / "lead-desk"
+    if not lead.exists():
+        pytest.skip("only in the full repository")
+    f = tmp_path / "shop.db"
+    code = "import sys; sys.path.insert(0, sys.argv[1]); import leads; c = leads.connect(sys.argv[2]); leads.save(c, 'Asha Sen', '9876543210', '', '5 kurta'); c.close()"
+    subprocess.run([sys.executable, "-c", code, str(lead), str(f)], check=True)
+    c = crm.connect(f)
+    assert [e["message"] for e in crm.waiting(c)] == ["5 kurta"] and crm.story(c, 1)
+    c.close()
+
+
 def test_only_a_question_leaves_the_list_and_stays_in_the_story(week):
     e = crm.waiting(week)[1]
     crm.answered(week, e["id"])
@@ -151,20 +173,29 @@ def test_a_family_with_one_phone_stays_two_people(week):
     assert len(crm.cards(week, pairs[2][0])) == 1
 
 
-# ---- the AI may only repeat numbers that are in the story
-STORY = "5 cotton kurta: Price given, ₹2,450, next step: Ask on 2026-12-27"
+# ---- the AI only points, the words are ours
+@pytest.mark.parametrize("raw,want", [([2, 5, 1], [2, 5, 1]), ([2, 2, 9], [2, 9]), ([0, 11, -1, 3], [3]), (["2", True, None, 4.0], []), ("2", []), ([1, 2, 3, 4], [1, 2, 3])])
+def test_only_notes_that_exist(raw, want):
+    assert brief.check(raw, 10) == want
 
 
-@pytest.mark.parametrize("line,ok", [("Wants 5 kurta for ₹2,450", True), ("Wants five kurta", True), ("Price is 2450 rupees", True), ("Wants 6 kurta", False), ("Wants six kurta", False), ("Pays ₹2,540", False), ("Call on 2026-12-27", True), ("Call on 2026-12-28", False), ("Likes one colour", True)])
-def test_wrong_numbers_are_thrown_away(line, ok):
-    good, bad = brief.check({"wants": line, "last": "not known", "care": ""}, STORY)
-    assert (list(good), list(bad)) == ((["wants"], []) if ok else ([], ["wants"]))
+def test_the_notes_come_word_for_word(con, monkeypatch):
+    a = who(con)
+    for t in ("one", "two", "three", "four", "five"):
+        with con:
+            shop.note(con, a, "talk", t)
+    monkeypatch.setattr(brief, "think", lambda lines: [lines.index("two") + 1, 99])
+    assert [x["note"] for x in brief.before_call(con, a)] == ["two"]
 
 
-def test_the_ai_never_sees_phone_or_email(week):
+def test_a_short_story_needs_no_ai(week, monkeypatch):
+    monkeypatch.setattr(brief, "think", lambda lines: 1 / 0)
+    assert len(brief.before_call(week, 5)) == 2
+
+
+def test_the_ai_never_sees_the_card(week, monkeypatch):
     for c in week.execute("SELECT * FROM customers").fetchall():
-        t = brief.text(week, c["id"])
-        assert not re.search(r"9\d{9}|@", t) and "Story:" in t
+        assert not re.search(r"9\d{9}|@", " ".join(s["note"] for s in brief.notes(week, c["id"])))
 
 
 # ---- copy, base, page

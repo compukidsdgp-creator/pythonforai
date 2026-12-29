@@ -77,6 +77,12 @@ with left:
     with people:
         for c in crm.find(con, st.text_input("Search by name, phone or email")):
             st.button(f"{c['name']} · {c['phone'] or c['email']}", key=f"p{c['id']}", on_click=show, args=(c["id"],), width="stretch")
+        with st.form("add", clear_on_submit=False):
+            st.markdown("**Add a customer by hand**")
+            name, tel, mail = st.text_input("Name"), st.text_input("Mobile number"), st.text_input("Email")
+            what, step, on = st.text_input("What does the customer want?"), st.text_input("Next step"), st.date_input("On", crm.in_days(1))
+            if st.form_submit_button("Add"):
+                save(lambda: show(crm.add(con, name, tel, mail, what, step, on)))
     with same:
         pairs = crm.maybe_same(con)
         for a, b, why in pairs:
@@ -106,13 +112,12 @@ with right:
         if i:
             b.button("Separate", key=f"s{r['id']}", on_click=apart, args=(r["id"],))
 
-    if st.button("🤖 Three lines before the call"):
+    if st.button("🤖 Three notes before the call"):
         try:
             with st.spinner("The AI on this computer is reading …"):
-                good, bad = brief.before_call(con, ids[0])
-            for k, line in good.items():
-                st.text(f"{k}: {line}")
-            st.caption("Written by an AI from the story below. Every number was checked by Python." + (f" {len(bad)} line(s) with a wrong number were left out." if bad else ""))
+                for x in brief.before_call(con, ids[0]):
+                    st.text(f"{day(x['at'])}: {x['note']}")
+            st.caption("The AI only chose the notes. The words are yours. It can miss one: the whole story is below.")
         except Exception as x:                                          # no AI, no problem: the story is right below
             st.warning(f"The AI did not answer ({type(x).__name__}). The whole story is below.")
     st.subheader("The whole story")

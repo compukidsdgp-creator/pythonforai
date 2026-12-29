@@ -1,0 +1,146 @@
+{
+ "model": "qwen3.5:4b",
+ "day": "2026-12-29",
+ "briefs": [
+  {
+   "name": "Asha Sen",
+   "s": 10.3,
+   "raw": {
+    "wants": "5 cotton kurtas in sizes S to XL",
+    "last": "Customer asked if one day is enough for size change",
+    "care": "Wedding date is 20 February; price ₹2,450 needs confirmation"
+   },
+   "thrown_away": []
+  },
+  {
+   "name": "Farah Khan",
+   "s": 8.1,
+   "raw": {
+    "wants": "XL size of the dress",
+    "last": "Customer asked about availability on 2026-12-24",
+    "care": "Tell her XL arrives on 2026-12-31"
+   },
+   "thrown_away": []
+  },
+  {
+   "name": "Imran Ali",
+   "s": 7.4,
+   "raw": {
+    "wants": "two sarees",
+    "last": "mail said 10 percent off on two",
+    "care": "discount price is ₹3,150 for today"
+   },
+   "thrown_away": []
+  },
+  {
+   "name": "Joseph Minz",
+   "s": 8.4,
+   "raw": {
+    "wants": "3 school uniforms, size 30",
+    "last": "Sold on 2026-12-26 for ₹1,950",
+    "care": "Customer needs them before Monday"
+   },
+   "thrown_away": []
+  },
+  {
+   "name": "Kabir Roy",
+   "s": 8.5,
+   "raw": {
+    "wants": "20 aprons with the cafe logo",
+    "last": "Agreed to pay on pickup on 2026-12-21",
+    "care": "The logo was not added yet"
+   },
+   "thrown_away": []
+  },
+  {
+   "name": "Lata Rao",
+   "s": 8.6,
+   "raw": {
+    "wants": "60 rupees per piece",
+    "last": "2026-12-24 supplier offered 72 rupees",
+    "care": "supplier not contacted again before 2026-12-29"
+   },
+   "thrown_away": []
+  },
+  {
+   "name": "Meera Pal",
+   "s": 9.4,
+   "raw": {
+    "wants": "Lehengas under 6,000 in red or maroon",
+    "last": "Customer asked about the Lehenga range on 2026-12-18",
+    "care": "New stock is not available yet; planned for 2026-12-25"
+   },
+   "thrown_away": []
+  },
+  {
+   "name": "Neha Gupta",
+   "s": 8.8,
+   "raw": {
+    "wants": "sherwani and 6 pink pagdi",
+    "last": "enquiry made on 2026-12-21",
+    "care": "advance payment before 2026-12-24"
+   },
+   "thrown_away": []
+  },
+  {
+   "name": "Pooja Shaw",
+   "s": 8.4,
+   "raw": {
+    "wants": "Yellow kids kurta for a 4-year-old boy",
+    "last": "Customer talked on 2026-12-19 about the item",
+    "care": "Do not send photos until after 2026-12-22"
+   },
+   "thrown_away": []
+  },
+  {
+   "name": "Rakesh Devi",
+   "s": 8.4,
+   "raw": {
+    "wants": "2 formal shirts size 42",
+    "last": "Customer called on 2026-12-25 for the shirts",
+    "care": "Confirm price before 2026-12-30 delivery date"
+   },
+   "thrown_away": []
+  },
+  {
+   "name": "Ravi Das",
+   "s": 9.4,
+   "raw": {
+    "wants": "40 dark blue T-shirts with front prints",
+    "last": "Sample is ready and customer came to the shop",
+    "care": "Ensure samples match the order before delivery on 2026-12-29"
+   },
+   "thrown_away": []
+  },
+  {
+   "name": "Sunita Devi",
+   "s": 7.4,
+   "raw": {
+    "wants": "cotton saree",
+    "last": "customer found it cheaper in the market on 2026-12-20",
+    "care": "price not known yet"
+   },
+   "thrown_away": []
+  },
+  {
+   "name": "Tapan Ghosh",
+   "s": 6.6,
+   "raw": {
+    "wants": "woollen shawl",
+    "last": "sold on 2026-12-20",
+    "care": "not known"
+   },
+   "thrown_away": []
+  },
+  {
+   "name": "Vikram Jha",
+   "s": 6.7,
+   "raw": {
+    "wants": "black jacket L",
+    "last": "no stock on 2026-12-17",
+    "care": "not known"
+   },
+   "thrown_away": []
+  }
+ ]
+}

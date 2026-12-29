@@ -122,6 +122,26 @@ def start(con, customer, what, step, on, value=None, enquiry=None):
     return n
 
 
+def add(con, name, tel, mail, what, step, on):
+    """A customer who called or came to the shop."""
+    if not re.search(r"\w", name or ""):
+        raise ValueError("Please write the name.")
+    if (tel or "").strip() and not shop.phone(tel):
+        raise ValueError("The mobile number needs 10 digits.")
+    if (mail or "").strip() and not shop.email(mail):
+        raise ValueError("Please check the email address.")
+    if not shop.phone(tel) and not shop.email(mail):
+        raise ValueError("A mobile number or an email address is needed.")
+    _next(step, on)
+    if not (what or "").strip():
+        raise ValueError("What does the customer want?")
+    with con:
+        who = shop.customer(con, name.strip()[:60], shop.phone(tel), shop.email(mail))
+        shop.note(con, who, "talk", f"Asked for: {what.strip()[:200]}")
+    start(con, who, what, step, on)
+    return who
+
+
 def talked(con, deal, note, stage, step=None, on=None, value=None, why=""):
     """After every talk: what was said, where the deal stands, and what comes next. All of it is saved, or nothing."""
     if stage not in STAGES:
