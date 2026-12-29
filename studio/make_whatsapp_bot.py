@@ -9,6 +9,8 @@ from pathlib import Path
 
 from lobby import LOBCSS, LOBJS, bell, counter, door, guest, holes, owner, robot, room, seal
 
+from screens import SCRCSS, SCRJS, Player
+
 HERE = Path(__file__).resolve().parent
 PRO = HERE.parent / "projects/whatsapp-desk"
 
@@ -53,7 +55,7 @@ S = []
 
 
 def prog(on=None, done=()):
-    names = ["1 Meta's rules", "2 Your answers", "3 The test", "4 A person", "5 The door"]
+    names = ["1 Your answers", "2 The test", "3 A person", "4 Meta's rules", "5 The door"]
     return '<div class="prog">' + "".join(f'<span class="{"on" if i + 1 == on else "done" if i + 1 in done else ""}">{n}</span>' for i, n in enumerate(names)) + "</div>"
 
 
@@ -72,37 +74,66 @@ S.append(f"""<section class="scene" data-scene="hook">{LOBCSS}{V2CSS}{HOOK_CSS}
 <div class="hcap"><b>01</b><span></span></div>
 <div class="hchips"><div class="chip y"><span class="ic">🐍</span>Python</div><div class="chip"><span class="ic">✅</span>Official API</div><div class="chip y"><span class="ic">🤖</span>Free AI</div></div></div></section>""")
 S.append(INTRO)
+import textwrap
 
-# 2 ---- two doors
-S.append(f"""<section class="scene" data-scene="doors">{ch("FIRST DECISION", "Two doors to WhatsApp")}
-{nook(70, 250, 860, 560, put(270, 545, door(.8, "QR CODE TOOLS", False)) + put(600, 548, guest("orange", 1.0)), g(0, w="क्यू-आर", fx="pop"))}{nook(990, 250, 860, 560, put(290, 545, door(.8)) + put(470, 200, seal(.95)) + put(660, 548, guest("green", 1.0)), g(2, .1, fx="pop"))}
-{tag(110, 850, "Drives your normal WhatsApp from behind", g(0, w="पीछे से", fx="pop"), "", 34)}{tag(110, 940, "⛔ Against the rules. The number can be banned", g(1, w="बंद हो", fx="pop"), "", 34)}
-{tag(1030, 850, "WhatsApp Cloud API, made by Meta", g(2, w="क्लाउड", fx="pop"), "b", 34)}{tag(1030, 940, "✅ We take this door", g(2, w="दरवाज़े", fx="pop"), "b", 34)}
-<div style="position:absolute;left:170px;top:440px;transform:rotate(-9deg);background:#ef4444;color:#fff;font:900 66px Inter;border-radius:18px;padding:16px 40px" {g(1, w="नंबर बंद", fx="pop")}>NUMBER BANNED</div></section>""")
+P = Player("pfa_whatsapp_bot", {k: [val(x) for x in v] for k, v in SAY.items()})
+LOG = P.log
+PL = LOG["places"]
+mid = lambda k: [PL[k][0] + PL[k][2] / 2, PL[k][1] + PL[k][3] / 2]
+FULL = [0, 0, 1280]
+W_ = dict(x=70, y=235, w=1170, h=700)
+side = lambda y, h, t, p, a, c=YEL: card(1290, y, 560, h, f'<h3 style="font-size:44px;line-height:1.2;color:{c}">{t}</h3><p style="font-size:32px;line-height:1.3;margin-top:12px">{p}</p>', a, "padding:28px 38px")
+assert [a[-1].strip() if "Practice goes on" not in a[-1] else a[-2].strip() for _, a in LOG["practice"]] == ["(hello)", "(Opening hours)", "(Payment)", "(Kurta price)", "(person)"]
+assert LOG["wrong_signature"] == 403 and LOG["codes"] == [200] * 3 and LOG["answers_for_three_copies"] == 1 and LOG["quiet"]
+Q = {q: [x for x in a if x.startswith("  bot>") or x.startswith("  (")] for q, a in LOG["practice"] + LOG["coaching"]}
+
+
+def chat(q, s, w, d2=1.0, wide=200):
+    """One question and the bot's real answer from the recording."""
+    out = [tl("you&gt; " + html.escape(q), g(s, w=w, fx="pop"))]
+    for i, x in enumerate(a for a in Q[q] if "automatic answer" not in a):
+        out += [tl(("       " if k else "") + html.escape(y), g(s, d2 + .3 * i, w=w), "ok" if "bot>" in x else "") for k, y in enumerate(textwrap.wrap(x, wide) if len(x) > wide else [x])]
+    return out
+
+
+# ---- see it work
+S.append(f"""<section class="scene" data-scene="live">{SCRCSS}{ch("THE REAL PROGRAM", "See it work")}
+{term(70, 235, 1780, 600, "python practice.py · you are the customer", chat("Sunday ko khula hai?", 0, "संडे", 2.2) + chat("UPI chalega?", 1, "यूपीआई", .9) + chat("mera kurta phata hua nikla", 1, "मेरा कुर्ता", 1.6), g(0, .05, fx="pop"), 34)}
+{tag(70, 880, "✍️ The owner’s own words", g(0, w="अपने शब्दों", fx="pop", until=1), "b", 44)}{tag(70, 880, "🔔 This one goes to a person", g(1, w="इंसान", fx="pop", until=2), "", 44)}
+{P.show("live", 330, 225, 1260, 790, [(2, None, 0, "desk_two", FULL, None), (2, "घंटी", .1, "desk_bell", FULL, None), (2, "आशा", 0, "desk_bell", [60, 380, 620], None), (2, "पर बॉट", 0, "desk_bell", [40, 60, 900], None)], g(2, .05, fx="pop"), title="the desk of the shop · invented customers")}
+{tag(700, 955, "How does it know when to be quiet?", g(2, w="ख़ुद जवाब", fx="pop"), "", 40)}</section>""")
+
+# ---- the four steps
+why = lambda i, s, t, p, bad, w, w2, c: card(70 + i * 455, 250, 415, 640, f'<div style="width:86px;height:86px;border-radius:50%;background:{c};color:#10253f;font:900 50px/86px Inter;text-align:center">{i + 1}</div><h3 style="font-size:50px;line-height:1.15;margin-top:26px">{t}</h3><p style="font-size:35px;line-height:1.35;margin-top:16px;color:#dbe6f5">{p}</p><div style="position:absolute;left:30px;right:30px;bottom:34px;border-radius:14px;background:#3a1a26;color:#ffb3ad;font:600 30px/1.35 Inter;padding:22px 24px" {g(s, w=w2, fx="pop")}><b>Without it:</b> {bad}</div>', g(s, w=w, fx="pop"), "padding:40px 34px")
+S.append(f"""<section class="scene" data-scene="way">{ch("THE WORKFLOW", "Four steps, and why in this order")}
+{why(0, 0, "Save", "first of all", "the computer stops, and the message is lost", "सेव", "खोएगा", "#7ee7ff")}{why(1, 1, "Trouble word?", "before the AI", "an upset customer talks to a machine", "शिकायत", "नाराज़", RED)}{why(2, 2, "The AI picks", "only a number, never a text", "it could invent a price", "तीसरा", "नंबर", YEL)}{why(3, 2, "A person", "when there is any doubt", "a fast wrong answer", "चौथा", "ग़लत जवाब", GRN)}
+{tag(70, 935, "This is the order inside bot.py", g(2, w="देर", fx="pop"), "b", 38)}</section>""")
+
+# ---- install
+cmd = lambda x, y, w, n, c, t, a, size=36: f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px" {a}><div style="position:absolute;left:-14px;top:-22px;width:74px;height:74px;border-radius:50%;background:{YEL};color:#10253f;font:900 42px/74px Inter;text-align:center;z-index:9">{n}</div><div class="win term" style="position:relative;left:0;top:0;width:{w}px;height:112px"><div class="body" style="font-size:{size}px;line-height:1.5;padding:28px 12px 0 84px;white-space:nowrap">{PS}{c}</div></div><div style="font:600 31px Inter;color:#cfe0f5;margin:8px 0 0 24px">{t}</div></div>'
+S.append(f"""<section class="scene" data-scene="install">{ch("SET IT UP", "Four steps, no Meta account")}
+{card(70, 240, 860, 180, two("🐍 Python 3.11 or newer", "python.org · free", "font-size:44px", 34), g(0, w="पाइथन", fx="pop"), "padding:38px 46px")}{card(990, 240, 860, 180, two("🦙 Ollama", "ollama.com · free, the AI stays on your computer", "font-size:44px", 33), g(0, w="ओलामा", fx="pop"), "padding:38px 46px")}
+<div class="gh" style="left:70px;top:440px;width:1780px;height:160px" {g(1, .1, fx="pop")}><div class="hd">{icon("github", 34, "e6edf3")} pythonforai / projects / <b>whatsapp-desk</b></div><div style="display:flex;gap:36px;align-items:center;padding:16px 34px;font:700 34px Inter;color:#e6edf3"><span style="background:#238636;border-radius:10px;padding:12px 26px">Code ▾ Download ZIP</span><span {g(1, w="ज़िप", fx="pop")}>→ unzip → <b style="color:{YEL}">projects / whatsapp-desk</b> → open a terminal there</span></div></div>
+{cmd(84, 645, 820, 1, "pip install -r requirements.txt", "", g(2, w="पहली", fx="pop"), 34)}{cmd(1004, 645, 846, 2, "ollama pull qwen3.5:4b", "", g(2, w="दूसरी", fx="pop"))}{cmd(84, 790, 820, 3, "python practice.py", "you are the customer", g(2, w="तीसरी", fx="pop"))}
+<div class="win term" style="left:1004px;top:790px;width:846px;height:176px" {g(2, w="दूसरे टर्मिनल", fx="pop")}><div class="body" style="font-size:26px;line-height:1.9;padding:38px 12px 0 40px;white-space:nowrap">{PS}set SHOP_DB=practice.db<br>{PS}streamlit run desk.py --server.address localhost</div></div><div style="position:absolute;left:990px;top:768px;width:74px;height:74px;border-radius:50%;background:{YEL};color:#10253f;font:900 42px/74px Inter;text-align:center;z-index:9" {g(2, w="दूसरे टर्मिनल", fx="pop")}>4</div><div style="position:absolute;left:1024px;top:974px;font:600 30px Inter;color:#cfe0f5" {g(2, w="डेस्क खोलिए", fx="pop")}>a second terminal · Mac, Linux: export</div></section>""")
+
+
+
+# 5 ---- the owner writes, the AI picks
+
 
 # 3 ---- price
 row = lambda y, ic, t, s, p, c, a: f'<div style="position:absolute;left:70px;top:{y}px;width:1780px;height:150px;border-radius:20px;background:#192c4b;display:flex;align-items:center;gap:36px;padding:0 50px;box-sizing:border-box" {a}><span style="font-size:70px">{ic}</span><b style="font:900 62px Inter Display,Inter;color:{c};white-space:nowrap;width:270px">{p}</b><div style="flex:1"><div style="font:800 42px Inter">{t}</div><div style="font:500 32px Inter;color:#b9c9de;margin-top:6px">{s}</div></div></div>'
-S.append(f"""<section class="scene" data-scene="price">{prog(1)}{ch("RULE BOOK", "What does Meta charge in India?")}
-{row(250, "💬", "A customer writes to you", "any time", "free", GRN, g(0, .1, fx="pop"))}
-<div style="position:absolute;left:1160px;top:276px;transform:rotate(-4deg);background:#ef4444;color:#fff;font:900 44px Inter;border-radius:14px;padding:14px 30px" {g(0, w="अक्टूबर", fx="pop", until=1)}>Changed: October 2026</div>
-{row(420, "↩️", "Your first 1,000 replies in a month", "for each number, within 24 hours", "free", GRN, g(1, w="एक हज़ार", fx="pop"))}
-{row(590, "↩️", "Every reply after that", "by the bot or by a person", "₹0.115", YEL, g(1, w="उसके बाद", fx="pop"))}
-{row(760, "📣", "A template with advertising", "only with permission, not in this project", "₹0.8631", RED, g(2, w="विज्ञापन", fx="pop"))}
-{tag(70, 940, "Before tax. Checked on 29 December 2026", g(2, w="उनतीस", fx="pop"), "b", 34)}{tag(830, 940, "Look at Meta's price page before you start", g(2, w="पेज", fx="pop"), "", 34)}</section>""")
+
 
 # 4 ---- three rules
 hg = '<svg viewBox="-70 -100 140 200" width="196" height="280"><path d="M-60 -92H60M-60 92H60" stroke="#e8b93a" stroke-width="16" stroke-linecap="round"/><path d="M-46 -84Q-46 -30 -8 0Q-46 30 -46 84H46Q46 30 8 0Q46 -30 46 -84z" fill="#dff1ff" opacity=".35"/><path d="M-36 -44Q-26 -18 -4 0H4Q26 -18 36 -44zM-42 80Q-34 44 0 40Q34 44 42 80z" fill="#ffd43b"/><path d="M0 0V46" stroke="#ffd43b" stroke-width="6"/></svg>'
-S.append(f"""<section class="scene" data-scene="rules">{prog(1)}{ch("RULE BOOK", "Three rules of Meta")}
-{card(70, 250, 565, 700, f'<div style="height:290px">{hg}</div><h3 style="font-size:62px;margin-top:24px;color:{YEL}">24 hours</h3><p style="font-size:35px;line-height:1.45;margin-top:18px;color:#dbe6f5">Free text only within 24 hours after the last message of the customer.</p><p style="font-size:32px;margin-top:22px;color:#9fb3cf" {g(0, w="खुलकर", fx="pop")}>Later: an approved template</p>', g(0, w="पहला", fx="pop"), "padding:44px 46px")}
-{card(677, 250, 565, 700, f'<div style="position:relative;height:290px"><div style="position:absolute;left:120px;top:290px">{owner(.84)}</div></div><h3 style="font-size:62px;margin-top:24px;color:{GRN}">A person</h3><p style="font-size:35px;line-height:1.45;margin-top:18px;color:#dbe6f5">Every customer can reach a human.</p><p style="font:700 32px JB;margin-top:22px;color:#ffd43b" {g(1, w="रास्ता", fx="pop")}>Write PERSON</p>', g(1, .1, fx="pop"), "padding:44px 46px")}
-{card(1284, 250, 566, 700, f'<div style="position:relative;height:290px"><div style="position:absolute;left:130px;top:290px">{robot(.72)}</div></div><h3 style="font-size:62px;margin-top:24px;color:#7ee7ff">Only your shop</h3><p style="font-size:35px;line-height:1.45;margin-top:18px;color:#dbe6f5">No bot that chats about everything.</p><p style="font-size:32px;margin-top:22px;color:{RED}" {g(2, w="मना", fx="pop")}>General AI assistants: not allowed</p>', g(2, .1, fx="pop"), "padding:44px 46px")}</section>""")
-
-# 5 ---- the owner writes, the AI picks
-S.append(f"""<section class="scene" data-scene="answers">{prog(2, (1,))}{ch("STEP 2", "The owner writes. The AI only picks")}
+S.append(f"""<section class="scene" data-scene="answers">{prog(1)}{ch("THE ANSWERS", "The owner writes. The AI only picks")}
 {editor(70, 250, 900, 470, "answers.md", [("## Opening hours", g(0, w="मालिक")), (html.escape(A1[:A1.rindex(" ", 0, 44)]), g(0, w="मालिक", d=.3)), (html.escape(A1[A1.rindex(" ", 0, 44):].strip()), g(0, w="मालिक", d=.3)), ("", ""), ("## Kurta price", g(0, w="सादी")), ("Cotton kurta: 490 rupees each.", g(0, w="सादी", d=.3)), ("For 5 or more: 450 rupees each.", g(0, w="सादी", d=.3))], 32)}
 <div class="ph" style="left:1040px;top:250px;width:810px;height:770px" {g(1, .1, fx="pop")}><div class="top">Demo Kapda Ghar</div><div class="m c" style="top:130px" {g(1, w="संडे", fx="pop")}>Sunday ko khula hai?</div><div class="m o" style="top:240px;width:600px" {g(1, w="हूबहू", fx="pop")}>{html.escape(A1)}<br><br><span style="color:#51617a">{html.escape(BOT.HELLO)}</span></div></div>
 {card(70, 760, 430, 260, f'<p style="margin:0;font:600 32px Inter;color:#9fb3cf">The AI says only</p><div style="font:900 130px/1 JB;color:{YEL};margin-top:14px">1</div>', g(1, w="एक नंबर", fx="pop"), "padding:36px 44px")}{card(540, 760, 430, 260, f'<p style="margin:0;font:600 32px Inter;color:#9fb3cf">No answer fits</p><div style="font:900 130px/1 JB;color:{RED};margin-top:14px">0 <span style="font-size:80px">🔔</span></div>', g(2, w="ज़ीरो", fx="pop"), "padding:36px 44px")}
 {tag(1090, 940, "The price is always the owner's price", g(2, w="दाम", fx="pop"), "b", 34)}</section>""")
+
 
 # 6 ---- the test
 okc = sum(r["ai"] == r["ours"] for r in ROWS)
@@ -113,69 +144,80 @@ def dot(i, r):
 
 
 dots = "".join(dot(i, r) for i, r in enumerate(ROWS))
-S.append(f"""<section class="scene" data-scene="test">{prog(3, (1, 2))}{ch("STEP 3", "40 messages. The answers written down first")}
+S.append(f"""<section class="scene" data-scene="test">{prog(2, (1,))}{ch("STEP 3", "40 messages. The answers written down first")}
 <div style="position:absolute;left:70px;top:260px;width:900px;display:grid;grid-template-columns:repeat(10,72px);gap:18px" {g(0, w="चालीस", fx="pop")}>{dots}</div>
 {card(1020, 250, 400, 350, f'<div style="font:900 150px/1 Inter Display,Inter;color:{GRN}">{okc}</div><p style="font-size:38px;margin-top:20px">right, of 40</p><p style="font-size:32px;margin-top:8px;color:#9fb3cf" {g(1, w="छह", fx="pop")}>about 6 s each</p>', g(1, w="सैंतीस", fx="pop"), "padding:44px 46px")}{card(1450, 250, 400, 350, f'<div style="font:900 150px/1 Inter Display,Inter;color:{RED}">2</div><p style="font-size:38px;margin-top:20px">wrong answers</p><p style="font-size:32px;margin-top:8px;color:{YEL}">1 needless 🔔</p>', g(2, .1, fx="pop"), "padding:44px 46px")}
 <div class="bub" style="left:110px;top:680px" {g(0, w="हिंदी", fx="pop", until=2)}>“Sunday ko khula hai?”<small>Hindi in English letters, and English</small></div>{tag(1020, 720, "📝 Right answer: 1", g(0, w="नोट", fx="pop", until=2), "b", 46)}
 <div class="ph" style="left:70px;top:650px;width:1780px;height:370px" {g(2, w="ग्राहक", fx="pop")}><div class="m c" style="top:44px;font-size:42px">{html.escape(TORN)}</div><div class="m o" style="top:158px;font-size:42px;right:auto;left:330px;width:760px;background:#ffd9d6" {g(2, w="एक्सचेंज", fx="pop")}>{html.escape(ANS[5][1])}</div><div style="position:absolute;left:44px;bottom:36px;font-size:90px" {g(2, w="भेज दिए", fx="pop")}>😠</div></div></section>""")
 
+
 # 7 ---- the word rule
 flow = lambda x, t, s, c, a: f'<div style="position:absolute;left:{x}px;top:270px;width:500px;height:230px;border-radius:22px;background:#192c4b;box-shadow:inset 0 0 0 4px {c};padding:44px 40px;box-sizing:border-box" {a}><div style="font:800 46px Inter;color:{c}">{t}</div><div style="font:500 34px Inter;margin-top:16px;color:#dbe6f5">{s}</div></div>'
-S.append(f"""<section class="scene" data-scene="trouble">{prog(3, (1, 2))}{ch("THE REPAIR", "Trouble? No machine, please")}
+S.append(f"""<section class="scene" data-scene="trouble">{prog(2, (1,))}{ch("THE REPAIR", "Trouble? No machine, please")}
 {flow(70, "1 · Trouble word?", "plain Python, no AI", RED, g(0, w="सादा नियम", fx="pop"))}{arrow(600, 350, g(0, w="सादा नियम", fx="pop", d=.4), 80)}{flow(710, "2 · The AI picks", "only if there is none", "#7ee7ff", g(0, w="सादा नियम", fx="pop", d=.6))}{arrow(1240, 350, g(0, w="सादा नियम", fx="pop", d=.8), 80)}{flow(1350, "3 · The answer", "in the owner's words", GRN, g(0, w="सादा नियम", fx="pop", d=1))}
 {nook(70, 550, 1160, 470, put(250, 430, guest("purple", 1.15)) + put(880, 440, robot(.95)), g(0, .1, fx="pop", until=1))}<div class="bub" style="left:400px;top:600px" {g(0, w="शिकायत", fx="pop", until=1)}>😠 “It is torn!”</div><div style="position:absolute;left:560px;top:780px;font:900 110px Inter;color:{RED}" {g(0, w="बुरा", fx="pop", until=1)}>✗</div>
 <div style="position:absolute;inset:0" {g(1, .05, fx="pop")}>{editor(70, 550, 1160, 270, "bot.py", [('TROUBLE = ("torn", "broken", "damaged", "refund",', g(1, .1)), ('           "phata", "toota", "फटा", "टूटा", ...)', g(1, .1))], 36)}</div>
 {nook(1280, 550, 570, 470, put(280, 400, bell(2.1)), g(1, w="सीधा इंसान", fx="pop"), "lbell")}
-{card(70, 860, 1160, 160, two("Add your own words", "read the chats of the first weeks", f"font-size:46px;color:{YEL}", 36), g(1, w="अपने शब्द", fx="pop"), "padding:34px 50px")}</section>""")
+{card(70, 860, 1160, 160, two("Add your own words", "the list came after the test: not measured again", f"font-size:46px;color:{YEL}", 36), g(1, w="अपने शब्द", fx="pop"), "padding:34px 50px")}</section>""")
+# ---- the desk
+S.append(f"""<section class="scene" data-scene="person">{prog(3, (1, 2))}{ch("THE DESK", "A person takes over")}
+{P.show("person", **W_, keys=[(0, None, 0, "desk_bell", FULL, None), (0, "सबसे ऊपर", 0, "desk_bell", [60, 380, 600], None), (0, "खोला", .1, "desk_bell", None, mid("open")), (0, "खोला", .8, "desk_asha", FULL, None), (0, "अपने", 0, "desk_t00", [540, 330, 700], None), (0, "कल", 0, "desk_t01", None, None), (0, "हम बदल", 0, "desk_t02", None, None), (0, "हम बदल", 1.0, "desk_sent", FULL, None), (1, "चुप", 0, "desk_finished", [330, 60, 700], None), (1, "यह बटन", .1, "desk_finished", [540, 300, 620], mid("finished")), (1, "यह बटन", .9, "desk_free", [520, 90, 700], None)], a=g(0, .05, fx="pop"), title="localhost:8501 · the desk of the shop")}
+{side(235, 200, "🔔 The bell", "the page looks every 5 seconds", g(0, w="घंटी", fx="pop"))}{side(460, 200, "🤐 One voice", "a person talks, the bot is quiet", g(1, w="चुप", fx="pop"), GRN)}{side(685, 200, "⛔ STOP", "then nobody writes: not the bot, not you", g(1, w="स्टॉप", fx="pop"), RED)}{tag(90, 955, "🤖 Don’t forget “Finished”: until then the bot is quiet", g(1, w="मत भूलिए", fx="pop"), "b", 38)}</section>""")
 
-# 8 ---- the desk
-S.append(f"""<section class="scene" data-scene="person">{prog(4, (1, 2, 3))}{ch("STEP 4", "The bell rings on your desk")}
-<div class="ui" style="left:70px;top:250px;width:620px;height:560px;padding:34px 40px;box-sizing:border-box" {g(0, fx="pop")}><div style="font:800 38px Inter;margin-bottom:20px">WhatsApp desk</div>{"".join(f'<div style="border:3px solid {b};border-radius:16px;padding:20px 26px;margin-bottom:18px;background:{k}"><div style="font:800 34px Inter">{ic} {n}</div><div style="font:500 29px Inter;color:#51617a;margin-top:6px;white-space:nowrap">{m}</div></div>' for ic, n, m, b, k in (("🔔", "Asha Sen", "The kurta I got yesterday is torn", "#ffd43b", "#fff8dc"), ("🤖", "Ravi Das", "UPI chalega?", "#dfe6ef", "#fff"), ("🤖", "Meera Pal", "XL size milega?", "#dfe6ef", "#fff")))}</div>
-<div class="ph" style="left:740px;top:250px;width:1110px;height:560px" {g(0, w="मालिक", fx="pop")}><div class="m c" style="top:44px">The kurta I got yesterday is torn</div><div class="m o" style="top:140px;width:640px" {g(0, w="लिखा", fx="pop")}>{html.escape(BOT.CALLED)}</div><div class="m o" style="top:290px;width:640px;background:#ffe9a8" {g(0, w="चुप", fx="pop")}>🧑 I am sorry! Bring it tomorrow, I will change it.</div><div style="position:absolute;left:36px;bottom:34px;border-radius:14px;background:#0b7285;color:#fff;font:800 32px/70px Inter;padding:0 40px" {g(1, w="एक बटन", fx="pulse")}>Finished: the bot may answer again</div></div>
-{card(70, 850, 620, 170, two("🤐 One voice at a time", "a person talks, the bot is quiet", f"font-size:42px;color:{YEL}", 33), g(0, w="चुप", fx="pop"), "padding:38px 44px")}{card(740, 850, 1110, 170, two("⛔ The customer writes STOP", "then nobody writes: not the bot, not you", f"font-size:42px;color:{RED}", 34), g(1, w="स्टॉप", fx="pop"), "padding:38px 50px")}</section>""")
+S.append(f"""<section class="scene" data-scene="doors">{ch("FIRST DECISION", "Two doors to WhatsApp")}
+{nook(70, 250, 860, 560, put(270, 545, door(.8, "QR CODE TOOLS", False)) + put(600, 548, guest("orange", 1.0)), g(0, w="क्यू-आर", fx="pop"))}{nook(990, 250, 860, 560, put(290, 545, door(.8)) + put(470, 200, seal(.95)) + put(660, 548, guest("green", 1.0)), g(1, .1, fx="pop"))}
+{tag(110, 850, "Drives your normal WhatsApp from behind", g(0, w="पीछे से", fx="pop"), "", 34)}{tag(110, 940, "⛔ Against the rules. The number can be banned", g(0, w="बंद हो", fx="pop"), "", 34)}
+{tag(1030, 850, "WhatsApp Cloud API, made by Meta", g(1, w="क्लाउड", fx="pop"), "b", 34)}{tag(1030, 940, "✅ We take this door", g(1, w="इसी से", fx="pop"), "b", 34)}
+<div style="position:absolute;left:170px;top:440px;transform:rotate(-9deg);background:#ef4444;color:#fff;font:900 66px Inter;border-radius:18px;padding:16px 40px" {g(0, w="नंबर बंद", fx="pop")}>NUMBER BANNED</div>{tag(1420, 940, "API = the door for programs", g(1, w="दरवाज़ा", fx="pop"), "", 32)}</section>""")
+S.append(f"""<section class="scene" data-scene="price">{prog(4, (1, 2, 3))}{ch("RULE BOOK", "What does Meta charge in India?")}
+{row(250, "💬", "A customer writes to you", "any time", "free", GRN, g(0, .1, fx="pop"))}
+<div style="position:absolute;left:1160px;top:276px;transform:rotate(-4deg);background:#ef4444;color:#fff;font:900 44px Inter;border-radius:14px;padding:14px 30px" {g(0, w="अक्टूबर", fx="pop", until=1)}>Changed: October 2026</div>
+{row(420, "↩️", "Your first 1,000 replies in a month", "for each number, within 24 hours", "free", GRN, g(1, w="एक हज़ार", fx="pop"))}
+{row(590, "↩️", "Every reply after that", "by the bot or by a person", "₹0.115", YEL, g(1, w="उसके बाद", fx="pop"))}
+{row(760, "📣", "A template with advertising", "only with permission, not in this project", "₹0.8631", RED, g(2, w="विज्ञापन", fx="pop"))}
+{tag(70, 940, "Before tax. Checked on 29 December 2026", g(2, w="उनतीस", fx="pop"), "b", 34)}{tag(830, 940, "Look at Meta's price page before you start", g(2, w="पेज", fx="pop"), "", 34)}</section>""")
+S.append(f"""<section class="scene" data-scene="rules">{prog(4, (1, 2, 3))}{ch("RULE BOOK", "Three rules of Meta")}
+{card(70, 250, 565, 700, f'<div style="height:290px">{hg}</div><h3 style="font-size:62px;margin-top:24px;color:{YEL}">24 hours</h3><p style="font-size:35px;line-height:1.45;margin-top:18px;color:#dbe6f5">Free text only within 24 hours after the last message of the customer.</p><p style="font-size:32px;margin-top:22px;color:#9fb3cf" {g(0, w="खुलकर", fx="pop")}>Later: an approved template</p>', g(0, w="आख़िरी", fx="pop"), "padding:44px 46px")}
+{card(677, 250, 565, 700, f'<div style="position:relative;height:290px"><div style="position:absolute;left:120px;top:290px">{owner(.84)}</div></div><h3 style="font-size:62px;margin-top:24px;color:{GRN}">A person</h3><p style="font-size:35px;line-height:1.45;margin-top:18px;color:#dbe6f5">Every customer can reach a human.</p><p style="font:700 32px JB;margin-top:22px;color:#ffd43b" {g(1, w="पहुँचने", fx="pop")}>Write PERSON</p>', g(1, .1, fx="pop"), "padding:44px 46px")}
+{card(1284, 250, 566, 700, f'<div style="position:relative;height:290px"><div style="position:absolute;left:130px;top:290px">{robot(.72)}</div></div><h3 style="font-size:62px;margin-top:24px;color:#7ee7ff">Only your shop</h3><p style="font-size:35px;line-height:1.45;margin-top:18px;color:#dbe6f5">No bot that chats about everything.</p><p style="font-size:32px;margin-top:22px;color:{RED}" {g(1, w="मना", fx="pop")}>General AI assistants: not allowed</p>', g(1, w="हर विषय", fx="pop"), "padding:44px 46px")}</section>""")
+# ---- the server
+S.append(f"""<section class="scene" data-scene="server">{prog(5, (1, 2, 3, 4))}{ch("THE SERVER", "Safe and calm")}
+{nook(70, 240, 860, 400, put(230, 390, door(.56)) + put(400, 130, seal(.8), a=g(0, w="सिग्नेचर", fx="pop")) + put(620, 392, guest("green", .8)), g(0, w="सर्वर", fx="pop"))}{nook(990, 240, 860, 400, put(230, 390, door(.56, "CLOSED", False)) + put(620, 392, guest("purple", .8)) + put(620, 80, seal(.66, False)), g(0, w="नक़ली", fx="pop"))}
+{tag(1010, 585, "wrong signature: 403, not let in", g(0, w="अलग", fx="pop"), "", 34)}
+{term(70, 680, 1780, 350, "our test with the real server", [tl("POST /webhook  wamid.same   200", g(1, w="तीन बार")), tl("POST /webhook  wamid.same   200", g(1, w="तीन बार", d=.4)), tl("POST /webhook  wamid.same   200", g(1, w="तीन बार", d=.8)), tl("answers sent: 1", g(1, w="एक ही"), "ok")], g(1, .1, fx="pop"), 40)}
+{tag(1130, 800, "Save first → no double answer", g(1, w="सेव", fx="pop"), "b", 38)}</section>""")
 
-# 9 ---- the signature
-S.append(f"""<section class="scene" data-scene="seal">{prog(5, (1, 2, 3, 4))}{ch("STEP 5", "Who is knocking at the door?")}
-{nook(70, 250, 860, 520, put(250, 505, door(.72)) + put(430, 180, seal(.9), a=g(0, w="सिग्नेचर", fx="pop")) + put(620, 508, guest("green", .95)), g(0, .1, fx="pop"))}{nook(990, 250, 860, 520, put(250, 505, door(.72, "CLOSED", False)) + put(620, 508, guest("purple", .95)) + put(620, 90, seal(.8, False)), g(1, w="अलग", fx="pop"))}
-{card(990, 250, 860, 520, f'<div style="font-size:120px">🎭</div><h3 style="font-size:58px;margin-top:20px;color:{RED}">“I am Meta. Trust me!”</h3><p style="font-size:38px;margin-top:20px">Your server has an address on the internet.<br>Anybody can knock.</p>', g(0, w="नक़ली", fx="pop", until=1), "padding:60px 56px")}
-<div style="position:absolute;inset:0" {g(1, .05, fx="pop")}>{editor(70, 810, 1780, 210, "bot.py", [('mine = "sha256=" + hmac.new(secret.encode(), body, hashlib.sha256).hexdigest()', g(1, .1)), ("hmac.compare_digest(mine, header)", g(1, w="मिलाता"))], 35)}</div></section>""")
-
-# 10 ---- save first
-stp = lambda x, n, t, s, c, a: f'<div style="position:absolute;left:{x}px;top:260px;width:400px;height:330px;border-radius:22px;background:#192c4b;padding:40px 36px;box-sizing:border-box;box-shadow:inset 0 8px 0 {c}" {a}><div style="font:900 60px JB;color:{c}">{n}</div><div style="font:800 42px/1.2 Inter;margin-top:22px">{t}</div><div style="font:500 32px/1.35 Inter;color:#b9c9de;margin-top:12px">{s}</div></div>'
-S.append(f"""<section class="scene" data-scene="twice">{prog(5, (1, 2, 3, 4))}{ch("STEP 5", "Save first. Think later")}
-{stp(70, "1", "Save", "in shop.db", "#7ee7ff", g(1, w="सेव", fx="pop"))}{stp(530, "2", "Say 200", "Meta knows: received", GRN, g(1, w="मिल गया", fx="pop"))}{stp(990, "3", "Think", "the AI needs 6 seconds", YEL, g(1, w="सोचते", fx="pop"))}{stp(1450, "4", "Answer", "one time", "#ff9ec4", g(1, w="एक ही", fx="pop"))}
-<div style="position:absolute;left:70px;top:270px;width:1100px" {g(0, w="तुरंत", fx="pop", until=1)}><div class="bub" style="left:0;top:0">Meta: “Did you get it?”<small>no quick answer: the same message comes again</small></div></div>
-{term(70, 650, 1780, 370, "the same message three times", [tl("POST /webhook  wamid.1   200", g(1, w="दोबारा")), tl("POST /webhook  wamid.1   200", g(1, w="दोबारा", d=.3)), tl("POST /webhook  wamid.1   200", g(1, w="दोबारा", d=.6)), tl("answers sent: 1", g(1, w="एक ही"), "ok")], g(0, w="वही मैसेज", fx="pop"), 42)}</section>""")
-
-# 11 ---- the brake
-S.append(f"""<section class="scene" data-scene="limit">{prog(5, (1, 2, 3, 4))}{ch("SAFETY", "The bot has a brake")}
-{card(70, 250, 1780, 340, f'<div style="display:flex;justify-content:space-between;font:800 44px Inter"><span>Replies this month</span><span style="color:{YEL}" {g(0, w="नौ सौ", fx="pop")}>stop at 900</span></div><div style="position:relative;height:84px;border-radius:42px;background:#0f1f38;margin-top:44px;overflow:hidden"><div data-live="lfill" style="position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,{GRN},{YEL})"></div></div><div style="position:relative;height:60px;font:700 34px JB;color:#b9c9de;margin-top:16px"><span style="position:absolute;left:0">0</span><span style="position:absolute;left:87.5%;color:{YEL}">900</span><span style="position:absolute;right:0">1,000</span></div>', g(0, .1, fx="pop"), "padding:48px 56px")}
-{nook(70, 640, 1130, 380, put(230, 360, robot(.82)) + put(900, 360, robot(.82)), g(1, .1, fx="pop"))}{"".join(f'<div style="position:absolute;left:{420 + (i % 2) * 210}px;top:{690 + i * 62}px;border-radius:16px;background:{"#fff" if i % 2 else "#d9fdd3"};color:#10253f;font:800 32px Inter;padding:10px 26px" {g(1, w="बॉट निकला", fx="pop", d=round(i * .35, 2))}>{t}</div>' for i, t in enumerate(("Hello!", "Hello!", "Hello!", "Hello!")))}
-{card(1240, 640, 610, 380, f'<div style="font:900 170px/1 Inter Display,Inter;color:{YEL}">12</div><p style="font-size:40px;line-height:1.35;margin-top:22px">bot answers in one chat<br>and one day. Then: 🔔</p>', g(1, w="बारह", fx="pop"), "padding:48px 54px")}</section>""")
-
-# 12 ---- cinematic
-S.append(f"""<section class="scene" data-scene="demo">{V2CSS}{prog(None, (1, 2, 3, 4, 5))}{ch("ONE EVENING", "In the lobby")}
-<div class="cine" data-live="lcine" style="background:#0f2a3d"><div class="st3"><div class="w3">{WORLD}{say3("b1", "Kurta price?")}{say3("b2", "490 rupees each", "the owner's own words", "b")}{say3("b3", "I want my money back")}{say3("b4", "I am here. What happened?", "a person", "b")}</div></div><div class="capt" style="z-index:32"><b>01</b><span></span></div></div></section>""")
-
-# 13 ---- practice
-S.append(f"""<section class="scene" data-scene="practice">{prog(None, (1, 2, 3, 4, 5))}{ch("TRY IT", "No Meta account needed")}
-{term(70, 250, 1160, 770, "projects/whatsapp-desk", [tl(PS + "ollama pull qwen3.5:4b", g(0, w="ओलामा")), tl(PS + "python practice.py", g(0, w="प्रैक्टिस")), tl("you&gt; Sunday ko khula hai?", g(0, w="ग्राहक")), tl("  bot&gt; We are open every day from 10 am ...", g(0, w="ग्राहक", d=.7), "ok"), tl("  (Opening hours)", g(0, w="ग्राहक", d=.7)), tl("you&gt; UPI chalega?", g(1, w="वही")), tl("  bot&gt; Cash, UPI and cards in the shop. ...", g(1, w="वही", d=.5), "ok"), tl("  (Payment)", g(1, w="वही", d=.5)), tl("you&gt; mera kurta phata hai", g(1, w="बाहर")), tl("  bot&gt; Thank you. A person from the shop ...", g(1, w="बाहर", d=.4), "ok"), tl("  (person)", g(1, w="बाहर", d=.4))], g(0, .1, fx="pop"), 36)}
-{card(1280, 250, 570, 370, f'<div style="font:900 170px/1 Inter Display,Inter;color:{GRN}">₹0</div><p style="font-size:40px;margin-top:26px">to learn and to test</p>', g(1, w="ख़र्च", fx="pop"), "padding:56px 54px")}{card(1280, 660, 570, 360, two("🔒 Stays at home", "the AI runs on your computer, nothing is sent", f"font-size:46px;color:{YEL}", 38), g(1, w="बाहर", fx="pop"), "padding:70px 54px")}</section>""")
-
-# 14 ---- connect
-S.append(f"""<section class="scene" data-scene="connect">{prog(None, (1, 2, 3, 4, 5))}{ch("THE REAL THING", "Meta's test number")}
+S.append(f"""<section class="scene" data-scene="connect">{ch("THE REAL THING", "Meta's test number")}
 {card(70, 250, 860, 250, two("developers.facebook.com", "make an app: “Connect with customers through WhatsApp”", "font:800 46px JB", 36), g(0, w="डेवलपर", fx="pop"), "padding:52px 50px")}{card(990, 250, 860, 250, f'<div style="display:flex;align-items:center;gap:40px"><span style="font:900 130px/1 Inter Display,Inter;color:{YEL}">5</span><p style="font-size:40px;line-height:1.35;margin:0">numbers that you add<br>can get test messages</p></div>', g(0, w="पाँच", fx="pop"), "padding:56px 54px")}
 {term(70, 540, 860, 330, "terminal", [tl("set WA_TOKEN=...", g(1, w="चार")), tl("set WA_PHONE_ID=...", g(1, w="चार", d=.2)), tl("set WA_APP_SECRET=...", g(1, w="चार", d=.4)), tl("set WA_VERIFY=...", g(1, w="चार", d=.6))], g(1, .1, fx="pop"), 38)}
-{term(990, 540, 860, 330, "two more windows", [tl(PS + "uvicorn server:app --port 8000 --no-access-log", g(1, w="पता")), tl(PS + "cloudflared tunnel --url http://localhost:8000", g(1, w="पता", d=.5)), tl("https://....trycloudflare.com/webhook", g(1, w="एच-टी", d=.2), "ok")], g(1, w="फिर", fx="pop"), 26)}
-{tag(70, 910, "Tested with messages in Meta's format", g(2, w="फ़ॉर्मैट", fx="pop"), "b", 34)}{tag(800, 910, "Not tested with a real business number", g(2, w="बिज़नेस", fx="pop"), "", 34)}{tag(70, 985, "A real shop: the computer is always on", g(2, w="चालू", fx="pop"), "b", 34)}</section>""")
+{term(990, 540, 860, 330, "two more terminals", [tl(PS + "uvicorn server:app --port 8000 --no-access-log", g(1, w="कमांड")), tl(PS + "cloudflared tunnel --url http://localhost:8000", g(1, w="कमांड", d=.5)), tl("https://....trycloudflare.com/webhook", g(1, w="वही पता"), "ok")], g(1, w="एक कमांड", fx="pop"), 26)}
+{tag(70, 910, "Tested with messages in Meta's format", g(2, w="फ़ॉर्मैट", fx="pop"), "b", 34)}{tag(800, 910, "Not tested with a real business number", g(2, w="बिज़नेस", fx="pop"), "", 34)}{tag(70, 985, "✅ Tell your client. Start with the test number", g(2, w="क्लाइंट", fx="pop"), "b", 34)}{tag(1010, 800, "Meta → Webhook: this address + “messages”", g(1, w="वेबहुक", fx="pop"), "b", 30)}</section>""")
+# ---- a new client
+CF = [l for l in LOG["coaching_file"].split("\n") if l][:4]
+S.append(f"""<section class="scene" data-scene="client">{ch("MAKE IT YOUR OWN", "A new client is two files")}
+{editor(70, 240, 860, 200, "client.toml", [('shop = "Demo Coaching"', g(0, w="नाम")), ('kind = "coaching centre"', g(0, w="नाम", d=.3))], 34)}{editor(70, 470, 860, 330, "answers.md", [(l[:46] + ("…" if len(l) > 46 else ""), g(0, w="उनके जवाब", d=round(.3 * i, 2))) for i, l in enumerate(CF)], 28)}
+{tag(70, 840, "📁 A clean copy of the folder for each client", g(0, w="फ़ोल्डर", fx="pop"), "", 36)}{tag(70, 925, "✍️ The owner reads each answer with you", g(0, w="जवाब", fx="pop"), "b", 36)}
+{term(990, 240, 860, 620, "python practice.py", chat("naya batch kab se hai?", 1, "नया बैच", 1.2, 44) + chat("fees kam ho sakti hai?", 1, "फ़ीस", 1.4, 44), g(1, .05, fx="pop"), 29)}
+{tag(1010, 900, "Same code. Check the trouble words", g(1, w="कोड वही", fx="pop"), "", 40)}</section>""")
 
-# 15 ---- repo
+# ---- a demo
+st4 = lambda i, t, p, s, w: f'<div style="position:absolute;left:{70 + (i % 2) * 900}px;top:{250 + (i // 2) * 250}px;width:870px;height:225px;border-radius:20px;background:#192c4b;padding:36px 42px;box-sizing:border-box;display:flex;gap:34px;align-items:center" {g(s, w=w, fx="pop")}><span style="flex:none;width:100px;height:100px;border-radius:50%;background:{YEL};color:#10253f;font:900 56px/100px Inter;text-align:center">{i + 1}</span><div><h3 style="font:800 44px Inter;margin:0">{t}</h3><p style="font:500 34px/1.3 Inter;margin:10px 0 0;color:#cfe0f5">{p}</p></div></div>'
+S.append(f"""<section class="scene" data-scene="show">{ch("FOR FREELANCERS", "A demo in fifteen minutes")}
+{st4(0, "Seven answers", "in the owner’s own words", 0, "सात जवाब")}{st4(1, "Give him your laptop", "he plays the customer", 0, "लैपटॉप")}{st4(2, "Twenty questions", "count together: how many were right?", 0, "बीस")}{st4(3, "Ask him", "“Who answers the messages at night?”", 1, "रात वाले")}
+{tag(70, 800, "📊 ? / 20 right: this number convinces, not you", g(1, w="गिनिए", fx="pop"), "b", 46)}</section>""")
+
+# ---- agree
+S.append(f"""<section class="scene" data-scene="agree">{ch("BE HONEST", "Agree on this in writing")}
+<div style="position:absolute;left:70px;top:250px;width:1780px;height:600px;border-radius:14px;background:repeating-linear-gradient(#fdf8ea 0 117px,#d9e4f2 117px 120px);color:#33230f;padding:0 60px;box-sizing:border-box;font:800 50px/120px Inter" {g(0, .1, fx="pop")}><div style="font-size:40px;color:#8a6a3a">Before you start</div><div {g(0, w="चालू", fx="pop")}>☐ Who keeps the computer on, day and night?</div><div {g(0, w="बिल", fx="pop")}>☐ On whose name does the bill of Meta come?</div><div {g(0, w="पुराने", fx="pop")}>☐ Who changes the old answers?</div><div {g(0, w="पढ़ेगा", fx="pop")}>☐ Who reads the chats, and when are they deleted?</div></div></section>""")
+
+# ---- what you can do now
+S.append(f"""<section class="scene" data-scene="recap">{ch("WHAT YOU HAVE LEARNT", "You can do this now")}
+{"".join(f'<div style="position:absolute;left:{70 + i * 455}px;top:250px;width:415px;height:210px;border-radius:20px;background:#192c4b;padding:34px;box-sizing:border-box" {g(0, w=w, fx="pop")}><div style="font:900 56px Inter;color:{YEL}">{i + 1}</div><div style="font:800 42px Inter;margin-top:14px">{t}</div></div>' for i, (t, w) in enumerate((("Save", "सेव"), ("Trouble word?", "शिकायत"), ("The AI picks", "ए-आई"), ("A person", "इंसान"))))}
+{P.show("recap", 70, 500, 870, 500, [(0, None, 0, "desk_sent", FULL, None)], g(0, w="यही क्रम", fx="pop"), title="your own bot, running")}
+{"".join(f'<div style="position:absolute;left:990px;top:{500 + i * 170}px;width:860px;height:150px;border-radius:20px;background:#192c4b;box-shadow:inset 0 0 0 3px {YEL};font:800 46px/150px Inter;padding-left:44px;box-sizing:border-box" {g(0, w=w, fx="pop")}>{t}</div>' for i, (t, w) in enumerate((("🌐 a bot on a website", "वेबसाइट"), ("✈️ a bot on Telegram", "टेलीग्राम"), ("✅ the same order of steps", "चलता हुआ"))))}</section>""")
 S.append(f"""<section class="scene" data-scene="repo">{ch("FREE CODE", "Take it from GitHub")}
-{term(70, 250, 1060, 400, "projects/whatsapp-desk", [tl(PS + "pip install -r requirements.txt", g(0, w="कोड")), tl(PS + "ollama pull qwen3.5:4b", g(0, w="कोड", d=.4)), tl(PS + "python practice.py", g(0, w="चालीस")), tl(PS + "pytest", g(0, w="टेस्ट"))], g(0, .1, fx="pop"), 38)}
-{card(1180, 250, 670, 400, f'<div style="font:900 170px/1 Inter Display,Inter;color:{GRN}">70</div><p style="font-size:38px;margin-top:22px">tests, all green</p><p style="font-size:38px;margin-top:10px">on Linux and Windows</p>', g(0, w="टेस्ट", fx="pop"), "padding:52px 56px")}
-{card(70, 700, 700, 290, two("🔔 A chat for a person", "WhatsApp desk (part 3)", f"font-size:46px;color:{YEL}", 38), g(1, w="इंसान", fx="pop"), "padding:80px 50px")}{arrow(805, 810, g(1, w="इंसान", fx="pop", d=.3), 170)}{card(1010, 700, 840, 290, two("⚪ A new enquiry", "Mini CRM (part 2), the same shop.db", f"font-size:46px;color:{GRN}", 38), g(1, w="मिनी", fx="pop"), "padding:80px 50px")}</section>""")
-
-# 16 ---- challenge
+<div class="gh" style="left:70px;top:250px;width:1060px;height:560px" {g(0, fx="pop")}><div class="hd">{icon("github", 34, "e6edf3")} projects / <b>whatsapp-desk</b></div>{"".join(f'<div class="row" style="display:flex;justify-content:space-between;padding:17px 28px;border-top:1px solid #30363d;font:600 32px JB;color:#e6edf3" {g(0, w=w, fx="pop")}><span>📄 {n}</span><span style="font:500 29px Inter;color:#9fb3cf">{t}</span></div>' for n, t, w in (("practice.py", "try it without Meta", "पूरा"), ("answers.md", "the owner's words", "कोड"), ("client.toml", "the name of the client", "फ़्री"), ("server.py", "the door for Meta", "गिटहब"), ("desk.py", "the desk with the bell", "चालीस"), ("tests/", "76 tests, 40 messages", "टेस्ट")))}</div>
+{card(1180, 250, 670, 260, two("Mini CRM (part 2)", "works together, see the README", f"font-size:46px;color:{GRN}", 36), g(0, w="लिंक", fx="pop"), "padding:70px 50px")}{card(1180, 550, 670, 260, two("🔔 A chat for a person", "is a new enquiry there", f"font-size:44px;color:{YEL}", 36), g(0, w="डिस्क्रिप्शन", fx="pop"), "padding:70px 50px")}</section>""")
 S.append(f"""<section class="scene" data-scene="challenge">{ch("YOUR TURN", "Seven answers, twenty questions")}
 {nook(70, 250, 1130, 600, put(565, 560, holes(["?"] * 7, .92)), g(0, w="सात", fx="pop"))}
 {card(1250, 250, 600, 280, f'<div style="font:900 140px/1 Inter Display,Inter;color:{YEL}">20</div><p style="font-size:40px;margin-top:18px">questions to your bot</p>', g(0, w="बीस", fx="pop"), "padding:42px 54px")}{card(1250, 570, 600, 280, f'<div style="font:900 140px/1 Inter Display,Inter;color:{GRN}">? / 20</div><p style="font-size:40px;margin-top:18px">were right</p>', g(1, w="सही", fx="pop"), "padding:42px 54px")}
@@ -184,7 +226,7 @@ S.append(f"""<section class="scene" data-scene="outro">{ch("TEACHER'S TIP", "&nb
 <div class="quote" style="left:130px;top:270px;width:1660px;font-size:76px" {g(0, w="मशीन")}>“Let a machine talk only where</div><div class="quote" style="left:130px;top:410px;width:1660px;color:#ffd43b;font-size:76px" {g(0, w="ग़लती")}>its mistake hurts nobody.”</div>
 {card(130, 770, 960, 150, '<p style="margin:0">Ideas for later</p><h3>A support desk for complaints</h3>', g(1, .1, fx="pop"), "padding:22px 30px")}<div class="sbtn" style="left:1250px;top:800px" {g(1, w="सब्सक्राइब", fx="pulse")}>▶ Subscribe</div></section>""")
 
-JS = "(function(){" + LOBJS + r"""
+JS = SCRJS + "(function(){" + LOBJS + r"""
 const cl=(x)=>Math.max(0,Math.min(1,x)),eo=(x)=>1-Math.pow(1-cl(x),3),io=(x)=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},sm=(a,b,x)=>cl((x-a)/(b-a));
 const back=(x)=>{x=cl(x);const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const cam=(K,t)=>{let c=K[0][1];for(let i=0;i<K.length-1;i++)if(t>=K[i][0]&&t<K[i+1][0]){const u=io((t-K[i][0])/(K[i+1][0]-K[i][0])),A=K[i][1],B=K[i+1][1];c={};for(const k in A)c[k]=A[k]+(B[k]-A[k])*u;}if(t>=K[K.length-1][0])c=K[K.length-1][1];return c;};

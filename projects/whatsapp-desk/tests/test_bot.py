@@ -118,7 +118,7 @@ def test_the_word_rule_covers_both_mistakes_of_the_real_run_and_breaks_no_right_
     assert not any(bot.trouble(r["text"]) for r in rows if r["ai"] and r["ai"] == r["ours"])
 
 
-@pytest.mark.parametrize("text", ["कुर्ता फटा हुआ है", "कल वाला कुर्ता फट गया", "ख़राब निकला", "खराब निकला", "रिफ़ंड चाहिए", "मेरे पैसे वापस करो", "kurta phat gaya", "ye tuta hua hai", "it is defective"])
+@pytest.mark.parametrize("text", ["कुर्ता फटा हुआ है", "कल वाला कुर्ता फट गया", "ख़राब निकला", "खराब निकला", "रिफ़ंड चाहिए", "मेरे पैसे वापस करो", "kurta phat gaya", "kurta fat gaya", "button tut gaya", "phate hue kapde", "बटन टूटे हुए हैं", "मेरे पैसे लौटा दो", "ye tuta hua hai", "it is defective"])
 def test_trouble_in_hindi_letters_too(con, out, text):
     assert come(con, out, text) == "person"
 
@@ -297,6 +297,10 @@ def test_the_mini_crm_gets_a_line(tmp_path, out):
 
 
 # ---- the answers file and the AI
+def test_the_rules_for_the_ai_did_not_change():
+    assert bot.RULES.startswith("You sort WhatsApp messages of a clothing shop. The messages mix English and Hindi")
+
+
 def test_answers_file():
     a = bot.answers()
     assert len(a) == 7 and all(t and x and len(x) < 1000 for t, x in a)
