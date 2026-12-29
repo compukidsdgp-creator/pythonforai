@@ -181,11 +181,11 @@ const cl=(x)=>Math.max(0,Math.min(1,x)), eo=(x)=>1-Math.pow(1-cl(x),3), ex=(x)=>
  io=(x)=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}, sm=(a,b,x)=>cl((x-a)/(b-a));
 const back=(x)=>{x=cl(x);const c1=1.4,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
 window.LIVE={
- warp(el,t){ t=t/0.75; el.querySelectorAll('i').forEach(i=>{const a=+i.dataset.a,v=+i.dataset.v,o=+i.dataset.o;
+ warp(el,t,s){ t=t/0.75*(s&&s.dur<3.5?4.65/s.dur:1); el.querySelectorAll('i').forEach(i=>{const a=+i.dataset.a,v=+i.dataset.v,o=+i.dataset.o;
    const k=t*1.0+o; const r=Math.pow(k,1.6)*v*0.55; const len=40+k*260;
    i.style.transform=`rotate(${a}deg) translateX(${r}px)`; i.style.width=len+'px';
    i.style.opacity=(cl(t/0.3)*(1-sm(0.9,1.9,t))).toFixed(3);});},
- intro(w,t){ t=t/0.75; const sec=w.closest('section');
+ intro(w,t,s){ t=t/0.75*(s&&s.dur<3.5?4.65/s.dur:1); const sec=w.closest('section');
    // camera: slow dolly-in for the whole shot, fast push at the end
    const push=io(sm(4.75,5.6,t)); const tilt=-4+2*Math.sin(t*0.6);
    w.style.transform=`translateZ(${-260+t*36+push*900}px) rotateX(${tilt}deg)`;

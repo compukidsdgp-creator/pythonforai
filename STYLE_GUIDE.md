@@ -8,7 +8,7 @@ Every new long video copies its structure, look, motion and sound. A change to t
 | # | Part | Length | What it does |
 |---|---|---|---|
 | 1 | **3D cold open** | ~12 s | One moving 3D camera shot of the finished project working end to end (4 numbered shots), then a pull-back to all parts together with 3 chips naming what we use. The hook line is voiced over it. Never a logo first. |
-| 2 | **3D brand intro** | 4.2 s, silent scene | Light streaks → extruded logo swings in with light sweep → 8 tool tiles orbit → "Python for AI" letters rise → tagline → push-in and flash. Music + sound design only. |
+| 2 | **3D brand intro** | about 2 s (`hold` 1.8) in new and remade videos, owner 30 Dec 2026; 4.2 s in the 12 videos approved before | Light streaks → extruded logo swings in with light sweep → 8 tool tiles orbit → "Python for AI" letters rise → tagline → push-in and flash. Music + sound design only. |
 | 3 | The plan | ~20 s | "₹0 / all tools free", code on GitHub, the numbered parts as cards. |
 | 4 | How it works | ~25 s | One flow diagram of the whole system, drawn step by step. |
 | 5 | Setup + parts | most of the video | One scene per step, progress pills top right (current part yellow, done parts outlined). Code typed in an editor scene, explained with side cards that appear on the spoken word. |
