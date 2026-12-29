@@ -15,7 +15,7 @@
   "Two lines were the hardest. Split a hundred between three people, and it must still add up. And use as few payments as possible."
  ],
  "apps": [
-  "These are the three apps, exactly as we got them. App A shows the total of the trip at the very top.",
+  "These are the three apps, exactly as we got them. In app A, the total of the trip is at the very top.",
   "App B tells you what each friend paid, and what their share was.",
   "App C has the shortest page, so you scroll less. And it shows the names for every expense. So, who built which one?"
  ],
@@ -32,7 +32,7 @@
   "Three people have to pay, and three get money back. So there's one question left. What's the fewest payments?"
  ],
  "mistake": [
-  "Apps A and C said five. App B said four. And four is the right answer.",
+  "App C said five, and so did app A. App B said four. And four is the right answer.",
   "The other two use a simple shortcut. Whoever owes the most pays whoever gets the most. It sounds right.",
   "But here, the six friends fall into two small groups, and each group can settle up on its own. Just two payments in each group."
  ],
@@ -45,7 +45,7 @@
   "With more than twenty people, app B uses the same shortcut. And on a new trip in app C, you first have to check the box for every friend."
  ],
  "reveal": [
-  "Time for the names. App A was built by ChatGPT. App B, by Claude. And app C, by Gemini.",
+  "Time for the names. ChatGPT built app A. Claude built app B. And Gemini built app C.",
   "The score: eleven, twelve and eleven. But don't take that to mean one AI is always better. This was one prompt, on one day, with one try.",
   "And the conditions weren't quite equal. We asked ChatGPT and Gemini in their own apps, and didn't note which model answered.",
   "Claude's answer came from a separate helper, not the app, on its Sonnet model."

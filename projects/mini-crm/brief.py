@@ -2,6 +2,7 @@
 Python then checks every number in them against the story. A line with a number that is not there is thrown away."""
 import json
 import re
+from datetime import date
 
 import requests
 
@@ -13,6 +14,7 @@ Write three short lines in simple English, each at most 14 words:
 wants: what the customer wants to buy
 last: what happened last
 care: one thing to be careful about, for example a date, a complaint or a wish
+A planned step has not happened yet. Never write that it is done.
 Use only facts from the story. Copy numbers and dates exactly. If something is not in the story, write "not known"."""
 KEYS = ("wants", "last", "care")
 FORM = {"type": "object", "required": list(KEYS), "properties": {k: {"type": "string"} for k in KEYS}}
@@ -20,9 +22,9 @@ FORM = {"type": "object", "required": list(KEYS), "properties": {k: {"type": "st
 
 def text(con, customer):
     """What the AI gets to read. No phone number and no email address: it does not need them."""
-    lines = [f"{d['what']}: {crm.STAGES[d['stage']]}, {crm.rupees(d['value'])}" + (f", next step: {d['next_step']} on {d['next_on']}" if d["next_on"] else "") for d in crm.deals(con, customer)]
+    lines = [f"{d['what']}: {crm.STAGES[d['stage']]}, {crm.rupees(d['value'])}" + (f", planned for {d['next_on']}: {d['next_step']}" if d["next_on"] else "") for d in crm.deals(con, customer)]
     story = [f"{s['at'][:10]} {s['kind']}: {s['note']}" for s in crm.story(con, customer) if s["kind"] not in ("permission", "mail")][:25]
-    return "Deals:\n" + "\n".join(lines) + "\n\nStory:\n" + "\n".join(story)
+    return f"Today is {date.today()}.\nDeals:\n" + "\n".join(lines) + "\n\nStory:\n" + "\n".join(story)
 
 
 WORDS = "one two three four five six seven eight nine ten eleven twelve".split()
