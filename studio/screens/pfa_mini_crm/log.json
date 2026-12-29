@@ -59,7 +59,11 @@
   "coach_s04",
   "coach_s05",
   "coach_ready",
-  "coach_done"
+  "coach_done",
+  "demo_form",
+  "demo_1",
+  "demo_2",
+  "demo_3"
  ],
  "places": {
   "open Neha Gupta": [
@@ -128,5 +132,5 @@
  "pairs": 3,
  "pairs_1": 2,
  "pairs_2": 1,
- "ai_s": 10.6
+ "ai_s": 12.6
 }
