@@ -1,0 +1,1264 @@
+{
+ "updated": "2026-12-30",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "16-minute lesson, then 6 challenges",
+  "16 minute का lesson, फिर 6 challenges"
+ ],
+ "play_input": "",
+ "slug": "is-and-equals",
+ "title": "Python is vs ==: what is the difference? Simple examples",
+ "name": "is and ==",
+ "description": "== asks if two values are equal, is asks if they are one and the same thing. See it with name tags in an animation, 6 programs and 6 challenges. Free, English and Hindi.",
+ "h1": [
+  "Equal, or the very same one?",
+  "बराबर हैं, या वही एक है?"
+ ],
+ "dek": [
+  "Two cups of tea can be equal. But are they one cup? Python has a question for each.",
+  "दो cup चाय एक जैसी हो सकती हैं। पर क्या cup एक ही है? Python में दोनों के लिए अलग सवाल है।"
+ ],
+ "need": [
+  "You should know variables, == and None. You have seen a list with square brackets.",
+  "आपको variables, == और None आने चाहिए। square brackets वाली list आपने देखी है।"
+ ],
+ "explain": [
+  "Names are tags, not boxes",
+  "नाम tag हैं, box नहीं"
+ ],
+ "intro": [
+  [
+   "Think of a name as a tag on a thread. The tag is tied to a value. Two tags can be tied to the same value, or to two values that only look the same.",
+   "नाम को धागे वाला tag समझिए। यह tag किसी value से बँधा होता है। दो tag एक ही value से बँधे हो सकते हैं, या ऐसी दो values से, जो बस एक जैसी दिखती हैं।"
+  ],
+  [
+   "== compares the values: is the content equal? is follows the threads: do both names lead to one and the same thing?",
+   "== values को मिलाता है: क्या अंदर की चीज़ बराबर है? is धागे देखता है: क्या दोनों नाम एक ही चीज़ तक जाते हैं?"
+  ],
+  [
+   "Nearly always you want ==. Use is for None, because there is only one None in the whole program: answer is None. In lists the difference matters, because a change through one name is seen through the other name too.",
+   "लगभग हमेशा आपको == चाहिए। is का इस्तेमाल None के लिए कीजिए, क्योंकि पूरे program में None एक ही होता है: answer is None। list में यह फ़र्क़ काम का है: एक नाम से किया बदलाव दूसरे नाम से भी दिखता है।"
+  ]
+ ],
+ "anatomy": {
+  "code": "mine is not yours",
+  "parts": [
+   [
+    "mine",
+    [
+     "The first name.",
+     "पहला नाम।"
+    ]
+   ],
+   [
+    "is not",
+    [
+     "Do they lead to two different things? Without not: to the same thing?",
+     "क्या दोनों अलग चीज़ों तक जाते हैं? not हटा दें, तो: एक ही चीज़ तक?"
+    ]
+   ],
+   [
+    "yours",
+    [
+     "The second name.",
+     "दूसरा नाम।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "Which question?",
+   "कौन-सा सवाल?"
+  ],
+  "text": [
+   "a = [1, 2], then b = a, and then c = [1, 2].",
+   "पहले a = [1, 2], फिर b = a, और फिर c = [1, 2]।"
+  ],
+  "rows": [
+   [
+    "a == c",
+    [
+     "True"
+    ]
+   ],
+   [
+    "a is c",
+    [
+     "False"
+    ]
+   ],
+   [
+    "a is b",
+    [
+     "True"
+    ]
+   ],
+   [
+    "b == c",
+    [
+     "True"
+    ]
+   ],
+   [
+    "c is not a",
+    [
+     "True"
+    ]
+   ],
+   [
+    "c is None",
+    [
+     "False"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "marks = 7\nif marks is 7:\n    print(\"Seven\")",
+   "good": "marks = 7\nif marks == 7:\n    print(\"Seven\")",
+   "text": [
+    "For numbers and texts always use ==. With is it may work by luck, and Python shows a SyntaxWarning that asks: Did you mean \"==\"?",
+    "numbers और texts के लिए हमेशा == लिखिए। is कभी किस्मत से चल जाता है, और Python SyntaxWarning देकर पूछता है: Did you mean \"==\"?"
+   ]
+  },
+  {
+   "bad": "plan = [\"Puri\"]\nold = plan\nplan += [\"Konark\"]\nprint(old)",
+   "good": "plan = [\"Puri\"]\nold = plan + []\nplan += [\"Konark\"]\nprint(old)",
+   "text": [
+    "old = plan does not copy a list. It only ties a second tag to it. plan + [] makes a new list.",
+    "old = plan से list की copy नहीं बनती। बस एक और tag बँध जाता है। plan + [] एक नई list बनाता है।"
+   ]
+  },
+  {
+   "bad": "a = [\"x\"]\nb = [\"y\"]\nprint(a not is b)",
+   "good": "a = [\"x\"]\nb = [\"y\"]\nprint(a is not b)",
+   "text": [
+    "The order is: is not. The other way round is a SyntaxError.",
+    "क्रम यह है: is not। उल्टा लिखने पर SyntaxError आता है।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "scene",
+  "look": "tags",
+  "title": [
+   "Follow the threads",
+   "धागों को देखिए"
+  ],
+  "lead": [
+   "Each name is a tag. See where its thread ends.",
+   "हर नाम एक tag है। देखिए कि उसका धागा कहाँ तक जाता है।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "Same or equal?",
+     "वही, या बराबर?"
+    ],
+    "code": "a = [\"tea\"]\nb = a\nc = [{v}]\nprint(a == c)\nprint(a is c)\nprint(a is b)",
+    "fields": [
+     {
+      "id": "v",
+      "label": [
+       "In c",
+       "c में"
+      ],
+      "value": "\"tea\"",
+      "pick": [
+       [
+        "\"tea\"",
+        "\"tea\""
+       ],
+       [
+        "\"coffee\"",
+        "\"coffee\""
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "A list is made, and the tag *a* is tied to it.",
+       "एक list बनी, और *a* नाम का tag उससे बँध गया।"
+      ],
+      "tags": {
+       "o": [
+        [
+         "1",
+         "[\"tea\"]",
+         "list"
+        ]
+       ],
+       "n": [
+        [
+         "a",
+         "1"
+        ]
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "No new list! The tag *b* is tied to the *same* one.",
+       "नई list नहीं बनी! *b* का tag *उसी* list से बँध गया।"
+      ],
+      "tags": {
+       "o": [
+        [
+         "1",
+         "[\"tea\"]",
+         "list"
+        ]
+       ],
+       "n": [
+        [
+         "a",
+         "1"
+        ],
+        [
+         "b",
+         "1"
+        ]
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "Square brackets make a *new* list, also when the content is equal.",
+       "square brackets हमेशा *नई* list बनाते हैं, चाहे अंदर वही चीज़ हो।"
+      ],
+      "tags": {
+       "o": [
+        [
+         "1",
+         "[\"tea\"]",
+         "list"
+        ],
+        [
+         "2",
+         "[{v}]",
+         "list"
+        ]
+       ],
+       "n": [
+        [
+         "a",
+         "1"
+        ],
+        [
+         "b",
+         "1"
+        ],
+        [
+         "c",
+         "2"
+        ]
+       ]
+      }
+     },
+     {
+      "l": 4,
+      "say": [
+       "*==* looks at the content. {=v==='\"tea\"'?'Both have \"tea\" inside.':'\"tea\" and \"coffee\" are different.'}",
+       "*==* अंदर की चीज़ देखता है। {=v==='\"tea\"'?'दोनों में \"tea\" है।':'\"tea\" और \"coffee\" अलग हैं।'}"
+      ],
+      "q": [
+       "[\"tea\"] == [{v}]",
+       "{=v==='\"tea\"'?'True':'False'}"
+      ],
+      "tags": {
+       "o": [
+        [
+         "1",
+         "[\"tea\"]",
+         "list"
+        ],
+        [
+         "2",
+         "[{v}]",
+         "list"
+        ]
+       ],
+       "n": [
+        [
+         "a",
+         "1"
+        ],
+        [
+         "b",
+         "1"
+        ],
+        [
+         "c",
+         "2"
+        ]
+       ],
+       "op": "==",
+       "q": [
+        "a",
+        "c",
+        "{=v==='\"tea\"'?'True':'False'}"
+       ]
+      },
+      "out": "{=v==='\"tea\"'?'True':'False'}\n"
+     },
+     {
+      "l": 5,
+      "say": [
+       "*is* follows the threads. They end at *two* different lists.",
+       "*is* धागों के साथ चलता है। वे *दो* अलग lists पर पहुँचते हैं।"
+      ],
+      "tags": {
+       "o": [
+        [
+         "1",
+         "[\"tea\"]",
+         "list"
+        ],
+        [
+         "2",
+         "[{v}]",
+         "list"
+        ]
+       ],
+       "n": [
+        [
+         "a",
+         "1"
+        ],
+        [
+         "b",
+         "1"
+        ],
+        [
+         "c",
+         "2"
+        ]
+       ],
+       "q": [
+        "a",
+        "c",
+        "False"
+       ]
+      },
+      "out": "False\n"
+     },
+     {
+      "l": 6,
+      "say": [
+       "Both threads end at the *same* list.",
+       "दोनों धागे *एक ही* list पर पहुँचते हैं।"
+      ],
+      "tags": {
+       "o": [
+        [
+         "1",
+         "[\"tea\"]",
+         "list"
+        ],
+        [
+         "2",
+         "[{v}]",
+         "list"
+        ]
+       ],
+       "n": [
+        [
+         "a",
+         "1"
+        ],
+        [
+         "b",
+         "1"
+        ],
+        [
+         "c",
+         "2"
+        ]
+       ],
+       "q": [
+        "a",
+        "b",
+        "True"
+       ]
+      },
+      "out": "True\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "A tag moves",
+     "tag खिसकता है"
+    ],
+    "code": "x = {n}\ny = x\nprint(x is y)\nx = x + 1\nprint(x is y)\nprint(y)",
+    "fields": [
+     {
+      "id": "n",
+      "label": [
+       "x",
+       "x"
+      ],
+      "value": 30,
+      "num": 1
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "The tag *x* is tied to {n}.",
+       "*x* का tag {n} से बँधा।"
+      ],
+      "tags": {
+       "o": [
+        [
+         "1",
+         "{n}",
+         "int"
+        ]
+       ],
+       "n": [
+        [
+         "x",
+         "1"
+        ]
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "The tag *y* is tied to the same {n}.",
+       "*y* का tag उसी {n} से बँधा।"
+      ],
+      "tags": {
+       "o": [
+        [
+         "1",
+         "{n}",
+         "int"
+        ]
+       ],
+       "n": [
+        [
+         "x",
+         "1"
+        ],
+        [
+         "y",
+         "1"
+        ]
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "Two tags, one value: *True*.",
+       "दो tag, एक value: *True*।"
+      ],
+      "tags": {
+       "o": [
+        [
+         "1",
+         "{n}",
+         "int"
+        ]
+       ],
+       "n": [
+        [
+         "x",
+         "1"
+        ],
+        [
+         "y",
+         "1"
+        ]
+       ],
+       "q": [
+        "x",
+        "y",
+        "True"
+       ]
+      },
+      "out": "True\n"
+     },
+     {
+      "l": 4,
+      "say": [
+       "The sum gives a *new* value. Only the tag x moves over to it.",
+       "जोड़ से एक *नई* value बनी। सिर्फ़ x का tag उस पर चला गया।"
+      ],
+      "tags": {
+       "o": [
+        [
+         "2",
+         "{=n+1}",
+         "int"
+        ],
+        [
+         "1",
+         "{n}",
+         "int"
+        ]
+       ],
+       "n": [
+        [
+         "x",
+         "2"
+        ],
+        [
+         "y",
+         "1"
+        ]
+       ]
+      }
+     },
+     {
+      "l": 5,
+      "say": [
+       "Now they are tied to two values: *False*.",
+       "अब दोनों अलग values से बँधे हैं: *False*।"
+      ],
+      "tags": {
+       "o": [
+        [
+         "2",
+         "{=n+1}",
+         "int"
+        ],
+        [
+         "1",
+         "{n}",
+         "int"
+        ]
+       ],
+       "n": [
+        [
+         "x",
+         "2"
+        ],
+        [
+         "y",
+         "1"
+        ]
+       ],
+       "q": [
+        "x",
+        "y",
+        "False"
+       ]
+      },
+      "out": "False\n"
+     },
+     {
+      "l": 6,
+      "say": [
+       "y still has the old value. *A number itself never changes.*",
+       "y के पास अब भी पुरानी value है। *number ख़ुद कभी नहीं बदलता।*"
+      ],
+      "tags": {
+       "o": [
+        [
+         "2",
+         "{=n+1}",
+         "int"
+        ],
+        [
+         "1",
+         "{n}",
+         "int"
+        ]
+       ],
+       "n": [
+        [
+         "x",
+         "2"
+        ],
+        [
+         "y",
+         "1"
+        ]
+       ]
+      },
+      "out": "{n}\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Only one None",
+     "None एक ही है"
+    ],
+    "code": "answer = {v}\nprint(answer is None)\nprint(answer == False)",
+    "fields": [
+     {
+      "id": "v",
+      "label": [
+       "answer",
+       "answer"
+      ],
+      "value": "None",
+      "pick": [
+       [
+        "None",
+        "None"
+       ],
+       [
+        "0",
+        "0"
+       ],
+       [
+        "\"\"",
+        "\"\" (empty text)"
+       ],
+       [
+        "False",
+        "False"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "Is this nothing at all, or a value?",
+       "यह कुछ भी नहीं है, या कोई value है?"
+      ],
+      "tags": {
+       "o": [
+        [
+         "1",
+         "{v}",
+         "{=({'None':'NoneType','0':'int','\"\"':'str','False':'bool'})[v]}"
+        ]
+       ],
+       "n": [
+        [
+         "answer",
+         "1"
+        ]
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "Python keeps *one* None. The tag is tied to exactly that one: *True*.",
+       "Python के पास None *एक ही* है। tag उसी से बँधा है: *True*।"
+      ],
+      "when": "v==='None'",
+      "q": [
+       "{v} is None",
+       "True"
+      ],
+      "tags": {
+       "o": [
+        [
+         "1",
+         "None",
+         "NoneType"
+        ]
+       ],
+       "n": [
+        [
+         "answer",
+         "1"
+        ],
+        [
+         "None",
+         "1"
+        ]
+       ],
+       "q": [
+        "answer",
+        "None",
+        "True"
+       ]
+      },
+      "out": "True\n"
+     },
+     {
+      "l": 2,
+      "say": [
+       "{v} is a real value. It is not the one None: *False*.",
+       "{v} एक असली value है। यह वह None नहीं है: *False*।"
+      ],
+      "when": "v!=='None'",
+      "q": [
+       "({v}) == None",
+       "False"
+      ],
+      "tags": {
+       "o": [
+        [
+         "1",
+         "{v}",
+         "{=({'None':'NoneType','0':'int','\"\"':'str','False':'bool'})[v]}"
+        ],
+        [
+         "2",
+         "None",
+         "NoneType"
+        ]
+       ],
+       "n": [
+        [
+         "answer",
+         "1"
+        ],
+        [
+         "None",
+         "2"
+        ]
+       ],
+       "q": [
+        "answer",
+        "None",
+        "False"
+       ]
+      },
+      "out": "False\n"
+     },
+     {
+      "l": 3,
+      "say": [
+       "{=v==='0'?'Surprise: 0 == False is *True*. That is why == is not safe for this kind of question.':v==='False'?'False is equal to False: *True*.':'Falsy, but not equal to False: *False*.'}",
+       "{=v==='0'?'चौंकिए मत: 0 == False का जवाब *True* है। इसीलिए ऐसे सवालों में == पर भरोसा नहीं करते।':v==='False'?'False, False के बराबर है: *True*।':'falsy है, पर False के बराबर नहीं: *False*।'}"
+      ],
+      "q": [
+       "({v}) == False",
+       "{=v==='0'||v==='False'?'True':'False'}"
+      ],
+      "tags": {
+       "o": [
+        [
+         "1",
+         "{v}",
+         "{=({'None':'NoneType','0':'int','\"\"':'str','False':'bool'})[v]}"
+        ],
+        [
+         "2",
+         "False{=v==='False'?' ':''}",
+         "bool"
+        ]
+       ],
+       "n": [
+        [
+         "answer",
+         "1"
+        ],
+        [
+         "False",
+         "{=v==='False'?'1':'2'}"
+        ]
+       ],
+       "op": "==",
+       "q": [
+        "answer",
+        "False",
+        "{=v==='0'||v==='False'?'True':'False'}"
+       ]
+      },
+      "out": "{=v==='0'||v==='False'?'True':'False'}\n"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "thali",
+   "level": 1,
+   "title": [
+    "Two plates of the same food",
+    "एक जैसे खाने की दो plates"
+   ],
+   "goal": [
+    "The same dishes, but two plates on the table.",
+    "पकवान वही हैं, पर मेज़ पर plates दो हैं।"
+   ],
+   "code": "plate_1 = [\"puri\", \"sabzi\"]\nplate_2 = [\"puri\", \"sabzi\"]\nprint(\"Same food:\", plate_1 == plate_2)\nprint(\"Same plate:\", plate_1 is plate_2)",
+   "lines": [
+    [
+     1,
+     [
+      "The first plate.",
+      "पहली plate।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Square brackets again: a second plate.",
+      "फिर से square brackets: दूसरी plate।"
+     ]
+    ],
+    [
+     3,
+     [
+      "The content is equal: True.",
+      "अंदर की चीज़ें बराबर हैं: True।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Two plates, not one: False.",
+      "plates दो हैं, एक नहीं: False।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "dog",
+   "level": 1,
+   "title": [
+    "One dog, two names",
+    "एक कुत्ता, दो नाम"
+   ],
+   "goal": [
+    "At home he is Sheru, for the neighbours he is Tiger.",
+    "घर में वह Sheru है, पड़ोसियों के लिए Tiger।"
+   ],
+   "code": "sheru = [\"brown\", 4]\ntiger = sheru\nprint(tiger is sheru)\nprint(tiger == sheru)\nprint(tiger is not sheru)",
+   "lines": [
+    [
+     1,
+     [
+      "His colour and his age.",
+      "उसका रंग और उम्र।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Only a second name, no second dog.",
+      "बस दूसरा नाम, दूसरा कुत्ता नहीं।"
+     ]
+    ],
+    [
+     3,
+     [
+      "The same dog: True.",
+      "वही कुत्ता: True।"
+     ]
+    ],
+    [
+     4,
+     [
+      "The same thing is also equal: True.",
+      "जो वही है, वह बराबर भी है: True।"
+     ]
+    ],
+    [
+     5,
+     [
+      "The opposite question: False.",
+      "उल्टा सवाल: False।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "one",
+   "level": 2,
+   "title": [
+    "Equal to True, but not True",
+    "True के बराबर, पर True नहीं"
+   ],
+   "goal": [
+    "== lets 1, 1.0 and True pass as equal. is does not.",
+    "== के लिए 1, 1.0 और True बराबर हैं। is के लिए नहीं।"
+   ],
+   "code": "votes = 1\nprint(votes == True)\nprint(votes is True)\nprint(votes == 1.0)\nvotes = votes > 0\nprint(votes is True)",
+   "lines": [
+    [
+     1,
+     [
+      "A number.",
+      "एक number।"
+     ]
+    ],
+    [
+     2,
+     [
+      "In sums True counts as 1: True.",
+      "हिसाब में True को 1 गिनते हैं: True।"
+     ]
+    ],
+    [
+     3,
+     [
+      "A number is not the value True itself: False.",
+      "number ख़ुद True नहीं है: False।"
+     ]
+    ],
+    [
+     4,
+     [
+      "int and float can be equal: True.",
+      "int और float बराबर हो सकते हैं: True।"
+     ]
+    ],
+    [
+     5,
+     [
+      "A comparison gives a real True.",
+      "comparison से असली True मिलता है।"
+     ]
+    ],
+    [
+     6,
+     [
+      "Now it is that one: True.",
+      "अब यह वही है: True।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "shared",
+   "level": 3,
+   "title": [
+    "One shopping list for two phones",
+    "दो phones पर एक ही list"
+   ],
+   "goal": [
+    "Mother and son look at the same list. One of them adds something.",
+    "माँ और बेटा एक ही list देखते हैं। एक उसमें कुछ जोड़ता है।"
+   ],
+   "code": "mother = [\"milk\"]\nson = mother\nson += [\"eggs\"]\nprint(mother)\nprint(mother is son)",
+   "lines": [
+    [
+     1,
+     [
+      "One list.",
+      "एक list।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The same list, a second name.",
+      "वही list, दूसरा नाम।"
+     ]
+    ],
+    [
+     3,
+     [
+      "+= puts the eggs into this very list.",
+      "+= इसी list में eggs जोड़ता है।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Mother sees the eggs too.",
+      "माँ को भी eggs दिखते हैं।"
+     ]
+    ],
+    [
+     5,
+     [
+      "It was one list all the time: True.",
+      "list शुरू से एक ही थी: True।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "own",
+   "level": 3,
+   "title": [
+    "Your own copy",
+    "अपनी अलग copy"
+   ],
+   "goal": [
+    "With + Python builds a new list. The old one stays as it was.",
+    "+ से Python नई list बनाता है। पुरानी वैसी ही रहती है।"
+   ],
+   "code": "menu = [\"dosa\", \"idli\"]\nsunday = menu + [\"halwa\"]\nprint(menu)\nprint(sunday)\nprint(sunday is menu)\ncopy = menu + []\nprint(copy == menu, copy is menu)",
+   "lines": [
+    [
+     1,
+     [
+      "The menu of every day.",
+      "हर दिन का menu।"
+     ]
+    ],
+    [
+     2,
+     [
+      "A new list with one more item.",
+      "एक item ज़्यादा वाली नई list।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Nothing changed here.",
+      "यहाँ कुछ नहीं बदला।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Halwa only on Sunday.",
+      "halwa सिर्फ़ रविवार को।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Two lists: False.",
+      "दो lists: False।"
+     ]
+    ],
+    [
+     6,
+     [
+      "Add nothing, and you get a copy.",
+      "कुछ न जोड़ें, तो भी नई copy मिलती है।"
+     ]
+    ],
+    [
+     7,
+     [
+      "Equal, but not the same one.",
+      "बराबर, पर वही नहीं।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "umbrella",
+   "level": 4,
+   "title": [
+    "Which umbrella is mine?",
+    "मेरा छाता कौन-सा?"
+   ],
+   "goal": [
+    "Three black umbrellas stand at the door. Two only look like mine.",
+    "दरवाज़े पर तीन काले छाते हैं। दो बस मेरे जैसे दिखते हैं।"
+   ],
+   "code": "mine = [\"black\", \"long\"]\nstand = [[\"black\", \"long\"], mine, [\"black\", \"short\"]]\nalike = 0\nfor umbrella in stand:\n    if umbrella == mine:\n        alike += 1\n    if umbrella is mine:\n        print(\"Here it is:\", umbrella)\nprint(\"Look alike:\", alike)",
+   "lines": [
+    [
+     1,
+     [
+      "My umbrella.",
+      "मेरा छाता।"
+     ]
+    ],
+    [
+     2,
+     [
+      "A list can hold other lists. Mine is in the middle.",
+      "list के अंदर और lists भी रह सकती हैं। मेरा बीच में है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "We count.",
+      "हम गिनेंगे।"
+     ]
+    ],
+    [
+     4,
+     [
+      "One umbrella after the other.",
+      "एक के बाद एक छाता।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Does it look the same?",
+      "क्या यह वैसा ही दिखता है?"
+     ]
+    ],
+    [
+     6,
+     [
+      "Yes, this happens two times.",
+      "हाँ, ऐसा दो बार होता है।"
+     ]
+    ],
+    [
+     7,
+     [
+      "Is it really mine?",
+      "क्या यह सच में मेरा है?"
+     ]
+    ],
+    [
+     8,
+     [
+      "Only once.",
+      "सिर्फ़ एक बार।"
+     ]
+    ],
+    [
+     9,
+     [
+      "Two look alike, one of them is mine.",
+      "दो एक जैसे दिखते हैं, उनमें से एक मेरा है।"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# Say every answer first. Then change line 3 to: b = a\na = [10, 20]\nb = [10, 20]\nprint(a == b)\nprint(a is b)\nb += [30]\nprint(a)",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "thali",
+   "title": [
+    "The same homework?",
+    "क्या homework एक जैसा है?"
+   ],
+   "text": [
+    "Asim and Bina wrote the same answers in two notebooks. The program should compare the answers.",
+    "Asim और Bina ने दो copies में एक जैसे जवाब लिखे। program को जवाब मिलाने चाहिए।"
+   ],
+   "start": "asim = [12, 45, 9]\nbina = [12, 45, 9]\nprint(\"Same answers:\", asim is bina)\n",
+   "solution": "asim = [12, 45, 9]\nbina = [12, 45, 9]\nprint(\"Same answers:\", asim == bina)",
+   "hint": [
+    "Are you asking about the content or about the notebook?",
+    "आप अंदर के जवाब पूछ रहे हैं या copy?"
+   ],
+   "cases": [
+    {
+     "bina": "[12, 45, 8]"
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "dog",
+   "title": [
+    "One bicycle for two sisters",
+    "दो बहनों की एक cycle"
+   ],
+   "text": [
+    "The sisters share one bicycle. Change the line of tina, so that no second bicycle is made.",
+    "दोनों बहनों की cycle एक ही है। tina वाली line बदलिए, ताकि दूसरी cycle न बने।"
+   ],
+   "start": "rina = [\"red\", 24]\ntina = [\"red\", 24]\nprint(\"One bicycle:\", rina is tina)\n",
+   "solution": "rina = [\"red\", 24]\ntina = rina\nprint(\"One bicycle:\", rina is tina)",
+   "hint": [
+    "Give the bicycle a second name, without square brackets.",
+    "cycle को दूसरा नाम दीजिए, square brackets के बिना।"
+   ],
+   "cases": [
+    {
+     "rina": "[\"blue\", 26]"
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "one",
+   "title": [
+    "Has the lamp been checked?",
+    "lamp जाँचा गया?"
+   ],
+   "text": [
+    "None means: nobody has looked yet. 0 means: it is off. The program mixes them up. Ask exactly for None.",
+    "None का मतलब: अभी किसी ने देखा नहीं। 0 का मतलब: बंद है। program दोनों को मिला देता है। ठीक None के बारे में पूछिए।"
+   ],
+   "start": "lamp = 0\nif not lamp:\n    print(\"Nobody has looked\")\nelse:\n    print(\"Checked:\", lamp)\n",
+   "solution": "lamp = 0\nif lamp is None:\n    print(\"Nobody has looked\")\nelse:\n    print(\"Checked:\", lamp)",
+   "hint": [
+    "The question is: lamp is None",
+    "सवाल है: lamp is None"
+   ],
+   "cases": [
+    {
+     "lamp": "None"
+    },
+    {
+     "lamp": "1"
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "shared",
+   "title": [
+    "Keep the old team",
+    "पुरानी team सँभालिए"
+   ],
+   "text": [
+    "first_team should stay as it was, even when a player joins. Make a real copy.",
+    "नया खिलाड़ी आने पर भी first_team पुरानी ही रहनी चाहिए। असली copy बनाइए।"
+   ],
+   "start": "team = [\"Farhan\", \"Gita\"]\nfirst_team = team\nteam += [\"Harish\"]\nprint(\"First:\", first_team)\nprint(\"Now:\", team)\n",
+   "solution": "team = [\"Farhan\", \"Gita\"]\nfirst_team = team + []\nteam += [\"Harish\"]\nprint(\"First:\", first_team)\nprint(\"Now:\", team)",
+   "hint": [
+    "A plus sign with an empty list gives you a new list.",
+    "ख़ाली list के साथ + लगाने से नई list मिलती है।"
+   ],
+   "cases": [
+    {
+     "team": "[\"Ishita\"]"
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "own",
+   "title": [
+    "The board must follow",
+    "board पर भी दिखना चाहिए"
+   ],
+   "text": [
+    "The board and the office use one list of trains. After a new train the board still shows the old list. Change one line.",
+    "board और office, दोनों trains की एक ही list देखते हैं। नई train जुड़ने पर भी board पुरानी list दिखाता है। एक line बदलिए।"
+   ],
+   "start": "office = [\"Express 11\"]\nboard = office\noffice = office + [\"Local 5\"]\nprint(board)\n",
+   "solution": "office = [\"Express 11\"]\nboard = office\noffice += [\"Local 5\"]\nprint(board)",
+   "hint": [
+    "+ builds a new list, += puts the item into the same list.",
+    "+ नई list बनाता है, += उसी list में item जोड़ता है।"
+   ],
+   "cases": [
+    {
+     "office": "[\"Mail 3\", \"Local 9\"]"
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "like": "umbrella",
+   "title": [
+    "My suitcase on the belt",
+    "belt पर मेरा suitcase"
+   ],
+   "text": [
+    "Three suitcases look the same. At which place is really mine? The program says it for every one that looks alike.",
+    "तीन suitcase एक जैसे दिखते हैं। मेरा असली वाला किस जगह पर है? program हर एक जैसे suitcase पर यही कहता है।"
+   ],
+   "start": "my_case = [\"blue\", 18]\nbelt = [[\"blue\", 18], [\"blue\", 18], my_case]\nplace = 0\nfor case in belt:\n    place += 1\n    if case == my_case:\n        print(\"Mine is number\", place)\n",
+   "solution": "my_case = [\"blue\", 18]\nbelt = [[\"blue\", 18], [\"blue\", 18], my_case]\nplace = 0\nfor case in belt:\n    place += 1\n    if case is my_case:\n        print(\"Mine is number\", place)",
+   "hint": [
+    "Not: does it look the same? But: is it this one?",
+    "यह मत पूछिए कि एक जैसा है या नहीं। पूछिए: क्या यही है?"
+   ]
+  }
+ ],
+ "hero": "a = [\"tea\"]\nb = a\nc = [\"tea\"]\nprint(a == c)\nprint(a is c)\nprint(a is b)"
+}

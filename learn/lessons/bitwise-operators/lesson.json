@@ -1,0 +1,1208 @@
+{
+ "updated": "2026-12-30",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "18-minute lesson, then 6 challenges",
+  "18 minute का lesson, फिर 6 challenges"
+ ],
+ "play_input": "",
+ "slug": "bitwise-operators",
+ "title": "Python bitwise operators &, |, ^, ~, << and >> made easy",
+ "name": "Bitwise operators",
+ "description": "See the ones and zeros inside a number and work with them: &, |, ^, ~, << and >>. Animation in binary digits, 6 programs, 6 challenges. Free, in English and Hindi.",
+ "h1": [
+  "Look inside a number",
+  "number के अंदर झाँकिए"
+ ],
+ "dek": [
+  "Inside the computer every whole number is a row of small switches. Six signs work directly with them.",
+  "computer के अंदर हर पूरा number छोटे-छोटे switches की एक क़तार है। छह निशान सीधे इन्हीं पर काम करते हैं।"
+ ],
+ "need": [
+  "You should know whole numbers, ** and variables. You can come back to this lesson later: everyday programs rarely need it.",
+  "आपको पूरे numbers, ** और variables आने चाहिए। यह lesson बाद में भी कर सकते हैं: रोज़ के programs में इसकी ज़रूरत कम पड़ती है।"
+ ],
+ "explain": [
+  "A row of switches",
+  "switches की एक क़तार"
+ ],
+ "intro": [
+  [
+   "We write numbers with ten digits. A computer has only two: 0 and 1. One such digit is a bit. From right to left the places are worth 1, 2, 4, 8, 16 and so on, always double. So 1101 is 8 + 4 + 1, and that is 13.",
+   "हम numbers दस अंकों से लिखते हैं। computer के पास सिर्फ़ दो हैं: 0 और 1। ऐसे एक अंक को bit कहते हैं। दाईं तरफ़ से जगहों की क़ीमत 1, 2, 4, 8, 16 होती है, हर बार दुगनी। इसलिए 1101 यानी 8 + 4 + 1, यानी 13।"
+  ],
+  [
+   "The signs &, | and ^ put two numbers one below the other and look at each column alone. & wants a 1 in both, | wants at least one 1, and ^ wants exactly one.",
+   "&, | और ^ दो numbers को एक के नीचे एक रखते हैं और हर खाने को अलग देखते हैं। & को दोनों में 1 चाहिए, | को कम से कम एक 1, और ^ को ठीक एक 1।"
+  ],
+  [
+   "<< and >> push the whole row to the left or to the right. ~ turns every bit over. In Python you see the bits with bin(13), and you can write a number in bits: 0b1101.",
+   "<< और >> पूरी क़तार को बाईं या दाईं तरफ़ खिसकाते हैं। ~ हर bit को पलट देता है। Python में bits देखने के लिए bin(13) लिखिए, और number को सीधे bits में भी लिख सकते हैं: 0b1101।"
+  ]
+ ],
+ "anatomy": {
+  "code": "0b1101 & 0b0100",
+  "parts": [
+   [
+    "0b",
+    [
+     "The next digits are bits.",
+     "आगे के अंक bits हैं।"
+    ]
+   ],
+   [
+    "1101",
+    [
+     "8 + 4 + 0 + 1, so 13.",
+     "8 + 4 + 0 + 1, यानी 13।"
+    ]
+   ],
+   [
+    "&",
+    [
+     "Keep a 1 only where both have a 1.",
+     "1 वहीं रखो, जहाँ दोनों में 1 है।"
+    ]
+   ],
+   [
+    "0100",
+    [
+     "Only the 4 is on. So the answer is 4.",
+     "सिर्फ़ 4 वाला on है। इसलिए जवाब 4 है।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "6 and 3, six answers",
+   "6 और 3, छह जवाब"
+  ],
+  "text": [
+   "6 is 110 and 3 is 011. Work it out on paper first.",
+   "6 यानी 110 और 3 यानी 011। पहले काग़ज़ पर कीजिए।"
+  ],
+  "rows": [
+   [
+    "6 & 3",
+    [
+     "2"
+    ]
+   ],
+   [
+    "6 | 3",
+    [
+     "7"
+    ]
+   ],
+   [
+    "6 ^ 3",
+    [
+     "5"
+    ]
+   ],
+   [
+    "6 << 1",
+    [
+     "12"
+    ]
+   ],
+   [
+    "6 >> 1",
+    [
+     "3"
+    ]
+   ],
+   [
+    "~6",
+    [
+     "-7"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "print(2 ^ 3)",
+   "good": "print(2 ** 3)",
+   "text": [
+    "^ is not the power sign. 2 ^ 3 gives 1. For 2 to the power 3 you need **, and that gives 8.",
+    "^ power का निशान नहीं है। 2 ^ 3 से 1 मिलता है। 2 की power 3 के लिए ** लिखिए, जवाब 8 है।"
+   ]
+  },
+  {
+   "bad": "n = 30\nprint(n > 12 & n < 20)",
+   "good": "n = 30\nprint(n > 12 and n < 20)",
+   "text": [
+    "& is not the word and. It is worked out before > and <, so the first line says True for 30. Use and for questions.",
+    "& का मतलब and नहीं है। यह > और < से पहले हल होता है, इसलिए पहली line 30 पर भी True कहती है। सवालों के लिए and लिखिए।"
+   ]
+  },
+  {
+   "bad": "eggs = 1\nprint(eggs << 2 + 1)",
+   "good": "eggs = 1\nprint((eggs << 2) + 1)",
+   "text": [
+    "+ goes before <<, so the first line pushes by 3 places and gives 8. For 4 + 1 you need brackets.",
+    "+ का नंबर << से पहले आता है, इसलिए पहली line 3 खाने खिसकाती है और 8 देती है। 4 + 1 के लिए brackets चाहिए।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "scene",
+  "look": "strip",
+  "title": [
+   "Column by column",
+   "एक-एक खाना"
+  ],
+  "lead": [
+   "Change the numbers from 0 to 15 and choose another sign. The small numbers on top show what each place is worth.",
+   "0 से 15 तक numbers बदलिए और दूसरा निशान चुनिए। ऊपर लिखे छोटे numbers हर जगह की क़ीमत बताते हैं।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "&  |  ^",
+     "&  |  ^"
+    ],
+    "code": "a = {a}\nb = {b}\nprint(a {o} b)",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "a",
+       "a"
+      ],
+      "value": 12,
+      "num": 1,
+      "min": 0,
+      "top": 15
+     },
+     {
+      "id": "o",
+      "label": [
+       "Sign",
+       "निशान"
+      ],
+      "value": "&",
+      "pick": [
+       [
+        "&",
+        "&"
+       ],
+       [
+        "|",
+        "|"
+       ],
+       [
+        "^",
+        "^"
+       ]
+      ]
+     },
+     {
+      "id": "b",
+      "label": [
+       "b",
+       "b"
+      ],
+      "value": 10,
+      "num": 1,
+      "min": 0,
+      "top": 15
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "{a} in bits is {=bits(a,4)}.",
+       "bits में {a} यानी {=bits(a,4)}।"
+      ],
+      "set": {
+       "a": "{a}"
+      },
+      "strip": {
+       "rows": [
+        [
+         "a",
+         "{=bits(a,4)}",
+         "0",
+         ""
+        ]
+       ],
+       "head": "8|4|2|1"
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "{b} in bits is {=bits(b,4)}. Both stand one below the other.",
+       "bits में {b} यानी {=bits(b,4)}। दोनों एक के नीचे एक हैं।"
+      ],
+      "set": {
+       "b": "{b}"
+      },
+      "strip": {
+       "rows": [
+        [
+         "a",
+         "{=bits(a,4)}",
+         "0",
+         ""
+        ],
+        [
+         "b",
+         "{=bits(b,4)}",
+         "0",
+         ""
+        ]
+       ],
+       "head": "8|4|2|1"
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "Column 8: {=(a&8?1:0)} and {=(b&8?1:0)}. {=o==='&'?'Are both 1?':o==='|'?'Is at least one a 1?':'Are they different?'} {=((o==='&'?a&b:o==='|'?a|b:a^b)&8?1:0)?'Yes: *1*.':'No: *0*.'}",
+       "8 वाला खाना: {=(a&8?1:0)} और {=(b&8?1:0)}। {=o==='&'?'क्या दोनों 1 हैं?':o==='|'?'क्या कम से कम एक 1 है?':'क्या दोनों अलग हैं?'} {=((o==='&'?a&b:o==='|'?a|b:a^b)&8?1:0)?'हाँ: *1*।':'नहीं: *0*।'}"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "a",
+         "{=bits(a,4)}",
+         "0",
+         "0"
+        ],
+        [
+         "b",
+         "{=bits(b,4)}",
+         "0",
+         "0"
+        ],
+        [
+         "a {o} b",
+         "{=bits((o==='&'?a&b:o==='|'?a|b:a^b),4).slice(0,1)}···",
+         "0",
+         "0"
+        ]
+       ],
+       "head": "8|4|2|1"
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "Column 4: {=(a&4?1:0)} and {=(b&4?1:0)}. {=o==='&'?'Are both 1?':o==='|'?'Is at least one a 1?':'Are they different?'} {=((o==='&'?a&b:o==='|'?a|b:a^b)&4?1:0)?'Yes: *1*.':'No: *0*.'}",
+       "4 वाला खाना: {=(a&4?1:0)} और {=(b&4?1:0)}। {=o==='&'?'क्या दोनों 1 हैं?':o==='|'?'क्या कम से कम एक 1 है?':'क्या दोनों अलग हैं?'} {=((o==='&'?a&b:o==='|'?a|b:a^b)&4?1:0)?'हाँ: *1*।':'नहीं: *0*।'}"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "a",
+         "{=bits(a,4)}",
+         "0",
+         "1"
+        ],
+        [
+         "b",
+         "{=bits(b,4)}",
+         "0",
+         "1"
+        ],
+        [
+         "a {o} b",
+         "{=bits((o==='&'?a&b:o==='|'?a|b:a^b),4).slice(0,2)}··",
+         "0",
+         "1"
+        ]
+       ],
+       "head": "8|4|2|1"
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "Column 2: {=(a&2?1:0)} and {=(b&2?1:0)}. {=o==='&'?'Are both 1?':o==='|'?'Is at least one a 1?':'Are they different?'} {=((o==='&'?a&b:o==='|'?a|b:a^b)&2?1:0)?'Yes: *1*.':'No: *0*.'}",
+       "2 वाला खाना: {=(a&2?1:0)} और {=(b&2?1:0)}। {=o==='&'?'क्या दोनों 1 हैं?':o==='|'?'क्या कम से कम एक 1 है?':'क्या दोनों अलग हैं?'} {=((o==='&'?a&b:o==='|'?a|b:a^b)&2?1:0)?'हाँ: *1*।':'नहीं: *0*।'}"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "a",
+         "{=bits(a,4)}",
+         "0",
+         "2"
+        ],
+        [
+         "b",
+         "{=bits(b,4)}",
+         "0",
+         "2"
+        ],
+        [
+         "a {o} b",
+         "{=bits((o==='&'?a&b:o==='|'?a|b:a^b),4).slice(0,3)}·",
+         "0",
+         "2"
+        ]
+       ],
+       "head": "8|4|2|1"
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "Column 1: {=(a&1?1:0)} and {=(b&1?1:0)}. {=o==='&'?'Are both 1?':o==='|'?'Is at least one a 1?':'Are they different?'} {=((o==='&'?a&b:o==='|'?a|b:a^b)&1?1:0)?'Yes: *1*.':'No: *0*.'}",
+       "1 वाला खाना: {=(a&1?1:0)} और {=(b&1?1:0)}। {=o==='&'?'क्या दोनों 1 हैं?':o==='|'?'क्या कम से कम एक 1 है?':'क्या दोनों अलग हैं?'} {=((o==='&'?a&b:o==='|'?a|b:a^b)&1?1:0)?'हाँ: *1*।':'नहीं: *0*।'}"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "a",
+         "{=bits(a,4)}",
+         "0",
+         "3"
+        ],
+        [
+         "b",
+         "{=bits(b,4)}",
+         "0",
+         "3"
+        ],
+        [
+         "a {o} b",
+         "{=bits((o==='&'?a&b:o==='|'?a|b:a^b),4).slice(0,4)}",
+         "0",
+         "3"
+        ]
+       ],
+       "head": "8|4|2|1"
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "{=bits((o==='&'?a&b:o==='|'?a|b:a^b),4)} is *{=(o==='&'?a&b:o==='|'?a|b:a^b)}*. Now try another sign with the same numbers.",
+       "{=bits((o==='&'?a&b:o==='|'?a|b:a^b),4)} यानी *{=(o==='&'?a&b:o==='|'?a|b:a^b)}*। अब इन्हीं numbers के साथ दूसरा निशान चुनिए।"
+      ],
+      "q": [
+       "{a} {o} {b} == {=(o==='&'?a&b:o==='|'?a|b:a^b)}",
+       "True"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "a",
+         "{=bits(a,4)}",
+         "0",
+         ""
+        ],
+        [
+         "b",
+         "{=bits(b,4)}",
+         "0",
+         ""
+        ],
+        [
+         "a {o} b",
+         "{=bits((o==='&'?a&b:o==='|'?a|b:a^b),4)}",
+         "0",
+         "",
+         "ok"
+        ]
+       ],
+       "head": "8|4|2|1"
+      },
+      "out": "{=(o==='&'?a&b:o==='|'?a|b:a^b)}\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "<<  >>",
+     "<<  >>"
+    ],
+    "code": "n = {n}\nprint(n << {s})\nprint(n >> {s})",
+    "fields": [
+     {
+      "id": "n",
+      "label": [
+       "n",
+       "n"
+      ],
+      "value": 5,
+      "num": 1,
+      "min": 0,
+      "top": 15
+     },
+     {
+      "id": "s",
+      "label": [
+       "Places",
+       "कितने खाने"
+      ],
+      "value": 2,
+      "num": 1,
+      "min": 1,
+      "top": 3
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "{n} in bits. There is free space on the left.",
+       "bits में {n}। बाईं तरफ़ ख़ाली जगह है।"
+      ],
+      "set": {
+       "n": "{n}"
+      },
+      "strip": {
+       "rows": [
+        [
+         "n",
+         "{=bits(n,4)}",
+         "4",
+         ""
+        ]
+       ],
+       "head": "128|64|32|16|8|4|2|1"
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "We take the row and want to push it by {s}.",
+       "हम यह क़तार लेते हैं और इसे {s} खाने खिसकाएँगे।"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "n",
+         "{=bits(n,4)}",
+         "4",
+         ""
+        ],
+        [
+         "n << {s}",
+         "{=bits(n,4)}",
+         "4",
+         ""
+        ]
+       ],
+       "head": "128|64|32|16|8|4|2|1"
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "To the *left*: zeros come in on the right. Each place makes it double: {n} * {=2**s} is *{=n<<s}*.",
+       "*बाईं* तरफ़: दाईं ओर से 0 आते हैं। हर खाने पर number दुगना: {n} * {=2**s} यानी *{=n<<s}*।"
+      ],
+      "q": [
+       "{n} << {s} == {=n<<s}",
+       "True"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "n",
+         "{=bits(n,4)}",
+         "4",
+         ""
+        ],
+        [
+         "n << {s}",
+         "{=bits(n,4)+'0'.repeat(s)}",
+         "{=4-s}",
+         "",
+         "ok"
+        ]
+       ],
+       "head": "128|64|32|16|8|4|2|1"
+      },
+      "out": "{=n<<s}\n"
+     },
+     {
+      "l": 3,
+      "say": [
+       "Now the same row once more, for the other side.",
+       "अब वही क़तार फिर से, दूसरी तरफ़ के लिए।"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "n",
+         "{=bits(n,4)}",
+         "4",
+         ""
+        ],
+        [
+         "n << {s}",
+         "{=bits(n,4)+'0'.repeat(s)}",
+         "{=4-s}",
+         "",
+         "ok"
+        ],
+        [
+         "n >> {s}",
+         "{=bits(n,4)}",
+         "4",
+         ""
+        ]
+       ],
+       "head": "128|64|32|16|8|4|2|1"
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "To the *right*: the last bits fall off. That is {n} // {=2**s}: *{=n>>s}*.",
+       "*दाईं* तरफ़: आख़िरी bits गिर जाते हैं। यानी {n} // {=2**s}: *{=n>>s}*।"
+      ],
+      "q": [
+       "{n} >> {s} == {=n>>s}",
+       "True"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "n",
+         "{=bits(n,4)}",
+         "4",
+         ""
+        ],
+        [
+         "n << {s}",
+         "{=bits(n,4)+'0'.repeat(s)}",
+         "{=4-s}",
+         "",
+         "ok"
+        ],
+        [
+         "n >> {s}",
+         "{=bits(n>>s,4-s)}",
+         "{=4+s}",
+         "",
+         "ok"
+        ]
+       ],
+       "head": "128|64|32|16|8|4|2|1"
+      },
+      "out": "{=n>>s}\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "~",
+     "~"
+    ],
+    "code": "n = {n}\nprint(~n)",
+    "fields": [
+     {
+      "id": "n",
+      "label": [
+       "n",
+       "n"
+      ],
+      "value": 5,
+      "num": 1,
+      "min": 0,
+      "top": 15
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "{n} in eight bits. The first place is special: it is worth *minus* 128.",
+       "आठ bits में {n}। पहली जगह ख़ास है: उसकी क़ीमत *minus* 128 है।"
+      ],
+      "set": {
+       "n": "{n}"
+      },
+      "strip": {
+       "rows": [
+        [
+         "n",
+         "{=bits(n,8)}",
+         "0",
+         ""
+        ]
+       ],
+       "head": "-128|64|32|16|8|4|2|1"
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "Every bit turns over: 0 becomes 1, and 1 becomes 0.",
+       "हर bit पलट जाता है: 0 से 1, और 1 से 0।"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "n",
+         "{=bits(n,8)}",
+         "0",
+         ""
+        ],
+        [
+         "~n",
+         "{=bits(255-n,8)}",
+         "0",
+         "",
+         "ok"
+        ]
+       ],
+       "head": "-128|64|32|16|8|4|2|1"
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "-128 + {=127-n} is *{=~n}*. Short rule: ~n is always -n - 1.",
+       "-128 + {=127-n} यानी *{=~n}*। छोटा नियम: ~n हमेशा -n - 1 होता है।"
+      ],
+      "q": [
+       "~{n} == {=~n}",
+       "True"
+      ],
+      "out": "{=~n}\n"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "inside",
+   "level": 1,
+   "title": [
+    "What does 13 look like inside?",
+    "13 अंदर से कैसा दिखता है?"
+   ],
+   "goal": [
+    "bin() shows the bits. 0b is the way back.",
+    "bin() bits दिखाता है। 0b उल्टा रास्ता है।"
+   ],
+   "code": "n = 13\nprint(bin(n))\nprint(8 + 4 + 1)\nprint(0b1101)\nprint(bin(16))",
+   "lines": [
+    [
+     1,
+     [
+      "A normal number.",
+      "एक आम number।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The answer is a text that starts with 0b.",
+      "जवाब एक text है, जो 0b से शुरू होता है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "The places that have a 1.",
+      "जिन जगहों पर 1 है।"
+     ]
+    ],
+    [
+     4,
+     [
+      "The same number, written in bits.",
+      "वही number, bits में लिखा हुआ।"
+     ]
+    ],
+    [
+     5,
+     [
+      "16 is one 1 and four zeros.",
+      "16 यानी एक 1 और चार 0।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "odd",
+   "level": 2,
+   "title": [
+    "Odd or even?",
+    "odd या even?"
+   ],
+   "goal": [
+    "The last bit is worth 1. It is on for every odd number, so & 1 is enough.",
+    "आख़िरी bit की क़ीमत 1 है। हर odd number में यह on होता है, इसलिए & 1 काफ़ी है।"
+   ],
+   "code": "for roll in [18, 19, 20]:\n    if roll & 1:\n        print(roll, \"sits on the left\")\n    else:\n        print(roll, \"sits on the right\")",
+   "lines": [
+    [
+     1,
+     [
+      "Three roll numbers.",
+      "तीन roll numbers।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Only the last bit stays: 1 or 0.",
+      "सिर्फ़ आख़िरी bit बचता है: 1 या 0।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Odd: 1 is truthy.",
+      "odd: 1 truthy है।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Even: 0 is falsy.",
+      "even: 0 falsy है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "double",
+   "level": 2,
+   "title": [
+    "Double and half, very fast",
+    "दुगना और आधा, झटपट"
+   ],
+   "goal": [
+    "Each step to the left doubles the number. Each step to the right halves it and drops the rest.",
+    "बाईं तरफ़ हर क़दम number को दुगना करता है। दाईं तरफ़ हर क़दम आधा करता है और बाक़ी छोड़ देता है।"
+   ],
+   "code": "rice = 3\nprint(rice << 1)\nprint(rice << 4)\nprint(100 >> 1)\nprint(25 >> 1)\nprint(1 << 10)",
+   "lines": [
+    [
+     1,
+     [
+      "Three grains of rice.",
+      "चावल के तीन दाने।"
+     ]
+    ],
+    [
+     2,
+     [
+      "3 * 2",
+      "3 * 2"
+     ]
+    ],
+    [
+     3,
+     [
+      "Four times double: 3 * 16.",
+      "चार बार दुगना: 3 * 16।"
+     ]
+    ],
+    [
+     4,
+     [
+      "100 // 2",
+      "100 // 2"
+     ]
+    ],
+    [
+     5,
+     [
+      "12 and not 12.5: the last bit falls off.",
+      "12, न कि 12.5: आख़िरी bit गिर गया।"
+     ]
+    ],
+    [
+     6,
+     [
+      "1024. You know it from computer memory.",
+      "1024। यह number computer की memory से जाना-पहचाना है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "room",
+   "level": 3,
+   "title": [
+    "All switches in one number",
+    "सारे switches एक ही number में"
+   ],
+   "goal": [
+    "Fan, light and TV have one bit each. | joins them, & asks for one of them.",
+    "fan, light और TV का एक-एक bit है। | इन्हें जोड़ता है, & किसी एक के बारे में पूछता है।"
+   ],
+   "code": "FAN = 1\nLIGHT = 2\nTV = 4\nroom = LIGHT | TV\nprint(\"Room:\", room, bin(room))\nif room & TV:\n    print(\"The TV is on\")\nif not room & FAN:\n    print(\"The fan is off\")",
+   "lines": [
+    [
+     1,
+     [
+      "Bit 001.",
+      "bit 001।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Bit 010.",
+      "bit 010।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Bit 100.",
+      "bit 100।"
+     ]
+    ],
+    [
+     4,
+     [
+      "010 and 100 together: 110.",
+      "010 और 100 मिलकर: 110।"
+     ]
+    ],
+    [
+     5,
+     [
+      "One number remembers three switches.",
+      "एक ही number तीन switches याद रखता है।"
+     ]
+    ],
+    [
+     6,
+     [
+      "110 & 100 is 100, so truthy.",
+      "110 & 100 यानी 100, इसलिए truthy।"
+     ]
+    ],
+    [
+     7,
+     [
+      "Yes.",
+      "हाँ।"
+     ]
+    ],
+    [
+     8,
+     [
+      "110 & 001 is 0. With not it becomes True.",
+      "110 & 001 यानी 0। not के साथ True।"
+     ]
+    ],
+    [
+     9,
+     [
+      "So this line is shown.",
+      "इसलिए यह line दिखती है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "secret",
+   "level": 3,
+   "title": [
+    "A number in disguise",
+    "भेस बदला हुआ number"
+   ],
+   "goal": [
+    "^ hides a number with a key. The same key brings it back. Good for a game, not for real secrets.",
+    "^ एक key से number को छिपा देता है। वही key उसे वापस लाती है। खेल के लिए अच्छा है, असली राज़ के लिए नहीं।"
+   ],
+   "code": "house = 37\nkey = 77\nhidden = house ^ key\nprint(\"Write this:\", hidden)\nprint(\"Back again:\", hidden ^ key)\nprint(\"Wrong key:\", hidden ^ 78)",
+   "lines": [
+    [
+     1,
+     [
+      "The number to hide.",
+      "जिसे छिपाना है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Only you and your friend know the key.",
+      "key सिर्फ़ आप और आपका दोस्त जानते हैं।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Where the bits are different, we get a 1.",
+      "जहाँ bits अलग हैं, वहाँ 1 आता है।"
+     ]
+    ],
+    [
+     4,
+     [
+      "This says nothing to others.",
+      "इससे दूसरों को कुछ पता नहीं चलता।"
+     ]
+    ],
+    [
+     5,
+     [
+      "^ two times with the same key undoes itself.",
+      "एक ही key से दो बार ^ करें, तो पहले वाला number लौट आता है।"
+     ]
+    ],
+    [
+     6,
+     [
+      "Another key, another number.",
+      "दूसरी key, दूसरा number।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "rights",
+   "level": 4,
+   "title": [
+    "Who may do what?",
+    "किसे क्या करने की इजाज़त है?"
+   ],
+   "goal": [
+    "Read, write and delete are three bits. ~ helps to switch one of them off.",
+    "पढ़ना, लिखना और मिटाना, तीन bits हैं। इनमें से एक को off करने में ~ मदद करता है।"
+   ],
+   "code": "READ = 1\nWRITE = 2\nDELETE = 4\nuser = READ | WRITE | DELETE\nprint(\"Before:\", user)\nuser &= ~DELETE\nprint(\"After:\", user)\nuser &= ~DELETE\nprint(\"Once more:\", user)\nprint(\"May write:\", (user & WRITE) == WRITE)",
+   "lines": [
+    [
+     1,
+     [
+      "The first bit.",
+      "पहला bit।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The second bit.",
+      "दूसरा bit।"
+     ]
+    ],
+    [
+     3,
+     [
+      "The third bit.",
+      "तीसरा bit।"
+     ]
+    ],
+    [
+     4,
+     [
+      "All three: 111.",
+      "तीनों: 111।"
+     ]
+    ],
+    [
+     5,
+     [
+      "7",
+      "7"
+     ]
+    ],
+    [
+     6,
+     [
+      "~DELETE has a 1 everywhere, only not at DELETE.",
+      "~DELETE में हर जगह 1 है, बस DELETE की जगह नहीं।"
+     ]
+    ],
+    [
+     7,
+     [
+      "011 is 3.",
+      "011 यानी 3।"
+     ]
+    ],
+    [
+     8,
+     [
+      "Off stays off. A minus would go wrong here.",
+      "off, off ही रहता है। यहाँ minus से गड़बड़ हो जाती।"
+     ]
+    ],
+    [
+     9,
+     [
+      "Still 3.",
+      "अब भी 3।"
+     ]
+    ],
+    [
+     10,
+     [
+      "The WRITE bit is still on: True.",
+      "WRITE वाला bit अब भी on है: True।"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# Change a and b, and guess the last line.\na = 0b1010\nb = 0b0110\nprint(bin(a & b))\nprint(bin(a | b))\nprint(bin(a ^ b))",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "inside",
+   "title": [
+    "Show me the bits",
+    "bits दिखाइए"
+   ],
+   "text": [
+    "Show the bits of the number, not the number itself.",
+    "number नहीं, उसके bits दिखाइए।"
+   ],
+   "start": "candles = 20\nprint(candles)\n",
+   "solution": "candles = 20\nprint(bin(candles))",
+   "hint": [
+    "bin() makes the text with 0b.",
+    "bin() 0b वाला text बनाता है।"
+   ],
+   "cases": [
+    {
+     "candles": "7"
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "odd",
+   "title": [
+    "Which side of the road?",
+    "सड़क की किस तरफ़?"
+   ],
+   "text": [
+    "Odd house numbers are on the river side. The program looks at the wrong bit.",
+    "odd number वाले घर नदी की तरफ़ हैं। program ग़लत bit देख रहा है।"
+   ],
+   "start": "house = 45\nif house & 2:\n    print(\"River side\")\nelse:\n    print(\"Park side\")\n",
+   "solution": "house = 45\nif house & 1:\n    print(\"River side\")\nelse:\n    print(\"Park side\")",
+   "hint": [
+    "Which place is worth 1?",
+    "किस जगह की क़ीमत 1 है?"
+   ],
+   "cases": [
+    {
+     "house": "46"
+    },
+    {
+     "house": "8"
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "double",
+   "title": [
+    "Fold the paper",
+    "काग़ज़ मोड़िए"
+   ],
+   "text": [
+    "Each fold doubles the layers. Use << to get the layers after all the folds.",
+    "हर मोड़ पर परतें दुगनी होती हैं। सारे मोड़ के बाद की परतें << से निकालिए।"
+   ],
+   "start": "folds = 5\nlayers = 1 << 1\nprint(\"Layers:\", layers)\n",
+   "solution": "folds = 5\nlayers = 1 << folds\nprint(\"Layers:\", layers)",
+   "hint": [
+    "Push the 1 as many places as there are folds.",
+    "1 को उतने खाने खिसकाइए, जितने मोड़ हैं।"
+   ],
+   "cases": [
+    {
+     "folds": "3"
+    },
+    {
+     "folds": "0"
+    }
+   ],
+   "must": [
+    "<<"
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "room",
+   "title": [
+    "Tea with everything",
+    "सब कुछ वाली चाय"
+   ],
+   "text": [
+    "The guest wants milk, sugar and ginger. One of them is missing in the order.",
+    "मेहमान को दूध, चीनी और अदरक, तीनों चाहिए। order में एक छूट गया है।"
+   ],
+   "start": "MILK = 1\nSUGAR = 2\nGINGER = 4\ntea = MILK | SUGAR\nprint(\"Order:\", tea)\n",
+   "solution": "MILK = 1\nSUGAR = 2\nGINGER = 4\ntea = MILK | SUGAR | GINGER\nprint(\"Order:\", tea)",
+   "hint": [
+    "Join the third one with | as well.",
+    "तीसरे को भी | से जोड़िए।"
+   ],
+   "cases": [
+    {
+     "GINGER": "8"
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "secret",
+   "title": [
+    "Find the hidden number",
+    "छिपा number निकालिए"
+   ],
+   "text": [
+    "The number was hidden with ^ and the key. Bring it back.",
+    "number को key और ^ से छिपाया गया था। उसे वापस लाइए।"
+   ],
+   "start": "hidden = 41\nkey = 29\nprint(\"Locker:\", hidden + key)\n",
+   "solution": "hidden = 41\nkey = 29\nprint(\"Locker:\", hidden ^ key)",
+   "hint": [
+    "The way back is the same as the way there.",
+    "वापसी का रास्ता वही है, जो जाने का था।"
+   ],
+   "cases": [
+    {
+     "key": "12"
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "like": "rights",
+   "title": [
+    "Switch the alarm off",
+    "alarm बंद कीजिए"
+   ],
+   "text": [
+    "Minus works only when the alarm is on. Here it is already off, and the number goes wrong. Use & and ~.",
+    "minus तभी सही है, जब alarm on हो। यहाँ वह पहले से off है, और number बिगड़ जाता है। & और ~ का इस्तेमाल कीजिए।"
+   ],
+   "start": "phone = 6\nALARM = 1\nphone = phone - ALARM\nprint(\"Phone:\", phone)\n",
+   "solution": "phone = 6\nALARM = 1\nphone = phone & ~ALARM\nprint(\"Phone:\", phone)",
+   "hint": [
+    "phone & ~ALARM keeps all bits but this one.",
+    "phone & ~ALARM इस एक bit को छोड़कर सब रखता है।"
+   ],
+   "cases": [
+    {
+     "phone": "7"
+    },
+    {
+     "phone": "1"
+    }
+   ]
+  }
+ ],
+ "hero": "a = 12\nb = 10\nprint(bin(a), bin(b))\nprint(a & b)\nprint(a | b)\nprint(a ^ b)"
+}

@@ -1,0 +1,1082 @@
+{
+ "updated": "2026-12-30",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "16-minute lesson, then 6 challenges",
+  "16 minute का lesson, फिर 6 challenges"
+ ],
+ "play_input": "",
+ "slug": "operator-precedence",
+ "title": "Python operator precedence: which part is worked out first?",
+ "name": "Operator precedence",
+ "description": "2 + 3 * 4 is 14, not 20. Learn the order of work in Python: brackets, **, * and /, + and -, comparisons, not, and, or. Animation, 6 programs, 6 challenges. English and Hindi.",
+ "h1": [
+  "What does Python do first?",
+  "Python पहले क्या करता है?"
+ ],
+ "dek": [
+  "Python does not always work from left to right. Each sign has a rank, and brackets beat them all.",
+  "Python हमेशा बाएँ से दाएँ नहीं चलता। हर निशान का एक दर्जा है, और brackets सबसे ऊपर हैं।"
+ ],
+ "need": [
+  "You should know the signs + - * / **, comparisons, and the words and, or, not.",
+  "आपको + - * / **, comparison, और and, or, not आने चाहिए।"
+ ],
+ "explain": [
+  "The order of work",
+  "काम का क्रम"
+ ],
+ "intro": [
+  [
+   "The rules are the ones from school. Brackets first, then powers, then * and /, then + and -. The signs // and % have the same rank as * and /.",
+   "नियम वही हैं, जो school में सीखे थे। पहले brackets, फिर power, फिर * और /, फिर + और -। // और % का दर्जा वही है, जो * और / का।"
+  ],
+  [
+   "After the sums come the questions: ==, <, >, in and is. Then not, then and, and at the very end or. That is why age + 1 >= 18 and paid needs no brackets.",
+   "हिसाब के बाद सवाल आते हैं: ==, <, >, in और is। फिर not, फिर and, और सबसे आख़िर में or। इसीलिए age + 1 >= 18 and paid में brackets की ज़रूरत नहीं।"
+  ],
+  [
+   "Two signs of the same rank are worked out from left to right. Only ** goes from right to left. And one good habit: if you have to think about the order, write brackets. They cost nothing, and the next reader will thank you.",
+   "एक ही दर्जे के दो निशान हों, तो बाएँ से दाएँ। सिर्फ़ ** दाएँ से बाएँ चलता है। और एक अच्छी आदत: अगर क्रम के बारे में सोचना पड़े, तो brackets लगा दीजिए। इनसे कोई नुक़सान नहीं, और पढ़ने वाला ख़ुश होगा।"
+  ]
+ ],
+ "anatomy": {
+  "code": "(40 + 15) * 3 > 100",
+  "parts": [
+   [
+    "(40 + 15)",
+    [
+     "First: the brackets. 55.",
+     "पहले: brackets। 55।"
+    ]
+   ],
+   [
+    "* 3",
+    [
+     "Then the multiplication. 165.",
+     "फिर गुणा। 165।"
+    ]
+   ],
+   [
+    "> 100",
+    [
+     "The question comes last. True.",
+     "सवाल सबसे बाद में। True।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "With and without brackets",
+   "brackets के साथ और बिना"
+  ],
+  "text": [
+   "Say each answer before you look at it.",
+   "हर जवाब देखने से पहले बोलिए।"
+  ],
+  "rows": [
+   [
+    "8 - 2 * 3",
+    [
+     "2"
+    ]
+   ],
+   [
+    "(8 - 2) * 3",
+    [
+     "18"
+    ]
+   ],
+   [
+    "-5 ** 2",
+    [
+     "-25"
+    ]
+   ],
+   [
+    "(-5) ** 2",
+    [
+     "25"
+    ]
+   ],
+   [
+    "9 - 4 - 3",
+    [
+     "2"
+    ]
+   ],
+   [
+    "9 - (4 - 3)",
+    [
+     "8"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "a = 60\nb = 80\nprint(a + b / 2)",
+   "good": "a = 60\nb = 80\nprint((a + b) / 2)",
+   "text": [
+    "Only the 80 is divided, and the average becomes 100. The sum needs brackets.",
+    "यहाँ सिर्फ़ 80 को 2 से भाग दिया गया, और average 100 आ गया। जोड़ को brackets चाहिए।"
+   ]
+  },
+  {
+   "bad": "print(-3 ** 2)",
+   "good": "print((-3) ** 2)",
+   "text": [
+    "** is stronger than the minus sign in front. Without brackets you get -9.",
+    "** सामने वाले minus से ऊपर है। brackets के बिना -9 मिलता है।"
+   ]
+  },
+  {
+   "bad": "money = 20\nprint(money - 5 + 3)",
+   "good": "money = 20\nprint(money - (5 + 3))",
+   "text": [
+    "You spend 5 and 3 rupees. Minus and plus have the same rank, so Python takes away 5 and adds 3 again: 18. With brackets: 12.",
+    "आपने 5 और 3 रुपये ख़र्च किए। - और + का दर्जा एक है, इसलिए Python 5 घटाकर 3 जोड़ देता है: 18। brackets के साथ: 12।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "scene",
+  "look": "pipe",
+  "title": [
+   "The line gets shorter",
+   "line छोटी होती जाती है"
+  ],
+  "lead": [
+   "Python works out the yellow part and writes the answer in its place, until one value is left.",
+   "Python पीला हिस्सा हल करके उसकी जगह जवाब लिखता है, जब तक एक ही value न बचे।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "Sums",
+     "हिसाब"
+    ],
+    "code": "a = {a}\nb = {b}\nprint({e})",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "a",
+       "a"
+      ],
+      "value": 20,
+      "num": 1,
+      "min": 0,
+      "top": 99
+     },
+     {
+      "id": "b",
+      "label": [
+       "b",
+       "b"
+      ],
+      "value": 5,
+      "num": 1,
+      "min": 0,
+      "top": 99
+     },
+     {
+      "id": "e",
+      "label": [
+       "Which way?",
+       "कौन-सा तरीक़ा?"
+      ],
+      "value": "a + b * 3",
+      "pick": [
+       [
+        "a + b * 3",
+        "a + b * 3"
+       ],
+       [
+        "(a + b) * 3",
+        "(a + b) * 3"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "The first value.",
+       "पहली value।"
+      ],
+      "set": {
+       "a": "{a}"
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "The second value.",
+       "दूसरी value।"
+      ],
+      "set": {
+       "b": "{b}"
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "*× before +*: Python takes b * 3 first, although it stands on the right.",
+       "*+ से पहले ×*: Python पहले b * 3 लेता है, भले ही वह दाईं तरफ़ है।"
+      ],
+      "when": "e==='a + b * 3'",
+      "pipe": "{a} + «{b} * 3»",
+      "rank": 3
+     },
+     {
+      "l": 3,
+      "say": [
+       "Now only the + is left.",
+       "अब सिर्फ़ + बचा है।"
+      ],
+      "when": "e==='a + b * 3'",
+      "pipe": "«{a} + {=b*3}»",
+      "rank": 4
+     },
+     {
+      "l": 3,
+      "say": [
+       "One value is left, and print shows it. Now choose the way *with brackets*.",
+       "एक value बची, और print उसे दिखाता है। अब *brackets वाला* तरीक़ा चुनिए।"
+      ],
+      "when": "e==='a + b * 3'",
+      "pipe": "{=a+b*3}",
+      "out": "{=a+b*3}\n"
+     },
+     {
+      "l": 3,
+      "say": [
+       "Brackets *always* go first.",
+       "brackets *हमेशा* पहले।"
+      ],
+      "when": "e!=='a + b * 3'",
+      "pipe": "(«{a} + {b}») * 3",
+      "rank": 0
+     },
+     {
+      "l": 3,
+      "say": [
+       "Now the multiplication.",
+       "अब गुणा।"
+      ],
+      "when": "e!=='a + b * 3'",
+      "pipe": "«{=a+b} * 3»",
+      "rank": 3
+     },
+     {
+      "l": 3,
+      "say": [
+       "The same numbers, another answer. Without brackets it would be *{=a+b*3}*.",
+       "numbers वही हैं, जवाब अलग। brackets के बिना *{=a+b*3}* आता।"
+      ],
+      "when": "e!=='a + b * 3'",
+      "pipe": "{=(a+b)*3}",
+      "out": "{=(a+b)*3}\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Same rank",
+     "एक ही दर्जा"
+    ],
+    "code": "print({e})",
+    "fields": [
+     {
+      "id": "e",
+      "label": [
+       "Which line?",
+       "कौन-सी line?"
+      ],
+      "value": "20 - 8 - 5",
+      "pick": [
+       [
+        "20 - 8 - 5",
+        "20 - 8 - 5"
+       ],
+       [
+        "36 / 6 * 3",
+        "36 / 6 * 3"
+       ],
+       [
+        "2 ** 3 ** 2",
+        "2 ** 3 ** 2"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "Both are minus, so the *left* one goes first.",
+       "दोनों minus हैं, इसलिए *बाईं* तरफ़ वाला पहले।"
+      ],
+      "when": "e==='20 - 8 - 5'",
+      "pipe": "«20 - 8» - 5",
+      "rank": 4
+     },
+     {
+      "l": 1,
+      "say": [
+       "Then the rest.",
+       "फिर बाक़ी हिस्सा।"
+      ],
+      "when": "e==='20 - 8 - 5'",
+      "pipe": "«12 - 5»",
+      "rank": 4
+     },
+     {
+      "l": 1,
+      "say": [
+       "Now choose the next one, and guess before you press Play.",
+       "अब अगला चुनिए, और Play दबाने से पहले अंदाज़ा लगाइए।"
+      ],
+      "when": "e==='20 - 8 - 5'",
+      "pipe": "7",
+      "out": "7\n"
+     },
+     {
+      "l": 1,
+      "say": [
+       "/ and * have the *same* rank. Again from the left.",
+       "/ और * का दर्जा *एक ही* है। फिर बाईं तरफ़ से।"
+      ],
+      "when": "e==='36 / 6 * 3'",
+      "pipe": "«36 / 6» * 3",
+      "rank": 3
+     },
+     {
+      "l": 1,
+      "say": [
+       "Then the rest.",
+       "फिर बाक़ी हिस्सा।"
+      ],
+      "when": "e==='36 / 6 * 3'",
+      "pipe": "«6.0 * 3»",
+      "rank": 3
+     },
+     {
+      "l": 1,
+      "say": [
+       "Now choose the next one, and guess before you press Play.",
+       "अब अगला चुनिए, और Play दबाने से पहले अंदाज़ा लगाइए।"
+      ],
+      "when": "e==='36 / 6 * 3'",
+      "pipe": "18.0",
+      "out": "18.0\n"
+     },
+     {
+      "l": 1,
+      "say": [
+       "** is the exception: here the *right* one goes first.",
+       "** अलग है: यहाँ *दाईं* तरफ़ वाला पहले हल होता है।"
+      ],
+      "when": "e==='2 ** 3 ** 2'",
+      "pipe": "2 ** «3 ** 2»",
+      "rank": 1
+     },
+     {
+      "l": 1,
+      "say": [
+       "Then the rest.",
+       "फिर बाक़ी हिस्सा।"
+      ],
+      "when": "e==='2 ** 3 ** 2'",
+      "pipe": "«2 ** 9»",
+      "rank": 1
+     },
+     {
+      "l": 1,
+      "say": [
+       "Now choose the next one, and guess before you press Play.",
+       "अब अगला चुनिए, और Play दबाने से पहले अंदाज़ा लगाइए।"
+      ],
+      "when": "e==='2 ** 3 ** 2'",
+      "pipe": "512",
+      "out": "512\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Questions",
+     "सवाल"
+    ],
+    "code": "age = {a}\nrain = {r}\nprint(age >= 10 and not rain)",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "age",
+       "age"
+      ],
+      "value": 12,
+      "num": 1,
+      "min": 0,
+      "top": 99
+     },
+     {
+      "id": "r",
+      "label": [
+       "rain",
+       "rain"
+      ],
+      "value": "False",
+      "pick": [
+       [
+        "False",
+        "False"
+       ],
+       [
+        "True",
+        "True"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "Who wants to swim?",
+       "तैरने कौन जा रहा है?"
+      ],
+      "set": {
+       "age": "{a}"
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "And the weather.",
+       "और मौसम।"
+      ],
+      "set": {
+       "rain": "{r}"
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "The *comparison* comes before not and and.",
+       "*comparison*, not और and दोनों से पहले आता है।"
+      ],
+      "pipe": "«{a} >= 10» and not {r}",
+      "rank": 5
+     },
+     {
+      "l": 3,
+      "say": [
+       "Then *not*: it turns the answer around.",
+       "फिर *not*: यह जवाब को उलट देता है।"
+      ],
+      "when": "a>=10",
+      "pipe": "True and «not {r}»",
+      "rank": 6
+     },
+     {
+      "l": 3,
+      "say": [
+       "At the end *and* joins both.",
+       "आख़िर में *and* दोनों को जोड़ता है।"
+      ],
+      "when": "a>=10",
+      "pipe": "«True and {=r==='True'?'False':'True'}»",
+      "rank": 7
+     },
+     {
+      "l": 3,
+      "say": [
+       "Both sides are ready, so the answer is *{=r==='True'?'False':'True'}*.",
+       "दोनों तरफ़ के जवाब मिल गए, इसलिए नतीजा *{=r==='True'?'False':'True'}* है।"
+      ],
+      "when": "a>=10",
+      "pipe": "{=r==='True'?'False':'True'}",
+      "out": "{=r==='True'?'False':'True'}\n"
+     },
+     {
+      "l": 3,
+      "say": [
+       "*and* already sees a False on the left. Python does not look at the rest.",
+       "*and* को बाईं तरफ़ False मिल गया। Python आगे देखता ही नहीं।"
+      ],
+      "when": "a<10",
+      "pipe": "«False and not {r}»",
+      "rank": 7
+     },
+     {
+      "l": 3,
+      "say": [
+       "The answer is *False*, whatever the weather is.",
+       "जवाब *False* है, मौसम चाहे जैसा हो।"
+      ],
+      "when": "a<10",
+      "pipe": "False",
+      "out": "False\n"
+     }
+    ]
+   }
+  ],
+  "ranks": [
+   [
+    "( )",
+    "always first",
+    "हमेशा पहले"
+   ],
+   [
+    "**",
+    "power, from the right",
+    "power, दाईं तरफ़ से"
+   ],
+   [
+    "-x",
+    "a minus in front",
+    "सामने वाला minus"
+   ],
+   [
+    "* / // %",
+    "from the left",
+    "बाईं तरफ़ से"
+   ],
+   [
+    "+ -",
+    "from the left",
+    "बाईं तरफ़ से"
+   ],
+   [
+    "== < > in is",
+    "questions",
+    "सवाल"
+   ],
+   [
+    "not",
+    "turns around",
+    "उलट देता है"
+   ],
+   [
+    "and",
+    "both",
+    "दोनों"
+   ],
+   [
+    "or",
+    "at the very end",
+    "सबसे आख़िर में"
+   ]
+  ]
+ },
+ "programs": [
+  {
+   "id": "cinema",
+   "level": 1,
+   "title": [
+    "Two friends at the cinema",
+    "cinema में दो दोस्त"
+   ],
+   "goal": [
+    "Each friend needs a ticket and popcorn. Only one line has the right bill.",
+    "हर दोस्त को ticket और popcorn चाहिए। सही bill सिर्फ़ एक line में है।"
+   ],
+   "code": "ticket = 180\npopcorn = 90\nprint(ticket + popcorn * 2)\nprint((ticket + popcorn) * 2)",
+   "lines": [
+    [
+     1,
+     [
+      "One ticket.",
+      "एक ticket।"
+     ]
+    ],
+    [
+     2,
+     [
+      "One popcorn.",
+      "एक popcorn।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Only the popcorn is doubled: 360. One friend has no ticket.",
+      "सिर्फ़ popcorn दुगना हुआ: 360। एक दोस्त के पास ticket नहीं।"
+     ]
+    ],
+    [
+     4,
+     [
+      "First 270 for one friend, then two times: 540.",
+      "पहले एक दोस्त के 270, फिर दो गुना: 540।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "left",
+   "level": 1,
+   "title": [
+    "From left to right",
+    "बाएँ से दाएँ"
+   ],
+   "goal": [
+    "The same signs in a row. Brackets change everything.",
+    "एक ही दर्जे के निशान एक साथ। brackets से सब बदल जाता है।"
+   ],
+   "code": "print(100 - 40 - 10)\nprint(100 - (40 - 10))\nprint(80 / 4 * 2)\nprint(80 / (4 * 2))",
+   "lines": [
+    [
+     1,
+     [
+      "60, then 50.",
+      "60, फिर 50।"
+     ]
+    ],
+    [
+     2,
+     [
+      "First 30, then 70.",
+      "पहले 30, फिर 70।"
+     ]
+    ],
+    [
+     3,
+     [
+      "20.0, then 40.0.",
+      "20.0, फिर 40.0।"
+     ]
+    ],
+    [
+     4,
+     [
+      "First 8, then 10.0.",
+      "पहले 8, फिर 10.0।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "power",
+   "level": 2,
+   "title": [
+    "Powers have their own way",
+    "power का अपना तरीक़ा"
+   ],
+   "goal": [
+    "** is stronger than a minus in front of it, and it starts on the right.",
+    "** अपने सामने वाले minus से ऊपर है, और दाईं तरफ़ से शुरू होता है।"
+   ],
+   "code": "print(-4 ** 2)\nprint((-4) ** 2)\nprint(3 ** 2 ** 2)\nprint((3 ** 2) ** 2)\nprint(2 ** 2 ** 3, (2 ** 2) ** 3)",
+   "lines": [
+    [
+     1,
+     [
+      "First 4 ** 2, then the minus: -16.",
+      "पहले 4 ** 2, फिर minus: -16।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Now -4 times -4: 16.",
+      "अब -4 गुना -4: 16।"
+     ]
+    ],
+    [
+     3,
+     [
+      "2 ** 2 is 4, and 3 ** 4 is 81.",
+      "2 ** 2 यानी 4, और 3 ** 4 यानी 81।"
+     ]
+    ],
+    [
+     4,
+     [
+      "9 ** 2 is 81 too. That is only luck.",
+      "9 ** 2 भी 81 है। यह बस संयोग है।"
+     ]
+    ],
+    [
+     5,
+     [
+      "2 ** 8 is 256, but 4 ** 3 is 64.",
+      "2 ** 8 यानी 256, पर 4 ** 3 यानी 64।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "train",
+   "level": 2,
+   "title": [
+    "When does the train come?",
+    "train कब आएगी?"
+   ],
+   "goal": [
+    "Hours into minutes: * goes first, so this sum needs no brackets. The way back does.",
+    "घंटों से minutes: * पहले होता है, इसलिए यहाँ brackets नहीं चाहिए। वापसी में चाहिए।"
+   ],
+   "code": "hour = 9\nminute = 50\nlate = 25\ntotal = hour * 60 + minute + late\nprint(\"New time:\", total // 60, \"h\", total % 60, \"min\")\nprint(\"Half of the delay:\", late // 2 + late % 2)",
+   "lines": [
+    [
+     1,
+     [
+      "Nine o'clock.",
+      "नौ बजे।"
+     ]
+    ],
+    [
+     2,
+     [
+      "And fifty minutes.",
+      "और पचास minute।"
+     ]
+    ],
+    [
+     3,
+     [
+      "The train is late.",
+      "train लेट है।"
+     ]
+    ],
+    [
+     4,
+     [
+      "540 first, then the two additions: 615.",
+      "पहले 540, फिर दोनों जोड़: 615।"
+     ]
+    ],
+    [
+     5,
+     [
+      "615 // 60 is 10, and 615 % 60 is 15.",
+      "615 // 60 यानी 10, और 615 % 60 यानी 15।"
+     ]
+    ],
+    [
+     6,
+     [
+      "// and % go before +: 12 + 1.",
+      "// और % पहले, + बाद में: 12 + 1।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "ride",
+   "level": 3,
+   "title": [
+    "May this child ride?",
+    "क्या यह बच्चा झूले पर जा सकता है?"
+   ],
+   "goal": [
+    "Sums, then comparisons, then and, then or. Read the last two lines slowly.",
+    "पहले हिसाब, फिर comparison, फिर and, फिर or। आख़िरी दो lines धीरे-धीरे पढ़िए।"
+   ],
+   "code": "height = 118\nshoes = 4\nadult = False\nvip = True\nprint(height + shoes >= 120)\nprint(vip or adult and height > 150)\nprint((vip or adult) and height > 150)",
+   "lines": [
+    [
+     1,
+     [
+      "In centimetres.",
+      "centimetre में।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Thick shoes help a little.",
+      "मोटे जूतों से थोड़ी मदद मिलती है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "No adult is there.",
+      "साथ में कोई बड़ा नहीं है।"
+     ]
+    ],
+    [
+     4,
+     [
+      "But a VIP card.",
+      "पर VIP card है।"
+     ]
+    ],
+    [
+     5,
+     [
+      "122 >= 120: the sum comes first. True.",
+      "122 >= 120: हिसाब पहले। True।"
+     ]
+    ],
+    [
+     6,
+     [
+      "and first: False. Then vip or False: True.",
+      "पहले and: False। फिर vip or False: True।"
+     ]
+    ],
+    [
+     7,
+     [
+      "Brackets first: True. Then the height: False.",
+      "पहले brackets: True। फिर height: False।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "invoice",
+   "level": 4,
+   "title": [
+    "A bill with discount and delivery",
+    "discount और delivery वाला bill"
+   ],
+   "goal": [
+    "One long line, or three short ones? Both give the same amount. Which one can you check?",
+    "एक लंबी line, या तीन छोटी? रक़म दोनों में एक ही है। जाँचना किसमें आसान है?"
+   ],
+   "code": "price = 250\npieces = 4\noff = 10\nlong_way = price * pieces * (100 - off) / 100 + 40\ngoods = price * pieces\nafter_discount = goods * (100 - off) / 100\ntotal = after_discount + 40\nprint(\"Pay:\", total)\nprint(\"Same:\", long_way == total)\nprint(\"Free gift:\", total > 900 and not pieces < 3)",
+   "lines": [
+    [
+     1,
+     [
+      "One piece.",
+      "एक piece।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Four pieces.",
+      "चार pieces।"
+     ]
+    ],
+    [
+     3,
+     [
+      "10 percent off.",
+      "10 percent की छूट।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Brackets, then * * / from the left, then +.",
+      "पहले brackets, फिर बाएँ से * * /, फिर +।"
+     ]
+    ],
+    [
+     5,
+     [
+      "1000",
+      "1000"
+     ]
+    ],
+    [
+     6,
+     [
+      "90 percent of it: 900.0.",
+      "उसका 90 percent: 900.0।"
+     ]
+    ],
+    [
+     7,
+     [
+      "With delivery: 940.0.",
+      "delivery के साथ: 940.0।"
+     ]
+    ],
+    [
+     8,
+     [
+      "Good names tell you the order.",
+      "अच्छे नाम ख़ुद क्रम बता देते हैं।"
+     ]
+    ],
+    [
+     9,
+     [
+      "True",
+      "True"
+     ]
+    ],
+    [
+     10,
+     [
+      "940 > 900 and not False: True.",
+      "940 > 900 and not False: True।"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# Put brackets into line 2 until it prints 45.\nprint(4 + 5 * 6 - 1)\nprint(4 + 5 * 6 - 1)",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "cinema",
+   "title": [
+    "Breakfast for the family",
+    "पूरे परिवार का नाश्ता"
+   ],
+   "text": [
+    "Everybody eats idli and drinks tea. The bill counts only one idli. Repair it.",
+    "सब लोग idli खाते हैं और चाय पीते हैं। bill में idli सिर्फ़ एक गिनी गई है। ठीक कीजिए।"
+   ],
+   "start": "idli = 40\ntea = 15\npeople = 3\nprint(\"Bill:\", idli + tea * people)\n",
+   "solution": "idli = 40\ntea = 15\npeople = 3\nprint(\"Bill:\", (idli + tea) * people)",
+   "hint": [
+    "First the price for one person.",
+    "पहले एक आदमी का हिसाब।"
+   ],
+   "cases": [
+    {
+     "people": "5"
+    },
+    {
+     "tea": "20"
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "left",
+   "title": [
+    "Cut the ribbon",
+    "ribbon काटिए"
+   ],
+   "text": [
+    "90 cm of ribbon are for 3 boxes with 2 bows each. How long is one piece?",
+    "90 cm ribbon, 3 डिब्बे, हर डिब्बे पर 2 bow। एक टुकड़ा कितना लंबा होगा?"
+   ],
+   "start": "ribbon = 90\nboxes = 3\nbows = 2\nprint(\"One piece:\", ribbon / boxes * bows)\n",
+   "solution": "ribbon = 90\nboxes = 3\nbows = 2\nprint(\"One piece:\", ribbon / (boxes * bows))",
+   "hint": [
+    "How many pieces are there? Work that out first.",
+    "कुल कितने टुकड़े चाहिए? पहले वही निकालिए।"
+   ],
+   "cases": [
+    {
+     "boxes": "5"
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "power",
+   "title": [
+    "A box twice as wide",
+    "दुगनी चौड़ी पेटी"
+   ],
+   "text": [
+    "Every side of the cube becomes double. How many small cubes fit in now?",
+    "cube की हर भुजा दुगनी हो गई। अब अंदर कितने छोटे cubes आएँगे?"
+   ],
+   "start": "side = 3\nprint(\"Small cubes:\", side * 2 ** 3)\n",
+   "solution": "side = 3\nprint(\"Small cubes:\", (side * 2) ** 3)",
+   "hint": [
+    "First the new side, then ** 3.",
+    "पहले नई भुजा, फिर ** 3।"
+   ],
+   "cases": [
+    {
+     "side": "5"
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "train",
+   "title": [
+    "Fever in two scales",
+    "बुख़ार, दो पैमानों में"
+   ],
+   "text": [
+    "From Fahrenheit you first take away 32. Then you multiply by 5 and divide by 9.",
+    "Fahrenheit में से पहले 32 घटाते हैं। फिर 5 से गुणा और 9 से भाग।"
+   ],
+   "start": "f = 104\nc = f - 32 * 5 / 9\nprint(\"Celsius:\", c)\n",
+   "solution": "f = 104\nc = (f - 32) * 5 / 9\nprint(\"Celsius:\", c)",
+   "hint": [
+    "The minus has to go first.",
+    "minus पहले होना चाहिए।"
+   ],
+   "cases": [
+    {
+     "f": "212"
+    },
+    {
+     "f": "32"
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "ride",
+   "title": [
+    "Picnic at the weekend",
+    "weekend पर picnic"
+   ],
+   "text": [
+    "A picnic is on Saturday or Sunday, but never in the rain. Now it says True for a wet Saturday.",
+    "picnic शनिवार या रविवार को है, पर बारिश में कभी नहीं। अभी भीगे शनिवार पर भी True आता है।"
+   ],
+   "start": "day = \"Saturday\"\nrain = True\nprint(\"Picnic:\", day == \"Saturday\" or day == \"Sunday\" and not rain)\n",
+   "solution": "day = \"Saturday\"\nrain = True\nprint(\"Picnic:\", (day == \"Saturday\" or day == \"Sunday\") and not rain)",
+   "hint": [
+    "Put the two days into brackets.",
+    "दोनों दिनों को brackets में रखिए।"
+   ],
+   "cases": [
+    {
+     "rain": "False"
+    },
+    {
+     "day": "\"Sunday\""
+    },
+    {
+     "day": "\"Monday\"",
+     "rain": "False"
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "like": "invoice",
+   "title": [
+    "Share the dinner bill",
+    "dinner का bill बाँटिए"
+   ],
+   "text": [
+    "Food and 5 percent tax are shared by four people. Now only the tax is shared.",
+    "खाना और 5 percent tax, चार लोगों में बँटना है। अभी सिर्फ़ tax बँट रहा है।"
+   ],
+   "start": "food = 1200\ntax = 5\npeople = 4\neach = food + food * tax / 100 / people\nprint(\"Each pays:\", each)\n",
+   "solution": "food = 1200\ntax = 5\npeople = 4\neach = (food + food * tax / 100) / people\nprint(\"Each pays:\", each)",
+   "hint": [
+    "First the whole bill with tax, then / people.",
+    "पहले tax के साथ पूरा bill, फिर / people।"
+   ],
+   "cases": [
+    {
+     "people": "6"
+    },
+    {
+     "food": "800"
+    }
+   ]
+  }
+ ],
+ "hero": "print(20 + 5 * 3)\nprint((20 + 5) * 3)\nprint(20 - 8 - 5)\nprint(2 ** 3 ** 2)"
+}

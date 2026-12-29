@@ -1,0 +1,1198 @@
+{
+ "updated": "2026-12-30",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "16-minute lesson, then 6 challenges",
+  "16 minute का lesson, फिर 6 challenges"
+ ],
+ "play_input": "",
+ "slug": "in-and-not-in",
+ "title": "Python in and not in: search a text or a list, with examples",
+ "name": "in and not in",
+ "description": "Is a word in the text? Is an item in the list? Learn in and not in with an animation you can change, 6 programs and 6 challenges. Free, in English and Hindi.",
+ "h1": [
+  "Is it in there?",
+  "क्या यह इसमें है?"
+ ],
+ "dek": [
+  "One small word searches a whole text or a whole list. The answer is True or False.",
+  "एक छोटा-सा शब्द पूरा text या पूरी list ढूँढ लेता है। जवाब True या False होता है।"
+ ],
+ "need": [
+  "You should know texts, True and False, if and else, and the for loop.",
+  "आपको text, True और False, if और else, और for loop आने चाहिए।"
+ ],
+ "explain": [
+  "What do we look for, and where?",
+  "क्या ढूँढना है, और कहाँ?"
+ ],
+ "intro": [
+  [
+   "The word in asks a question: is the left thing inside the right thing? \"an\" in \"banana\" is True.",
+   "in एक सवाल पूछता है: क्या बाईं तरफ़ वाली चीज़ दाईं तरफ़ वाली के अंदर है? \"an\" in \"banana\" का जवाब True है।"
+  ],
+  [
+   "The right side can also be a list. A list keeps many values in square brackets, with commas between them: [\"bat\", \"ball\"]. In a list, Python compares whole items. A piece of an item is not enough.",
+   "दाईं तरफ़ list भी हो सकती है। list कई values को square brackets में रखती है, बीच में comma: [\"bat\", \"ball\"]। list में Python पूरे-पूरे item मिलाता है। item का एक टुकड़ा काफ़ी नहीं है।"
+  ],
+  [
+   "not in asks the opposite: is it missing? This is handy when you want to act only if something is not there yet.",
+   "not in उल्टा सवाल है: क्या यह नहीं है? जब कोई चीज़ न होने पर ही कुछ करना हो, तब यह काम आता है।"
+  ]
+ ],
+ "anatomy": {
+  "code": "\"tea\" not in basket",
+  "parts": [
+   [
+    "\"tea\"",
+    [
+     "What we look for.",
+     "जो ढूँढना है।"
+    ]
+   ],
+   [
+    "not in",
+    [
+     "The question: is it missing? Without not: is it there?",
+     "सवाल: क्या यह नहीं है? not हटा दें, तो: क्या यह है?"
+    ]
+   ],
+   [
+    "basket",
+    [
+     "Where we look: a text or a list.",
+     "जहाँ ढूँढना है: text या list।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "Text or list?",
+   "text या list?"
+  ],
+  "text": [
+   "The same two letters, two different answers. Say each answer before you look.",
+   "वही दो अक्षर, पर जवाब अलग। देखने से पहले हर जवाब बोलिए।"
+  ],
+  "rows": [
+   [
+    "\"ri\" in \"rice\"",
+    [
+     "True"
+    ]
+   ],
+   [
+    "\"ri\" in [\"rice\"]",
+    [
+     "False"
+    ]
+   ],
+   [
+    "\"rice\" in [\"rice\"]",
+    [
+     "True"
+    ]
+   ],
+   [
+    "\"R\" in \"rice\"",
+    [
+     "False"
+    ]
+   ],
+   [
+    "5 in [5, 10]",
+    [
+     "True"
+    ]
+   ],
+   [
+    "\"5\" in [5, 10]",
+    [
+     "False"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "fruit = \"kiwi\"\nif fruit == \"kiwi\" or \"plum\":\n    print(\"Sour\")",
+   "good": "fruit = \"kiwi\"\nif fruit in [\"kiwi\", \"plum\"]:\n    print(\"Sour\")",
+   "text": [
+    "The first way says Sour for every fruit, because \"plum\" alone is truthy. With a list the question is short and right.",
+    "पहले तरीक़े में हर फल पर Sour आता है, क्योंकि अकेला \"plum\" truthy है। list के साथ सवाल छोटा भी है और सही भी।"
+   ]
+  },
+  {
+   "bad": "pin = \"713205\"\nprint(7 in pin)",
+   "good": "pin = \"713205\"\nprint(\"7\" in pin)",
+   "text": [
+    "Inside a text you can only look for a text. A number gives a TypeError. Put quotes around the 7.",
+    "text के अंदर सिर्फ़ text ढूँढ सकते हैं। number देने पर TypeError आता है। 7 को quotes में लिखिए।"
+   ]
+  },
+  {
+   "bad": "note = \"Bring MILK\"\nprint(\"milk\" in note)",
+   "good": "note = \"Bring MILK\"\nprint(\"milk\" in note.lower())",
+   "text": [
+    "Small and capital letters are different. .lower() makes a copy of the text in small letters, and then the search works.",
+    "छोटे और बड़े अक्षर अलग माने जाते हैं। .lower() text की छोटे अक्षरों वाली copy देता है, और तब खोज सही होती है।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "scene",
+  "look": "strip",
+  "title": [
+   "Watch Python search",
+   "Python को ढूँढते देखिए"
+  ],
+  "lead": [
+   "Type your own word, or choose another item. Green means found.",
+   "अपना शब्द लिखिए, या दूसरा item चुनिए। हरा मतलब मिल गया।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "In a text",
+     "text में"
+    ],
+    "code": "word = \"{w}\"\ntext = \"{t}\"\nprint(word in text)",
+    "fields": [
+     {
+      "id": "w",
+      "label": [
+       "word",
+       "word"
+      ],
+      "value": "go"
+     },
+     {
+      "id": "t",
+      "label": [
+       "text",
+       "text"
+      ],
+      "value": "mango lassi",
+      "pick": [
+       [
+        "mango lassi",
+        "mango lassi"
+       ],
+       [
+        "MANGO",
+        "MANGO"
+       ],
+       [
+        "band baaja",
+        "band baaja"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "This is the piece that we look for.",
+       "यही टुकड़ा ढूँढना है।"
+      ],
+      "set": {
+       "word": "\"{w}\""
+      },
+      "strip": {
+       "rows": [
+        [
+         "word",
+         "{w}",
+         "0",
+         ""
+        ]
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "This is the text. Every letter and every space has its own cell.",
+       "यह text है। हर अक्षर और हर space का अपना एक खाना है।"
+      ],
+      "set": {
+       "text": "\"{t}\""
+      },
+      "strip": {
+       "rows": [
+        [
+         "text",
+         "{t}",
+         "0",
+         ""
+        ],
+        [
+         "word",
+         "{w}",
+         "0",
+         ""
+        ]
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "At the first place it does *not* fit. Python moves on, one cell at a time.",
+       "पहली जगह पर यह *नहीं* मिला। Python एक-एक खाना आगे बढ़ता है।"
+      ],
+      "when": "w!==''&&w.length<=t.length&&t.indexOf(w)!==0",
+      "strip": {
+       "rows": [
+        [
+         "text",
+         "{t}",
+         "0",
+         ""
+        ],
+        [
+         "word",
+         "{w}",
+         "0",
+         "",
+         "no"
+        ]
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "Here all the letters fit, *in the same order*. The answer is *True*.",
+       "यहाँ सारे अक्षर मिल गए, *उसी क्रम में*। जवाब है *True*।"
+      ],
+      "when": "w!==''&&t.indexOf(w)>=0",
+      "q": [
+       "\"{w}\" in \"{t}\"",
+       "True"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "text",
+         "{t}",
+         "0",
+         "{=[...w].map((x,i)=>i+t.indexOf(w)).join(',')}"
+        ],
+        [
+         "word",
+         "{w}",
+         "{=t.indexOf(w)}",
+         "",
+         "ok"
+        ]
+       ]
+      },
+      "out": "True\n"
+     },
+     {
+      "l": 3,
+      "say": [
+       "Python has reached the end. {=t.toLowerCase().includes(w.toLowerCase())?'The letters are there, but *small and capital* letters are different.':'It fits nowhere.'} The answer is *False*.",
+       "Python आख़िर तक पहुँच गया। {=t.toLowerCase().includes(w.toLowerCase())?'अक्षर तो हैं, पर *छोटे और बड़े* अक्षर अलग माने जाते हैं।':'यह कहीं नहीं मिला।'} जवाब है *False*।"
+      ],
+      "when": "w.length<=t.length&&t.indexOf(w)<0",
+      "q": [
+       "\"{w}\" in \"{t}\"",
+       "False"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "text",
+         "{t}",
+         "0",
+         ""
+        ],
+        [
+         "word",
+         "{w}",
+         "{=t.length-w.length}",
+         "",
+         "no"
+        ]
+       ]
+      },
+      "out": "False\n"
+     },
+     {
+      "l": 3,
+      "say": [
+       "The word is longer than the text, so it cannot be inside. *False*.",
+       "शब्द text से लंबा है, इसलिए अंदर हो ही नहीं सकता। *False*।"
+      ],
+      "when": "w.length>t.length",
+      "q": [
+       "\"{w}\" in \"{t}\"",
+       "False"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "text",
+         "{t}",
+         "0",
+         ""
+        ],
+        [
+         "word",
+         "{w}",
+         "0",
+         "",
+         "no"
+        ]
+       ]
+      },
+      "out": "False\n"
+     },
+     {
+      "l": 3,
+      "say": [
+       "You typed nothing. An empty text is inside *every* text, so Python says *True*.",
+       "आपने कुछ नहीं लिखा। ख़ाली text *हर* text के अंदर माना जाता है, इसलिए *True*।"
+      ],
+      "when": "w===''",
+      "q": [
+       "\"\" in \"{t}\"",
+       "True"
+      ],
+      "out": "True\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "In a list",
+     "list में"
+    ],
+    "code": "basket = [\"soap\", \"rice\", \"tea\"]\nitem = {i}\nprint(item in basket)",
+    "fields": [
+     {
+      "id": "i",
+      "label": [
+       "item",
+       "item"
+      ],
+      "value": "\"tea\"",
+      "pick": [
+       [
+        "\"tea\"",
+        "\"tea\""
+       ],
+       [
+        "\"soap\"",
+        "\"soap\""
+       ],
+       [
+        "\"ri\"",
+        "\"ri\""
+       ],
+       [
+        "\"Rice\"",
+        "\"Rice\""
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "A list with three *items*. Each item is one block.",
+       "तीन *items* की एक list। हर item एक पूरा block है।"
+      ],
+      "set": {
+       "basket": "[\"soap\", \"rice\", \"tea\"]"
+      },
+      "strip": {
+       "rows": [
+        [
+         "basket",
+         "\"soap\"|\"rice\"|\"tea\"",
+         "0",
+         ""
+        ]
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "This is what we look for.",
+       "यह ढूँढना है।"
+      ],
+      "set": {
+       "item": "{i}"
+      },
+      "strip": {
+       "rows": [
+        [
+         "basket",
+         "\"soap\"|\"rice\"|\"tea\"",
+         "0",
+         ""
+        ],
+        [
+         "item",
+         "{i}|",
+         "0",
+         ""
+        ]
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "Is the first item *equal* to {i}? {=['\"soap\"','\"rice\"','\"tea\"'].indexOf(i)===0?'Yes.':'No, go on.'}",
+       "क्या पहला item {i} के *बराबर* है? {=['\"soap\"','\"rice\"','\"tea\"'].indexOf(i)===0?'हाँ।':'नहीं, आगे चलो।'}"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "basket",
+         "\"soap\"|\"rice\"|\"tea\"",
+         "0",
+         "0"
+        ],
+        [
+         "item",
+         "{i}|",
+         "0",
+         "",
+         "{=['\"soap\"','\"rice\"','\"tea\"'].indexOf(i)===0?'ok':'no'}"
+        ]
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "The second item? No.{=i==='\"ri\"'?' \"ri\" is only a *piece* of \"rice\".':i==='\"Rice\"'?' The *capital R* makes it different.':''}",
+       "दूसरा item? नहीं।{=i==='\"ri\"'?' \"ri\" तो \"rice\" का सिर्फ़ एक *टुकड़ा* है।':i==='\"Rice\"'?' *बड़े R* की वजह से यह अलग है।':''}"
+      ],
+      "when": "['\"soap\"','\"rice\"','\"tea\"'].indexOf(i)!==0",
+      "strip": {
+       "rows": [
+        [
+         "basket",
+         "\"soap\"|\"rice\"|\"tea\"",
+         "0",
+         "1"
+        ],
+        [
+         "item",
+         "{i}|",
+         "0",
+         "",
+         "no"
+        ]
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "The third item? {=['\"soap\"','\"rice\"','\"tea\"'].indexOf(i)===2?'Yes.':'No.'}",
+       "तीसरा item? {=['\"soap\"','\"rice\"','\"tea\"'].indexOf(i)===2?'हाँ।':'नहीं।'}"
+      ],
+      "when": "['\"soap\"','\"rice\"','\"tea\"'].indexOf(i)!==0",
+      "strip": {
+       "rows": [
+        [
+         "basket",
+         "\"soap\"|\"rice\"|\"tea\"",
+         "0",
+         "2"
+        ],
+        [
+         "item",
+         "{i}|",
+         "0",
+         "",
+         "{=['\"soap\"','\"rice\"','\"tea\"'].indexOf(i)===2?'ok':'no'}"
+        ]
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "Found, so *True*. Python stops at the first match.",
+       "मिल गया, इसलिए *True*। पहला match मिलते ही Python रुक जाता है।"
+      ],
+      "when": "['\"soap\"','\"rice\"','\"tea\"'].indexOf(i)>=0",
+      "q": [
+       "{i} in [\"soap\", \"rice\", \"tea\"]",
+       "True"
+      ],
+      "out": "True\n"
+     },
+     {
+      "l": 3,
+      "say": [
+       "No item is *exactly* the same, so *False*.",
+       "कोई भी item *बिल्कुल* वैसा नहीं है, इसलिए *False*।"
+      ],
+      "when": "['\"soap\"','\"rice\"','\"tea\"'].indexOf(i)<0",
+      "q": [
+       "{i} in [\"soap\", \"rice\", \"tea\"]",
+       "False"
+      ],
+      "out": "False\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "not in",
+     "not in"
+    ],
+    "code": "taken = [3, 7, 12]\nseat = {s}\nif seat not in taken:\n    print(\"You can sit here\")\nelse:\n    print(\"Sorry, taken\")",
+    "fields": [
+     {
+      "id": "s",
+      "label": [
+       "seat",
+       "seat"
+      ],
+      "value": 5,
+      "num": 1,
+      "min": 1,
+      "top": 40
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "These seats are taken.",
+       "ये seats भर चुकी हैं।"
+      ],
+      "set": {
+       "taken": "[3, 7, 12]"
+      },
+      "strip": {
+       "rows": [
+        [
+         "taken",
+         "3|7|12",
+         "0",
+         ""
+        ]
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "The seat that you want.",
+       "जो seat आपको चाहिए।"
+      ],
+      "set": {
+       "seat": "{s}"
+      },
+      "strip": {
+       "rows": [
+        [
+         "taken",
+         "3|7|12",
+         "0",
+         ""
+        ],
+        [
+         "seat",
+         "{s}|",
+         "0",
+         ""
+        ]
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "{s} is in the list, so *not in* is *False*.",
+       "{s} list में है, इसलिए *not in* का जवाब *False* है।"
+      ],
+      "when": "[3,7,12].indexOf(s)>=0",
+      "q": [
+       "{s} not in [3, 7, 12]",
+       "False"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "taken",
+         "3|7|12",
+         "0",
+         "{=[3,7,12].indexOf(s)}"
+        ],
+        [
+         "seat",
+         "{s}|",
+         "0",
+         "",
+         "no"
+        ]
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "{s} is nowhere in the list, so *not in* is *True*.",
+       "{s} list में कहीं नहीं है, इसलिए *not in* का जवाब *True* है।"
+      ],
+      "when": "[3,7,12].indexOf(s)<0",
+      "q": [
+       "{s} not in [3, 7, 12]",
+       "True"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "taken",
+         "3|7|12",
+         "0",
+         ""
+        ],
+        [
+         "seat",
+         "{s}|",
+         "0",
+         "",
+         "ok"
+        ]
+       ]
+      }
+     },
+     {
+      "l": 4,
+      "say": [
+       "The seat is free. Now try 7 or 12.",
+       "seat ख़ाली है। अब 7 या 12 डालकर देखिए।"
+      ],
+      "when": "[3,7,12].indexOf(s)<0",
+      "out": "You can sit here\n"
+     },
+     {
+      "l": 6,
+      "say": [
+       "The else block runs. Now try another seat.",
+       "else वाला block चला। अब कोई दूसरी seat डालिए।"
+      ],
+      "when": "[3,7,12].indexOf(s)>=0",
+      "out": "Sorry, taken\n"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "email",
+   "level": 1,
+   "title": [
+    "Does it look like an email address?",
+    "क्या यह email address जैसा है?"
+   ],
+   "goal": [
+    "Every email address has an @ in it. One question finds the mistake.",
+    "हर email address में @ होता है। एक सवाल ग़लती पकड़ लेता है।"
+   ],
+   "code": "typed = \"meera.example.com\"\nprint(\".\" in typed)\nprint(\"@\" in typed)\nif \"@\" not in typed:\n    print(\"Please check your email address\")",
+   "lines": [
+    [
+     1,
+     [
+      "Something is missing here.",
+      "यहाँ कुछ छूट गया है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "There are dots: True.",
+      "dot तो हैं: True।"
+     ]
+    ],
+    [
+     3,
+     [
+      "No @ anywhere: False.",
+      "@ कहीं नहीं: False।"
+     ]
+    ],
+    [
+     4,
+     [
+      "It is missing, so not in gives True.",
+      "@ नहीं है, इसलिए not in का जवाब True।"
+     ]
+    ],
+    [
+     5,
+     [
+      "The message appears.",
+      "message दिखता है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "notice",
+   "level": 1,
+   "title": [
+    "Read the notice board",
+    "notice board पढ़िए"
+   ],
+   "goal": [
+    "Python finds any piece of a text, even half a word. It does not know what a word is.",
+    "Python text का कोई भी टुकड़ा ढूँढ लेता है, आधा शब्द भी। उसे नहीं पता कि शब्द क्या होता है।"
+   ],
+   "code": "notice = \"Football practice on Sunday\"\nprint(\"Sunday\" in notice)\nprint(\"sunday\" in notice)\nprint(\"ball\" in notice)\nprint(\"on Sun\" in notice)",
+   "lines": [
+    [
+     1,
+     [
+      "One text.",
+      "एक text।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Found: True.",
+      "मिला: True।"
+     ]
+    ],
+    [
+     3,
+     [
+      "A small s is another letter: False.",
+      "छोटा s दूसरा अक्षर है: False।"
+     ]
+    ],
+    [
+     4,
+     [
+      "ball is a piece of Football: True.",
+      "ball, Football का टुकड़ा है: True।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Spaces count too, and here everything fits: True.",
+      "space भी गिना जाता है, और यहाँ सब मिल गया: True।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "bag",
+   "level": 2,
+   "title": [
+    "Pack the cricket bag",
+    "cricket का bag लगाइए"
+   ],
+   "goal": [
+    "A first look at a list: three things in one box.",
+    "list से पहली मुलाक़ात: एक ही box में तीन चीज़ें।"
+   ],
+   "code": "bag = [\"bat\", \"gloves\", \"helmet\"]\nprint(\"gloves\" in bag)\nprint(\"glove\" in bag)\nif \"ball\" not in bag:\n    print(\"Somebody must bring a ball\")",
+   "lines": [
+    [
+     1,
+     [
+      "A list with three items.",
+      "तीन items की list।"
+     ]
+    ],
+    [
+     2,
+     [
+      "A whole item: True.",
+      "पूरा item मिला: True।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Without the s it is not equal to any item: False.",
+      "s के बिना यह किसी item के बराबर नहीं: False।"
+     ]
+    ],
+    [
+     4,
+     [
+      "There is no ball: True.",
+      "ball नहीं है: True।"
+     ]
+    ],
+    [
+     5,
+     [
+      "So the block runs.",
+      "इसलिए block चला।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "platforms",
+   "level": 3,
+   "title": [
+    "Number or text?",
+    "number या text?"
+   ],
+   "goal": [
+    "A list looks for equal values. The number 4 and the text \"4\" are not equal.",
+    "list में बराबर value ढूँढी जाती है। number 4 और text \"4\" बराबर नहीं हैं।"
+   ],
+   "code": "platforms = [2, 4, 14]\ntyped = \"4\"\nprint(typed in platforms)\nprint(int(typed) in platforms)\nprint(1 in platforms)\nprint(\"1\" in \"2, 4, 14\")",
+   "lines": [
+    [
+     1,
+     [
+      "Three numbers.",
+      "तीन numbers।"
+     ]
+    ],
+    [
+     2,
+     [
+      "A text, as it comes from input().",
+      "एक text, जैसा input() से आता है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "A text among numbers: False.",
+      "numbers के बीच text: False।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Now it is a number: True.",
+      "अब यह number है: True।"
+     ]
+    ],
+    [
+     5,
+     [
+      "No item is equal to 1. 14 does not help: False.",
+      "कोई item 1 के बराबर नहीं। 14 से काम नहीं चलेगा: False।"
+     ]
+    ],
+    [
+     6,
+     [
+      "In a text, 1 is found inside 14: True.",
+      "text में 14 के अंदर 1 मिल जाता है: True।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "sweets",
+   "level": 3,
+   "title": [
+    "No sugar for them",
+    "इनके लिए बिना चीनी"
+   ],
+   "goal": [
+    "A for loop goes through the guests, and in looks at a second list.",
+    "for loop मेहमानों पर चलता है, और in दूसरी list में देखता है।"
+   ],
+   "code": "guests = [\"Joya\", \"Kabir\", \"Leela\"]\nno_sugar = [\"Kabir\"]\nfor name in guests:\n    if name in no_sugar:\n        print(name, \"gets fruit\")\n    else:\n        print(name, \"gets kheer\")",
+   "lines": [
+    [
+     1,
+     [
+      "All the guests.",
+      "सारे मेहमान।"
+     ]
+    ],
+    [
+     2,
+     [
+      "A list may have only one item.",
+      "list में सिर्फ़ एक item भी हो सकता है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "One guest after the other.",
+      "एक के बाद एक मेहमान।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Is this name in the second list?",
+      "क्या यह नाम दूसरी list में है?"
+     ]
+    ],
+    [
+     5,
+     [
+      "Only for Kabir.",
+      "सिर्फ़ Kabir के लिए।"
+     ]
+    ],
+    [
+     7,
+     [
+      "For the others.",
+      "बाक़ी सबके लिए।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "letters",
+   "level": 4,
+   "title": [
+    "Which letters are still missing?",
+    "कौन-से अक्षर अभी बाक़ी हैं?"
+   ],
+   "goal": [
+    "The heart of a word game: show the letters that were guessed, hide the rest.",
+    "शब्द वाले खेल का असली हिस्सा: जो अक्षर बूझ लिए, वे दिखाओ, बाक़ी छिपाओ।"
+   ],
+   "code": "secret = \"papaya\"\nguessed = \"ap\"\nmissing = 0\nfor letter in secret:\n    if letter in guessed:\n        print(letter, end=\" \")\n    else:\n        print(\"_\", end=\" \")\n        missing += 1\nprint()\nprint(\"Missing:\", missing)",
+   "lines": [
+    [
+     1,
+     [
+      "The secret word.",
+      "छिपा हुआ शब्द।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The letters so far.",
+      "अब तक के अक्षर।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Nothing counted yet.",
+      "अभी कुछ नहीं गिना।"
+     ]
+    ],
+    [
+     4,
+     [
+      "One letter at a time.",
+      "एक-एक अक्षर।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Was this letter guessed?",
+      "क्या यह अक्षर बूझा गया?"
+     ]
+    ],
+    [
+     6,
+     [
+      "Yes: show it on the same line.",
+      "हाँ: उसी line पर दिखाओ।"
+     ]
+    ],
+    [
+     8,
+     [
+      "No: show a line.",
+      "नहीं: _ दिखाओ।"
+     ]
+    ],
+    [
+     9,
+     [
+      "Count it.",
+      "इसे गिनो।"
+     ]
+    ],
+    [
+     10,
+     [
+      "End the line.",
+      "line ख़त्म।"
+     ]
+    ],
+    [
+     11,
+     [
+      "Only the y is missing.",
+      "सिर्फ़ y बाक़ी है।"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# Which line says False? Decide first, then run it.\nplaces = [\"Digha\", \"Puri\", \"Goa\"]\nprint(\"Goa\" in places)\nprint(\"Pur\" in places)\nprint(\"Pur\" in \"Puri\")\nprint(\"Agra\" not in places)",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "email",
+   "title": [
+    "A web address",
+    "website का पता"
+   ],
+   "text": [
+    "A web address must have a dot. This program always shows the warning. Repair the if line.",
+    "website के पते में dot होना चाहिए। यह program हमेशा चेतावनी देता है। if वाली line ठीक कीजिए।"
+   ],
+   "start": "address = \"example.org\"\nif \".\" in address:\n    print(\"The dot is missing\")\nelse:\n    print(\"Looks fine\")\n",
+   "solution": "address = \"example.org\"\nif \".\" not in address:\n    print(\"The dot is missing\")\nelse:\n    print(\"Looks fine\")",
+   "hint": [
+    "The warning belongs to an address where the dot is not in the text.",
+    "चेतावनी तब आनी चाहिए, जब dot text में न हो।"
+   ],
+   "cases": [
+    {
+     "address": "\"exampleorg\""
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "notice",
+   "title": [
+    "Exam or holiday?",
+    "परीक्षा या छुट्टी?"
+   ],
+   "text": [
+    "The program looks for the wrong spelling and finds nothing. Let it find the holiday.",
+    "program ग़लत लिखा शब्द ढूँढ रहा है, इसलिए कुछ नहीं मिलता। इसे छुट्टी ढूँढने दीजिए।"
+   ],
+   "start": "news = \"Friday is a Holiday\"\nprint(\"Stay at home:\", \"holiday\" in news)\n",
+   "solution": "news = \"Friday is a Holiday\"\nprint(\"Stay at home:\", \"Holiday\" in news)",
+   "hint": [
+    "Look at the first letter in the news.",
+    "news में पहला अक्षर देखिए।"
+   ],
+   "cases": [
+    {
+     "news": "\"Friday is a school day\""
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "bag",
+   "title": [
+    "Do we have to buy it?",
+    "क्या ख़रीदना पड़ेगा?"
+   ],
+   "text": [
+    "Print Buy salt only when salt is not in the kitchen list.",
+    "Buy salt तभी print हो, जब salt रसोई की list में न हो।"
+   ],
+   "start": "kitchen = [\"flour\", \"sugar\", \"oil\"]\nprint(\"Buy salt\")\n",
+   "solution": "kitchen = [\"flour\", \"sugar\", \"oil\"]\nif \"salt\" not in kitchen:\n    print(\"Buy salt\")\nelse:\n    print(\"We have salt\")",
+   "hint": [
+    "if \"salt\" not in kitchen: and an else with: We have salt",
+    "if \"salt\" not in kitchen: और else में: We have salt"
+   ],
+   "cases": [
+    {
+     "kitchen": "[\"salt\", \"oil\"]"
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "platforms",
+   "title": [
+    "The lucky number",
+    "किस्मत वाला number"
+   ],
+   "text": [
+    "Coupon 21 has won, but the program says False. The coupon was typed as a text.",
+    "coupon 21 जीता है, पर program False कहता है। coupon का number text बनकर आया है।"
+   ],
+   "start": "winners = [8, 21, 34]\ncoupon = \"21\"\nprint(\"Winner:\", coupon in winners)\n",
+   "solution": "winners = [8, 21, 34]\ncoupon = \"21\"\nprint(\"Winner:\", int(coupon) in winners)",
+   "hint": [
+    "Make a number out of the text before you search.",
+    "ढूँढने से पहले text से number बनाइए।"
+   ],
+   "cases": [
+    {
+     "coupon": "\"2\""
+    },
+    {
+     "coupon": "\"34\""
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "sweets",
+   "title": [
+    "Who has not paid?",
+    "किसने पैसे नहीं दिए?"
+   ],
+   "text": [
+    "Show only the names that are not in the paid list, one below the other.",
+    "सिर्फ़ वे नाम दिखाइए, जो paid list में नहीं हैं, एक के नीचे एक।"
+   ],
+   "start": "group = [\"Mina\", \"Nadim\", \"Omkar\"]\npaid = [\"Nadim\"]\nfor person in group:\n    print(person)\n",
+   "solution": "group = [\"Mina\", \"Nadim\", \"Omkar\"]\npaid = [\"Nadim\"]\nfor person in group:\n    if person not in paid:\n        print(person)",
+   "hint": [
+    "Put an if inside the loop: if person not in paid:",
+    "loop के अंदर एक if लगाइए: if person not in paid:"
+   ],
+   "cases": [
+    {
+     "paid": "[\"Mina\", \"Omkar\"]"
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "like": "letters",
+   "title": [
+    "Count the digits",
+    "अंक गिनिए"
+   ],
+   "text": [
+    "How many digits are in this bus number? The digits are ready in one text.",
+    "इस bus number में कितने अंक हैं? सारे अंक एक text में तैयार हैं।"
+   ],
+   "start": "bus = \"WB39A 4417\"\ndigits = \"0123456789\"\ncount = 0\nfor sign in bus:\n    count += 1\nprint(\"Digits:\", count)\n",
+   "solution": "bus = \"WB39A 4417\"\ndigits = \"0123456789\"\ncount = 0\nfor sign in bus:\n    if sign in digits:\n        count += 1\nprint(\"Digits:\", count)",
+   "hint": [
+    "Count only when the sign is in digits.",
+    "तभी गिनिए, जब sign, digits में हो।"
+   ],
+   "cases": [
+    {
+     "bus": "\"DL1C\""
+    }
+   ]
+  }
+ ],
+ "hero": "bag = [\"bat\", \"gloves\"]\nprint(\"bat\" in bag)\nif \"ball\" not in bag:\n    print(\"Bring a ball\")"
+}
