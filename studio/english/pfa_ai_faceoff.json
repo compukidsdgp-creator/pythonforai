@@ -24,7 +24,7 @@
   "It turned off the internet, reloaded the page, and typed in wrong amounts. All three apps passed eleven tests!"
  ],
  "hundred": [
-  "One of them is a nice little test: a hundred split by three. Everyone's share is thirty-three point three three, and one cent is left over.",
+  "One of them is a nice little test: a hundred split by three. Everyone's share is thirty-three point three three, and one tiny coin is left over.",
   "All three apps count in the smallest coin, in whole numbers, and add the one that's left to one friend's share. That's why everything adds up to exactly zero."
  ],
  "trip": [
