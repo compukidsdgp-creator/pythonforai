@@ -34,7 +34,11 @@ python desk.py claims.xlsx
 
 The AI gets only the Note column, not the columns with names and amounts. A name inside a note is still there. Everything stays on your computer.
 
-Your own heads: change `HEADS` in `desk.py`.
+## Make it your own
+
+Change `HEADS` in `desk.py`: the name of each head, then a few words that explain it. We tried it with a small shop (stock, rent and light, staff, transport): all 7 clear rows of 8 came out right, and "about 120" stayed yellow, because it is not a number.
+
+No Python? Copy `prompt.md` into a chat app, add only your notes below it, write the heads into your sheet, and let `=SUMIF(E:E,"Food",D:D)` add them up. Our small model did 9 of 10 notes with it and marked one as Check. Look at every head: a wrong one is not always yellow.
 
 ## The 6-row test, by hand
 
