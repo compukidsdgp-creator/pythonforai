@@ -13,7 +13,7 @@ UA = {"User-Agent": "pythonforai-video/1.0 (https://pythonforai.in)"}
 API = "https://commons.wikimedia.org/w/api.php?"
 get = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40).read()
 found, n = [], 0
-for q in ("smartphone Unsplash", "man smartphone laptop Unsplash", "phone hand desk Unsplash", "texting Unsplash", "using phone Unsplash", "man walking Unsplash", "man standing Unsplash", "person entrance Unsplash"):
+for q in ("intitle:smartphone Unsplash", "intitle:phone Unsplash", "intitle:iPhone Unsplash", "intitle:texting Unsplash", "intitle:laptop phone Unsplash"):
     u = API + urllib.parse.urlencode(dict(action="query", format="json", generator="search", gsrsearch=f'{q} filetype:bitmap incategory:"CC-Zero"|"CC-Zero"', gsrnamespace=6, gsrlimit=30, prop="imageinfo", iiprop="url|extmetadata|size", iiurlwidth=1280))
     u2 = API + urllib.parse.urlencode(dict(action="query", format="json", generator="search", gsrsearch=f"{q} haslicense:unrestricted filetype:bitmap", gsrnamespace=6, gsrlimit=30, prop="imageinfo", iiprop="url|extmetadata|size", iiurlwidth=1280))
     pages = json.loads(get(u2)).get("query", {}).get("pages", {})
@@ -23,15 +23,15 @@ for q in ("smartphone Unsplash", "man smartphone laptop Unsplash", "phone hand d
         i = p["imageinfo"][0]
         m = i["extmetadata"]
         lic = m.get("LicenseShortName", {}).get("value", "")
-        if not re.search(r"CC0|public domain", lic, re.I) or i["width"] < i["height"] or k >= 8 or p["title"] in [f["title"] for f in found]:
+        if not re.search(r"CC0|public domain", lic, re.I) or i["width"] < i["height"] * .9 or k >= 12 or p["title"] in [f["title"] for f in found]:
             continue
         try:
             (OUT / f"{n:02d}.jpg").write_bytes(get(i["thumburl"]))
         except Exception as e:
             print(e)
-            time.sleep(5)
+            time.sleep(12)
             continue
-        time.sleep(1.5)
+        time.sleep(4)
         found.append(dict(n=n, q=q, title=p["title"], lic=lic, by=re.sub("<[^>]+>", "", m.get("Artist", {}).get("value", ""))[:80], page=i["descriptionurl"]))
         n, k = n + 1, k + 1
 (OUT / "list.json").write_text(json.dumps(found, ensure_ascii=False, indent=1), encoding="utf-8")
