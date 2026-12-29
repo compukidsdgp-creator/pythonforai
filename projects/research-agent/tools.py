@@ -46,7 +46,12 @@ def read(title, look_for, room=3000):
         if not score(i) or used + len(lines[i]) > room: break
         take.append(i); used += len(lines[i])
     if not take: return f"The page {page['title']} says nothing about: {look_for}"
-    return f"PAGE {page['title']}\n" + "\n".join(f"{i + 1}: {lines[i]}" for i in sorted(take))
+    return numbered(page["title"], sorted(take))
+
+
+def numbered(title, which=None):
+    """The sentences of a page with their numbers, the way the AI gets to see them."""
+    return f"PAGE {title}\n" + "\n".join(f"{i + 1}: {pages[title][i]}" for i in (range(len(pages[title])) if which is None else which))
 
 
 def note(page, lines):

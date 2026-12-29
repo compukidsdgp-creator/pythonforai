@@ -1,0 +1,156 @@
+{
+ "video": "pfa_research_agent",
+ "name": "AI research agent",
+ "title": "Build an AI research agent in Python, free",
+ "h1": "An AI agent that shows its proof",
+ "dek": "It searches, reads and takes notes by itself, and every sentence of its report stands next to a real quote. It runs on your own computer, without an API key.",
+ "description": "Build a free AI research agent in Python with Ollama and Qwen 3.5: three tools, one loop, and a check that looks for the proof of every sentence.",
+ "card": "A free agent that searches, reads and proves every sentence.",
+ "thumb_alt": "AI agent: an octopus, a small yellow submarine and a label with the word proof",
+ "category": "Projects",
+ "tech": "AI agents",
+ "stack": [
+  "Python",
+  "Ollama",
+  "Qwen 3.5",
+  "Wikipedia API"
+ ],
+ "level": "You know functions, lists and loops in Python.",
+ "project": "projects/research-agent",
+ "files": [
+  "agent.py",
+  "tools.py",
+  "check.py"
+ ],
+ "steps": [
+  {
+   "file": "tools.py",
+   "lines": [
+    "def search",
+    "for p in found)"
+   ],
+   "title": "Search",
+   "text": "A small question to Wikipedia. Back come the names of up to 5 pages, with a few words from each."
+  },
+  {
+   "file": "tools.py",
+   "lines": [
+    "def read",
+    "return numbered(page"
+   ],
+   "title": "Read, with numbers",
+   "text": "Python cuts the page into sentences and numbers them. Only the ones that fit go to the AI, because a small model has a small memory."
+  },
+  {
+   "file": "tools.py",
+   "lines": [
+    "def note",
+    "pages.\""
+   ],
+   "title": "A note is always real",
+   "text": "The AI names only the numbers. Python copies the sentences. So a note can be a bad choice, but it cannot be invented."
+  },
+  {
+   "file": "agent.py",
+   "lines": [
+    "def think",
+    "return r.json()"
+   ],
+   "title": "Ask the model",
+   "text": "The whole talk so far goes to the model on your computer. It answers with the tool that it wants to use next."
+  },
+  {
+   "file": "agent.py",
+   "lines": [
+    "def research",
+    "return tools.notes"
+   ],
+   "title": "The loop",
+   "text": "Think, act, look, think again. It needs 5 notes from 2 pages before it may stop, and 14 rounds are the limit."
+  },
+  {
+   "file": "check.py",
+   "lines": [
+    "def share",
+    "if have else 0"
+   ],
+   "title": "The red pen",
+   "text": "How many of the important words of a sentence are in one quote? Half of them must be there, and every number."
+  },
+  {
+   "file": "agent.py",
+   "lines": [
+    "def report",
+    "return good, out, first"
+   ],
+   "title": "One chance to repair",
+   "text": "Sentences without proof go back to the AI once. What still has no proof is left out."
+  }
+ ],
+ "chapters": [
+  [
+   0,
+   "The question"
+  ],
+  [
+   28,
+   "Chatbot or agent?"
+  ],
+  [
+   55,
+   "Get ready"
+  ],
+  [
+   73,
+   "Three tools"
+  ],
+  [
+   99,
+   "The loop"
+  ],
+  [
+   123,
+   "The real run"
+  ],
+  [
+   146,
+   "The answer"
+  ],
+  [
+   164,
+   "The sentence that nobody said"
+  ],
+  [
+   182,
+   "Python takes the red pen"
+  ],
+  [
+   208,
+   "More questions"
+  ],
+  [
+   227,
+   "Give it a new tool"
+  ],
+  [
+   244,
+   "The whole journey"
+  ],
+  [
+   258,
+   "Take the code"
+  ],
+  [
+   272,
+   "Your challenge"
+  ]
+ ],
+ "run_lead": "The red pen without the AI: three sentences, two quotes. One sentence was invented. Nothing to install.",
+ "setup": "<li><b>Install Python and Ollama</b>Python 3.10 or newer from <code>python.org</code>, Ollama from <code>ollama.com/download</code>. 8 GB RAM is needed, 16 is better.</li>\n<li><b>Get the library and the model</b>The model Qwen 3.5 (4B) is a download of 3.3 GB, one time.<div class=\"cmd\"><span>pip install requests</span><button>Copy</button></div><div class=\"cmd\"><span>ollama pull qwen3.5:4b</span><button>Copy</button></div></li>\n<li><b>Take the code</b>Download the project and open a terminal in its folder. In <code>tools.py</code>, put your own project page or e-mail into <code>HEADERS</code>, because Wikipedia wants to know who is asking.</li>\n<li><b>Ask your question</b>Watch every step. The report is also saved in the folder <code>reports</code>.<div class=\"cmd\"><span>python agent.py \"Why do cats purr?\"</span><button>Copy</button></div></li>\n<li><b>Read one quote</b>Pick one sentence and read its quote. Does it really say the same? Python compares words, not the meaning.</li>",
+ "know": "<div><h3>What is the difference to a chatbot?</h3><p>A chatbot answers once. An agent works in a loop: it chooses a step, looks at the result and chooses again, until it knows enough.</p></div><div><h3>How fast is it?</h3><p>On 4 processor cores without a graphics card, our three questions took 217, 356 and 495 seconds on 29 December 2026. An almost identical version was more than twice as fast a few hours earlier, so expect big differences.</p></div><div><h3>Is it free?</h3><p>Yes. Ollama and the model run on your computer, and Wikipedia’s API needs no key. There is no bill and no daily limit of a company, only Wikipedia’s own limits. A few questions are fine, hundreds in a row are not.</p></div><div><h3>Can the report still be wrong?</h3><p>Yes. Wikipedia can be wrong, and a sentence can use the words of a quote in a wrong way. Read the quotes before you use a report. Do not use it for news, health, legal or money questions.</p></div><div><h3>It says that the model did not answer</h3><p>Start Ollama, then run <code>ollama pull qwen3.5:4b</code> once.</p></div><div><h3>It stopped after 14 rounds</h3><p>That is the limit in <code>STEPS</code>. It happened in two of our three runs. The report is still written, from the notes it has.</p></div><div><h3>My computer is slow</h3><p>Close other programs first. Then try the smaller <code>qwen3.5:2b</code> in <code>MODEL</code>. We did not test that one, and smaller models make more mistakes.</p></div><div><h3>Can it read my own files?</h3><p>Yes, with a new tool of 8 lines. The README shows it. Your files stay on your computer.</p></div>",
+ "github": "The agent, 19 tests and our three real runs with every step, under the MIT licence.",
+ "turn": "Ask your agent something strange. Then read one quote yourself and tell us: did it pass or fail?",
+ "share": "A free AI research agent in Python that proves every sentence: ",
+ "needs": "Python 3.10+, Ollama, 8 GB RAM, about 4 GB of free space",
+ "seconds": 300
+}

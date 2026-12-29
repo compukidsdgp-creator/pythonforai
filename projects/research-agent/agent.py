@@ -109,13 +109,16 @@ def report(question, notes, show=print):
     return good, out, first
 
 
+def link(page): return "" if page.endswith(".txt") else f", https://en.wikipedia.org/wiki/{page.replace(' ', '_')}"      # your own files have no link
+
+
 def main(question):
     start = time.time(); print("Question:", question, "\n")
     notes = research(question)
     if not notes: return print("\nNo notes, so no report. Try simpler words.")
     good, out, first = report(question, notes)
     text = " ".join(good); used = sorted({int(n) for n in cited(text)})
-    sources = [f"[{i}] “{notes[i - 1]['quote']}” {notes[i - 1]['page']}, https://en.wikipedia.org/wiki/{notes[i - 1]['page'].replace(' ', '_')}" for i in used]
+    sources = [f"[{i}] “{notes[i - 1]['quote']}” {notes[i - 1]['page']}{link(notes[i - 1]['page'])}" for i in used]
     print("\nReport\n" + text + "\n\n" + "\n".join(sources))
     for s, why in out: print("Taken out:", s, f"({why})")
     print(f"\n{len(good)} sentence(s), each with its quote. {len(out)} taken out. {time.time() - start:.0f} seconds.")
