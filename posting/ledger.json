@@ -61,7 +61,11 @@
       2,
       3
     ],
-    "pfa_research_agent": []
+    "pfa_research_agent": [
+      1,
+      2,
+      3
+    ]
   },
   "reels_approved": {
     "pfa_weather_alert": "2026-12-27",
