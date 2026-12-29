@@ -1,9 +1,6 @@
 {
  "when": "2026-12-29",
  "shots": [
-  "rain_a",
-  "rain_b",
-  "rain_c",
   "person_a",
   "person_b",
   "person_c",
@@ -20,11 +17,6 @@
   "phone_c"
  ],
  "phone_seen": "[True, True]",
- "city": "Chennai",
- "rain_run": [
-  ""
- ],
- "rain_got": [],
  "person_line": "29 Dec, 08:42:35 PM — 1 person(s) — alert sent ✅",
  "person_got": [
   "🚨 Person detected (1) — 29 Dec, 08:42:35 PM"
@@ -32,24 +24,6 @@
  "phone_got": [
   "📵 Put me down! 5 seconds on the phone. Back to study."
  ],
- "night_1": [
-  "BAD  Home page       0.68 s  the words “Python for AI” are missing",
-  "BAD  Blog            0.66 s  the words “Tips for Learners” are missing",
-  "BAD  Roadmap         0.65 s  the words “Learning Roadmap Generator” are missing",
-  "BAD  Privacy         0.67 s  the words “Privacy Policy” are missing",
-  "OK   Practice page   0.04 s  ",
-  "Message: 🔴 Home page: the words “Python for AI” are missing | 🔴 Blog: the words “Tips for Learners” are missing | 🔴 Roadmap: the words “Learning Roadmap Generator” are missing | 🔴 Privacy: the words “Privacy Policy” are missing (Telegram is not set up)"
- ],
- "night_2": [
-  "BAD  Home page       0.60 s  the words “Python for AI” are missing",
-  "BAD  Blog            0.67 s  the words “Tips for Learners” are missing",
-  "BAD  Roadmap         0.63 s  the words “Learning Roadmap Generator” are missing",
-  "BAD  Privacy         2.29 s  the words “Privacy Policy” are missing",
-  "OK   Practice page   0.04 s  ",
-  "OK   Broken page     0.60 s  ",
-  "Nothing changed, so no message."
- ],
- "night_report": "# Morning report\n\n**2 of 6 websites are fine.** Checked on 29 December 2026, 20:44 UTC.\n\n| | Website | Time | Certificate | Note |\n|---|---|---|---|---|\n| ❌ | [Home page](https://pythonforai.in/) | 0.60 s | 82 days | the words “Python for AI” are missing |\n| ❌ | [Blog](https://pythonforai.in/blog.html) | 0.67 s | 82 days | the words “Tips for Learners” are missing |\n| ❌ | [Roadmap](https://pythonforai.in/roadmap.html) | 0.63 s | 82 days | the words “Learning Roadmap Generator” are missing |\n| ❌ | [Privacy](https://pythonforai.in/privacy.html) | 2.29 s | 82 days | the words “Privacy Policy” are missing |\n| ✅ | [Practice page](https://example.com/) | 0.04 s | 55 days |  |\n| ✅ | [Broken page](https://pythonforai.in/this-page-is-missing) | 0.60 s | 82 days |  |\n",
  "photos": {
   "person": {
    "file": "person.jpg",
