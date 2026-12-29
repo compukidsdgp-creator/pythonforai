@@ -20,12 +20,12 @@
   "Part one: tell the AI exactly what you want. If you only say, make me an expense app, it has to guess everything else.",
   "So be clear. First: everything in a single file, with no libraries and no server. One file is easy to paste on a phone.",
   "Next, say what's on the screen. This month's total on top, today's below it. Type an amount, tap a category, saved.",
-  "Also ask for big buttons, data that stays on the phone, and your own currency. And at the end: give me only the code."
+  "Also ask for data that stays on the phone, big buttons, and your currency. Ours is rupees. Last line: give me only the code."
  ],
  "code": [
   "Back came a hundred and thirty lines of code. You don't need to understand it all, but look at three places.",
   "First, local storage. That's what keeps your entries on your phone.",
-  "Second, the app counts in the smallest coin. Forty-five fifty is stored as four thousand five hundred and fifty. Whole numbers add up without decimal mistakes.",
+  "Second, the app counts in paise, India's cents. Forty-five fifty is stored as four thousand five hundred fifty. Whole numbers add up without decimal mistakes.",
   "Third, if you type zero or a negative number, it won't save the entry. We checked, and that really works."
  ],
  "publish": [
@@ -44,7 +44,7 @@
  "fix": [
   "Part four: get the problems fixed. Write a second message in the same chat, with one important rule. I only have a phone, so give me every file as text.",
   "This time we got four files. A new index, S W dot J S, which makes it work offline, a manifest with the app's name, and the icon.",
-  "And here's the fun part: the icon is text too! It says, draw a dark square, with a green sign in it.",
+  "And here's the fun part: the icon is text too! It says, draw a dark square, with a green rupee sign in it.",
   "On GitHub, open the old index file, tap the pencil, and replace all the code. Then add the other three as new files, with exactly the same names."
  ],
  "install": [
