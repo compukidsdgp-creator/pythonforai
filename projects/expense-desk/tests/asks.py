@@ -25,3 +25,7 @@ ASKS = [
     ("Total amount of all claims dated on a Saturday or Sunday", lambda R: sum(r[3] for r in R if r[0].weekday() > 4)),
     ('For row 2: show "Ask the manager" when the amount is more than 2000, otherwise "OK"', lambda R: "Ask the manager" if R[0][3] > 2000 else "OK"),
 ]
+
+# The 6-row test: a tiny sheet whose answers you can work out in your head.
+MINI = [(date(2026, 11, 2), "Kabir", "tea", 100, "Food"), (date(2026, 11, 7), "Asha", "cab", 3000, "Travel"), (date(2026, 12, 6), "Asha", "bus", 200, "Travel"),
+        (date(2026, 11, 10), "Kabir", "lunch", 300, "Food"), (date(2026, 11, 11), "Ravi", "lunch", 50, "Food"), (date(2026, 12, 9), "Kabir", "taxi", 1500, "Travel")]
