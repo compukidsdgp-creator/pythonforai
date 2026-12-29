@@ -30,8 +30,8 @@ def search(query):
 
 def cut(text):
     """Cut a page into sentences. Headings and very short lines are left out."""
-    text = re.sub(r"\b([A-Z]|e\.g|i\.e|cf|al|c|ca|sp|spp|vs|Dr|St)\.\s", "\\1.\u00a0", text)
-    return [s.strip().replace("\u00a0", " ") for s in re.split(r"(?<=[.!?])\s+(?=[A-Z\"'(])|\n+", text) if len(s) > 40 and not s.startswith("=")]
+    text = re.sub(r"\b([A-Z]|e\.g|i\.e|cf|al|c|ca|sp|spp|vs|Dr|St)\.\s", "\\1.\x00", text)
+    return [s.strip().replace("\x00", " ") for s in re.split(r"(?<=[.!?])\s+(?=[A-Z\"'(])|\n+", text) if len(s) > 40 and not s.startswith("=")]
 
 
 def read(title, look_for, room=3000):

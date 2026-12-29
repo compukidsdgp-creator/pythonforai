@@ -28,9 +28,10 @@ def check(report, quotes):
     """quotes: the notes, in the order [1], [2], ... Returns [(ok, sentence, reason)]."""
     out = []
     for s in sentences(report):
+        if s[-1] not in ".!?": s += "."
         numbers = [int(n) for box in re.findall(r"\[([\d, ]+)\]", s) for n in re.findall(r"\d+", box)]
         plain = re.sub(r"[\s,]*\[[\d, ]+\]", "", s)
-        named = share(plain, " ".join(quotes[n - 1] for n in numbers if 0 < n <= len(quotes)))
+        named = max((share(plain, quotes[n - 1]) for n in numbers if 0 < n <= len(quotes)), default=0)
         best = max(range(len(quotes)), key=lambda i: share(plain, quotes[i])) + 1
         if named < ENOUGH <= share(plain, quotes[best - 1]): numbers = [best]                 # right sentence, wrong number: Python repairs it
         fits = max(named, share(plain, quotes[best - 1]))

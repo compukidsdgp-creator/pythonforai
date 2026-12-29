@@ -29,7 +29,7 @@ def test_read_numbers_the_sentences_that_fit():
     assert "There is no page" in tools.read("Moon cheese", "x") and "says nothing about" in tools.read("Skin", "volcano")
 
 
-def test_cut_does_not_stop_at_a_short_form(): assert len(tools.cut("The species O. vulgaris has skin that can see light, e.g. Blue light in the deep sea. " + EYE)) == 2
+def test_cut_does_not_stop_at_a_short_form(): assert len(tools.cut("The species O. vulgaris has skin that can see light, e.g. Blue light in the deep sea. " + EYE)) == 2 and "described by Dr. Smith in his long book" in tools.cut("The octopus was first described by Dr. Smith in his long book about the sea.")[0]
 
 
 def test_a_note_is_a_real_quote():
@@ -47,6 +47,16 @@ def test_check():
 
 def test_a_wrong_or_missing_number_is_repaired():
     a, b = tools.cut(SKIN); assert [o[1] for o in check("Muscles pull the bags open, [1]. Octopuses have one type of light cell. The skin has thousands of small bags [9].", [EYE, a, b])] == ["Muscles pull the bags open [3].", "Octopuses have one type of light cell [1].", "The skin has thousands of small bags [2]."]
+
+
+def test_two_quotes_do_not_make_one_proof(): assert check("Tea cures cold feet [1][2].", ["Tea is green, my friend.", "Cold rain falls down."])[0][0] is False and check("Muscles pull the bags [1]", ["Muscles pull bags."])[0][1] == "Muscles pull the bags [1]."
+
+
+@pytest.mark.parametrize("args", [None, "x", [], {}, {"title": None, "look_for": None}, {"page": ["Octopus"], "lines": [1]}, {"query": 5}])
+def test_nonsense_from_the_model(monkeypatch, args):
+    for name in ("search", "read", "note", None):
+        monkeypatch.setattr(agent, "think", lambda m, t=True: {"role": "assistant", "content": None, "tool_calls": [{"function": {"name": name, "arguments": args}}]}); assert agent.research("x", show=lambda *_: 0) == []
+    assert agent.write("x", []) == ""
 
 
 def test_sentences_keep_their_source(): assert sentences("They see grey light only. [1] The skin has small bags [1][2].") == ["They see grey light only [1].", "The skin has small bags [1][2]."]
@@ -74,4 +84,4 @@ def test_it_stops(monkeypatch):
 
 def test_no_internet(monkeypatch):
     def broken(**_): raise requests.ConnectionError()
-    monkeypatch.setattr(tools, "ask", broken); assert "did not answer: ConnectionError" in agent.do("search", {"query": "octopus"}, set())
+    monkeypatch.setattr(tools, "ask", broken); assert "did not answer: ConnectionError" in agent.do("search", {"query": "octopus"}, (seen := set())) and not seen

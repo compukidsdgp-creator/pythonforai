@@ -57,7 +57,7 @@ def do(name, args, seen):
         if name == "read": return tools.read(args["title"], args["look_for"])
         if name == "note": return tools.note(args["page"], args["lines"])
     except KeyError as e: return f"The value {e} is missing."
-    except requests.RequestException as e: return f"The internet did not answer: {type(e).__name__}"
+    except requests.RequestException as e: seen.discard(key); return f"The internet did not answer: {type(e).__name__}. Try again."
     return f"There is no tool {name}."
 
 
@@ -68,13 +68,15 @@ def research(question, show=print):
         calls = answer.get("tool_calls") or []
         if not calls: messages.append({"role": "user", "content": "Use a tool. If you know enough, call finish."})
         for call in calls:
-            name, args = call["function"]["name"], call["function"]["arguments"]
+            name, args = str(call["function"].get("name")), call["function"].get("arguments")
+            args = {k: str(v) for k, v in args.items() if v} if isinstance(args, dict) else {}   # a small model sometimes sends nonsense
             show(f"{step:>2}  {name:<7}{' | '.join(str(v) for v in args.values())}")
             if name == "finish":
                 if len({n["page"] for n in tools.notes}) >= 2 and len(tools.notes) >= 5: return tools.notes
                 result = f"Not yet. You have {len(tools.notes)} notes from {len({n['page'] for n in tools.notes})} pages. You need 5 notes from 2 pages."
             else: result = do(name, args, seen)
             messages.append({"role": "tool", "tool_name": name, "content": result})
+    show(f"\nStopped after {STEPS} rounds.")
     return tools.notes
 
 
@@ -82,7 +84,7 @@ def write(question, notes, order=""):
     """A new, clean request: only the question and the quotes. So the report cannot use anything else."""
     quotes = "\n".join(f"[{i}] {n['quote']}" for i, n in enumerate(notes, 1))
     talk = [{"role": "system", "content": WRITE}, {"role": "user", "content": f"Question: {question}\n\nQuotes:\n{quotes}{order}"}]
-    return re.sub(r"\s+", " ", think(talk, False)["content"]).strip()
+    return re.sub(r"\s+", " ", think(talk, False).get("content") or "").strip()
 
 
 def cited(sentence):
@@ -98,9 +100,12 @@ def report(question, notes, show=print):
     if bad:
         show(f"\nPython found a problem, so the AI must repair it:\n{bad}")
         order = f"\n\nPython could not find these sentences in the quotes:\n{bad}\n\nWrite only these sentences again, one for each, closer to the words of a quote. Leave a sentence out if no quote says it."
-        for ok, s, why in check(write(question, notes, order), quotes):
+        again = check(write(question, notes, order), quotes)
+        for ok, s, why in again:
             if ok and cited(s) not in map(cited, good): good.append(s)
-            elif not ok: out.append((s, why))
+            else: out.append((s, "said already" if ok else why))
+        left = sum(not ok for ok, *_ in first) - len(again)
+        if left > 0: out.append((f"{left} sentence(s) that the AI dropped by itself", "no proof"))
     return good, out, first
 
 
@@ -121,4 +126,5 @@ def main(question):
 
 
 if __name__ == "__main__":
-    main(" ".join(sys.argv[1:]) or "Octopuses are colour-blind. How do they still match the colours around them?")
+    try: main(" ".join(sys.argv[1:]) or "Octopuses are colour-blind. How do they still match the colours around them?")
+    except requests.RequestException: sys.exit(f"The AI model did not answer. Start Ollama, then run: ollama pull {MODEL}")
