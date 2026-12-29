@@ -1,6 +1,6 @@
 # Mini CRM: from enquiry to sale
 
-Part 2 of the series "Business automation for freelancers". The invented clothing shop gets a diary of its customers: one card for each person with the whole story, one next step with a day for each open deal, and a list for today. Free, on your own computer.
+Part 2 of the series "Business automation for freelancers". The invented clothing shop gets a diary of its customers: one card for each person with the whole story, one next step with a day for each open deal, and a list for today. New customers come from the lead form, or you add them by hand. Free, on your own computer.
 
 ## Try it
 
@@ -36,11 +36,13 @@ Somebody writes with a phone number first and with an email later: two cards. Th
 
 The computer never joins by itself.
 
-## Three lines before a call (optional)
+## Three notes before a call (optional)
 
-With [Ollama](https://ollama.com) and `ollama pull qwen3.5:4b` (3.3 GB) an AI on your computer reads the story and writes what the customer wants, what happened last, and what to be careful about. Python compares every number with the story and throws away a line with a number that is not there. A wrong word is not found this way, so the whole story stays on the same page. The AI gets no phone number and no email address from the card. What you or a customer typed into a message, it can read.
+With [Ollama](https://ollama.com) and `ollama pull qwen3.5:4b` (3.3 GB) an AI on your computer reads a long story and points at the three notes to read first. It gives back only numbers of notes. Python checks them and shows your own notes, word for word. The AI gets no phone number and no email address of the card. What somebody typed into a message, it can read.
 
-MEASURED
+Our first try was different: the AI wrote three lines itself, for 14 invented customers. Every number was right, but some words were wrong. The plan said "Send photos", and the AI wrote "Do not send photos until after 2026-12-22". That try is kept in `tests/first_try.py` and `tests/first_try.json`.
+
+Measured on 29 December 2026 (computer with 4 processor cores, no graphics card): in 8 invented stories with 10 notes each we marked 2 notes that must not be missed, before the AI saw them. The AI pointed at 12 of these 16, in about 8 seconds for each story. It missed 4, for example "never call the home number". So the whole story always stays right below.
 
 ## Good to know
 
