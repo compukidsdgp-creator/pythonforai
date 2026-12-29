@@ -14,6 +14,16 @@ streamlit run desk.py --server.address localhost
 
 `practice.py` writes 18 invented enquiries into an empty `shop.db`. All names, numbers and prices are invented.
 
+For the button "Three notes before the call" you also need [Ollama](https://ollama.com), which runs an AI on your own computer, and its model, a download of 3.3 GB. Everything else works without it.
+
+```
+ollama pull qwen3.5:4b
+```
+
+## Make it your own
+
+Keep one clean copy of this folder for each client, so two shops never share a file. Write the client's name into `client.toml`, start `desk.py` without the practice data, and add the first customers by hand under People. It fits every business that talks to customers more than once: a coaching centre, a tailor, a repair shop.
+
 ## One file for part 1 and part 2
 
 Do you have part 1, the lead desk? Let both programs use the same file, then every new enquiry from the form appears here at once. Set `SHOP_DB` in every terminal before you start a program (no practice data then):
