@@ -74,6 +74,12 @@ def entry(x, status, **kw):
     return {"id": x["id"], "kind": x["kind"], **({"n": x["n"]} if x["kind"] == "reel" else {}), "platform": x["platform"], "status": status, "date": x["go"].date().isoformat(), **kw}
 
 
+def place(item, plan, ledger):
+    """Position in the freelancer series: after the earlier parts that are already public."""
+    out = {p["id"] for p in ledger["posts"] if p["kind"] == "long" and p["platform"] == "youtube" and p["status"] == "posted"}
+    return sum(v["id"] in out and v.get("series", 99) < item["series"] for v in plan["longs"])
+
+
 class Store:
     """The ledger in the repository. Each change is made on the newest copy and pushed before anything else happens."""
     def __init__(self, root=ROOT): self.root = root
@@ -180,8 +186,10 @@ class Poster:
             elif st["privacyStatus"] == "public":
                 self.store.put(entry(x, "posted", url=p["url"])); self.changed = True; self.live.append(f"YouTube: {label(x)} is public. {p['url']}")
                 if p["kind"] == "long":
-                    try: self.yt().to_playlist(vid, texts.playlist(x["item"]["playlist"]))
-                    except ApiError as e: self.say(f"{label(x)}: could not be added to its playlist ({e}).")
+                    it = x["item"]; own = it["playlist"]; both = [(own, None)] if "series" not in it else [(pl, place(it, plan, ledger) if pl == it.get("also", own) else None) for pl in (own, it.get("also")) if pl]
+                    for pl, n in both:
+                        try: self.yt().to_playlist(vid, texts.playlist(pl), n)
+                        except ApiError as e: self.say(f"{label(x)}: could not be added to its playlist ({e}).")
             elif ledger.get("paused") and not p.get("held"): self.yt().schedule(vid, None); self.store.put({**p, "held": True}); self.changed = True
             elif p.get("held") and not ledger.get("paused"):
                 go = max(at, self.now + timedelta(minutes=30)); self.yt().schedule(vid, go.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))

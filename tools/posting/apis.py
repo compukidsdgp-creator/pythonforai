@@ -73,10 +73,15 @@ class YouTube:
             self.uploads = [{"id": v["id"], "title": v["snippet"]["title"], "privacy": v["status"]["privacyStatus"], "day": v["snippet"]["publishedAt"]} for v in (self.get("videos", part="snippet,status", id=",".join(ids))["items"] if ids else [])]
         return self.uploads
 
-    def to_playlist(self, vid, pl):
+    def to_playlist(self, vid, pl, place=None):
+        """place = position in a series whose parts are not posted in order; YouTube puts it last without one."""
         have = {p["snippet"]["title"]: p["id"] for p in self.get("playlists", part="snippet", mine="true", maxResults=50).get("items", [])}
         pid = have.get(pl["title"]) or self.send("POST", "playlists", {"snippet": {**pl, "defaultLanguage": "en"}, "status": {"privacyStatus": "public"}}, part="snippet,status")["id"]
-        self.send("POST", "playlistItems", {"snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": vid}}}, part="snippet")
+        add = lambda more: self.send("POST", "playlistItems", {"snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": vid}, **more}}, part="snippet")
+        try: add({} if place is None else {"position": place})
+        except ApiError:
+            if place is None: raise
+            add({})          # the owner sorts this playlist by date on YouTube: a position is not allowed there
 
 
 class Meta:

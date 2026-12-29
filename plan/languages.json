@@ -158,6 +158,14 @@
   "pfa_python_daily": {"topic": "actions"},
   "pfa_ai_tester": {"topic": "fullstack"},
   "pfa_flood_risk": {"topic": "ml"},
-  "pfa_traffic_forecast": {"topic": "ml"}
+  "pfa_traffic_forecast": {"topic": "ml"},
+  "pfa_mini_crm": {"topic": "business_ai"},
+  "pfa_quotation": {"topic": "business_ai"},
+  "pfa_delivery": {"topic": "business_ai"},
+  "pfa_repeat_customers": {"topic": "business_ai"},
+  "pfa_automation_errors": {"topic": "n8n"},
+  "pfa_business_dashboard": {"topic": "business_ai"},
+  "pfa_client_deploy": {"topic": "business_ai"},
+  "pfa_business_os": {"topic": "business_ai"}
  }
 }

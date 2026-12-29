@@ -149,3 +149,13 @@ def test_errors_never_show_a_token(monkeypatch):
     monkeypatch.setattr(apis.urllib.request, "urlopen", boom)
     with pytest.raises(ApiError) as e: apis.http("GET", "https://graph.facebook.com/x?access_token=SECRET")
     assert "SECRET" not in str(e.value) and "190" in str(e.value)
+
+
+def test_freelancer_series_has_its_own_order(monkeypatch):
+    S = sorted((v for v in PLAN["longs"] if "series" in v), key=lambda v: v["series"]); assert [v["series"] for v in S] == list(range(1, len(S) + 1)) and S[-1]["id"] == "pfa_business_os"
+    assert all("37 " in v["playlist"] + v.get("also", "") for v in S) and PLAN["longs"].index(S[-1]) == max(map(PLAN["longs"].index, S))          # the final video comes after all its parts
+    led = {"posts": [{"id": i, "kind": "long", "platform": "youtube", "status": "posted"} for i in ("pfa_gst_invoice", "pfa_sales_tracker", "pfa_jarvis")]}
+    assert post.place(S[0], PLAN, led) == 0 and post.place(next(v for v in S if v["id"] == "pfa_payment_reminders"), PLAN, led) == 1
+    from apis import YouTube; y = YouTube.__new__(YouTube); sent = []; monkeypatch.setattr(y, "get", lambda *a, **k: {"items": [{"id": "P", "snippet": {"title": "T"}}]}, raising=False)
+    def send(m, w, d, part): sent.append(d["snippet"]); 
+    monkeypatch.setattr(y, "send", send, raising=False); y.to_playlist("v", {"title": "T"}); y.to_playlist("v", {"title": "T"}, 2); assert "position" not in sent[0] and sent[1]["position"] == 2

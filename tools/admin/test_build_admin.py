@@ -132,4 +132,4 @@ def test_development_view(monkeypatch):
     assert b.development({"build_on": "2027-01-28"}, [False], None, b.today()) == "This week"
     assert b.development({"build_on": "2027-01-28"}, [True], None, b.today()) == "In work"
     shown = [x["id"] for p in t["playlists"] for x in p["topics"] if x["id"]]
-    assert sorted(shown) == sorted(plan) and all(p["youtube"] for p in t["playlists"])
+    assert sorted(shown) == sorted([*plan, *(v["id"] for v in PLAN["longs"] if v.get("also"))]) and all(p["youtube"] for p in t["playlists"])

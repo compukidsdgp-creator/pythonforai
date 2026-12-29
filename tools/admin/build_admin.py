@@ -149,6 +149,13 @@ def playlists(longs, root=ROOT):
         p = out.setdefault(t["pl"], {"no": t["pl"], "name": t["playlist"], "group": t["group"], "youtube": names.get(str(t["pl"]), {}).get("title", ""), "topics": []})
         v = by.get(t["id"]) if t["id"] else None
         p["topics"].append({"no": t["no"], "title": t["topic"], "what": t.get("what", ""), "note": t.get("note", ""), "demand": t.get("demand", ""), "id": v["id"] if v else ""})
+    for v in sorted((v for v in longs if v.get("also")), key=lambda v: v["series"]):          # a part of a series that lives in another playlist too
+        p = out.get(int(v["also"].split()[0]))
+        if p: p["topics"].append({"no": "", "title": v["title"], "what": f"Also in playlist {v['playlist'].split()[0]}", "note": "", "demand": "", "id": v["id"]})
+    for p in out.values():
+        if any(by.get(x["id"], {}).get("series") for x in p["topics"]) and p["no"] == 37:
+            p["topics"].sort(key=lambda x: by[x["id"]]["series"])
+            for x in p["topics"]: x["no"] = f"37.{by[x['id']]['series']}"
     return [out[k] for k in sorted(out)]
 
 
@@ -181,7 +188,7 @@ def tracker(plan, ledger, root=ROOT):
         stage = ("Posted" if done == len(c) else "Posting" if done else "Approved" if approved else
                  "Your approval" if v.get("finished") else "Scenes" if scenes else "Voice" if voice else
                  "Script" if spec else "Planned")
-        longs.append({"id": vid, "title": v["title"], "playlist": v["playlist"], "stage": stage,
+        longs.append({"id": vid, "title": v["title"], "playlist": v["playlist"], "also": v.get("also", ""), "series": v.get("series"), "stage": stage,
                       "build_on": v.get("build_on"), "finished": v.get("finished"), "approved": approved, "cells": c})
         done_steps, t = steps(vid, v, ledger, guides, root), info.get(vid, {})
         longs[-1].update(order=i + 1, publish=day.isoformat() if day else None, steps=done_steps, dev=development(v, done_steps, day, now),

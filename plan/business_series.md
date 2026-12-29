@@ -1,0 +1,18 @@
+# Business automation for freelancers (playlist 37)
+
+Owner's request of 29 Dec 2026, from his PDF "Small Business Automation & Freelancing Masterclass" (12 modules, 60 tutorials, one capstone).
+17 videos: 16 parts and the final end-to-end video. Order = `series` in posting/plan.json. Videos that belong to another playlist too have `also`.
+
+## One shop for all parts
+Made-up clothing shop, made-up people, no real phone numbers. All parts share one SQLite file and one module, `projects/shop-base` (schema, sample data, tests).
+The first part that is BUILT (GST invoice, 30 Dec) creates it; later parts only add tables. Tables: customers, enquiries, activities, quotations, quotation_items, orders, order_items, products, stock_moves, invoices, payments, deliveries, tickets, messages (draft, approved, sent), consents, users, job_log.
+Rules: money in paise as whole numbers; every status change has a time; an order cannot be handled twice (unique key); nothing is sent before a person approves; Python calculates, AI only sorts and writes drafts; each part also runs alone.
+
+## The final video (pfa_business_os, 25 to 35 minutes)
+Joins the real modules of all parts in one Streamlit app with login. One enquiry travels through: AI sorting > customer card > quotation > order > stock > invoice > payment > delivery > repeat message > owner dashboard. An automatic test runs the full flow, and one failure is shown and repaired.
+A part that changed since its own video is said on screen. WhatsApp needs a Meta business account: without one the app shows the message as a draft.
+
+## From the PDF: where each module went
+1 Leads > 1 | 2 CRM > 2 | 3 WhatsApp > 3 | 4 Support > 4 | 5 Sales > 5, 6, 10 | 6 Stock > 7 | 7 Payments > 6, 8 | 8 Delivery > 9 | 9 Marketing > 11 | 10 n8n > 12, 13 | 11 Dashboard > 14, 10 | 12 Freelancing > 15, 16 | 13 Capstone > 17
+Left out: assigning leads to sales staff (small shops have none), live courier APIs (need a business account; explained only), birthday messages and cart recovery (small variations of part 11), demand forecast (needs long real history; video pfa_cash_flow teaches forecasting), expense dashboard (part of 14).
+The fees in the PDF are the owner's examples, not market prices: say so, or show how to calculate a fee. No income promises. No scraping of contacts, no bulk messages without consent.
