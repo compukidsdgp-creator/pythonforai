@@ -147,6 +147,7 @@ busy = threading.Lock()
 
 def sort_later(path=None):
     """In the background, one at a time, so that no customer has to wait for the AI."""
+    path = path or shop.FILE
     def work():
         with busy:
             sort_waiting(path)
