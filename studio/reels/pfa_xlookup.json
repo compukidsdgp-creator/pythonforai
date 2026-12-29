@@ -1,0 +1,105 @@
+{
+ "id": "pfa_xlookup",
+ "views": {},
+ "reels": [
+  {
+   "n": 1,
+   "kind": "hook",
+   "title": "One new Excel column, zero profit 😱 #shorts",
+   "text": "We added one column to a shop file. VLOOKUP started to read the buying price, with no error at all.",
+   "tags": [
+    "excel",
+    "vlookup",
+    "xlookup",
+    "exceltips",
+    "office"
+   ],
+   "say": [
+    "एक कॉलम जोड़ा, और मुनाफ़ा ज़ीरो!",
+    "दुकान का बिल था पंद्रह सौ सड़सठ रुपये।",
+    "भाव वाली शीट में एक नया कॉलम आया।",
+    "और बिल हो गया तेरह सौ पच्चीस। कोई एरर भी नहीं!",
+    "वी-लुकअप कॉलम गिनता है। लिखा था — पाँचवाँ कॉलम।",
+    "अब पाँचवें नंबर पर ख़रीद का भाव आ गया।",
+    "दो फ़ॉर्मूले फिर भी सही रहे। कौन-से?",
+    "पूरा वीडियो और फ़्री फ़ाइल हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "One column. Zero profit",
+    "The bill: ₹1,567",
+    "A new column in the price sheet",
+    "Now ₹1,325. No error!",
+    "VLOOKUP counts: column 5",
+    "Column 5 is now the buying price",
+    "Two formulas stayed right",
+    "Full video + free file"
+   ]
+  },
+  {
+   "n": 2,
+   "kind": "value",
+   "title": "VLOOKUP: never forget this one word ⚠️ #shorts",
+   "text": "Without FALSE, VLOOKUP may take a nearby code. In our test salt got the price of rice.",
+   "tags": [
+    "excel",
+    "vlookup",
+    "excelformula",
+    "exceltips",
+    "hindi"
+   ],
+   "say": [
+    "नमक का भाव चार सौ अस्सी रुपये?",
+    "असली भाव है अट्ठाईस रुपये।",
+    "यह वी-लुकअप ने चावल का भाव उठा लिया!",
+    "क्योंकि अंत में एक शब्द नहीं लिखा था।",
+    "वो शब्द है — फ़ॉल्स। यानी बिल्कुल वही कोड चाहिए।",
+    "फ़ॉल्स लिखते ही सही भाव आ गया, अट्ठाईस।",
+    "पर एक फ़ॉर्मूले में फ़ॉल्स लिखना ही नहीं पड़ता।",
+    "पूरा वीडियो और फ़्री फ़ाइल हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "Salt for ₹480?",
+    "The real price: ₹28",
+    "VLOOKUP took the price of rice",
+    "One word was missing",
+    "FALSE = exactly this code",
+    "With FALSE: ₹28",
+    "One formula does not need it",
+    "Full video + free file"
+   ]
+  },
+  {
+   "n": 3,
+   "kind": "teaser",
+   "title": "The code is there, but Excel cannot find it 🤯 #shorts",
+   "text": "VLOOKUP, INDEX-MATCH and XLOOKUP all failed on the same cell. The reason is something you cannot see.",
+   "tags": [
+    "excel",
+    "exceltips",
+    "vlookup",
+    "xlookup",
+    "trim"
+   ],
+   "say": [
+    "कोड सामने है, फिर भी नहीं मिला!",
+    "वी-लुकअप फ़ेल। इंडेक्स-मैच भी फ़ेल।",
+    "एक्स-लुकअप ने भी कहा — नॉट फ़ाउंड।",
+    "ग़लती आँख से दिखती ही नहीं।",
+    "कोड के बाद एक ख़ाली स्पेस छिपा है।",
+    "एक छोटा फ़ंक्शन इसे हटा देता है — ट्रिम।",
+    "आपकी फ़ाइल में और क्या छिपा है? उसके लिए एक फ़्री टूल है।",
+    "पूरा वीडियो और फ़्री फ़ाइल हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "The code is there. Not found!",
+    "VLOOKUP ✗  INDEX-MATCH ✗",
+    "XLOOKUP: Not found",
+    "You cannot see the mistake",
+    "A hidden space after the code",
+    "TRIM removes it",
+    "What else hides in your file?",
+    "Full video + free file"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,379 @@
+{
+ "before": {
+  "Bill": [
+   [
+    "Code",
+    "Qty",
+    "VLOOKUP",
+    "INDEX-MATCH",
+    "XLOOKUP",
+    "Bill: VLOOKUP",
+    "Bill: INDEX-MATCH",
+    "Bill: XLOOKUP"
+   ],
+   [
+    "K104",
+    "2",
+    "260",
+    "260",
+    "260",
+    "520",
+    "520",
+    "520"
+   ],
+   [
+    "K101",
+    "1",
+    "240",
+    "240",
+    "240",
+    "240",
+    "240",
+    "240"
+   ],
+   [
+    "K107",
+    "3",
+    "150",
+    "150",
+    "150",
+    "450",
+    "450",
+    "450"
+   ],
+   [
+    "K112",
+    "1",
+    "165",
+    "165",
+    "165",
+    "165",
+    "165",
+    "165"
+   ],
+   [
+    "K109",
+    "4",
+    "48",
+    "48",
+    "48",
+    "192",
+    "192",
+    "192"
+   ],
+   [
+    "Total",
+    "",
+    "",
+    "",
+    "",
+    "1567",
+    "1567",
+    "1567"
+   ]
+  ],
+  "Without FALSE": [
+   [
+    "Code",
+    "4th part missing",
+    "With FALSE"
+   ],
+   [
+    "K102",
+    "85",
+    "85"
+   ],
+   [
+    "K103",
+    "480",
+    "480"
+   ],
+   [
+    "K111",
+    "60",
+    "60"
+   ],
+   [
+    "K112",
+    "165",
+    "165"
+   ],
+   [
+    "K106",
+    "480",
+    "110"
+   ],
+   [
+    "K109",
+    "480",
+    "48"
+   ],
+   [
+    "K110",
+    "480",
+    "40"
+   ],
+   [
+    "K108",
+    "480",
+    "28"
+   ],
+   [
+    "K101",
+    "#N/A",
+    "240"
+   ],
+   [
+    "K107",
+    "480",
+    "150"
+   ],
+   [
+    "K105",
+    "480",
+    "70"
+   ],
+   [
+    "K104",
+    "480",
+    "260"
+   ]
+  ],
+  "More": [
+   [
+    "What",
+    "Answer"
+   ],
+   [
+    "Code of Tea (look to the left): XLOOKUP",
+    "K104"
+   ],
+   [
+    "Code of Tea (look to the left): INDEX-MATCH",
+    "K104"
+   ],
+   [
+    "First price of K107",
+    "121"
+   ],
+   [
+    "Last price of K107 (search from the end)",
+    "128"
+   ],
+   [
+    "A code that is not there: XLOOKUP",
+    "Not found"
+   ],
+   [
+    "A code that is not there: VLOOKUP",
+    "#N/A"
+   ],
+   [
+    "A space after the code: VLOOKUP",
+    "#N/A"
+   ],
+   [
+    "A space after the code: INDEX-MATCH",
+    "#N/A"
+   ],
+   [
+    "A space after the code: XLOOKUP",
+    "Not found"
+   ],
+   [
+    "The space removed with TRIM",
+    "260"
+   ],
+   [
+    "Discount for our bill (slabs in order, 4th part TRUE)",
+    "0.05"
+   ]
+  ]
+ },
+ "after": {
+  "Bill": [
+   [
+    "Code",
+    "Qty",
+    "VLOOKUP",
+    "INDEX-MATCH",
+    "XLOOKUP",
+    "Bill: VLOOKUP",
+    "Bill: INDEX-MATCH",
+    "Bill: XLOOKUP"
+   ],
+   [
+    "K104",
+    "2",
+    "215",
+    "260",
+    "260",
+    "430",
+    "520",
+    "520"
+   ],
+   [
+    "K101",
+    "1",
+    "205",
+    "240",
+    "240",
+    "205",
+    "240",
+    "240"
+   ],
+   [
+    "K107",
+    "3",
+    "128",
+    "150",
+    "150",
+    "384",
+    "450",
+    "450"
+   ],
+   [
+    "K112",
+    "1",
+    "142",
+    "165",
+    "165",
+    "142",
+    "165",
+    "165"
+   ],
+   [
+    "K109",
+    "4",
+    "41",
+    "48",
+    "48",
+    "164",
+    "192",
+    "192"
+   ],
+   [
+    "Total",
+    "",
+    "",
+    "",
+    "",
+    "1325",
+    "1567",
+    "1567"
+   ]
+  ],
+  "Prices": [
+   [
+    "Code",
+    "Item",
+    "Shelf",
+    "Pack",
+    "Buying price",
+    "Selling price"
+   ],
+   [
+    "K102",
+    "Peanuts",
+    "",
+    "500 g",
+    "70",
+    "85"
+   ],
+   [
+    "K103",
+    "Basmati rice",
+    "",
+    "5 kg",
+    "410",
+    "480"
+   ],
+   [
+    "K111",
+    "Turmeric",
+    "",
+    "200 g",
+    "46",
+    "60"
+   ],
+   [
+    "K112",
+    "Mustard oil",
+    "",
+    "1 litre",
+    "142",
+    "165"
+   ],
+   [
+    "K106",
+    "Washing powder",
+    "",
+    "1 kg",
+    "92",
+    "110"
+   ],
+   [
+    "K109",
+    "Sugar",
+    "",
+    "1 kg",
+    "41",
+    "48"
+   ],
+   [
+    "K110",
+    "Biscuits",
+    "",
+    "300 g",
+    "34",
+    "40"
+   ],
+   [
+    "K108",
+    "Salt",
+    "",
+    "1 kg",
+    "21",
+    "28"
+   ],
+   [
+    "K101",
+    "Wheat flour",
+    "",
+    "5 kg",
+    "205",
+    "240"
+   ],
+   [
+    "K107",
+    "Toor dal",
+    "",
+    "1 kg",
+    "128",
+    "150"
+   ],
+   [
+    "K105",
+    "Jaggery",
+    "",
+    "1 kg",
+    "55",
+    "70"
+   ],
+   [
+    "K104",
+    "Tea",
+    "",
+    "500 g",
+    "215",
+    "260"
+   ]
+  ]
+ },
+ "formulas_after": [
+  "=VLOOKUP(A2;$Prices.$A$2:$F$13;5;FALSE())",
+  "=INDEX($Prices.$F$2:$F$13;MATCH(A2;$Prices.$A$2:$A$13;0))",
+  "=XLOOKUP(A2;$Prices.$A$2:$A$13;$Prices.$F$2:$F$13;\"Not found\")"
+ ],
+ "version": "26.8.4.1"
+}
