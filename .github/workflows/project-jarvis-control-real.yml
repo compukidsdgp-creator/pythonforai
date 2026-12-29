@@ -1,0 +1,30 @@
+name: "Project — Jarvis control: real run"
+on:
+  workflow_dispatch:
+    inputs:
+      part: {description: "windows or hear", default: "windows"}
+permissions:
+  contents: read
+jobs:
+  windows:
+    if: inputs.part == 'windows'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pygame-ce pillow
+      - run: python projects/jarvis-control/tests/real_windows.py
+        env: {PYTHONUTF8: "1"}
+  hear:
+    if: inputs.part == 'hear'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -r projects/jarvis-hindi/requirements.txt && sudo apt-get update -qq && sudo apt-get install -y -qq libportaudio2 >/dev/null
+      - run: python projects/jarvis-control/tests/hear_probe.py
+        env: {HF_TOKEN: "${{ secrets.HF_TOKEN }}"}

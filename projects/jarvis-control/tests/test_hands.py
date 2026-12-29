@@ -1,0 +1,113 @@
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).parents[1]))
+import hands
+import sample_files
+from sounds import alike, score, skeleton
+
+
+@pytest.fixture(autouse=True)
+def home(tmp_path, monkeypatch):
+    """A practice home with sample files. Nothing is really opened or played: the calls are written down."""
+    sample_files.make(tmp_path)
+    did = []
+    monkeypatch.setattr(hands, "HOME", tmp_path)
+    monkeypatch.setattr(hands, "show", lambda p: did.append(("show", Path(p).name)))
+    monkeypatch.setattr(hands, "start", lambda a: did.append(("start", a)))
+    monkeypatch.setattr(hands.Player, "play", lambda self, p: (did.append(("play", Path(p).name)), setattr(self, "on", True)))
+    monkeypatch.setattr(hands.Player, "stop", lambda self: did.append(("stop", None)) or True)
+    return did
+
+
+@pytest.mark.parametrize("hindi, english", [("रिज़्यूमे", "resume"), ("रेज्यूमे", "Resume"), ("इलेक्ट्रिसिटी", "electricity"), ("फोटो", "photo"), ("साइंस", "science"), ("वैकेशन", "vacation"), ("फिजिक्स", "physics"), ("मार्कशीट", "marksheet"), ("इनवॉइस", "invoice")])
+def test_same_sound(hindi, english):
+    assert skeleton(hindi) == skeleton(english) and alike(hindi, english) == 1
+
+
+def test_different_sound_and_numbers():
+    assert alike("रिज़्यूमे", "bill") < .5 and alike("2", "2") == 1 and alike("२", "2") == 1 and alike("2", "3") == 0
+    assert score(["टाइम", "टेबल"], "timetable") == 1 and score([], "x") == 0 and score(["बिल"], "...") == 0
+
+
+@pytest.mark.parametrize("said, what", [
+    ("कैलकुलेटर खोलो", ("start", "कैलकुलेटर")), ("नोटपैड खोल दो", ("start", "नोटपैड")), ("ज़रा ब्राउज़र खोलिए", ("start", "ब्राउज़र")),
+    ("मेरा रिज़्यूमे खोलो", ("show", "resume.pdf")), ("बिजली का बिल खोलो", ("show", "electricity-bill-january.pdf")),
+    ("सेल्स रिपोर्ट वाली फ़ाइल खोलो", ("show", "Sales_Report_2026.csv")), ("टाइम टेबल दिखाओ", ("show", "timetable.png")),
+    ("एडमिट कार्ड खोलो", ("show", "admit-card.pdf")), ("डाउनलोड फ़ोल्डर खोलो", ("show", "Downloads")),
+    ("बारिश वाला गाना चलाओ", ("play", "barish.wav")), ("सुबह वाली धुन बजाओ", ("play", "subah.wav")), ("गाना बंद करो", ("stop", None)),
+])
+def test_right_thing_is_opened(home, said, what):
+    assert hands.do(said) and home == [what]
+
+
+def test_any_song(home):
+    assert hands.do("कोई गाना चलाओ") and home[0][0] == "play"
+
+
+@pytest.mark.parametrize("said", ["पुरानी फ़ाइलें डिलीट करो", "मेरा रिज़्यूमे मिटा दो", "लैपटॉप शटडाउन करो", "यह फ़ाइल हटाओ", "सबको मेल भेजो", "पेमेंट कर दो"])
+def test_it_never_deletes_sends_or_switches_off(home, said):
+    assert hands.do(said) == hands.refuse("") and home == []
+
+
+@pytest.mark.parametrize("said", ["आसमान नीला क्यों दिखता है", "ताला कैसे खोलते हैं", "दरवाज़ा खोलो", "नोट करो कि पेमेंट करनी है", "मेरे नोट सुनाओ", "फ़ाइल डिलीट कैसे करते हैं", "यूट्यूब खोलो", "अभी समय क्या हुआ है", ""])
+def test_other_sentences_go_to_the_rest_of_jarvis(home, said):
+    assert hands.do(said) is None and home == []
+
+
+def test_a_missing_file_or_song_is_said_clearly(home):
+    assert "नहीं मिली" in hands.do("पासपोर्ट वाली फ़ाइल खोलो") and "नहीं मिला" in hands.do("पहाड़ वाला गाना चलाओ") and home == []
+    assert hands.do("फ़ाइल खोलो") == "कौन-सी फ़ाइल खोलूँ?"
+
+
+def test_a_program_is_never_opened_as_a_file(home, tmp_path):
+    for bad in ("virus.exe", "virus.bat", "virus.py", "virus.lnk", ".virus.pdf"):
+        (tmp_path / "Downloads" / bad).write_text("x")
+    assert "नहीं मिली" in hands.do("वायरस फ़ाइल खोलो") and home == []
+
+
+def test_files_outside_the_three_folders_are_not_found(home, tmp_path):
+    (tmp_path / "Secret").mkdir()
+    (tmp_path / "Secret" / "diary.txt").write_text("x")
+    assert "नहीं मिली" in hands.do("डायरी फ़ाइल खोलो") and home == []
+
+
+def test_of_two_equal_names_the_newest_is_opened(home, tmp_path):
+    import os
+    new, old = tmp_path / "Downloads/resume.docx", tmp_path / "Documents/resume.pdf"
+    new.write_text("x")
+    os.utime(old, (1, 1))
+    hands.do("रिज़्यूमे खोलो")
+    assert home == [("show", "resume.docx")]
+
+
+def test_an_app_that_is_not_installed(home, monkeypatch):
+    def gone(app): raise FileNotFoundError
+    monkeypatch.setattr(hands, "start", gone)
+    assert "नहीं मिला" in hands.do("पेंट खोलो")
+
+
+def test_spoken_words_are_never_part_of_a_command():
+    text = Path(hands.__file__).read_text(encoding="utf-8")
+    assert "shell=True" not in text and "os.system" not in text
+    assert all(isinstance(c, list) and len(cs) == 3 for cs in hands.APPS.values() for c in cs)
+
+
+def test_sample_files_never_replace_yours(tmp_path):
+    f = tmp_path / "Documents/resume.pdf"
+    f.write_text("mine")
+    assert sample_files.make(tmp_path) == [] and f.read_text() == "mine"
+
+
+HEARD = Path(__file__).parent / "heard.json"
+
+
+@pytest.mark.skipif(not HEARD.exists(), reason="no recording yet")
+def test_what_whisper_really_wrote(home):
+    for x in json.loads(HEARD.read_text(encoding="utf-8")):
+        home.clear()
+        hands.do(x["heard"].split(" ", 1)[1] if " " in x["heard"] else x["heard"])
+        assert (home[0][1] if home else "refused") == x["did"], x
