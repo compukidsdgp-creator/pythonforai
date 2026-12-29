@@ -31,6 +31,13 @@
     "Claude GitHub automation, बिल्कुल फ़्री: कोड Claude लिखता है, घंटी cron-job.org बजाता है, और GitHub आपकी वेबसाइट जाँचकर रिपोर्ट बनाता है।",
     "हिंदी में, एक-एक क़दम: Claude का प्रॉम्प्ट, छोटा Python प्रोग्राम, GitHub Actions फ़ाइल, सुरक्षित टोकन और cron-job.org की एक लाइन। साथ में हमारा अपना नाप: GitHub की अपनी घड़ी कितनी देर करती है।"
    ]
+  },
+  "bn": {
+   "title": "Claude AI Bangla: রোজকার কাজ নিজে নিজেই, GitHub Automation Free",
+   "lead": [
+    "Claude AI আর GitHub দিয়ে ফ্রি automation: কোড লেখে Claude, ঘণ্টা বাজায় cron-job.org, আর GitHub আপনার ওয়েবসাইট দেখে রিপোর্ট বানায়।",
+    "বাংলায়, ধাপে ধাপে: Claude-এর প্রম্পট, ছোট একটা Python প্রোগ্রাম, GitHub Actions ফাইল, নিরাপদ টোকেন আর cron-job.org-এর সেটিং। সঙ্গে আমাদের নিজেদের মাপ: GitHub-এর নিজের ঘড়ি কত দেরি করে।"
+   ]
   }
  },
  "scenes": [
