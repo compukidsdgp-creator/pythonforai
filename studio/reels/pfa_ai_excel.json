@@ -1,0 +1,105 @@
+{
+ "id": "pfa_ai_excel",
+ "views": {},
+ "reels": [
+  {
+   "n": 1,
+   "kind": "hook",
+   "title": "I asked AI to add 80 numbers 😱 #shorts",
+   "text": "A free AI model added 80 office expenses. More than half of the money was missing, and it was very sure.",
+   "tags": [
+    "excel",
+    "ai",
+    "exceltips",
+    "python",
+    "office"
+   ],
+   "say": [
+    "ए-आई ने जोड़ा, और आधा पैसा ग़ायब!",
+    "अस्सी ख़र्चे थे। असली जोड़, चौंसठ हज़ार के क़रीब।",
+    "ए-आई ने बताया, छब्बीस हज़ार। तीनों बार!",
+    "क्योंकि यह मॉडल गिनता नहीं, अगला शब्द चुनता है।",
+    "इसलिए ए-आई से पढ़वाइए, और जोड़ एक्सेल से कराइए।",
+    "इस तरह अस्सी में से सतहत्तर पर्चियाँ सही छँटीं।",
+    "पर एक पर्ची पर वो बुरी तरह फिसला। कौन-सी?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "AI added it. Half the money gone!",
+    "80 expenses: ₹63,914",
+    "AI said ₹26,484. Three times",
+    "It picks words. It does not count",
+    "AI reads. Excel adds",
+    "77 of 80 notes sorted right",
+    "But one note tricked it …",
+    "Full video + free code"
+   ]
+  },
+  {
+   "n": 2,
+   "kind": "value",
+   "title": "Test every AI formula like this ✅ #shorts",
+   "text": "Ten Excel formulas from AI: five were wrong, and two of them showed no error. A tiny sheet catches them.",
+   "tags": [
+    "excel",
+    "excelformula",
+    "ai",
+    "exceltips",
+    "chatgpt"
+   ],
+   "say": [
+    "ए-आई के आधे फ़ॉर्मूले ग़लत निकले!",
+    "दस सवाल पूछे, सिर्फ़ पाँच सही आए।",
+    "और दो ग़लत फ़ॉर्मूलों ने कोई एरर भी नहीं दिखाया।",
+    "इलाज — सिर्फ़ छह लाइन की एक छोटी शीट।",
+    "ऐसे आसान नंबर लिखिए, जिनका जवाब आपको पता हो।",
+    "फ़ॉर्मूला पहले यहाँ चलाइए। हमारे पाँचों ग़लत यहीं पकड़े गए।",
+    "पर एक फ़ॉर्मूला सिर्फ़ एक अक्षर से फ़ेल था!",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "Half of AI's formulas: wrong!",
+    "10 questions, 5 right",
+    "2 were wrong with no error",
+    "The fix: a tiny 6-row sheet",
+    "Use numbers you can add in your head",
+    "It caught all 5 wrong ones",
+    "One failed because of one letter",
+    "Full video + free code"
+   ]
+  },
+  {
+   "n": 3,
+   "kind": "teaser",
+   "title": "AI thought a metro card is a phone 😂 #shorts",
+   "text": "The note said metro card recharge. The AI put it under phone bills. One word fooled it.",
+   "tags": [
+    "ai",
+    "excel",
+    "funny",
+    "python",
+    "office"
+   ],
+   "say": [
+    "मेट्रो कार्ड को ए-आई ने फ़ोन समझ लिया!",
+    "नोट में लिखा था — मेट्रो कार्ड रिचार्ज।",
+    "और उसने इसे फ़ोन के बिल में डाल दिया।",
+    "शायद एक शब्द ने उसे फँसाया — रिचार्ज।",
+    "चाय, रिक्शा, कूरियर, ताला — ये सब उसने सही छाँटे।",
+    "इसीलिए हमने उसे एक और रास्ता दिया — पक्का नहीं पता।",
+    "पर जोड़ करते समय उसने इससे भी बड़ी गड़बड़ की!",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "AI thinks a metro card is a phone",
+    "The note: metro card recharge",
+    "It went to the phone bills!",
+    "One word fooled it: recharge",
+    "Tea, rickshaw, courier: all right",
+    "So we gave it one more choice: Check",
+    "Its adding was much worse …",
+    "Full video + free code"
+   ]
+  }
+ ]
+}
