@@ -29,3 +29,23 @@ jobs:
       - run: pip install -q -r projects/jarvis-hindi/requirements.txt && sudo apt-get update -qq && sudo apt-get install -y -qq libportaudio2 >/dev/null
       - run: python projects/jarvis-control/tests/hear_probe.py
         env: {HF_TOKEN: "${{ secrets.HF_TOKEN }}"}
+  talk:                                  # the recorded commands of the video go into the real Jarvis
+    if: inputs.part == 'talk'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -r projects/jarvis-hindi/requirements.txt soundfile && sudo apt-get update -qq && sudo apt-get install -y -qq libportaudio2 ffmpeg >/dev/null
+      - run: python projects/jarvis-control/tests/real_talk.py
+        env: {HF_TOKEN: "${{ secrets.HF_TOKEN }}"}
+      - name: Save the answers
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add studio/voice/pfa_jarvis_control projects/jarvis-control/tests/real_talk.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Jarvis control: the recorded talk [skip ci]"
+          for i in 1 2 3 4; do git pull -q --no-rebase origin main && git push -q && break; sleep 5; done
