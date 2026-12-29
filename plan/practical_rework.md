@@ -8,5 +8,12 @@ The owner found the lead form video easy but not practical enough for a freelanc
 5. Difficult words are explained in the sentence where they first appear.
 
 Order: 1 pfa_lead_form (remake), 2 pfa_mini_crm (remake), 3 pfa_whatsapp_bot (real screens, freelancer part, then first render), 4 pfa_ai_excel (real sheet, exact prompt, setup), 5 pfa_jarvis_control (real Windows screens), 6 pfa_ai_faceoff (only the missing install command on screen). Then new videos, built to the same standard.
-Done: (none yet)
+Done (30 Dec 2026, rendered to the private Drive, waiting for his approval): 1 lead form (7.8 min), 2 mini CRM (7.5), 3 WhatsApp bot (8.0), 4 AI in Excel (6.8), 5 Jarvis control (6.7), 6 AI comparison (only the last screen), 7 the four older videos (`studio/add_live.py`, run it again after their make_*.py).
+Tools made for it: `record.yml` (Linux, real AI), `record-windows.yml` (a real Windows desktop), `studio/screens.py` (plays the pictures). A picture that does not load now stops the render: reels had shown white boxes.
+
+## Look back at the first four (lead form, mini CRM, WhatsApp, Excel)
+| | first real screen | win every | length | doing |
+|---|---|---|---|---|
+| all four | 16 to 31 s after the start | under 100 s | 6.8 to 8.0 min | 55% or more |
+What the student reviewers found again and again, so check it while writing: (1) say in the first real scene whose problem it is and that the data is invented; (2) name the file and the place that must be changed; (3) say which file or window to open at the end of the setup; (4) no promise like "works everywhere", say "you can try it with"; (5) the mistake must not be repaired by a rule that the viewer never sees. Script length: aim for 5.7 minutes of estimate, it becomes about 6.8 real minutes.
 7. Approved videos (owner said yes, 30 Dec 2026): add a "See it working" part of about 20 seconds right after the intro in pfa_phone_distraction, pfa_person_alert, pfa_weather_alert, pfa_claude_cronjob. Leave everything else unchanged. Real recordings; the two camera videos use a sample picture and say so on screen. They need his approval again.

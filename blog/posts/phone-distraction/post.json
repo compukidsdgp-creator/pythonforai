@@ -93,39 +93,43 @@
    "The result"
   ],
   [
-   42,
+   18,
+   "See it working"
+  ],
+  [
+   60,
    "How it works"
   ],
   [
-   94,
+   112,
    "Make the Telegram bot"
   ],
   [
-   126,
+   144,
    "Find the phone with YOLO"
   ],
   [
-   149,
+   167,
    "Which model to use"
   ],
   [
-   173,
+   191,
    "Is the phone in use?"
   ],
   [
-   198,
+   216,
    "The missed frame mistake"
   ],
   [
-   226,
+   244,
    "The phone timer"
   ],
   [
-   252,
+   270,
    "Streamlit dashboard"
   ],
   [
-   301,
+   319,
    "Inside the running system"
   ]
  ],
@@ -136,5 +140,5 @@
  "turn": "Save every session to a file and draw your focus score for the week. Then share what you built.",
  "share": "Build a phone distraction detector with Python: ",
  "needs": "Python 3, ultralytics, opencv-python, streamlit, requests",
- "seconds": 434
+ "seconds": 450
 }

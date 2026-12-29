@@ -101,39 +101,43 @@
    "The result"
   ],
   [
-   23,
+   21,
+   "See it working"
+  ],
+  [
+   39,
    "What we will build"
   ],
   [
-   90,
+   106,
    "Get the weather"
   ],
   [
-   119,
+   135,
    "The time zone mistake"
   ],
   [
-   153,
+   169,
    "Find the rainy hours"
   ],
   [
-   187,
+   203,
    "Streamlit dashboard"
   ],
   [
-   218,
+   234,
    "Telegram message"
   ],
   [
-   305,
+   321,
    "Put it on GitHub"
   ],
   [
-   342,
+   358,
    "Run it every morning"
   ],
   [
-   384,
+   400,
    "Your challenge"
   ]
  ],
@@ -144,5 +148,5 @@
  "turn": "Add a heat alert: ask for the hourly <code>temperature_2m</code> and send a message above a limit you choose. Then share what you built.",
  "share": "Build a rain alert with Python: ",
  "needs": "Python 3, requests, streamlit",
- "seconds": 418
+ "seconds": 435
 }

@@ -92,39 +92,43 @@
    "The alert"
   ],
   [
-   42,
+   16,
+   "See it working"
+  ],
+  [
+   60,
    "How it works"
   ],
   [
-   89,
+   107,
    "Make the Telegram bot"
   ],
   [
-   123,
+   141,
    "Turn a phone into a camera"
   ],
   [
-   150,
+   168,
    "Find people with YOLO"
   ],
   [
-   194,
+   212,
    "Send the photo"
   ],
   [
-   219,
+   237,
    "The alert spam mistake"
   ],
   [
-   250,
+   268,
    "Streamlit dashboard"
   ],
   [
-   309,
+   327,
    "Inside the running system"
   ],
   [
-   382,
+   400,
    "GitHub Secrets and tests"
   ]
  ],
@@ -135,5 +139,5 @@
  "turn": "Send alerts only at night, or watch just one part of the picture, such as the door. Then share what you built.",
  "share": "Build a person detection alert with Python: ",
  "needs": "Python 3, ultralytics, opencv-python, streamlit, requests",
- "seconds": 469
+ "seconds": 485
 }
