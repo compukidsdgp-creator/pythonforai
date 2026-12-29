@@ -68,7 +68,11 @@
       2,
       3
     ],
-    "pfa_xlookup": []
+    "pfa_xlookup": [
+      1,
+      2,
+      3
+    ]
   },
   "reels_approved": {
     "pfa_weather_alert": "2026-12-27",
