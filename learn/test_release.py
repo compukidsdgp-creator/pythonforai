@@ -44,6 +44,31 @@ def test_only_what_the_owner_saw(root):
     assert "variables" not in R.site(WEB(root), FIRST)[0]
 
 
+def hide(root, slug):
+    """Takes a finished lesson away and gives back a function that puts it there again, as if it was written later."""
+    f, keep = root / f"learn/lessons/{slug}/lesson.json", (root / f"learn/lessons/{slug}/lesson.json").read_bytes(); f.unlink()
+    return lambda: f.write_bytes(keep)
+
+
+def test_a_newer_lesson_does_not_stop_the_button_and_is_not_approved(root):
+    order = [x["slug"] for x in R.waiting(R.state(root)[1])]; back = hide(root, order[-1]); seen = R.batch(R.state(root)[1]); back()
+    assert R.approve(root, seen, "2026-12-30") == "2 lessons (1 newer waiting for you)"
+    assert sorted(json.loads((root / "learn/approved.json").read_text())) == sorted(order[:2]) and [x["slug"] for x in R.waiting(R.state(root)[1])] == order[2:]
+
+
+def test_a_lesson_added_in_front_or_a_made_up_batch_is_refused(root):
+    order = [x["slug"] for x in R.waiting(R.state(root)[1])]; back = hide(root, order[0]); seen = R.batch(R.state(root)[1]); back()
+    for s in (seen, "0" * 16, "", R.stamp([])):
+        with pytest.raises(ValueError): R.approve(root, s, "2026-12-30")
+    assert not (root / "learn/approved.json").exists()
+
+
+def test_a_changed_lesson_with_a_newer_one_behind_it_is_refused(root):
+    order = [x["slug"] for x in R.waiting(R.state(root)[1])]; back = hide(root, order[-1]); seen = R.batch(R.state(root)[1]); back()
+    f = root / f"learn/lessons/{order[0]}/lesson.json"; f.write_text(f.read_text() + " "); (root / "learn/tested.json").write_text(json.dumps({s: R.mark(s, root) for s in order}))
+    with pytest.raises(ValueError): R.approve(root, seen, "2026-12-30")
+
+
 def test_untested_lesson_waits(root):
     (root / "learn/tested.json").write_text("{}"); assert R.waiting(R.state(root)[1]) == []
 

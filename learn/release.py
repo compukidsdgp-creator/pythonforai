@@ -33,16 +33,18 @@ def state(root=ROOT, day=None):
 def waiting(rows): return [x for x in rows if x["written"] and x["tested"] and not x["approved"]]
 
 
-def batch(rows): return sha("|".join(f"{x['slug']}={x['mark']}" for x in waiting(rows)).encode())[:16]      # the exact set the owner saw
+def stamp(w): return sha("|".join(f"{x['slug']}={x['mark']}" for x in w).encode())[:16]      # names the exact lessons and their exact content
+def batch(rows): return stamp(waiting(rows))      # the exact set the owner saw
 
 
 def approve(root, seen, day):
-    """Approves the lessons the owner saw, and nothing that was added or changed after that."""
-    rows = state(root)[1]; w = waiting(rows)
-    if not w or batch(rows) != seen: raise ValueError("the lessons have changed since that page was opened. Refresh the admin and look again")
+    """Approves the lessons the owner saw, and nothing that was added or changed after that.
+    Lessons that were added behind them later (owner, 29 Dec 2026) do not stop the button: they wait for the next time. Any change in a lesson he saw still does."""
+    now = waiting(state(root)[1]); w = next((now[:n] for n in range(len(now), 0, -1) if stamp(now[:n]) == seen), [])
+    if not w: raise ValueError("the lessons have changed since that page was opened. Refresh the admin and look again")
     p = root / "learn/approved.json"; ok = read(p, {})
     for x in w: ok[x["slug"]] = {"mark": x["mark"], "day": day}
-    p.write_text(json.dumps(ok, indent=1, sort_keys=True) + "\n", encoding="utf-8"); return f"{len(w)} lessons"
+    p.write_text(json.dumps(ok, indent=1, sort_keys=True) + "\n", encoding="utf-8"); return f"{len(w)} lessons" + (f" ({len(now) - len(w)} newer waiting for you)" if len(now) > len(w) else "")
 
 
 def hub(plan, rows, live, asset, preview, base="learn/"):

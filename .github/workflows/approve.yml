@@ -45,3 +45,11 @@ jobs:
           gh workflow run admin.yml
           case "$DECISION" in pause|resume) gh workflow run post.yml -f mode=run ;; esac
           curl -s -o /dev/null "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" --data-urlencode "chat_id=${CHAT_ID}" --data-urlencode "text=Python for AI: ${DECISION} recorded for ${title}" || true
+      - name: Tell the owner when it was not saved
+        if: failure()
+        env:
+          DECISION: ${{ inputs.decision }}
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          curl -s -o /dev/null "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" --data-urlencode "chat_id=${CHAT_ID}" --data-urlencode "text=Python for AI: your click (${DECISION}) was NOT saved. Refresh the admin and press it again." || true
