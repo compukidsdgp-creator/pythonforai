@@ -31,9 +31,11 @@ def measure(yt, q, now):
         age = max(1, (now - datetime.fromisoformat(v["snippet"]["publishedAt"].replace("Z", "+00:00"))).days)
         rows.append(dict(t=v["snippet"]["title"][:90], v=int(v["statistics"].get("viewCount", 0)), s=seconds(v["contentDetails"].get("duration", "PT0S")), subs=subs.get(v["snippet"]["channelId"], 0), age=age, lang=(v["snippet"].get("defaultAudioLanguage") or "")[:2]))
     long, short = [x for x in rows if x["s"] > 180], [x for x in rows if x["s"] <= 180]
+    bangla = [x for x in long if x["lang"] == "bn" or re.search(r"[\u0980-\u09ff]|bangla|bengali", x["t"], re.I)]      # a search for "rag bangla" also finds Hindi and English videos
     med = lambda L: int(st.median([x["v"] for x in L])) if L else 0
     return dict(found=len(rows), long_median=med(long), long_top=max([x["v"] for x in long], default=0), short_median=med(short), short_top=max([x["v"] for x in short], default=0),
                 per_day=round(st.median([x["v"] / x["age"] for x in long]), 1) if long else 0, small_wins=sum(1 for x in long if x["subs"] < 50000 and x["v"] > max(5000, 2 * x["subs"])), small_long=sum(1 for x in long if x["subs"] < 50000),
+                bangla=len(bangla), bangla_median=med(bangla), bangla_top=max([x["v"] for x in bangla], default=0),
                 hindi=sum(1 for x in rows if x["lang"] == "hi" or re.search(r"[\u0900-\u097f]|hindi", x["t"], re.I)), top=sorted(long, key=lambda x: -x["v"])[:4])
 
 

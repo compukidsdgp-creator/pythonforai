@@ -50,3 +50,8 @@ def test_only_missing_or_old_numbers_are_measured():
     p = {"topics": {"t": {"name": "T", "trend": "t", "en": "t", "bn": "t"}}, "videos": {"v": {"topic": "t"}}}; now = date(2027, 1, 1); fresh = {"day": "2026-12-28"}; k = lambda d: [j[1] for j in l.due(p, {"t": d}, now)]
     full = T(40, 5, 20, en=fresh, bn=fresh); full["trend"]["day"] = "2026-12-28"
     assert k({}) == ["trend", "en", "bn"] and k(full) == [] and k({**full, "en": {"day": "2026-09-01"}}) == ["en"]
+
+
+def test_bengali_counts_only_bangla_videos():
+    m = {"long_median": 103078, "long_top": 9, "found": 30, "bangla": 4, "bangla_median": 50000, "bangla_top": 60000}; d = date(2027, 1, 1)
+    assert l.number("bn", m, d)["views"] == 0 and l.number("bn", {**m, "bangla": 5}, d)["views"] == 50000 and l.number("en", m, d)["views"] == 103078

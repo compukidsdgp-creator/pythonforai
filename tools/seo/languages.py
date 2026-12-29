@@ -83,6 +83,12 @@ def due(P, D, now):
     return sorted(jobs, key=lambda j: j[0])
 
 
+def number(lang, m, day):
+    """What one search says. Bengali counts only videos that are in Bangla, and needs at least 5 of them."""
+    if lang == "bn": return {"views": m["bangla_median"] if m["bangla"] >= 5 else 0, "top": m["bangla_top"], "found": m["bangla"], "day": day.isoformat()}
+    return {"views": m["long_median"], "top": m["long_top"], "found": m["found"], "day": day.isoformat()}
+
+
 def measure(limit, root=ROOT):
     sys.path[:0] = [str(root / "tools/seo"), str(root / "tools/posting")]
     import demand, trends; from apis import ApiError, YouTube
@@ -97,7 +103,7 @@ def measure(limit, root=ROOT):
         yt = yt or YouTube(); demand.REGION, demand.LANG = LANGS[lang]["region"], lang
         try: m = demand.measure(yt, P["topics"][k][lang], now)
         except ApiError as e: print("stopped:", e); stop = True; continue
-        D.setdefault(k, {})[lang] = {"views": m["long_median"], "top": m["long_top"], "found": m["found"], "day": day.isoformat()}; print("views", lang, k, m["long_median"], "of", m["found"])
+        D.setdefault(k, {})[lang] = number(lang, m, day); print("views", lang, k, D[k][lang])
     f.write_text("{\n" + ",\n".join(" " + json.dumps(k) + ": " + json.dumps(v) for k, v in D.items()) + "\n}\n", encoding="utf-8")
 
 
