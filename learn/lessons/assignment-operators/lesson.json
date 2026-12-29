@@ -1,0 +1,1160 @@
+{
+ "updated": "2026-12-29",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "15-minute lesson, then 6 challenges",
+  "15 minute का lesson, फिर 6 challenges"
+ ],
+ "play_input": "",
+ "slug": "assignment-operators",
+ "title": "Python assignment operators: += -= *= /= explained",
+ "name": "Assignment operators",
+ "description": "score += 10 means: take score, add 10, put it back. Learn += -= *= /= //= %= and **= with an animation, 6 programs and 6 challenges. Free, in English and Hindi.",
+ "h1": [
+  "Change a box with one sign",
+  "एक निशान से box बदलिए"
+ ],
+ "dek": [
+  "A score goes up, a battery goes down. Python has a short way to say: take the old value, change it, put it back.",
+  "score बढ़ता है, battery घटती है। Python में इसे कहने का एक छोटा तरीक़ा है: पुरानी value लो, बदलो, वापस रखो।"
+ ],
+ "need": [
+  "You should know variables and the signs + - * / // % **.",
+  "आपको variables और निशान + - * / // % ** आने चाहिए।"
+ ],
+ "explain": [
+  "Old value in, new value out",
+  "पुरानी value अंदर, नई value बाहर"
+ ],
+ "intro": [
+  [
+   "You already know score = score + 10. Python reads the right side first: it takes the old score, adds 10, and puts the answer back into the same box.",
+   "score = score + 10 आप जानते हैं। Python पहले दाईं तरफ़ पढ़ता है: पुराना score लेता है, 10 जोड़ता है, और जवाब उसी box में वापस रख देता है।"
+  ],
+  [
+   "This happens so often that there is a short form: score += 10. It does the same thing. You write the name only once, so there is less to type and less to get wrong.",
+   "यह इतनी बार होता है कि इसका छोटा रूप है: score += 10। यह वही काम करता है। नाम सिर्फ़ एक बार लिखना पड़ता है, इसलिए लिखना भी कम और ग़लती भी कम।"
+  ],
+  [
+   "Every sign that you know has such a form: -= *= /= //= %= **=. The rule for types stays the same: /= always makes a float. And the box must already have a value, because Python has to read it first.",
+   "आप जितने निशान जानते हैं, सबका ऐसा रूप है: -= *= /= //= %= **=। types का नियम वही रहता है: /= से हमेशा float बनता है। और box में पहले से value होनी चाहिए, क्योंकि Python को पहले उसे पढ़ना है।"
+  ]
+ ],
+ "anatomy": {
+  "code": "score = 40\nscore += 10",
+  "parts": [
+   [
+    "score = 40",
+    [
+     "First the box needs a value.",
+     "पहले box में एक value चाहिए।"
+    ]
+   ],
+   [
+    "+=",
+    [
+     "Take the old value, add, put it back.",
+     "पुरानी value लो, जोड़ो, वापस रखो।"
+    ]
+   ],
+   [
+    "10",
+    [
+     "What is added. It can also be a sum or a variable.",
+     "जो जोड़ना है। यह कोई हिसाब या variable भी हो सकता है।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "Short and long",
+   "छोटा और लंबा"
+  ],
+  "text": [
+   "Both sides do the same. n is 20 each time.",
+   "दोनों तरफ़ एक ही काम है। n हर बार 20 है।"
+  ],
+  "rows": [
+   [
+    "n += 6",
+    [
+     "n = n + 6",
+     "26"
+    ]
+   ],
+   [
+    "n -= 6",
+    [
+     "n = n - 6",
+     "14"
+    ]
+   ],
+   [
+    "n *= 6",
+    [
+     "n = n * 6",
+     "120"
+    ]
+   ],
+   [
+    "n //= 6",
+    [
+     "n = n // 6",
+     "3"
+    ]
+   ],
+   [
+    "n %= 6",
+    [
+     "n = n % 6",
+     "2"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "likes = 5\nlikes =+ 1\nprint(likes)",
+   "good": "likes = 5\nlikes += 1\nprint(likes)",
+   "text": [
+    "=+ 1 means: put +1 into the box. There is no error, but the 5 is gone and you see 1.",
+    "=+ 1 का मतलब है: box में +1 रख दो। कोई error नहीं आता, पर 5 ग़ायब, और 1 दिखता है।"
+   ]
+  },
+  {
+   "bad": "visits += 1\nprint(visits)",
+   "good": "visits = 0\nvisits += 1\nprint(visits)",
+   "text": [
+    "The box does not exist yet, so there is no old value to read: NameError. Start with 0.",
+    "box अभी बना ही नहीं, इसलिए पढ़ने को पुरानी value नहीं है: NameError। शुरुआत 0 से कीजिए।"
+   ]
+  },
+  {
+   "bad": "price = 100\nprint(price += 20)",
+   "good": "price = 100\nprice += 20\nprint(price)",
+   "text": [
+    "+= changes a box, it is not a value that you can show. Python stops with a SyntaxError. Use two lines.",
+    "+= box को बदलता है, यह दिखाने वाली value नहीं है। Python SyntaxError देता है। दो lines लिखिए।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "stage",
+  "look": "box",
+  "title": [
+   "Watch the box change",
+   "box को बदलते देखिए"
+  ],
+  "lead": [
+   "The old value goes out, the new value comes in. Try each sign.",
+   "पुरानी value बाहर जाती है, नई अंदर आती है। हर निशान चलाकर देखिए।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "One box",
+     "एक box"
+    ],
+    "code": "n = {a}\nn {o} {b}\nprint(n)",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "n",
+       "n"
+      ],
+      "value": 17,
+      "num": 1
+     },
+     {
+      "id": "o",
+      "label": [
+       "Sign",
+       "निशान"
+      ],
+      "value": "+=",
+      "pick": [
+       [
+        "+=",
+        "+="
+       ],
+       [
+        "-=",
+        "-="
+       ],
+       [
+        "*=",
+        "*="
+       ],
+       [
+        "//=",
+        "//="
+       ],
+       [
+        "%=",
+        "%="
+       ]
+      ]
+     },
+     {
+      "id": "b",
+      "label": [
+       "Number",
+       "number"
+      ],
+      "value": 5,
+      "num": 1
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "put {a} into n",
+       "n में {a} रखो"
+      ],
+      "say": [
+       "The *old value*. Without it, line 2 cannot work.",
+       "*पुरानी value*। इसके बिना line 2 काम नहीं कर सकती।"
+      ],
+      "set": {
+       "n": [
+        "{a}",
+        "int"
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "do": [
+       "take {a}, work out {a} {=o.slice(0,-1)} {b}, put it back",
+       "{a} लो, {a} {=o.slice(0,-1)} {b} निकालो, वापस रखो"
+      ],
+      "say": [
+       "The same box, a *new value*. The {a} is gone.",
+       "box वही, value *नई*। {a} अब नहीं रहा।"
+      ],
+      "set": {
+       "n": [
+        "{=({'+=':a+b,'-=':a-b,'*=':a*b,'//=':Math.floor(a/b),'%=':a-b*Math.floor(a/b)})[o]}",
+        "int"
+       ]
+      },
+      "when": "b!==0||!(o==='//='||o==='%=')"
+     },
+     {
+      "l": 2,
+      "do": [
+       "work out {a} {=o.slice(0,-1)} 0?",
+       "{a} {=o.slice(0,-1)} 0 निकालो?"
+      ],
+      "say": [
+       "The rule from before is still true: *not by zero*.",
+       "पहले वाला नियम अब भी सही है: *शून्य से भाग नहीं*।"
+      ],
+      "bad": "ZeroDivisionError: {=o==='//='?'integer division or modulo by zero':'integer modulo by zero'}",
+      "when": "b===0&&(o==='//='||o==='%=')"
+     },
+     {
+      "l": 3,
+      "do": [
+       "show what is in n",
+       "n में जो है, दिखाओ"
+      ],
+      "say": [
+       "Try the same numbers with *another sign*.",
+       "इन्हीं numbers को *दूसरे निशान* के साथ देखिए।"
+      ],
+      "out": "{=({'+=':a+b,'-=':a-b,'*=':a*b,'//=':Math.floor(a/b),'%=':a-b*Math.floor(a/b)})[o]}\n",
+      "from": "n",
+      "when": "b!==0||!(o==='//='||o==='%=')"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Again and again",
+     "बार-बार"
+    ],
+    "code": "water = {w}\nwater += {p}\nwater += {p}\nwater -= {u}\nprint(\"Litres:\", water)",
+    "fields": [
+     {
+      "id": "w",
+      "label": [
+       "Start",
+       "शुरू में"
+      ],
+      "value": 10,
+      "num": 1
+     },
+     {
+      "id": "p",
+      "label": [
+       "Pour in",
+       "डालो"
+      ],
+      "value": 15,
+      "num": 1
+     },
+     {
+      "id": "u",
+      "label": [
+       "Take out",
+       "निकालो"
+      ],
+      "value": 8,
+      "num": 1
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "put {w} into water",
+       "water में {w} रखो"
+      ],
+      "say": [
+       "The tank at the *start*.",
+       "*शुरू* में tank।"
+      ],
+      "set": {
+       "water": [
+        "{w}",
+        "int"
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "do": [
+       "take {w}, add {p}, put it back",
+       "{w} लो, {p} जोड़ो, वापस रखो"
+      ],
+      "say": [
+       "The *first* bucket.",
+       "*पहली* बाल्टी।"
+      ],
+      "set": {
+       "water": [
+        "{=w+p}",
+        "int"
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "do": [
+       "take {=w+p}, add {p}, put it back",
+       "{=w+p} लो, {p} जोड़ो, वापस रखो"
+      ],
+      "say": [
+       "The same line again, but it starts from the *new value*.",
+       "वही line फिर से, पर शुरुआत *नई value* से।"
+      ],
+      "set": {
+       "water": [
+        "{=w+2*p}",
+        "int"
+       ]
+      }
+     },
+     {
+      "l": 4,
+      "do": [
+       "take {=w+2*p}, take away {u}, put it back",
+       "{=w+2*p} लो, {u} घटाओ, वापस रखो"
+      ],
+      "say": [
+       "And now some water *goes out*.",
+       "अब थोड़ा पानी *बाहर*।"
+      ],
+      "set": {
+       "water": [
+        "{=w+2*p-u}",
+        "int"
+       ]
+      }
+     },
+     {
+      "l": 5,
+      "do": [
+       "show the text and water",
+       "text और water दिखाओ"
+      ],
+      "say": [
+       "One box, *four values* one after the other.",
+       "एक box, एक के बाद एक *चार values*।"
+      ],
+      "out": "Litres: {=w+2*p-u}\n",
+      "from": "water"
+     }
+    ]
+   },
+   {
+    "name": [
+     "The type can change",
+     "type बदल सकता है"
+    ],
+    "code": "x = {x}\nx {o} {y}\nprint(x)",
+    "fields": [
+     {
+      "id": "x",
+      "label": [
+       "x",
+       "x"
+      ],
+      "value": "12",
+      "pick": [
+       [
+        "12",
+        "12"
+       ],
+       [
+        "\"12\"",
+        "\"12\""
+       ]
+      ]
+     },
+     {
+      "id": "o",
+      "label": [
+       "Sign",
+       "निशान"
+      ],
+      "value": "/=",
+      "pick": [
+       [
+        "/=",
+        "/="
+       ],
+       [
+        "+=",
+        "+="
+       ],
+       [
+        "*=",
+        "*="
+       ]
+      ]
+     },
+     {
+      "id": "y",
+      "label": [
+       "Number",
+       "number"
+      ],
+      "value": "4",
+      "pick": [
+       [
+        "4",
+        "4"
+       ],
+       [
+        "4.0",
+        "4.0"
+       ],
+       [
+        "\"4\"",
+        "\"4\""
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "put {x} into x",
+       "x में {x} रखो"
+      ],
+      "say": [
+       "Number or text? Look at the *quotes*.",
+       "number या text? *quotes* देखिए।"
+      ],
+      "set": {
+       "x": [
+        "{x}",
+        "{=x==='12'?'int':'str'}"
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "do": [
+       "work out 12 / {y}, put it back",
+       "12 / {y} निकालो, वापस रखो"
+      ],
+      "say": [
+       "/= turns the box into a *float*, even when it comes out even.",
+       "/= box को *float* बना देता है, पूरा-पूरा बँट जाए तब भी।"
+      ],
+      "set": {
+       "x": [
+        "3.0",
+        "float"
+       ]
+      },
+      "when": "o==='/='&&x==='12'&&y!=='\"4\"'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "work out 12 {=o[0]} {y}, put it back",
+       "12 {=o[0]} {y} निकालो, वापस रखो"
+      ],
+      "say": [
+       "int and int stays *int*. One float makes it a *float*.",
+       "int और int से *int* ही रहता है। एक float हो, तो *float*।"
+      ],
+      "set": {
+       "x": [
+        "{=o==='+='?16:48}{=y==='4.0'?'.0':''}",
+        "{=y==='4.0'?'float':'int'}"
+       ]
+      },
+      "when": "o!=='/='&&x==='12'&&y!=='\"4\"'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "join \"12\" and \"4\", put it back",
+       "\"12\" और \"4\" को जोड़कर लिखो, वापस रखो"
+      ],
+      "say": [
+       "Two texts: += writes the second one *behind* the first.",
+       "दो texts: += दूसरे को पहले के *पीछे* लिख देता है।"
+      ],
+      "set": {
+       "x": [
+        "\"124\"",
+        "str"
+       ]
+      },
+      "when": "o==='+='&&x!=='12'&&y==='\"4\"'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "repeat \"12\" 4 times, put it back",
+       "\"12\" को 4 बार दोहराओ, वापस रखो"
+      ],
+      "say": [
+       "A text and an int: *= *repeats* the text.",
+       "एक text और एक int: *= text को *दोहराता है*।"
+      ],
+      "set": {
+       "x": [
+        "\"12121212\"",
+        "str"
+       ]
+      },
+      "when": "o==='*='&&x!=='12'&&y==='4'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "repeat \"4\" 12 times, put it back",
+       "\"4\" को 12 बार दोहराओ, वापस रखो"
+      ],
+      "say": [
+       "The box was an int. Now it holds a *text*.",
+       "box में int था। अब उसमें *text* है।"
+      ],
+      "set": {
+       "x": [
+        "\"444444444444\"",
+        "str"
+       ]
+      },
+      "when": "o==='*='&&x==='12'&&y==='\"4\"'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "text += number?",
+       "text += number?"
+      ],
+      "say": [
+       "Python does *not guess*, also not in the short form.",
+       "Python छोटे रूप में भी *अंदाज़ा नहीं लगाता*।"
+      ],
+      "bad": "TypeError: can only concatenate str (not \"{=y==='4'?'int':'float'}\") to str",
+      "when": "o==='+='&&x!=='12'&&y!=='\"4\"'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "number += text?",
+       "number += text?"
+      ],
+      "say": [
+       "The error names the sign: *+=*.",
+       "error में निशान का नाम है: *+=*।"
+      ],
+      "bad": "TypeError: unsupported operand type(s) for +=: 'int' and 'str'",
+      "when": "o==='+='&&x==='12'&&y==='\"4\"'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "repeat 4.0 times? A text times a text?",
+       "4.0 बार? text गुणा text?"
+      ],
+      "say": [
+       "Repeating needs a *whole number*.",
+       "दोहराने के लिए *पूरा number* चाहिए।"
+      ],
+      "bad": "TypeError: can't multiply sequence by non-int of type '{=y==='4.0'?'float':'str'}'",
+      "when": "o==='*='&&x!=='12'&&y!=='4'"
+     },
+     {
+      "l": 2,
+      "do": [
+       "divide with a text?",
+       "text के साथ भाग?"
+      ],
+      "say": [
+       "/= works with *numbers only*.",
+       "/= सिर्फ़ *numbers* के साथ चलता है।"
+      ],
+      "bad": "TypeError: unsupported operand type(s) for /=: '{=x==='12'?'int':'str'}' and '{=y==='4'?'int':y==='4.0'?'float':'str'}'",
+      "when": "o==='/='&&(x!=='12'||y==='\"4\"')"
+     },
+     {
+      "l": 3,
+      "do": [
+       "show what is in x",
+       "x में जो है, दिखाओ"
+      ],
+      "say": [
+       "Change the *type* of one value and run it again.",
+       "किसी एक value का *type* बदलकर फिर चलाइए।"
+      ],
+      "out": "{=x==='12'?(o==='/='?'3.0':o==='*='&&y==='\"4\"'?'444444444444':(o==='+='?16:48)+(y==='4.0'?'.0':'')):(o==='+='?'124':'12121212')}\n",
+      "from": "x",
+      "when": "(x==='12'&&!(y==='\"4\"'&&o!=='*='))||(x!=='12'&&((o==='+='&&y==='\"4\"')||(o==='*='&&y==='4')))"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "score",
+   "level": 1,
+   "title": [
+    "Points in a kabaddi match",
+    "kabaddi match के points"
+   ],
+   "goal": [
+    "The same box is changed three times.",
+    "एक ही box तीन बार बदलता है।"
+   ],
+   "code": "points = 0\npoints += 2\npoints += 3\npoints -= 1\nprint(\"Points:\", points)",
+   "lines": [
+    [
+     1,
+     [
+      "Every count starts at 0.",
+      "हर गिनती 0 से शुरू होती है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "0 + 2 is 2.",
+      "0 + 2 यानी 2।"
+     ]
+    ],
+    [
+     3,
+     [
+      "2 + 3 is 5.",
+      "2 + 3 यानी 5।"
+     ]
+    ],
+    [
+     4,
+     [
+      "5 - 1 is 4.",
+      "5 - 1 यानी 4।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Only the last value is still there: 4.",
+      "सिर्फ़ आख़िरी value बची है: 4।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "twins",
+   "level": 1,
+   "title": [
+    "Long form and short form",
+    "लंबा रूप और छोटा रूप"
+   ],
+   "goal": [
+    "Two boxes, two ways to write it, one answer.",
+    "दो boxes, लिखने के दो तरीक़े, एक जवाब।"
+   ],
+   "code": "long = 250\nshort = 250\nlong = long - 75\nshort -= 75\nprint(long, short)\nprint(long == short)",
+   "lines": [
+    [
+     1,
+     [
+      "The first box.",
+      "पहला box।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The second box, the same value.",
+      "दूसरा box, वही value।"
+     ]
+    ],
+    [
+     3,
+     [
+      "The name stands on both sides.",
+      "नाम दोनों तरफ़ लिखा है।"
+     ]
+    ],
+    [
+     4,
+     [
+      "The name stands there once.",
+      "नाम एक ही बार लिखा है।"
+     ]
+    ],
+    [
+     5,
+     [
+      "175 175",
+      "175 175"
+     ]
+    ],
+    [
+     6,
+     [
+      "True: they are equal.",
+      "True: दोनों बराबर हैं।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "train",
+   "level": 2,
+   "title": [
+    "Passengers in a bus",
+    "bus के यात्री"
+   ],
+   "goal": [
+    "The right side can be a sum. Python works it out first.",
+    "दाईं तरफ़ पूरा हिसाब भी हो सकता है। Python पहले उसे निकालता है।"
+   ],
+   "code": "inside = 18\nout = 7\ninside += 12 - out\nprint(\"After the first stop:\", inside)\ninside -= out + 1\nprint(\"After the second stop:\", inside)",
+   "lines": [
+    [
+     1,
+     [
+      "18 people at the start.",
+      "शुरू में 18 लोग।"
+     ]
+    ],
+    [
+     2,
+     [
+      "7 get off.",
+      "7 उतरते हैं।"
+     ]
+    ],
+    [
+     3,
+     [
+      "12 - 7 is 5, then 18 + 5 is 23.",
+      "12 - 7 यानी 5, फिर 18 + 5 यानी 23।"
+     ]
+    ],
+    [
+     4,
+     [
+      "23",
+      "23"
+     ]
+    ],
+    [
+     5,
+     [
+      "7 + 1 is 8, then 23 - 8 is 15.",
+      "7 + 1 यानी 8, फिर 23 - 8 यानी 15।"
+     ]
+    ],
+    [
+     6,
+     [
+      "15",
+      "15"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "discount",
+   "level": 2,
+   "title": [
+    "A saree on sale",
+    "sale में साड़ी"
+   ],
+   "goal": [
+    "*= with 0.5 takes half. The box becomes a float.",
+    "0.5 के साथ *= आधा कर देता है। box में float आ जाता है।"
+   ],
+   "code": "price = 1800\nprint(type(price))\nprice *= 0.5\nprice += 99\nprint(\"With delivery:\", price)\nprint(type(price))",
+   "lines": [
+    [
+     1,
+     [
+      "The full price.",
+      "पूरी क़ीमत।"
+     ]
+    ],
+    [
+     2,
+     [
+      "An int.",
+      "int है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Half of it: 900.0.",
+      "आधी: 900.0।"
+     ]
+    ],
+    [
+     4,
+     [
+      "The delivery is added.",
+      "delivery जुड़ी।"
+     ]
+    ],
+    [
+     5,
+     [
+      "999.0",
+      "999.0"
+     ]
+    ],
+    [
+     6,
+     [
+      "One float in the sum made it a float.",
+      "हिसाब में एक float था, इसलिए float बना।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "eggs",
+   "level": 3,
+   "title": [
+    "Eggs in boxes of 12",
+    "12-12 के डिब्बों में अंडे"
+   ],
+   "goal": [
+    "//= and %= throw the old value away. So we keep a copy first.",
+    "//= और %= पुरानी value हटा देते हैं। इसलिए पहले एक copy रखते हैं।"
+   ],
+   "code": "eggs = 100\nboxes = eggs\nboxes //= 12\neggs %= 12\nprint(\"Full boxes:\", boxes)\nprint(\"Eggs left:\", eggs)",
+   "lines": [
+    [
+     1,
+     [
+      "100 eggs.",
+      "100 अंडे।"
+     ]
+    ],
+    [
+     2,
+     [
+      "A copy with its own name.",
+      "अपने नाम वाली एक copy।"
+     ]
+    ],
+    [
+     3,
+     [
+      "100 // 12 is 8.",
+      "100 // 12 यानी 8।"
+     ]
+    ],
+    [
+     4,
+     [
+      "100 % 12 is 4. The 100 is gone now.",
+      "100 % 12 यानी 4। अब 100 नहीं रहा।"
+     ]
+    ],
+    [
+     5,
+     [
+      "8",
+      "8"
+     ]
+    ],
+    [
+     6,
+     [
+      "4",
+      "4"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "receipt",
+   "level": 4,
+   "title": [
+    "Build a receipt, piece by piece",
+    "टुकड़ा-टुकड़ा करके रसीद"
+   ],
+   "goal": [
+    "+= joins texts too. *= repeats, and **= is a power.",
+    "+= texts को भी जोड़ता है। *= दोहराता है, और **= power है।"
+   ],
+   "code": "line = \"Samosa\"\nline += \" x \"\nline += str(4)\nprint(line)\ndots = \".\"\ndots *= len(line)\nprint(dots)\nside = 9\nside **= 2\nprint(\"Tray:\", side, \"square cm\")",
+   "lines": [
+    [
+     1,
+     [
+      "The text starts here.",
+      "text यहाँ से शुरू।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The text grows on the right.",
+      "text दाईं तरफ़ बढ़ता है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "A number needs str() first.",
+      "number को पहले str() चाहिए।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Samosa x 4",
+      "Samosa x 4"
+     ]
+    ],
+    [
+     5,
+     [
+      "One dot.",
+      "एक dot।"
+     ]
+    ],
+    [
+     6,
+     [
+      "As many dots as the line has letters: 10.",
+      "line में जितने अक्षर, उतने dots: 10।"
+     ]
+    ],
+    [
+     7,
+     [
+      "Ten dots in a row.",
+      "एक साथ दस dots।"
+     ]
+    ],
+    [
+     8,
+     [
+      "One side of the tray.",
+      "tray की एक side।"
+     ]
+    ],
+    [
+     9,
+     [
+      "9 ** 2 is 81.",
+      "9 ** 2 यानी 81।"
+     ]
+    ],
+    [
+     10,
+     [
+      "81",
+      "81"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# What is in n at the end? Guess first.\nn = 6\nn += 4\nn *= 3\nn //= 7\nprint(n)",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "score",
+   "title": [
+    "Steps on a walk",
+    "सैर के क़दम"
+   ],
+   "text": [
+    "She walks 1200 steps, then 850 more. The program shows only 850. Repair one sign.",
+    "वह 1200 क़दम चलती है, फिर 850 और। program सिर्फ़ 850 दिखाता है। एक निशान ठीक कीजिए।"
+   ],
+   "start": "steps = 1200\nsteps = 850\nprint(\"Steps:\", steps)\n",
+   "solution": "steps = 1200\nsteps += 850\nprint(\"Steps:\", steps)",
+   "hint": [
+    "= replaces the old value. You want to add to it.",
+    "= पुरानी value को हटा देता है। आपको उसमें जोड़ना है।"
+   ],
+   "cases": [
+    {
+     "steps": "300"
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "twins",
+   "title": [
+    "Mobile data",
+    "mobile data"
+   ],
+   "text": [
+    "1500 MB a day. A film takes 640 MB. Take it away from data with the short form.",
+    "एक दिन में 1500 MB। film में 640 MB लगे। छोटे रूप से इसे data में से घटाइए।"
+   ],
+   "start": "data = 1500\nfilm = 640\n# take film away here\nprint(\"Left:\", data)\n",
+   "solution": "data = 1500\nfilm = 640\ndata -= film\nprint(\"Left:\", data)",
+   "hint": [
+    "The right side can be a variable: data -= film",
+    "दाईं तरफ़ variable भी हो सकता है: data -= film"
+   ],
+   "cases": [
+    {
+     "film": "200"
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "train",
+   "title": [
+    "Mangoes in the basket",
+    "टोकरी में आम"
+   ],
+   "text": [
+    "Put in 3 bags with 8 mangoes each. The program adds only 8. Use one line.",
+    "8-8 आम के 3 थैले डालिए। program सिर्फ़ 8 जोड़ता है। एक ही line में कीजिए।"
+   ],
+   "start": "mangoes = 5\nbags = 3\nmangoes += 8\nprint(\"Mangoes:\", mangoes)\n",
+   "solution": "mangoes = 5\nbags = 3\nmangoes += bags * 8\nprint(\"Mangoes:\", mangoes)",
+   "hint": [
+    "The right side can be a sum: bags * 8",
+    "दाईं तरफ़ हिसाब हो सकता है: bags * 8"
+   ],
+   "cases": [
+    {
+     "bags": "5"
+    },
+    {
+     "mangoes": "0"
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "discount",
+   "title": [
+    "The photo is too big",
+    "photo बहुत बड़ी है"
+   ],
+   "text": [
+    "Make width and height half as big, and keep them whole numbers: 960 and 540.",
+    "width और height आधी कीजिए, और पूरे numbers रखिए: 960 और 540।"
+   ],
+   "start": "width = 1920\nheight = 1080\nwidth /= 2\nheight /= 2\nprint(width, height)\n",
+   "solution": "width = 1920\nheight = 1080\nwidth //= 2\nheight //= 2\nprint(width, height)",
+   "hint": [
+    "/= always makes a float. Which sign gives whole numbers?",
+    "/= से हमेशा float बनता है। कौन-सा निशान पूरा number देता है?"
+   ],
+   "cases": [
+    {
+     "width": "800",
+     "height": "600"
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "eggs",
+   "title": [
+    "Minutes and hours",
+    "minutes और घंटे"
+   ],
+   "text": [
+    "A film is 135 minutes long. Show 2 hours and 15 minutes. The hours are wrong, because the minutes were changed too early.",
+    "film 135 minutes की है। 2 hours और 15 minutes दिखाइए। hours ग़लत हैं, क्योंकि minutes पहले ही बदल गए।"
+   ],
+   "start": "minutes = 135\nminutes %= 60\nhours = minutes // 60\nprint(hours, \"hours\", minutes, \"minutes\")\n",
+   "solution": "minutes = 135\nhours = minutes // 60\nminutes %= 60\nprint(hours, \"hours\", minutes, \"minutes\")",
+   "hint": [
+    "Work out the hours while the old value is still there.",
+    "जब तक पुरानी value है, तभी hours निकाल लीजिए।"
+   ],
+   "cases": [
+    {
+     "minutes": "200"
+    },
+    {
+     "minutes": "59"
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "like": "receipt",
+   "title": [
+    "A name plate",
+    "नाम की पट्टी"
+   ],
+   "text": [
+    "Build the text Room 21: Meera in one box, with += only. Python stops at the number.",
+    "एक ही box में Room 21: Meera बनाइए, सिर्फ़ += से। Python number पर रुक जाता है।"
+   ],
+   "start": "room = 21\nname = \"Meera\"\nplate = \"Room \"\nplate += room\nplate += name\nprint(plate)\n",
+   "solution": "room = 21\nname = \"Meera\"\nplate = \"Room \"\nplate += str(room)\nplate += \": \"\nplate += name\nprint(plate)",
+   "hint": [
+    "str(room) makes a text out of the number. The colon and the space are missing too.",
+    "str(room) number को text बनाता है। colon और space भी छूट गए हैं।"
+   ],
+   "cases": [
+    {
+     "room": "7",
+     "name": "\"Arjun\""
+    }
+   ]
+  }
+ ],
+ "hero": "n = 10\nn += 5\nn *= 2\nprint(n)"
+}

@@ -15,7 +15,7 @@ def robot(k=1.0, cls=""):
 <g class="arm"><rect x="84" y="-34" width="70" height="20" rx="10" fill="#b8481f"/><path d="M150 -44L182 -34V-14L150 -4z" fill="#7b2d12"/></g><rect x="-122" y="-34" width="42" height="20" rx="10" fill="#b8481f"/>
 <rect x="-92" y="-150" width="184" height="196" rx="40" fill="#ef6a3a"/><rect x="-92" y="10" width="184" height="36" rx="18" fill="#b8481f"/>
 <rect x="-70" y="-126" width="140" height="82" rx="24" fill="#10253f"/><g class="eyes"><rect x="-44" y="-104" width="26" height="38" rx="13" fill="#7ee7ff"/><rect x="18" y="-104" width="26" height="38" rx="13" fill="#7ee7ff"/></g>
-<rect x="-40" y="-32" width="80" height="56" rx="14" fill="#fff"/><text class="cnt" x="0" y="11" text-anchor="middle" font-family="JetBrains Mono" font-weight="800" font-size="44" fill="#10253f">1</text>
+<rect x="-40" y="-32" width="80" height="56" rx="14" fill="#fff"/><text class="cnt" x="0" y="11" text-anchor="middle" font-family="JB" font-weight="800" font-size="44" fill="#10253f">1</text>
 <rect x="-104" y="52" width="208" height="18" rx="9" fill="#3b4a5f"/><g class="whl"><circle cx="-62" cy="82" r="22" fill="#22303f"/><path d="M-62 64V100M-80 82H-44" stroke="#8fa3b8" stroke-width="5"/></g><g class="whl"><circle cx="62" cy="82" r="22" fill="#22303f"/><path d="M62 64V100M44 82H80" stroke="#8fa3b8" stroke-width="5"/></g></svg>'''
 
 

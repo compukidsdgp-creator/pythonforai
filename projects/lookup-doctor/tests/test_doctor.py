@@ -24,7 +24,7 @@ def test_counting_columns_is_a_risk_and_both_new_formulas_point_to_the_right_col
 @pytest.mark.parametrize("end, risky", [("", True), (",TRUE", True), (",1", True), (",true", True), (",FALSE", False), (",0", False), (",", False)])
 def test_missing_or_true_fourth_part(end, risky):
     f = one(f"=VLOOKUP(A2,$A$2:$E$13,5{end})")
-    assert any("near" in p or "TRUE" in p for p in f.problems) == risky
+    assert any("near" in p or "slabs" in p for p in f.problems) == risky
 
 
 def test_table_that_does_not_start_in_column_a_and_sheet_name_with_space_and_apostrophe():
