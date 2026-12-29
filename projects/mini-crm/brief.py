@@ -5,9 +5,10 @@ import json
 import requests
 
 import crm
+import shop
 
 MODEL, OLLAMA = "qwen3.5:4b", "http://localhost:11434/api/chat"
-RULES = """You help the owner of a clothing shop before a phone call with one customer. You get the numbered notes about this customer, the newest note first.
+RULES = f"""You help the owner of a {shop.CLIENT.get('kind', 'clothing shop')} before a phone call with one customer. You get the numbered notes about this customer, the newest note first.
 Pick the 3 notes that the owner must read before the call. The most important first:
 1. a complaint, a promise of the shop, or a wish that is easy to get wrong
 2. a limit: money, date, size, colour, material, or when to call

@@ -38,7 +38,7 @@ Only want to look at the old enquiries? Stop the lead desk first, delete any pra
 An open deal cannot be saved without a next step and a day. The page asks for it, and the database refuses it too:
 
 ```sql
-CHECK (stage IN ('won', 'lost') OR (next_step IS NOT NULL AND next_on IS NOT NULL))
+CHECK (stage IN ('won', 'lost') OR (trim(coalesce(next_step, '')) != '' AND next_on IS NOT NULL))
 ```
 
 So no open deal can fall off the list. Each one comes back on its day, and stays on the list until you do something. A sold deal needs a price, a lost one needs a reason, and the page counts the reasons. Clicked by mistake? **Open again**.

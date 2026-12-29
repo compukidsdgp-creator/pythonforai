@@ -15,7 +15,7 @@ TABLES = ENQUIRIES + """
 CREATE TABLE IF NOT EXISTS deals (id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL REFERENCES customers, enquiry_id INTEGER UNIQUE REFERENCES enquiries, what TEXT NOT NULL,
   value INTEGER CHECK (value >= 0), stage TEXT NOT NULL CHECK (stage IN ('new', 'talking', 'price', 'won', 'lost')),
   next_step TEXT, next_on TEXT, why TEXT, created TEXT NOT NULL, closed TEXT,
-  CHECK (stage IN ('won', 'lost') OR (next_step IS NOT NULL AND next_on IS NOT NULL)));
+  CHECK (stage IN ('won', 'lost') OR (trim(coalesce(next_step, '')) != '' AND next_on IS NOT NULL)));
 CREATE TABLE IF NOT EXISTS moves (id INTEGER PRIMARY KEY, deal_id INTEGER NOT NULL REFERENCES deals, at TEXT NOT NULL, old TEXT, new TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS same_person (customer_id INTEGER PRIMARY KEY REFERENCES customers, main_id INTEGER NOT NULL REFERENCES customers, via INTEGER NOT NULL, at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS not_same (a INTEGER NOT NULL, b INTEGER NOT NULL, PRIMARY KEY (a, b));

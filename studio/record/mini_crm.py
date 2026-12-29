@@ -16,7 +16,9 @@ for d in (TMP, OUT):
     shutil.rmtree(d, ignore_errors=True)
     d.mkdir(parents=True)
 (TMP / "b").mkdir()
-(TMP / "b/client.toml").write_text('shop = "Demo Coaching"\n', encoding="utf-8")
+(TMP / "b/client.toml").write_text('shop = "Demo Coaching"\nkind = "coaching centre"\n', encoding="utf-8")
+(TMP / "c").mkdir()
+(TMP / "c/client.toml").write_text('shop = "Demo Darzi"\nkind = "tailor shop"\n', encoding="utf-8")
 LOG, RUN = {"when": time.strftime("%Y-%m-%d"), "shots": [], "places": {}}, []
 env = lambda d="": {**os.environ, "SHOP_DB": str(TMP / d / "shop.db"), "PYTHONIOENCODING": "utf-8"}
 
@@ -169,6 +171,32 @@ with sync_playwright() as pw:
         p.evaluate("()=>{const m=document.querySelector('[data-testid=stMain]');m&&m.scrollTo(0,0)}")
         p.wait_for_timeout(500)
         shot(p, "coach_done")
+        # ---- a demo: three open orders of a client, with changed names and invented addresses
+        start(8507, "c")
+        p.goto("http://localhost:8507")
+        p.wait_for_selector("h1")
+        settle(p, 1000)
+        for i, (what, step) in enumerate((("2 suits, trial on Friday", "Call before the trial"), ("Blouse for a wedding", "Ask for the colour"), ("6 school shirts", "Tell him the price")), 1):
+            p.get_by_role("tab", name="People").click()
+            settle(p, 300)
+            f = p.locator("[data-testid=stForm]").filter(has_text="Add a customer by hand")
+            for lab, text in (("Name", f"Customer {i}"), ("Email", f"c{i}@example.com"), ("What does the customer want?", what), ("Next step", step)):
+                f.get_by_label(lab, exact=True).fill(text)
+            d = f.locator("[data-testid=stDateInput]")       # year, month and day are three small fields
+            d.get_by_role("spinbutton").first.click()
+            p.keyboard.type(time.strftime("%Y%m%d"))
+            p.keyboard.press("Escape")
+            p.wait_for_timeout(300)
+            if i == 1:
+                p.get_by_role("button", name="Add", exact=True).scroll_into_view_if_needed()
+                shot(p, "demo_form")
+            p.get_by_role("button", name="Add", exact=True).click()
+            settle(p, 700)
+            p.get_by_role("tab", name="Today").click()
+            settle(p, 400)
+            p.evaluate("()=>{const m=document.querySelector('[data-testid=stMain]');m&&m.scrollTo(0,0)}")
+            p.wait_for_timeout(400)
+            shot(p, f"demo_{i}")
     finally:
         for x in RUN:
             x.terminate()

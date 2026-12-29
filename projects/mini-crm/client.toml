@@ -1,2 +1,3 @@
-# The name on the page. Change it, save it, start the program again.
+# Everything that changes from client to client. Change it, save it, start the program again.
 shop = "Demo Kapda Ghar"
+kind = "clothing shop"

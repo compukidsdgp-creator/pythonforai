@@ -326,3 +326,16 @@ def test_the_page_stays_closed_for_others(monkeypatch, tmp_path):
     monkeypatch.setattr(shop, "FILE", tmp_path / "shop.db")
     app = AppTest.from_file(str(ROOT / "desk.py"), default_timeout=30).run()
     assert app.error and not app.metric
+
+
+@pytest.mark.parametrize("step", ["", "   ", None])
+def test_the_database_itself_refuses_an_empty_step(con, step):
+    who = con.execute("INSERT INTO customers (name, created) VALUES ('A', '2026-12-30')").lastrowid
+    with pytest.raises(sqlite3.IntegrityError):
+        con.execute("INSERT INTO deals (customer_id, what, stage, next_step, next_on, created) VALUES (?, 'x', 'new', ?, '2026-12-31', '2026-12-30')", (who, step))
+
+
+def test_client_file():
+    import tomllib
+    c = tomllib.loads((ROOT / "client.toml").read_text(encoding="utf-8"))
+    assert c["kind"] == "clothing shop" and "owner of a clothing shop" in brief.RULES
