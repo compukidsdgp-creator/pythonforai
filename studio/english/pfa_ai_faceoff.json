@@ -1,0 +1,76 @@
+{
+ "hook": [
+  "One prompt, three AIs. And one question that two of the apps got wrong!",
+  "Gemini, ChatGPT and Claude. All three built the same app, with one try each.",
+  "Here they are: app A, B and C, but in a different order. You get the names after twelve tests. Until then, take a guess."
+ ],
+ "intro": [],
+ "rules": [
+  "First, the rules. One prompt, one day, December twenty-ninth, twenty twenty-six. Every AI got a single try, and we didn't change one letter of its code.",
+  "And let's be open about something. We make the videos on this channel with the help of Claude, and Claude is one of the three.",
+  "So a separate helper wrote the test list. It had seen only the prompt, and none of the apps. But that helper is Claude too. That's why everything is open on GitHub, and you can check it."
+ ],
+ "prompt": [
+  "Here's the job. Friends go on a trip, and different people pay for things. At the end, the app has to say who owes whom, and how much.",
+  "Two lines were the hardest. Split a hundred between three people, and it must still add up. And use as few payments as possible."
+ ],
+ "apps": [
+  "These are the three apps, exactly as we got them. App A shows the total of the trip at the very top.",
+  "App B tells you what each friend paid, and what their share was.",
+  "App C has the shortest page, so you scroll less. And it shows the names for every expense. So, who built which one?"
+ ],
+ "tests": [
+  "Now, the tests. Playwright, a Python library, opened a phone-sized screen and used every app by itself. It added friends, and it added, changed and deleted expenses.",
+  "It turned off the internet, reloaded the page, and typed in wrong amounts. All three apps passed eleven tests!"
+ ],
+ "hundred": [
+  "One of them is a nice little test: a hundred split by three. Everyone's share is thirty-three point three three, and one cent is left over.",
+  "All three apps count in the smallest coin, in whole numbers, and add the one that's left to one friend's share. That's why everything adds up to exactly zero."
+ ],
+ "trip": [
+  "Then, a bigger test. Six friends, seven expenses, five thousand one hundred fifty in total. All three apps found the same balance for every friend.",
+  "Three people have to pay, and three get money back. So there's one question left. What's the fewest payments?"
+ ],
+ "mistake": [
+  "Apps A and C said five. App B said four. And four is the right answer.",
+  "The other two use a simple shortcut. Whoever owes the most pays whoever gets the most. It sounds right.",
+  "But here, the six friends fall into two small groups, and each group can settle up on its own. Just two payments in each group."
+ ],
+ "honest": [
+  "So, is that a big mistake? No. Nobody pays a wrong amount. It's just one extra payment.",
+  "And this trip was built to show the difference. We had a computer make up two thousand trips with six friends. The shortcut needed an extra payment in only eighteen."
+ ],
+ "weak": [
+  "Outside the test list, we found one weak spot in each app. In app A, if you add a friend while you edit an expense, the numbers can go wrong.",
+  "With more than twenty people, app B uses the same shortcut. And on a new trip in app C, you first have to check the box for every friend."
+ ],
+ "reveal": [
+  "Time for the names. App A was built by ChatGPT. App B, by Claude. And app C, by Gemini.",
+  "The score: eleven, twelve and eleven. But don't take that to mean one AI is always better. This was one prompt, on one day, with one try.",
+  "And the conditions weren't quite equal. We asked ChatGPT and Gemini in their own apps, and didn't note which model answered.",
+  "Claude's answer came from a separate helper, not the app, on its Sonnet model."
+ ],
+ "lesson": [
+  "The real lesson is for your own prompts. One: write what matters with numbers. We spelled out the hundred-by-three rule, and all three apps got it right.",
+  "Two: keep one example where you already know the answer. And three: when you find a mistake, send that same example back to the AI."
+ ],
+ "demo": [
+  "Three cars, one road.",
+  "A hundred by three: all pass.",
+  "Eleven tests, side by side.",
+  "Then four tolls for one, and five for the others.",
+  "And everyone gets home."
+ ],
+ "repo": [
+  "The prompt, the three apps and all the tests are free on GitHub. The link is in the description.",
+  "Run one command, and watch the same twelve tests on your own computer."
+ ],
+ "challenge": [
+  "Your challenge: give this prompt to your favorite AI, then type in our trip.",
+  "Did you get five payments, or four? And was your guess right? Tell us in the comments."
+ ],
+ "outro": [
+  "One small piece of advice. Even when an AI's answer looks beautiful, ask it one question that you know the answer to.",
+  "We're also thinking about building a WhatsApp bot for a shop. Subscribe, and see you in the next one."
+ ]
+}
