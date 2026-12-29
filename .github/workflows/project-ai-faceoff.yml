@@ -1,0 +1,22 @@
+name: "Project — AI face-off: test"
+on:
+  push:
+    branches: [main]
+    paths: ["projects/ai-faceoff/**", ".github/workflows/project-ai-faceoff.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix: {os: [ubuntu-latest, windows-latest]}
+    runs-on: ${{ matrix.os }}
+    env: {PYTHONUTF8: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pytest -r projects/ai-faceoff/requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: pytest -q
+        working-directory: projects/ai-faceoff

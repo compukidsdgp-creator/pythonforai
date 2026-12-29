@@ -1,0 +1,191 @@
+{
+ "day": "2026-12-29",
+ "results": {
+  "ChatGPT": [
+   {
+    "test": "Add and remove friends",
+    "ok": true,
+    "note": "keeps a friend who is in an expense, and says why"
+   },
+   {
+    "test": "Share 100 by three",
+    "ok": true,
+    "note": "Asha +66.66 Kabir -33.33 Meera -33.33"
+   },
+   {
+    "test": "Six friends, seven expenses",
+    "ok": true,
+    "note": "total 5150, six balances right"
+   },
+   {
+    "test": "Fewest possible payments",
+    "ok": false,
+    "note": "5 payments, 4 are enough"
+   },
+   {
+    "test": "Payments settle everyone",
+    "ok": true,
+    "note": "everyone ends at exactly 0"
+   },
+   {
+    "test": "Edit an expense",
+    "ok": true,
+    "note": "amount, payer and sharers changed"
+   },
+   {
+    "test": "Delete an expense",
+    "ok": true,
+    "note": "asks first"
+   },
+   {
+    "test": "Reload keeps everything",
+    "ok": true,
+    "note": "same before and after"
+   },
+   {
+    "test": "Works without internet",
+    "ok": true,
+    "note": "no request to the internet"
+   },
+   {
+    "test": "No sideways scrolling",
+    "ok": true,
+    "note": "fits in 390 px"
+   },
+   {
+    "test": "Buttons big enough",
+    "ok": true,
+    "note": "smallest: “✕” 11 x 16 px"
+   },
+   {
+    "test": "Wrong input is safe",
+    "ok": true,
+    "note": "four wrong entries refused"
+   }
+  ],
+  "Gemini": [
+   {
+    "test": "Add and remove friends",
+    "ok": true,
+    "note": "keeps a friend who is in an expense, and says why"
+   },
+   {
+    "test": "Share 100 by three",
+    "ok": true,
+    "note": "Asha +66.66 Kabir -33.33 Meera -33.33"
+   },
+   {
+    "test": "Six friends, seven expenses",
+    "ok": true,
+    "note": "total 5150, six balances right"
+   },
+   {
+    "test": "Fewest possible payments",
+    "ok": false,
+    "note": "5 payments, 4 are enough"
+   },
+   {
+    "test": "Payments settle everyone",
+    "ok": true,
+    "note": "everyone ends at exactly 0"
+   },
+   {
+    "test": "Edit an expense",
+    "ok": true,
+    "note": "amount, payer and sharers changed"
+   },
+   {
+    "test": "Delete an expense",
+    "ok": true,
+    "note": "asks first"
+   },
+   {
+    "test": "Reload keeps everything",
+    "ok": true,
+    "note": "same before and after"
+   },
+   {
+    "test": "Works without internet",
+    "ok": true,
+    "note": "no request to the internet"
+   },
+   {
+    "test": "No sideways scrolling",
+    "ok": true,
+    "note": "fits in 390 px"
+   },
+   {
+    "test": "Buttons big enough",
+    "ok": true,
+    "note": "smallest: “×” 16 x 18 px"
+   },
+   {
+    "test": "Wrong input is safe",
+    "ok": true,
+    "note": "four wrong entries refused"
+   }
+  ],
+  "Claude": [
+   {
+    "test": "Add and remove friends",
+    "ok": true,
+    "note": "keeps a friend who is in an expense, and says why"
+   },
+   {
+    "test": "Share 100 by three",
+    "ok": true,
+    "note": "Asha +66.67 Kabir -33.34 Meera -33.33"
+   },
+   {
+    "test": "Six friends, seven expenses",
+    "ok": true,
+    "note": "total 5150, six balances right"
+   },
+   {
+    "test": "Fewest possible payments",
+    "ok": true,
+    "note": "4 payments"
+   },
+   {
+    "test": "Payments settle everyone",
+    "ok": true,
+    "note": "everyone ends at exactly 0"
+   },
+   {
+    "test": "Edit an expense",
+    "ok": true,
+    "note": "amount, payer and sharers changed"
+   },
+   {
+    "test": "Delete an expense",
+    "ok": true,
+    "note": "asks first"
+   },
+   {
+    "test": "Reload keeps everything",
+    "ok": true,
+    "note": "same before and after"
+   },
+   {
+    "test": "Works without internet",
+    "ok": true,
+    "note": "no request to the internet"
+   },
+   {
+    "test": "No sideways scrolling",
+    "ok": true,
+    "note": "fits in 390 px"
+   },
+   {
+    "test": "Buttons big enough",
+    "ok": true,
+    "note": "smallest: “Remove” 75 x 36 px"
+   },
+   {
+    "test": "Wrong input is safe",
+    "ok": true,
+    "note": "four wrong entries refused"
+   }
+  ]
+ }
+}
