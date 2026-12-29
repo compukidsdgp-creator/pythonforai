@@ -21,12 +21,12 @@ big, mini = [r(C) for _, r in ASKS], [r(MINI) for _, r in ASKS]; nice = lambda x
 for kind, rules in (("formulas", SHEET), ("better", BETTER)):
     talk = [[{"role": "system", "content": rules}, {"role": "user", "content": q}] for q, _ in ASKS]; rounds = []
     raws = [desk.ask(m).strip() for m in talk]
-    for go in range(4):
+    for go in range(3):
         small, full = calc.run(raws, MINI, mini), calc.run(raws, C, big)
         rounds.append([{"ask": q, "raw": r, "mini": s[1], "mini_ok": s[0], "mini_want": nice(mw), "got": f[1], "ok": f[0], "want": nice(w)} for (q, _), r, s, f, mw, w in zip(ASKS, raws, small, full, mini, big)])
         print("ROUND", kind, go, "right on 80 rows:", sum(x["ok"] for x in rounds[-1]), "| passes the 6-row test:", sum(x["mini_ok"] for x in rounds[-1]), "| wrong but passes:", sum(x["mini_ok"] and not x["ok"] for x in rounds[-1]))
         for x in rounds[-1]: print("  ", "OK " if x["ok"] else "BAD", "mini ok " if x["mini_ok"] else "mini BAD", json.dumps(x, ensure_ascii=False), flush=True)
-        if go == 3 or all(x["mini_ok"] for x in rounds[-1]): break
+        if go == 2 or all(x["mini_ok"] for x in rounds[-1]): break
         for k, x in enumerate(rounds[-1]):
             if not x["mini_ok"]:
                 talk[k] += [{"role": "assistant", "content": raws[k]}, {"role": "user", "content": f"I tried it on a small test sheet. Your formula shows {x['mini']}. The right answer is {x['mini_want']}. Find your mistake and reply with a different formula only."}]; raws[k] = desk.ask(talk[k]).strip()

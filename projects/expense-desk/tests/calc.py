@@ -16,7 +16,7 @@ def run(raws, rows, wants):
     with tempfile.TemporaryDirectory() as d:
         f = Path(d) / "c.xlsx"; desk.write([[a, n, t, m] for a, n, t, m, _ in rows], [r[4] for r in rows], f); wb = load_workbook(f); ws = wb["Clean"]
         for i, raw in enumerate(raws):
-            text = re.sub(r"\b([A-Z]+)\(", lambda m: ("_xlfn." if m[1] in NEW else "") + m[1] + "(", raw.strip().strip("`").strip())
+            text = re.sub(r"\b([A-Z]+)\(", lambda m: ("_xlfn." if m[1] in NEW else "") + m[1] + "(", re.sub(r"(?<=[A-Z$])81\b", str(len(rows) + 1), raw.strip().strip("`").strip()))
             if text.startswith("="): ws[f"L{i + 2}"] = text; ws[f"M{i + 2}"] = ArrayFormula(f"M{i + 2}", text)
         wb.save(f); subprocess.run(["soffice", "--headless", "--convert-to", "xlsx:Calc MS Excel 2007 XML", "--outdir", d + "/o", str(f)], check=True, capture_output=True, timeout=180)
         v = load_workbook(d + "/o/c.xlsx", data_only=True)["Clean"]; out = []

@@ -101,3 +101,5 @@ def test_numbers_of_the_video():
     """The recorded real run: the words of the video must match it."""
     d = json.loads((ROOT / "tests/real_run.json").read_text(encoding="utf-8"))
     assert len(d["heads"]) == 80 and len(d["wrong"]) == sum(h != c[4] for h, c in zip(d["heads"], C))
+    one = d["formulas"]
+    assert all(x["ok"] or not x["mini_ok"] for x in one[0])          # the 6-row test finds every wrong formula of the first round
