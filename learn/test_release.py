@@ -76,3 +76,13 @@ def test_untested_lesson_waits(root):
 def test_plan():
     plan, rows = R.state(); assert len(rows) == 286 == len({x["slug"] for x in rows}); d = [x["date"] for x in rows]; assert d == sorted(d) and d.count(FIRST) == 20
     import datetime; assert {datetime.date.fromisoformat(x).weekday() for x in d if x != FIRST} <= {0, 1, 2, 4, 5}
+
+
+def test_the_home_page_link_comes_with_the_first_lessons(root):
+    f = root / "website/index.html"; old = f.read_text(encoding="utf-8")
+    if 'href="learn.html"' in old:                                     # after 4 January 2027 the real page already has it
+        assert old.count('href="learn.html"') == 3; return
+    R.approve(root, R.batch(R.state(root)[1]), "2026-12-30"); R.site(WEB(root), "2027-01-03"); assert f.read_text(encoding="utf-8") == old
+    R.site(WEB(root), FIRST); new = f.read_text(encoding="utf-8"); assert new.count('href="learn.html"') == 3 and 'id="learn-ease"' in new
+    assert R.sha(f.read_bytes()) in json.loads((root / "website/known.json").read_text())["index.html"]
+    R.site(WEB(root), "2027-01-06"); assert f.read_text(encoding="utf-8") == new

@@ -1,0 +1,5 @@
+{
+ "menu": "        <a href=\"blog.html\" class=\"nav-link\" style=\"color:var(--cyan2)\"><i class=\"bi bi-journal-richtext\"></i> Blog</a>",
+ "phone_menu": "  <a href=\"blog.html\" class=\"mob-link\" style=\"color:var(--cyan2)\"><i class=\"bi bi-journal-richtext\"></i> Blog</a>",
+ "home": "<section id=\"features\" class=\"sec\">"
+}

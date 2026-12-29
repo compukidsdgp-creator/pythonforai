@@ -84,13 +84,23 @@ def write(folder, plan, rows, live, preview):
     (folder / "learn.html").write_text(hub(plan, rows, live, lambda n, d=None: asset(n, d, "learn/assets/"), preview), encoding="utf-8"); made.append("learn.html"); return sorted(set(made))
 
 
+def home_link(web):
+    """The link in both menus and the box on the home page (owner's yes of 29 Dec 2026). It appears with the first lessons, once."""
+    f, d = web / "index.html", ROOT / "learn/home_link"; x = f.read_text(encoding="utf-8")
+    if 'href="learn.html"' in x: return False
+    for n, before in read(d / "before.json").items():
+        if x.count(before) != 1: print(f"::warning::home page: no single place for the {n} link, so no link was added"); return False
+        x = x.replace(before, (d / f"{n}.html").read_text(encoding="utf-8") + before)
+    f.write_text(x, encoding="utf-8"); return True
+
+
 def site(web, day=None):
     B.locked(); plan, rows = state(ROOT, day); live = {x["slug"] for x in rows if x["due"] or x["live"] and x["written"] and x.get("approved")}
     new = [x["slug"] for x in rows if x["slug"] in live and not x["live"]]; stuck = [x["slug"] for x in rows if x["live"] and x["slug"] not in live]
     if stuck: sys.exit(f"these live lessons were changed and need a new approval: {', '.join(stuck)}")
     if not live: return [], []
-    known = json.loads((web / "known.json").read_text()); names = [f"learn/{s}.html" for s in live] + ["learn.html", "sitemap.xml", "learn/assets/inter.woff2", "learn/assets/jetbrains-mono.woff2", "learn/assets/logo.webp"]
-    before = {n: (web / n).read_bytes() for n in names if (web / n).exists()}; made = write(web, plan, rows, live, False)
+    known = json.loads((web / "known.json").read_text()); names = [f"learn/{s}.html" for s in live] + ["learn.html", "sitemap.xml", "index.html", "learn/assets/inter.woff2", "learn/assets/jetbrains-mono.woff2", "learn/assets/logo.webp"]
+    before = {n: (web / n).read_bytes() for n in names if (web / n).exists()}; made = write(web, plan, rows, live, False) + (["index.html"] if home_link(web) else [])
     f = web / "sitemap.xml"; x = f.read_text(encoding="utf-8")
     for n, pr in [("learn.html", "0.9")] + [(f"learn/{r['slug']}.html", "0.8") for r in rows if r["slug"] in live]:
         if f"/{n}<" not in x: x = x.replace("</urlset>", f"  <url><loc>{B.SITE}/{n}</loc><lastmod>{day or today()}</lastmod><changefreq>monthly</changefreq><priority>{pr}</priority></url>\n</urlset>")
