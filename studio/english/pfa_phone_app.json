@@ -1,0 +1,85 @@
+{
+ "hook": [
+  "No laptop? You can still build your own app, with just your phone.",
+  "Take a look at this expense app. It has its own icon, and it even opens without the internet.",
+  "AI writes the code, and GitHub puts it online. Free accounts are enough for both, and you don't need an app store."
+ ],
+ "intro": [],
+ "plan": [
+  "This won't cost you anything. All you need is a phone, a free AI chat, and a free GitHub account. The full code is on GitHub, and the link is in the description.",
+  "There are five parts. Tell the AI exactly what you want, put the app online, find what's wrong, get it fixed, and finally, test it with Python.",
+  "One thing up front: we used Claude for the code. Any AI chat will do, but its code will look a little different."
+ ],
+ "flow": [
+  "Here's the whole path in one picture.",
+  "On your phone, you describe the app you want. The AI writes the whole app as one file: index dot HTML.",
+  "You put that file on GitHub. GitHub Pages turns it into a link, and the link opens on any phone.",
+  "And your expenses? They don't go to GitHub. They stay in the browser on your phone."
+ ],
+ "prompt": [
+  "Part one: tell the AI exactly what you want. If you only say, make me an expense app, it has to guess everything else.",
+  "So be clear. First: everything in a single file, with no libraries and no server. One file is easy to paste on a phone.",
+  "Next, say what's on the screen. This month's total on top, today's below it. Type an amount, tap a category, saved.",
+  "Also ask for big buttons, data that stays on the phone, and your own currency. And at the end: give me only the code."
+ ],
+ "code": [
+  "Back came a hundred and thirty lines of code. You don't need to understand it all, but look at three places.",
+  "First, local storage. That's what keeps your entries on your phone.",
+  "Second, the app counts in the smallest coin. Forty-five fifty is stored as four thousand five hundred and fifty. Whole numbers add up without decimal mistakes.",
+  "Third, if you type zero or a negative number, it won't save the entry. We checked, and that really works."
+ ],
+ "publish": [
+  "Part two: put the app online. Open GitHub in your phone's browser, and make a public repository. We called ours kharcha, Hindi for expense.",
+  "Add a new file, and name it exactly this: index dot HTML. Paste in the code from the AI, and tap commit.",
+  "Now open Pages in the settings. Choose deploy from a branch, then main, and save.",
+  "In a few minutes, your link is ready. Your username, dot GitHub dot I O, slash kharcha.",
+  "Can't find a button on the small screen? Turn on desktop site in your browser's menu."
+ ],
+ "mistake": [
+  "The app works. But stopping here would be a big mistake.",
+  "Try it in real life. We turned off the internet, and the app didn't open at all.",
+  "It had no icon of its own on the home screen. And if you clear your browser data, every entry is gone.",
+  "Don't dig into the code yourself. Just tell the AI what you saw: three problems, one by one."
+ ],
+ "fix": [
+  "Part four: get the problems fixed. Write a second message in the same chat, with one important rule. I only have a phone, so give me every file as text.",
+  "This time we got four files. A new index, S W dot J S, which makes it work offline, a manifest with the app's name, and the icon.",
+  "And here's the fun part: the icon is text too! It says, draw a dark square, with a green sign in it.",
+  "On GitHub, open the old index file, tap the pencil, and replace all the code. Then add the other three as new files, with exactly the same names."
+ ],
+ "install": [
+  "Now bring the app to your home screen. On Android, open Chrome's menu, tap add to home screen, then install. On some phones it says install app, or install and create shortcut. On an iPhone, tap share in Safari, then add to home screen, and leave open as web app turned on.",
+  "From now on, always open it from the icon. On an iPhone, entries you made in Safari don't show up here. Add an entry, turn on airplane mode, and tap the icon. The app opens, and your entry is still there.",
+  "Tap backup, and your whole list becomes one file. Keep a copy outside your phone, in your cloud drive for example. Restore brings it all back."
+ ],
+ "oldcopy": [
+  "One thing may confuse you. You changed the code, but your phone still opens the old app.",
+  "That's because the app first opens the copy saved on your phone, and gets the new one in the background.",
+  "The fix is easy. After you commit, wait a few minutes, open the app, close it, and open it again. In our test, the new app was there the second time."
+ ],
+ "demo": [
+  "Now watch the whole journey. Your message goes from your phone to the AI.",
+  "The AI turns it into code.",
+  "The code goes to GitHub, and becomes a link.",
+  "From the link, the app lands on your home screen, with its own icon.",
+  "And your expenses? They never left your phone."
+ ],
+ "pytests": [
+  "Part five: test it with Python. You can skip this, but it's really useful. A library called Playwright opens a phone-sized screen, and uses the app by itself. It's not a real phone, just Chrome in that size.",
+  "It adds an entry, deletes it, turns off the internet, and restores the backup.",
+  "Ten tests on two screen sizes. Twenty out of twenty passed. GitHub can run them after every change, even if you commit from your phone."
+ ],
+ "limits": [
+  "Remember three things. Your code is public, so never put a password or anything private in it.",
+  "Your entries live only on your phone. If you lose it, only a backup helps.",
+  "And AI makes mistakes. Before you trust the totals, add them up yourself once."
+ ],
+ "challenge": [
+  "Now your challenge. Ask the AI to add one new feature, like a monthly limit, or a total for each category.",
+  "Build your app, and post the link in the comments."
+ ],
+ "outro": [
+  "One small piece of advice. Don't wait until you have everything. Start with what's already in your hand.",
+  "We're also thinking about a video on spotting payment scams. Subscribe, and see you in the next one."
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "hook": [
+  "An idea in the evening. Your own website by night. And it's free!",
+  "It has three layers: structure, color, and movement. Claude wrote the code for all three. We only gave it the facts and the look.",
+  "Today you'll build one too, and put it on GitHub Pages. No server, and nothing to pay."
+ ],
+ "intro": [],
+ "plan": [
+  "Meet Tara, our example. She repairs old radios, and writes small programs. Tara is made up, but her website is real.",
+  "Four steps. A website from Claude, a check, the upload to GitHub, and live.",
+  "Claude's free chat can do this, but it has a limit. GitHub Pages is free too. Just one thing: you can't run an online store there."
+ ],
+ "first": [
+  "Our first try. All we wrote was: make me a portfolio website.",
+  "We got a website, but whose? Where the name should be, it says your name. And for a project, project one.",
+  "That's not Claude's fault. We hadn't told it anything!"
+ ],
+ "facts": [
+  "Second try: facts first, design later. Who you are, what you've made, and what the reader should do at the end.",
+  "And one important line: don't make up anything that I didn't tell you.",
+  "Now it's Tara's website. It looks plain, but every word on it is hers."
+ ],
+ "look": [
+  "Third try: the look. Don't just write modern and beautiful. That often gives you the same website as everyone else.",
+  "Pick something from your own work. We wrote: make it look like an old radio. A green case, warm light, a red needle.",
+  "And here it is! Turn the dial. Between two stations, everything is blurry. Find one, and it's clear."
+ ],
+ "files": [
+  "The code is just three files. HTML has the words, C S S has the colors, and JavaScript has the movement. Save all three in one folder.",
+  "Every station is one section. Add a new section, and the dial finds it by itself.",
+  "Even with fonts and icons, the whole website is only thirty-seven kilobytes. One photo from your phone is often many times bigger."
+ ],
+ "phone": [
+  "Now look at it on a phone, because many people will open it there. Say it clearly in your prompt: it must work on a small screen, with buttons big enough for a thumb."
+ ],
+ "check": [
+  "Step two: one check before you publish. Our small Python program goes through the whole folder.",
+  "On the first website, it said right away: stop, it still says your name!",
+  "It also stops for phone numbers and birth dates. Remember, the whole world can read this website."
+ ],
+ "mistake": [
+  "Now for a mistake that you'll never see on your laptop. In the code, the photo's name is in small letters. The real file has capital letters.",
+  "On Windows, the photo shows up. On GitHub, it's gone! There, small P and capital P are different.",
+  "Our program catches this too. And always name your first file index dot HTML, all in small letters."
+ ],
+ "upload": [
+  "Step three: a free GitHub account, and a new public repository. Name it your username, then dot GitHub dot I O, all in small letters.",
+  "Then add file, and upload files. Drop in the files from the site folder, not the folder itself. And commit."
+ ],
+ "live": [
+  "Step four: open Pages in the repository's settings. For the source, choose deploy from a branch. Then pick the main branch, and save.",
+  "This can take up to ten minutes. Then open your address. Your website is live!"
+ ],
+ "change": [
+  "Now the fun part. Tara has repaired another radio! Open the index file right on GitHub, tap the pencil, and change seven to eight.",
+  "Commit, and in a few minutes the website changes by itself. Every change is recorded, so going back is easy."
+ ],
+ "demo": [
+  "The whole evening, at a glance.",
+  "At the bottom, your true facts.",
+  "Above them, the look, and three files.",
+  "Then the Python check, and GitHub.",
+  "And on top, you, in front of the world."
+ ],
+ "repo": [
+  "All the code, the three prompts and thirty-seven tests are on GitHub. The link is in the description. Take the radio website and make it yours.",
+  "Download the code, and open a terminal in that folder. Then run this one line from the screen."
+ ],
+ "challenge": [
+  "Your challenge: pick one thing from your work or your hobby, and give your website that look. A camera, a book, or a spice box from your kitchen.",
+  "When it's live, post the address in the comments."
+ ],
+ "outro": [
+  "One small piece of advice. Don't wait for perfect. Put a small website online today, and make it a little better every week.",
+  "We're also thinking about a video on building a research agent. Subscribe, and see you in the next one."
+ ]
+}
