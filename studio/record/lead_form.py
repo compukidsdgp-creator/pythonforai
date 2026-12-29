@@ -83,6 +83,14 @@ def go(page, url):
     raise SystemExit("page does not open")
 
 
+def center(page, words):
+    """The place of these words on the picture is saved, so that the video can zoom in on it."""
+    page.wait_for_timeout(600)
+    box = page.evaluate("""w=>{const e=[...document.querySelectorAll('*')].filter(x=>x.children.length==0&&x.textContent.includes(w))[0];e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]}""", words)
+    page.wait_for_timeout(500)
+    LOG.setdefault("places", {})[words] = box
+
+
 def write(page, label, text, name, step=3):
     box = page.get_by_label(label)
     box.click()
@@ -162,21 +170,20 @@ with sync_playwright() as p:
         if AI:
             wait_sorted("a")
         go(wide, "http://localhost:8502")
+        center(wide, "Behen ki shaadi hai")
         shot(wide, "board_pooja_hot")
         mails = sorted((PRO / "outbox").glob("*.eml"), key=lambda f: f.stat().st_mtime)
         LOG["mail"] = mails[-1].read_text(encoding="utf-8") if mails else ""
         row = wide.get_by_text("Lehenga ki range batao")
-        row.scroll_into_view_if_needed()
-        wide.evaluate("()=>{const e=[...document.querySelectorAll('*')].filter(x=>x.children.length==0&&x.textContent.includes('Lehenga ki range'))[0];e.scrollIntoView({block:'center'})}")
-        wide.wait_for_timeout(500)
+        center(wide, "Lehenga ki range")
         shot(wide, "change_a")
-        card = wide.locator("[data-testid=stVerticalBlock]").filter(has=row).last
         boxes = wide.get_by_role("button", name="Warm").all() or wide.get_by_text("Warm", exact=True).all()
         y = row.bounding_box()["y"]
         near = min(boxes, key=lambda k: abs((k.bounding_box() or {"y": 9e9})["y"] - y))
         LOG["warm_button"] = near.bounding_box()
         near.click()
         settle(wide)
+        center(wide, "Lehenga ki range")
         shot(wide, "change_b")
         go(wide, "http://localhost:8502")
         wide.get_by_text("Where do they come from?").scroll_into_view_if_needed()
