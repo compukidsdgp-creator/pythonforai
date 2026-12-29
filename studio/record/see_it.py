@@ -42,8 +42,15 @@ for name in ("phone-distraction", "person-alert", "rain-alert", "night-shift"):
     (TMP / name / ".streamlit").mkdir(exist_ok=True)
     (TMP / name / ".streamlit/secrets.toml").write_text('BOT_TOKEN = "test"\nCHAT_ID = "1"\n')
 
+# which phone photo does the real detector understand?
+r = subprocess.run([sys.executable, "-c", "import cv2,sys;from detector import look;print([look(cv2.imread(f))[1] for f in sys.argv[1:]])", *(str(ROOT / "studio/assets/see_it" / f) for f in ("phone.jpg", "phone_b.jpg"))], cwd=TMP / "phone-distraction", capture_output=True, text=True)
+print(r.stdout, r.stderr[-500:])
+LOG["phone_seen"] = r.stdout.strip().split("\n")[-1]
+
 # the sample photos become short films, 25 pictures a second
 photos = json.loads((ROOT / "studio/assets/see_it/photos.json").read_text(encoding="utf-8"))
+if LOG["phone_seen"].startswith("[False, True"):
+    photos["phone"]["file"] = photos["phone"]["other"]
 for k, p in photos.items():
     im = cv2.imread(str(ROOT / "studio/assets/see_it" / p["file"]))
     im = cv2.resize(im, (1280, round(im.shape[0] * 1280 / im.shape[1]) // 2 * 2))
