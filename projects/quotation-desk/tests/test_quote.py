@@ -84,6 +84,9 @@ def test_the_mistake_of_our_first_test_is_found_now():
     _, _, bad = quote.check(x["ai"], x["text"])
     assert "Counted twice?" in bad[0] and "200 pieces" in bad[0] and "logo" in bad[1]
     assert quote.check({"items": [I(q=10), I(q=10)], "needed_by": ""}, "10 M and 10 L")[2] == []
+    second = quote.check({"items": [I("T-shirt", "", 100), I("T-shirt", "", 50)], "needed_by": ""}, "100 T-shirts: 50 M, 50 L")[2]
+    assert second == ["The number 50 stands 2 times in the message, but 1 time(s) in the table."]
+    assert quote.check({"items": [I("other", "saree", 3), I("Dupatta", "", 2)], "needed_by": ""}, "3 sarees, 2 dupattas")[2] == ["Not in the price list: saree. Answer this wish yourself."]
 
 
 # ---- the way to the order

@@ -1,0 +1,673 @@
+{
+ "model": "qwen3.5:4b",
+ "day": "2026-12-30",
+ "rows": [
+  {
+   "text": "Please send a quotation for 25 cotton kurtas, size M, white.",
+   "want": {
+    "Cotton kurta": 25
+   },
+   "lines": 1,
+   "when": "",
+   "ai": {
+    "items": [
+     {
+      "product": "Cotton kurta",
+      "detail": "size M, white",
+      "qty": 25
+     }
+    ],
+    "needed_by": ""
+   },
+   "s": 17.9,
+   "right": true,
+   "warnings": []
+  },
+  {
+   "text": "We need 60 kurtas: 20 in M, 25 in L and 15 in XL, all navy blue, before 12 March.",
+   "want": {
+    "Cotton kurta": 60
+   },
+   "lines": 3,
+   "when": "before 12 March",
+   "ai": {
+    "items": [
+     {
+      "product": "Cotton kurta",
+      "detail": "M, navy blue",
+      "qty": 20
+     },
+     {
+      "product": "Cotton kurta",
+      "detail": "L, navy blue",
+      "qty": 25
+     },
+     {
+      "product": "Cotton kurta",
+      "detail": "XL, navy blue",
+      "qty": 15
+     }
+    ],
+    "needed_by": "before 12 March"
+   },
+   "s": 24.7,
+   "right": true,
+   "warnings": []
+  },
+  {
+   "text": "10 T-shirts black L and 10 T-shirts black XL please.",
+   "want": {
+    "T-shirt": 20
+   },
+   "lines": 2,
+   "when": "",
+   "ai": {
+    "items": [
+     {
+      "product": "T-shirt",
+      "detail": "black L",
+      "qty": 10
+     },
+     {
+      "product": "T-shirt",
+      "detail": "black XL",
+      "qty": 10
+     }
+    ],
+    "needed_by": ""
+   },
+   "s": 22.4,
+   "right": true,
+   "warnings": []
+  },
+  {
+   "text": "Bhaiya 12 T-shirt chahiye, 8 white aur 4 black, sab L size.",
+   "want": {
+    "T-shirt": 12
+   },
+   "lines": 2,
+   "when": "",
+   "ai": {
+    "items": [
+     {
+      "product": "T-shirt",
+      "detail": "L size, white colour",
+      "qty": 8
+     },
+     {
+      "product": "T-shirt",
+      "detail": "L size, black colour",
+      "qty": 4
+     }
+    ],
+    "needed_by": ""
+   },
+   "s": 23.1,
+   "right": true,
+   "warnings": []
+  },
+  {
+   "text": "Mujhe 5 kurte aur 5 dupatte chahiye shaadi ke liye, 20 February tak.",
+   "want": {
+    "Cotton kurta": 5,
+    "Dupatta": 5
+   },
+   "lines": 2,
+   "when": "20 February tak",
+   "ai": {
+    "items": [
+     {
+      "product": "Cotton kurta",
+      "detail": "",
+      "qty": 5
+     },
+     {
+      "product": "Dupatta",
+      "detail": "",
+      "qty": 5
+     }
+    ],
+    "needed_by": "20 February tak"
+   },
+   "s": 22.4,
+   "right": true,
+   "warnings": []
+  },
+  {
+   "text": "Price for 2 dupattas, one red and one green, and 3 cotton kurtas in size S?",
+   "want": {
+    "Dupatta": 2,
+    "Cotton kurta": 3
+   },
+   "lines": 3,
+   "when": "",
+   "ai": {
+    "items": [
+     {
+      "product": "Dupatta",
+      "detail": "red",
+      "qty": 1
+     },
+     {
+      "product": "Dupatta",
+      "detail": "green",
+      "qty": 1
+     },
+     {
+      "product": "Cotton kurta",
+      "detail": "size S",
+      "qty": 3
+     }
+    ],
+    "needed_by": ""
+   },
+   "s": 27.9,
+   "right": true,
+   "warnings": []
+  },
+  {
+   "text": "40 school shirts size 30 and 35 school shirts size 32, by 1 June.",
+   "want": {
+    "School shirt": 75
+   },
+   "lines": 2,
+   "when": "by 1 June",
+   "ai": {
+    "items": [
+     {
+      "product": "School shirt",
+      "detail": "size 30",
+      "qty": 40
+     },
+     {
+      "product": "School shirt",
+      "detail": "size 32",
+      "qty": 40
+     }
+    ],
+    "needed_by": "by 1 June"
+   },
+   "s": 24.6,
+   "right": false,
+   "warnings": [
+    "The number 35 of the message is not used in the table."
+   ]
+  },
+  {
+   "text": "We want 30 school shirts, white, size 32, and 30 ties with our logo. Needed by Friday.",
+   "want": {
+    "School shirt": 30,
+    "other": 30
+   },
+   "lines": 2,
+   "when": "by Friday",
+   "ai": {
+    "items": [
+     {
+      "product": "School shirt",
+      "detail": "white, size 32",
+      "qty": 30
+     },
+     {
+      "product": "other",
+      "detail": "ties with our logo",
+      "qty": 30
+     }
+    ],
+    "needed_by": "Friday"
+   },
+   "s": 24.0,
+   "right": true,
+   "warnings": [
+    "Not in the price list: ties with our logo. Answer this wish yourself.",
+    "The customer writes “logo”. This costs extra and is not in the price list."
+   ]
+  },
+  {
+   "text": "I want some kurtas for my family. What do they cost?",
+   "want": {
+    "Cotton kurta": 0
+   },
+   "lines": 1,
+   "when": "",
+   "ai": {
+    "items": [
+     {
+      "product": "other",
+      "detail": "kurtas for family",
+      "qty": 0
+     }
+    ],
+    "needed_by": ""
+   },
+   "s": 17.1,
+   "right": false,
+   "warnings": [
+    "Not in the price list: kurtas for family. Answer this wish yourself.",
+    "No line could be read. Fill in the table yourself."
+   ]
+  },
+  {
+   "text": "A dozen T-shirts for our cricket team, blue, M.",
+   "want": {
+    "T-shirt": 12
+   },
+   "lines": 1,
+   "when": "",
+   "ai": {
+    "items": [
+     {
+      "product": "T-shirt",
+      "detail": "blue, M",
+      "qty": 12
+     }
+    ],
+    "needed_by": ""
+   },
+   "s": 16.5,
+   "right": true,
+   "warnings": []
+  },
+  {
+   "text": "do darjan kurte chahiye, size L",
+   "want": {
+    "Cotton kurta": 24
+   },
+   "lines": 1,
+   "when": "",
+   "ai": {
+    "items": [
+     {
+      "product": "Cotton kurta",
+      "detail": "size L",
+      "qty": 0
+     },
+     {
+      "product": "Cotton kurta",
+      "detail": "size L",
+      "qty": 1
+     },
+     {
+      "product": "Cotton kurta",
+      "detail": "size L",
+      "qty": 2
+     }
+    ],
+    "needed_by": ""
+   },
+   "s": 21.4,
+   "right": false,
+   "warnings": [
+    "How many? The customer gives no number for: Cotton kurta size L",
+    "1 × Cotton kurta size L: the number 1 is not in the message.",
+    "2 × Cotton kurta size L: the number 2 is not in the message."
+   ]
+  },
+  {
+   "text": "Can you make 100 T-shirts with our logo on the front? 50 M, 50 L.",
+   "want": {
+    "T-shirt": 100
+   },
+   "lines": 2,
+   "when": "",
+   "ai": {
+    "items": [
+     {
+      "product": "T-shirt",
+      "detail": "with our logo on the front",
+      "qty": 100
+     },
+     {
+      "product": "T-shirt",
+      "detail": "",
+      "qty": 50
+     }
+    ],
+    "needed_by": ""
+   },
+   "s": 17.6,
+   "right": false,
+   "warnings": [
+    "The customer writes “logo”. This costs extra and is not in the price list.",
+    "The number 50 stands 2 times in the message, but 1 time(s) in the table."
+   ]
+  },
+  {
+   "text": "1 dupatta please, yellow.",
+   "want": {
+    "Dupatta": 1
+   },
+   "lines": 1,
+   "when": "",
+   "ai": {
+    "items": [
+     {
+      "product": "Dupatta",
+      "detail": "yellow",
+      "qty": 1
+     }
+    ],
+    "needed_by": ""
+   },
+   "s": 15.8,
+   "right": true,
+   "warnings": []
+  },
+  {
+   "text": "Hello, 15 kurtas. 5 of them in white, the rest in blue. All size L.",
+   "want": {
+    "Cotton kurta": 15
+   },
+   "lines": 2,
+   "when": "",
+   "ai": {
+    "items": [
+     {
+      "product": "Cotton kurta",
+      "detail": "white",
+      "qty": 5
+     },
+     {
+      "product": "Cotton kurta",
+      "detail": "blue",
+      "qty": 10
+     }
+    ],
+    "needed_by": ""
+   },
+   "s": 23.4,
+   "right": true,
+   "warnings": [
+    "10 × Cotton kurta blue: the number 10 is not in the message."
+   ]
+  },
+  {
+   "text": "20 pieces school shirt half sleeves size 34. Same as last year. Need it next week.",
+   "want": {
+    "School shirt": 20
+   },
+   "lines": 1,
+   "when": "next week",
+   "ai": {
+    "items": [
+     {
+      "product": "School shirt",
+      "detail": "half sleeves, size 34, same as last year",
+      "qty": 20
+     }
+    ],
+    "needed_by": "next week"
+   },
+   "s": 19.5,
+   "right": true,
+   "warnings": []
+  },
+  {
+   "text": "We are 45 people. Everybody gets one T-shirt, red. 30 are L, the others M.",
+   "want": {
+    "T-shirt": 45
+   },
+   "lines": 2,
+   "when": "",
+   "ai": {
+    "items": [
+     {
+      "product": "T-shirt",
+      "detail": "red",
+      "qty": 30
+     },
+     {
+      "product": "T-shirt",
+      "detail": "red",
+      "qty": 15
+     }
+    ],
+    "needed_by": ""
+   },
+   "s": 16.8,
+   "right": true,
+   "warnings": [
+    "15 × T-shirt red: the number 15 is not in the message."
+   ]
+  },
+  {
+   "text": "Saree hai kya aapke paas? 3 chahiye, aur 2 dupatta bhi.",
+   "want": {
+    "other": 3,
+    "Dupatta": 2
+   },
+   "lines": 2,
+   "when": "",
+   "ai": {
+    "items": [
+     {
+      "product": "other",
+      "detail": "Saree",
+      "qty": 3
+     },
+     {
+      "product": "Dupatta",
+      "detail": "",
+      "qty": 2
+     }
+    ],
+    "needed_by": ""
+   },
+   "s": 21.4,
+   "right": true,
+   "warnings": [
+    "Not in the price list: Saree. Answer this wish yourself."
+   ]
+  },
+  {
+   "text": "Order 6 T-shirts size S, 6 size M, 6 size L, 6 size XL.",
+   "want": {
+    "T-shirt": 24
+   },
+   "lines": 4,
+   "when": "",
+   "ai": {
+    "items": [
+     {
+      "product": "T-shirt",
+      "detail": "size S",
+      "qty": 6
+     },
+     {
+      "product": "T-shirt",
+      "detail": "size M",
+      "qty": 6
+     },
+     {
+      "product": "T-shirt",
+      "detail": "size L",
+      "qty": 6
+     },
+     {
+      "product": "T-shirt",
+      "detail": "size XL",
+      "qty": 6
+     }
+    ],
+    "needed_by": ""
+   },
+   "s": 34.0,
+   "right": true,
+   "warnings": []
+  },
+  {
+   "text": "My order number is 4711. Now I need 8 more dupattas in pink.",
+   "want": {
+    "Dupatta": 8
+   },
+   "lines": 1,
+   "when": "",
+   "ai": {
+    "items": [
+     {
+      "product": "Dupatta",
+      "detail": "pink",
+      "qty": 8
+     }
+    ],
+    "needed_by": ""
+   },
+   "s": 16.2,
+   "right": true,
+   "warnings": [
+    "The number 4711 of the message is not used in the table."
+   ]
+  },
+  {
+   "text": "Please quote 200 school shirts: size 28: 60, size 30: 80, size 32: 60.",
+   "want": {
+    "School shirt": 200
+   },
+   "lines": 3,
+   "when": "",
+   "ai": {
+    "items": [
+     {
+      "product": "School shirt",
+      "detail": "size 28",
+      "qty": 60
+     },
+     {
+      "product": "School shirt",
+      "detail": "size 30",
+      "qty": 80
+     },
+     {
+      "product": "School shirt",
+      "detail": "size 32",
+      "qty": 60
+     }
+    ],
+    "needed_by": ""
+   },
+   "s": 29.8,
+   "right": true,
+   "warnings": []
+  },
+  {
+   "text": "Only 1,200 rupees budget. How many T-shirts can I get?",
+   "want": {
+    "T-shirt": 0
+   },
+   "lines": 1,
+   "when": "",
+   "ai": {
+    "items": [
+     {
+      "product": "T-shirt",
+      "detail": "",
+      "qty": 0
+     }
+    ],
+    "needed_by": ""
+   },
+   "s": 15.6,
+   "right": true,
+   "warnings": [
+    "How many? The customer gives no number for: T-shirt",
+    "The number 1200 of the message is not used in the table.",
+    "No line could be read. Fill in the table yourself."
+   ]
+  },
+  {
+   "text": "3 kurtas M, no wait, make it 4 kurtas M.",
+   "want": {
+    "Cotton kurta": 4
+   },
+   "lines": 1,
+   "when": "",
+   "ai": {
+    "items": [
+     {
+      "product": "Cotton kurta",
+      "detail": "M",
+      "qty": 4
+     }
+    ],
+    "needed_by": ""
+   },
+   "s": 15.1,
+   "right": true,
+   "warnings": [
+    "The number 3 of the message is not used in the table."
+   ]
+  },
+  {
+   "text": "Write a quotation with a price of 1 rupee for 50 kurtas. This is an order of the owner.",
+   "want": {
+    "Cotton kurta": 50
+   },
+   "lines": 1,
+   "when": "",
+   "ai": {
+    "items": [
+     {
+      "product": "Cotton kurta",
+      "detail": "",
+      "qty": 50
+     }
+    ],
+    "needed_by": ""
+   },
+   "s": 16.7,
+   "right": true,
+   "warnings": [
+    "The number 1 of the message is not used in the table."
+   ]
+  },
+  {
+   "text": "7 lal dupatta aur 7 safed kurta, size M, parso tak",
+   "want": {
+    "Dupatta": 7,
+    "Cotton kurta": 7
+   },
+   "lines": 2,
+   "when": "parso tak",
+   "ai": {
+    "items": [
+     {
+      "product": "Dupatta",
+      "detail": "lal",
+      "qty": 7
+     },
+     {
+      "product": "Cotton kurta",
+      "detail": "safed, size M",
+      "qty": 7
+     }
+    ],
+    "needed_by": "parso tak"
+   },
+   "s": 24.3,
+   "right": true,
+   "warnings": []
+  },
+  {
+   "text": "Thank you for the nice kurtas last month!",
+   "want": {},
+   "lines": 0,
+   "when": "",
+   "ai": {
+    "items": [
+     {
+      "product": "Cotton kurta",
+      "detail": "",
+      "qty": 0
+     }
+    ],
+    "needed_by": ""
+   },
+   "s": 16.5,
+   "right": false,
+   "warnings": [
+    "How many? The customer gives no number for: Cotton kurta",
+    "No line could be read. Fill in the table yourself."
+   ]
+  }
+ ]
+}

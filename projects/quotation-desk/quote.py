@@ -140,8 +140,13 @@ def check(got, text):
             bad.append(f"Counted twice? {p}: {' + '.join(map(str, q[:-1]))} is already {q[-1]}. The table says {sum(q)} pieces.")
     extra = [w for w in C.get("extra", []) if re.search(rf"\b{re.escape(w)}", text, re.I)]
     bad += [f"The customer writes “{w}”. This costs extra and is not in the price list." for w in extra]
-    used = {i["qty"] for i in items} | set(per.values()) | {sum(per.values())} | set(numbers(when)) | {n for i in items for n in numbers(i["detail"])}
-    bad += [f"The number {n} of the message is not used in the table." for n in dict.fromkeys(said) if n not in used]
+    got_ = [i for i in got.get("items", []) if type(i["qty"]) is int]
+    lines = [i["qty"] for i in got_] + numbers(when) + [n for i in got_ for n in numbers(i["detail"])]
+    totals = set(per.values()) | {sum(per.values())}
+    for n in dict.fromkeys(said):                              # our second test: 100 + 50, and the second 50 was gone
+        have, times = lines.count(n), said.count(n)
+        if have < times and n not in totals:
+            bad.append(f"The number {n} of the message is not used in the table." if not have else f"The number {n} stands {times} times in the message, but {have} time(s) in the table.")
     if not items:
         bad.append("No line could be read. Fill in the table yourself.")
     return items, when, bad
