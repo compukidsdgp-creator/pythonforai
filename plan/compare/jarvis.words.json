@@ -41,14 +41,16 @@
   }
  ],
  "themes": {
-  "stuck": "error|not work|nahi (ho|chal|ho raha|aa)|nhi (ho|chal|aa)|problem|issue|stuck|module|install|traceback|doesn'?t work|नहीं (चल|हो|आ)|help( me)?\\b|pyaudio",
+  "stuck": "\\berrors?\\b(?! fixed)|not working|n'?t work|(nahi|nhi|nahin) (ho |chal|aa )|\\bstuck\\b|traceback|not recogni[sz]ed|no module|\\bfail(s|ed|ing)?\\b|not install|isn'?t installed|help me|नहीं (चल|हो)|not connect",
   "code_wanted": "source code|code (de|send|please|link|kaha|dedo|do)|github|give.{0,12}code|कोड",
   "too_fast": "too fast|slow(er| down)|speed|samajh (nahi|nhi|me nahi)|didn'?t understand|confus|समझ (नहीं|में नहीं)",
   "api_cost": "api key|\\bpaid\\b|free\\b|billing|quota|credit|cost|limit",
   "next_wanted": "next (part|video)|part ?2|more (video|part)|series|playlist|अगला",
   "hindi_wanted": "\\bin hindi\\b|hindi (me|mein|version|voice|language)|हिंदी में",
   "slow_answer": "latency|\\bdelay\\b|too slow|response time|slow response|lag\\b",
-  "praise_teaching": "explain|understand|best (teacher|tutorial|explanation)|easy to (follow|understand)|samajh (aa|aaya|a gya)|samjha|step by step|clear(ly)?\\b|समझ (आ|में आ)",
-  "it_works": "it work(s|ed)|working (fine|perfect|well)|finally work|i (made|built|created)|bana (liya|li)|successfully|चल गया|बन गया"
+  "praise_teaching": "(well|clearly|nicely|really well) explained|explained|easy to (follow|understand)|made it (so )?(clear|easy)|best (teacher|tutorial|explanation)|samajh (aa|aaya)|समझ (आ|में आ)",
+  "it_works": "it work(s|ed)|working (fine|perfect|well)|finally work|i (made|built|created)|bana (liya|li)|successfully|चल गया|बन गया",
+  "wants_to_learn": "from (zero|scratch)|step by step|want to learn|detailed video|explain (the )?code|logic|beginner",
+  "my_laptop": "\\bram\\b|\\bgpu\\b|low[- ]end|my (pc|laptop)|(mera|mere) .{0,15}(pc|laptop)|requirements?\\b|system spec"
  }
 }
