@@ -189,6 +189,15 @@ def compare(answer, used, docs, mail):
     return bad
 
 
+def check_again(con, ticket, text):
+    """The same comparison for the text that a person wants to send."""
+    d = con.execute("SELECT used FROM drafts WHERE ticket_id = ? AND line_id = ?", (ticket, last(con, ticket)["id"])).fetchone()
+    if not d:
+        return []
+    used = [tuple(x) for x in json.loads(d["used"])]
+    return compare(text, range(1, len(used) + 1), used + documents(), talk(con, ticket))
+
+
 def talk(con, ticket):
     """What the AI reads: the newest message, and up to three older ones if there are any."""
     x = con.execute("SELECT * FROM ticket_lines WHERE ticket_id = ? ORDER BY id DESC LIMIT 4", (ticket,)).fetchall()
@@ -224,7 +233,8 @@ def think(con, tell=lambda *x: None):
 # ---- the board: who is next?
 def board(con):
     """Open tickets, the earliest deadline first. A ticket that nobody has sorted yet stands on top."""
-    return con.execute("SELECT t.*, c.name, c.email FROM tickets t JOIN customers c ON c.id = t.customer_id WHERE t.status = 'open' ORDER BY due IS NOT NULL, due, t.id").fetchall()
+    all_ = con.execute("SELECT t.*, c.name, c.email FROM tickets t JOIN customers c ON c.id = t.customer_id WHERE t.status = 'open'").fetchall()
+    return sorted(all_, key=lambda t: (t["due"] or "", HOURS.get(t["kind"], 0), t["id"]))
 
 
 def board_line(con, ticket):

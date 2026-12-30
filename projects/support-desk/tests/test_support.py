@@ -165,6 +165,20 @@ def test_the_whole_way(con, monkeypatch):
     assert con.execute("SELECT status FROM tickets").fetchone()[0] == "waiting" and support.board(con) == []
 
 
+def test_a_person_repairs_the_draft(con, monkeypatch):
+    monkeypatch.setattr(support, "ask", lambda r, t, form: {"kind": "refund"} if "kind" in form["properties"] else {"used": [no("Money back")], "answer": "We return your money within 5 working days."})
+    t = ticket(con)
+    support.think(con)
+    assert len(json.loads(con.execute("SELECT warnings FROM drafts").fetchone()[0])) == 1
+    assert support.check_again(con, t, "We return the money if we do not have the right item.") == [] != support.check_again(con, t, "You get 900 rupees, if you like.")
+
+
+def test_same_deadline_the_harder_kind_first(con):
+    a, b = ticket(con, "I need it tomorrow", id="<1@x>"), ticket(con, "Torn, wedding", id="<2@x>")
+    support.set_kind(con, a, "question"), support.set_kind(con, b, "damaged")
+    assert [t["id"] for t in support.board(con)] == [b, a]
+
+
 def test_the_customer_writes_again_and_the_ai_sees_the_story(con, monkeypatch):
     n = fake(monkeypatch)
     t = ticket(con)

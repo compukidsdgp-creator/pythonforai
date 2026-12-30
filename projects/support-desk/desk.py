@@ -27,18 +27,17 @@ def clock(t):
     return ("🟠" if left < timedelta(hours=2) else "🟢") + (f" today until {due:%H:%M}" if due.date() == now.date() else f" until {due:%d %b %H:%M}")
 
 
-st.title(f"Support desk · {support.NAME}")
-if not post.settings():
-    st.info("Practice: no mailbox is connected. Answers are written into the folder outbox, nothing is sent.")
 todo = support.board(con)
-a, b, c, d = st.columns(4, vertical_alignment="bottom")
-a.metric("Open", len(todo))
-b.metric("Too late", sum(bool(t["due"]) and t["due"] < now.isoformat() for t in todo))
-c.metric("Answered today", con.execute("SELECT count(*) FROM tickets WHERE answered >= ?", (str(now.date()),)).fetchone()[0])
-if d.button("Look for new mail"):
-    with st.spinner("Fetching, sorting, writing drafts. About a minute for each new mail."):
+a, b = st.columns([4, 1], vertical_alignment="center")
+a.subheader(f"Support desk · {support.NAME}")
+late, done = sum(bool(t["due"]) and t["due"] < now.isoformat() for t in todo), con.execute("SELECT count(*) FROM tickets WHERE answered >= ?", (str(now.date()),)).fetchone()[0]
+a.text(f"{len(todo)} open · {late} too late · {done} answered today")
+if b.button("Look for new mail"):
+    with st.spinner("Fetching, sorting, writing drafts. Up to a minute for each new mail."):
         support.run(con)
     st.rerun()
+if not post.settings():
+    st.caption("Practice: no mailbox is connected. Answers are written into the folder outbox, nothing is sent.")
 
 left, right = st.columns([2, 3], gap="large")
 with left:
@@ -80,8 +79,8 @@ with right:
         if t["channel"] == "whatsapp":
             st.caption("This customer wrote on WhatsApp. Copy the text and send it from the WhatsApp desk.")
         if st.form_submit_button("Send", type="primary", disabled=t["channel"] == "whatsapp"):
-            if not sure:
-                st.error("Please check the ⚠️ points first.")
+            if not sure and (points := support.check_again(con, t["id"], words)):
+                st.error("Still to check:\n\n" + "\n\n".join(points))
             elif bad := support.answer(con, t["id"], words):
                 st.error(bad)
             else:

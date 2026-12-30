@@ -18,4 +18,4 @@ other = 12
 # One of these words, and the ticket must be answered within 1 hour.
 [urgent]
 hours = 1
-words = ["today", "tomorrow", "wedding", "marriage", "function", "urgent", "aaj", "kal", "shaadi", "shadi", "आज", "कल", "शादी", "police", "court", "legal"]
+words = ["wedding", "marriage", "urgent", "tomorrow", "today", "aaj", "kal", "shaadi", "shadi", "आज", "कल", "शादी", "police", "court", "legal"]
