@@ -95,51 +95,51 @@
    "Get ready"
   ],
   [
-   116,
+   114,
    "Step 1: Jarvis speaks"
   ],
   [
-   154,
+   151,
    "Step 2: Jarvis hears"
   ],
   [
-   210,
+   208,
    "Why these ears"
   ],
   [
-   239,
+   237,
    "Step 3: Jarvis does a job"
   ],
   [
-   288,
+   286,
    "Now it fails"
   ],
   [
-   310,
+   308,
    "Find the reason"
   ],
   [
-   325,
+   323,
    "Step 4: Repair it"
   ],
   [
-   356,
+   354,
    "Step 5: Jarvis thinks"
   ],
   [
-   423,
+   421,
    "Talk to it"
   ],
   [
-   467,
+   465,
    "Make it yours"
   ],
   [
-   507,
+   505,
    "Good to know"
   ],
   [
-   540,
+   538,
    "Your turn"
   ]
  ],
@@ -150,5 +150,5 @@
  "turn": "Teach your Jarvis to say today’s date. You need one more list and one <code>elif</code>. Then compare with <code>steps/step7_date.py</code>, and tell us which words your family uses.",
  "share": "I typed my own Jarvis in Hindi, 19 lines of Python: ",
  "needs": "Python 3.10+, 8 GB memory (16 is better), Ollama, a microphone",
- "seconds": 581
+ "seconds": 579
 }
