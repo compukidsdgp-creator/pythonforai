@@ -1,0 +1,108 @@
+{
+ "id": "pfa_quotation",
+ "views": {},
+ "reels": [
+  {
+   "n": 1,
+   "kind": "hook",
+   "title": "The AI turned 100 T-shirts into 200 😳 #shorts",
+   "text": "Our honest test with a made-up shop: how the AI counted the total twice, and what fixed it.",
+   "tags": [
+    "python",
+    "ai",
+    "aimistakes",
+    "smallbusiness",
+    "coding"
+   ],
+   "say": [
+    "ए-आई ने सौ टी-शर्ट को दो सौ बना दिया!",
+    "ग्राहक ने लिखा, सौ चाहिए, पचास एम, पचास एल।",
+    "ए-आई ने तीनों नंबर जोड़ दिए। दोगुना दाम!",
+    "हमने समझाया, तो उसने डेढ़ सौ बना दिए।",
+    "फिर हमने टेबल में साइज़ का अलग ख़ाना दिया।",
+    "अब सही आया। पर अगले मैसेज में वो फिर चूका।",
+    "तो पाइथन उसे हर बार कैसे पकड़ता है?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "100 T-shirts became 200!",
+    "“100: 50 M, 50 L”",
+    "100 + 50 + 50 = 200",
+    "Second test: 150",
+    "The size gets its own field",
+    "Right! And the next message?",
+    "How does Python catch it?",
+    "Full video + free code"
+   ],
+   "shots": []
+  },
+  {
+   "n": 2,
+   "kind": "value",
+   "title": "Same 60 kurtas. ₹1,800 too much. 🧾 #shorts",
+   "text": "A price step must count all sizes together. A small rule for every quotation program. Prices are invented.",
+   "tags": [
+    "python",
+    "quotation",
+    "smallbusiness",
+    "automation",
+    "freelancing"
+   ],
+   "say": [
+    "एक छोटी ग़लती, और अठारह सौ रुपये ज़्यादा!",
+    "जोया को साठ कुर्ते चाहिए, तीन साइज़ में।",
+    "पचास या ज़्यादा लो, तो दाम चार सौ बीस है।",
+    "पर हर साइज़ अलग गिनो, तो साढ़े चार सौ लगता है।",
+    "इसलिए पहले सारे साइज़ जोड़ो, फिर दाम देखो।",
+    "और दाम ए-आई नहीं, आपकी लिस्ट तय करे।",
+    "भेजने के बाद लिस्ट बदल जाए, तब क्या होगा?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "One mistake: ₹1,800",
+    "60 kurtas: 20 M, 25 L, 15 XL",
+    "50 or more: ₹420 each",
+    "Each size alone: ₹450 each",
+    "First add, then look up the price",
+    "Your list decides, not the AI",
+    "And if the list changes later?",
+    "Full video + free code"
+   ],
+   "shots": []
+  },
+  {
+   "n": 3,
+   "kind": "teaser",
+   "title": "5 clicks on YES. How many orders? 👆 #shorts",
+   "text": "From a customer's message to a PDF quotation and an order, in Python with a free AI. Made-up shop and people.",
+   "tags": [
+    "python",
+    "ai",
+    "automation",
+    "smallbusiness",
+    "freelancer"
+   ],
+   "say": [
+    "हाँ वाला बटन पाँच बार दबा। ऑर्डर कितने बने?",
+    "पहले, ए-आई ने जोया का मैसेज पढ़ा।",
+    "पाइथन ने लिस्ट से दाम लगाया।",
+    "पी-डी-एफ़ बनी, और दाम लॉक हो गया।",
+    "जोया ने हाँ कहा, और एक क्लिक में ऑर्डर।",
+    "हमने पाँच क्लिक एक साथ किए।",
+    "ऑर्डर एक ही बना! पर कैसे?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "5 clicks. How many orders?",
+    "The AI reads the message",
+    "Python takes the price from the list",
+    "PDF sent, price locked",
+    "Yes: one click, one order",
+    "Our test: 5 clicks at once",
+    "Only one order. How?",
+    "Full video + free code"
+   ],
+   "shots": []
+  }
+ ]
+}
