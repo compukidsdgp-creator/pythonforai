@@ -67,6 +67,43 @@ try:
             quiet(p)
             LOG["saw"][key] = {"warnings": p.locator("[data-testid=stAlert]").all_inner_texts(), "total": p.locator("strong", has_text="Total").first.inner_text()}
             shot(p, key)
+            if key == "lata" and "10 ×" in " ".join(LOG["saw"][key]["warnings"]):       # a person repairs the table: 10 becomes 35
+                p.mouse.move(700, 700)
+                p.mouse.wheel(0, 900)
+                p.wait_for_timeout(500)
+                LOG["saw"]["send_closed"] = place("send_closed", btn("Send to the customer")).is_disabled()
+                shot(p, "lata_closed")
+                p.mouse.wheel(0, -2000)
+                p.wait_for_timeout(500)
+                box = p.locator("[data-testid=stDataFrame]").bounding_box()
+                LOG["places"]["cell"] = [box["x"] + box["width"] - 130, box["y"] + 70, 120, 35]
+                p.mouse.move(box["x"] + box["width"] - 60, box["y"] + 88)
+                p.wait_for_timeout(300)
+                p.mouse.down()                                 # a slow click: the table is a drawing and needs a moment
+                p.wait_for_timeout(80)
+                p.mouse.up()
+                p.wait_for_timeout(400)
+                p.keyboard.press("Enter")                      # opens the cell
+                p.wait_for_timeout(400)
+                p.keyboard.press("Control+A")
+                p.keyboard.type("35")
+                shot(p, "lata_typing")
+                p.keyboard.press("Enter")
+                quiet(p)
+                shot(p, "lata_35")
+                p.mouse.wheel(0, 900)
+                p.wait_for_timeout(500)
+                tick = place("tick", p.locator("[data-testid=stCheckbox] label"))
+                tick.click()
+                quiet(p)
+                p.mouse.wheel(0, 900)
+                p.wait_for_timeout(300)
+                LOG["saw"]["lata_after"] = [p.locator("strong", has_text="Total").first.inner_text(), btn("Send to the customer").is_enabled()]
+                place("send_open", btn("Send to the customer"))
+                assert LOG["saw"]["lata_after"] == ["Total ₹21,750", True], LOG["saw"]["lata_after"]      # 75 shirts at 290
+                shot(p, "lata_open")
+                p.mouse.wheel(0, -2000)
+                p.wait_for_timeout(300)
         place("show_pdf", btn("Show the PDF")).click()
         quiet(p)
         p.wait_for_selector("[data-testid=stImage] img")

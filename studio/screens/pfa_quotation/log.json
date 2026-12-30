@@ -2,6 +2,7 @@
  "when": "2026-12-30",
  "shots": [
   "drafts",
+  "lata",
   "ravi",
   "kabir",
   "meera",
@@ -17,6 +18,12 @@
   "orders_delivered"
  ],
  "places": {
+  "open_lata": [
+   80,
+   467.984375,
+   248,
+   40
+  ],
   "open_ravi": [
    80,
    411.984375,
@@ -91,6 +98,13 @@
   ]
  },
  "saw": {
+  "lata": {
+   "warnings": [
+    "⚠️\n\n10 × School shirt 32: the number 10 is not in the message.",
+    "⚠️\n\nThe number 35 of the message is not used in the table."
+   ],
+   "total": "Total ₹14,500"
+  },
   "ravi": {
    "warnings": [
     "⚠️\n\nThe customer writes “logo”. This costs extra and is not in the price list."
@@ -113,7 +127,7 @@
   "orders": "Quotation desk · Demo Kapda Ghar\n\nPractice: no mailbox is connected. PDFs and mails go into the folder outbox, nothing is sent.\n\nDrafts\n\nSent\n\nOrders\n\nO-2026-002 · Kabir Das · ₹2,640\n\n8 × T-shirt (L, white) · 4 × T-shirt (L, black) · needed: Kab tak mil jayega? · from Q-2026-002\n\n🟡 in work\n\n→ ready\n\nO-2026-003 · Meera Pal · ₹1,830\n\n1 × Dupatta (red) · 1 × Dupatta (green) · 3 × Cotton kurta (S) · from Q-2026-003\n\n⚪ new\n\n→ in work\n\nO-2026-001 · Joya Sen · ₹25,200\n\n20 × Cotton kurta (M, navy blue) · 25 × Cotton kurta (L, navy blue) · 15 × Cotton kurta (XL, navy blue) · needed: before 12 March · from Q-2026-001\n\n✅ delivered"
  },
  "practice": [
-  "The AI reads 4 invented requests. It needs up to a minute for each one.",
+  "The AI reads 5 invented requests. It needs up to a minute for each one.",
   "",
   "Q-2026-001  Joya Sen",
   "   20 × Cotton kurta  M, navy blue               ₹420    ₹8,400",
@@ -138,10 +152,17 @@
   "      delivery ₹0, total ₹19,950",
   "  !  The customer writes “logo”. This costs extra and is not in the price list.",
   "",
+  "Q-2026-005  Lata Mondal",
+  "   40 × School shirt  30                         ₹290   ₹11,600",
+  "   10 × School shirt  32                         ₹290    ₹2,900",
+  "      delivery ₹0, total ₹14,500, needed: by 1 June",
+  "  !  10 × School shirt 32: the number 10 is not in the message.",
+  "  !  The number 35 of the message is not used in the table.",
+  "",
   "Now open the desk:  streamlit run desk.py --server.address localhost",
   ""
  ],
- "practice_s": 69,
+ "practice_s": 143,
  "pdf_size": [
   808,
   1143
@@ -150,7 +171,7 @@
   "Q-2026-001.eml",
   "Q-2026-001.pdf"
  ],
- "mail": "From: shop@example.com\nTo: joya@example.com\nSubject: Quotation Q-2026-001 from Demo Kapda Ghar\nMessage-ID: <179859856221.3458.10432057085728509236@quotation.local>\nDate: Wed, 30 Dec 2026 14:42:42 +1200\nMIME-Version: 1.0\nContent-Type: multipart/mixed; boundary=\"===============0382731343517012883==\"\n\n--===============0382731343517012883==\nContent-Type: text/plain; charset=\"utf-8\"\nContent-Transfer-Encoding: quoted-printable\n\nHello Joya,\n\nthank you for your request. Our quotation Q-2026-001 over =E2=82=B925,200 is =\nattached. It is valid until 09 January 2027.\nIf it is all right for you, please answer with: yes.\n\nTeam Demo Kapda Ghar\n\n--===============0382731343517012883==\n",
+ "mail": "From: shop@example.com\nTo: joya@example.com\nSubject: Quotation Q-2026-001 from Demo Kapda Ghar\nMessage-ID: <179859934280.3780.10285043177609779316@quotation.local>\nDate: Wed, 30 Dec 2026 14:55:42 +1200\nMIME-Version: 1.0\nContent-Type: multipart/mixed; boundary=\"===============3236346900952123041==\"\n\n--===============3236346900952123041==\nContent-Type: text/plain; charset=\"utf-8\"\nContent-Transfer-Encoding: quoted-printable\n\nHello Joya,\n\nthank you for your request. Our quotation Q-2026-001 over =E2=82=B925,200 is =\nattached. It is valid until 09 January 2027.\nIf it is all right for you, please answer with: yes.\n\nTeam Demo Kapda Ghar\n\n--===============3236346900952123041==\n",
  "five_clicks": [
   "click: O-2026-004 new order",
   "click: O-2026-004 the same order",
