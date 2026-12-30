@@ -146,11 +146,22 @@ def replace(line, text, count=1):
     write(text)
 
 
+def click(x, y):
+    u.SetCursorPos(x, y)
+    time.sleep(.15)
+    u.mouse_event(2, 0, 0, 0, 0)
+    u.mouse_event(4, 0, 0, 0, 0)
+    time.sleep(.25)
+    u.SetCursorPos(1905, 700)
+
+
 def editor():
+    click(1000, 1000)                                          # the window of Jarvis may have taken the keyboard
     key("f7", .5)
 
 
 def terminal():
+    click(1000, 1000)
     key("f8", .6)
 
 
@@ -346,6 +357,7 @@ def lesson():
     n = opened()
     talk("7", TIME_2)
     listening(n)
+    terminal()
     key("ctrl+c", 1.5)
     event("7: stopped")
     time.sleep(4)
@@ -359,6 +371,7 @@ def lesson():
     n = opened()
     talk("8", PYTHON)
     listening(n)
+    terminal()
     key("ctrl+c", 1.5)
     event("the end")
     time.sleep(3)
