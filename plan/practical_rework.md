@@ -20,3 +20,6 @@ What the student reviewers found again and again, so check it while writing: (1)
 
 ## First new video to the protocol: pfa_support_desk (30 Dec 2026)
 What helped and should be done again: (1) run the real AI on 30 cases and read every answer: the best scene of the video came from a mistake that no check had seen; (2) let the reviewer look for bugs in the code too, he found five; (3) text strips are too thin for reels, use cards of about 580 x 560; (4) the AI writes another draft on every computer: say it on the screen; (5) never delete the pictures in the repository while a recording runs.
+
+## Look back at mini CRM, WhatsApp, support desk, quotation (30 Dec 2026)
+Worlds, mistakes and challenges are all different, setup and limits are complete, no repair needed. Two things repeat: support desk and quotation both tease "our AI made a mistake" in the hook, and "five steps on five cards" stands in both. So the invoice video opens with a test result, has no AI, and shows the steps as market stalls. For the next ones: another opening again (a person's question, a wrong day, a before and after), and another form for the steps.
