@@ -133,7 +133,7 @@ S.append(f"""<section class="scene" data-scene="rates">{prog(3, (1, 2))}{ch("STE
 {card(1300, 240, 550, 230, two("Same state", "CGST ₹66 + SGST ₹66", f"font-size:46px;color:{GRN}", 38), g(1, w="दो बराबर", fx="pop"), "padding:44px 42px")}{card(1300, 500, 550, 230, two("Another state", "IGST ₹132", f"font-size:46px;color:{CYA}", 38), g(1, w="एक ही हिस्सा", fx="pop"), "padding:44px 42px")}{gstbox()}</div></section>""")
 
 # ---- the two paise
-ln = lambda l, r, a, c="#33230f": f'<div style="display:flex;justify-content:space-between;border-top:2px solid #e4d6bd;padding:15px 0;color:{c}" {a}><span>{l}</span><b>{r}</b></div>'
+ln = lambda l, r, a, c="#33230f": f'<div style="display:flex;justify-content:space-between;border-top:2px solid #e4d6bd;padding:9px 0;color:{c}" {a}><span>{l}</span><b>{r}</b></div>'
 S.append(f"""<section class="scene" data-scene="paisa">{prog(3, (1, 2))}{ch("THE MISTAKE", "Why the bill does not add up")}
 <div style="position:absolute;inset:0" {g(0, .05, until=2)}>{paper(70, 240, 860, 560, f'<div style="font:800 34px Inter;color:#8a6a3a;margin-bottom:12px">🧾 Ravi, 100 T-shirts, two lines</div>{ln("50 × ₹199.50", "9,975.00", g(0, w="दो लाइनों"))}{ln("CGST 249.375 →", f"<span {g(0, w='अड़तीस', fx='pop')}>249.38</span>", g(0, w="दो सौ उनचास"), "#c2322a")}{ln("SGST 249.375 →", "249.38", g(0, w="ऐसा"), "#c2322a")}{ln("50 × ₹199.50", "9,975.00", g(0, w="दो लाइनों", d=.3))}{ln("CGST 249.375 →", "249.38", g(0, w="ऐसा", d=.35), "#c2322a")}{ln("SGST 249.375 →", "249.38", g(0, w="ऐसा", d=.7), "#c2322a")}', g(0, .1, fx="pop"), 37)}
 {room(980, 240, 870, 560, put(435, 530, scale(.82)) + "".join(put(150 + i * 60, 70 + (i % 2) * 26, coin(.62)) for i in range(4)), g(0, w="अड़तीस", fx="pop"), -7)}

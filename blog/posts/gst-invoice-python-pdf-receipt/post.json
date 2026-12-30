@@ -83,51 +83,51 @@
    "One bill in four does not add up"
   ],
   [
-   29,
+   31,
    "See it work"
   ],
   [
-   63,
+   69,
    "Five steps, and why this order"
   ],
   [
-   90,
+   98,
    "Set it up"
   ],
   [
-   121,
+   131,
    "May this shop take GST?"
   ],
   [
-   142,
+   154,
    "Your list, your rates"
   ],
   [
-   174,
+   189,
    "Where the two paise come from"
   ],
   [
-   213,
+   231,
    "No missing number"
   ],
   [
-   238,
+   257,
    "For your own client"
   ],
   [
-   258,
+   277,
    "Say the limits first"
   ],
   [
-   282,
+   301,
    "What you can do now"
   ],
   [
-   298,
+   318,
    "Take the code"
   ],
   [
-   310,
+   330,
    "Your challenge"
   ]
  ],
@@ -138,5 +138,5 @@
  "turn": "Take an old bill from home and calculate its tax in Python. Does it fit to the last paisa? Tell us only the difference, no names and no numbers of the bill.",
  "share": "Why one bill in four does not add up, and a free GST invoice desk in Python: ",
  "needs": "Python 3.11 or newer",
- "seconds": 340
+ "seconds": 360
 }
