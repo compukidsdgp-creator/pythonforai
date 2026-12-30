@@ -115,7 +115,7 @@ bug = lambda i, err, fix, a: f'<div class="bug" style="top:{235 + i * 146}px" {a
 S.append(scene("help", ch("IF IT DOES NOT WORK", "Five problems, five repairs") +
     bug(0, "'python' is not recognized", "Install Python again.<br>Tick: Add python.exe to PATH", g(0, w="पाइथन न", fx="pop")) + bug(1, "No module named 'ollama'", "Run <u>start_here.bat</u> again", g(0, w="मॉड्यूल", fx="pop")) +
     bug(2, "It stays on “Listening”", "Settings › Privacy › Microphone:<br>allow desktop apps", g(1, w="लिसनिंग", fx="pop")) + bug(3, "IndentationError", "Select the lines inside if, else, while. Press Tab", g(1, w="इजाज़त", d=.5, fx="pop")) + bug(4, "Failed to connect to Ollama", "Open the Ollama app, then run it again", g(1, w="इजाज़त", d=.9, fx="pop")) +
-    pause("Pause, take a photo", "bottom:auto;right:60px;top:60px"), 2))
+    pause("Pause, take a photo", "bottom:auto;right:60px;top:26px"), 2))
 
 # ---- step 3
 T3 = at("3: typing")
