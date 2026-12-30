@@ -1,5 +1,5 @@
-"""Four invented requests, to try everything without a mailbox:  python practice.py
-The AI reads them, Python looks up the prices, and four drafts lie on the desk. Nothing leaves this computer."""
+"""Five invented requests, to try everything without a mailbox:  python practice.py
+The AI reads them, Python looks up the prices, and five drafts lie on the desk. Nothing leaves this computer."""
 import requests
 
 import quote
@@ -10,6 +10,7 @@ REQUESTS = [
     ("Kabir Das", "Bhaiya 12 T-shirt chahiye, 8 white aur 4 black, sab L size. Kab tak mil jayega?"),
     ("Meera Pal", "Hello, please send me a price for 2 dupattas, one red and one green, and 3 cotton kurtas in size S."),
     ("Ravi Ghosh", "Can you make 100 T-shirts with our logo on the front? 50 M, 50 L."),
+    ("Lata Mondal", "40 school shirts size 30 and 35 school shirts size 32, by 1 June."),
 ]
 
 
@@ -25,7 +26,7 @@ def show(con, q):
 
 if __name__ == "__main__":
     con, names = quote.connect(), list(quote.price_list())
-    print("The AI reads 4 invented requests. It needs up to a minute for each one.", flush=True)
+    print("The AI reads 5 invented requests. It needs up to a minute for each one.", flush=True)
     for name, text in REQUESTS:
         mail = f"{name.split()[0].lower()}@example.com"
         if con.execute("SELECT 1 FROM quotations WHERE request = ?", (text,)).fetchone():

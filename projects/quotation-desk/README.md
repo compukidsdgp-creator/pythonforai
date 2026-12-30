@@ -12,12 +12,12 @@ python practice.py
 streamlit run desk.py --server.address localhost
 ```
 
-`practice.py` lets the AI read four invented requests and puts four drafts on the desk. It needs up to a minute for each one, and Ollama must be running. The PDFs and mails go into the folder `outbox`. Nothing is sent.
+`practice.py` lets the AI read five invented requests and puts five drafts on the desk. It needs up to a minute for each one, and Ollama must be running. The PDFs and mails go into the folder `outbox`. Nothing is sent.
 
 ## The five steps, and why this order
 
 1. **The AI reads** the message into lines: product, details, pieces. It never sees or writes a price.
-2. **Python compares** the table with the message: is every number of the table in the message, is a number of the message missing in the table, was a total counted twice, does the customer want something that costs extra?
+2. **Python compares** the table with the message: is every number of the table in the message, is a number, a size or a colour of the message missing in the table, was a total counted twice, does the customer want something that costs extra?
 3. **The price comes from the list**, `prices.csv`. All sizes of one product count together: 20 M, 25 L and 15 XL are 60 kurtas, and 60 kurtas have the price for 50 and more.
 4. **A person checks and sends.** At this moment the prices are locked. A new price list changes only new drafts.
 5. **The customer says yes, one click makes the order**, with exactly the same lines and prices. Five clicks still make one order.
@@ -29,8 +29,8 @@ A quotation is valid for ten days (`valid_days`). After that the button is locke
 Keep one clean copy of this folder for each client. Change:
 
 - `prices.csv`: product, from how many pieces, price. Every product needs a price from 1 piece. You can edit it with Excel, but save it as "CSV UTF-8".
-- `client.toml`: name, address, delivery cost, days, the lines below the total, and the words that cost extra.
-- the four requests in `practice.py`: real messages of the client, without names and numbers.
+- `client.toml`: name, address, delivery cost, days, the lines below the total, the words that cost extra, and the sizes and colours (or paper formats) that must not get lost.
+- the requests in `practice.py`: real messages of the client, without names and numbers.
 
 Delete `shop.db` and `outbox` after the practice.
 
@@ -40,22 +40,25 @@ Make a new Gmail address for tests, turn on 2-Step Verification, make an app pas
 
 ## How good is it? (measured on 30 December 2026, 25 invented messages, qwen3.5:4b)
 
-- 20 of 25 messages were read completely right. 5 were wrong, and all 5 got a warning. 8 right ones got a warning too, most of them because a person should look (a saree that the shop does not sell, a logo, a budget).
-- The most expensive mistake: “100 T-shirts with our logo, 50 M, 50 L” became 200 T-shirts in our first test, without any warning (`tests/first_run.json`). We told the AI never to count a total twice. In the second test it made 150 of it. So the comparison now counts how often each number stands in the message.
-- The last rule was added after the second test, so it is measured on these messages only.
+- 20 of 25 messages gave the table that we had expected. The 5 others all got a warning. In 2 of these 5 the number of pieces was wrong (35 shirts became 10, "do darjan" became 1), the other 3 had an empty line too much. 9 right ones got a warning too, most of them because a person should look (a saree that the shop does not sell, a logo, dozens, a budget).
+- The most expensive mistake: “100 T-shirts with our logo, 50 M, 50 L” became 200 T-shirts in our first test, without any warning (`tests/first_run.json`). We told the AI never to count a total twice. In the second test it made 150 of it (`tests/second_run.json`). Then we gave the size its own field in the form for the AI, and in the third test it was right: 50 M, 50 L. The comparison now also counts how often each number stands in the message.
+- We made the rules with these 25 messages, so new messages can give worse results. Test with real ones of your client before you trust it.
 - About 21 seconds for each message on a computer with 4 processor cores and no graphics card.
+
+A name in letters that no font knows (Tamil, for example) is stopped before sending, with a clear message. Add the Noto font of this language to `fonts` and to `pdf.py`.
 
 ## What it does not do
 
 - It adds no tax and gives no tax advice. The invoice is another part of the series.
 - It does not know what a logo, a print or a special wish costs. It only warns, a person decides.
-- The comparison looks at numbers. "M" and "L" mixed up, or a wrong colour, only a person sees.
+- The comparison finds a number, a size or a colour that got lost. "M" and "L" mixed up, or the wrong product, only a person sees.
+- It does not count dozens. It warns, and you count.
 - It does not read the customer's "yes" by itself. You press the button.
 - The desk has no login. Keep it on your own computer.
 
 ## Fonts
 
-The folder `fonts` holds Noto Sans and Noto Sans Devanagari (SIL Open Font License, see `fonts/OFL.txt`), so that the rupee sign and Hindi names look right in every PDF.
+The folder `fonts` holds Noto Sans, Noto Sans Devanagari and Noto Sans Bengali (SIL Open Font License, see `fonts/OFL.txt`), so that the rupee sign and Hindi or Bengali names look right in every PDF.
 
 ## Test
 

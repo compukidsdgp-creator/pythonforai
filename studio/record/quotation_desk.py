@@ -61,7 +61,7 @@ try:
         quiet(p)
         shot(p, "drafts")
         btn = lambda name, exact=True: p.get_by_role("button", name=name, exact=exact)
-        for name in ("Ravi Ghosh", "Kabir Das", "Meera Pal", "Joya Sen"):
+        for name in ("Lata Mondal", "Ravi Ghosh", "Kabir Das", "Meera Pal", "Joya Sen"):
             key = name.split()[0].lower()
             place(f"open_{key}", btn(name, False)).click()
             quiet(p)
@@ -136,7 +136,7 @@ for n, new in sorted(out, key=lambda x: not x[1]): print('click:', n, 'new order
     (new / "client.toml").write_text((PRO / "client.toml").read_text(encoding="utf-8").replace("Demo Kapda Ghar", "Demo Print Shop").replace("clothing shop", "print shop").replace("Colours can look a little different on a screen.", "We print after you have seen a sample.").replace('"logo", "print", "embroider", "stitch", "urgent"', '"design", "lamination", "urgent"').replace('"S", "M", "L", "XL", "XXL", "small", "medium", "large", "red", "blue", "green", "black", "white", "yellow", "pink", "grey", "maroon"', '"A3", "A4", "thick", "glossy"'), encoding="utf-8")
     s = (PRO / "practice.py").read_text(encoding="utf-8")
     i, j = s.index("REQUESTS = ["), s.index("]\n", s.index("REQUESTS = ["))
-    (new / "practice.py").write_text(s[:i] + 'REQUESTS = [\n    ("Rima Bose", "Hello, I need 500 visiting cards on thick paper and 25 posters in A3 before Monday."),\n' + s[j:].replace("4 invented requests", "1 invented request"), encoding="utf-8")
+    (new / "practice.py").write_text(s[:i] + 'REQUESTS = [\n    ("Rima Bose", "Hello, I need 500 visiting cards on thick paper and 25 posters in A3 before Monday."),\n' + s[j:].replace("5 invented requests", "1 invented request"), encoding="utf-8")
     LOG["print_prices"] = (new / "prices.csv").read_text(encoding="utf-8")
     assert "lamination" in (new / "client.toml").read_text(encoding="utf-8") and "glossy" in (new / "client.toml").read_text(encoding="utf-8")
     LOG["print"] = practice(new)
