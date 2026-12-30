@@ -52,6 +52,9 @@ try:
     t = time.time()
     LOG["practice"] = practice(copy)
     LOG["practice_s"] = round(time.time() - t)
+    joya = "\n".join(LOG["practice"]).split("Joya Sen")[1].split("Kabir Das")[0]
+    if "!" in joya:                                            # the AI can answer differently on another machine; the video shows the way without a warning
+        sys.exit("Joya has a warning today, start again:" + joya)
     RUN.append(subprocess.Popen(["streamlit", "run", "desk.py", "--server.port", "8601", "--server.address", "localhost", "--server.headless", "true", "--client.toolbarMode", "minimal"], cwd=copy, env=ENV, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
     time.sleep(6)
     with sync_playwright() as pw:

@@ -43,6 +43,7 @@ Make a new Gmail address for tests, turn on 2-Step Verification, make an app pas
 - 20 of 25 messages gave the table that we had expected. The 5 others all got a warning. In 2 of these 5 the number of pieces was wrong (35 shirts became 10, "do darjan" became 1), the other 3 had an empty line too much. 9 right ones got a warning too, most of them because a person should look (a saree that the shop does not sell, a logo, dozens, a budget).
 - The most expensive mistake: “100 T-shirts with our logo, 50 M, 50 L” became 200 T-shirts in our first test, without any warning (`tests/first_run.json`). We told the AI never to count a total twice. In the second test it made 150 of it (`tests/second_run.json`). Then we gave the size its own field in the form for the AI, and in the third test it was right: 50 M, 50 L. The comparison now also counts how often each number stands in the message.
 - We made the rules with these 25 messages, so new messages can give worse results. Test with real ones of your client before you trust it.
+- Your computer can give another answer to the same message. In one of our recordings the AI wrote a second line for Joya, “school function kurtas”, and the desk warned. Delete such a line, tick the box and send.
 - About 21 seconds for each message on a computer with 4 processor cores and no graphics card.
 
 A name in letters that no font knows (Tamil, for example) is stopped before sending, with a clear message. Add the Noto font of this language to `fonts` and to `pdf.py`.
