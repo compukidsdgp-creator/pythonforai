@@ -23,3 +23,9 @@ He said yes to: stop new videos, remake Jarvis first in the new style, show it t
 
 ## Order of the remakes after his approval
 jarvis (sample) > phone_app > upi_scams > research_agent > ai_faceoff > free_website > excel_dash > xlookup > excel_auto, then "build it with me" parts for the business videos. Move agent, n8n and MCP into the first six weeks.
+
+## What the new Jarvis taught us (30 Dec 2026)
+- Film six takes if needed: the script checks every typed step against the student's file, stops at a mistake and starts again.
+- The real run found what no slide had shown: weak Hindi ears, nonsense answers, ugly errors when stopping. We measured three ear models and three AI models first.
+- The fresh reviewer found lines that nobody said aloud (what to delete, what to add above). Rule: every change of the code is spoken or written on the screen.
+- Length: a build-with-me video with pauses is 9 to 10 minutes, not 5 to 8. This needs the owner's approval together with the rest.

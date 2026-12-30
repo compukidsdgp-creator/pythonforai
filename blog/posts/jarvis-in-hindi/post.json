@@ -87,68 +87,68 @@
    "Ask my Jarvis"
   ],
   [
-   30,
+   29,
    "What you will write"
   ],
   [
-   63,
+   64,
    "Get ready"
   ],
   [
-   98,
+   116,
    "Step 1: Jarvis speaks"
   ],
   [
-   126,
+   154,
    "Step 2: Jarvis hears"
   ],
   [
-   177,
+   210,
    "Why these ears"
   ],
   [
-   203,
+   239,
    "Step 3: Jarvis does a job"
   ],
   [
-   240,
+   288,
    "Now it fails"
   ],
   [
-   263,
+   310,
    "Find the reason"
   ],
   [
-   276,
+   325,
    "Step 4: Repair it"
   ],
   [
-   307,
+   356,
    "Step 5: Jarvis thinks"
   ],
   [
-   356,
+   423,
    "Talk to it"
   ],
   [
-   399,
+   467,
    "Make it yours"
   ],
   [
-   434,
+   507,
    "Good to know"
   ],
   [
-   458,
+   540,
    "Your turn"
   ]
  ],
  "run_lead": "The repair of step 4. Change what was heard, or add a word to the list. Nothing to install.",
  "setup": "<li><b>Get the code</b>On GitHub press Code, then Download ZIP, and unzip it. In VS Code choose File, Open Folder, and open <code>projects/jarvis-hindi/build_it</code>. Then open Terminal, New Terminal.</li>\n<li><b>Install the libraries</b>You need Python 3.10 to 3.13. On Linux also install <code>libportaudio2</code> and <code>python3-tk</code>.<div class=\"cmd\"><span>pip install -r requirements.txt</span><button>Copy</button></div></li>\n<li><b>Get the AI model</b>Install the app from ollama.com first. The model is about 4.6 GB, so give it time.<div class=\"cmd\"><span>ollama pull gemma4:e2b</span><button>Copy</button></div></li>\n<li><b>Check everything</b>This downloads the ears (about 250 MB) and the voice (about 350 MB), listens to you once, and tells you what is missing.<div class=\"cmd\"><span>python get_ready.py</span><button>Copy</button></div></li>\n<li><b>Make an empty file</b>Call it <code>my_jarvis.py</code>, in the same folder, and follow the video. After every step run it.<div class=\"cmd\"><span>python my_jarvis.py</span><button>Copy</button></div></li>\n<li><b>Stuck?</b>The file of every step is in the folder <code>steps</code>. Copy the text into <code>my_jarvis.py</code> and go on from there. You can also copy only the Hindi words, if typing Hindi is hard.</li>\n<li><b>Make it yours</b>Change <code>RULE</code>, and your Jarvis is a Python teacher, a shop helper or an interview partner. Change the voice with <code>mouth.VOICE = \"hf_alpha\"</code>.</li>",
  "know": "<div><h3>How fast is it?</h3><p>In the video the time came 8 to 9 seconds after the question, with the screen recording running. The first AI answer took 32 seconds, because the model had to be loaded, and the next one 16. Without the recording, on a similar computer, hearing took about 1.5 seconds and the AI 2 to 3.</p></div><div><h3>Can it be wrong?</h3><p>Yes. We asked three times why the moon shines. Once it said that the light comes from the earth. Check anything important.</p></div><div><h3>Why not the usual Whisper model?</h3><p>With six questions in a real voice it wrote चान्त for चाँद and गव्राहत for घबराहट, and the AI then answered nonsense. The model by ARTPARK at IISc Bengaluru learned from about 700 hours of Hindi and understood all six.</p></div><div><h3>The microphone stays open</h3><p>As long as the window is open. The sound is not saved and does not leave your laptop. Close the window when you are done.</p></div><div><h3>Is 8 GB of memory enough?</h3><p>It works, but close the browser and other programs. With 16 GB it is comfortable. If it is still slow, try <code>gemma3:1b</code> and leave out <code>think=False</code>: it is faster, but its answers are weaker.</p></div><div><h3>It does not hear you?</h3><p>On Windows open Settings, Privacy, Microphone, and allow desktop apps. On a Mac allow the terminal or VS Code. Then check that the right microphone is selected.</p></div><div><h3>“IndentationError” appears</h3><p>The lines inside <code>if</code>, <code>else</code> and <code>while</code> must stand 4 spaces further in. Select them and press Tab, or Shift + Tab to go back.</p></div><div><h3>Does it work on a phone?</h3><p>No, it needs a laptop or a desktop computer. Internet is needed only for the downloads.</p></div><div><h3>What comes next?</h3><p>The folder above has a larger Jarvis with weather, notes and a memory, and in the next video Jarvis opens apps, files and songs.</p></div>",
- "github": "The kit, the file of every step, 13 tests and the README, under the MIT licence.",
+ "github": "The kit, the file of every step, 14 tests and the README, under the MIT licence.",
  "turn": "Teach your Jarvis to say today’s date. You need one more list and one <code>elif</code>. Then compare with <code>steps/step7_date.py</code>, and tell us which words your family uses.",
  "share": "I typed my own Jarvis in Hindi, 19 lines of Python: ",
  "needs": "Python 3.10+, 8 GB memory (16 is better), Ollama, a microphone",
- "seconds": 496
+ "seconds": 581
 }

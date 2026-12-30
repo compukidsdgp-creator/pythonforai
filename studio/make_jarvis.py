@@ -96,7 +96,7 @@ S.append(scene("ready", full("ready", hold(0, at("0: pip") - .5, ALL) + hold(1, 
     need(0, "🐍", "Python 3.10 to 3.13", "python.org, tick: Add to PATH", "पाइथन") + need(1, "📝", "VS Code", "code.visualstudio.com", "वी-एस") + need(2, "🦙", "Ollama", "ollama.com, runs the AI model", "ओलामा") + need(3, "💾", "8 GB RAM, better 16", "and about 6 GB of free space", "आठ जीबी") +
     note(560, 240, "Unzip, then open the folder build_it", g(1, w="ज़िप", fx="pop", until=2), CYA, size=46).replace('until="2"', 'until="2"') +
     cmdline(0, "pip install -r requirements.txt", g(1, w="पहली कमांड", fx="pop", until=3)) + cmdline(1, "ollama pull gemma4:e2b", g(2, w="एआई मॉडल", fx="pop", until=3)) + cmdline(2, "python get_ready.py", g(3, w="गेट रेडी", fx="pop", until=4)).replace('style="top:306px"', 'style="top:70px;left:40px;width:600px"') +
-    note(1010, 440, "4.6 GB: this download takes a while", g(2, w="साढ़े चार", fx="pop", until=3), YEL, size=38) + note(40, 210, "🎤 Allow the microphone", g(3, w="इजाज़त", fx="pop", until=4), YEL, 600, 40) + note(40, 330, "Mac, Linux: python3", g(3, w="गेट रेडी", d=.4, fx="pop", until=4), "#9db3d8", 600, 36)))
+    note(1010, 440, "4.6 GB: this download takes a while", g(2, w="पाँच जीबी", fx="pop", until=3), YEL, size=38) + note(40, 210, "🎤 Allow the microphone", g(3, w="इजाज़त", fx="pop", until=4), YEL, 600, 40) + note(40, 330, "Mac, Linux: python3", g(3, w="गेट रेडी", d=.4, fx="pop", until=4), "#9db3d8", 600, 36)))
 
 # ---- step 1
 S.append(scene("one", full("one", hold(0, at("1: typing") - .5, CODE) + piece(1, at("1: typing"), at("1: saved") - .1, 7.5) + piece(2, at("1: run") - 1.6, at("1: run") + 2.2, 2.6, ALL) +
