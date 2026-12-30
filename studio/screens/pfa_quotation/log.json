@@ -73,19 +73,19 @@
   ],
   "to_in_work": [
    922.671875,
-   383.953125,
+   395.15625,
    261.328125,
    40
   ],
   "to_ready": [
    922.671875,
-   271.96875,
+   283.171875,
    261.328125,
    40
   ],
   "to_delivered": [
    922.671875,
-   271.96875,
+   283.171875,
    261.328125,
    40
   ]
@@ -93,10 +93,9 @@
  "saw": {
   "ravi": {
    "warnings": [
-    "⚠️\n\nThe customer writes “logo”. This costs extra and is not in the price list.",
-    "⚠️\n\nThe number 50 stands 2 times in the message, but 1 time(s) in the table."
+    "⚠️\n\nThe customer writes “logo”. This costs extra and is not in the price list."
    ],
-   "total": "Total ₹29,925"
+   "total": "Total ₹19,950"
   },
   "kabir": {
    "warnings": [],
@@ -110,45 +109,48 @@
    "warnings": [],
    "total": "Total ₹25,200"
   },
-  "after_new_price": "Q-2026-001 · Joya Sen",
-  "orders": "Quotation desk · Demo Kapda Ghar\n\nPractice: no mailbox is connected. PDFs and mails go into the folder outbox, nothing is sent.\n\nDrafts\n\nSent\n\nOrders\n\nO-2026-002 · Kabir Das · ₹2,640\n\n12 × T-shirt · needed: Kab tak mil jayega? · from Q-2026-002\n\n🟡 in work\n\n→ ready\n\nO-2026-003 · Meera Pal · ₹1,830\n\n3 × Cotton kurta, 2 × Dupatta · from Q-2026-003\n\n⚪ new\n\n→ in work\n\nO-2026-001 · Joya Sen · ₹25,200\n\n60 × Cotton kurta · needed: before 12 March · from Q-2026-001\n\n✅ delivered"
+  "after_new_price": "Q-2026-001 · Joya Sen · ₹25,200",
+  "orders": "Quotation desk · Demo Kapda Ghar\n\nPractice: no mailbox is connected. PDFs and mails go into the folder outbox, nothing is sent.\n\nDrafts\n\nSent\n\nOrders\n\nO-2026-002 · Kabir Das · ₹2,640\n\n8 × T-shirt (L, white) · 4 × T-shirt (L, black) · needed: Kab tak mil jayega? · from Q-2026-002\n\n🟡 in work\n\n→ ready\n\nO-2026-003 · Meera Pal · ₹1,830\n\n1 × Dupatta (red) · 1 × Dupatta (green) · 3 × Cotton kurta (S) · from Q-2026-003\n\n⚪ new\n\n→ in work\n\nO-2026-001 · Joya Sen · ₹25,200\n\n20 × Cotton kurta (M, navy blue) · 25 × Cotton kurta (L, navy blue) · 15 × Cotton kurta (XL, navy blue) · needed: before 12 March · from Q-2026-001\n\n✅ delivered"
  },
  "practice": [
   "The AI reads 4 invented requests. It needs up to a minute for each one.",
   "",
   "Q-2026-001  Joya Sen",
-  "   20 × Cotton kurta  navy blue                  ₹420    ₹8,400",
-  "   25 × Cotton kurta  navy blue                  ₹420   ₹10,500",
-  "   15 × Cotton kurta  navy blue                  ₹420    ₹6,300",
+  "   20 × Cotton kurta  M, navy blue               ₹420    ₹8,400",
+  "   25 × Cotton kurta  L, navy blue               ₹420   ₹10,500",
+  "   15 × Cotton kurta  XL, navy blue              ₹420    ₹6,300",
   "      delivery ₹0, total ₹25,200, needed: before 12 March",
   "",
   "Q-2026-002  Kabir Das",
-  "    8 × T-shirt       L size, white              ₹220    ₹1,760",
-  "    4 × T-shirt       L size, black              ₹220      ₹880",
+  "    8 × T-shirt       L, white                   ₹220    ₹1,760",
+  "    4 × T-shirt       L, black                   ₹220      ₹880",
   "      delivery ₹0, total ₹2,640, needed: Kab tak mil jayega?",
   "",
   "Q-2026-003  Meera Pal",
   "    1 × Dupatta       red                        ₹180      ₹180",
   "    1 × Dupatta       green                      ₹180      ₹180",
-  "    3 × Cotton kurta  size S                     ₹490    ₹1,470",
+  "    3 × Cotton kurta  S                          ₹490    ₹1,470",
   "      delivery ₹0, total ₹1,830",
   "",
   "Q-2026-004  Ravi Ghosh",
-  "  100 × T-shirt       with our logo on the front  ₹199.50   ₹19,950",
-  "   50 × T-shirt                               ₹199.50    ₹9,975",
-  "      delivery ₹0, total ₹29,925",
+  "   50 × T-shirt       M, with our logo on the front  ₹199.50    ₹9,975",
+  "   50 × T-shirt       L, with our logo on the front  ₹199.50    ₹9,975",
+  "      delivery ₹0, total ₹19,950",
   "  !  The customer writes “logo”. This costs extra and is not in the price list.",
-  "  !  The number 50 stands 2 times in the message, but 1 time(s) in the table.",
   "",
   "Now open the desk:  streamlit run desk.py --server.address localhost",
   ""
  ],
- "practice_s": 50,
+ "practice_s": 69,
+ "pdf_size": [
+  808,
+  1143
+ ],
  "outbox": [
   "Q-2026-001.eml",
   "Q-2026-001.pdf"
  ],
- "mail": "From: shop@example.com\nTo: joya@example.com\nSubject: Quotation Q-2026-001 from Demo Kapda Ghar\nMessage-ID: <179859817785.2959.11926754537444669994@quotation.local>\nMIME-Version: 1.0\nContent-Type: multipart/mixed; boundary=\"===============4257148646955250023==\"\n\n--===============4257148646955250023==\nContent-Type: text/plain; charset=\"utf-8\"\nContent-Transfer-Encoding: quoted-printable\n\nHello Joya,\n\nthank you for your request. Our quotation Q-2026-001 over =E2=82=B925,200 is =\nattached. It is valid until 09 January 2027.\nIf it is all right for you, please answer with: yes.\n\nTeam Demo Kapda Ghar\n\n--===============4257148646955250023==\n",
+ "mail": "From: shop@example.com\nTo: joya@example.com\nSubject: Quotation Q-2026-001 from Demo Kapda Ghar\nMessage-ID: <179859856221.3458.10432057085728509236@quotation.local>\nDate: Wed, 30 Dec 2026 14:42:42 +1200\nMIME-Version: 1.0\nContent-Type: multipart/mixed; boundary=\"===============0382731343517012883==\"\n\n--===============0382731343517012883==\nContent-Type: text/plain; charset=\"utf-8\"\nContent-Transfer-Encoding: quoted-printable\n\nHello Joya,\n\nthank you for your request. Our quotation Q-2026-001 over =E2=82=B925,200 is =\nattached. It is valid until 09 January 2027.\nIf it is all right for you, please answer with: yes.\n\nTeam Demo Kapda Ghar\n\n--===============0382731343517012883==\n",
  "five_clicks": [
   "click: O-2026-004 new order",
   "click: O-2026-004 the same order",
@@ -162,9 +164,8 @@
   "",
   "Q-2026-001  Rima Bose",
   "  500 × Visiting cards thick paper               ₹1.80      ₹900",
-  "   25 × Poster A3                                 ₹45    ₹1,125",
+  "   25 × Poster A3     A3                          ₹45    ₹1,125",
   "      delivery ₹0, total ₹2,025, needed: before Monday",
-  "  !  The number 3 of the message is not used in the table.",
   "",
   "Now open the desk:  streamlit run desk.py --server.address localhost",
   ""
