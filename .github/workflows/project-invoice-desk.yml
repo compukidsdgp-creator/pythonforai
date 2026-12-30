@@ -1,0 +1,23 @@
+name: "Project — Invoice desk: test"
+on:
+  push:
+    branches: [main]
+    paths: ["projects/invoice-desk/**", "projects/quotation-desk/**", "projects/shop-base/**", ".github/workflows/project-invoice-desk.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix: {os: [ubuntu-latest, windows-latest]}
+    runs-on: ${{ matrix.os }}
+    env: {PYTHONUTF8: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pytest pypdf -r projects/invoice-desk/requirements.txt
+      - run: pytest -q
+        working-directory: projects/shop-base
+      - run: pytest -q
+        working-directory: projects/invoice-desk

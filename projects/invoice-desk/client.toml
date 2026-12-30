@@ -1,0 +1,14 @@
+# Everything that changes from client to client. Tax codes and rates stand in items.csv. Ask an accountant for them.
+shop = "Demo Kapda Ghar"
+address = "12 Sample Road, near the clock tower, Sample Town 000000"
+state = "West Bengal"
+contact = "shop@example.com"
+sign = "Team Demo Kapda Ghar"
+
+# Is the shop registered for GST?   "regular": tax invoice with GST   "composition": bill of supply   "no": a bill without any tax
+gst = "regular"
+gstin = "19AAAAA0000A1ZZ"      # an invented number. Not used when gst = "no"
+
+prefix = "INV"                 # INV/26-27/001, not longer than 16 characters
+receipt_prefix = "REC"
+bank = "Pay by UPI or bank transfer. Please write the invoice number into the note."

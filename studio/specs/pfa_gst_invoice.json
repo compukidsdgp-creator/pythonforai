@@ -1,0 +1,352 @@
+{
+ "id": "pfa_gst_invoice",
+ "channel": "pythonforai",
+ "title": "GST invoice maker with PDF and email",
+ "voice": "rohit",
+ "seo": {
+  "keyword": "gst invoice python",
+  "title": "GST Invoice in Python: PDF, Email and Receipt Maker (Hindi)",
+  "cost": "free",
+  "lead": [
+   "GST invoice in Python: an order becomes a tax invoice as a PDF, goes out by email, and every payment gets its own receipt.",
+   "In Hindi, step by step: the setup with three commands, a bill for shops with and without GST, CGST, SGST and IGST from your own list of rates, invoice numbers without a gap, and the reason why one bill in four did not add up in our test with 10,000 orders. A programming lesson, not tax advice. Part 6 of a series for freelancers who build automation for small businesses. Free code."
+  ],
+  "tags": [
+   "gst invoice python",
+   "invoice generator python",
+   "gst bill software",
+   "python pdf invoice",
+   "billing software in python",
+   "fpdf2 python",
+   "streamlit project",
+   "cgst sgst igst python",
+   "python decimal money",
+   "small business automation",
+   "freelancing python projects",
+   "python project hindi"
+  ],
+  "hi": {
+   "title": "GST Invoice Python में: PDF, Email और रसीद, पैसे-पैसे का हिसाब",
+   "lead": [
+    "GST Invoice Python में: ऑर्डर से बिल की PDF, ईमेल, और हर पेमेंट की रसीद।",
+    "आसान हिंदी में: तीन कमांड का सेटअप, GST वाली और बिना GST वाली दुकान का बिल, अपनी लिस्ट से रेट, बिना टूटे बिल नंबर, और 10,000 बिल का टेस्ट, जिसमें हर चौथा बिल ग़लत जुड़ा। यह प्रोग्रामिंग सिखाता है, टैक्स की सलाह नहीं। कोड फ़्री।"
+   ]
+  }
+ },
+ "practical": {
+  "project": "invoice-desk",
+  "problem": "A small shop types every bill again from the order, calculates tax by hand, loses track of part payments, and the accountant finds missing numbers and sums that do not fit.",
+  "learn": "The student can run an invoice desk, choose the right kind of bill for a shop, count money in whole paise, keep invoice numbers without a gap, and prepare the desk for a client together with his accountant.",
+  "workflow": [
+   [
+    "Read the order",
+    "so that nothing is typed twice"
+   ],
+   [
+    "Which bill may the shop write?",
+    "a shop without registration must not take GST"
+   ],
+   [
+    "Count the tax once for each rate",
+    "from the client's own list, in whole paise, so that the lines fit to the total"
+   ],
+   [
+    "Next number, then lock",
+    "after the tax, so that an error leaves no gap"
+   ],
+   [
+    "Every payment gets a receipt",
+    "so that both sides know what is still open"
+   ]
+  ],
+  "roles": {
+   "see_it": [
+    "live"
+   ],
+   "setup": [
+    "install"
+   ],
+   "workflow": [
+    "way",
+    "kind",
+    "rates",
+    "number"
+   ],
+   "mistake": [
+    "paisa"
+   ],
+   "limits": [
+    "agree"
+   ],
+   "your_own": [
+    "client"
+   ]
+  },
+  "setup": [
+   "pip install -r requirements.txt",
+   "python practice.py",
+   "streamlit run desk.py --server.address localhost"
+  ],
+  "wins": [
+   [
+    "live",
+    "an order becomes an invoice, a mail and a receipt"
+   ],
+   [
+    "way",
+    "the student can explain the five steps"
+   ],
+   [
+    "install",
+    "four orders wait on his own desk"
+   ],
+   [
+    "kind",
+    "the same desk writes a bill without tax for a tailor"
+   ],
+   [
+    "rates",
+    "a wrong GST number is stopped"
+   ],
+   [
+    "paisa",
+    "the two paise are found and 10,000 bills add up"
+   ],
+   [
+    "number",
+    "a wrong bill is cancelled and no number is missing"
+   ],
+   [
+    "client",
+    "a way to prove it with an old bill"
+   ],
+   [
+    "recap",
+    "a rule for fees, salary and rent"
+   ]
+  ],
+  "loop": [
+   "hook",
+   "paisa",
+   "Why does one bill in four not add up?"
+  ],
+  "recap": "recap",
+  "screens": "pfa_gst_invoice",
+  "your_own": "Write name, address, state and the kind of registration into client.toml, and the accountant's codes and rates into items.csv."
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "label": "One bill in four does not add up",
+   "say": [
+    "हर चार में से एक बिल का जोड़ ही ग़लत निकला!",
+    "हमने दस हज़ार नक़ली ऑर्डर के बिल बनाए, उसी तरीक़े से, जो सबको सही लगता है। फ़र्क़ बस दो-तीन पैसे का था, पर तराज़ू बराबर नहीं हुआ।",
+    "आज पाइथन से ऐसा जी-एस-टी बिल बनाएँगे, जो पैसे-पैसे तक मिले। पी-डी-एफ़, ईमेल और रसीद के साथ। और इस बार ए-आई की छुट्टी, क्योंकि बिल में अंदाज़ा नहीं चलता।"
+   ],
+   "sfx": [
+    [
+     0,
+     "riser"
+    ],
+    [
+     0,
+     1.6,
+     "impact"
+    ],
+    [
+     1,
+     -0.2,
+     "whoosh"
+    ],
+    [
+     2,
+     -0.2,
+     "whoosh"
+    ],
+    [
+     2,
+     3.0,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "id": "intro",
+   "label": "Python for AI",
+   "say": [],
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ],
+    [
+     0.72,
+     "impact"
+    ],
+    [
+     1.6,
+     "whoosh"
+    ]
+   ],
+   "hold": 1.8
+  },
+  {
+   "id": "live",
+   "label": "See it work",
+   "say": [
+    "यह असली प्रोग्राम है, हमारी इनवॉइस डेस्क। दुकान और लोग काल्पनिक हैं। जोया का ऑर्डर खोला, साठ कुर्ते, पच्चीस हज़ार दो सौ। जी-एस-टी अपने-आप जुड़ गया। एक बटन, और बिल तैयार।",
+    "यह रहा पी-डी-एफ़। बिल नंबर, तारीख़, हर चीज़ का कोड, और टैक्स अलग से। अब सेंड। अभी मेल सच में नहीं जाती, आउटबॉक्स फ़ोल्डर में बनती है।",
+    "जोया ने आधे पैसे भेजे। रक़म लिखी, और रसीद तैयार। बाक़ी कितना है, वो भी सामने है। फिर बाक़ी पैसे आए, और बिल पर लिखा आया, पेड।"
+   ],
+   "sfx": [
+    [
+     0,
+     13.0,
+     "ding"
+    ],
+    [
+     2,
+     10.5,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "id": "way",
+   "label": "Five steps, and why this order",
+   "say": [
+    "काम पाँच क़दम का है। पहला, ऑर्डर पढ़ो, दोबारा टाइप मत करो। दूसरा, देखो कि दुकान किस तरह का बिल दे सकती है।",
+    "तीसरा, टैक्स। रेट आपकी फ़ाइल से आए, अंदाज़े से नहीं। चौथा, अगला नंबर दो, और बिल लॉक। उसके बाद उसमें कुछ नहीं बदलता।",
+    "पाँचवाँ, पैसे आएँ, तो रसीद। नंबर टैक्स के बाद ही क्यों? क्योंकि टैक्स पर प्रोग्राम रुका, तो बीच का एक नंबर ग़ायब हो जाएगा।"
+   ]
+  },
+  {
+   "id": "install",
+   "label": "Set it up",
+   "say": [
+    "इस बार सिर्फ़ पाइथन चाहिए, तीन पॉइंट ग्यारह या नया। गिटहब से कोड डाउनलोड करके ज़िप खोलिए, और इनवॉइस डेस्क वाले फ़ोल्डर में टर्मिनल खोलिए, यानी कमांड लिखने की जगह।",
+    "पहली कमांड ज़रूरी लाइब्रेरी लाती है, यानी बना-बनाया कोड। दूसरी से चार नक़ली ऑर्डर बनते हैं। तीसरी से डेस्क ब्राउज़र में खुलती है। ईमेल पूछे, तो एंटर दबाइए।"
+   ]
+  },
+  {
+   "id": "kind",
+   "label": "May this shop take GST?",
+   "say": [
+    "अब पहला सवाल। क्या दुकान जी-एस-टी में रजिस्टर्ड है? अगर नहीं, तो वो ग्राहक से जी-एस-टी ले ही नहीं सकती।",
+    "ऐसे एक दर्ज़ी के लिए सेटिंग वाली फ़ाइल में बस एक शब्द बदला, रेगुलर की जगह नो। देखिए, टैक्स हट गया, और ऊपर सिर्फ़ बिल लिखा है।"
+   ],
+   "sfx": [
+    [
+     1,
+     6.5,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "id": "rates",
+   "label": "Your list, your rates",
+   "say": [
+    "हर चीज़ का कोड और रेट इस फ़ाइल में है, आइटम्स डॉट सी-एस-वी। सैंपल में पाँच परसेंट है, और ढाई हज़ार से महँगे कपड़े पर अठारह। रेट बदलते रहते हैं, इसलिए अकाउंटेंट से पूछकर भरिए।",
+    "सामान उसी राज्य में जाए, तो टैक्स दो बराबर हिस्सों में दिखता है। कबीर झारखंड में है, तो एक ही हिस्सा, आई-जी-एस-टी। और उसका जी-एस-टी नंबर टाइप करने में एक अंक ग़लत हुआ, तो पाइथन ने बिल रोक दिया।"
+   ],
+   "sfx": [
+    [
+     1,
+     14.0,
+     "impact"
+    ]
+   ]
+  },
+  {
+   "id": "paisa",
+   "label": "Where the two paise come from",
+   "say": [
+    "अब वो दो पैसे। रवि की सौ टी-शर्ट, दो लाइनों में। हर लाइन के टैक्स में आधा पैसा बचता है। आधा पैसा होता नहीं, तो उसे ऊपर गोल कर दिया। चार बार।",
+    "लाइनें जोड़ो, तो आख़िर में बावन पैसे। और नीचे कुल में, पचास पैसे। दस हज़ार में से ढाई हज़ार से ज़्यादा बिल ऐसे ही निकले।",
+    "इलाज आसान है। पैसे पूरे अंकों में गिनो, पहले सारी लाइनें जोड़ो, और गोल एक ही बार करो। वही दस हज़ार बिल फिर बनाए। इस बार सब मिल गए।"
+   ],
+   "sfx": [
+    [
+     1,
+     3.0,
+     "impact"
+    ],
+    [
+     2,
+     8.6,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "id": "number",
+   "label": "No missing number",
+   "say": [
+    "बिल के नंबरों में बीच का नंबर ग़ायब नहीं होना चाहिए। इसलिए नंबर और बिल एक साथ सेव होते हैं। हमने पाँच क्लिक एक ही पल में किए, बिल एक ही बना।",
+    "और ग़लत बिल बन गया, तो मिटाइए मत। कारण लिखकर कैंसल कीजिए। नंबर लिस्ट में रहता है, और महीने की पूरी लिस्ट अकाउंटेंट को जाती है।"
+   ],
+   "sfx": [
+    [
+     0,
+     9.5,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "id": "client",
+   "label": "For your own client",
+   "say": [
+    "नए क्लाइंट के लिए फ़ोल्डर की साफ़ कॉपी लीजिए। सेटिंग में नाम, पता और रजिस्ट्रेशन, और आइटम्स फ़ाइल में उसके कोड और रेट।",
+    "फिर उसका एक पुराना बिल यहाँ दोबारा बनाइए, और दोनों साथ रखिए। हर नंबर मिले, और अकाउंटेंट भी हाँ कहे, तभी शुरू कीजिए।"
+   ]
+  },
+  {
+   "id": "agree",
+   "label": "Say the limits first",
+   "say": [
+    "सीमाएँ भी साफ़ बताइए। यह टैक्स की सलाह नहीं है, और सरकार को कुछ नहीं भेजता। बिल पर दस्तख़त आपको करने हैं। माल लौटे, तो क्रेडिट नोट अलग से बनेगा। और पाँच करोड़ से बड़े बिज़नेस का ई-इनवॉइस इसमें नहीं है।"
+   ]
+  },
+  {
+   "id": "recap",
+   "label": "What you can do now",
+   "say": [
+    "तो आज आपने ऑर्डर से बिल, और बिल से रसीद तक का पूरा काम चलाकर देखा। और एक नियम सीखा, पैसे पूरे अंकों में गिनो, और गोल एक ही बार करो। यह फ़ीस, सैलरी और किराए के हिसाब में भी काम आएगा।"
+   ],
+   "sfx": [
+    [
+     0,
+     5.0,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "id": "repo",
+   "label": "Take the code",
+   "say": [
+    "पूरा कोड फ़्री है, गिटहब पर। दस हज़ार बिल वाला टेस्ट भी साथ में है। और पिछले वीडियो की कोटेशन डेस्क भी इससे जुड़ सकती है। लिंक डिस्क्रिप्शन में है।"
+   ]
+  },
+  {
+   "id": "challenge",
+   "label": "Your challenge",
+   "say": [
+    "आपका चैलेंज, घर का कोई पुराना बिल निकालिए, और उसका टैक्स पाइथन से निकालकर मिलाइए।",
+    "पैसे-पैसे तक मिला, या फ़र्क़ आया? बस फ़र्क़ कमेंट में लिखिए, नाम या नंबर नहीं।"
+   ]
+  },
+  {
+   "id": "outro",
+   "label": "Teacher's tip",
+   "say": [
+    {
+     "me": "एक छोटी-सी सलाह — जिस काग़ज़ पर पैसे लिखे हों, वहाँ अंदाज़ा मत लगाइए।"
+    },
+    "आगे सामान ख़त्म होने से पहले बताने वाला अलर्ट बनाने की सोच रहे हैं। चैनल सब्सक्राइब कीजिए, मिलते हैं अगले वीडियो में।"
+   ]
+  }
+ ]
+}

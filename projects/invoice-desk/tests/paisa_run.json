@@ -1,0 +1,14 @@
+{
+ "orders": 10000,
+ "usual_way_does_not_add_up": 2556,
+ "worst_paise": 3,
+ "whole_paise_does_not_add_up": 0,
+ "ravi": [
+  20947.52,
+  20947.5
+ ],
+ "ravi_ours": [
+  20947.5,
+  20947.5
+ ]
+}
