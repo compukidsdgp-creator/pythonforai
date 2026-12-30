@@ -1,9 +1,10 @@
 import mouth
 import ears
+import face
 from datetime import datetime
 
 text = ears.listen()
-print("You:", text)
+face.show("You", text)
 
 if "समय" in text:
     now = datetime.now()
@@ -11,5 +12,5 @@ if "समय" in text:
 else:
     answer = "यह मुझे नहीं आता।"
 
-print("Jarvis:", answer)
+face.show("Jarvis", answer)
 mouth.say(answer)

@@ -1,6 +1,7 @@
 import mouth
 import ears
+import face
 
 text = ears.listen()
-print("You:", text)
+face.show("You", text)
 mouth.say("आपने कहा, " + text)

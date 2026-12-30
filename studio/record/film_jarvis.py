@@ -1,5 +1,5 @@
 """Films the lesson 'Build Jarvis with me' on a real Windows computer (film-windows.yml): an empty file in VS Code, every line typed, every run real, with the real sound.
-The questions are our narrator's recordings, played into a virtual cable that is the microphone of this computer. What Whisper writes and what the AI answers is not prepared."""
+The questions are the teacher's own voice, played into a virtual cable that is the microphone of this computer. What Whisper writes and what the AI answers is not prepared."""
 import ctypes
 import json
 import os
@@ -113,10 +113,10 @@ def wait_answer(name, timeout=150, quiet=2.2):
 
 
 def ask(name, text):
-    k = clips.key("rohit", text)
+    k = clips.key("me", text)
     wav = WORK / f"{k}.wav"
     if not wav.exists():
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(ROOT / f"studio/voice/pfa_jarvis/{k}.opus"), "-ar", "48000", "-ac", "2", str(wav)], check=True)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(ROOT / f"studio/voice/pfa_jarvis_ask/{k}.opus"), "-ar", "48000", "-ac", "2", str(wav)], check=True)
     a, sr = sf.read(wav, dtype="float32")
     event(f"{name}: question", text=text)
     sd.play(a / np.abs(a).max() * .7, sr)
@@ -139,8 +139,7 @@ def add_after(line, text):
 
 
 def replace(line, text, count=1):
-    goto(line)
-    key("home", .05)
+    goto(line)                                                 # the cursor stands in front of the spaces
     for _ in range(count - 1):
         key("shift+down", .08)
     key("shift+end", .5)
@@ -185,7 +184,7 @@ def setup():
         "editor.autoClosingBrackets": "never", "editor.autoClosingQuotes": "never", "editor.autoIndent": "none", "editor.quickSuggestions": {"other": "off", "comments": "off", "strings": "off"}, "editor.suggestOnTriggerCharacters": False, "editor.wordBasedSuggestions": "off",
         "editor.parameterHints.enabled": False, "extensions.ignoreRecommendations": True, "workbench.activityBar.location": "hidden", "workbench.statusBar.visible": False, "window.commandCenter": False, "workbench.layoutControl.enabled": False, "chat.commandCenter.enabled": False, "chat.disableAIFeatures": True,
         "workbench.secondarySideBar.defaultVisibility": "hidden", "editor.scrollBeyondLastLine": False, "editor.renderLineHighlight": "all", "editor.unicodeHighlight.ambiguousCharacters": False, "editor.unicodeHighlight.nonBasicASCII": False, "editor.stickyScroll.enabled": False, "window.menuBarVisibility": "compact",
-        "terminal.integrated.stickyScroll.enabled": False, "terminal.integrated.shellIntegration.enabled": False, "terminal.integrated.enableMultiLinePasteWarning": "never", "terminal.integrated.defaultProfile.windows": "Command Prompt", "terminal.integrated.env.windows": {"PYTHONUTF8": "1", "HF_HUB_DISABLE_SYMLINKS_WARNING": "1", "HF_HUB_OFFLINE": "1"}, "workbench.editor.showTabs": "single", "workbench.sideBar.location": "left", "git.enabled": False}), encoding="utf-8")
+        "terminal.integrated.stickyScroll.enabled": False, "terminal.integrated.shellIntegration.enabled": False, "terminal.integrated.enableMultiLinePasteWarning": "never", "terminal.integrated.defaultProfile.windows": "Command Prompt", "terminal.integrated.env.windows": {"PYTHONUTF8": "1", "HF_HUB_DISABLE_SYMLINKS_WARNING": "1", "HF_HUB_OFFLINE": "1", "JARVIS_LOG": str(WORK / "talk.log")}, "workbench.editor.showTabs": "single", "workbench.sideBar.location": "left", "git.enabled": False}), encoding="utf-8")
 
 
     (cfg / "keybindings.json").write_text(json.dumps([{"key": "f7", "command": "workbench.action.focusActiveEditorGroup"}, {"key": "f8", "command": "workbench.action.terminal.focus"}]), encoding="utf-8")
@@ -204,85 +203,165 @@ def shot(name):
     im.resize((960, 540)).save(OUT / f"look_{name}.jpg", quality=70)
 
 
-TIME_Q, MOON_Q, NOTE_Q = "जार्विस, अभी समय क्या हुआ है?", "जार्विस, चाँद क्यों चमकता है?", "जार्विस, नोट करो कि कल फ़ीस जमा करनी है।"
+HELLO, TIME_Q, TIME_2, MOON, EXAM, PYTHON = [x["me"] for x in json.loads((ROOT / "studio/specs/pfa_jarvis_ask.json").read_text(encoding="utf-8"))["scenes"][0]["say"]]
+TALK = WORK / "talk.log"
+
+
+def heard():
+    """What Whisper wrote last, as it stands in the window of Jarvis."""
+    lines = [json.loads(x) for x in TALK.read_text(encoding="utf-8").splitlines()]
+    return [x["text"] for x in lines if x.get("who") == "You"][-1]
+
+
+def listening(after, timeout=90):
+    """Waits until the ears are open and the room is measured."""
+    begin = time.time()
+    while time.time() - begin < timeout:
+        n = TALK.read_text(encoding="utf-8").count('"listening"') if TALK.exists() else 0
+        if n > after:
+            time.sleep(1.6)
+            return
+        time.sleep(.1)
+    event("not listening")
+
+
+opened = lambda: TALK.read_text(encoding="utf-8").count('"listening"') if TALK.exists() else 0
+
+
+def talk(name, question):
+    ask(name, question)
+    wait_answer(name)
+    lines = [json.loads(x) for x in TALK.read_text(encoding="utf-8").splitlines()]
+    said = [x for x in lines if "who" in x][-2:]
+    event(f"{name}: talk", said=said)
+    shot(name)
+
+
+def file_line(start):
+    key("ctrl+s", .6)
+    lines = (WORK / "my_jarvis.py").read_text(encoding="utf-8").split("\n")
+    return next(n for n, x in enumerate(lines, 1) if x.startswith(start))
 
 
 def lesson():
-    # 1 it speaks
+    # 0 the setup
     terminal()
+    write("pip install -r requirements.txt")
+    event("0: pip")
+    key("enter")
+    time.sleep(9)
+    write("ollama pull gemma3:4b")
+    event("0: ollama")
+    key("enter")
+    time.sleep(7)
+    shot("0a")
+    write("cls\n", 3)
+    write("python get_ready.py")
+    n = opened()
+    event("0: ready")
+    key("enter")
+    listening(n)
+    ask("0", HELLO)
+    wait_answer("0")
+    event("0: done", said=heard())
+    shot("0c")
+    time.sleep(4)
+    write("cls\n", 3)
+    # 1 it speaks
     write("code my_jarvis.py")
     event("1: new file")
     key("enter")
     time.sleep(5)
-    shot("0b")
     editor()
     event("1: typing")
     write('import mouth\n\nmouth.say("नमस्ते, मैं जार्विस हूँ।")')
     run("1")
     wait_answer("1", 60)
     shot("1")
+    time.sleep(4)
     # 2 it hears
     editor()
     event("2: typing")
-    add_after(1, "import ears")
-    replace(4, 'text = ears.listen()\nprint("You:", text)\nmouth.say("आपने कहा, " + text)')
+    add_after(1, "import ears\nimport face")
+    replace(5, 'text = ears.listen()\nface.show("You", text)\nmouth.say("आपने कहा, " + text)')
+    n = opened()
     run("2")
-    time.sleep(22)
-    ask("2", MOON_Q)
-    wait_answer("2")
-    shot("2")
-    # 3 it knows the time, and fails
+    listening(n)
+    talk("2", HELLO)
+    time.sleep(4)
+    # 3 it knows the time. Then somebody asks with another word
     editor()
     event("3: typing")
-    add_after(2, "from datetime import datetime")
-    replace(7, 'if "समय" in text:\n    now = datetime.now()\n    answer = f"अभी {now.hour} बजकर {now.minute} मिनट हुए हैं।"\nelse:\n    answer = "यह मुझे नहीं आता।"\n\nprint("Jarvis:", answer)\nmouth.say(answer)')
-    key("up", .1)
+    add_after(3, "from datetime import datetime")
+    replace(8, '\nif "समय" in text:\n    now = datetime.now()\n    answer = f"अभी {now.hour} बजकर {now.minute} मिनट हुए हैं।"\nelse:\n    answer = "यह मुझे नहीं आता।"\n\nface.show("Jarvis", answer)\nmouth.say(answer)')
+    n = opened()
     run("3")
-    time.sleep(22)
-    ask("3", TIME_Q)
-    wait_answer("3")
-    shot("3")
-    # 4 the repair
+    listening(n)
+    talk("3", TIME_Q)
+    time.sleep(4)
+    n = opened()
+    run("3b")
+    listening(n)
+    talk("3b", TIME_2)
+    wrote = heard()
+    # 4 the repair, with the word exactly as it stands in the window
+    from difflib import get_close_matches
+    words = ["समय", "टाइम"]
+    near = get_close_matches("टाइम", [w.strip("।,?") for w in wrote.split()[1:]], n=1, cutoff=.3)
+    words += [w for w in near if w not in words]
+    event("4: words", heard=wrote, words=words)
+    time.sleep(4)
     editor()
     event("4: typing")
-    add_after(4, 'TIME = ["समय", "समें", "टाइम", "ताइम"]\n')
-    replace(9, "if any(word in text for word in TIME):")
+    add_after(5, "TIME = [" + ", ".join(f'"{w}"' for w in words) + "]\n")
+    replace(file_line('if "समय"'), "if any(word in text for word in TIME):")
+    n = opened()
     run("4")
-    time.sleep(22)
-    ask("4", TIME_Q)
-    wait_answer("4")
-    shot("4")
+    listening(n)
+    talk("4", TIME_2)
+    time.sleep(4)
     # 5 it thinks, and never stops listening
     editor()
     event("5: typing")
-    add_after(2, "import ollama")
-    add_after(6, 'RULE = "दो छोटे वाक्यों में, आसान हिंदी में जवाब दो: "')
-    shot("5a")
-    text = (WORK / "my_jarvis.py")
-    key("ctrl+s", .5)
-    lines = text.read_text(encoding="utf-8").split("\n")
-    print(lines)
-    a = next(n for n, x in enumerate(lines, 1) if x.startswith("text = ")) 
-    e = next(n for n, x in enumerate(lines, 1) if "नहीं आता" in x)
-    replace(e, '    reply = ollama.chat("gemma3:4b", [{"role": "user", "content": RULE + text}])\n    answer = reply["message"]["content"]')
+    add_after(3, "import ollama")
+    add_after(file_line("TIME = "), 'RULE = "दो छोटे वाक्यों में, आसान हिंदी में जवाब दो: "')
+    replace(file_line('    answer = "यह'), '    reply = ollama.chat("gemma3:4b", [{"role": "user", "content": RULE + text}])\n    answer = reply["message"]["content"]')
+    a = file_line("text = ")
     goto(a)
-    key("home", .05)
     event("5: loop")
     write("while True:\n")
     goto(a + 1)
     key("shift+ctrl+end", .8)
     key("tab", .8)
+    goto(a)
+    n = opened()
     run("5")
-    time.sleep(22)
-    ask("5", MOON_Q)
-    wait_answer("5")
-    shot("5")
-    time.sleep(2)
-    ask("6", TIME_Q)
-    wait_answer("6")
-    shot("6")
+    listening(n)
+    n = opened()
+    talk("5", MOON)
+    listening(n)
+    n = opened()
+    talk("6", EXAM)
+    listening(n)
+    n = opened()
+    talk("7", TIME_2)
+    listening(n)
+    key("ctrl+c", 1.5)
+    event("7: stopped")
+    time.sleep(4)
+    # 6 your own: another voice
+    editor()
+    event("8: typing")
+    add_after(file_line("RULE = "), 'mouth.VOICE = "hf_alpha"')
+    n = opened()
+    run("8")
+    listening(n)
+    n = opened()
+    talk("8", PYTHON)
+    listening(n)
     key("ctrl+c", 1.5)
     event("the end")
+    time.sleep(3)
 
 
 setup()
