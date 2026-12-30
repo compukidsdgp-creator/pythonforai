@@ -45,7 +45,7 @@ def send(vk=0, scan=0, flags=0):
     u.SendInput(1, ctypes.byref(i), ctypes.sizeof(IN))
 
 
-VK = {"ctrl": 0x11, "shift": 0x10, "alt": 0x12, "enter": 0x0D, "tab": 0x09, "home": 0x24, "end": 0x23, "up": 0x26, "down": 0x28, "esc": 0x1B, "back": 0x08, "del": 0x2E, "f7": 0x76, "f8": 0x77, "f9": 0x78}
+VK = {"ctrl": 0x11, "shift": 0x10, "alt": 0x12, "enter": 0x0D, "tab": 0x09, "home": 0x24, "end": 0x23, "up": 0x26, "down": 0x28, "esc": 0x1B, "back": 0x08, "del": 0x2E, "f7": 0x76, "f8": 0x77, "f9": 0x78, "f10": 0x79}
 
 
 def key(combo, pause=.35):
@@ -218,10 +218,10 @@ def setup():
         "editor.autoClosingBrackets": "never", "editor.autoClosingQuotes": "never", "editor.autoIndent": "none", "editor.quickSuggestions": {"other": "off", "comments": "off", "strings": "off"}, "editor.suggestOnTriggerCharacters": False, "editor.wordBasedSuggestions": "off",
         "editor.parameterHints.enabled": False, "extensions.ignoreRecommendations": True, "workbench.activityBar.location": "hidden", "workbench.statusBar.visible": False, "window.commandCenter": False, "workbench.layoutControl.enabled": False, "chat.commandCenter.enabled": False, "chat.disableAIFeatures": True,
         "workbench.secondarySideBar.defaultVisibility": "hidden", "editor.scrollBeyondLastLine": False, "editor.renderLineHighlight": "all", "editor.unicodeHighlight.ambiguousCharacters": False, "editor.unicodeHighlight.nonBasicASCII": False, "editor.stickyScroll.enabled": False, "window.menuBarVisibility": "compact",
-        "terminal.integrated.stickyScroll.enabled": False, "terminal.integrated.shellIntegration.enabled": False, "terminal.integrated.enableMultiLinePasteWarning": "never", "terminal.integrated.defaultProfile.windows": "Command Prompt", "terminal.integrated.env.windows": {"PYTHONUTF8": "1", "HF_HUB_DISABLE_SYMLINKS_WARNING": "1", "HF_HUB_OFFLINE": "1", "JARVIS_LOG": "C:/jarvis_talk.log"}, "workbench.editor.showTabs": "single", "workbench.sideBar.location": "left", "git.enabled": False, "terminal.integrated.commandsToSkipShell": ["workbench.action.closeSidebar", "workbench.action.focusActiveEditorGroup", "workbench.action.terminal.focus"]}), encoding="utf-8")
+        "terminal.integrated.stickyScroll.enabled": False, "terminal.integrated.shellIntegration.enabled": False, "terminal.integrated.enableMultiLinePasteWarning": "never", "terminal.integrated.defaultProfile.windows": "Command Prompt", "terminal.integrated.env.windows": {"PYTHONUTF8": "1", "HF_HUB_DISABLE_SYMLINKS_WARNING": "1", "HF_HUB_OFFLINE": "1", "JARVIS_LOG": "C:/jarvis_talk.log"}, "workbench.editor.showTabs": "single", "workbench.sideBar.location": "left", "git.enabled": False, "terminal.integrated.commandsToSkipShell": ["workbench.action.closeSidebar", "workbench.action.focusActiveEditorGroup", "workbench.action.terminal.focus", "workbench.action.toggleMaximizedPanel"]}), encoding="utf-8")
 
 
-    (cfg / "keybindings.json").write_text(json.dumps([{"key": "f7", "command": "workbench.action.focusActiveEditorGroup"}, {"key": "f8", "command": "workbench.action.terminal.focus"}, {"key": "f9", "command": "workbench.action.closeSidebar"}]), encoding="utf-8")
+    (cfg / "keybindings.json").write_text(json.dumps([{"key": "f7", "command": "workbench.action.focusActiveEditorGroup"}, {"key": "f8", "command": "workbench.action.terminal.focus"}, {"key": "f9", "command": "workbench.action.closeSidebar"}, {"key": "f10", "command": "workbench.action.toggleMaximizedPanel"}]), encoding="utf-8")
 
 
 def close_strangers():
@@ -245,6 +245,7 @@ def browser(on=True):
     for b in ("msedge.exe", "chrome.exe", "firefox.exe"):
         subprocess.run(["taskkill", "/IM", b], capture_output=True)
     time.sleep(2.5)
+    subprocess.run(["taskkill", "/F", "/T", "/IM", "msedge.exe"], capture_output=True)
 
 
 POWER = ["powershell", "-NoProfile", "-Command"]
@@ -314,6 +315,30 @@ def ollama(on):
         return time.sleep(2)
     subprocess.Popen([shutil.which("ollama"), "serve"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=0x08000000)
     time.sleep(5)
+
+
+def helpers_first():
+    """The recording costs time that a student does not lose. So Jarvis and his AI go before the camera. Also says which program is busy."""
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "psutil"], check=True)
+    import psutil
+    seen, last = {}, time.time()
+    while True:
+        busy = []
+        for p in psutil.process_iter(["name"]):
+            try:
+                n = (p.info["name"] or "").lower()
+                if p.pid not in seen:
+                    seen[p.pid] = p
+                    p.cpu_percent()
+                    if p.pid != os.getpid() and ("ollama" in n or "llama" in n or n == "python.exe"):
+                        p.nice(psutil.ABOVE_NORMAL_PRIORITY_CLASS)
+                busy.append((seen[p.pid].cpu_percent(), n))
+            except psutil.Error:
+                pass
+        if time.time() - last > 15:
+            print("   busy", now(), [f"{n} {c:.0f}" for c, n in sorted(busy, reverse=True) if "idle" not in n][:5], flush=True)
+            last = time.time()
+        time.sleep(1.5)
 
 
 def lesson():
@@ -433,8 +458,9 @@ def lesson():
     time.sleep(3)
     # the internet goes off, for real, and Jarvis starts and answers without it
     terminal()
+    key("f10", 1)                                              # the terminal as large as the window
     write("cls\n", 3)
-    write("curl -I https://www.google.com")
+    write("curl -I google.com")
     event("off: online")
     key("enter")
     time.sleep(4)
@@ -444,7 +470,7 @@ def lesson():
     internet(False)
     time.sleep(1)
     write("cls\n", 3)
-    write("curl -I https://www.google.com")
+    write("curl -I google.com")
     event("off: offline")
     key("enter")
     time.sleep(5)
@@ -463,6 +489,8 @@ def lesson():
     click(1875, 395)
     time.sleep(1.5)
     event("off: end")
+    terminal()
+    key("f10", 1)
     # 7 your own: another voice and another rule
     editor()
     event("8: typing")
@@ -481,6 +509,7 @@ def lesson():
     time.sleep(3)
     # the proof
     terminal()
+    key("f10", 1)
     write("cls\n", 3)
     write("python check_me.py")
     event("c: run")
@@ -529,6 +558,9 @@ write("cls\n", 3)
 key("f9", 1)
 shot("0")
 mon = monitor()
+import threading  # noqa: E402
+threading.Thread(target=helpers_first, daemon=True).start()
+time.sleep(8)
 film = OUT / "film.mp4"
 ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "warning", "-f", "dshow", "-rtbufsize", "200M", "-i", "audio=CABLE Output (VB-Audio Virtual Cable)", "-f", "gdigrab", "-framerate", "15", "-i", "desktop",
                        "-map", "1:v", "-map", "0:a", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "23", "-g", "30", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", str(film)], stdin=subprocess.PIPE)
