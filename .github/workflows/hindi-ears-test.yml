@@ -15,5 +15,5 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q faster-whisper requests numpy
+      - run: pip install -q faster-whisper requests numpy soundfile scipy
       - run: python tools/hear_test.py
