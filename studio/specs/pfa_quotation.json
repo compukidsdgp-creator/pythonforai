@@ -1,0 +1,388 @@
+{
+ "id": "pfa_quotation",
+ "channel": "pythonforai",
+ "title": "Quotation to order in one click",
+ "voice": "rohit",
+ "seo": {
+  "keyword": "quotation maker python",
+  "title": "Quotation Maker in Python with AI: PDF, then Order in 1 Click (Hindi)",
+  "cost": "free",
+  "lead": [
+   "Quotation maker in Python with a free AI: it reads the customer's message, Python takes the price from the list, you send a clean PDF, and one click turns it into an order.",
+   "In Hindi, step by step: the setup, price steps for large orders, a PDF with the rupee sign, prices that stay locked after sending, an order list with status, and an honest test with 25 messages, including the one where 100 T-shirts became 200. The AI runs on your own computer. Part 5 of a series for freelancers who build automation for small businesses. Free code."
+  ],
+  "tags": [
+   "quotation maker python",
+   "quotation software",
+   "python pdf generator",
+   "quotation to order",
+   "price quotation format",
+   "order management system python",
+   "fpdf2 python",
+   "streamlit project",
+   "ollama python project",
+   "freelancing automation projects",
+   "small business automation",
+   "python project hindi"
+  ],
+  "hi": {
+   "title": "Quotation Maker Python में: AI पढ़े, PDF बने, एक क्लिक में Order",
+   "lead": [
+    "Quotation Maker Python में, फ़्री AI के साथ: AI ग्राहक का मैसेज पढ़ता है, Python लिस्ट से दाम लगाता है, आप PDF भेजते हैं, और एक क्लिक में ऑर्डर।",
+    "आसान हिंदी में: पूरा सेटअप, ज़्यादा पीस पर कम दाम, रुपये के निशान वाली PDF, भेजने के बाद लॉक दाम, ऑर्डर लिस्ट, और 25 मैसेज का ईमानदार टेस्ट, जिसमें 100 टी-शर्ट 200 बन गईं। कोड फ़्री।"
+   ]
+  }
+ },
+ "practical": {
+  "project": "quotation-desk",
+  "problem": "A shop owner writes every quotation by hand from WhatsApp and email, types it again for the order, and a wrong number costs him money or the customer.",
+  "learn": "The student can run a quotation desk, explain why the AI never sees a price, count an AI's numbers against the message, lock a sent price, and prepare the desk for another business.",
+  "workflow": [
+   [
+    "The AI reads the message",
+    "only what is wanted, never a price, so that it cannot invent one"
+   ],
+   [
+    "Python compares the numbers",
+    "before any price is calculated, because a wrong count makes a wrong total"
+   ],
+   [
+    "The price comes from the list",
+    "one file that the owner can change, the same rule for every customer"
+   ],
+   [
+    "A person sends, then it is locked",
+    "so that the promise to the customer cannot change by accident"
+   ],
+   [
+    "Yes becomes an order",
+    "with the same lines and prices, so that nothing is typed twice"
+   ]
+  ],
+  "roles": {
+   "see_it": [
+    "live"
+   ],
+   "setup": [
+    "install"
+   ],
+   "workflow": [
+    "way",
+    "prices",
+    "check",
+    "lock",
+    "clicks"
+   ],
+   "mistake": [
+    "test"
+   ],
+   "limits": [
+    "agree"
+   ],
+   "your_own": [
+    "client"
+   ]
+  },
+  "setup": [
+   "pip install -r requirements.txt",
+   "ollama pull qwen3.5:4b",
+   "python practice.py",
+   "streamlit run desk.py --server.address localhost"
+  ],
+  "wins": [
+   [
+    "live",
+    "a message becomes a PDF and an order on the real desk"
+   ],
+   [
+    "way",
+    "the student can explain the five steps"
+   ],
+   [
+    "install",
+    "four drafts lie on his own desk"
+   ],
+   [
+    "prices",
+    "Joya saves 1,800 rupees because the sizes are added first"
+   ],
+   [
+    "check",
+    "the 200 T-shirts are stopped before they are sent"
+   ],
+   [
+    "lock",
+    "a new price list does not change a sent quotation"
+   ],
+   [
+    "clicks",
+    "five clicks still make one order"
+   ],
+   [
+    "client",
+    "the same desk works for a print shop"
+   ],
+   [
+    "recap",
+    "a rule for every paper with a price on it"
+   ]
+  ],
+  "loop": [
+   "hook",
+   "check",
+   "How was the mistake with the 200 T-shirts caught?"
+  ],
+  "recap": "recap",
+  "screens": "pfa_quotation",
+  "your_own": "Write the client's products into prices.csv, name, address and terms into client.toml, and four of his old messages into practice.py."
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "label": "One click, and it is an order",
+   "say": [
+    "एक क्लिक, और कोटेशन पक्का ऑर्डर बन गया!",
+    "जोया को स्कूल के लिए साठ कुर्ते चाहिए। ए-आई ने उसका मैसेज पढ़ा, पाइथन ने लिस्ट से दाम लगाया, और कोटेशन तैयार। यानी वो काग़ज़, जिस पर दाम पक्का लिखा होता है।",
+    "आज यही पूरा प्रोग्राम चलाएँगे, फ़्री में। पर हमारे टेस्ट में ए-आई ने सौ टी-शर्ट को दो सौ बना दिया। यह ग़लती कैसे पकड़ी, वो भी देखेंगे।"
+   ],
+   "sfx": [
+    [
+     0,
+     "riser"
+    ],
+    [
+     0,
+     0.6,
+     "impact"
+    ],
+    [
+     1,
+     -0.2,
+     "whoosh"
+    ],
+    [
+     1,
+     6.5,
+     "ding"
+    ],
+    [
+     2,
+     -0.2,
+     "whoosh"
+    ],
+    [
+     2,
+     6.2,
+     "impact"
+    ]
+   ]
+  },
+  {
+   "id": "intro",
+   "label": "Python for AI",
+   "say": [],
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ],
+    [
+     0.72,
+     "impact"
+    ],
+    [
+     1.6,
+     "whoosh"
+    ]
+   ],
+   "hold": 1.8
+  },
+  {
+   "id": "live",
+   "label": "See it work",
+   "say": [
+    "यह असली प्रोग्राम है, दुकान और लोग काल्पनिक। ऊपर जोया का मैसेज है, और नीचे ए-आई की बनाई टेबल। बीस, पच्चीस और पंद्रह पीस, हर साइज़ अपनी लाइन में।",
+    "साठ पीस पर एक कुर्ते का दाम चार सौ बीस रुपये। कुल पच्चीस हज़ार दो सौ। अब पी-डी-एफ़ देखिए। सब ठीक है, तो सेंड।",
+    "जोया ने हाँ कहा। एक क्लिक, और यह रहा उसका ऑर्डर। अब जैसे-जैसे काम आगे बढ़े, बटन दबाइए। काम शुरू, तैयार, और डिलीवर।"
+   ],
+   "sfx": [
+    [
+     1,
+     8.5,
+     "ding"
+    ],
+    [
+     2,
+     2.0,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "id": "way",
+   "label": "Five steps, and why this order",
+   "say": [
+    "पूरा काम पाँच क़दम का है। पहला, ए-आई पढ़े कि क्या चाहिए। दाम उसे बताया ही नहीं जाता। दूसरा, पाइथन उस टेबल को ग्राहक के शब्दों से मिलाए।",
+    "तीसरा, दाम सिर्फ़ प्राइस लिस्ट से आए। चौथा, इंसान देखकर भेजे। और भेजते ही दाम लॉक, ताकि ग्राहक से किया वादा न बदले।",
+    "पाँचवाँ, ग्राहक हाँ कहे, तो एक क्लिक में ऑर्डर। वही चीज़ें, वही दाम, दोबारा कुछ टाइप नहीं करना।"
+   ]
+  },
+  {
+   "id": "install",
+   "label": "Set it up",
+   "say": [
+    "इसे अपने कंप्यूटर पर चलाते हैं। आपको पाइथन तीन पॉइंट ग्यारह या नया, और ओलामा चाहिए, जिससे ए-आई आपके ही कंप्यूटर पर चलता है।",
+    "गिटहब से कोड डाउनलोड करके ज़िप खोलिए, और कोटेशन डेस्क वाले फ़ोल्डर में टर्मिनल खोलिए। यह वो जगह है, जहाँ हम कमांड लिखते हैं।",
+    "पहली कमांड लाइब्रेरी लाती है। दूसरी से ए-आई का मॉडल आता है, तीन जीबी से थोड़ा बड़ा। तीसरी में ए-आई चार नक़ली मैसेज पढ़ता है, इसमें कुछ मिनट लगते हैं। और चौथी कमांड से डेस्क खुलती है।"
+   ]
+  },
+  {
+   "id": "prices",
+   "label": "The price list decides",
+   "say": [
+    "दाम इस फ़ाइल में हैं, प्राइसेस डॉट सी-एस-वी। एक कुर्ता चार सौ नब्बे का। पाँच या ज़्यादा लो, तो साढ़े चार सौ। और पचास से ऊपर, चार सौ बीस।",
+    "यहाँ एक ग़लती आसानी से होती है, हर साइज़ का दाम अलग निकालना। बीस एम के लिए साढ़े चार सौ लगता, और जोया को अठारह सौ रुपये ज़्यादा देने पड़ते। इसलिए पाइथन पहले सारे साइज़ जोड़ता है, और फिर दाम देखता है।"
+   ],
+   "sfx": [
+    [
+     1,
+     10.0,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "id": "test",
+   "label": "One hundred became two hundred",
+   "say": [
+    "अब टेस्ट। हमने पच्चीस मैसेज लिखे, और सही जवाब पहले से नोट कर लिए। पर पहले ही टेस्ट में यह हुआ।",
+    "ग्राहक को सौ टी-शर्ट चाहिए, पचास एम और पचास एल। ए-आई ने तीन लाइन लिखीं। सौ, पचास, और पचास। यानी दो सौ टी-शर्ट, दुगना दाम, और कोई चेतावनी नहीं!",
+    "हमने उसे साफ़ बताया, कुल गिनती दोबारा मत जोड़ना। तब उसने डेढ़ सौ बना दिए।"
+   ],
+   "sfx": [
+    [
+     1,
+     8.5,
+     "impact"
+    ],
+    [
+     2,
+     3.4,
+     "impact"
+    ]
+   ]
+  },
+  {
+   "id": "check",
+   "label": "Python counts the numbers",
+   "say": [
+    "इसलिए अब पाइथन ख़ुद गिनता है। टेबल का हर नंबर मैसेज में है? मैसेज का कोई नंबर छूटा तो नहीं? और कुल गिनती दो बार तो नहीं जुड़ी?",
+    "यह वही मैसेज है, असली डेस्क पर। पीली चेतावनी आ गई, और सेंड का बटन बंद है। इंसान टेबल ठीक करेगा, और यह देखेगा कि लोगो का ख़र्च अलग है।",
+    "आख़िरी टेस्ट में बीस मैसेज पूरे सही निकले, पाँच ग़लत। और उन पाँचों पर चेतावनी आई।"
+   ],
+   "sfx": [
+    [
+     1,
+     3.0,
+     "ding"
+    ],
+    [
+     2,
+     4.4,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "id": "lock",
+   "label": "A sent price stays",
+   "say": [
+    "अब लॉक का कमाल। कोटेशन भेजने के बाद कपड़ा महँगा हुआ, और आपने लिस्ट में दाम बढ़ा दिया। नए ड्राफ़्ट में नया दाम आएगा। पर जोया का कोटेशन वही रहा, पच्चीस हज़ार दो सौ।",
+    "उसे कुछ और चाहिए, तो नया वर्शन बनाइए, और पुराना बंद हो जाता है। और दस दिन बाद बटन ख़ुद लॉक हो जाता है, ताकि कोई पुराना दाम न माँगे।"
+   ],
+   "sfx": [
+    [
+     0,
+     9.0,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "id": "clicks",
+   "label": "Five clicks, one order",
+   "say": [
+    "और किसी ने जल्दी में बटन दो बार दबा दिया? हमने पाँच क्लिक एक साथ किए। ऑर्डर एक ही बना, क्योंकि डेटाबेस में नियम है, एक कोटेशन का एक ही ऑर्डर।"
+   ],
+   "sfx": [
+    [
+     0,
+     4.2,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "id": "client",
+   "label": "A new client is a new price list",
+   "say": [
+    "नया क्लाइंट, एक प्रिंट शॉप। फ़ोल्डर की साफ़ कॉपी लीजिए। उसमें उनकी प्राइस लिस्ट डालिए, और सेटिंग वाली फ़ाइल में नाम, पता और उनकी शर्तें।",
+    "मैसेज आया, पाँच सौ विज़िटिंग कार्ड और पच्चीस पोस्टर। दाम उनके, और कोड वही।"
+   ],
+   "sfx": [
+    [
+     1,
+     5.0,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "id": "agree",
+   "label": "Show it, and say the limits",
+   "say": [
+    "क्लाइंट को दिखाने के लिए उनके पाँच पुराने मैसेज लीजिए, नाम हटाकर। एक कोटेशन हाथ से बनवाइए, एक इससे, और साथ बैठकर समय नापिए।",
+    "और सीमाएँ पहले बताइए। इसमें टैक्स नहीं जुड़ता। साइज़ या रंग उलट जाए, तो वो सिर्फ़ इंसान देख सकता है। और डेस्क में लॉगिन नहीं है, इसलिए इसे एक ही कंप्यूटर पर रखिए।"
+   ]
+  },
+  {
+   "id": "recap",
+   "label": "What you can do now",
+   "say": [
+    "तो आज आपने मैसेज से कोटेशन, और कोटेशन से ऑर्डर तक का पूरा रास्ता बनाया। ए-आई पढ़े, लिस्ट दाम दे, इंसान भेजे, और भेजने के बाद कुछ न बदले। यही नियम बिल और रसीद में भी काम आएगा।"
+   ],
+   "sfx": [
+    [
+     0,
+     3.0,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "id": "repo",
+   "label": "Take the code",
+   "say": [
+    "पूरा कोड फ़्री है, गिटहब पर। साथ में सारे टेस्ट मैसेज, ग़लत जवाब भी। लिंक डिस्क्रिप्शन में है।"
+   ]
+  },
+  {
+   "id": "challenge",
+   "label": "Your challenge",
+   "say": [
+    "आपका चैलेंज, किसी दुकान की पाँच चीज़ों की प्राइस लिस्ट बनाइए। फिर एक उलझा हुआ मैसेज लिखिए, जैसे, दो दर्जन, आधे लाल, बाक़ी नीले।",
+    "ए-आई कहाँ चूका? वही मैसेज कमेंट में लिखिए।"
+   ]
+  },
+  {
+   "id": "outro",
+   "label": "Teacher's tip",
+   "say": [
+    {
+     "me": "एक छोटी-सी सलाह — दाम वही लिखकर भेजिए, जिसे आप कल भी निभा सकें।"
+    },
+    "आगे इसी ऑर्डर से बिल बनाने की सोच रहे हैं। चैनल सब्सक्राइब कीजिए, मिलते हैं अगले वीडियो में।"
+   ]
+  }
+ ]
+}

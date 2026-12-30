@@ -40,7 +40,7 @@ Make a new Gmail address for tests, turn on 2-Step Verification, make an app pas
 
 ## How good is it? (measured on 30 December 2026, 25 invented messages, qwen3.5:4b)
 
-- 20 of 25 messages were read completely right. 5 were wrong, and all 5 got a warning. 7 right ones got a warning too, most of them because a person should look (a saree that the shop does not sell, a logo, a budget).
+- 20 of 25 messages were read completely right. 5 were wrong, and all 5 got a warning. 8 right ones got a warning too, most of them because a person should look (a saree that the shop does not sell, a logo, a budget).
 - The most expensive mistake: “100 T-shirts with our logo, 50 M, 50 L” became 200 T-shirts in our first test, without any warning (`tests/first_run.json`). We told the AI never to count a total twice. In the second test it made 150 of it. So the comparison now counts how often each number stands in the message.
 - The last rule was added after the second test, so it is measured on these messages only.
 - About 21 seconds for each message on a computer with 4 processor cores and no graphics card.
