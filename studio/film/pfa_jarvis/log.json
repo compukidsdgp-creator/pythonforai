@@ -1,0 +1,178 @@
+{
+ "when": "2026-12-30",
+ "events": [
+  {
+   "t": 0.0,
+   "name": "beep"
+  },
+  {
+   "t": 3.44,
+   "name": "1: new file"
+  },
+  {
+   "t": 9.45,
+   "name": "1: typing"
+  },
+  {
+   "t": 14.66,
+   "name": "1: saved",
+   "code": "import mouth\n\nmouth.say(\"नमस्ते, मैं जार्विस हूँ।\")"
+  },
+  {
+   "t": 17.17,
+   "name": "1: run"
+  },
+  {
+   "t": 21.2,
+   "name": "1: Jarvis starts to speak"
+  },
+  {
+   "t": 22.8,
+   "name": "1: Jarvis has spoken"
+  },
+  {
+   "t": 25.64,
+   "name": "2: typing"
+  },
+  {
+   "t": 35.1,
+   "name": "2: saved",
+   "code": "import mouth\nimport ears\n\ntext = ears.listen()\nprint(\"You:\", text)\nmouth.say(\"आपने कहा, \" + text)"
+  },
+  {
+   "t": 37.7,
+   "name": "2: run"
+  },
+  {
+   "t": 60.19,
+   "name": "2: question",
+   "text": "जार्विस, चाँद क्यों चमकता है?"
+  },
+  {
+   "t": 62.9,
+   "name": "2: question ends"
+  },
+  {
+   "t": 70.8,
+   "name": "2: Jarvis starts to speak"
+  },
+  {
+   "t": 73.5,
+   "name": "2: Jarvis has spoken"
+  },
+  {
+   "t": 76.4,
+   "name": "3: typing"
+  },
+  {
+   "t": 94.23,
+   "name": "3: saved",
+   "code": "import mouth\nimport ears\nfrom datetime import datetime\n\ntext = ears.listen()\nprint(\"You:\", text)\nif \"समय\" in text:\n    now = datetime.now()\n    answer = f\"अभी {now.hour} बजकर {now.minute} मिनट हुए हैं।\"\nelse:\n    answer = \"यह मुझे नहीं आता।\"\n\nprint(\"Jarvis:\", answer)\nmouth.say(answer)"
+  },
+  {
+   "t": 96.82,
+   "name": "3: run"
+  },
+  {
+   "t": 119.3,
+   "name": "3: question",
+   "text": "जार्विस, अभी समय क्या हुआ है?"
+  },
+  {
+   "t": 122.01,
+   "name": "3: question ends"
+  },
+  {
+   "t": 129.9,
+   "name": "3: Jarvis starts to speak"
+  },
+  {
+   "t": 132.6,
+   "name": "3: Jarvis has spoken"
+  },
+  {
+   "t": 135.49,
+   "name": "4: typing"
+  },
+  {
+   "t": 144.43,
+   "name": "4: saved",
+   "code": "import mouth\nimport ears\nfrom datetime import datetime\n\nTIME = [\"समय\", \"समें\", \"टाइम\", \"ताइम\"]\n\ntext = ears.listen()\nprint(\"You:\", text)\nif any(word in text for word in TIME):\n    now = datetime.now()\n    answer = f\"अभी {now.hour} बजकर {now.minute} मिनट हुए हैं।\"\nelse:\n    answer = \"यह मुझे नहीं आता।\"\n\nprint(\"Jarvis:\", answer)\nmouth.say(answer)"
+  },
+  {
+   "t": 146.92,
+   "name": "4: run"
+  },
+  {
+   "t": 169.32,
+   "name": "4: question",
+   "text": "जार्विस, अभी समय क्या हुआ है?"
+  },
+  {
+   "t": 172.04,
+   "name": "4: question ends"
+  },
+  {
+   "t": 180.2,
+   "name": "4: Jarvis starts to speak"
+  },
+  {
+   "t": 182.9,
+   "name": "4: Jarvis has spoken"
+  },
+  {
+   "t": 185.73,
+   "name": "5: typing"
+  },
+  {
+   "t": 202.21,
+   "name": "5: loop"
+  },
+  {
+   "t": 207.2,
+   "name": "5: saved",
+   "code": "import mouth\nimport ears\nimport ollama\nfrom datetime import datetime\n\nTIME = [\"समय\", \"समें\", \"टाइम\", \"ताइम\"]\nRULE = \"दो छोटे वाक्यों में, आसान हिंदी में जवाब दो: \"\n\nwhile True:\n    text = ears.listen()\n    print(\"You:\", text)\n    if any(word in text for word in TIME):\n        now = datetime.now()\n        answer = f\"अभी {now.hour} बजकर {now.minute} मिनट हुए हैं।\"\n    else:\n            reply = ollama.chat(\"gemma3:4b\", [{\"role\": \"user\", \"content\": RULE + text}])\n        answer = reply[\"message\"][\"content\"]\n\n    print(\"Jarvis:\", answer)\n    mouth.say(answer)"
+  },
+  {
+   "t": 209.7,
+   "name": "5: run"
+  },
+  {
+   "t": 232.1,
+   "name": "5: question",
+   "text": "जार्विस, चाँद क्यों चमकता है?"
+  },
+  {
+   "t": 234.83,
+   "name": "5: question ends"
+  },
+  {
+   "t": 384.87,
+   "name": "no answer",
+   "of": "5"
+  },
+  {
+   "t": 386.93,
+   "name": "6: question",
+   "text": "जार्विस, अभी समय क्या हुआ है?"
+  },
+  {
+   "t": 389.64,
+   "name": "6: question ends"
+  },
+  {
+   "t": 539.69,
+   "name": "no answer",
+   "of": "6"
+  },
+  {
+   "t": 541.35,
+   "name": "the end"
+  }
+ ],
+ "size": [
+  1920,
+  1080
+ ],
+ "final_code": "import mouth\nimport ears\nimport ollama\nfrom datetime import datetime\n\nTIME = [\"समय\", \"समें\", \"टाइम\", \"ताइम\"]\nRULE = \"दो छोटे वाक्यों में, आसान हिंदी में जवाब दो: \"\n\nwhile True:\n    text = ears.listen()\n    print(\"You:\", text)\n    if any(word in text for word in TIME):\n        now = datetime.now()\n        answer = f\"अभी {now.hour} बजकर {now.minute} मिनट हुए हैं।\"\n    else:\n            reply = ollama.chat(\"gemma3:4b\", [{\"role\": \"user\", \"content\": RULE + text}])\n        answer = reply[\"message\"][\"content\"]\n\n    print(\"Jarvis:\", answer)\n    mouth.say(answer)"
+}
