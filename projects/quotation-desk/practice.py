@@ -9,7 +9,7 @@ REQUESTS = [
     ("Joya Sen", "Good morning, we need 60 kurtas for our school function: 20 in M, 25 in L and 15 in XL, all navy blue. We need them before 12 March. What is your best price?"),
     ("Kabir Das", "Bhaiya 12 T-shirt chahiye, 8 white aur 4 black, sab L size. Kab tak mil jayega?"),
     ("Meera Pal", "Hello, please send me a price for 2 dupattas, one red and one green, and 3 cotton kurtas in size S."),
-    ("Ravi Ghosh", "We want 30 school shirts, white, size 32, and 30 ties with our logo. Needed by Friday."),
+    ("Ravi Ghosh", "Can you make 100 T-shirts with our logo on the front? 50 M, 50 L."),
 ]
 
 

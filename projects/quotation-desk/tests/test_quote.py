@@ -78,6 +78,14 @@ def test_check_finds_what_does_not_fit():
     assert items == [] and "price list" in bad[0] and "How many" in bad[1]
 
 
+def test_the_mistake_of_our_first_test_is_found_now():
+    x = next(x for x in json.loads((ROOT / "tests/first_run.json").read_text(encoding="utf-8"))["rows"] if x["text"].startswith("Can you make 100"))
+    assert x["warnings"] == [] and sum(i["qty"] for i in x["ai"]["items"]) == 200
+    _, _, bad = quote.check(x["ai"], x["text"])
+    assert "Counted twice?" in bad[0] and "200 pieces" in bad[0] and "logo" in bad[1]
+    assert quote.check({"items": [I(q=10), I(q=10)], "needed_by": ""}, "10 M and 10 L")[2] == []
+
+
 # ---- the way to the order
 def test_the_whole_way(con):
     q = new(con, when="before 12 March")

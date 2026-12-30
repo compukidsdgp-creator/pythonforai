@@ -9,5 +9,8 @@ valid_days = 10                # so long is a quotation valid
 delivery = 40                  # rupees
 free_from = 1500               # no delivery cost from this amount
 
+# Words that mean extra work or extra cost. The price list knows nothing about them, so a person must decide.
+extra = ["logo", "print", "embroider", "stitch", "urgent"]
+
 # These lines stand below the total of every quotation. Agree on them with the client.
 terms = ["Half of the amount with the order, the rest at delivery.", "Colours can look a little different on a screen.", "Taxes are not included. They are shown on the invoice."]

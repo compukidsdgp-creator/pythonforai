@@ -90,7 +90,8 @@ def calc(items, discount=0):
 def rules(names):
     return f"""You read requests for a quotation of a {C.get('kind', 'clothing shop')}. The messages mix English and Hindi, often in English letters.
 Write one line for each product, size and colour that the customer wants to buy.
-product: choose the closest one from this list: {", ".join(names)}. If the shop does not have it, write: other.
+When he gives a total and then the sizes or colours, write only the sizes or colours. Never count the total once more.
+product: choose the closest one from this list: {", ".join(names)}. If the shop does not have it, write: other, and the name of the thing in detail.
 detail: size, colour and wishes, short, in the words of the customer. Empty if nothing is said.
 qty: how many pieces of this line. Only what the customer says. If no number is said, write 0.
 needed_by: the words of the customer that say when he needs it, copied exactly. Empty if nothing is said.
@@ -116,6 +117,8 @@ def check(got, text):
     words = {WORDS[w] for w in re.findall(r"[a-z]+", text.lower()) if w in WORDS}      # "one red and one green". Hindi "do" is missing: it is also an English word
     for i in got.get("items", []):
         what = f"{i['product']} {i['detail']}".strip()
+        if i["product"] == "other" and not i["detail"].strip() and not i["qty"]:
+            continue                                           # the AI had nothing to say
         if i["product"] not in names:
             bad.append(f"Not in the price list: {i['detail'] or 'an unknown product'}. Answer this wish yourself.")
         elif type(i["qty"]) is not int or i["qty"] < 1:
@@ -131,6 +134,12 @@ def check(got, text):
     per = {}
     for i in items:
         per[i["product"]] = per.get(i["product"], 0) + i["qty"]
+    for p in per:                                              # our first test: "100 T-shirts, 50 M, 50 L" became 200 pieces, and nobody was warned
+        q = sorted(i["qty"] for i in items if i["product"] == p)
+        if len(q) > 2 and q[-1] == sum(q[:-1]):
+            bad.append(f"Counted twice? {p}: {' + '.join(map(str, q[:-1]))} is already {q[-1]}. The table says {sum(q)} pieces.")
+    extra = [w for w in C.get("extra", []) if re.search(rf"\b{re.escape(w)}", text, re.I)]
+    bad += [f"The customer writes “{w}”. This costs extra and is not in the price list." for w in extra]
     used = {i["qty"] for i in items} | set(per.values()) | {sum(per.values())} | set(numbers(when)) | {n for i in items for n in numbers(i["detail"])}
     bad += [f"The number {n} of the message is not used in the table." for n in dict.fromkeys(said) if n not in used]
     if not items:
