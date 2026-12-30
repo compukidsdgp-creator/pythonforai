@@ -126,6 +126,7 @@ def ask(name, text):
     if not wav.exists():
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(ROOT / f"studio/voice/pfa_jarvis_ask/{k}.opus"), "-ar", "48000", "-ac", "2", str(wav)], check=True)
     a, sr = sf.read(wav, dtype="float32")
+    SPOKEN[0] = states("speaking")                             # what he said before the question is not the answer
     event(f"{name}: question", text=text)
     sd.play(a / np.abs(a).max() * .7, sr)
     sd.wait()
@@ -197,10 +198,16 @@ def setup():
     (WORK / "my_jarvis.py").unlink(missing_ok=True)
     shutil.copytree(PRO / "build_it", WORK, ignore=shutil.ignore_patterns("steps", "tests", "pytest.ini", "__pycache__"), dirs_exist_ok=True)
     shutil.copytree(ROOT / "hindi-ears", WORK / "models/hindi-ears", dirs_exist_ok=True)
+    keep = Path("C:/jarvis_voice")                             # a second take does not download the voice again
+    if keep.exists():
+        shutil.copytree(keep, WORK / "models", dirs_exist_ok=True)
     env = {**os.environ, "PYTHONUTF8": "1"}
     r = subprocess.run([sys.executable, "-c", "import mouth, ears, numpy as np; list(ears._model.transcribe(np.zeros(16000, 'float32'), language='hi')[0]); print('models ready')"], cwd=WORK, env=env, capture_output=True, text=True, encoding="utf-8")
     print(r.stdout[-500:], r.stderr[-1500:])
     r.check_returncode()
+    keep.mkdir(exist_ok=True)
+    for x in WORK.glob("models/*-v1.0.*"):
+        shutil.copy(x, keep / x.name)
     subprocess.run(["ollama", "run", "gemma4:e2b", "नमस्ते"], capture_output=True, timeout=400)
     print("ollama warm")
     cfg = Path(os.environ["APPDATA"]) / "Code/User"
