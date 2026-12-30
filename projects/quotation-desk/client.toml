@@ -1,0 +1,13 @@
+# Everything that changes from client to client. The prices stand in prices.csv.
+shop = "Demo Kapda Ghar"
+kind = "clothing shop"
+address = "12 Sample Road, near the clock tower"
+contact = "shop@example.com"
+sign = "Team Demo Kapda Ghar"
+
+valid_days = 10                # so long is a quotation valid
+delivery = 40                  # rupees
+free_from = 1500               # no delivery cost from this amount
+
+# These lines stand below the total of every quotation. Agree on them with the client.
+terms = ["Half of the amount with the order, the rest at delivery.", "Colours can look a little different on a screen.", "Taxes are not included. They are shown on the invoice."]

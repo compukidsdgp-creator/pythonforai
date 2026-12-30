@@ -1,0 +1,5 @@
+streamlit>=1.40
+requests>=2.31
+fpdf2>=2.8
+uharfbuzz>=0.45
+pypdfium2>=4.30

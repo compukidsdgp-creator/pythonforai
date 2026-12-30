@@ -1,0 +1,5 @@
+secrets.toml
+*.db
+*.db-*
+outbox/
+__pycache__/
