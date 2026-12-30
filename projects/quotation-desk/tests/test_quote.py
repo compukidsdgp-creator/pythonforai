@@ -72,8 +72,11 @@ def test_check_finds_what_does_not_fit():
     assert quote.check(good, text) == (good["items"], "before 12 March", [])
     items, when, bad = quote.check({"items": [I(d="M", q=20), I(d="L", q=25)], "needed_by": "in March 2027"}, text)
     assert when == "" and any("60" in b for b in bad) and any("15" in b for b in bad) and any("March 2027" in b for b in bad)
-    assert quote.check({"items": [I(q=12)], "needed_by": ""}, "a dozen kurtas")[2] == [] == quote.check({"items": [I(q=1), I(q=1)], "needed_by": ""}, "one red and one green")[2]
+    assert quote.check({"items": [I(d="red", q=1), I(d="green", q=1)], "needed_by": ""}, "one red and one green")[2] == []
     assert "24" in quote.check({"items": [I(q=24)], "needed_by": ""}, "do darjan kurte")[2][0]
+    for text, n in (("2 dozen kurtas", 2), ("do darjan kurte", 12), ("दो दर्जन कुर्ते", 24)):
+        assert any("dozens" in b for b in quote.check({"items": [I(d="", q=n)], "needed_by": ""}, text)[2])
+    assert quote.check({"items": [I("T-shirt", "A3 print", 25)], "needed_by": ""}, "25 posters in A3")[2] == []
     items, _, bad = quote.check({"items": [I("other", "ties", 30), I(q=0)], "needed_by": ""}, "30 ties and kurtas")
     assert items == [] and "price list" in bad[0] and "How many" in bad[1]
 
@@ -83,8 +86,8 @@ def test_the_mistake_of_our_first_test_is_found_now():
     assert x["warnings"] == [] and sum(i["qty"] for i in x["ai"]["items"]) == 200
     _, _, bad = quote.check(x["ai"], x["text"])
     assert "Counted twice?" in bad[0] and "200 pieces" in bad[0] and "logo" in bad[1]
-    assert quote.check({"items": [I(q=10), I(q=10)], "needed_by": ""}, "10 M and 10 L")[2] == []
-    second = quote.check({"items": [I("T-shirt", "", 100), I("T-shirt", "", 50)], "needed_by": ""}, "100 T-shirts: 50 M, 50 L")[2]
+    assert quote.check({"items": [I(d="M", q=10), I(d="L", q=10)], "needed_by": ""}, "10 M and 10 L")[2] == []
+    second = quote.check({"items": [I("T-shirt", "M, L", 100), I("T-shirt", "", 50)], "needed_by": ""}, "100 T-shirts: 50 M, 50 L")[2]
     assert second == ["The number 50 stands 2 times in the message, but 1 time(s) in the table."]
     assert quote.check({"items": [I("other", "saree", 3), I("Dupatta", "", 2)], "needed_by": ""}, "3 sarees, 2 dupattas")[2] == ["Not in the price list: saree. Answer this wish yourself."]
 
@@ -99,7 +102,7 @@ def test_the_whole_way(con):
     o, fresh = quote.accept(con, q, "by email")
     assert fresh and quote.accept(con, q, "by email") == (o, False)
     x = quote.orders(con)[0]
-    assert (x["total"], x["what"], x["needed_by"], x["status"]) == (2520000, "60 × Cotton kurta", "before 12 March", "new")
+    assert (x["total"], x["what"], x["needed_by"], x["status"]) == (2520000, "20 × Cotton kurta (M) · 25 × Cotton kurta (L) · 15 × Cotton kurta (XL)", "before 12 March", "new")
     for to in quote.STEPS[1:]:
         quote.step(con, o, to)
     assert [r["status"] for r in con.execute("SELECT status FROM order_steps ORDER BY id")] == list(quote.STEPS)
@@ -193,3 +196,64 @@ def test_real_run_file():
     if f.exists():
         for x in json.loads(f.read_text(encoding="utf-8"))["rows"]:
             assert quote.check(x["ai"], x["text"])[2] == x["warnings"]
+
+
+def test_a_lost_size_or_colour_is_a_warning():
+    text = "20 in M, 25 in L and 15 in XL, all navy blue"
+    lost = [I(d="navy blue", q=n) for n in (20, 25, 15)]
+    assert quote.check({"items": lost, "needed_by": ""}, text)[2] == [f"“{w}” stands in the message, but in no line of the table." for w in ("M", "L", "XL")]
+    assert quote.details("I'm Joya's friend, T-shirts please, 5 small ones") == ["small"] and quote.details("50m aur 20 l") == ["M", "L"]
+
+
+def test_size_and_colour_become_one_text(monkeypatch):
+    got = {"items": [{"product": "A", "size": "M", "detail": "navy blue", "qty": 1}, {"product": "A", "size": "M", "detail": "white M", "qty": 1}, {"product": "A", "size": "", "detail": "", "qty": 1}], "needed_by": ""}
+    class R:
+        raise_for_status = lambda s: None
+    json_ = json
+    R.json = lambda s: {"message": {"content": json_.dumps(got)}}
+    monkeypatch.setattr(quote.requests, "post", lambda *a, **k: R())
+    assert [i["detail"] for i in quote.ask("x", ["A"])["items"]] == ["M, navy blue", "white M", ""]
+
+
+def test_names_in_bengali_and_letters_without_a_font(con):
+    import pypdfium2
+    q = quote.draft(con, "জয়া সেন 🙂", "joya@example.com", None, "x", [I(q=2)], "kal 🙏")
+    assert "Needed: kal" in pypdfium2.PdfDocument(pdf.make(quote.get(con, q)))[0].get_textpage().get_text_range()
+    q = quote.draft(con, "ஜோயா", "joya@example.com", None, "x", [I(q=2)])
+    assert "no font" in quote.send(con, q, pdf.make) and quote.get(con, q)["status"] == "draft"
+
+
+def test_a_new_version_keeps_the_warnings_and_the_number(con):
+    q = sent(con, bad=["logo"])
+    con.execute("UPDATE quotations SET number = 'Q-2027-1000' WHERE id = ?", (q,))
+    con.commit()
+    d = quote.get(con, quote.new_version(con, q))
+    assert d["number"] == "Q-2027-1000-2" and json.loads(d["warnings"]) == ["logo"]
+
+
+def test_a_product_that_left_the_price_list(con):
+    q = new(con, [I("Old scarf", "", 1)])
+    with pytest.raises(ValueError, match="Old scarf"):
+        quote.get(con, q)
+
+
+def test_the_desk_keeps_every_change(tmp_path, monkeypatch):
+    from streamlit.testing.v1 import AppTest
+    monkeypatch.setenv("SHOP_DB", str(tmp_path / "shop.db"))
+    monkeypatch.setattr(shop, "FILE", tmp_path / "shop.db")
+    c = quote.connect(tmp_path / "shop.db")
+    a, b = new(c), new(c, name="Kabir Das")
+    monkeypatch.setattr("streamlit.get_option", lambda k: "localhost")
+    at = AppTest.from_file(str(ROOT / "desk.py"), default_timeout=30).run()
+    pick = lambda n: next(x for x in at.button if n in x.label).click().run()
+    pick("Joya")
+    at.number_input[0].set_value(100).run()
+    assert quote.get(c, a)["discount"] == 10000
+    pick("Kabir")
+    pick("Joya")
+    assert at.number_input[0].value == 100 and not at.exception
+    pick("Show the PDF")
+    assert at.session_state["show"] == a
+    at.number_input[0].set_value(200).run()
+    assert "show" not in at.session_state and quote.get(c, a)["total"] == 2500000
+    c.close()

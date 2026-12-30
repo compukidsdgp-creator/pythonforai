@@ -1,6 +1,9 @@
-"""The quotation as a PDF, one clean page. The fonts lie in the folder fonts, so the rupee sign and Hindi names look right on every computer."""
+"""The quotation as a PDF, one clean page. The fonts lie in the folder fonts, so the rupee sign and Hindi or Bengali names look right on every computer."""
+import unicodedata
+from functools import cache
 from pathlib import Path
 
+from fontTools.ttLib import TTFont
 from fpdf import FPDF
 
 import quote
@@ -10,15 +13,30 @@ F, C = Path(__file__).with_name("fonts"), shop.CLIENT
 BLUE, GREY = (22, 58, 107), (95, 107, 125)
 
 
+@cache
+def letters():
+    return {c for f in F.glob("*_400Regular.ttf") for c in TTFont(f).getBestCmap()}
+
+
+def clean(t):
+    """Takes smileys out. A letter that no font knows is an error: otherwise it would be missing in the PDF, and nobody is told."""
+    t = "".join(c for c in t if ord(c) in letters() or unicodedata.category(c) not in ("So", "Sk", "Cf", "Mn", "Cn"))
+    if no := {c for c in t if ord(c) not in letters() and not c.isspace()}:
+        raise ValueError(f"The PDF has no font for these letters: {' '.join(sorted(no))}. Write them in English letters.")
+    return " ".join(t.split())
+
+
 def make(d):
+    d = {**d, "name": clean(d["name"]), "needed_by": clean(d["needed_by"]), "rows": [{**r, "detail": clean(r["detail"])} for r in d["rows"]]}
     p = FPDF(format="A4")
     p.set_margins(18, 16, 18)
     p.set_auto_page_break(True, 18)
     for style, w in (("", "400Regular"), ("B", "700Bold")):
         p.add_font("Noto", style, F / f"NotoSans_{w}.ttf")
         p.add_font("Hindi", style, F / f"NotoSansDevanagari_{w}.ttf")
-    p.set_fallback_fonts(["Hindi"], exact_match=False)
-    p.set_text_shaping(True)                                   # joins Hindi letters in the right way
+        p.add_font("Bengali", style, F / f"NotoSansBengali_{w}.ttf")
+    p.set_fallback_fonts(["Hindi", "Bengali"], exact_match=False)
+    p.set_text_shaping(True)                                   # joins Hindi and Bengali letters in the right way
     p.set_title(f"Quotation {d['number']}")
     p.add_page()
     line = lambda h, t, size=10, style="", colour=(30, 30, 30), align="L": (p.set_font("Noto", style, size), p.set_text_color(*colour), p.multi_cell(0, h, t, align=align, new_x="LMARGIN", new_y="NEXT"))

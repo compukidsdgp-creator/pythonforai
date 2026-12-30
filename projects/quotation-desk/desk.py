@@ -28,6 +28,16 @@ if not post.settings():
 if S.get("done"):
     st.success(S.pop("done"))
 page = st.segmented_control("Page", ["Drafts", "Sent", "Orders"], default="Drafts", key="page", label_visibility="collapsed") or "Drafts"
+S.setdefault("n", 0)
+
+
+def open_(q):
+    """Opens a draft with fresh fields. What was changed before is already saved."""
+    S.q, S.n = q, S.n + 1
+    S.pop("base", None)
+    S.pop("show", None)
+
+
 few = lambda status: con.execute("SELECT q.*, c.name FROM quotations q JOIN customers c ON c.id = q.customer_id WHERE q.status = ? ORDER BY q.id", (status,)).fetchall()
 
 
@@ -41,9 +51,10 @@ if page == "Drafts":
     with left:
         for d in few("draft"):
             if st.button(f"{d['number']} · {d['name']}", key=f"d{d['id']}", width="stretch"):
-                S.q = d["id"]
-        with st.expander("New request"), st.form("new", clear_on_submit=True):
-            name, mail, text = st.text_input("Name", max_chars=60), st.text_input("Email"), st.text_area("What the customer wrote", max_chars=4000)
+                open_(d["id"])
+        k = S.setdefault("form", 0)
+        with st.expander("New request"), st.form(f"new{k}"):
+            name, mail, text = st.text_input("Name", max_chars=60, key=f"name{k}"), st.text_input("Email", key=f"mail{k}"), st.text_area("What the customer wrote", max_chars=4000, key=f"text{k}")
             if st.form_submit_button("Read it"):
                 if not name.strip() or not shop.email(mail) or not text.strip():
                     st.error("Name, a right email address and the message are needed.")
@@ -53,48 +64,57 @@ if page == "Drafts":
                             items, when, bad = quote.check(quote.ask(text, NAMES), text)
                         except (requests.RequestException, KeyError, ValueError):
                             items, when, bad = [], "", ["No AI. Is Ollama running? Fill in the table yourself."]
-                    S.q = quote.draft(con, name.strip(), shop.email(mail), None, text.strip(), items, when, bad)
+                    open_(quote.draft(con, name.strip(), shop.email(mail), None, text.strip(), items, when, bad))
+                    S.form += 1
                     st.rerun()
     with right:
         now = con.execute("SELECT id FROM quotations WHERE id = ? AND status = 'draft'", (S.get("q"),)).fetchone()
         if not now:
             st.info("Open a draft on the left.")
             st.stop()
-        d = quote.get(con, S.q)
+        try:
+            d = quote.get(con, S.q)
+        except ValueError as x:
+            st.error(str(x))
+            st.stop()
+        base, key = S.setdefault("base", d), f"{d['id']}_{S.n}"
         st.markdown(f"**{d['number']} · {d['name']}**")
         with st.chat_message("user", avatar="🙂"):
             st.text(d["request"])
         warn = json.loads(d["warnings"])
         for w in warn:
             st.warning(w, icon="⚠️")
-        table = st.data_editor([{"Product": r["product"], "Details": r["detail"], "Pieces": r["qty"]} for r in d["rows"]] or [{"Product": NAMES[0], "Details": "", "Pieces": 1}], num_rows="dynamic", width="stretch", key=f"t{d['id']}",
+        table = st.data_editor([{"Product": r["product"], "Details": r["detail"], "Pieces": r["qty"]} for r in base["rows"]] or [{"Product": NAMES[0], "Details": "", "Pieces": 1}], num_rows="dynamic", width="stretch", key=f"t{key}",
                                column_config={"Product": st.column_config.SelectboxColumn(options=NAMES, required=True), "Pieces": st.column_config.NumberColumn(min_value=1, max_value=99999, step=1, required=True)})
         a, b = st.columns(2)
-        when = a.text_input("Needed", d["needed_by"], key=f"w{d['id']}", max_chars=80)
-        less = b.number_input("Discount in rupees", 0, 10_000_000, d["discount"] // 100, key=f"l{d['id']}")
+        when = a.text_input("Needed", base["needed_by"], key=f"w{key}", max_chars=80)
+        less = b.number_input("Discount in rupees", 0, 10_000_000, base["discount"] // 100, key=f"l{key}")
         items = [{"product": r["Product"], "detail": (r.get("Details") or "").strip()[:80], "qty": int(r["Pieces"])} for r in table if r.get("Product") and r.get("Pieces")]
         try:
             rows, goods, delivery, total = quote.calc(items, less * 100)
         except ValueError as x:
             st.error(str(x))
             st.stop()
+        if items and not quote.same(d, items, when.strip(), less * 100):
+            quote.change(con, d["id"], items, when.strip(), less * 100)      # every change is saved at once
+            S.pop("show", None)                                              # and the old picture of the PDF disappears
         st.table([{"Product": r["product"], "Details": r["detail"], "Pieces": r["qty"], "Price": quote.money(r["price"]), "Amount": quote.money(r["amount"])} for r in rows])
         st.markdown(f"Delivery {quote.money(delivery) if delivery else 'free'} · **Total {quote.money(total)}**")
-        sure = st.checkbox("I have checked every ⚠️ point", key=f"s{d['id']}") if warn else True
+        sure = st.checkbox("I have checked every ⚠️ point", key=f"s{key}") if warn else True
         a, b = st.columns(2)
-        if a.button("Show the PDF"):
-            quote.change(con, d["id"], items, when.strip(), less * 100)
+        if a.button("Show the PDF", disabled=not items):
             S.show = d["id"]
         if b.button("Send to the customer", type="primary", disabled=not sure or not items):
-            quote.change(con, d["id"], items, when.strip(), less * 100)
             if bad := quote.send(con, d["id"], pdf.make):
                 st.error(bad)
             else:
                 S.done = f"{d['number']} sent to {d['name']}." if post.settings() else f"Practice: {d['number']}.pdf lies in the folder outbox."
                 st.rerun()
         if S.get("show") == d["id"]:
-            data = pdf.make(quote.get(con, d["id"]))
-            st.image(picture(data), width="stretch")
+            try:
+                st.image(picture(pdf.make(quote.get(con, d["id"]))), width="stretch")
+            except ValueError as x:
+                st.error(str(x))
 
 elif page == "Sent":
     for d in few("sent") or [None]:
@@ -112,7 +132,7 @@ elif page == "Sent":
                 S.done = f"Order {con.execute('SELECT number FROM orders WHERE id = ?', (o,)).fetchone()[0]} is made from {d['number']}."
                 st.rerun()
             if c.button("New version", key=f"v{d['id']}", width="stretch"):
-                S.q = quote.new_version(con, d["id"])
+                open_(quote.new_version(con, d["id"]))
                 S.done = "The old one cannot be ordered any more. The new version lies in Drafts."
                 st.rerun()
 

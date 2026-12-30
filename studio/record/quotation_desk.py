@@ -74,6 +74,7 @@ try:
         img.scroll_into_view_if_needed()
         p.wait_for_timeout(700)
         img.screenshot(path=str(OUT / "pdf_page.jpg"), type="jpeg", quality=90)
+        LOG["pdf_size"] = [round(img.bounding_box()["width"]), round(img.bounding_box()["height"])]
         shot(p, "joya_pdf")
         place("send", btn("Send to the customer")).click()
         quiet(p)
@@ -95,7 +96,7 @@ try:
         quiet(p)
         go("Sent")
         shot(p, "sent_after_new_price")
-        LOG["saw"]["after_new_price"] = p.locator("strong", has_text="Joya").first.inner_text()
+        LOG["saw"]["after_new_price"] = p.locator("[data-testid=stMarkdown]", has_text="Joya").first.inner_text()
         place("yes", btn("Yes from the customer → order")).click()
         quiet(p)
         shot(p, "ordered")
@@ -132,11 +133,12 @@ for n, new in sorted(out, key=lambda x: not x[1]): print('click:', n, 'new order
     new = TMP / "print-shop"
     shutil.copytree(PRO, new, ignore=skip)
     (new / "prices.csv").write_text("product,from,price\nVisiting cards,1,3\nVisiting cards,500,1.80\nPoster A3,1,60\nPoster A3,20,45\n", encoding="utf-8")
-    (new / "client.toml").write_text((PRO / "client.toml").read_text(encoding="utf-8").replace("Demo Kapda Ghar", "Demo Print Shop").replace("clothing shop", "print shop").replace("Colours can look a little different on a screen.", "We print after you have seen a sample."), encoding="utf-8")
+    (new / "client.toml").write_text((PRO / "client.toml").read_text(encoding="utf-8").replace("Demo Kapda Ghar", "Demo Print Shop").replace("clothing shop", "print shop").replace("Colours can look a little different on a screen.", "We print after you have seen a sample.").replace('"logo", "print", "embroider", "stitch", "urgent"', '"design", "lamination", "urgent"').replace('"S", "M", "L", "XL", "XXL", "small", "medium", "large", "red", "blue", "green", "black", "white", "yellow", "pink", "grey", "maroon"', '"A3", "A4", "thick", "glossy"'), encoding="utf-8")
     s = (PRO / "practice.py").read_text(encoding="utf-8")
     i, j = s.index("REQUESTS = ["), s.index("]\n", s.index("REQUESTS = ["))
     (new / "practice.py").write_text(s[:i] + 'REQUESTS = [\n    ("Rima Bose", "Hello, I need 500 visiting cards on thick paper and 25 posters in A3 before Monday."),\n' + s[j:].replace("4 invented requests", "1 invented request"), encoding="utf-8")
     LOG["print_prices"] = (new / "prices.csv").read_text(encoding="utf-8")
+    assert "lamination" in (new / "client.toml").read_text(encoding="utf-8") and "glossy" in (new / "client.toml").read_text(encoding="utf-8")
     LOG["print"] = practice(new)
 finally:
     for x in RUN:

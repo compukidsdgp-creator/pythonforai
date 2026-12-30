@@ -33,6 +33,6 @@ if __name__ == "__main__":
         try:
             items, when, bad = quote.check(quote.ask(text, names), text)
         except (requests.RequestException, KeyError, ValueError) as x:
-            items, when, bad = [], "", [f"No AI ({type(x).__name__}). Is Ollama running? Fill in the table yourself."]
+            raise SystemExit(f"\nThe AI does not answer ({type(x).__name__}). Start Ollama, run  ollama pull {quote.MODEL}  and then start this practice again.") from None
         show(con, quote.draft(con, name, mail, None, text, items, when, bad))
     print("\nNow open the desk:  streamlit run desk.py --server.address localhost")
