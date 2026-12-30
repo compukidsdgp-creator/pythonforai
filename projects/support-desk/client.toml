@@ -15,7 +15,7 @@ exchange = 12
 question = 12
 other = 12
 
-# One of these words, and the ticket must be answered within 1 hour.
+# One of these words, and the ticket must be answered within 1 hour. "kal" is not here: it can also mean yesterday.
 [urgent]
 hours = 1
-words = ["wedding", "marriage", "urgent", "tomorrow", "today", "aaj", "kal", "shaadi", "shadi", "आज", "कल", "शादी", "police", "court", "legal"]
+words = ["wedding", "marriage", "urgent", "tomorrow", "shaadi", "shadi", "शादी", "police", "court", "legal"]

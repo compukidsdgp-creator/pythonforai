@@ -215,7 +215,7 @@
     "Paid two times"
    ],
    "used_ok": true,
-   "send": true
+   "send": false
   },
   {
    "subject": "paise do baar kat gaye",
@@ -312,7 +312,7 @@
     "Exchange"
    ],
    "used_ok": true,
-   "send": true
+   "send": false
   },
   {
    "subject": "Change the colour",
@@ -681,5 +681,5 @@
    "name": "Asha Sen"
   }
  ],
- "note": "send = could this draft go out unchanged? Our own judgement after reading all 30."
+ "note": "send = could this draft go out unchanged? Our own judgement after reading all 30 twice."
 }

@@ -132,9 +132,10 @@ def deadline(kind, text, at):
 
 def set_kind(con, ticket, kind):
     """The AI or a person says the kind. The deadline follows from client.toml."""
-    line, t = last(con, ticket), con.execute("SELECT * FROM tickets WHERE id = ?", (ticket,)).fetchone()
+    t = con.execute("SELECT * FROM tickets WHERE id = ?", (ticket,)).fetchone()
+    waits = con.execute("SELECT min(at) FROM ticket_lines WHERE ticket_id = ? AND id > coalesce((SELECT max(id) FROM ticket_lines WHERE ticket_id = ? AND by = 'shop'), 0)", (ticket, ticket)).fetchone()[0]      # a reminder does not start the clock again
     said = " ".join(r["text"] for r in con.execute("SELECT text FROM ticket_lines WHERE ticket_id = ? AND by = 'customer'", (ticket,)))
-    due, w = deadline(kind, f"{t['subject']} {said}", datetime.fromisoformat(line["at"]))      # the wedding of the first mail still counts in the second
+    due, w = deadline(kind, f"{t['subject']} {said}", datetime.fromisoformat(waits))      # the wedding of the first mail still counts in the second
     with con:
         con.execute("UPDATE tickets SET kind = ?, due = ?, urgent = ? WHERE id = ?", (kind, due.isoformat(timespec="seconds"), w, ticket))
 
@@ -217,6 +218,10 @@ def make_draft(con, ticket):
 def think(con, tell=lambda *x: None):
     """Everything that still needs the AI. First sort all, then write, the most urgent one first. Without the AI a ticket stays and a person can work."""
     try:
+        documents()
+    except (ValueError, OSError) as x:
+        return tell("documents", str(x))
+    try:
         for t in con.execute("SELECT id, subject FROM tickets WHERE status = 'open' AND kind IS NULL ORDER BY id").fetchall():
             set_kind(con, t["id"], kind_of(t["subject"], last(con, t["id"])["text"]))
             tell("sorted", board_line(con, t["id"]))
@@ -244,14 +249,17 @@ def board_line(con, ticket):
 
 
 # ---- 6 a person sends
-def answer(con, ticket, text, send=post.send):
-    """Only the button on the desk calls this. Returns '' or the reason why it did not work. Two clicks send one mail."""
+def answer(con, ticket, text, send=post.send, seen=None):
+    """Only the button on the desk calls this. Returns '' or the reason why it did not work. Two clicks send one mail.
+    seen = the newest line that the person has read. If the customer wrote again in the meantime, nothing is sent."""
     t, line = con.execute("SELECT t.*, c.name, c.email FROM tickets t JOIN customers c ON c.id = t.customer_id WHERE t.id = ?", (ticket,)).fetchone(), last(con, ticket)
     text, once = text.strip(), f"ticket-{ticket}-{line['id']}"
     if not text:
         return "The answer is empty."
     if t["channel"] != "email" or t["status"] != "open":
         return "This ticket cannot be answered from here."
+    if seen and seen != line["id"]:
+        return "The customer has written again. Open the ticket once more and read it first."
     body = f"Hello {t['name'].split()[0]},\n\n{text}\n\n{SIGN}\nTicket {ticket}"
     subject = t["subject"] if t["subject"].lower().startswith("re:") else f"Re: {t['subject']}"
     with con:

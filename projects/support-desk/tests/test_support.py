@@ -99,7 +99,7 @@ def test_the_clock_runs_only_in_opening_hours():
 def test_a_word_makes_it_urgent():
     assert support.deadline("question", "I need it for a wedding", AT) == (AT + timedelta(hours=1), "wedding")
     assert support.deadline("damaged", "Torn", AT) == (AT + timedelta(hours=4), None)
-    assert support.urgent_word("shaadi hai!") == "shaadi" and support.urgent_word("कल चाहिए") == "कल" and support.urgent_word("courtesy, todays") is None
+    assert support.urgent_word("shaadi hai!") == "shaadi" and support.urgent_word("शादी है") == "शादी" and support.urgent_word("Kal hi mila tha, today is Friday") is None and support.urgent_word("courtesy, todays") is None
 
 
 def test_the_board_shows_the_earliest_deadline_first(con):
@@ -196,6 +196,38 @@ def test_the_wedding_still_counts_in_the_second_mail(con):
     support.save(con, post.read(raw("Here is my address", id="<b@x>", In_Reply_To="<a@x>")))
     support.set_kind(con, t, "question")
     assert support.board(con)[0]["urgent"] == "wedding"
+
+
+def test_a_reminder_does_not_start_the_clock_again(con):
+    old = (datetime.now() - timedelta(days=2)).astimezone().strftime("%a, %d %b %Y %H:%M:%S %z")
+    t = ticket(con, "Torn", Date=old)
+    support.set_kind(con, t, "damaged")
+    due = support.board(con)[0]["due"]
+    support.save(con, post.read(raw("Hello? Any answer?", id="<b@x>", In_Reply_To="<a@x>")))
+    support.set_kind(con, t, "damaged")
+    assert support.board(con)[0]["due"] == due
+
+
+def test_the_customer_wrote_again_while_the_desk_was_open(con):
+    t = ticket(con)
+    seen = support.last(con, t)["id"]
+    support.save(con, post.read(raw("Wait, it is the red one", id="<b@x>", In_Reply_To="<a@x>")))
+    assert "written again" in support.answer(con, t, "Hello", seen=seen) and len(support.board(con)) == 1
+    assert support.answer(con, t, "Hello", seen=support.last(con, t)["id"]) == ""
+
+
+def test_a_form_on_a_website():
+    x = post.read(raw(sender="Website <wordpress@shop.example.com>", Reply_To="Ravi Das <ravi@example.com>"))
+    assert (x["email"], x["name"]) == ("ravi@example.com", "Ravi Das")
+    assert post.read(raw(sender="Website <no-reply@shop.example.com>", Reply_To="ravi@example.com"))["name"] == "ravi"
+
+
+def test_empty_documents_are_told(con, monkeypatch, tmp_path):
+    monkeypatch.setattr(support, "DOCS", tmp_path)
+    ticket(con)
+    said = []
+    support.think(con, lambda *x: said.append(x))
+    assert said[0][0] == "documents" and "##" in said[0][1]
 
 
 def test_mail_server_says_no(con, monkeypatch):
