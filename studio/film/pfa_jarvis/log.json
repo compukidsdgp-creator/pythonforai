@@ -488,5 +488,53 @@
   1920,
   1080
  ],
- "final_code": "import mouth\nimport ears\nimport face\nimport ollama\nimport webbrowser\nfrom datetime import datetime\n\nTIME = [\"समय\", \"टाइम\"]\nOPEN = [\"यूट्यूब\", \"यूटयूब\", \"youtube\"]\nRULE = \"तुम जार्विस हो, मेरे पाइथन टीचर। आसान हिंदी में एक मिसाल देकर समझाओ, कुल तीन छोटे वाक्य।\"\nmouth.VOICE = \"hf_alpha\"\n\nwhile True:\n    text = ears.listen()\n    face.show(\"You\", text)\n\n    if any(word in text for word in TIME):\n        now = datetime.now()\n        answer = f\"अभी {now.hour} बजकर {now.minute} मिनट हुए हैं।\"\n    elif any(word in text for word in OPEN):\n        webbrowser.open(\"https://www.youtube.com\")\n        answer = \"यूट्यूब खोल रहा हूँ।\"\n    else:\n        talk = [{\"role\": \"system\", \"content\": RULE}, {\"role\": \"user\", \"content\": text}]\n        reply = ollama.chat(\"gemma4:e2b\", talk, think=False)\n        answer = reply[\"message\"][\"content\"]\n\n    face.show(\"Jarvis\", answer)\n    mouth.say(answer)"
+ "final_code": "import mouth\nimport ears\nimport face\nimport ollama\nimport webbrowser\nfrom datetime import datetime\n\nTIME = [\"समय\", \"टाइम\"]\nOPEN = [\"यूट्यूब\", \"यूटयूब\", \"youtube\"]\nRULE = \"तुम जार्विस हो, मेरे पाइथन टीचर। आसान हिंदी में एक मिसाल देकर समझाओ, कुल तीन छोटे वाक्य।\"\nmouth.VOICE = \"hf_alpha\"\n\nwhile True:\n    text = ears.listen()\n    face.show(\"You\", text)\n\n    if any(word in text for word in TIME):\n        now = datetime.now()\n        answer = f\"अभी {now.hour} बजकर {now.minute} मिनट हुए हैं।\"\n    elif any(word in text for word in OPEN):\n        webbrowser.open(\"https://www.youtube.com\")\n        answer = \"यूट्यूब खोल रहा हूँ।\"\n    else:\n        talk = [{\"role\": \"system\", \"content\": RULE}, {\"role\": \"user\", \"content\": text}]\n        reply = ollama.chat(\"gemma4:e2b\", talk, think=False)\n        answer = reply[\"message\"][\"content\"]\n\n    face.show(\"Jarvis\", answer)\n    mouth.say(answer)",
+ "zero": 4.2,
+ "zero_sound": 4.92,
+ "answers": {
+  "0": {
+   "lead": 0.6,
+   "len": 1.06
+  },
+  "1": {
+   "lead": 0.05,
+   "len": 1.96
+  },
+  "2": {
+   "lead": 1.4,
+   "len": 3.85
+  },
+  "3": {
+   "lead": 1.4,
+   "len": 2.29
+  },
+  "3b": {
+   "lead": 1.4,
+   "len": 1.72
+  },
+  "4": {
+   "lead": 1.4,
+   "len": 2.67
+  },
+  "y": {
+   "lead": 1.4,
+   "len": 1.74
+  },
+  "5": {
+   "lead": 1.2,
+   "len": 7.4
+  },
+  "6": {
+   "lead": 1.4,
+   "len": 5.99
+  },
+  "7": {
+   "lead": 1.4,
+   "len": 2.71
+  },
+  "8": {
+   "lead": 1.4,
+   "len": 10.92
+  }
+ }
 }
