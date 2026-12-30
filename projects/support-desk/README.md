@@ -46,7 +46,7 @@ We tested the mailbox part with a small imitation of a mail server, not with a r
 
 - The kind of the mail: 28 of 30 right.
 - The drafts: we read all 30. 19 could go out unchanged, 11 could not. Python's comparison found 2 of these 11, only reading found the other 9. It also warned twice without need.
-- The most expensive mistake: a customer did not like the colour, and the AI promised the money within 5 working days. The number is right, but the shop's rule says “if we do not have the right item in your size”. In our first test nobody was warned (`tests/first_run.json`). Then we told the AI to keep every condition, and it dropped the “if” again. Now Python looks for it and warns.
+- The most expensive mistake: a customer did not like the colour, and the AI promised the money within 5 working days. The number is right, but the shop's rule says “if we do not have the right item in your size”. In our first test nobody was warned (`tests/first_run.json`). Then we told the AI to keep every condition, and it dropped the “if” again. Now Python looks for it and warns. The AI does not write the same draft on every computer: in one recording it wrote a wrong “if” instead, and only the number 7 gave it away.
 - About 25 seconds for each mail on a computer with 4 processor cores and no graphics card.
 
 ## What it does not do

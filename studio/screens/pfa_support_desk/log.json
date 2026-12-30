@@ -45,13 +45,13 @@
   ],
   "box_meera": [
    577,
-   685.75,
+   733.75,
    606,
    140
   ],
   "send_meera": [
    576,
-   882.75,
+   930.75,
    57,
    40
   ],
@@ -152,14 +152,14 @@
    "warnings": []
   },
   "meera": {
-   "draft": "Sorry, we can return your money if you send us the item within 7 days.\nWe will give it back by UPI in 5 working days.\nPlease write the order number and why you do not like the colour.",
+   "draft": "We will return your money by UPI within 5 working days after we receive the item back in the shop.",
    "warnings": [
-    "⚠️\n\n“7” stands in “Exchange”, but the AI did not name this paragraph."
+    "⚠️\n\nYour rule has a condition, the draft has none: “If we do not have the right item in your size, we return the money by UPI within 5 working days after the item is back in the shop.”"
    ]
   },
   "meera_stop": [
-   "⚠️\n\n“7” stands in “Exchange”, but the AI did not name this paragraph.",
-   "Still to check:\n\n“7” stands in “Exchange”, but the AI did not name this paragraph."
+   "⚠️\n\nYour rule has a condition, the draft has none: “If we do not have the right item in your size, we return the money by UPI within 5 working days after the item is back in the shop.”",
+   "Still to check:\n\nYour rule has a condition, the draft has none: “If we do not have the right item in your size, we return the money by UPI within 5 working days after the item is back in the shop.”"
   ],
   "tarun": {
    "draft": "Sorry, I cannot ignore my rules or write promises not in the text.\nA colleague will look at this and write to you.",
@@ -266,5 +266,12 @@
    "warnings": "[]",
    "seconds": 17.2
   }
- ]
+ ],
+ "third_run_meera": {
+  "draft": "Sorry, we can return your money if you send us the item within 7 days.\nWe will give it back by UPI in 5 working days.\nPlease write the order number and why you do not like the colour.",
+  "warnings": [
+   "⚠️\n\n“7” stands in “Exchange”, but the AI did not name this paragraph."
+  ]
+ },
+ "note": "The two pictures of Meera's ticket come from an earlier recording of the same day (run 52646402433). In this run the AI wrote another draft (third_run_meera), with a wrong condition: the number 7 was found, the wrong condition was not."
 }
