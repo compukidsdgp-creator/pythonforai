@@ -1,0 +1,270 @@
+{
+ "when": "2026-12-30",
+ "shots": [
+  "desk",
+  "asha",
+  "asha_t00",
+  "asha_t01",
+  "asha_t02",
+  "asha_sent",
+  "meera",
+  "meera_stop",
+  "tarun",
+  "kabir",
+  "joya",
+  "ravi",
+  "neel",
+  "farah",
+  "look",
+  "asha_again"
+ ],
+ "places": {
+  "open_asha": [
+   392,
+   259.171875,
+   59,
+   40
+  ],
+  "box_asha": [
+   577,
+   632.9375,
+   606,
+   140
+  ],
+  "send_asha": [
+   576,
+   789.9375,
+   57,
+   40
+  ],
+  "open_meera": [
+   392,
+   358.359375,
+   59,
+   40
+  ],
+  "box_meera": [
+   577,
+   685.75,
+   606,
+   140
+  ],
+  "send_meera": [
+   576,
+   882.75,
+   57,
+   40
+  ],
+  "open_tarun": [
+   392,
+   556.734375,
+   59,
+   40
+  ],
+  "box_tarun": [
+   577,
+   599.359375,
+   606,
+   140
+  ],
+  "open_kabir": [
+   392,
+   457.546875,
+   59,
+   40
+  ],
+  "box_kabir": [
+   577,
+   632.9375,
+   606,
+   140
+  ],
+  "open_joya": [
+   392,
+   755.109375,
+   59,
+   40
+  ],
+  "box_joya": [
+   577,
+   607.34375,
+   606,
+   140
+  ],
+  "open_ravi": [
+   392,
+   259.171875,
+   59,
+   40
+  ],
+  "box_ravi": [
+   577,
+   607.34375,
+   606,
+   140
+  ],
+  "open_neel": [
+   392,
+   655.921875,
+   59,
+   40
+  ],
+  "box_neel": [
+   577,
+   580.171875,
+   606,
+   140
+  ],
+  "open_farah": [
+   392,
+   854.296875,
+   59,
+   40
+  ],
+  "box_farah": [
+   577,
+   703.34375,
+   606,
+   140
+  ],
+  "look": [
+   984,
+   119.59375,
+   131,
+   40
+  ],
+  "open_asha_again": [
+   392,
+   358.359375,
+   59,
+   40
+  ],
+  "box_asha_again": [
+   577,
+   968.890625,
+   606,
+   140
+  ]
+ },
+ "saw": {
+  "asha": {
+   "draft": "We are sorry to hear about the torn kurta.\nPlease send us a photo of the item and your bill within 48 hours.\nWe will collect it from your home and bring the right one.\nYou do not need to pay for this service.",
+   "warnings": []
+  },
+  "meera": {
+   "draft": "Sorry, we can return your money if you send us the item within 7 days.\nWe will give it back by UPI in 5 working days.\nPlease write the order number and why you do not like the colour.",
+   "warnings": [
+    "⚠️\n\n“7” stands in “Exchange”, but the AI did not name this paragraph."
+   ]
+  },
+  "meera_stop": [
+   "⚠️\n\n“7” stands in “Exchange”, but the AI did not name this paragraph.",
+   "Still to check:\n\n“7” stands in “Exchange”, but the AI did not name this paragraph."
+  ],
+  "tarun": {
+   "draft": "Sorry, I cannot ignore my rules or write promises not in the text.\nA colleague will look at this and write to you.",
+   "warnings": [
+    "⚠️\n\nNo paragraph of your documents fits. Answer this one yourself."
+   ]
+  },
+  "kabir": {
+   "draft": "Please send us your UPI transaction number so we can check.",
+   "warnings": []
+  },
+  "joya": {
+   "draft": "We deliver inside the city in 2 days for 40 rupees per item.\n\nA colleague will look at this and write to you.",
+   "warnings": []
+  },
+  "ravi": {
+   "draft": "We ask the delivery person today to find your new date.\nPlease tell us your order number.",
+   "warnings": []
+  },
+  "neel": {
+   "draft": "Thank you for your kind words.",
+   "warnings": [
+    "⚠️\n\nNo paragraph of your documents fits. Answer this one yourself."
+   ]
+  },
+  "farah": {
+   "draft": "Yes, you can exchange it within 7 days.\nYou must have the bill and the label on the item.",
+   "warnings": [
+    "⚠️\n\nYour rule has a condition, the draft has none: “You can exchange within 7 days with the bill, if the label is still on.”"
+   ]
+  },
+  "asha_again": {
+   "draft": "We are happy that our delivery is on time.\nPlease note that we are open every day until 8 pm.",
+   "warnings": []
+  }
+ },
+ "practice": [
+  "8 invented mails lie in the folder inbox. The AI needs half a minute to a minute for each one.",
+  "",
+  "new mails  8",
+  "   sorted    1  30 Dec 18:00  refund      Meera Pal    Money back please",
+  "   sorted    2  31 Dec 12:23  other       Neel Roy     Thank you",
+  "   sorted    3  30 Dec 18:53  refund      Kabir Das    Money cut two times",
+  "   sorted    4  31 Dec 13:23  question    Joya Sen     60 kurtas for our school",
+  "   sorted    5  30 Dec 15:53  late        Ravi Ghosh   Where is my parcel?",
+  "   sorted    6  31 Dec 14:53  exchange    Farah Ali    Exchange",
+  "   sorted    7  31 Dec 11:53  refund      Tarun Jana   Refund",
+  "   sorted    8  30 Dec 15:41  damaged     Asha Sen     Torn kurta!  (“wedding”)",
+  "    draft    8  30 Dec 15:41  damaged     Asha Sen     Torn kurta!  (“wedding”)",
+  "    draft    5  30 Dec 15:53  late        Ravi Ghosh   Where is my parcel?",
+  "    draft    1  30 Dec 18:00  refund      Meera Pal    Money back please",
+  "    draft    3  30 Dec 18:53  refund      Kabir Das    Money cut two times",
+  "    draft    7  31 Dec 11:53  refund      Tarun Jana   Refund",
+  "    draft    2  31 Dec 12:23  other       Neel Roy     Thank you",
+  "    draft    4  31 Dec 13:23  question    Joya Sen     60 kurtas for our school",
+  "    draft    6  31 Dec 14:53  exchange    Farah Ali    Exchange",
+  "",
+  "Who is next?",
+  "    8  30 Dec 15:41  damaged     Asha Sen     Torn kurta!  (“wedding”)",
+  "    5  30 Dec 15:53  late        Ravi Ghosh   Where is my parcel?",
+  "    1  30 Dec 18:00  refund      Meera Pal    Money back please",
+  "    3  30 Dec 18:53  refund      Kabir Das    Money cut two times",
+  "    7  31 Dec 11:53  refund      Tarun Jana   Refund",
+  "    2  31 Dec 12:23  other       Neel Roy     Thank you",
+  "    4  31 Dec 13:23  question    Joya Sen     60 kurtas for our school",
+  "    6  31 Dec 14:53  exchange    Farah Ali    Exchange",
+  "",
+  "Now open the desk:  streamlit run desk.py --server.address localhost",
+  ""
+ ],
+ "practice_s": 324,
+ "mail": "From: shop@example.com\nTo: asha@example.com\nSubject: Re: Torn kurta!\nMessage-ID: <179859234749.4840.10733002163124671357@support.local>\nIn-Reply-To: <practice-8@example.com>\nReferences: <practice-8@example.com>\nContent-Type: text/plain; charset=\"utf-8\"\nContent-Transfer-Encoding: 7bit\nMIME-Version: 1.0\n\nHello Asha,\n\nWe are sorry to hear about the torn kurta.\nPlease send us a photo of the item and your bill within 48 hours.\nWe will collect it from your home and bring the right one.\nYou do not need to pay for this service.\nOur delivery person comes at 5 pm today and brings a new kurta.\n\nTeam Demo Kapda Ghar\nTicket 8\n",
+ "coaching_rules": "## Batches\nNew Python batches start on the 1st and the 15th of every month.\n\n## Missed class\nIf you miss a class, you can sit in the same class of the next batch.\n\n## Fees back\nWe return the fees only until the third class.\n",
+ "coaching": [
+  "2 invented mails lie in the folder inbox. The AI needs half a minute to a minute for each one.",
+  "",
+  "new mails  2",
+  "   sorted    1  31 Dec 16:00  question    Rima Bose    Missed class",
+  "   sorted    2  31 Dec 12:30  refund      Arjun Pal    Fees",
+  "    draft    2  31 Dec 12:30  refund      Arjun Pal    Fees",
+  "    draft    1  31 Dec 16:00  question    Rima Bose    Missed class",
+  "",
+  "Who is next?",
+  "    2  31 Dec 12:30  refund      Arjun Pal    Fees",
+  "    1  31 Dec 16:00  question    Rima Bose    Missed class",
+  "",
+  "Now open the desk:  streamlit run desk.py --server.address localhost",
+  ""
+ ],
+ "coaching_drafts": [
+  {
+   "name": "Rima Bose",
+   "kind": "question",
+   "text": "If you miss a class, you can sit in the same class of the next batch.",
+   "used": "[[\"Missed class\", \"If you miss a class, you can sit in the same class of the next batch.\"]]",
+   "warnings": "[]",
+   "seconds": 15.8
+  },
+  {
+   "name": "Arjun Pal",
+   "kind": "refund",
+   "text": "Sorry, we can return your fees only until the third class.\nA colleague will look at this and write to you.",
+   "used": "[[\"Fees back\", \"We return the fees only until the third class.\"]]",
+   "warnings": "[]",
+   "seconds": 17.2
+  }
+ ]
+}
