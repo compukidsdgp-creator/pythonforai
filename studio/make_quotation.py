@@ -67,7 +67,7 @@ WORLD = f'''{hall()}{at(-1000, 118, -430, robot(1.12))}{at(-250, 112, -440, pric
 <div class="h12 s1">{sheet(.92, "sht", "Q-001", "₹25,200")}</div><div class="h12 s2">{sheet(.92, "sht", "Q-001", "₹25,200")}</div><div class="h12 l1">{letter(1.0)}</div><div class="h12 o1">{box(1.0, "obx", "ORDER 001")}</div>'''
 S.append(f"""<section class="scene" data-scene="hook">{LOBCSS}{V2CSS}{HOOK_CSS}
 <div class="hk" data-live="whook" style="background:#ffe0b0"><div class="st3"><div class="w3">{WORLD}{say3("b1", "Yes, please!", "the customer")}{say3("b2", "60 pieces → ₹420 each", "from the price list", "b")}</div></div>
-<div class="hcap"><b>01</b><span></span></div>
+<div style="position:absolute;left:34px;top:26px;width:296px;height:70px;border-radius:18px;background:#10253f"></div><div class="hcap"><b>01</b><span></span></div>
 <div class="hchips"><div class="chip y"><span class="ic">🐍</span>Python</div><div class="chip"><span class="ic">🧾</span>PDF quotation</div><div class="chip y"><span class="ic">🤖</span>Free AI</div></div></div></section>""")
 S.append(INTRO)
 
@@ -79,13 +79,14 @@ show = lambda scene, x, y, w, h, keys, a, title="localhost:8501 · invented shop
 page_ = lambda scene, x, y, w, h, keys, a, title="Q-2026-001.pdf": P.show(scene, x, y, w, h, keys, a, title=title, wide=tuple(LOG["pdf_size"]))
 assert SAW["joya"]["total"] == "Total ₹25,200" and not SAW["joya"]["warnings"] and "₹25,200" in SAW["after_new_price"], SAW
 assert any("35" in w for w in SAW["lata"]["warnings"]) and any("10 ×" in w for w in SAW["lata"]["warnings"]) and "logo" in SAW["ravi"]["warnings"][0], SAW
+assert SAW["send_closed"] and SAW["lata_after"] == ["Total ₹21,750", True]
 CLICKS = LOG["five_clicks"]
 assert len(CLICKS) == 5 and sum("new order" in c for c in CLICKS) == 1
 
 # ---- see it work
 S.append(f"""<section class="scene" data-scene="live">{SCRCSS}{ch("THE REAL PROGRAM", "From a message to an order")}
-{show("live", 70, 225, 1240, 800, [(0, None, 0, "drafts", [30, 80, 1230], None), (0, "ऊपर जोया", -.5, "drafts", None, mid("open_joya")), (0, "ऊपर जोया", .3, "joya", [330, 220, 900], None), (0, "नीचे", 0, "joya", [380, 360, 840], None), (1, None, 0, "joya", [380, 560, 840], None), (2, None, 0, "sent", [30, 80, 1230], None), (2, "एक क्लिक", 0, "sent", [560, 200, 680], mid("yes")), (2, "यह रहा", .2, "orders_new", [30, 80, 1230], None), (2, "बटन", 0, "orders_new", None, mid("to_in_work")), (2, "काम शुरू", 0, "orders_in_work", [40, 200, 1200], None), (2, "तैयार", 0, "orders_ready", None, None), (2, "डिलीवर", 0, "orders_delivered", None, None)], g(0, .05, fx="pop"))}
-<div style="position:absolute;inset:0" {g(1, w="पी-डी-एफ़", fx="pop", until=1)}>{page_("live", 70, 225, 1240, 800, [(1, "पी-डी-एफ़", 0, "pdf_page", [0, 0, LOG["pdf_size"][0]], None), (1, "सब ठीक", 0, "pdf_page", [0, LOG["pdf_size"][1] * .2, LOG["pdf_size"][0]], None)], "")}</div>
+{show("live", 70, 225, 1240, 800, [(0, None, 0, "drafts", [30, 80, 1230], None), (0, "ऊपर जोया", -.5, "drafts", None, mid("open_joya")), (0, "ऊपर जोया", .3, "joya", [330, 220, 900], None), (0, "नीचे", 0, "joya", [380, 360, 840], None), (1, None, 0, "joya", [380, 560, 840], None), (2, None, 0, "sent", [30, 80, 1230], None), (2, "एक क्लिक", 0, "sent", [40, 170, 1210], mid("yes")), (2, "यह रहा", .2, "orders_new", [30, 80, 1230], None), (2, "बटन", 0, "orders_new", None, mid("to_in_work")), (2, "काम शुरू", 0, "orders_in_work", [40, 200, 1200], None), (2, "तैयार", 0, "orders_ready", None, None), (2, "डिलीवर", 0, "orders_delivered", [40, 330, 1200], None)], g(0, .05, fx="pop"))}
+<div style="position:absolute;inset:0" {g(1, w="पी-डी-एफ़", fx="pop", until=2)}>{page_("live", 70, 225, 1240, 800, [(1, "पी-डी-एफ़", 0, "pdf_page", [0, 0, LOG["pdf_size"][0]], None), (1, "सब ठीक", 0, "pdf_page", [0, LOG["pdf_size"][1] * .2, LOG["pdf_size"][0]], None)], "")}</div>
 {card(1360, 225, 490, 230, two("🤖 The AI reads", "message → table, no price", f"font-size:46px;color:{YEL}", 36), g(0, w="ए-आई", fx="pop"), "padding:42px 42px")}{card(1360, 485, 490, 240, two("📄 PDF", "₹420 each, total ₹25,200", f"font-size:46px;color:{CYA}", 36), g(1, w="पच्चीस", fx="pop"), "padding:42px 42px")}{card(1360, 755, 490, 270, two("👆 One click", "the same lines, the same prices: an order", f"font-size:46px;color:{GRN}", 36), g(2, w="एक क्लिक", fx="pop"), "padding:42px 42px")}</section>""")
 
 # ---- five steps
@@ -105,16 +106,16 @@ cmd = lambda x, y, w, n, c, t, a, size=36: f'<div style="position:absolute;left:
 S.append(f"""<section class="scene" data-scene="install">{ch("SET IT UP", "Four commands")}
 {card(70, 240, 860, 180, two("🐍 Python 3.11 or newer", "python.org · free", "font-size:44px", 34), g(0, w="पाइथन", fx="pop"), "padding:38px 46px")}{card(990, 240, 860, 180, two("🦙 Ollama", "ollama.com · free, the AI stays on your computer", "font-size:44px", 33), g(0, w="ओलामा", fx="pop"), "padding:38px 46px")}
 <div class="gh" style="left:70px;top:440px;width:1780px;height:160px" {g(1, .1, fx="pop")}><div class="hd">{icon("github", 34, "e6edf3")} pythonforai / projects / <b>quotation-desk</b></div><div style="display:flex;gap:36px;align-items:center;padding:16px 34px;font:700 34px Inter;color:#e6edf3"><span style="background:#238636;border-radius:10px;padding:12px 26px">Code ▾ Download ZIP</span><span {g(1, w="ज़िप", fx="pop")}>→ unzip → <b style="color:{YEL}">projects / quotation-desk</b> → open a terminal there</span></div></div>
-{cmd(84, 645, 820, 1, "pip install -r requirements.txt", "the libraries", g(2, w="पहली", fx="pop"), 34)}{cmd(1004, 645, 846, 2, "ollama pull qwen3.5:4b", "the AI, 3.3 GB · keep Ollama running", g(2, w="दूसरी", fx="pop"))}{cmd(84, 845, 820, 3, "python practice.py", "5 invented messages, a few minutes", g(3, w="तीसरी", fx="pop"))}{cmd(1004, 845, 846, 4, "streamlit run desk.py --server.address localhost", "opens in the browser · New request: paste your own message", g(3, w="चौथी", fx="pop"), 25)}</section>""")
+{cmd(84, 645, 820, 1, "pip install -r requirements.txt", "the libraries", g(2, w="पहली", fx="pop"), 34)}{cmd(1004, 645, 846, 2, "ollama pull qwen3.5:4b", "the AI, 3.3 GB · keep Ollama running", g(2, w="दूसरी", fx="pop"))}{cmd(84, 845, 820, 3, "python practice.py", "5 invented messages, a few minutes", g(3, w="तीसरी", fx="pop"))}{cmd(1004, 845, 846, 4, "streamlit run desk.py --server.address localhost", "the browser opens · New request: your own message", g(3, w="चौथी", fx="pop"), 25)}</section>""")
 
 # ---- the price list
 bar = lambda y, t, r, c, a: f'<div style="position:absolute;left:990px;top:{y}px;width:860px;height:150px;border-radius:20px;background:#192c4b;box-shadow:inset 0 0 0 4px {c};display:flex;align-items:center;justify-content:space-between;padding:0 44px;box-sizing:border-box" {a}><span style="font:700 38px/1.25 Inter">{t}</span><b style="font:900 62px Inter Display,Inter;color:{c}">{r}</b></div>'
 S.append(f"""<section class="scene" data-scene="prices">{prog(1)}{ch("STEP 3", "The price list decides, not the AI")}
-{editor(70, 240, 860, 380, "prices.csv", [("product,from,price", g(0, w="प्राइसेस")), ("Cotton kurta,1,490", g(0, w="चार सौ नब्बे")), ("Cotton kurta,5,450", g(0, w="पाँच या")), ("Cotton kurta,50,420", g(0, w="पचास से"))], 40)}
-{tag(70, 650, "Open it with Excel. Save it as CSV UTF-8", g(0, w="पचास से", d=.6, fx="pop"), "b", 38)}
+{editor(70, 240, 860, 380, "prices.csv", [("product,from,price", g(0, w="प्राइसेस")), ("Cotton kurta,1,490", g(0, w="चार सौ नब्बे")), ("Cotton kurta,5,450", g(0, w="पाँच या")), ("Cotton kurta,50,420", g(0, w="पचास या"))], 40)}
+{tag(70, 650, "Open it with Excel. Save it as CSV UTF-8", g(0, w="पचास या", d=.6, fx="pop"), "b", 38)}
 {room(70, 740, 860, 290, put(190, 262, letter(.86)) + put(600, 268, pricer(.62)), g(0, .1, fx="pop"))}
 {bar(240, "20 M + 25 L + 15 XL", "60", CYA, g(1, w="जोड़ता", fx="pop"))}{bar(420, "each size alone<br>₹450 × 60", QD.money(60 * 45000), RED, g(1, w="साढ़े चार सौ", fx="pop"))}{bar(600, "all sizes together<br>₹420 × 60", QD.money(60 * 42000), GRN, g(1, w="फिर दाम", fx="pop"))}
-{card(990, 800, 860, 230, f'<div style="font:900 110px/1 Inter Display,Inter;color:{YEL}">₹1,800</div><p style="font-size:38px;margin-top:16px">too much for Joya, if you calculate each size alone</p>', g(1, w="अठारह सौ", fx="pop"), "padding:36px 44px")}</section>""")
+{card(990, 800, 860, 230, f'<div style="font:900 110px/1 Inter Display,Inter;color:{YEL}">₹1,800</div><p style="font-size:38px;margin-top:16px">too much, if each size counts alone</p>', g(1, w="अठारह सौ", fx="pop"), "padding:36px 44px")}</section>""")
 
 # ---- the mistake
 ln = lambda q, d, a, c="#33230f": f'<div style="display:flex;justify-content:space-between;border-top:2px solid #e4d6bd;padding:16px 0;color:{c}" {a}><span>{d}</span><b>{q}</b></div>'
@@ -132,32 +133,32 @@ num = lambda x, n, t, c, a: card(x, 420, 574, 330, f'<div style="font:900 170px/
 S.append(f"""<section class="scene" data-scene="check">{prog(3, (1, 2))}{ch("STEP 2", "Plain Python counts the numbers")}
 {q3(0, "➡️ Table → message", "does every number stand there?", "टेबल का", CYA)}{q3(1, "⬅️ Message → table", "is a number or a size missing?", "छूटा", YEL)}{q3(2, "➕ The total", "was it counted twice?", "दो बार", RED)}
 <div style="position:absolute;inset:0" {g(0, .1, until=1)}>{editor(70, 420, 1780, 590, "quote.py · check()", [('if qty not in numbers(message):', g(0, w="टेबल का")), ('    warn(f"{qty} is not in the message")', g(0, w="टेबल का", d=.3)), ("", ""), ('if table.count(n) < numbers(message).count(n):', g(0, w="छूटा")), ('    warn(f"{n} is missing in the table")', g(0, w="छूटा", d=.3)), ("", ""), ('if largest == sum(others):', g(0, w="दो बार")), ('    warn("Counted twice?")', g(0, w="दो बार", d=.3))], 38)}{tag(1350, 445, "short version of the real code", g(0, w="दो बार", d=.6, fx="pop"), "", 30)}</div>
-<div style="position:absolute;inset:0" {g(1, .05, fx="pop", until=1)}>{show("check", 70, 420, 1190, 600, [(1, None, 0, "lata", [330, 220, 900], None), (1, "पैंतीस", 0, "lata", [380, 240, 840], None), (1, "टेबल में", 0, "lata", [380, 480, 840], None), (1, "पीली", 0, "lata", [380, 330, 840], None), (1, "सेंड का", 0, "lata", [380, 560, 840], None)], "")}
+<div style="position:absolute;inset:0" {g(1, .05, fx="pop", until=2)}>{show("check", 70, 420, 1190, 600, [(1, None, 0, "lata", [330, 220, 900], None), (1, "पैंतीस", 0, "lata", [380, 240, 840], None), (1, "टेबल में", 0, "lata", [380, 480, 840], None), (1, "पीली", 0, "lata", [380, 330, 840], None), (1, "सेंड का", -.2, "lata_closed", [380, 362, 840], None), (1, "इंसान टेबल", 0, "lata_typing", [380, 480, 840], [PL["cell"][0] + 60, PL["cell"][1] + 18]), (1, "इंसान टेबल", 1.0, "lata_35", [380, 480, 840], None), (1, "टिक", 0, "lata_open", [380, 362, 840], [PL["tick"][0] + 9, PL["tick"][1] + 10])], "")}
 {card(1300, 420, 550, 280, two("35 → 10", "the customer wrote 35, the table says 10", f"font-size:64px;color:{RED}", 36), g(1, w="टेबल में", fx="pop"), "padding:50px 42px")}{card(1300, 730, 550, 290, two("🔒 Send is closed", "until a person has checked every point", f"font-size:46px;color:{YEL}", 36), g(1, w="सेंड का", fx="pop"), "padding:50px 42px")}</div>
 {num(70, len(RIGHT), "of 25 tables as expected", GRN, g(2, w="बीस", fx="pop"))}{num(673, 5, "were not", RED, g(2, w="पाँचों", fx="pop"))}{num(1276, 5, "of these 5 got a warning", YEL, g(2, w="चेतावनी", fx="pop"))}{tag(70, 800, "The rules come from these 25 messages: test again with your own", g(2, w="अपने मैसेज", fx="pop"), "b", 42)}</section>""")
 
 # ---- the lock
 S.append(f"""<section class="scene" data-scene="lock">{prog(4, (1, 2, 3))}{ch("STEP 4", "What you have sent does not change")}
-{editor(70, 240, 860, 230, "prices.csv · today", [("Cotton kurta,5,450", g(0, w="लिस्ट")), ('Cotton kurta,50,<span style="background:#ffd43b;color:#10253f;border-radius:6px;padding:0 8px">460</span>', g(0, w="बढ़ा"))], 40)}
+{editor(70, 240, 860, 230, "prices.csv · today", [("Cotton kurta,5,450", g(0, w="लिस्ट")), ("Cotton kurta,50,460", g(0, w="बढ़ा"))], 40)}{tag(690, 372, "420 → 460", g(0, w="बढ़ा", d=.4, fx="pop"), "", 38)}
 {card(990, 240, 860, 230, two("A new draft for 60 kurtas", f'<b style="font:900 64px Inter;color:{RED}">{QD.money(60 * 46000)}</b>', "font-size:40px", 34), g(0, w="नए ड्राफ़्ट", fx="pop"), "padding:34px 44px")}
 {show("lock", 70, 500, 1190, 530, [(0, "पर जोया", 0, "sent_after_new_price", [30, 170, 1230], None), (0, "पच्चीस", 0, "sent_after_new_price", [60, 220, 620], None), (1, "नया वर्शन", 0, "sent_after_new_price", [600, 200, 640], None), (1, "दस दिन", 0, "sent_after_new_price", [60, 220, 620], None)], g(0, w="पर जोया", fx="pop"))}
-{room(1300, 500, 550, 280, put(275, 262, sheet(.72)) + put(275, 266, case(.72)), g(0, w="वही रहा", fx="pop"))}{card(1300, 805, 550, 225, two("Q-2026-001-2", "a new version closes the old one", f"font:900 46px JB;color:{YEL}", 34), g(1, w="पुराना बंद", fx="pop"), "padding:34px 38px")}</section>""")
+{room(1300, 500, 550, 280, put(275, 266, sheet(.6)) + put(275, 270, case(.84)), g(0, w="वही रहा", fx="pop"))}{card(1300, 805, 550, 225, two("Q-2026-001-2", "a new version closes the old one", f"font:900 46px JB;color:{YEL}", 34), g(1, w="पुराना बंद", fx="pop"), "padding:34px 38px")}</section>""")
 
 # ---- five clicks
 S.append(f"""<section class="scene" data-scene="clicks">{prog(5, (1, 2, 3, 4))}{ch("STEP 5", "Five clicks, one order")}
 {room(70, 240, 700, 560, put(350, 480, button(1.9)), g(0, .1, fx="pop"))}{"".join(f'<div style="position:absolute;left:{190 + i * 100}px;top:{270 + (i % 2) * 34}px;font-size:86px" {g(0, w="पाँच क्लिक", d=round(.12 * i, 2), fx="pop")}>👆</div>' for i in range(5))}
 {term(820, 240, 1030, 400, "our test: five clicks at the same moment", [tl(esc(c.replace("click: ", "")), g(0, w="पाँच क्लिक", d=round(.5 + .18 * i, 2)), "ok" if "new" in c else "") for i, c in enumerate(CLICKS)], g(0, w="पाँच क्लिक", fx="pop"), 38)}
-{editor(820, 670, 1030, 130, "quote.py", [("quotation_id INTEGER UNIQUE", g(0, w="डेटाबेस"))], 38)}{tag(70, 860, "UNIQUE = the database says no to the second one", g(0, w="एक ही ऑर्डर", fx="pop"), "b", 46)}</section>""")
+{editor(820, 660, 1030, 160, "quote.py", [("quotation_id INTEGER UNIQUE", g(0, w="डेटाबेस"))], 38)}{tag(70, 860, "UNIQUE = the database says no to the second one", g(0, w="एक ही ऑर्डर", fx="pop"), "b", 46)}</section>""")
 
 # ---- a new client
 PR = LOG["print_prices"].strip().split("\n")
 OUT = [l for l in LOG["print"][2:] if l.strip() and "open the desk" not in l]
 assert any("Visiting cards" in l for l in OUT) and any("Poster" in l for l in OUT), OUT
 S.append(f"""<section class="scene" data-scene="client">{ch("MAKE IT YOUR OWN", "A print shop: other prices, same code")}
-{editor(70, 240, 800, 370, "prices.csv", [(l, g(0, w="प्राइस लिस्ट", d=round(.15 * i, 2))) for i, l in enumerate(PR)], 36)}{editor(70, 640, 800, 260, "client.toml", [('shop = "Demo Print Shop"', g(0, w="नाम, पता")), ('kind = "print shop"', g(0, w="नाम, पता", d=.3)), ('terms = ["We print after ..."]', g(0, w="शर्तें")), ('extra = ["design", "lamination"]', g(0, w="लैमिनेशन"))], 34)}
+{editor(70, 240, 800, 330, "prices.csv", [(l, g(0, w="प्राइस लिस्ट", d=round(.15 * i, 2))) for i, l in enumerate(PR)], 33)}{editor(70, 595, 800, 310, "client.toml", [('shop = "Demo Print Shop"', g(0, w="नाम, पता")), ('kind = "print shop"', g(0, w="नाम, पता", d=.3)), ('terms = ["We print after ..."]', g(0, w="शर्तें")), ('extra = ["design", "lamination"]', g(0, w="लैमिनेशन"))], 34)}
 {tag(70, 935, "📁 a clean copy of the folder for each client", g(0, w="साफ़ कॉपी", fx="pop"), "b", 38)}
-{paper(930, 240, 920, 190, '<span style="font:700 30px Inter;color:#8a6a3a">The message</span><br>500 visiting cards on thick paper and 25 posters in A3', g(1, .05, fx="pop"), 37)}
-{term(930, 460, 920, 440, "python practice.py", [tl(esc(re.sub(r" {3,}", "  ", l.strip())), g(1, w="दाम उनके", d=round(.2 * i, 2))) for i, l in enumerate(OUT)], g(1, w="पच्चीस", fx="pop"), 27)}{tag(930, 935, "✓ their prices", g(1, w="कोड वही", fx="pop"), "b", 42)}</section>""")
+{paper(930, 240, 920, 215, '<span style="font:700 30px Inter;color:#8a6a3a">The message</span><br>500 visiting cards on thick paper and 25 posters in A3', g(1, .05, fx="pop"), 35)}
+{term(930, 485, 920, 420, "python practice.py", [tl(esc(re.sub(r" {3,}", "  ", l.strip())), g(1, w="दाम उनके", d=round(.2 * i, 2))) for i, l in enumerate(OUT)], g(1, w="पच्चीस", fx="pop"), 31)}{tag(930, 935, "✓ their prices", g(1, w="कोड वही", fx="pop"), "b", 42)}</section>""")
 
 # ---- show, limits
 lim = lambda i, ic, t, p, w: card(70 + i * 603, 640, 574, 380, f'<div style="font-size:84px;line-height:1">{ic}</div><h3 style="font-size:44px;margin-top:22px;color:{RED}">{t}</h3><p style="font-size:34px;line-height:1.35;margin-top:12px;color:#dbe6f5">{p}</p>', g(1, w=w, fx="pop"), "padding:40px 42px")

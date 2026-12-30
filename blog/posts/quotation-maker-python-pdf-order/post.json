@@ -1,0 +1,146 @@
+{
+ "video": "pfa_quotation",
+ "name": "Quotation desk",
+ "title": "Quotation maker in Python: AI reads the message, PDF, one click to order",
+ "h1": "From a message to an order, and nothing is typed twice.",
+ "dek": "A quotation maker for a small shop. A free AI reads what the customer wants, Python takes the price from your list, you send a clean PDF, and one click turns it into an order. See it on real screens, learn why each step is there, and prepare it for your own client. Part 5 of our series for freelancers.",
+ "description": "Build a quotation maker in Python: a free AI reads the request, the price list decides, a PDF goes out and one click makes the order. Tested code.",
+ "card": "Joya needs 60 kurtas in three sizes. The AI fills in the table, Python finds the price, and her yes becomes an order with one click.",
+ "thumb_alt": "A green YES button in front of a quotation over ₹25,200 and a parcel with the word ORDER",
+ "category": "Projects",
+ "tech": "Streamlit",
+ "stack": [
+  "Python",
+  "Ollama",
+  "Streamlit",
+  "SQLite"
+ ],
+ "level": "You can install a Python package and run a command.",
+ "project": "projects/quotation-desk",
+ "files": [
+  "quote.py",
+  "pdf.py"
+ ],
+ "steps": [
+  {
+   "file": "quote.py",
+   "lines": [
+    "def ask(text, names):",
+    "    return got"
+   ],
+   "title": "The AI fills in a form",
+   "text": "Product, size, details, pieces. There is no field for a price, so it cannot invent one. The size has its own field: that stopped our most expensive mistake."
+  },
+  {
+   "file": "quote.py",
+   "lines": [
+    "def check(got, text):",
+    "    return items, when, bad"
+   ],
+   "title": "Python reads the message again",
+   "text": "A number, a size or a colour that does not fit becomes a warning. With a warning, Send stays closed until a person has looked."
+  },
+  {
+   "file": "quote.py",
+   "lines": [
+    "def calc(items, discount=0):",
+    "    return rows, goods"
+   ],
+   "title": "The price comes from the list",
+   "text": "First all sizes of one product are added, then the price step is chosen. Money is counted in paise, never with decimals."
+  },
+  {
+   "file": "quote.py",
+   "lines": [
+    "def send(con, q, make_pdf",
+    "    return \"\""
+   ],
+   "title": "Send means lock",
+   "text": "The prices are written into the quotation at this moment. If the mail does not go out, it is a draft again."
+  },
+  {
+   "file": "quote.py",
+   "lines": [
+    "def accept(con, q, how",
+    "    return o, True"
+   ],
+   "title": "One yes, one order",
+   "text": "The order copies the lines of the quotation. A second click finds the same order."
+  },
+  {
+   "file": "pdf.py",
+   "lines": [
+    "def clean(t):",
+    "    return \" \".join"
+   ],
+   "title": "No letter gets lost",
+   "text": "Smileys are taken out. A letter that no font knows stops the PDF with a clear message."
+  }
+ ],
+ "chapters": [
+  [
+   0,
+   "One click, and it is an order"
+  ],
+  [
+   30,
+   "See it work"
+  ],
+  [
+   66,
+   "Five steps, and why this order"
+  ],
+  [
+   94,
+   "Set it up"
+  ],
+  [
+   138,
+   "The price list decides"
+  ],
+  [
+   165,
+   "One hundred became two hundred"
+  ],
+  [
+   196,
+   "Python counts the numbers"
+  ],
+  [
+   235,
+   "A sent price stays"
+  ],
+  [
+   260,
+   "Five clicks, one order"
+  ],
+  [
+   275,
+   "A new client is a new price list"
+  ],
+  [
+   296,
+   "Show it, and say the limits"
+  ],
+  [
+   319,
+   "What you can do now"
+  ],
+  [
+   334,
+   "Take the code"
+  ],
+  [
+   342,
+   "Your challenge"
+  ]
+ ],
+ "run_lead": "The two ideas of this project in 40 lines: add the sizes first, then count the AI's numbers. Change the message or the table and run it again.",
+ "setup": "<li><b>Get the project</b>On GitHub press Code, then Download ZIP. Unzip it and open a terminal in projects/quotation-desk.<div class=\"cmd\"><span>pip install -r requirements.txt</span><button>Copy</button></div></li>\n<li><b>Get the free AI</b>Install Ollama and get the model, a download of 3.3 GB. Keep Ollama running.<div class=\"cmd\"><span>ollama pull qwen3.5:4b</span><button>Copy</button></div></li>\n<li><b>Let the AI read five messages</b>They are invented, and nothing is sent. Each one needs up to a minute.<div class=\"cmd\"><span>python practice.py</span><button>Copy</button></div></li>\n<li><b>Open the desk</b>Open Joya, press Show the PDF, then Send. In practice the mail and the PDF go into the folder outbox. Streamlit may ask for your email at the first start: just press Enter.<div class=\"cmd\"><span>streamlit run desk.py --server.address localhost</span><button>Copy</button></div></li>\n<li><b>Read your own message</b>Open New request, paste a message, press Read it. Repair the table if you see a warning.</li>\n<li><b>Make it your own</b>Take a clean copy of the folder for each client. Change <code>prices.csv</code>, then <code>client.toml</code>: name, address, terms, the words that cost extra, and the sizes and colours. Then delete shop.db and outbox.</li>\n<li><b>Later: a real mailbox</b>Make a new Gmail address for tests, turn on 2-Step Verification and make an app password. Copy <code>secrets.toml.example</code> to <code>secrets.toml</code>, put both in, and never upload this file.</li>",
+ "know": "<div><h3>What does it cost?</h3><p>Nothing. The AI runs on your own computer, and a normal Gmail address is enough for the test.</p></div><div><h3>How good is the AI?</h3><p>We sent it 25 invented messages. 20 tables were as we had expected. The 5 others all got a warning. In 2 of them the number of pieces was wrong, 3 had an empty line too much. We made the rules with these messages, so test again with your own.</p></div><div><h3>What was the expensive mistake?</h3><p>“100 T-shirts, 50 M, 50 L” became 200 T-shirts, and nobody was warned. We told the AI not to count the total again, and it made 150. Then we gave the size its own field in the form, and it was right.</p></div><div><h3>Why does the AI not see the prices?</h3><p>A price must be the same for every customer, and you must be able to explain it. That is a job for a list, not for an AI.</p></div><div><h3>What does the check not see?</h3><p>M and L mixed up, or a kurta instead of a shirt. No number is missing then. That is why a person reads every table.</p></div><div><h3>What if the price list changes?</h3><p>New drafts get the new price. A quotation that you have sent stays as it is. After ten days it cannot be ordered any more, and you make a new version.</p></div><div><h3>Does it understand Hindi messages?</h3><p>Hindi in English letters worked in our test, but “do darjan” (two dozen) became 1. The desk now warns at every dozen, and you count.</p></div><div><h3>Can the PDF show Hindi names?</h3><p>Yes, Hindi and Bengali names, and the rupee sign. For other scripts you must add a font.</p></div><div><h3>Does it add tax?</h3><p>No. The quotation says that taxes are not included. Ask an accountant what your client's papers need.</p></div><div><h3>Does it work on a phone?</h3><p>No, it needs a computer. The AI model alone has 3.3 GB.</p></div><div><h3>“The AI does not answer” in the terminal</h3><p>Ollama is not running, or the model is missing. Start Ollama, run the second command again, then start the practice again.</p></div><div><h3>Is it ready for a real shop?</h3><p>Start with a test address. The desk has no login, so it stays on one computer. Agree in writing who checks each quotation, who changes the prices, and when old data is deleted.</p></div>",
+ "github": "The desk, the PDF, 39 tests, and all 25 test messages with every answer of the AI from all three tests, also the wrong ones. MIT licence.",
+ "turn": "Write a price list with five products and two price steps. Then write a message that is hard to count: two dozen, half red, the rest blue. Where did the AI go wrong?",
+ "share": "A free quotation maker in Python: AI reads, the list decides, one click makes the order: ",
+ "needs": "Python 3.11 or newer",
+ "seconds": 370
+}
