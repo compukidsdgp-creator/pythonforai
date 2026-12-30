@@ -11,4 +11,5 @@ gstin = "19AAAAA0000A1ZZ"      # an invented number. Not used when gst = "no"
 
 prefix = "INV"                 # INV/26-27/001, not longer than 16 characters
 receipt_prefix = "REC"
+# After a change: save this file, stop the desk (Ctrl+C) and start it again. Old invoices keep what they had.
 bank = "Pay by UPI or bank transfer. Please write the invoice number into the note."

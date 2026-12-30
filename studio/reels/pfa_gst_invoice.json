@@ -1,0 +1,108 @@
+{
+ "id": "pfa_gst_invoice",
+ "views": {},
+ "reels": [
+  {
+   "n": 1,
+   "kind": "hook",
+   "title": "1 bill in 4 did not add up 😳 #shorts",
+   "text": "Our test with 10,000 invented bills in Python: why the total does not fit to the printed taxes. A programming lesson, not tax advice.",
+   "tags": [
+    "python",
+    "coding",
+    "invoice",
+    "billing",
+    "smallbusiness"
+   ],
+   "say": [
+    "हर चार में से एक बिल का जोड़ ग़लत!",
+    "हमने दस हज़ार नक़ली बिल बनाए, आम तरीक़े से।",
+    "ढाई हज़ार से ज़्यादा बिल का जोड़ नहीं मिला।",
+    "ग़लती एक आधे पैसे से शुरू होती है।",
+    "आधा पैसा लिख नहीं सकते, तो गोल कर देते हैं।",
+    "पर नीचे का कुल अलग से निकाला जाता है।",
+    "तो इसे ठीक कैसे करें, सिर्फ़ एक लाइन में?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "1 bill in 4 is wrong!",
+    "10,000 invented bills",
+    "2,556 do not add up",
+    "It starts with half a paisa",
+    "So every tax is rounded",
+    "But the total is made apart",
+    "The repair is one line",
+    "Full video + free code"
+   ],
+   "shots": []
+  },
+  {
+   "n": 2,
+   "kind": "value",
+   "title": "This number checks itself 🔍 #shorts",
+   "text": "The last character of an Indian GST number is calculated from the 14 before it. Python finds a typing mistake at once. The number in the video is invented.",
+   "tags": [
+    "python",
+    "coding",
+    "pythontips",
+    "automation",
+    "freelancing"
+   ],
+   "say": [
+    "यह नंबर अपनी ग़लती ख़ुद पकड़ता है!",
+    "जी-एस-टी नंबर में पंद्रह अक्षर होते हैं।",
+    "एक अंक ग़लत टाइप हुआ, तो बिल ग़लत नाम पर।",
+    "पर आख़िरी अक्षर में एक राज़ है।",
+    "वो पहले चौदह अक्षरों से हिसाब करके बनता है।",
+    "एक भी अंक बदला, तो आख़िरी अक्षर नहीं मिलेगा।",
+    "पाइथन ने बिल यहीं रोक दिया। फिर क्या हुआ?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "This number checks itself",
+    "A GST number: 15 characters",
+    "One wrong digit, a wrong bill",
+    "The secret: the last character",
+    "It is made from the first 14",
+    "One digit changes: no match",
+    "Python stops the bill",
+    "Full video + free code"
+   ],
+   "shots": []
+  },
+  {
+   "n": 3,
+   "kind": "teaser",
+   "title": "Never delete a wrong bill ❌ #shorts",
+   "text": "A gap in the invoice numbers raises questions. How our Python desk cancels a wrong bill instead. Made-up shop, not tax advice.",
+   "tags": [
+    "python",
+    "smallbusiness",
+    "billing",
+    "automation",
+    "freelancer"
+   ],
+   "say": [
+    "ग़लत बिल बन गया? मिटाना मत!",
+    "बिल एक, दो, और फिर सीधे चार?",
+    "तो सवाल आएगा, तीन नंबर कहाँ गया?",
+    "इसलिए हमारी डेस्क बिल मिटाती ही नहीं।",
+    "कारण लिखिए, और वो कैंसल हो जाता है।",
+    "नंबर लिस्ट में रहता है, कारण के साथ।",
+    "पर बिल ग्राहक को जा चुका हो, तब?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "Never delete a wrong bill!",
+    "001 · 002 · 004 ?",
+    "Where is number 3?",
+    "Our desk never deletes",
+    "Write why, then cancel",
+    "The number stays in the list",
+    "And if it was already sent?",
+    "Full video + free code"
+   ],
+   "shots": []
+  }
+ ]
+}

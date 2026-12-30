@@ -2,11 +2,13 @@
 The order is read, never typed again > the kind of bill depends on the shop > tax is counted in paise from the client's own list
 > the invoice gets the next number and cannot change any more > money comes in, and every payment gets a receipt."""
 import csv
+import json
 import re
 from datetime import date, datetime
 from pathlib import Path
 
 import shop
+from letters import clean
 
 ITEMS = Path(__file__).with_name("items.csv")
 C = shop.CLIENT
@@ -20,17 +22,26 @@ CREATE TABLE IF NOT EXISTS order_items (id INTEGER PRIMARY KEY, order_id INTEGER
 """                                                            # the same tables as in part 5, the quotation desk
 TABLES = ORDER_TABLES + """
 CREATE TABLE IF NOT EXISTS invoices (id INTEGER PRIMARY KEY, number TEXT NOT NULL UNIQUE, order_id INTEGER NOT NULL REFERENCES orders, customer_id INTEGER NOT NULL REFERENCES customers, kind TEXT NOT NULL,
-  status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'paid', 'cancelled')), buyer TEXT NOT NULL, address TEXT NOT NULL, state TEXT NOT NULL, gstin TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'paid', 'cancelled')), seller TEXT NOT NULL, buyer TEXT NOT NULL, address TEXT NOT NULL, state TEXT NOT NULL, gstin TEXT NOT NULL,
   taxable INTEGER NOT NULL, cgst INTEGER NOT NULL, sgst INTEGER NOT NULL, igst INTEGER NOT NULL, total INTEGER NOT NULL, day TEXT NOT NULL, created TEXT NOT NULL, sent TEXT, reason TEXT NOT NULL DEFAULT '');
 CREATE UNIQUE INDEX IF NOT EXISTS one_invoice ON invoices (order_id) WHERE status <> 'cancelled';
 CREATE TABLE IF NOT EXISTS invoice_lines (id INTEGER PRIMARY KEY, invoice_id INTEGER NOT NULL REFERENCES invoices, product TEXT NOT NULL, detail TEXT NOT NULL, hsn TEXT NOT NULL, qty INTEGER NOT NULL, price INTEGER NOT NULL, discount INTEGER NOT NULL, taxable INTEGER NOT NULL, rate INTEGER NOT NULL);
-CREATE TABLE IF NOT EXISTS payments (id INTEGER PRIMARY KEY, number TEXT NOT NULL UNIQUE, invoice_id INTEGER NOT NULL REFERENCES invoices, amount INTEGER NOT NULL CHECK (amount > 0), how TEXT NOT NULL, ref TEXT NOT NULL, day TEXT NOT NULL, created TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS payments (id INTEGER PRIMARY KEY, number TEXT NOT NULL UNIQUE, invoice_id INTEGER NOT NULL REFERENCES invoices, amount INTEGER NOT NULL CHECK (amount > 0), how TEXT NOT NULL, ref TEXT NOT NULL, day TEXT NOT NULL, created TEXT NOT NULL, reason TEXT NOT NULL DEFAULT '');
 """
 STATES = {"Jammu and Kashmir": "01", "Himachal Pradesh": "02", "Punjab": "03", "Chandigarh": "04", "Uttarakhand": "05", "Haryana": "06", "Delhi": "07", "Rajasthan": "08", "Uttar Pradesh": "09", "Bihar": "10", "Sikkim": "11",
           "Arunachal Pradesh": "12", "Nagaland": "13", "Manipur": "14", "Mizoram": "15", "Tripura": "16", "Meghalaya": "17", "Assam": "18", "West Bengal": "19", "Jharkhand": "20", "Odisha": "21", "Chhattisgarh": "22",
           "Madhya Pradesh": "23", "Gujarat": "24", "Dadra and Nagar Haveli and Daman and Diu": "26", "Maharashtra": "27", "Karnataka": "29", "Goa": "30", "Lakshadweep": "31", "Kerala": "32", "Tamil Nadu": "33", "Puducherry": "34",
           "Andaman and Nicobar Islands": "35", "Telangana": "36", "Andhra Pradesh": "37", "Ladakh": "38"}
 KINDS = {"regular": "TAX INVOICE", "composition": "BILL OF SUPPLY", "no": "BILL"}
+
+
+def settings_ok():
+    """'' or what is missing in client.toml."""
+    if no := [k for k in ("shop", "state", "gst") if not C.get(k)]:
+        return f"client.toml: {', '.join(no)} is missing."
+    if C["gst"] not in KINDS or C["state"] not in STATES:
+        return f"client.toml: gst must be {', '.join(KINDS)}, and state the full name of a state."
+    return ""
 
 
 def connect(path=None):
@@ -123,49 +134,60 @@ def lines(con, order):
     o = con.execute("SELECT * FROM orders WHERE id = ?", (order,)).fetchone()
     rows = [dict(r) for r in con.execute("SELECT product, detail, qty, price, amount FROM order_items WHERE order_id = ? ORDER BY id", (order,))]
     goods, left = sum(r["amount"] for r in rows), o["discount"]
+    if not 0 <= left < goods:
+        raise ValueError("The discount is as high as the price or higher. Repair the order first.")
     for r in rows:                                             # the last paisa of the discount goes to the last line
         r["discount"] = left if r is rows[-1] else o["discount"] * r["amount"] // goods
         left -= r["discount"]
-    if o["delivery"]:
-        rows.append({"product": "Delivery", "detail": "", "qty": 1, "price": o["delivery"], "amount": o["delivery"], "discount": 0})
-    known = items() if C["gst"] == "regular" else {}
+    known = items() if C["gst"] != "no" else {}
     for r in rows:
         r["taxable"], r["hsn"], r["rate"] = r["amount"] - r["discount"], "", 0
-        if C["gst"] == "regular":
+        if C["gst"] != "no":
             if r["product"] not in known:
                 raise ValueError(f"“{r['product']}” has no line in items.csv. Ask your accountant for its code and rate.")
             r["hsn"], r["rate"], above, higher = known[r["product"]]
             if above is not None and r["taxable"] > above * r["qty"]:      # price of one piece, after the discount
                 r["rate"] = higher
+            if C["gst"] == "composition":
+                r["rate"] = 0                                  # this shop pays its tax itself and never shows it to the customer
+    if o["delivery"]:                                          # delivery belongs to the goods and takes their rate
+        if len({r["rate"] for r in rows}) > 1:
+            raise ValueError("Goods with two rates and a delivery charge: ask your accountant how to split the delivery.")
+        main = max(rows, key=lambda r: r["taxable"])
+        rows.append({"product": "Delivery", "detail": "", "qty": 1, "price": o["delivery"], "amount": o["delivery"], "discount": 0, "taxable": o["delivery"], "hsn": main["hsn"], "rate": main["rate"]})
     return rows
 
 
-def calc(rows, state):
-    """Tax once for each rate, never for each line: many small roundings do not fit to the total. Returns (groups, total)."""
+def calc(rows, same):
+    """same: do the goods stay in the state of the shop? Every tax is rounded once, and the total is the sum of exactly these printed numbers.
+    Never calculate the total in a second way: then it does not fit to the taxes above it. Returns (groups, total)."""
     groups = {}
     for r in rows:
         groups[r["rate"]] = groups.get(r["rate"], 0) + r["taxable"]
     out = []
     for rate, taxable in sorted(groups.items()):
-        same = state == C["state"]
         half = (taxable * rate + 10000) // 20000 if same else 0
         out.append({"rate": rate, "taxable": taxable, "cgst": half, "sgst": half, "igst": 0 if same else part(taxable, rate)})
     return out, sum(g["taxable"] + g["cgst"] + g["sgst"] + g["igst"] for g in out)
 
 
-def problems(state, address, number, rows):
+def problems(state, address, number, rows, buyer=""):
     """What must be repaired before the invoice is made."""
+    if bad := settings_ok():
+        return [bad]
     bad = []
-    if C["gst"] not in KINDS:
-        return [f"client.toml: gst must be one of {', '.join(KINDS)}."]
+    try:
+        clean(" ".join([buyer, address, *(r.get("detail", "") for r in rows)]))
+    except ValueError as x:
+        bad.append(str(x))
     if C["gst"] != "no":
         try:
             if gstin(C.get("gstin")) == "" or C["gstin"][:2] != STATES.get(C["state"]):
                 bad.append("client.toml: the GST number of the shop does not fit to its state.")
         except ValueError as x:
             bad.append(f"client.toml, gstin: {x}")
-    if C["gst"] == "composition" and state != C["state"]:
-        bad.append("A composition shop does not sell goods to another state. Ask your accountant.")
+    if C["gst"] != "regular" and state != C["state"]:
+        bad.append("Goods to another state normally need a full GST registration. Ask your accountant.")
     try:
         gstin(number)
     except ValueError as x:
@@ -202,14 +224,15 @@ def make(con, order, state, address="", buyer_gstin="", today=None):
         if o["status"] == "cancelled":
             raise ValueError("This order is cancelled.")
         rows = lines(con, order)
-        if bad := problems(state, address, buyer_gstin, rows):
+        if bad := problems(state, address, buyer_gstin, rows, o["name"]):
             raise ValueError(" ".join(bad))
         newest = con.execute("SELECT max(day) FROM invoices").fetchone()[0]
         if newest and newest > str(today):
             raise ValueError(f"There is already an invoice from {newest}. Check the date of this computer.")
-        groups, total = calc(rows, state)
-        i = con.execute("INSERT INTO invoices (number, order_id, customer_id, kind, buyer, address, state, gstin, taxable, cgst, sgst, igst, total, day, created) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                        (number(con, "invoices", C.get("prefix", "INV"), today), order, o["customer_id"], C["gst"], o["name"], address.strip(), state, gstin(buyer_gstin),
+        groups, total = calc(rows, state == C["state"])
+        seller = json.dumps({k: C.get(k, "") for k in ("shop", "address", "contact", "state", "gstin", "bank")}, ensure_ascii=False)      # a new address tomorrow must not change this invoice
+        i = con.execute("INSERT INTO invoices (number, order_id, customer_id, kind, seller, buyer, address, state, gstin, taxable, cgst, sgst, igst, total, day, created) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                        (number(con, "invoices", C.get("prefix", "INV"), today), order, o["customer_id"], C["gst"], seller, o["name"], address.strip(), state, gstin(buyer_gstin),
                          *(sum(g[k] for g in groups) for k in ("taxable", "cgst", "sgst", "igst")), total, str(today), shop.now())).lastrowid
         con.executemany("INSERT INTO invoice_lines (invoice_id, product, detail, hsn, qty, price, discount, taxable, rate) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                         [(i, *(r[k] for k in ("product", "detail", "hsn", "qty", "price", "discount", "taxable", "rate"))) for r in rows])
@@ -220,11 +243,11 @@ def make(con, order, state, address="", buyer_gstin="", today=None):
 def get(con, i):
     d = dict(con.execute("SELECT i.*, c.email, o.number AS order_number FROM invoices i JOIN customers c ON c.id = i.customer_id JOIN orders o ON o.id = i.order_id WHERE i.id = ?", (i,)).fetchone())
     d["rows"] = [dict(r) for r in con.execute("SELECT * FROM invoice_lines WHERE invoice_id = ? ORDER BY id", (i,))]
-    d["groups"] = {}
+    d["groups"], d["seller"] = {}, json.loads(d["seller"])
     for r in d["rows"]:
         d["groups"][r["rate"]] = d["groups"].get(r["rate"], 0) + r["taxable"]
     d["payments"] = [dict(r) for r in con.execute("SELECT * FROM payments WHERE invoice_id = ? ORDER BY id", (i,))]
-    d["paid"] = sum(p["amount"] for p in d["payments"])
+    d["paid"] = sum(p["amount"] for p in d["payments"] if not p["reason"])
     d["rest"] = d["total"] - d["paid"]
     return d
 
@@ -235,8 +258,8 @@ def cancel(con, i, reason):
         raise ValueError("Write down why.")
     with con:
         con.execute("BEGIN IMMEDIATE")
-        if con.execute("SELECT 1 FROM payments WHERE invoice_id = ?", (i,)).fetchone():
-            raise ValueError("Money has already come in for this invoice. Ask your accountant about a credit note.")
+        if con.execute("SELECT 1 FROM payments WHERE invoice_id = ? AND reason = ''", (i,)).fetchone() or con.execute("SELECT sent FROM invoices WHERE id = ?", (i,)).fetchone()[0]:
+            raise ValueError("The customer already has this invoice, or money has come in. Ask your accountant about a credit note.")
         if not con.execute("UPDATE invoices SET status = 'cancelled', reason = ? WHERE id = ? AND status = 'open'", (reason.strip(), i)).rowcount:
             raise ValueError("This invoice cannot be cancelled.")
 
@@ -248,18 +271,28 @@ def pay(con, i, amount, how, ref="", today=None):
     with con:
         con.execute("BEGIN IMMEDIATE")
         d = con.execute("SELECT * FROM invoices WHERE id = ?", (i,)).fetchone()
-        rest = d["total"] - con.execute("SELECT coalesce(sum(amount), 0) FROM payments WHERE invoice_id = ?", (i,)).fetchone()[0]
+        rest = d["total"] - con.execute("SELECT coalesce(sum(amount), 0) FROM payments WHERE invoice_id = ? AND reason = ''", (i,)).fetchone()[0]
         if d["status"] != "open":
             raise ValueError("This invoice is not open.")
         if not 0 < amount <= rest:
             raise ValueError(f"Only {money(rest)} is open.")
-        if ref.strip() and con.execute("SELECT 1 FROM payments WHERE how = ? AND ref = ?", (how, ref.strip())).fetchone():
+        if ref.strip() and con.execute("SELECT 1 FROM payments WHERE ref = ? AND reason = ''", (ref.strip(),)).fetchone():
             raise ValueError(f"The payment {ref.strip()} is already written down.")
         p = con.execute("INSERT INTO payments (number, invoice_id, amount, how, ref, day, created) VALUES (?, ?, ?, ?, ?, ?, ?)", (number(con, "payments", C.get("receipt_prefix", "REC"), today), i, amount, how, ref.strip(), str(today), shop.now())).lastrowid
         if amount == rest:
             con.execute("UPDATE invoices SET status = 'paid' WHERE id = ?", (i,))
         shop.note(con, d["customer_id"], "done", f"{money(amount)} came in for {d['number']}")
     return p
+
+
+def unpay(con, p, reason):
+    """A payment was typed wrong. The receipt number stays in the list, with the reason, and the invoice is open again."""
+    if len(reason.strip()) < 5:
+        raise ValueError("Write down why.")
+    with con:
+        con.execute("BEGIN IMMEDIATE")
+        if con.execute("UPDATE payments SET reason = ? WHERE id = ? AND reason = ''", (reason.strip(), p)).rowcount:
+            con.execute("UPDATE invoices SET status = 'open' WHERE status = 'paid' AND id = (SELECT invoice_id FROM payments WHERE id = ?)", (p,))
 
 
 def send(con, i, pdf, name, subject, body, mail):
@@ -286,11 +319,11 @@ def letter(d):
 
 def month_csv(con, month):
     """Every invoice of one month ('2026-12') for the accountant, also the cancelled ones."""
-    out = ["number,date,kind,status,buyer,gstin,state,taxable,cgst,sgst,igst,total,paid,reason"]
+    out = ["number,date,kind,status,buyer,gstin,state,taxable,cgst,sgst,igst,total,paid,taxable by HSN and rate,reason"]
     r = lambda p: f"{p // 100}.{p % 100:02d}"
     safe = lambda t: '"' + ("'" if t.startswith(("=", "+", "-", "@")) else "") + t.replace('"', '""') + '"'      # Excel must not read a name as a formula
-    for x in con.execute("SELECT i.*, (SELECT coalesce(sum(amount), 0) FROM payments WHERE invoice_id = i.id) AS paid FROM invoices i WHERE substr(day, 1, 7) = ? ORDER BY id", (month,)):
-        out.append(",".join([x["number"], x["day"], x["kind"], x["status"], safe(x["buyer"]), x["gstin"], x["state"], *(r(x[k]) for k in ("taxable", "cgst", "sgst", "igst", "total", "paid")), safe(x["reason"])]))
+    for x in con.execute("SELECT i.*, (SELECT coalesce(sum(amount), 0) FROM payments WHERE invoice_id = i.id AND reason = '') AS paid, (SELECT group_concat(hsn || ' at ' || (rate / 100.0) || '%: ' || printf('%.2f', t / 100.0), '; ') FROM (SELECT hsn, rate, sum(taxable) AS t FROM invoice_lines WHERE invoice_id = i.id GROUP BY hsn, rate)) AS parts FROM invoices i WHERE substr(day, 1, 7) = ? ORDER BY id", (month,)):
+        out.append(",".join([x["number"], x["day"], x["kind"], x["status"], safe(x["buyer"]), x["gstin"], x["state"], *(r(x[k]) for k in ("taxable", "cgst", "sgst", "igst", "total", "paid")), safe(x["parts"] if x["kind"] == "regular" else ""), safe(x["reason"])]))
     return "\ufeff" + "\n".join(out) + "\n"
 
 

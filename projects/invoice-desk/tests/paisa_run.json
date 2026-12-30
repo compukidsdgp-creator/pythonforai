@@ -1,7 +1,11 @@
 {
  "orders": 10000,
  "usual_way_does_not_add_up": 2556,
- "worst_paise": 3,
+ "by_paise": {
+  "1": 2382,
+  "2": 166,
+  "3": 8
+ },
  "whole_paise_does_not_add_up": 0,
  "ravi": [
   20947.52,
