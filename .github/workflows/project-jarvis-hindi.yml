@@ -25,3 +25,10 @@ jobs:
         working-directory: projects/jarvis-hindi/build_it
       - name: Every part can be loaded on this system
         run: python -c "import faster_whisper, kokoro_onnx, tkinter, jarvis, face; print('ok')"
+      - name: The one-click start stops with a clear message (no Ollama on this computer)
+        shell: bash
+        env: {CI: "1"}
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then cmd //c start_here.bat > out.txt 2>&1 && exit 1; else sh start_here.sh > out.txt 2>&1 && exit 1; fi
+          cat out.txt; grep -q "OK   All packages are here" out.txt; grep -q "STOP: Ollama is not installed" out.txt
+        working-directory: projects/jarvis-hindi/build_it

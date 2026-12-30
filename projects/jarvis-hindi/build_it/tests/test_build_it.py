@@ -13,12 +13,16 @@ HERE = Path(__file__).resolve().parents[1]
 STEPS = sorted((HERE / "steps").glob("step*.py"))
 
 
+opened = []
+
+
 class Stop(Exception):
     pass
 
 
 def run(name, heard, reply="चाँद सूरज की रोशनी से चमकता है।"):
     said, shown, asked, queue = [], [], [], list(heard)
+    opened.clear()
 
     def listen():
         if not queue:
@@ -28,6 +32,7 @@ def run(name, heard, reply="चाँद सूरज की रोशनी स
         "ears": types.SimpleNamespace(listen=listen),
         "mouth": types.SimpleNamespace(say=said.append, VOICE="hm_omega"),
         "face": types.SimpleNamespace(show=lambda who, text: shown.append((who, text))),
+        "webbrowser": types.SimpleNamespace(open=opened.append),
         "ollama": types.SimpleNamespace(chat=lambda model, messages, think: asked.append((model, messages[0]["role"], think, messages[1]["content"])) or {"message": {"content": reply}}),
     }
     old = {k: sys.modules.get(k) for k in mods}
@@ -62,22 +67,43 @@ def test_4_list_of_words(heard):
     assert run("step4", ["चाँद क्यों चमकता है"])[0] == ["यह मुझे नहीं आता।"]
 
 
-@pytest.mark.parametrize("name", ["step5", "step6", "step7"])
+def test_5_opens_youtube():
+    assert run("step5", ["जार्विस यूट्यूब खोलो"])[0] == ["यूट्यूब खोल रहा हूँ।"] and opened == ["https://www.youtube.com"]
+    assert "बजकर" in run("step5", ["टाइम बताओ"])[0][0] and not opened
+
+
+@pytest.mark.parametrize("step, points", [("step1", 1), ("step2", 1), ("step3", 2), ("step4", 3), ("step5", 4), ("step6", 6), ("step7", 6), ("step8", 7)])
+def test_check_me_sees_how_far_the_student_is(step, points, capsys):
+    import check_me
+    check_me.main(next(s for s in STEPS if s.stem.startswith(step)))
+    out = capsys.readouterr().out
+    assert f"{points} of 7" in out and ("You can build this alone" in out) == (points == 7)
+
+
+def test_check_me_explains_a_broken_file(tmp_path, capsys):
+    import check_me
+    f = tmp_path / "my_jarvis.py"
+    f.write_text("import mouth\nwhile True:\nmouth.say(1)", encoding="utf-8")
+    assert check_me.main(f) == 1 and "IndentationError" in capsys.readouterr().out
+    assert check_me.main(tmp_path / "nothing.py") == 1
+
+
+@pytest.mark.parametrize("name", ["step6", "step7", "step8"])
 def test_5_thinks_and_keeps_listening(name):
     said, shown, asked, mods = run(name, ["चाँद क्यों चमकता है", "टाइम बताओ"])
     assert said[0] == "चाँद सूरज की रोशनी से चमकता है।" and "बजकर" in said[1]
     assert asked == [("gemma4:e2b", "system", False, "चाँद क्यों चमकता है")] and len(shown) == 4
-    assert mods["mouth"].VOICE == ("hf_alpha" if name == "step6" else "hm_omega")
+    assert mods["mouth"].VOICE == ("hf_alpha" if name == "step7" else "hm_omega")
 
 
-def test_7_date():
-    assert re.fullmatch(r"आज \d+ तारीख़ है, महीना \d+।", run("step7", ["आज क्या तारीख है"])[0][0])
+def test_8_date():
+    assert re.fullmatch(r"आज \d+ तारीख़ है, महीना \d+।", run("step8", ["आज क्या तारीख है"])[0][0])
 
 
 def test_steps_are_short():
-    """The video promises about 20 lines."""
-    code = [x for x in next(s for s in STEPS if s.stem.startswith("step5")).read_text(encoding="utf-8").splitlines() if x.strip()]
-    assert 18 <= len(code) <= 21
+    """The video promises 24 lines."""
+    code = [x for x in next(s for s in STEPS if s.stem.startswith("step6")).read_text(encoding="utf-8").splitlines() if x.strip()]
+    assert len(code) == 24
 
 
 @pytest.fixture
@@ -163,6 +189,20 @@ def test_silent_microphone_gets_a_message(parts, monkeypatch):
     monkeypatch.setattr(ears.sd, "InputStream", Quiet, raising=False)
     ears.record()
     assert len(shown) == 1 and "माइक" in shown[0][1]
+
+
+def test_mouth_speaks_sentence_by_sentence(parts):
+    _, mouth, voice = parts
+    voice.spoken.clear()
+    mouth.say("चाँद चमकता है। यह सूरज की रोशनी है! ठीक?")
+    assert [t for t, *_ in voice.spoken] == ["चाँद चमकता है।", "यह सूरज की रोशनी है!", "ठीक?"]
+
+
+def test_problem_of_the_voice_is_shown(parts, monkeypatch):
+    _, mouth, voice = parts
+    monkeypatch.setattr(voice, "create", lambda *a, **k: 1 / 0)
+    with pytest.raises(ZeroDivisionError):
+        mouth.say("नमस्ते")
 
 
 def test_only_listed_packages():

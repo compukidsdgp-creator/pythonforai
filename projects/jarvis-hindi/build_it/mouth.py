@@ -1,5 +1,8 @@
 """Mouth, ready to use:  mouth.say("नमस्ते")
 Kokoro, an open voice model, speaks Hindi on this computer. Read it later, you do not need to change it."""
+import queue
+import re
+import threading
 from pathlib import Path
 
 import requests
@@ -34,8 +37,22 @@ _voice = Kokoro(_file("kokoro-v1.0.onnx"), _file("voices-v1.0.bin"))
 
 
 def say(text):
-    sound, rate = _voice.create(face.clean(text), voice=VOICE, lang="hi")
-    face.state("speaking")
-    sd.play(sound, rate)
-    sd.wait()                                                  # wait, or Jarvis hears himself
+    """Speaks sentence by sentence: the second one is made while you already hear the first."""
+    parts = [p for p in re.split(r"(?<=[।.!?])\s+", face.clean(text)) if re.search(r"\w", p)]
+    made = queue.Queue()
+
+    def make():
+        try:
+            for p in parts:
+                made.put(_voice.create(p, voice=VOICE, lang="hi"))
+        except Exception as e:                                 # shown below, in your own program
+            made.put(e)
+        made.put(None)
+    threading.Thread(target=make, daemon=True).start()
+    while (sound := made.get()) is not None:
+        if isinstance(sound, Exception):
+            raise sound
+        face.state("speaking")
+        sd.play(*sound)
+        sd.wait()                                              # wait, or Jarvis hears himself
     face.state("thinking")

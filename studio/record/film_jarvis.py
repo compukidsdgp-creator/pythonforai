@@ -230,7 +230,7 @@ def shot(name):
     im.resize((960, 540)).save(OUT / f"look_{name}.jpg", quality=70)
 
 
-HELLO, TIME_Q, TIME_2, MOON, EXAM, PYTHON = [x["me"] for x in json.loads((ROOT / "studio/specs/pfa_jarvis_ask.json").read_text(encoding="utf-8"))["scenes"][0]["say"]]
+HELLO, TIME_Q, TIME_2, MOON, EXAM, PYTHON, YOUTUBE = [x["me"] for x in json.loads((ROOT / "studio/specs/pfa_jarvis_ask.json").read_text(encoding="utf-8"))["scenes"][0]["say"]]
 def heard():
     """What Whisper wrote last, as it stands in the window of Jarvis."""
     lines = [json.loads(x) for x in TALK.read_text(encoding="utf-8").splitlines()]

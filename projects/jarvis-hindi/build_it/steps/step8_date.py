@@ -2,9 +2,11 @@ import mouth
 import ears
 import face
 import ollama
+import webbrowser
 from datetime import datetime
 
 TIME = ["समय", "टाइम"]
+OPEN = ["यूट्यूब", "यूटयूब", "youtube"]
 DATE = ["तारीख", "तारीख़", "डेट"]
 RULE = "तुम्हारा नाम जार्विस है। आसान हिंदी में, दो छोटे वाक्यों में जवाब दो।"
 
@@ -15,6 +17,9 @@ while True:
     if any(word in text for word in TIME):
         now = datetime.now()
         answer = f"अभी {now.hour} बजकर {now.minute} मिनट हुए हैं।"
+    elif any(word in text for word in OPEN):
+        webbrowser.open("https://www.youtube.com")
+        answer = "यूट्यूब खोल रहा हूँ।"
     elif any(word in text for word in DATE):
         now = datetime.now()
         answer = f"आज {now.day} तारीख़ है, महीना {now.month}।"

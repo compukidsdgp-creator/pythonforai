@@ -1,5 +1,7 @@
 """Ears, ready to use:  text = ears.listen()
 It records until you stop talking, and turns the speech into Hindi text on this computer. Read it later, you do not need to change it."""
+import sys
+import threading
 from pathlib import Path
 
 import numpy as np
@@ -28,6 +30,7 @@ for name in ("config.json", "preprocessor_config.json", "tokenizer.json", "vocab
         except requests.RequestException as e:
             raise SystemExit(f"The download stopped ({type(e).__name__}). Check the internet and run this again.")
         (FOLDER / (name + ".part")).rename(FOLDER / name)
+_woken = False
 _model = WhisperModel(str(FOLDER), device="cpu", compute_type="int8")
 
 
@@ -56,7 +59,19 @@ def record():
     return np.concatenate(said)
 
 
+def _wake():
+    """The AI model needs time to come into memory. This starts it while you ask your first question."""
+    try:
+        sys.modules["ollama"].chat("gemma4:e2b", [])
+    except Exception:                                          # your own ollama.chat() shows the reason
+        pass
+
+
 def listen():
+    global _woken
+    if "ollama" in sys.modules and not _woken:
+        _woken = True
+        threading.Thread(target=_wake, daemon=True).start()
     while True:                                                # a cough or a door gives no words: listen again
         parts, _ = _model.transcribe(record(), language="hi", initial_prompt=HINT or None, condition_on_previous_text=False, vad_filter=True)
         text = " ".join(p.text.strip() for p in parts).strip()
