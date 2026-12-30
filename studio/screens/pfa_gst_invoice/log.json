@@ -179,17 +179,17 @@
   "Now open the desk:  streamlit run desk.py --server.address localhost"
  ],
  "csv": [
-  "number,date,kind,status,buyer,gstin,state,taxable,cgst,sgst,igst,total,paid,reason",
-  "INV/26-27/001,2026-12-30,regular,paid,\"Joya Sen\",,West Bengal,25200.00,630.00,630.00,0.00,26460.00,26460.00,\"\"",
-  "INV/26-27/002,2026-12-30,regular,open,\"Kabir Das\",20BBBBB0000B1Z7,Jharkhand,2640.00,0.00,0.00,132.00,2772.00,0.00,\"\"",
-  "INV/26-27/003,2026-12-30,regular,cancelled,\"Meera Pal\",,West Bengal,1830.00,45.75,45.75,0.00,1921.50,0.00,\"Wrong state chosen\"",
-  "INV/26-27/004,2026-12-30,regular,open,\"Ravi Ghosh\",,West Bengal,19950.00,498.75,498.75,0.00,20947.50,0.00,\"\""
+  "number,date,kind,status,buyer,gstin,state,taxable,cgst,sgst,igst,total,paid,taxable by HSN and rate,reason",
+  "INV/26-27/001,2026-12-30,regular,paid,\"Joya Sen\",,West Bengal,25200.00,630.00,630.00,0.00,26460.00,26460.00,\"6211 at 5.0%: 25200.00\",\"\"",
+  "INV/26-27/002,2026-12-30,regular,open,\"Kabir Das\",20BBBBB0000B1Z7,Jharkhand,2640.00,0.00,0.00,132.00,2772.00,0.00,\"6109 at 5.0%: 2640.00\",\"\"",
+  "INV/26-27/003,2026-12-30,regular,cancelled,\"Meera Pal\",,West Bengal,1830.00,45.75,45.75,0.00,1921.50,0.00,\"6211 at 5.0%: 1470.00; 6214 at 5.0%: 360.00\",\"Wrong state chosen\"",
+  "INV/26-27/004,2026-12-30,regular,open,\"Ravi Ghosh\",,West Bengal,19950.00,498.75,498.75,0.00,20947.50,0.00,\"6109 at 5.0%: 19950.00\",\"\""
  ],
  "outbox": [
   "INV-26-27-001.eml",
   "INV-26-27-001.pdf"
  ],
- "mail": "From: shop@example.com\nTo: joya@example.com\nSubject: Invoice INV/26-27/001 from Demo Kapda Ghar\nMessage-ID: <179860463390.3168.305338342399387249@quotation.local>\nDate: Wed, 30 Dec 2026 04:23:53 +0000\nMIME-Version: 1.0\nContent-Type: multipart/mixed; boundary=\"===============8996767851327077600==\"\n\n--===============8996767851327077600==\nContent-Type: text/plain; charset=\"utf-8\"\nContent-Transfer-Encoding: quoted-printable\n\nHello Joya,\n\nthank you for your order. Our invoice INV/26-27/001 over =E2=82=B926,460 is a=\nttached.\nPay by UPI or bank transfer. Please write the invoice number into the note.\n\nTeam Demo Kapda Ghar\n\n--===============8996767851327077600==\n",
+ "mail": "From: shop@example.com\nTo: joya@example.com\nSubject: Invoice INV/26-27/001 from Demo Kapda Ghar\nMessage-ID: <179860504964.3159.15250479219120779372@quotation.local>\nDate: Wed, 30 Dec 2026 04:30:49 +0000\nMIME-Version: 1.0\nContent-Type: multipart/mixed; boundary=\"===============5067458485294568329==\"\n\n--===============5067458485294568329==\nContent-Type: text/plain; charset=\"utf-8\"\nContent-Transfer-Encoding: quoted-printable\n\nHello Joya,\n\nthank you for your order. Our invoice INV/26-27/001 over =E2=82=B926,460 is a=\nttached.\nPay by UPI or bank transfer. Please write the invoice number into the note.\n\nTeam Demo Kapda Ghar\n\n--===============5067458485294568329==\n",
  "five_clicks": [
   "INV/26-27/005 new invoice",
   "INV/26-27/005 the same invoice",
@@ -201,7 +201,11 @@
   "{",
   " \"orders\": 10000,",
   " \"usual_way_does_not_add_up\": 2556,",
-  " \"worst_paise\": 3,",
+  " \"by_paise\": {",
+  "  \"1\": 2382,",
+  "  \"2\": 166,",
+  "  \"3\": 8",
+  " },",
   " \"whole_paise_does_not_add_up\": 0,",
   " \"ravi\": [",
   "  20947.52,",
