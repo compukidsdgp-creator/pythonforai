@@ -11,7 +11,15 @@
   "kabir",
   "meera",
   "joya",
-  "joya_pdf"
+  "joya_pdf",
+  "joya_sent",
+  "sent",
+  "sent_after_new_price",
+  "ordered",
+  "orders_new",
+  "orders_in_work",
+  "orders_ready",
+  "orders_delivered"
  ],
  "places": {
   "open_lata": [
@@ -70,7 +78,7 @@
   ],
   "show_pdf": [
    392,
-   700.359375,
+   840.359375,
    108,
    40
   ],
@@ -78,6 +86,42 @@
    804,
    430.359375,
    157,
+   40
+  ],
+  "tab_Sent": [
+   149,
+   195.984375,
+   62,
+   32
+  ],
+  "yes": [
+   883.8125,
+   259.984375,
+   300.1875,
+   40
+  ],
+  "tab_Orders": [
+   210,
+   267.984375,
+   77,
+   32
+  ],
+  "to_in_work": [
+   922.671875,
+   395.15625,
+   261.328125,
+   40
+  ],
+  "to_ready": [
+   922.671875,
+   283.171875,
+   261.328125,
+   40
+  ],
+  "to_delivered": [
+   922.671875,
+   283.171875,
+   261.328125,
    40
   ]
  },
@@ -109,11 +153,11 @@
    "total": "Total ₹1,830"
   },
   "joya": {
-   "warnings": [
-    "⚠️\n\nNot in the price list: school function kurtas. Answer this wish yourself."
-   ],
+   "warnings": [],
    "total": "Total ₹25,200"
-  }
+  },
+  "after_new_price": "Q-2026-001 · Joya Sen · ₹25,200",
+  "orders": "Quotation desk · Demo Kapda Ghar\n\nPractice: no mailbox is connected. PDFs and mails go into the folder outbox, nothing is sent.\n\nDrafts\n\nSent\n\nOrders\n\nO-2026-002 · Kabir Das · ₹2,640\n\n8 × T-shirt (L, white) · 4 × T-shirt (L, black) · needed: Kab tak mil jayega? · from Q-2026-002\n\n🟡 in work\n\n→ ready\n\nO-2026-003 · Meera Pal · ₹1,830\n\n1 × Dupatta (red) · 1 × Dupatta (green) · 3 × Cotton kurta (S) · from Q-2026-003\n\n⚪ new\n\n→ in work\n\nO-2026-001 · Joya Sen · ₹25,200\n\n20 × Cotton kurta (M, navy blue) · 25 × Cotton kurta (L, navy blue) · 15 × Cotton kurta (XL, navy blue) · needed: before 12 March · from Q-2026-001\n\n✅ delivered"
  },
  "practice": [
   "The AI reads 5 invented requests. It needs up to a minute for each one.",
@@ -123,7 +167,6 @@
   "   25 × Cotton kurta  L, navy blue               ₹420   ₹10,500",
   "   15 × Cotton kurta  XL, navy blue              ₹420    ₹6,300",
   "      delivery ₹0, total ₹25,200, needed: before 12 March",
-  "  !  Not in the price list: school function kurtas. Answer this wish yourself.",
   "",
   "Q-2026-002  Kabir Das",
   "    8 × T-shirt       L, white                   ₹220    ₹1,760",
@@ -152,9 +195,33 @@
   "Now open the desk:  streamlit run desk.py --server.address localhost",
   ""
  ],
- "practice_s": 131,
+ "practice_s": 56,
  "pdf_size": [
   808,
   1143
+ ],
+ "outbox": [
+  "Q-2026-001.eml",
+  "Q-2026-001.pdf"
+ ],
+ "mail": "From: shop@example.com\nTo: joya@example.com\nSubject: Quotation Q-2026-001 from Demo Kapda Ghar\nMessage-ID: <179860015042.2950.17403940985698835437@quotation.local>\nDate: Wed, 30 Dec 2026 14:09:10 +1100\nMIME-Version: 1.0\nContent-Type: multipart/mixed; boundary=\"===============6002479609885312718==\"\n\n--===============6002479609885312718==\nContent-Type: text/plain; charset=\"utf-8\"\nContent-Transfer-Encoding: quoted-printable\n\nHello Joya,\n\nthank you for your request. Our quotation Q-2026-001 over =E2=82=B925,200 is =\nattached. It is valid until 09 January 2027.\nIf it is all right for you, please answer with: yes.\n\nTeam Demo Kapda Ghar\n\n--===============6002479609885312718==\n",
+ "five_clicks": [
+  "click: O-2026-004 new order",
+  "click: O-2026-004 the same order",
+  "click: O-2026-004 the same order",
+  "click: O-2026-004 the same order",
+  "click: O-2026-004 the same order"
+ ],
+ "print_prices": "product,from,price\nVisiting cards,1,3\nVisiting cards,500,1.80\nPoster A3,1,60\nPoster A3,20,45\n",
+ "print": [
+  "The AI reads 1 invented request. It needs up to a minute for each one.",
+  "",
+  "Q-2026-001  Rima Bose",
+  "  500 × Visiting cards thick paper               ₹1.80      ₹900",
+  "   25 × Poster A3     A3                          ₹45    ₹1,125",
+  "      delivery ₹0, total ₹2,025, needed: before Monday",
+  "",
+  "Now open the desk:  streamlit run desk.py --server.address localhost",
+  ""
  ]
 }
