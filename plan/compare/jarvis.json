@@ -1,7 +1,7 @@
 {
  "date": "2026-12-30",
- "found": 218,
- "fitting": 98,
+ "found": 219,
+ "fitting": 104,
  "videos": [
   {
    "id": "mrgN2-IkTb0",
@@ -34,15 +34,17 @@
    "code": true,
    "read": 53,
    "themes": {
-    "stuck": 4,
+    "stuck": 1,
     "code_wanted": 1,
     "too_fast": 2,
     "api_cost": 7,
     "next_wanted": 1,
     "hindi_wanted": 0,
     "slow_answer": 0,
-    "praise_teaching": 1,
-    "it_works": 2
+    "praise_teaching": 0,
+    "it_works": 2,
+    "wants_to_learn": 0,
+    "my_laptop": 6
    }
   },
   {
@@ -63,15 +65,17 @@
    "code": true,
    "read": 62,
    "themes": {
-    "stuck": 3,
+    "stuck": 2,
     "code_wanted": 1,
     "too_fast": 1,
     "api_cost": 20,
     "next_wanted": 1,
     "hindi_wanted": 0,
     "slow_answer": 0,
-    "praise_teaching": 2,
-    "it_works": 3
+    "praise_teaching": 1,
+    "it_works": 3,
+    "wants_to_learn": 1,
+    "my_laptop": 1
    }
   },
   {
@@ -83,10 +87,11 @@
    "views": 241238,
    "per_day": 26804.2,
    "likes_per_1000": 0.0,
-   "comments": 1041,
+   "comments": 1042,
    "lang": "hi",
    "groups": [
-    "hindi"
+    "hindi",
+    "world"
    ],
    "chapters": [
     "00:00 — Meet ITACHI: My Own JARVIS AI",
@@ -98,15 +103,17 @@
    "code": true,
    "read": 300,
    "themes": {
-    "stuck": 44,
+    "stuck": 26,
     "code_wanted": 8,
     "too_fast": 1,
     "api_cost": 16,
     "next_wanted": 4,
     "hindi_wanted": 1,
     "slow_answer": 3,
-    "praise_teaching": 2,
-    "it_works": 4
+    "praise_teaching": 0,
+    "it_works": 4,
+    "wants_to_learn": 2,
+    "my_laptop": 14
    }
   },
   {
@@ -145,7 +152,9 @@
     "hindi_wanted": 0,
     "slow_answer": 0,
     "praise_teaching": 0,
-    "it_works": 1
+    "it_works": 1,
+    "wants_to_learn": 0,
+    "my_laptop": 0
    }
   },
   {
@@ -154,8 +163,8 @@
    "channel": "Huy Vector",
    "date": "2026-08-27",
    "minutes": 8.3,
-   "views": 2100528,
-   "per_day": 16939.7,
+   "views": 2100583,
+   "per_day": 16940.2,
    "likes_per_1000": 13.2,
    "comments": 818,
    "lang": "en",
@@ -166,15 +175,17 @@
    "code": false,
    "read": 300,
    "themes": {
-    "stuck": 16,
+    "stuck": 7,
     "code_wanted": 4,
     "too_fast": 2,
     "api_cost": 9,
     "next_wanted": 0,
     "hindi_wanted": 0,
     "slow_answer": 2,
-    "praise_teaching": 4,
-    "it_works": 6
+    "praise_teaching": 0,
+    "it_works": 6,
+    "wants_to_learn": 3,
+    "my_laptop": 0
    }
   },
   {
@@ -183,8 +194,8 @@
    "channel": "ZEON FLOW",
    "date": "2026-12-27",
    "minutes": 4.6,
-   "views": 47781,
-   "per_day": 15927.0,
+   "views": 47798,
+   "per_day": 15932.7,
    "likes_per_1000": 11.2,
    "comments": 247,
    "lang": "en",
@@ -204,7 +215,7 @@
    "code": true,
    "read": 90,
    "themes": {
-    "stuck": 13,
+    "stuck": 11,
     "code_wanted": 0,
     "too_fast": 1,
     "api_cost": 10,
@@ -212,7 +223,9 @@
     "hindi_wanted": 0,
     "slow_answer": 0,
     "praise_teaching": 0,
-    "it_works": 0
+    "it_works": 0,
+    "wants_to_learn": 0,
+    "my_laptop": 0
    }
   },
   {
@@ -233,15 +246,17 @@
    "code": false,
    "read": 300,
    "themes": {
-    "stuck": 0,
+    "stuck": 1,
     "code_wanted": 0,
     "too_fast": 0,
     "api_cost": 0,
     "next_wanted": 3,
     "hindi_wanted": 0,
     "slow_answer": 0,
-    "praise_teaching": 1,
-    "it_works": 11
+    "praise_teaching": 0,
+    "it_works": 11,
+    "wants_to_learn": 0,
+    "my_laptop": 1
    }
   },
   {
@@ -270,15 +285,17 @@
    "code": true,
    "read": 212,
    "themes": {
-    "stuck": 53,
+    "stuck": 33,
     "code_wanted": 1,
     "too_fast": 3,
     "api_cost": 33,
     "next_wanted": 1,
     "hindi_wanted": 0,
     "slow_answer": 2,
-    "praise_teaching": 3,
-    "it_works": 5
+    "praise_teaching": 0,
+    "it_works": 5,
+    "wants_to_learn": 0,
+    "my_laptop": 6
    }
   },
   {
@@ -287,12 +304,13 @@
    "channel": "J.A.R.V.I.S",
    "date": "2026-11-20",
    "minutes": 6.4,
-   "views": 314365,
-   "per_day": 8060.6,
+   "views": 314387,
+   "per_day": 8061.2,
    "likes_per_1000": 8.9,
    "comments": 492,
    "lang": "en",
    "groups": [
+    "hindi",
     "world"
    ],
    "chapters": [
@@ -307,15 +325,17 @@
    "code": true,
    "read": 300,
    "themes": {
-    "stuck": 94,
+    "stuck": 61,
     "code_wanted": 3,
     "too_fast": 0,
     "api_cost": 7,
     "next_wanted": 0,
     "hindi_wanted": 0,
     "slow_answer": 0,
-    "praise_teaching": 1,
-    "it_works": 8
+    "praise_teaching": 0,
+    "it_works": 8,
+    "wants_to_learn": 1,
+    "my_laptop": 9
    }
   },
   {
@@ -350,15 +370,17 @@
    "code": true,
    "read": 168,
    "themes": {
-    "stuck": 13,
+    "stuck": 5,
     "code_wanted": 1,
     "too_fast": 4,
     "api_cost": 19,
     "next_wanted": 1,
     "hindi_wanted": 0,
     "slow_answer": 5,
-    "praise_teaching": 6,
-    "it_works": 1
+    "praise_teaching": 0,
+    "it_works": 1,
+    "wants_to_learn": 5,
+    "my_laptop": 22
    }
   },
   {
@@ -398,49 +420,40 @@
     "hindi_wanted": 0,
     "slow_answer": 0,
     "praise_teaching": 0,
-    "it_works": 0
+    "it_works": 0,
+    "wants_to_learn": 0,
+    "my_laptop": 0
    }
   },
   {
-   "id": "bl9646MVDA4",
-   "title": "a JARVIS that actually works",
-   "channel": "Ken Kai does AI",
-   "date": "2026-11-08",
-   "minutes": 5.0,
-   "views": 285644,
-   "per_day": 5600.9,
-   "likes_per_1000": 12.4,
-   "comments": 456,
-   "lang": "",
+   "id": "iYct5-G6c0U",
+   "title": "I Built My Own JARVIS AI with GPT-6.3 Astra",
+   "channel": "ClickLytics",
+   "date": "2026-12-21",
+   "minutes": 10.7,
+   "views": 54677,
+   "per_day": 6075.2,
+   "likes_per_1000": 10.8,
+   "comments": 111,
+   "lang": "en-US",
    "groups": [
     "world"
    ],
-   "chapters": [
-    "00:00 Jarvis Demo: Visual Explanations",
-    "00:34 Why I Built Another Jarvis",
-    "01:10 Using It On-Screen: Identify, Scale, Explain",
-    "02:04 Replies & Reminders",
-    "02:37 Memory & Models (GG Framework)",
-    "02:47 5 Characters with Custom Voices",
-    "03:02 Size Options: Default, Small & Cursor",
-    "03:22 Text vs Voice Mode (Only ~$2 Spent)",
-    "03:39 How to Install (Mac & Windows)",
-    "04:00 Onboarding: Look, Permissions, AI Provider",
-    "04:38 Modify It Yourself (Dev Setup)",
-    "04:53 Issues & Pull Requests"
-   ],
+   "chapters": [],
    "code": true,
-   "read": 254,
+   "read": 54,
    "themes": {
-    "stuck": 37,
+    "stuck": 6,
     "code_wanted": 2,
-    "too_fast": 2,
-    "api_cost": 45,
+    "too_fast": 1,
+    "api_cost": 2,
     "next_wanted": 0,
-    "hindi_wanted": 1,
+    "hindi_wanted": 0,
     "slow_answer": 0,
-    "praise_teaching": 4,
-    "it_works": 3
+    "praise_teaching": 0,
+    "it_works": 1,
+    "wants_to_learn": 0,
+    "my_laptop": 0
    }
   },
   {
@@ -461,15 +474,17 @@
    "code": true,
    "read": 300,
    "themes": {
-    "stuck": 43,
+    "stuck": 4,
     "code_wanted": 8,
     "too_fast": 4,
     "api_cost": 36,
     "next_wanted": 0,
     "hindi_wanted": 0,
     "slow_answer": 2,
-    "praise_teaching": 8,
-    "it_works": 7
+    "praise_teaching": 0,
+    "it_works": 7,
+    "wants_to_learn": 5,
+    "my_laptop": 10
    }
   },
   {
@@ -478,8 +493,8 @@
    "channel": "Daulat Hussain",
    "date": "2026-11-14",
    "minutes": 82.5,
-   "views": 131949,
-   "per_day": 2868.5,
+   "views": 131955,
+   "per_day": 2868.6,
    "likes_per_1000": 10.8,
    "comments": 42,
    "lang": "en-GB",
@@ -509,7 +524,40 @@
     "hindi_wanted": 0,
     "slow_answer": 0,
     "praise_teaching": 0,
-    "it_works": 0
+    "it_works": 0,
+    "wants_to_learn": 0,
+    "my_laptop": 0
+   }
+  },
+  {
+   "id": "cp41jdgFBDg",
+   "title": "I Built My Own Jarvis with Claude Code (No Code Setup)",
+   "channel": "Outskill",
+   "date": "2026-10-17",
+   "minutes": 19.3,
+   "views": 199697,
+   "per_day": 2698.6,
+   "likes_per_1000": 11.3,
+   "comments": 105,
+   "lang": "en",
+   "groups": [
+    "world"
+   ],
+   "chapters": [],
+   "code": true,
+   "read": 67,
+   "themes": {
+    "stuck": 3,
+    "code_wanted": 2,
+    "too_fast": 0,
+    "api_cost": 8,
+    "next_wanted": 1,
+    "hindi_wanted": 0,
+    "slow_answer": 0,
+    "praise_teaching": 2,
+    "it_works": 1,
+    "wants_to_learn": 0,
+    "my_laptop": 1
    }
   },
   {
@@ -524,6 +572,7 @@
    "comments": 529,
    "lang": "en-US",
    "groups": [
+    "hindi",
     "world"
    ],
    "chapters": [
@@ -550,15 +599,17 @@
    "code": true,
    "read": 243,
    "themes": {
-    "stuck": 65,
+    "stuck": 42,
     "code_wanted": 3,
     "too_fast": 1,
     "api_cost": 19,
     "next_wanted": 1,
     "hindi_wanted": 0,
     "slow_answer": 0,
-    "praise_teaching": 3,
-    "it_works": 6
+    "praise_teaching": 0,
+    "it_works": 6,
+    "wants_to_learn": 3,
+    "my_laptop": 8
    }
   },
   {
@@ -567,7 +618,7 @@
    "channel": "Sachdeva AI",
    "date": "2025-05-10",
    "minutes": 4.8,
-   "views": 1321299,
+   "views": 1321303,
    "per_day": 2205.8,
    "likes_per_1000": 27.4,
    "comments": 1336,
@@ -580,15 +631,17 @@
    "code": true,
    "read": 300,
    "themes": {
-    "stuck": 63,
+    "stuck": 46,
     "code_wanted": 4,
     "too_fast": 1,
     "api_cost": 20,
     "next_wanted": 6,
     "hindi_wanted": 1,
     "slow_answer": 1,
-    "praise_teaching": 9,
-    "it_works": 5
+    "praise_teaching": 1,
+    "it_works": 5,
+    "wants_to_learn": 8,
+    "my_laptop": 3
    }
   },
   {
@@ -609,15 +662,17 @@
    "code": true,
    "read": 300,
    "themes": {
-    "stuck": 36,
+    "stuck": 18,
     "code_wanted": 0,
     "too_fast": 6,
     "api_cost": 13,
     "next_wanted": 4,
     "hindi_wanted": 0,
     "slow_answer": 4,
-    "praise_teaching": 16,
-    "it_works": 9
+    "praise_teaching": 6,
+    "it_works": 9,
+    "wants_to_learn": 1,
+    "my_laptop": 21
    }
   },
   {
@@ -638,15 +693,17 @@
    "code": true,
    "read": 24,
    "themes": {
-    "stuck": 4,
+    "stuck": 2,
     "code_wanted": 0,
     "too_fast": 0,
     "api_cost": 0,
     "next_wanted": 5,
     "hindi_wanted": 0,
     "slow_answer": 0,
-    "praise_teaching": 1,
-    "it_works": 0
+    "praise_teaching": 0,
+    "it_works": 0,
+    "wants_to_learn": 0,
+    "my_laptop": 0
    }
   },
   {
@@ -680,8 +737,10 @@
     "next_wanted": 0,
     "hindi_wanted": 0,
     "slow_answer": 3,
-    "praise_teaching": 1,
-    "it_works": 0
+    "praise_teaching": 0,
+    "it_works": 0,
+    "wants_to_learn": 1,
+    "my_laptop": 0
    }
   },
   {
@@ -690,7 +749,7 @@
    "channel": "FatihMakes",
    "date": "2026-05-17",
    "minutes": 9.4,
-   "views": 447423,
+   "views": 447427,
    "per_day": 1971.0,
    "likes_per_1000": 14.3,
    "comments": 717,
@@ -703,15 +762,53 @@
    "code": true,
    "read": 300,
    "themes": {
-    "stuck": 111,
+    "stuck": 66,
     "code_wanted": 2,
     "too_fast": 3,
     "api_cost": 24,
     "next_wanted": 1,
     "hindi_wanted": 0,
     "slow_answer": 2,
-    "praise_teaching": 5,
-    "it_works": 7
+    "praise_teaching": 1,
+    "it_works": 7,
+    "wants_to_learn": 2,
+    "my_laptop": 11
+   }
+  },
+  {
+   "id": "jn-RlvINdTw",
+   "title": "Build AI Voice Agents & Start Making Money (Full Course)",
+   "channel": "WsCube Tech",
+   "date": "2026-07-28",
+   "minutes": 34.6,
+   "views": 290760,
+   "per_day": 1875.9,
+   "likes_per_1000": 22.1,
+   "comments": 517,
+   "lang": "hi",
+   "groups": [
+    "world"
+   ],
+   "chapters": [
+    "00:00:00  Introduction",
+    "00:01:54  What is an AI Voice Agent?",
+    "00:04:48  How to Create AI Voice Agent? ",
+    "00:26:59  How to make money from an AI Voice Agent"
+   ],
+   "code": false,
+   "read": 300,
+   "themes": {
+    "stuck": 1,
+    "code_wanted": 1,
+    "too_fast": 2,
+    "api_cost": 7,
+    "next_wanted": 9,
+    "hindi_wanted": 0,
+    "slow_answer": 1,
+    "praise_teaching": 0,
+    "it_works": 1,
+    "wants_to_learn": 2,
+    "my_laptop": 0
    }
   },
   {
@@ -748,15 +845,48 @@
    "code": true,
    "read": 300,
    "themes": {
-    "stuck": 27,
+    "stuck": 9,
     "code_wanted": 0,
     "too_fast": 9,
     "api_cost": 7,
     "next_wanted": 1,
     "hindi_wanted": 0,
     "slow_answer": 2,
-    "praise_teaching": 8,
-    "it_works": 8
+    "praise_teaching": 3,
+    "it_works": 8,
+    "wants_to_learn": 1,
+    "my_laptop": 15
+   }
+  },
+  {
+   "id": "cQqOkx5qnWo",
+   "title": "How To Make A Jarvis",
+   "channel": "jaredrhod",
+   "date": "2026-07-07",
+   "minutes": 4.2,
+   "views": 262293,
+   "per_day": 1498.8,
+   "likes_per_1000": 49.2,
+   "comments": 539,
+   "lang": "en-US",
+   "groups": [
+    "world"
+   ],
+   "chapters": [],
+   "code": true,
+   "read": 300,
+   "themes": {
+    "stuck": 5,
+    "code_wanted": 1,
+    "too_fast": 2,
+    "api_cost": 11,
+    "next_wanted": 1,
+    "hindi_wanted": 0,
+    "slow_answer": 0,
+    "praise_teaching": 1,
+    "it_works": 8,
+    "wants_to_learn": 2,
+    "my_laptop": 4
    }
   },
   {
@@ -785,15 +915,17 @@
    "code": false,
    "read": 300,
    "themes": {
-    "stuck": 35,
+    "stuck": 19,
     "code_wanted": 1,
     "too_fast": 0,
     "api_cost": 6,
     "next_wanted": 4,
     "hindi_wanted": 1,
     "slow_answer": 2,
-    "praise_teaching": 2,
-    "it_works": 1
+    "praise_teaching": 0,
+    "it_works": 1,
+    "wants_to_learn": 0,
+    "my_laptop": 3
    }
   },
   {
@@ -834,115 +966,17 @@
    "code": true,
    "read": 300,
    "themes": {
-    "stuck": 102,
+    "stuck": 74,
     "code_wanted": 2,
     "too_fast": 0,
     "api_cost": 1,
     "next_wanted": 6,
     "hindi_wanted": 0,
     "slow_answer": 0,
-    "praise_teaching": 14,
-    "it_works": 11
-   }
-  },
-  {
-   "id": "j1uT_vGvXjI",
-   "title": "Instal free JARVIS AI in your android Phone! 🤯 | Full Setup Features (Hindi)",
-   "channel": "h4harshill",
-   "date": "2026-11-07",
-   "minutes": 12.3,
-   "views": 66234,
-   "per_day": 1249.7,
-   "likes_per_1000": 13.2,
-   "comments": 158,
-   "lang": "hi",
-   "groups": [
-    "hindi"
-   ],
-   "chapters": [],
-   "code": true,
-   "read": 69,
-   "themes": {
-    "stuck": 18,
-    "code_wanted": 1,
-    "too_fast": 1,
-    "api_cost": 4,
-    "next_wanted": 0,
-    "hindi_wanted": 1,
-    "slow_answer": 0,
-    "praise_teaching": 1,
-    "it_works": 0
-   }
-  },
-  {
-   "id": "PBTzoiGjW3s",
-   "title": "Turn Your Laptop Into JARVIS! 🤖 FREE AI Assistant",
-   "channel": "Earnastic",
-   "date": "2026-09-18",
-   "minutes": 6.1,
-   "views": 119713,
-   "per_day": 1162.3,
-   "likes_per_1000": 7.4,
-   "comments": 56,
-   "lang": "hi",
-   "groups": [
-    "hindi"
-   ],
-   "chapters": [],
-   "code": false,
-   "read": 32,
-   "themes": {
-    "stuck": 6,
-    "code_wanted": 0,
-    "too_fast": 0,
-    "api_cost": 3,
-    "next_wanted": 0,
-    "hindi_wanted": 0,
-    "slow_answer": 0,
-    "praise_teaching": 0,
-    "it_works": 1
-   }
-  },
-  {
-   "id": "s_8b5iq4Rvk",
-   "title": "J.A.R.V.I.S - OpenAI + Python  Powered AI Desktop Assistant that Talks Like a Human (FROM SCRATCH!)",
-   "channel": "CodeWithHarry",
-   "date": "2023-05-14",
-   "minutes": 81.5,
-   "views": 1469660,
-   "per_day": 1108.3,
-   "likes_per_1000": 21.8,
-   "comments": 1806,
-   "lang": "hi",
-   "groups": [
-    "hindi",
-    "world"
-   ],
-   "chapters": [
-    "00:00:00 Introduction",
-    "00:00:36 Installing PyCharm",
-    "00:04:34 Setting up the Project",
-    "00:05:54 Installing Required Packages in Mac",
-    "00:10:12 Installing PyCharm and Packages in Windows",
-    "00:12:58 Coding the Basic App",
-    "00:23:06 Making Jarvis do Tasks",
-    "00:43:40 Using OpenAI to make JARVIS more Advanced",
-    "01:03:46 Code Whisperer AI",
-    "01:07:19 Making Jarvis Talk to the user",
-    "01:17:20 Conclusion and where to go from here"
-   ],
-   "code": true,
-   "read": 300,
-   "themes": {
-    "stuck": 158,
-    "code_wanted": 2,
-    "too_fast": 4,
-    "api_cost": 14,
-    "next_wanted": 4,
-    "hindi_wanted": 2,
-    "slow_answer": 1,
-    "praise_teaching": 5,
-    "it_works": 2
+    "praise_teaching": 3,
+    "it_works": 11,
+    "wants_to_learn": 5,
+    "my_laptop": 6
    }
   }
  ]
