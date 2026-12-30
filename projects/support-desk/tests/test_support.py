@@ -112,18 +112,26 @@ def test_the_board_shows_the_earliest_deadline_first(con):
 # ---- the draft and the comparison
 def test_every_number_must_stand_in_the_used_paragraphs():
     f = lambda a, *used, mail="": support.compare(a, [no(u) for u in used], DOCS, mail)
-    assert f("You can exchange it within 7 days with the bill.", "Exchange") == []
+    assert f("You can exchange it within 7 days with the bill, if the label is on.", "Exchange") == []
     assert f("Free from 1500 rupees.", "Delivery time and cost") == []
-    assert f("You get it in 3 days.", "Exchange") == ["“3” is not in your documents."]
-    assert f("We return the extra amount within 7 days.", "Paid two times") == ["“7” is not in your documents."]
+    assert f("You can exchange it, if you have 99 labels.", "Exchange") == ["“99” is not in your documents."]
+    assert f("We return the extra amount within 7 days.", "Paid two times") == ["“7” stands in “Exchange”, but the AI did not name this paragraph."]
     assert f("Your order 1042 is late.", "Late parcel", mail="order 1042") == ["“1042” comes only from the customer’s mail."]
 
 
 def test_every_promise_must_stand_there_too():
     f = lambda a, *used: support.compare(a, [no(u) for u in used], DOCS, "")
-    assert len(f("We will refund it.", "Exchange")) == 1 and len(f("We give you a discount.", "Sizes")) == 1
+    assert len(f("We will refund it, if you want.", "Exchange")) == 1 and f("We refund the extra amount.", "Paid two times") == [] and len(f("We give you a discount.", "Sizes")) == 1
     assert f("Feel at ease, it is a freedom.", "Sizes") == []
     assert "Answer this one yourself" in f("A colleague will check it.")[0]
+
+
+def test_the_mistake_of_our_first_test_is_found_now():
+    """The customer did not like the colour. The AI promised the money. The rule says: only if we do not have the right item."""
+    x = next(x for x in json.loads((ROOT / "tests/first_run.json").read_text(encoding="utf-8"))["rows"] if x["subject"] == "Money back please")
+    assert x["warnings"] == [] and "We will return your money by UPI within 5 working days" in x["answer"]
+    now = support.compare(x["answer"], [no(t) for t in x["used"]], DOCS, x["text"])
+    assert len(now) == 1 and "If we do not have the right item" in now[0]
 
 
 def test_a_wrong_number_of_the_ai_is_thrown_away(monkeypatch):
