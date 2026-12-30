@@ -68,7 +68,7 @@ def timeline(spec, voice=None, estimate=False, fill=False):
                         sys.exit(f"[pfa] missing clip {C.key(v, text)} ({sc['id']} line {i}) — re-voice, or use --fill")
                     missing.append(f"{sc['id']}_{i}")
                 else:
-                    a = trim(resample(a, sr))
+                    a = resample(a, sr) if v == "film" else trim(resample(a, sr))      # a piece of the film keeps its exact length
                     a = a / max(1e-6, np.abs(a).max()) * 0.89
             if a is None:
                 a = np.zeros(int(SR * max(2.0, len(text) * 0.075)), np.float32)
@@ -183,6 +183,18 @@ def pictures_ready(pg):
         raise SystemExit(f"[pfa] {len(bad)} pictures do not load, first: {bad[0]}")
 
 
+def seek(pg, t):
+    """Shows second t. A scene with a real screen film also loads the right picture of it."""
+    return pg.evaluate("async t => { const r = window.seek(t); if (window.__film) await window.__film(); return r; }", float(t))
+
+
+def prepare(sid, work):
+    """The pictures of the screen film, if this video has one."""
+    if (HERE / f"film/{sid}/film.mp4").exists():
+        import film
+        film.frames(sid, work)
+
+
 STING = HERE / "assets" / "sting.mp4"
 
 
@@ -218,6 +230,7 @@ def main():
     work = HERE / "build" / sid
     work.mkdir(parents=True, exist_ok=True)
     (work / "page.html").write_text(page_html(sid, scenes), encoding="utf-8")
+    prepare(sid, work)
     (work / "timeline.json").write_text(json.dumps({"total": total, "scenes": scenes}, indent=1))
     print(f"[pfa] {sid}: {total/60:.1f} min, {len(scenes)} scenes")
     from playwright.sync_api import sync_playwright
@@ -238,7 +251,7 @@ def main():
             print(f"[pfa] screen still > {MAX_STILL:.0f} s at: " + ", ".join(f"{x}s ({d}s)" for x, d in still))
         if opt("--preview"):
             for ts in opt("--preview").split(","):
-                pg.evaluate(f"seek({float(ts)})")
+                seek(pg, ts)
                 pg.screenshot(path=str(work / f"preview_{float(ts):07.2f}.png"))
             print("previews in", work)
             b.close()
@@ -256,7 +269,7 @@ def main():
                               stdin=subprocess.PIPE)
         last, last_sig, shots = None, None, 0
         for i in range(n):
-            r = pg.evaluate(f"seek({i / fps})")
+            r = seek(pg, i / fps)
             if r["anim"] or r["sig"] != last_sig or last is None:
                 last = pg.screenshot(type="jpeg", quality=92)
                 last_sig = r["sig"]

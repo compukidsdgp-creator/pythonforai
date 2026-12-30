@@ -138,7 +138,7 @@ def make(spec, reel, views, scenes, out, b, src, stills=False, estimate=False):
     print(f"reel {reel['n']}: {total:.1f} s, hook to {at[1]:.1f}, problem to {at[3]:.1f}, win to {at[6]:.1f}, end card at {end:.1f}, {len(sh)} shots", flush=True)
     cache = {}
     def grab(t, crops, first):
-        r = src.evaluate(f"seek({t:.4f})"); key = (r["sig"], str(crops))
+        r = render.seek(src, t); key = (r["sig"], str(crops))
         if r["anim"] or first or cache.get("k") != key:
             if first:          # after a jump, Chrome may not have drawn every part of a 3D stage yet
                 for _ in range(2): src.screenshot(type="jpeg"); src.wait_for_timeout(150)

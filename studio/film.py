@@ -1,0 +1,74 @@
+"""Plays pieces of a real screen film inside a scene: normal speed while something is typed or spoken, faster while the computer works, with smooth zoom.
+The film comes from studio/record/film_<video>.py and lies in studio/film/<video>/film.mp4 with log.json."""
+import json
+import subprocess
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+FPS = 15
+FILMCSS = """<style>.film{position:absolute;overflow:hidden;background:#181818}.film canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;will-change:transform}
+.film .fast{position:absolute;right:26px;top:22px;background:#ffd43b;color:#10253f;font:800 34px Inter;border-radius:14px;padding:10px 22px;opacity:0;z-index:4}</style>"""
+FILMJS = r"""(function(){const cl=x=>Math.max(0,Math.min(1,x)),io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+window.LIVE.film=function(el,t,s){const K=el.__k||(el.__k=JSON.parse(el.dataset.k).map(k=>({...k,at:s.steps[Math.min(k.s,s.steps.length-1)]+(s.lens[Math.min(k.s,s.lens.length-1)]||0)*k.f+k.d})).sort((a,b)=>a.at-b.at));
+ let i=0,z=K[0].z;K.forEach((k,n)=>{if(t>=k.at)i=n;});
+ for(let n=1;n<=i;n++)if(K[n].z){const u=io((t-K[n].at)/.9);z=z.map((a,j)=>a+(K[n].z[j]-a)*u);}
+ const k=K[i],ft=Math.min(k.b,k.a+Math.max(0,t-k.at)*k.r),q=el.clientWidth/z[2],c=el.querySelector('canvas');c.style.transform=`scale(${q}) translate(${-z[0]}px,${-z[1]}px)`;
+ const F=el.querySelector('.fast'),on=k.r>1.6&&ft<k.b;F.style.opacity=on?1:0;if(on)F.textContent=`⏩ ${Math.round(k.r)}× faster`;
+ el.__f=Math.max(1,Math.floor(ft*15)+1);};
+window.__film=async()=>{for(const el of document.querySelectorAll('.film')){if(el.offsetParent===null||!el.__f||el.__f===el.__d)continue;const m=new Image();m.src='film/'+String(el.__f).padStart(6,'0')+'.jpg';await m.decode();el.querySelector('canvas').getContext('2d').drawImage(m,0,0,1920,1080);el.__d=el.__f;}};})();"""
+
+
+def frames(video, folder):
+    """All pictures of the film, 15 for each second. Made once."""
+    src, out = HERE / f"film/{video}/film.mp4", Path(folder) / "film"
+    stamp, now = out / "made.txt", f"{src.stat().st_size}"
+    if stamp.exists() and stamp.read_text() == now:
+        return
+    out.mkdir(parents=True, exist_ok=True)
+    for f in out.glob("*.jpg"):
+        f.unlink()
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-vf", f"fps={FPS}", "-q:v", "3", str(out / "%06d.jpg")], check=True)
+    stamp.write_text(now)
+
+
+def sound(video, sr=48000):
+    raw = subprocess.check_output(["ffmpeg", "-loglevel", "error", "-i", str(HERE / f"film/{video}/film.mp4"), "-f", "f32le", "-ac", "1", "-ar", str(sr), "-"])
+    return np.frombuffer(raw, np.float32).copy()
+
+
+def beep(a, sr=48000):
+    """The second in the film at which the 1000 Hz beep starts: the zero of log.json."""
+    n = int(.02 * sr)
+    t = np.arange(n) / sr
+    w = np.exp(-2j * np.pi * 1000 * t)
+    for i in range(0, min(len(a), 40 * sr) - n, n):
+        b = a[i:i + n]
+        e = np.sqrt(np.mean(b ** 2))
+        if e > .02 and abs(np.dot(b, w)) / n * 2 / (e * 1.42) > .85:
+            return i / sr
+    raise SystemExit("no beep in the film")
+
+
+class Film:
+    def __init__(self, video, say):
+        self.video, self.say = video, say
+        self.log = json.loads((HERE / f"film/{video}/log.json").read_text(encoding="utf-8"))
+        self.zero = self.log["zero"]
+
+    def at(self, name, n=0):
+        """Film second of an event of the log."""
+        return self.zero + [e["t"] for e in self.log["events"] if e["name"] == name][n]
+
+    def show(self, scene, x, y, w, h, keys, a="", more=""):
+        """keys = (line, spoken word or None, seconds later, from film second, to film second, speed, [x, y, width] of the part or None)."""
+        K, marks = [], ""
+        for s, word, d, fa, fb, r, z in keys:
+            line = self.say[scene][s]
+            assert not word or word in line, f"{scene} {s}: {word}"
+            assert fb >= fa, (scene, s, fa, fb)
+            K.append(dict(s=s, f=round(line.index(word) / len(line), 4) if word else 0, d=round(d, 2), a=round(fa, 2), b=round(fb, 2), r=r, z=z))
+            marks += f'<i data-s="{s}" data-d="{round(d, 2)}"' + (f' data-w="{word}"' if word else "") + ' style="position:absolute"></i>'
+        assert K[0]["z"], "the first piece needs a part to show"
+        return f'<div class="film" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;{more}" {a} data-live="film" data-k=\'{json.dumps(K)}\'><canvas width="1920" height="1080"></canvas><div class="fast"></div>{marks}</div>'
