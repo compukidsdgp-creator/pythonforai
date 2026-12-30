@@ -1,0 +1,54 @@
+{
+ "top": 26,
+ "must": "jarvis|voice (assistant|agent|ai)|ai assistant|जार्विस",
+ "search": [
+  {
+   "group": "hindi",
+   "q": "jarvis python hindi",
+   "lang": "hi"
+  },
+  {
+   "group": "hindi",
+   "q": "jarvis kaise banaye python",
+   "lang": "hi"
+  },
+  {
+   "group": "hindi",
+   "q": "jarvis ai hindi",
+   "lang": "hi",
+   "since": "2026-01-01"
+  },
+  {
+   "group": "world",
+   "q": "build jarvis python tutorial",
+   "region": "US"
+  },
+  {
+   "group": "world",
+   "q": "local voice assistant python ollama whisper",
+   "region": "US"
+  },
+  {
+   "group": "world",
+   "q": "jarvis ai voice assistant tutorial",
+   "region": "US",
+   "since": "2026-01-01"
+  },
+  {
+   "group": "world",
+   "q": "python voice assistant beginner",
+   "region": "US"
+  }
+ ],
+ "themes": {
+  "stuck": "error|not work|nahi (ho|chal|ho raha|aa)|nhi (ho|chal|aa)|problem|issue|stuck|module|install|traceback|doesn'?t work|नहीं (चल|हो|आ)|help( me)?\\b|pyaudio",
+  "code_wanted": "source code|code (de|send|please|link|kaha|dedo|do)|github|give.{0,12}code|कोड",
+  "too_fast": "too fast|slow(er| down)|speed|samajh (nahi|nhi|me nahi)|didn'?t understand|confus|समझ (नहीं|में नहीं)",
+  "api_cost": "api key|\\bpaid\\b|free\\b|billing|quota|credit|cost|limit",
+  "next_wanted": "next (part|video)|part ?2|more (video|part)|series|playlist|अगला",
+  "hindi_wanted": "\\bin hindi\\b|hindi (me|mein|version|voice|language)|हिंदी में",
+  "slow_answer": "latency|\\bdelay\\b|too slow|response time|slow response|lag\\b",
+  "praise_teaching": "explain|understand|best (teacher|tutorial|explanation)|easy to (follow|understand)|samajh (aa|aaya|a gya)|samjha|step by step|clear(ly)?\\b|समझ (आ|में आ)",
+  "it_works": "it work(s|ed)|working (fine|perfect|well)|finally work|i (made|built|created)|bana (liya|li)|successfully|चल गया|बन गया"
+ }
+}

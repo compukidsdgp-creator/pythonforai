@@ -1,0 +1,26 @@
+name: "Compare a topic with the leading videos"
+# Reads public YouTube data only. Changes nothing on the channel. Part of plan/improvement_engine.md
+on:
+  workflow_dispatch:
+    inputs:
+      topic: {description: "name of plan/compare/<topic>.words.json", default: jarvis}
+      show: {description: "--show prints some comments without names", default: ""}
+permissions:
+  contents: write
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/yt/compare.py "$TOPIC" $SHOW
+        env:
+          TOPIC: ${{ inputs.topic }}
+          SHOW: ${{ inputs.show }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add plan/compare; git diff --cached --quiet && exit 0
+          git commit -qm "Comparison with leading videos: $TOPIC"; git pull -q --rebase; git push -q
+        env: {TOPIC: "${{ inputs.topic }}"}
