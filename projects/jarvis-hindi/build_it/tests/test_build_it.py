@@ -7,6 +7,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+import face
+
 HERE = Path(__file__).resolve().parents[1]
 STEPS = sorted((HERE / "steps").glob("step*.py"))
 
@@ -26,7 +28,7 @@ def run(name, heard, reply="चाँद सूरज की रोशनी स
         "ears": types.SimpleNamespace(listen=listen),
         "mouth": types.SimpleNamespace(say=said.append, VOICE="hm_omega"),
         "face": types.SimpleNamespace(show=lambda who, text: shown.append((who, text))),
-        "ollama": types.SimpleNamespace(chat=lambda model, messages: asked.append(messages[0]["content"]) or {"message": {"content": reply}}),
+        "ollama": types.SimpleNamespace(chat=lambda model, messages, think: asked.append((model, messages[0]["role"], think, messages[1]["content"])) or {"message": {"content": reply}}),
     }
     old = {k: sys.modules.get(k) for k in mods}
     sys.modules.update(mods)
@@ -54,7 +56,7 @@ def test_3_knows_one_word_only():
     assert run("step3", ["जार्विस टाइम बताओ"])[0] == ["यह मुझे नहीं आता।"]
 
 
-@pytest.mark.parametrize("heard", ["अभी समय क्या है", "टाइम बताओ", "ताइम बताओ", "टाईम बताओ"])
+@pytest.mark.parametrize("heard", ["अभी समय क्या है", "टाइम बताओ"])
 def test_4_list_of_words(heard):
     assert "बजकर" in run("step4", [heard])[0][0]
     assert run("step4", ["चाँद क्यों चमकता है"])[0] == ["यह मुझे नहीं आता।"]
@@ -64,7 +66,7 @@ def test_4_list_of_words(heard):
 def test_5_thinks_and_keeps_listening(name):
     said, shown, asked, mods = run(name, ["चाँद क्यों चमकता है", "टाइम बताओ"])
     assert said[0] == "चाँद सूरज की रोशनी से चमकता है।" and "बजकर" in said[1]
-    assert len(asked) == 1 and asked[0].endswith("चाँद क्यों चमकता है") and len(shown) == 4
+    assert asked == [("gemma4:e2b", "system", False, "चाँद क्यों चमकता है")] and len(shown) == 4
     assert mods["mouth"].VOICE == ("hf_alpha" if name == "step6" else "hm_omega")
 
 
@@ -75,7 +77,7 @@ def test_7_date():
 def test_steps_are_short():
     """The video promises about 20 lines."""
     code = [x for x in next(s for s in STEPS if s.stem.startswith("step5")).read_text(encoding="utf-8").splitlines() if x.strip()]
-    assert 18 <= len(code) <= 22
+    assert 18 <= len(code) <= 21
 
 
 @pytest.fixture
@@ -115,7 +117,7 @@ def parts(monkeypatch):
     monkeypatch.setitem(sys.modules, "faster_whisper", types.SimpleNamespace(WhisperModel=Model))
     monkeypatch.setitem(sys.modules, "kokoro_onnx", types.SimpleNamespace(Kokoro=Voice))
     monkeypatch.setitem(sys.modules, "sounddevice", types.SimpleNamespace(InputStream=Mic, play=lambda *a: None, wait=lambda: None))
-    monkeypatch.setitem(sys.modules, "face", types.SimpleNamespace(state=lambda s: None, show=lambda *a: None))
+    monkeypatch.setitem(sys.modules, "face", types.SimpleNamespace(state=lambda s: None, show=lambda *a: None, clean=face.clean))
     monkeypatch.setattr(Path, "exists", lambda self: True)
     for m in ("ears", "mouth"):
         monkeypatch.delitem(sys.modules, m, raising=False)

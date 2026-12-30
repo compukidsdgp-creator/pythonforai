@@ -3,7 +3,7 @@ import ears
 import face
 from datetime import datetime
 
-TIME = ["समय", "टाइम", "ताइम", "टाईम"]
+TIME = ["समय", "टाइम"]
 
 text = ears.listen()
 face.show("You", text)

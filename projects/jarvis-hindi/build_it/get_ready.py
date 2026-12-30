@@ -9,8 +9,8 @@ mouth.say("नमस्ते! अब आप कुछ बोलिए।")
 face.show("You", ears.listen())
 try:
     names = [m.model for m in ollama.list().models]
-    ready = any(n.startswith("gemma3:4b") for n in names)
-    face.show("Jarvis", "सब तैयार है।" if ready else "AI model is missing. Run:  ollama pull gemma3:4b")
+    ready = any(n.startswith("gemma4:e2b") for n in names)
+    face.show("Jarvis", "सब तैयार है।" if ready else "AI model is missing. Run:  ollama pull gemma4:e2b")
     if ready:
         mouth.say("सब तैयार है।")
 except Exception:

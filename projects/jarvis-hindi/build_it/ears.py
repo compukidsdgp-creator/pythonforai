@@ -1,16 +1,31 @@
 """Ears, ready to use:  text = ears.listen()
 It records until you stop talking, and turns the speech into Hindi text on this computer. Read it later, you do not need to change it."""
+from pathlib import Path
+
 import numpy as np
+import requests
 import sounddevice as sd
 from faster_whisper import WhisperModel
 
 import face
 
 RATE, BLOCK = 16000, 1600        # 16,000 numbers a second, in pieces of 0.1 second
-HINT = ""                        # words that you often say. Try it: "जार्विस, समय, टाइम, मौसम"
+# Whisper "small", trained with about 700 hours of Hindi by ARTPARK at IISc Bangalore (Apache 2.0), made small and fast for this program
+BASE = "https://github.com/compukidsdgp-creator/pythonforai/releases/download/hindi-ears-v1/"
+FOLDER = Path(__file__).resolve().parent / "models" / "hindi-ears"
+HINT = ""                        # names and words that you often say, for example "जार्विस, पाइथन"
 face.state("loading")
 print("Ears are loading ...")
-_model = WhisperModel("small", device="cpu", compute_type="int8")
+for name in ("config.json", "preprocessor_config.json", "tokenizer.json", "vocabulary.json", "model.bin"):
+    if not (FOLDER / name).exists():                           # only the first time
+        FOLDER.mkdir(parents=True, exist_ok=True)
+        print(f"Downloading {name} ...")
+        with requests.get(BASE + name, stream=True, timeout=60) as r, open(FOLDER / (name + ".part"), "wb") as out:
+            r.raise_for_status()
+            for piece in r.iter_content(1 << 20):
+                out.write(piece)
+        (FOLDER / (name + ".part")).rename(FOLDER / name)
+_model = WhisperModel(str(FOLDER), device="cpu", compute_type="int8")
 
 
 def record():

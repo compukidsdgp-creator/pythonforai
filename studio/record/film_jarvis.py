@@ -190,11 +190,12 @@ def run(name):
 def setup():
     shutil.rmtree(WORK, ignore_errors=True)
     shutil.copytree(PRO / "build_it", WORK, ignore=shutil.ignore_patterns("steps", "tests", "pytest.ini", "__pycache__"))
+    shutil.copytree(ROOT / "hindi-ears", WORK / "models/hindi-ears")
     env = {**os.environ, "PYTHONUTF8": "1"}
     r = subprocess.run([sys.executable, "-c", "import mouth, ears, numpy as np; list(ears._model.transcribe(np.zeros(16000, 'float32'), language='hi')[0]); print('models ready')"], cwd=WORK, env=env, capture_output=True, text=True, encoding="utf-8")
     print(r.stdout[-500:], r.stderr[-1500:])
     r.check_returncode()
-    subprocess.run(["ollama", "run", "gemma3:4b", "नमस्ते"], capture_output=True, timeout=400)
+    subprocess.run(["ollama", "run", "gemma4:e2b", "नमस्ते"], capture_output=True, timeout=400)
     print("ollama warm")
     cfg = Path(os.environ["APPDATA"]) / "Code/User"
     cfg.mkdir(parents=True, exist_ok=True)
@@ -266,7 +267,7 @@ def lesson():
     event("0: pip")
     key("enter")
     time.sleep(9)
-    write("ollama pull gemma3:4b")
+    write("ollama pull gemma4:e2b")
     event("0: ollama")
     key("enter")
     time.sleep(7)
@@ -319,17 +320,11 @@ def lesson():
     run("3b")
     listening(n)
     talk("3b", TIME_2)
-    wrote = heard()
-    # 4 the repair, with the word exactly as it stands in the window
-    from difflib import get_close_matches
-    words = ["समय", "टाइम"]
-    near = get_close_matches("टाइम", [w.strip("।,?") for w in wrote.split()[1:]], n=1, cutoff=.3)
-    words += [w for w in near if w not in words]
-    event("4: words", heard=wrote, words=words)
     time.sleep(4)
+    # 4 the repair: a list of words
     editor()
     event("4: typing")
-    add_after(5, "TIME = [" + ", ".join(f'"{w}"' for w in words) + "]\n")
+    add_after(5, 'TIME = ["समय", "टाइम"]\n')
     replace(file_line('if "समय"'), "if any(word in text for word in TIME):")
     n = opened()
     run("4")
@@ -340,8 +335,8 @@ def lesson():
     editor()
     event("5: typing")
     add_after(3, "import ollama")
-    add_after(file_line("TIME = "), 'RULE = "दो छोटे वाक्यों में, आसान हिंदी में जवाब दो: "')
-    replace(file_line('    answer = "यह'), '    reply = ollama.chat("gemma3:4b", [{"role": "user", "content": RULE + text}])\n    answer = reply["message"]["content"]')
+    add_after(file_line("TIME = "), 'RULE = "तुम्हारा नाम जार्विस है। आसान हिंदी में, दो छोटे वाक्यों में जवाब दो।"')
+    replace(file_line('    answer = "यह'), '    talk = [{"role": "system", "content": RULE}, {"role": "user", "content": text}]\n    reply = ollama.chat("gemma4:e2b", talk, think=False)\n    answer = reply["message"]["content"]')
     a = file_line("text = ")
     goto(a)
     event("5: loop")
@@ -366,10 +361,12 @@ def lesson():
     key("ctrl+c", 1.5)
     event("7: stopped")
     time.sleep(4)
-    # 6 your own: another voice
+    # 6 your own: another voice and another rule
     editor()
     event("8: typing")
-    add_after(file_line("RULE = "), 'mouth.VOICE = "hf_alpha"')
+    n = file_line("RULE = ")
+    replace(n, 'RULE = "तुम जार्विस हो, मेरे पाइथन टीचर। आसान हिंदी में एक मिसाल देकर समझाओ, कुल तीन छोटे वाक्य।"')
+    add_after(n, 'mouth.VOICE = "hf_alpha"')
     n = opened()
     run("8")
     listening(n)

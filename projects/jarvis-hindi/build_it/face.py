@@ -5,6 +5,7 @@ import json
 import math
 import os
 import queue
+import re
 import subprocess
 import sys
 import threading
@@ -28,9 +29,14 @@ def _send(**what):
             f.write(json.dumps(what, ensure_ascii=False) + "\n")
 
 
+def clean(text):
+    """AI answers bring stars and smileys. Nobody can speak them."""
+    return " ".join(re.sub(r"[*#_`>~]|[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]", " ", text).split())
+
+
 def show(who, text):
     """One line of the talk. who is "You" or "Jarvis"."""
-    _send(who=who, text=text)
+    _send(who=who, text=clean(text))
 
 
 def state(name):

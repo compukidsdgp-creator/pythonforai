@@ -25,6 +25,10 @@ jobs:
           pip install -q -r "projects/$PROJECT/requirements.txt" soundfile pillow
           choco install vscode ffmpeg -y --no-progress | tail -4
           python -c "import sounddevice as sd; print(sd.query_devices()); print(sd.default.device)"
+      - name: Hindi ears, as the student downloads them
+        run: |
+          python -m venv conv && conv/Scripts/python -m pip install -q transformers ctranslate2 torch --extra-index-url https://download.pytorch.org/whl/cpu
+          conv/Scripts/python tools/hindi_ears.py hindi-ears
       - name: Ollama and its model
         shell: pwsh
         timeout-minutes: 12
@@ -35,7 +39,7 @@ jobs:
           "C:\ollama" | Out-File -Append $env:GITHUB_PATH
           Start-Process C:\ollama\ollama.exe -ArgumentList serve -WindowStyle Hidden
           Start-Sleep 6
-          C:\ollama\ollama.exe pull gemma3:4b *> C:\pull.txt
+          C:\ollama\ollama.exe pull gemma4:e2b *> C:\pull.txt
           C:\ollama\ollama.exe list
           Set-DisplayResolution -Width 1920 -Height 1080 -Force
           (New-Object -ComObject Shell.Application).MinimizeAll()
