@@ -106,12 +106,14 @@ def ask(text, names):
     return json.loads(r.json()["message"]["content"])
 
 
+WORDS = {w: n for n, group in enumerate(("a an one ek", "two dono", "three teen", "four char chaar", "five paanch panch", "six chhe", "seven saat", "eight aath", "nine nau", "ten das", "eleven gyarah", "twelve dozen darjan barah"), 1) for w in group.split()}
 numbers = lambda t: [int(n.replace(",", "")) for n in re.findall(r"\d+(?:,\d+)*", t)]
 
 
 def check(got, text):
     """Compares what the AI read with the customer's own words. Returns (items, needed_by, what a person must look at)."""
     names, items, bad, said = price_list(), [], [], numbers(text)
+    words = {WORDS[w] for w in re.findall(r"[a-z]+", text.lower()) if w in WORDS}      # "one red and one green". Hindi "do" is missing: it is also an English word
     for i in got.get("items", []):
         what = f"{i['product']} {i['detail']}".strip()
         if i["product"] not in names:
@@ -120,7 +122,7 @@ def check(got, text):
             bad.append(f"How many? The customer gives no number for: {what}")
         else:
             items.append({"product": i["product"], "detail": i["detail"].strip()[:80], "qty": i["qty"]})
-            if i["qty"] not in said:
+            if i["qty"] not in said and i["qty"] not in words:
                 bad.append(f"{i['qty']} × {what}: the number {i['qty']} is not in the message.")
     when = got.get("needed_by", "").strip()
     if when and when.lower() not in text.lower():

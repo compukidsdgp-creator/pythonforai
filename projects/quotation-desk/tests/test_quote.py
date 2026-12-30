@@ -72,8 +72,8 @@ def test_check_finds_what_does_not_fit():
     assert quote.check(good, text) == (good["items"], "before 12 March", [])
     items, when, bad = quote.check({"items": [I(d="M", q=20), I(d="L", q=25)], "needed_by": "in March 2027"}, text)
     assert when == "" and any("60" in b for b in bad) and any("15" in b for b in bad) and any("March 2027" in b for b in bad)
-    _, _, bad = quote.check({"items": [I(q=12)], "needed_by": ""}, "a dozen kurtas")
-    assert "12" in bad[0]
+    assert quote.check({"items": [I(q=12)], "needed_by": ""}, "a dozen kurtas")[2] == [] == quote.check({"items": [I(q=1), I(q=1)], "needed_by": ""}, "one red and one green")[2]
+    assert "24" in quote.check({"items": [I(q=24)], "needed_by": ""}, "do darjan kurte")[2][0]
     items, _, bad = quote.check({"items": [I("other", "ties", 30), I(q=0)], "needed_by": ""}, "30 ties and kurtas")
     assert items == [] and "price list" in bad[0] and "How many" in bad[1]
 

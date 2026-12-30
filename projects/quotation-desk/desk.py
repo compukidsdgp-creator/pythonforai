@@ -106,8 +106,8 @@ elif page == "Sent":
             a, b, c = st.columns([3, 2, 2], vertical_alignment="center")
             a.markdown(f"**{d['number']} · {d['name']}** · {quote.money(d['total'])}")
             a.caption(("🔴 not valid any more since " if old else "🟢 valid until ") + quote.day(d["valid_until"]))
-            how = b.selectbox("How did he say yes?", ["by email", "on WhatsApp", "on the phone", "in the shop"], key=f"h{d['id']}")
-            if c.button("He said yes → order", key=f"y{d['id']}", type="primary", disabled=old, width="stretch"):
+            how = b.selectbox("How did the customer say yes?", ["by email", "on WhatsApp", "on the phone", "in the shop"], key=f"h{d['id']}")
+            if c.button("Yes from the customer → order", key=f"y{d['id']}", type="primary", disabled=old, width="stretch"):
                 o, new = quote.accept(con, d["id"], how)
                 S.done = f"Order {con.execute('SELECT number FROM orders WHERE id = ?', (o,)).fetchone()[0]} is made from {d['number']}."
                 st.rerun()
