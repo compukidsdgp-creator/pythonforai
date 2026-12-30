@@ -1,316 +1,12 @@
 {
  "id": "pfa_jarvis",
- "views": {
-  "face": [
-   "hook+9.4",
-   [
-    480,
-    100,
-    930,
-    820
-   ]
-  ],
-  "q": [
-   "hook+6.4",
-   [
-    480,
-    100,
-    930,
-    820
-   ]
-  ],
-  "parts": [
-   "hook+20",
-   [
-    60,
-    10,
-    1800,
-    1000
-   ],
-   2.2
-  ],
-  "chips": [
-   "hook+21.4",
-   [
-    400,
-    420,
-    1120,
-    640
-   ],
-   0.8
-  ],
-  "wave": [
-   "ears+14",
-   [
-    1000,
-    260,
-    860,
-    330
-   ]
-  ],
-  "cear": [
-   "demo+10.5",
-   [
-    560,
-    220,
-    860,
-    640
-   ]
-  ],
-  "cbrain": [
-   "demo+15.6",
-   [
-    490,
-    190,
-    950,
-    700
-   ]
-  ],
-  "cvoice": [
-   "demo+17.4",
-   [
-    560,
-    220,
-    860,
-    640
-   ]
-  ],
-  "ans": [
-   "demo+21.5",
-   [
-    470,
-    100,
-    1040,
-    880
-   ]
-  ],
-  "flow": [
-   "flow+27.8",
-   [
-    [
-     60,
-     440,
-     980,
-     300
-    ],
-    [
-     1000,
-     290,
-     880,
-     600
-    ]
-   ],
-   0.8
-  ],
-  "words": [
-   "mistake+7.6",
-   [
-    50,
-    250,
-    890,
-    250
-   ]
-  ],
-  "d4": [
-   "mistake+17.8",
-   [
-    980,
-    260,
-    880,
-    415
-   ]
-  ],
-  "d16": [
-   "mistake+43.4",
-   [
-    980,
-    260,
-    880,
-    415
-   ],
-   0.6
-  ],
-  "first": [
-   "mistake+17.8",
-   [
-    [
-     60,
-     260,
-     870,
-     230
-    ],
-    [
-     60,
-     520,
-     440,
-     155
-    ]
-   ]
-  ],
-  "both1": [
-   "mistake+17.8",
-   [
-    [
-     50,
-     250,
-     890,
-     250
-    ],
-    [
-     60,
-     520,
-     870,
-     155
-    ]
-   ]
-  ],
-  "fix1": [
-   "mistake+25.4",
-   [
-    [
-     60,
-     705,
-     870,
-     205
-    ],
-    [
-     980,
-     260,
-     880,
-     415
-    ]
-   ]
-  ],
-  "fix2": [
-   "mistake+34.4",
-   [
-    [
-     980,
-     705,
-     880,
-     205
-    ],
-    [
-     980,
-     935,
-     880,
-     96
-    ]
-   ]
-  ],
-  "same": [
-   "mistake+43.4",
-   [
-    [
-     980,
-     935,
-     880,
-     96
-    ],
-    [
-     980,
-     260,
-     880,
-     415
-    ]
-   ],
-   0.6
-  ],
-  "clock": [
-   "skills+14.6",
-   [
-    [
-     1060,
-     360,
-     390,
-     180
-    ],
-    [
-     1470,
-     360,
-     390,
-     180
-    ]
-   ]
-  ],
-  "noclock": [
-   "skills+11",
-   [
-    1060,
-    360,
-    390,
-    180
-   ]
-  ],
-  "pyc": [
-   "skills+14.8",
-   [
-    [
-     60,
-     400,
-     800,
-     190
-    ],
-    [
-     1470,
-     360,
-     390,
-     180
-    ]
-   ]
-  ],
-  "pyclock": [
-   "skills+14.8",
-   [
-    1470,
-    360,
-    390,
-    180
-   ]
-  ],
-  "note": [
-   "skills+27.4",
-   [
-    1050,
-    560,
-    820,
-    350
-   ]
-  ],
-  "moon": [
-   "brain+28",
-   [
-    1100,
-    210,
-    770,
-    620
-   ]
-  ],
-  "bcode": [
-   "brain+30",
-   [
-    60,
-    260,
-    1010,
-    440
-   ]
-  ],
-  "guess": [
-   "skills+11",
-   [
-    1055,
-    350,
-    410,
-    200
-   ]
-  ]
- },
+ "views": {},
  "reels": [
   {
    "n": 1,
    "kind": "hook",
-   "title": "My Jarvis talks in Hindi, free 🤖 No API key #shorts",
-   "text": "A Hindi voice assistant that hears, thinks and talks on your own laptop. Whisper, Gemma and Kokoro with Python. No API key, no daily limit.",
+   "title": "Jarvis in Hindi: only 19 lines of Python 🤖 #shorts",
+   "text": "From an empty file to a Hindi voice assistant that hears, thinks and talks on your own laptop. No API key, no daily limit. Free code.",
    "tags": [
     "jarvis",
     "python",
@@ -319,187 +15,183 @@
     "pythonprojects"
    ],
    "say": [
-    "मेरा जार्विस हिंदी में बोलता है!",
-    "न एपीआई की चाहिए, न रोज़ की कोई लिमिट।",
-    "और यह किसी सर्वर पर नहीं, सीधे लैपटॉप पर चलता है।",
-    "व्हिस्पर आपकी हिंदी को टेक्स्ट बनाता है।",
-    "जेम्मा उसी लैपटॉप पर जवाब सोचता है।",
-    "और कोकोरो वो जवाब बोलकर सुनाता है।",
-    "पर पहले यह सोलह में से सिर्फ़ चार काम सही करता था। क्यों?",
+    "मेरा जार्विस, सिर्फ़ उन्नीस लाइनों में!",
+    "यह इसी कंप्यूटर पर हिंदी सुनता है।",
+    "दो लाइनें लिखिए, और जार्विस बोलने लगता है।",
+    "दो इम्पोर्ट और जोड़िए, और वो सुनने भी लगता है।",
+    "जो बात उसे न आए, वो जेम्मा फ़ोर से पूछ लेता है।",
+    "न एपीआई की, न रोज़ की कोई लिमिट।",
+    "पर एक आसान सवाल पर यह अटक गया। कौन-सा?",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "My Jarvis talks in Hindi",
+    "My Jarvis: 19 lines",
+    "It hears Hindi, on this computer",
+    "Two lines: it speaks",
+    "Two imports: it hears",
+    "Gemma 4 thinks",
     "No API key. No daily limit",
-    "It runs on this laptop",
-    "Whisper hears Hindi",
-    "Gemma thinks, offline",
-    "Kokoro says the answer",
-    "At first: only 4 of 16. Why?",
+    "One easy question stopped it",
     "Full video + free code"
    ],
    "shots": [
     [
-     "face",
-     "ans"
+     "lines19",
+     "ring"
     ],
     [
-     "chips",
-     "parts"
-    ],
-    [
-     "parts",
-     "face"
-    ],
-    [
-     "wave",
-     "cear"
-    ],
-    [
-     "cbrain",
+     "ring",
      "moon"
     ],
     [
-     "cvoice",
-     "ans"
+     "two",
+     "speak"
     ],
     [
-     "d4",
-     "first"
+     "hear",
+     "echo"
     ],
     [
-     "face",
-     "d16"
+     "talkc",
+     "moon"
+    ],
+    [
+     "moon",
+     "exam"
+    ],
+    [
+     "fail",
+     "failw"
+    ],
+    [
+     "whole",
+     "ring"
     ]
    ]
   },
   {
    "n": 2,
    "kind": "value",
-   "title": "Whisper heard the wrong Hindi word 😵 2 fixes #shorts",
-   "text": "Whisper can spell a Hindi word differently, so an exact match fails. Give it your words in initial_prompt and accept close matches with difflib.",
+   "title": "Why Jarvis did not know the time ⏰ Find the bug #shorts",
+   "text": "It heard the question correctly and still failed. The code looked for one word only. A list and any() repair it.",
    "tags": [
-    "whisper",
     "python",
-    "hindi",
-    "speechtotext",
-    "pythontips"
+    "pythontips",
+    "learnpython",
+    "jarvis",
+    "coding"
    ],
    "say": [
-    "मैंने कहा समय, उसने लिखा समें!",
-    "व्हिस्पर हिंदी सुन लेता है, पर स्पेलिंग कभी-कभी बदल देता है।",
-    "कोड ठीक वही शब्द ढूँढे, तो काम होता ही नहीं।",
-    "पहला इलाज — इनिशियल प्रॉम्प्ट में अपने शब्द लिखिए।",
-    "दूसरा — डिफ़-लिब से मिलते-जुलते शब्द भी मान लीजिए।",
-    "सोलह में से चार सही थे, अब सोलह के सोलह।",
-    "इसी से बना वो जार्विस, जो लैपटॉप पर हिंदी में बात करता है।",
+    "जार्विस ने सही सुना, फिर भी अटक गया!",
+    "हमने कोड में लिखा था, समय शब्द मिले तो घड़ी देखो।",
+    "फिर हमने कहा, टाइम बताओ। जवाब आया, मुझे नहीं आता।",
+    "कान ठीक थे, घड़ी भी ठीक थी। ग़लती हमारे सवाल की थी।",
+    "इलाज? एक शब्द नहीं, शब्दों की लिस्ट।",
+    "एनी का मतलब, कोई एक भी मिले तो चलेगा।",
+    "अब समय बोलो या टाइम, जार्विस बता देता है।",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "I said समय. It wrote समें",
-    "Whisper changes the spelling",
-    "Exact match? Nothing happens",
-    "Fix 1: initial_prompt",
-    "Fix 2: difflib",
-    "4 of 16 became 16 of 16",
-    "We built a Hindi Jarvis",
+    "Heard right. Still stuck",
+    "The code looks for समय",
+    "Then we said टाइम",
+    "Ears ok. Clock ok. Code?",
+    "Repair: a list of words",
+    "any() = one is enough",
+    "Now both words work",
     "Full video + free code"
    ],
    "shots": [
     [
-     "words"
+     "failw",
+     "fail"
     ],
     [
-     "wave",
-     "words"
+     "ifone"
     ],
     [
-     "first",
-     "d4"
+     "fail",
+     "failw"
     ],
     [
-     "fix1"
+     "ifone",
+     "failw"
     ],
     [
-     "fix2",
-     "same"
+     "list"
     ],
     [
-     "d4",
-     "d16"
+     "anyc"
     ],
     [
-     "face",
-     "moon"
+     "fixed",
+     "anyc"
     ],
     [
-     "parts",
-     "face"
+     "whole",
+     "ring"
     ]
    ]
   },
   {
    "n": 3,
    "kind": "teaser",
-   "title": "Your AI model has no clock ⏰ #shorts",
-   "text": "A local AI model can only guess the time. Let Python do the exact jobs and let the AI think about the rest.",
+   "title": "An Indian AI model hears Hindi better 🇮🇳 #shorts",
+   "text": "The usual small Whisper model wrote चान्त for चाँद. A model trained on Hindi by ARTPARK at IISc Bengaluru understood all six of our questions.",
    "tags": [
     "ai",
-    "python",
-    "ollama",
-    "jarvis",
-    "learnpython"
+    "whisper",
+    "hindi",
+    "iisc",
+    "python"
    ],
    "say": [
-    "एआई मॉडल के पास घड़ी नहीं होती!",
-    "लैपटॉप पर चल रहे मॉडल से समय पूछिए, तो वो बस अंदाज़ा लगाएगा।",
-    "जवाब सुनने में सही लगेगा, पर ग़लत हो सकता है।",
-    "इसलिए पक्का काम पाइथन को दीजिए।",
-    "डेट-टाइम डॉट नाउ, और समय बिल्कुल सही।",
-    "बाक़ी सवाल एआई को सोचने दीजिए।",
-    "हमारा हिंदी जार्विस ऐसे ही चलता है। पूरा कैसे बना?",
+    "मैंने पूछा चाँद, एआई ने सुना चान्त!",
+    "फिर उसने जवाब दिया, जार्विस बहुत स्मार्ट है। वाह!",
+    "ग़लती सोचने वाले मॉडल की नहीं थी, सुनने वाले की थी।",
+    "तब मैंने हिंदी पर ट्रेन किया हुआ मॉडल लगाया।",
+    "यह बेंगलुरु के आई-आई-एस-सी के आर्टपार्क ने बनाया है।",
+    "मेरे छह के छह सवाल उसने सही समझे।",
+    "इसी से बना मेरा हिंदी जार्विस। आप भी बनाएँगे?",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "Your AI has no clock",
-    "Ask it the time: it guesses",
-    "Sounds right. Can be wrong",
-    "Exact jobs go to Python",
-    "datetime.now()",
-    "Let the AI think",
-    "How does our Jarvis work?",
+    "I said चाँद. It wrote चान्त",
+    "And the AI? Nonsense",
+    "The ears were wrong",
+    "A model trained on Hindi",
+    "ARTPARK at IISc, Bengaluru",
+    "6 of 6 understood",
+    "Build it with me",
     "Full video + free code"
    ],
    "shots": [
     [
-     "noclock",
-     "q"
+     "bad"
     ],
     [
-     "q",
-     "guess"
+     "badai"
     ],
     [
-     "clock"
+     "bad",
+     "badai"
     ],
     [
-     "pyclock",
-     "pyc"
+     "good"
     ],
     [
-     "pyc"
+     "good"
     ],
     [
-     "cbrain",
+     "six"
+    ],
+    [
+     "ring",
      "moon"
     ],
     [
-     "flow",
-     "face"
-    ],
-    [
-     "parts",
-     "face"
+     "whole",
+     "ring"
     ]
    ]
   }

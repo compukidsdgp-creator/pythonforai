@@ -19,10 +19,13 @@ def _file(name):
     if not f.exists():                                         # only the first time
         print(f"Downloading {name} ...")
         FOLDER.mkdir(exist_ok=True)
-        with requests.get(BASE + name, stream=True, timeout=60) as r, open(f.with_suffix(".part"), "wb") as out:
-            r.raise_for_status()
-            for piece in r.iter_content(1 << 20):
-                out.write(piece)
+        try:
+            with requests.get(BASE + name, stream=True, timeout=60) as r, open(f.with_suffix(".part"), "wb") as out:
+                r.raise_for_status()
+                for piece in r.iter_content(1 << 20):
+                    out.write(piece)
+        except requests.RequestException as e:
+            raise SystemExit(f"The download stopped ({type(e).__name__}). Check the internet and run this again.")
         f.with_suffix(".part").rename(f)
     return str(f)
 

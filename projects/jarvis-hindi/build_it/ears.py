@@ -20,10 +20,13 @@ for name in ("config.json", "preprocessor_config.json", "tokenizer.json", "vocab
     if not (FOLDER / name).exists():                           # only the first time
         FOLDER.mkdir(parents=True, exist_ok=True)
         print(f"Downloading {name} ...")
-        with requests.get(BASE + name, stream=True, timeout=60) as r, open(FOLDER / (name + ".part"), "wb") as out:
-            r.raise_for_status()
-            for piece in r.iter_content(1 << 20):
-                out.write(piece)
+        try:
+            with requests.get(BASE + name, stream=True, timeout=60) as r, open(FOLDER / (name + ".part"), "wb") as out:
+                r.raise_for_status()
+                for piece in r.iter_content(1 << 20):
+                    out.write(piece)
+        except requests.RequestException as e:
+            raise SystemExit(f"The download stopped ({type(e).__name__}). Check the internet and run this again.")
         (FOLDER / (name + ".part")).rename(FOLDER / name)
 _model = WhisperModel(str(FOLDER), device="cpu", compute_type="int8")
 
@@ -35,15 +38,20 @@ def record():
         room = min(0.02, float(np.median([loud(mic.read(BLOCK)[0]) for _ in range(5)])))      # how loud is the empty room?
         face.state("listening")
         print("Listening ...")
-        while quiet < 10 and len(said) < 150:                  # one second of silence, or 15 seconds in all
+        waited = 0
+        while quiet < 12 and len(said) < 150:                  # a good second of silence, or 15 seconds in all
             block = mic.read(BLOCK)[0][:, 0].copy()
             face.alive()                                       # window closed: stop
-            if loud(block) > max(room * 3, 0.01):
+            if loud(block) > max(room * 2, 0.005):
                 said.append(block)
                 quiet = 0
             elif said:
                 said.append(block)
                 quiet += 1
+            else:
+                waited += 1
+                if waited == 120:                              # 12 seconds and nothing at all
+                    face.show("Jarvis", "मुझे आवाज़ नहीं आ रही। माइक और उसकी permission जाँचिए।")
     face.state("thinking")
     return np.concatenate(said)
 

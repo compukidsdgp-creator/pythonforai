@@ -85,7 +85,7 @@ def _main():
             elif "who" in n:
                 talk.append((n["who"], n["text"]))
             else:                                              # the program has ended
-                root.after(2500, root.destroy)
+                root.after(6000, root.destroy)
                 now["state"] = "loading" if not talk else now["state"]
         color, label = LOOK[now["state"]]
         now["t"] += {"loading": .04, "listening": .12, "thinking": .22, "speaking": .17}[now["state"]]
@@ -100,9 +100,14 @@ def _main():
         bottom = h - 22
         for who, text in reversed(talk[-6:]):                  # the newest line stands at the bottom
             me = who == "You"
-            t = c.create_text(w - 44 if me else 44, bottom - 14, text=text, anchor="se" if me else "sw", fill="#0d1b33" if me else INK, font=(font, 19), width=w - 170, justify="left")
-            x0, y0, x1, y1 = c.bbox(t)
-            if y0 < 250:
+            newest = bottom == h - 22
+            for size in (19, 16, 14, 12, 10, 8):               # a long answer gets smaller letters
+                t = c.create_text(w - 44 if me else 44, bottom - 14, text=text, anchor="se" if me else "sw", fill="#0d1b33" if me else INK, font=(font, size), width=w - 170, justify="left")
+                x0, y0, x1, y1 = c.bbox(t)
+                if y0 >= 250 or not newest or size == 8:
+                    break
+                c.delete(t)
+            if y0 < 250 and not newest:
                 c.delete(t)
                 break
             b = c.create_rectangle(x0 - 18, y0 - 10, x1 + 18, y1 + 10, fill="#ffd43b" if me else "#1f3a68", outline="")

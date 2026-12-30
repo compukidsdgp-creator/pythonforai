@@ -140,6 +140,31 @@ def test_mouth_leaves_out_stars_and_smileys(parts):
     assert "*" not in text and "😊" not in text and "चाँद" in text and (name, lang) == ("hf_alpha", "hi")
 
 
+def test_silent_microphone_gets_a_message(parts, monkeypatch):
+    ears, _, _ = parts
+    shown = []
+    monkeypatch.setattr(ears.face, "show", lambda *a: shown.append(a), raising=False)
+
+    class Quiet:
+        n = 0
+
+        def __init__(self, **k):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            pass
+
+        def read(self, n):
+            Quiet.n += 1
+            return np.full((n, 1), .2 if 200 <= Quiet.n < 210 else .0001, dtype="float32"), False
+    monkeypatch.setattr(ears.sd, "InputStream", Quiet, raising=False)
+    ears.record()
+    assert len(shown) == 1 and "माइक" in shown[0][1]
+
+
 def test_only_listed_packages():
     listed = set((HERE / "requirements.txt").read_text().split())
     assert {"faster-whisper", "kokoro-onnx", "sounddevice", "requests", "numpy", "ollama"} == listed

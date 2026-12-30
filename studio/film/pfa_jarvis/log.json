@@ -403,5 +403,49 @@
   1920,
   1080
  ],
- "final_code": "import mouth\nimport ears\nimport face\nimport ollama\nfrom datetime import datetime\n\nTIME = [\"समय\", \"टाइम\"]\nRULE = \"तुम जार्विस हो, मेरे पाइथन टीचर। आसान हिंदी में एक मिसाल देकर समझाओ, कुल तीन छोटे वाक्य।\"\nmouth.VOICE = \"hf_alpha\"\n\nwhile True:\n    text = ears.listen()\n    face.show(\"You\", text)\n\n    if any(word in text for word in TIME):\n        now = datetime.now()\n        answer = f\"अभी {now.hour} बजकर {now.minute} मिनट हुए हैं।\"\n    else:\n        talk = [{\"role\": \"system\", \"content\": RULE}, {\"role\": \"user\", \"content\": text}]\n        reply = ollama.chat(\"gemma4:e2b\", talk, think=False)\n        answer = reply[\"message\"][\"content\"]\n\n    face.show(\"Jarvis\", answer)\n    mouth.say(answer)"
+ "final_code": "import mouth\nimport ears\nimport face\nimport ollama\nfrom datetime import datetime\n\nTIME = [\"समय\", \"टाइम\"]\nRULE = \"तुम जार्विस हो, मेरे पाइथन टीचर। आसान हिंदी में एक मिसाल देकर समझाओ, कुल तीन छोटे वाक्य।\"\nmouth.VOICE = \"hf_alpha\"\n\nwhile True:\n    text = ears.listen()\n    face.show(\"You\", text)\n\n    if any(word in text for word in TIME):\n        now = datetime.now()\n        answer = f\"अभी {now.hour} बजकर {now.minute} मिनट हुए हैं।\"\n    else:\n        talk = [{\"role\": \"system\", \"content\": RULE}, {\"role\": \"user\", \"content\": text}]\n        reply = ollama.chat(\"gemma4:e2b\", talk, think=False)\n        answer = reply[\"message\"][\"content\"]\n\n    face.show(\"Jarvis\", answer)\n    mouth.say(answer)",
+ "zero": 4.2,
+ "zero_sound": 4.92,
+ "answers": {
+  "0": {
+   "lead": 1.4,
+   "len": 1.28
+  },
+  "1": {
+   "lead": 0.05,
+   "len": 1.98
+  },
+  "2": {
+   "lead": 1.4,
+   "len": 4.04
+  },
+  "3": {
+   "lead": 1.4,
+   "len": 2.86
+  },
+  "3b": {
+   "lead": 1.4,
+   "len": 2.15
+  },
+  "4": {
+   "lead": 1.4,
+   "len": 3.25
+  },
+  "5": {
+   "lead": 1.2,
+   "len": 6.74
+  },
+  "6": {
+   "lead": 1.4,
+   "len": 7.11
+  },
+  "7": {
+   "lead": 1.4,
+   "len": 2.74
+  },
+  "8": {
+   "lead": 1.4,
+   "len": 8.0
+  }
+ }
 }

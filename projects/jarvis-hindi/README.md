@@ -23,7 +23,7 @@ In the folder `build_it` you type your own Jarvis, about 20 lines, in one empty 
 3. `python get_ready.py` downloads the ears (about 250 MB) and the voice (about 350 MB), and checks your microphone and Ollama
 4. Make the file `my_jarvis.py` and follow the video. Stuck? The file of every step is in `build_it/steps`
 
-To run a step file, copy it: `copy steps\step3_time.py my_jarvis.py` on Windows, `cp steps/step3_time.py my_jarvis.py` on Mac and Linux. To stop Jarvis, close his window.
+To run a step file, copy it next to `ears.py` under a new name, so that your own file stays: `copy steps\step3_time.py try_step.py` on Windows, `cp steps/step3_time.py try_step.py` on Mac and Linux, then `python try_step.py`. On Mac and Linux the command is often `python3`. If Jarvis stops with a connection error, start Ollama; if the model is not found, run `ollama pull gemma4:e2b`. To stop Jarvis, close his window.
 Steps: 1 it speaks, 2 it hears, 3 it tells the time, 4 repair, 5 it thinks and keeps listening, 6 your own voice and rule, 7 the answer of the challenge.
 
 **Why these models?** We asked six questions in a real voice (30 December 2026, 4 processor cores). The usual Whisper `small` wrote "चान्त" for "चाँद" and "गव्राहत" for "घबराहट", and the AI then answered nonsense. [whisper-small-vaani-hindi](https://huggingface.co/ARTPARK-IISc/whisper-small-vaani-hindi) by ARTPARK at IISc Bangalore needed about 1.5 seconds for a question and understood all six, with only one word spelled differently. Gemma 4 (E2B) answered in 2 to 3 seconds, Gemma 3 (4B) in 5 to 6.
