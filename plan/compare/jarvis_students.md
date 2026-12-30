@@ -3,7 +3,7 @@
 **Rule for the teacher:** do not help for the first 10 minutes of a problem. Write down the minute and the words on the screen. That is the most valuable result.
 
 ## Message for the students
-1. Open the video link and the code link that you got.
+1. Unzip the file `jarvis-in-hindi.zip` that you got, and open the video.
 2. Do what the video says. Stop the video whenever you want.
 3. If you are stuck, first run `check_me.py`, then look into the table "The five usual problems".
 4. Do the challenge at the end without looking at the answer.

@@ -28,3 +28,10 @@ Done and tested: start_here.bat / .sh, get_ready.py as doctor, check_me.py, step
 - 7 of 7 checks (the best others have 4 of 7), shown in the video, not only in the kit.
 - One astonishing moment that is true: the internet is cut on screen (a ping fails), and Jarvis still hears, thinks and answers. Film it for real (block outgoing traffic for about 40 seconds on the rented Windows computer, then open it again). If it cannot be filmed honestly, leave it out.
 - Keep what he liked: real screen, practical value.
+
+## Day 2 DONE in the night slot, 31 Dec (3:00 to 5:30 AM IST)
+New pfa_jarvis: 9.8 min, 24 lines, six steps plus "yours", filmed again on real Windows. The internet was really switched off (network card) and Jarvis started and answered. First typing 1:19 (was 1:56). First AI answer on film 15 s (was 32), next 11 (was 16).
+Seven checks, by the independent reviewer BEFORE the last repairs: 6 of 7 (missing: folder, new file and terminal were not explained). That is repaired in the script and on the screen, so 7 of 7 by our own count, not counted again by somebody else.
+The reviewer also found: check_me gave a false 7 of 7, an old line that nobody told the student to delete, a wrong step number. All repaired, 27 tests. No proof was saved for "asked three times about the moon": the claim is out.
+New: small ZIP of only the project (blog/files/<slug>.zip) for guide and description, because the whole repository is about 340 MB.
+**The 10 AM slot on 31 Dec has nothing left to build here.** Open: his remarks, 3 to 5 beginners (plan/compare/jarvis_students.md), then his approval, then lock.
