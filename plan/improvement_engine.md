@@ -12,5 +12,8 @@ Pass mark: 4 of 5 finish without help, solve one small change alone, and would c
 Measure (still watching at 30 seconds, where they leave, who returns, questions) > compare with new leading videos > change ONE thing > keep it only if the numbers improve > five-line report. The locked standard changes only with his yes.
 
 ## Still open, needs his answer
-- Publish the Hindi speech model as a release (hindi-ears.yml)? Not answered yet, so NOT run. Needed before day 3.
 - Usage percentage in Settings (Max plan ends 5 January).
+
+## Answered
+- 30 Dec, 7:41 PM: yes to publishing the Hindi speech model. Done: release hindi-ears-v1, tested with hindi-ears-test.yml.
+- Usage on 30 Dec, 7:41 PM: week 89% (resets 9:30 PM), double usage ends 3 January. He sends a new picture after 9:30 PM.
