@@ -156,7 +156,7 @@ PR = LOG["print_prices"].strip().split("\n")
 OUT = [l for l in LOG["print"][2:] if l.strip() and "open the desk" not in l]
 assert any("Visiting cards" in l for l in OUT) and any("Poster" in l for l in OUT), OUT
 S.append(f"""<section class="scene" data-scene="client">{ch("MAKE IT YOUR OWN", "A print shop: other prices, same code")}
-{editor(70, 240, 800, 330, "prices.csv", [(l, g(0, w="प्राइस लिस्ट", d=round(.15 * i, 2))) for i, l in enumerate(PR)], 33)}{editor(70, 595, 800, 310, "client.toml", [('shop = "Demo Print Shop"', g(0, w="नाम, पता")), ('kind = "print shop"', g(0, w="नाम, पता", d=.3)), ('terms = ["We print after ..."]', g(0, w="शर्तें")), ('extra = ["design", "lamination"]', g(0, w="लैमिनेशन"))], 34)}
+{editor(70, 240, 800, 330, "prices.csv", [(l, g(0, w="प्राइस लिस्ट", d=round(.15 * i, 2))) for i, l in enumerate(PR)], 29)}{editor(70, 595, 800, 310, "client.toml", [('shop = "Demo Print Shop"', g(0, w="नाम, पता")), ('kind = "print shop"', g(0, w="नाम, पता", d=.3)), ('terms = ["We print after ..."]', g(0, w="शर्तें")), ('extra = ["design", "lamination"]', g(0, w="लैमिनेशन"))], 34)}
 {tag(70, 935, "📁 a clean copy of the folder for each client", g(0, w="साफ़ कॉपी", fx="pop"), "b", 38)}
 {paper(930, 240, 920, 215, '<span style="font:700 30px Inter;color:#8a6a3a">The message</span><br>500 visiting cards on thick paper and 25 posters in A3', g(1, .05, fx="pop"), 35)}
 {term(930, 485, 920, 420, "python practice.py", [tl(esc(re.sub(r" {3,}", "  ", l.strip())), g(1, w="दाम उनके", d=round(.2 * i, 2))) for i, l in enumerate(OUT)], g(1, w="पच्चीस", fx="pop"), 31)}{tag(930, 935, "✓ their prices", g(1, w="कोड वही", fx="pop"), "b", 42)}</section>""")
