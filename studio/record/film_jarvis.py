@@ -45,7 +45,7 @@ def send(vk=0, scan=0, flags=0):
     u.SendInput(1, ctypes.byref(i), ctypes.sizeof(IN))
 
 
-VK = {"ctrl": 0x11, "shift": 0x10, "alt": 0x12, "enter": 0x0D, "tab": 0x09, "home": 0x24, "end": 0x23, "up": 0x26, "down": 0x28, "esc": 0x1B, "back": 0x08, "del": 0x2E, "f7": 0x76, "f8": 0x77}
+VK = {"ctrl": 0x11, "shift": 0x10, "alt": 0x12, "enter": 0x0D, "tab": 0x09, "home": 0x24, "end": 0x23, "up": 0x26, "down": 0x28, "esc": 0x1B, "back": 0x08, "del": 0x2E, "f7": 0x76, "f8": 0x77, "f9": 0x78}
 
 
 def key(combo, pause=.35):
@@ -96,25 +96,34 @@ def monitor():
 loud = lambda since: [t for t, v in LEVEL if t > since and v > .004]
 
 
-def wait_answer(name, timeout=150, quiet=2.2):
-    """Waits until something is spoken and then silent again."""
+TALK, SPOKEN = WORK / "talk.log", [0]
+states = lambda name: TALK.read_text(encoding="utf-8").count(f'"state": "{name}"') if TALK.exists() else 0
+
+
+def wait_answer(name, timeout=150, quiet=1.6):
+    """Waits until Jarvis says that he speaks (his own log, not the noise of the question), and then until it is silent."""
     begin = time.time()
-    while not loud(begin) and time.time() - begin < timeout:
-        time.sleep(.1)
-    if not loud(begin):
+    while states("speaking") <= SPOKEN[0] and time.time() - begin < timeout:
+        time.sleep(.05)
+    if states("speaking") <= SPOKEN[0]:
         event("no answer", of=name)
         return False
-    first = loud(begin)[0]
-    while time.time() - loud(begin)[-1] < quiet:
+    begin = time.time() - .1
+    while not loud(begin) and time.time() - begin < 5:
+        time.sleep(.05)
+    while not loud(begin) or time.time() - loud(begin)[-1] < quiet:
+        if time.time() - begin > 60:
+            break
         time.sleep(.1)
-    LOG["events"].append(dict(t=round(first - T0, 2), name=f"{name}: Jarvis starts to speak"))
-    LOG["events"].append(dict(t=round(loud(begin)[-1] - T0, 2), name=f"{name}: Jarvis has spoken"))
+    SPOKEN[0] = states("speaking")
+    for t, what in ((loud(begin) or [begin])[0], "starts to speak"), ((loud(begin) or [begin])[-1], "has spoken"):
+        LOG["events"].append(dict(t=round(t - T0, 2), name=f"{name}: Jarvis {what}"))
     return True
 
 
 def ask(name, text):
     k = clips.key("me", text)
-    wav = WORK / f"{k}.wav"
+    wav = Path(os.environ["TEMP"]) / f"{k}.wav"
     if not wav.exists():
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(ROOT / f"studio/voice/pfa_jarvis_ask/{k}.opus"), "-ar", "48000", "-ac", "2", str(wav)], check=True)
     a, sr = sf.read(wav, dtype="float32")
@@ -180,7 +189,7 @@ def run(name):
 
 def setup():
     shutil.rmtree(WORK, ignore_errors=True)
-    shutil.copytree(PRO / "build_it", WORK, ignore=shutil.ignore_patterns("steps", "__pycache__"))
+    shutil.copytree(PRO / "build_it", WORK, ignore=shutil.ignore_patterns("steps", "tests", "pytest.ini", "__pycache__"))
     env = {**os.environ, "PYTHONUTF8": "1"}
     r = subprocess.run([sys.executable, "-c", "import mouth, ears, numpy as np; list(ears._model.transcribe(np.zeros(16000, 'float32'), language='hi')[0]); print('models ready')"], cwd=WORK, env=env, capture_output=True, text=True, encoding="utf-8")
     print(r.stdout[-500:], r.stderr[-1500:])
@@ -198,7 +207,7 @@ def setup():
         "terminal.integrated.stickyScroll.enabled": False, "terminal.integrated.shellIntegration.enabled": False, "terminal.integrated.enableMultiLinePasteWarning": "never", "terminal.integrated.defaultProfile.windows": "Command Prompt", "terminal.integrated.env.windows": {"PYTHONUTF8": "1", "HF_HUB_DISABLE_SYMLINKS_WARNING": "1", "HF_HUB_OFFLINE": "1", "JARVIS_LOG": str(WORK / "talk.log")}, "workbench.editor.showTabs": "single", "workbench.sideBar.location": "left", "git.enabled": False}), encoding="utf-8")
 
 
-    (cfg / "keybindings.json").write_text(json.dumps([{"key": "f7", "command": "workbench.action.focusActiveEditorGroup"}, {"key": "f8", "command": "workbench.action.terminal.focus"}]), encoding="utf-8")
+    (cfg / "keybindings.json").write_text(json.dumps([{"key": "f7", "command": "workbench.action.focusActiveEditorGroup"}, {"key": "f8", "command": "workbench.action.terminal.focus"}, {"key": "f9", "command": "workbench.action.closeSidebar"}]), encoding="utf-8")
 
 
 def close_strangers():
@@ -215,9 +224,6 @@ def shot(name):
 
 
 HELLO, TIME_Q, TIME_2, MOON, EXAM, PYTHON = [x["me"] for x in json.loads((ROOT / "studio/specs/pfa_jarvis_ask.json").read_text(encoding="utf-8"))["scenes"][0]["say"]]
-TALK = WORK / "talk.log"
-
-
 def heard():
     """What Whisper wrote last, as it stands in the window of Jarvis."""
     lines = [json.loads(x) for x in TALK.read_text(encoding="utf-8").splitlines()]
@@ -228,15 +234,14 @@ def listening(after, timeout=90):
     """Waits until the ears are open and the room is measured."""
     begin = time.time()
     while time.time() - begin < timeout:
-        n = TALK.read_text(encoding="utf-8").count('"listening"') if TALK.exists() else 0
-        if n > after:
+        if states("listening") > after:
             time.sleep(1.6)
             return
         time.sleep(.1)
     event("not listening")
 
 
-opened = lambda: TALK.read_text(encoding="utf-8").count('"listening"') if TALK.exists() else 0
+opened = lambda: states("listening")
 
 
 def talk(name, question):
@@ -398,7 +403,7 @@ def big(h, _):
 u.EnumWindows(kind(big), 0)
 time.sleep(2)
 u.SetCursorPos(1900, 1040)
-key("ctrl+b", 1)                                               # the file list away, more room for the code
+key("f9", 1)                                                   # the file list away, more room for the code
 terminal()
 time.sleep(4)
 write("cls\n", 3)
