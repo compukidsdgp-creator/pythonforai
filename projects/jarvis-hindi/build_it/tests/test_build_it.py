@@ -72,7 +72,7 @@ def test_5_opens_youtube():
     assert "बजकर" in run("step5", ["टाइम बताओ"])[0][0] and not opened
 
 
-@pytest.mark.parametrize("step, points", [("step1", 1), ("step2", 1), ("step3", 2), ("step4", 3), ("step5", 4), ("step6", 6), ("step7", 6), ("step8", 7)])
+@pytest.mark.parametrize("step, points", [("step1", 0), ("step2", 1), ("step3", 2), ("step4", 3), ("step5", 4), ("step6", 6), ("step7", 6), ("step8", 7)])
 def test_check_me_sees_how_far_the_student_is(step, points, capsys):
     import check_me
     check_me.main(next(s for s in STEPS if s.stem.startswith(step)))
