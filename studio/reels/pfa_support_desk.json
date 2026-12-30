@@ -1,0 +1,108 @@
+{
+ "id": "pfa_support_desk",
+ "views": {},
+ "reels": [
+  {
+   "n": 1,
+   "kind": "hook",
+   "title": "8 angry mails. Who gets the first answer? ✈️ #shorts",
+   "text": "A support desk in Python: the AI names the problem, plain Python sets the deadline. Made-up shop and people.",
+   "tags": [
+    "python",
+    "ai",
+    "customersupport",
+    "smallbusiness",
+    "automation"
+   ],
+   "say": [
+    "आठ मेल आए, पहला जवाब किसे मिलेगा?",
+    "दुकान वाला अक्सर सबसे नया मेल खोलता है।",
+    "पर आशा का कुर्ता फटा है, और शादी कल है।",
+    "यहाँ ए-आई बताता है, मामला क्या है।",
+    "और पाइथन तय करता है, जवाब कब तक देना है।",
+    "जिसका समय पहले ख़त्म, वो सबसे ऊपर।",
+    "पर ए-आई ने ग़लत वादा लिख दिया, तो?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "8 mails. Who is first?",
+    "Often: the newest one",
+    "Torn. A wedding tomorrow!",
+    "The AI says what it is",
+    "Python says until when",
+    "The least time left: on top",
+    "And if the AI promises too much?",
+    "Full video + free code"
+   ],
+   "shots": []
+  },
+  {
+   "n": 2,
+   "kind": "value",
+   "title": "3 checks before you trust an AI answer ✅ #shorts",
+   "text": "Plain Python compares an AI draft with your own rules: numbers, promises, conditions. It does not find everything, so a person still reads.",
+   "tags": [
+    "python",
+    "ai",
+    "aitips",
+    "promptengineering",
+    "coding"
+   ],
+   "say": [
+    "ए-आई के जवाब को जाँचो, तीन सवालों से!",
+    "ए-आई अच्छी भाषा में ग़लत बात भी लिख देता है।",
+    "इसलिए भेजने से पहले पाइथन उसे पढ़ता है।",
+    "पहला सवाल, हर नंबर हमारे नियम में है?",
+    "दूसरा, कोई नया वादा तो नहीं जोड़ा?",
+    "तीसरा, नियम में शर्त है, तो जवाब में भी है?",
+    "पर यह जाँच भी सब नहीं पकड़ती। कितना छूटा?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "Check an AI answer: 3 questions",
+    "Good language, wrong facts",
+    "Python reads it before you send",
+    "1 · Is every number in the rule?",
+    "2 · Any new promise?",
+    "3 · Is the condition still there?",
+    "What does it miss?",
+    "Full video + free code"
+   ],
+   "shots": []
+  },
+  {
+   "n": 3,
+   "kind": "teaser",
+   "title": "The AI promised money back. Twice. 💸 #shorts",
+   "text": "Our test with a made-up shop: the AI dropped the condition of the refund rule, and again after we had told it not to.",
+   "tags": [
+    "python",
+    "ai",
+    "aimistakes",
+    "smallbusiness",
+    "chatbot"
+   ],
+   "say": [
+    "ए-आई ने दुकान की तरफ़ से ग़लत वादा कर दिया!",
+    "मीरा को बस रंग पसंद नहीं आया था।",
+    "ए-आई ने लिखा, पैसे पाँच दिन में वापस।",
+    "पर नियम है, अगर सही सामान न हो, तब।",
+    "हमने साफ़ लिखा, शर्त मत छोड़ना।",
+    "उसने वही शर्त फिर छोड़ दी।",
+    "तो उसे पकड़ा किसने, इंसान ने या पाइथन ने?",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+   ],
+   "screen": [
+    "The AI made a wrong promise!",
+    "She did not like the colour",
+    "AI: money back in 5 working days",
+    "The rule starts with “If …”",
+    "We told it: keep the condition",
+    "It dropped it again",
+    "Who caught it?",
+    "Full video + free code"
+   ],
+   "shots": []
+  }
+ ]
+}
