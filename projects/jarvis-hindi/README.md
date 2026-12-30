@@ -17,16 +17,25 @@ Say "जार्विस, अभी समय क्या हुआ है?" 
 - About 5 GB of free space. The models are downloaded once
 
 ## Build it yourself first (the video)
-In the folder `build_it` you type your own Jarvis, about 20 lines, in one empty file. `ears.py`, `mouth.py` and `face.py` are ready there, you only import them.
-1. Install Ollama from https://ollama.com/download, then: `ollama pull gemma4:e2b` (about 4.6 GB)
-2. `cd build_it`, then `pip install -r requirements.txt`
-3. `python get_ready.py` downloads the ears (about 250 MB) and the voice (about 350 MB), and checks your microphone and Ollama
-4. Make the file `my_jarvis.py` and follow the video. Stuck? The file of every step is in `build_it/steps`
+In the folder `build_it` you type your own Jarvis, 24 lines, in one empty file. `ears.py`, `mouth.py` and `face.py` are ready there, you only import them.
+1. Install Python 3.12 from https://python.org (tick "Add python.exe to PATH") and Ollama from https://ollama.com/download
+2. **Windows:** double-click `start_here.bat`. **Mac and Linux:** `sh start_here.sh`. It installs the packages, downloads the AI model (about 4.6 GB), the ears (about 250 MB) and the voice (about 350 MB), and checks your microphone. If something is missing, it says what, and what to do.
+3. Make the file `my_jarvis.py` and follow the video. Stuck? The file of every step is in `build_it/steps`
+4. `python check_me.py` looks at your own Jarvis: what works already, and a hint for what does not. 7 of 7 means that you also solved the challenge alone.
+
+**The five usual problems**
+| What you see | What helps |
+|---|---|
+| `python` or `pip` is not recognized | Install Python again with "Add python.exe to PATH", then open a new terminal |
+| `No module named ...` | Double-click `start_here.bat` again. Is `my_jarvis.py` in the same folder as `ears.py`? |
+| It stays on "Listening" | Windows: Settings, Privacy, Microphone, allow desktop apps. Then choose the right microphone in the sound settings |
+| Connection error, or model not found | Start the Ollama app, then `ollama pull gemma4:e2b` |
+| `IndentationError` | Lines inside `if`, `elif`, `else` and `while` stand 4 spaces further in. Select them and press Tab |
 
 To run a step file, copy it next to `ears.py` under a new name, so that your own file stays: `copy steps\step3_time.py try_step.py` on Windows, `cp steps/step3_time.py try_step.py` on Mac and Linux, then `python try_step.py`. On Mac and Linux the command is often `python3`. If Jarvis stops with a connection error, start Ollama; if the model is not found, run `ollama pull gemma4:e2b`. To stop Jarvis, close his window.
-Steps: 1 it speaks, 2 it hears, 3 it tells the time, 4 repair, 5 it thinks and keeps listening, 6 your own voice and rule, 7 the answer of the challenge.
+Steps: 1 it speaks, 2 it hears, 3 it tells the time, 4 repair, 5 it opens YouTube, 6 it thinks and keeps listening, 7 your own voice and rule, 8 the answer of the challenge.
 
-**Why these models?** We asked six questions in a real voice (30 December 2026, 4 processor cores). The usual Whisper `small` wrote "चान्त" for "चाँद" and "गव्राहत" for "घबराहट", and the AI then answered nonsense. [whisper-small-vaani-hindi](https://huggingface.co/ARTPARK-IISc/whisper-small-vaani-hindi) by ARTPARK at IISc Bangalore needed about 1.5 seconds for a question and understood all six, with only one word spelled differently. Gemma 4 (E2B) answered in 2 to 3 seconds, Gemma 3 (4B) in 5 to 6.
+**Why these models?** We asked six questions in a real voice (30 December 2026, 4 processor cores). The usual Whisper `small` wrote "चान्त" for "चाँद" and "गव्राहत" for "घबराहट", and the AI then answered nonsense. [whisper-small-vaani-hindi](https://huggingface.co/ARTPARK-IISc/whisper-small-vaani-hindi) by ARTPARK at IISc Bangalore needed 1.5 seconds (Linux) to 3 seconds (Windows) for a question and understood all six, with only one word spelled differently. Gemma 4 (E2B) answered in 2 to 3 seconds, Gemma 3 (4B) in 5 to 6.
 **Little memory?** Gemma 4 E2B needs about 5 GB while it thinks. With 8 GB RAM, close the browser, or try `gemma3:1b` and leave out `think=False` (faster, but its answers are weaker).
 
 ## Start the full version

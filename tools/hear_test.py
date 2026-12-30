@@ -1,4 +1,4 @@
-"""Loads build_it/ears.py as a student does (first download included) and checks what it hears in six recorded questions."""
+"""Loads build_it/ears.py as a student does (first download included) and checks what it hears in the recorded questions."""
 import json
 import sys
 import time
@@ -14,7 +14,7 @@ import ears  # noqa: E402
 import soundfile as sf  # noqa: E402
 from scipy.signal import resample_poly  # noqa: E402
 
-MUST = ["सुन सकते", "समय", "टाइम", "चाँद", "घबराहट", "क्या है"]
+MUST = ["सुन सकते", "समय", "टाइम", "चाँद", "घबराहट", "क्या है", "यूट"]
 bad = 0
 for word, line in zip(MUST, json.loads((ROOT / "studio/specs/pfa_jarvis_ask.json").read_text(encoding="utf-8"))["scenes"][0]["say"]):
     sound, rate = sf.read(str(ROOT / "studio/voice/pfa_jarvis_ask" / f"{clips.key('me', line['me'])}.opus"), dtype="float32")

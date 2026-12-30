@@ -34,6 +34,8 @@ def packages():
             stop(f"The package {name} is missing.", f'"{sys.executable}" -m pip install -r requirements.txt')
         except OSError:                                        # sounddevice on Linux
             stop("The sound library PortAudio is missing.", "On Linux: sudo apt install libportaudio2")
+        except Exception as e:                                 # sounddevice finds no sound system at all
+            stop(f"The package {name} does not start: {e}", "Restart the computer. If it stays, plug in a headset and try again.")
     ok("All packages are here")
 
 
