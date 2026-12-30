@@ -83,55 +83,55 @@
    "One click, and it is an order"
   ],
   [
-   30,
+   32,
    "See it work"
   ],
   [
-   66,
+   69,
    "Five steps, and why this order"
   ],
   [
-   94,
+   98,
    "Set it up"
   ],
   [
-   138,
+   145,
    "The price list decides"
   ],
   [
-   165,
+   174,
    "One hundred became two hundred"
   ],
   [
-   196,
+   206,
    "Python counts the numbers"
   ],
   [
-   235,
+   246,
    "A sent price stays"
   ],
   [
-   260,
+   274,
    "Five clicks, one order"
   ],
   [
-   275,
+   289,
    "A new client is a new price list"
   ],
   [
-   296,
+   310,
    "Show it, and say the limits"
   ],
   [
-   319,
+   336,
    "What you can do now"
   ],
   [
-   334,
+   351,
    "Take the code"
   ],
   [
-   342,
+   359,
    "Your challenge"
   ]
  ],
@@ -142,5 +142,5 @@
  "turn": "Write a price list with five products and two price steps. Then write a message that is hard to count: two dozen, half red, the rest blue. Where did the AI go wrong?",
  "share": "A free quotation maker in Python: AI reads, the list decides, one click makes the order: ",
  "needs": "Python 3.11 or newer",
- "seconds": 370
+ "seconds": 389
 }
