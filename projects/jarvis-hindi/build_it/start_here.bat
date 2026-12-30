@@ -7,7 +7,7 @@ if errorlevel 1 (
   echo.
   echo   STOP: Python was not found.
   echo   DO THIS: install Python 3.12 from python.org and tick "Add python.exe to PATH". Then double-click this file again.
-  if not defined CI start https://www.python.org/downloads/
+  if not defined CI start https://www.python.org/downloads/release/python-31210/
   if not defined CI pause
   exit /b 1
 )

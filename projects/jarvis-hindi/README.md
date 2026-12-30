@@ -14,7 +14,7 @@ Say "जार्विस, अभी समय क्या हुआ है?" 
 ## You need
 - Windows, Mac or Linux, Python 3.10 to 3.13, and a microphone
 - 8 GB RAM, better 16. In our run the program used about 1.5 GB and the AI model 2.9 GB. With less, use `gemma3:1b` in `brain.py`: it is faster, but its answers are weaker
-- About 5 GB of free space. The models are downloaded once
+- About 8 GB of free space. The models (a little over 5 GB) are downloaded once
 
 ## Build it yourself first (the video)
 In the folder `build_it` you type your own Jarvis, 24 lines, in one empty file. `ears.py`, `mouth.py` and `face.py` are ready there, you only import them.

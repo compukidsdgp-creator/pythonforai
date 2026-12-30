@@ -85,7 +85,7 @@ S.append(scene("plan", ch("THE PLAN", "Listen, understand, speak") +
     part(1430, 430, "🗣️", "mouth.py", "text becomes a voice", GRN, g(0, w="बोलो", fx="pop")) +
     note(110, 640, "✓ ready for you", g(0, w="तैयार", fx="pop"), CYA, size=40) + note(1480, 640, "✓ ready for you", g(0, w="तैयार", d=.2, fx="pop"), GRN, size=40) +
     note(700, 640, "✍️ you write this: 24 lines", g(0, w="वो आप", fx="pop"), YEL, size=42) +
-    f'<div class="lockd" {g(1, w="चौथे", fx="pop")}><span>🔒</span><div>Step 4: one easy question stops our Jarvis<small>Why? You will find out yourself.</small></div></div>', 0))
+    f'<div class="lockd" {g(1, w="तीसरे", fx="pop")}><span>🔒</span><div>After step 3: one easy question stops our Jarvis<small>Why? You will find out yourself.</small></div></div>', 0))
 
 # ---- get ready
 cmdline = lambda i, t, a: f'<div class="cmdl" style="top:{70 + i * 118}px" {a}><b>{i + 1}</b>{t}</div>'
@@ -94,14 +94,14 @@ T0 = at("0: Jarvis starts to speak")
 S.append(scene("ready", full("ready", hold(0, at("0: start") - .5, ALL) + piece(1, at("0: start") - .5, at("0: start") + 3, 5, TERM) + piece(2, at("0: stop") - 1.5, at("0: stop") + 1.5, 4.4, TERM) + piece(2, at("0: ready") - 1.6, at("0: ready") + 1.5, 2.2, TERM, "उसे चालू") +
         [(3, None, 0, T0 - .5 - ANS["0"]["lead"], at("0: Jarvis has spoken") + .8, 1, FACE)]) +
     f'<div style="position:absolute;inset:0 0 70px 0;background:#0b1424d9;z-index:5" {g(0, until=1)}></div>' +
-    need(0, "🐍", "Python 3.10 to 3.13", "python.org, tick: Add to PATH", "पाइथन") + need(1, "📝", "VS Code", "code.visualstudio.com", "वी-एस") + need(2, "🦙", "Ollama", "ollama.com, runs the AI model", "ओलामा") + need(3, "💾", "8 GB RAM, better 16", "and about 6 GB of free space", "आठ जीबी") +
+    need(0, "🐍", "Python 3.12", "python.org, tick: Add python.exe to PATH", "पाइथन") + need(1, "📝", "VS Code", "code.visualstudio.com", "वी-एस") + need(2, "🦙", "Ollama", "ollama.com, runs the AI model", "ओलामा") + need(3, "💾", "8 GB RAM, better 16", "and about 8 GB of free space", "आठ जीबी") +
     note(1010, 60, "1. Download the ZIP and unzip it", g(1, w="कोड", fx="pop", until=2), CYA, 850, 44) + note(1010, 180, f'2. Folder {mono("build_it", YEL)}:<br>double-click {mono("start_here.bat", YEL)}<br><small>Mac, Linux: {mono("sh start_here.sh")}</small>', g(1, w="स्टार्ट", fx="pop", until=2), YEL, 850, 44) + note(1010, 440, "One time only: about 5 GB", g(1, w="डाउनलोड करती", fx="pop", until=2), "#9db3d8", 850, 40) +
     note(1010, 90, "STOP: what is wrong", g(2, w="गड़बड़", fx="pop", until=3), RED, 850, 50) + note(1010, 215, "DO THIS: the repair", g(2, w="इलाज", fx="pop", until=3), GRN, 850, 50) + note(1010, 340, "Ollama was not running", g(2, w="ओलामा बंद", fx="pop", until=3), YEL, 850, 44)))
 
 # ---- step 1
 S.append(scene("one", full("one", hold(0, at("1: typing") - .5, CODE) + piece(1, at("1: typing"), at("1: saved") - .1, 7.5) + piece(2, at("1: run") - 1.6, at("1: run") + 2.2, 2.6, ALL) +
         [(3, None, 0, at("1: Jarvis starts to speak") - .4, at("1: Jarvis starts to speak") + 1.5, 1, ALL)] + hold(4, at("1: saved"), [0, 28, 900])) +
-    note(1080, 260, "An empty file", g(0, w="एकदम", fx="pop", until=1), YEL, size=54) + note(1180, 300, f'{mono("import mouth", YEL)}<br>brings the ready voice', g(1, w="इम्पोर्ट", fx="pop", until=2), CYA, 640, 40) +
+    note(900, 150, "File › Open Folder › <b style=\"color:#ffd43b\">build_it</b>", g(0, w="वी-एस", fx="pop", until=1), CYA, size=48) + note(900, 290, f'New empty file: {mono("my_jarvis.py", YEL)}', g(0, w="नई ख़ाली", fx="pop", until=1), YEL, size=48) + note(60, 330, f'Terminal › New Terminal<br>{mono("python my_jarvis.py", YEL)}', g(2, w="टर्मिनल", fx="pop", until=3), GRN, 900, 56) + note(1180, 300, f'{mono("import mouth", YEL)}<br>brings the ready voice', g(1, w="इम्पोर्ट", fx="pop", until=2), CYA, 640, 40) +
     note(1180, 480, f'{mono("mouth.say(...)", YEL)}<br>speaks the text in quotes', g(1, w="माउथ डॉट", fx="pop", until=2), GRN, 640, 40) + pause(), 1))
 
 # ---- step 2
@@ -121,7 +121,7 @@ S.append(scene("help", ch("IF IT DOES NOT WORK", "Five problems, five repairs") 
 T3 = at("3: typing")
 S.append(scene("three", full("three", piece(0, T3 + .3, T3 + 4.0, 8.5, CODE) + piece(1, T3 + 4.4, T3 + 11.2, 9.5) + piece(2, T3 + 11.2, at("3: saved") - .1, 7, LOW) + ask(3, "3") + answer(4, "3") + hold(5, at("3: saved"), LOW)) +
     note(1050, 130, "🤖 An AI model has no clock", g(0, w="घड़ी नहीं", fx="pop", until=1), RED, size=44) + note(1050, 250, f'🐍 Python has: {mono("datetime.now()", YEL)}', g(0, w="पाइथन", fx="pop", until=1), GRN, size=40) +
-    note(980, 120, f'Is "समय" in the text?', g(1, w="समय", fx="pop", until=2), YEL, size=46) + note(980, 240, "Yes → read the clock", g(1, w="घड़ी", fx="pop", until=2), GRN, size=46) + note(980, 720, f'{mono(chr(102) + chr(34) + "..." + chr(34), YEL)} puts the real hour and<br>minute into the {mono("{ }", YEL)}', g(1, w="एफ़ है", fx="pop", until=2), CYA, size=42) + note(1000, 690, 'No → "यह मुझे नहीं आता।"', g(2, w="नहीं आता", fx="pop", until=3), RED, size=42) +
+    note(1180, 640, "✂️ the old line goes away", g(1, w="पुरानी", fx="pop", until=2), RED, size=42) + note(980, 120, f'Is "समय" in the text?', g(1, w="समय", fx="pop", until=2), YEL, size=46) + note(980, 240, "Yes → read the clock", g(1, w="घड़ी", fx="pop", until=2), GRN, size=46) + note(980, 720, f'{mono(chr(102) + chr(34) + "..." + chr(34), YEL)} puts the real hour and<br>minute into the {mono("{ }", YEL)}', g(1, w="एफ़ है", fx="pop", until=2), CYA, size=42) + note(1000, 690, 'No → "यह मुझे नहीं आता।"', g(2, w="नहीं आता", fx="pop", until=3), RED, size=42) +
     note(1130, 640, "4 spaces inside the if", g(5, w="चार स्पेस", fx="pop"), YEL, size=46) + pause(), 3))
 
 # ---- it fails
@@ -150,9 +150,9 @@ T5, LOOP = at("5: typing"), at("5: loop")
 END5 = [0, 28, 1560]
 S.append(scene("five", full("five", piece(0, T5 + .4, T5 + 3.0, 7.5, CODE) + piece(1, T5 + 3.6, T5 + 9.5, 6.5) + piece(2, T5 + 10.4, T5 + 22.2, 15, END5) + hold(3, T5 + 22.2, [0, 330, 1000]) + piece(4, LOOP + .2, at("5: saved") - .5, 7, CODE) + hold(5, at("5: saved"))) +
     note(1080, 360, "What we do not know, we ask the AI", g(0, w="एआई से", fx="pop", until=1), CYA, 700, 48) + note(1040, 470, "RULE: who are you, and how much do you say?", g(1, w="वो कौन", fx="pop", until=2), YEL, 760, 46) +
-    note(1040, 110, f'{mono("system", CYA)} = the rule', g(2, w="सिस्टम", fx="pop", until=3), CYA, size=46) + note(1040, 225, f'{mono("user", GRN)} = the question', g(2, w="यूज़र", fx="pop", until=3), GRN, size=46) + note(1040, 340, "Gemma 4 answers, on this laptop", g(2, w="जेम्मा", fx="pop", until=3), YEL, size=44) +
+    note(1040, 110, f'{mono("system", CYA)} = the rule', g(2, w="सिस्टम", fx="pop", until=3), CYA, size=46) + note(1040, 225, f'{mono("user", GRN)} = the question', g(2, w="यूज़र", fx="pop", until=3), GRN, size=46) + note(1040, 340, "Gemma 4 answers, on this computer", g(2, w="जेम्मा", fx="pop", until=3), YEL, size=44) +
     note(1100, 60, f'{mono("think=False", YEL)}<br>no long thinking, a faster answer', g(3, fx="pop", until=4), YEL, 700, 44) + note(1100, 700, f'{mono(chr(91) + chr(34) + "message" + chr(34) + chr(93) + chr(91) + chr(34) + "content" + chr(34) + chr(93), YEL)}<br>here is the answer itself', g(3, w="मैसेज", fx="pop", until=4), GRN, 700, 44) + note(1010, 150, "Select the lines, press Tab", g(4, w="टैब", fx="pop", until=5), YEL, size=48) + note(1010, 270, "🔁 answer, then listen again", g(4, w="फिर सुनेगा", fx="pop", until=5), GRN, size=48) + note(1010, 390, "✖️ close the window to stop", g(4, w="विंडो", fx="pop", until=5), CYA, size=48) +
-    f'<div class="whole" {g(5, fx="pop")}><div class="ln">{"".join(f"{i + 1}<br>" for i in range(len(STEP6)))}</div><div>{"".join(f"<div>{hi(x)}</div>" for x in STEP6)}</div></div>' + note(1330, 40, "The whole file: 24 lines", g(5, d=.3, fx="pop"), YEL, size=42) + pause("Pause and compare", "bottom:auto;top:150px"), 6))
+    f'<div class="whole" {g(5, fx="pop")}><div class="ln">{"".join(f"{i + 1}<br>" for i in range(len(STEP6)))}</div><div>{"".join(f"<div>{hi(x)}</div>" for x in STEP6)}</div></div>' + note(1330, 40, "24 lines of code<br><small>+ 4 empty lines</small>", g(5, d=.3, fx="pop"), YEL, size=42) + pause("Pause and compare", "bottom:auto;top:150px"), 6))
 
 # ---- talk to it
 S.append(scene("talk", full("talk", ask(0, "5") + answer(1, "5") + ask(2, "7") + answer(3, "7") + hold(4, at("7: Jarvis has spoken") + .7)) +
@@ -171,17 +171,14 @@ S.append(scene("yours", full("yours", piece(0, T8 + .3, at("8: saved") - .2, 9, 
     "".join(note(60, 110 + i * 125, t, g(3, w=w, fx="pop"), c, size=46) for i, (t, w, c) in enumerate((("🧑‍🏫 Python teacher", "टीचर", YEL), ("🏪 shop helper", "दुकान", CYA), ("💼 interview partner", "इंटरव्यू", GRN), ("👵 grandmother who tells stories", "कहानी", "#ffb35c")))), 7))
 
 # ---- good to know
-moon = lambda x, ok, t, a: f'<div class="moon" style="left:{x}px;border-color:{GRN if ok else RED}" {a}><b style="color:{GRN if ok else RED}">{"✓" if ok else "✗"}</b>{t}</div>'
 S.append(scene("limits", ch("GOOD TO KNOW", "Two honest things") +
-    f'<div class="q" style="position:absolute;left:60px;top:260px;font-size:44px" {g(0, w="चाँद", fx="pop", until=1)}>🎤 चाँद क्यों चमकता है? &nbsp;asked three times</div>' +
-    moon(60, 1, "चाँद सूर्य के प्रकाश को परावर्तित करता है।", g(0, w="तीन बार", fx="pop", until=1)) + moon(670, 0, "चाँद अपनी रोशनी पृथ्वी से परावर्तित करता है।", g(0, w="एक बार", fx="pop", until=1)) + moon(1280, 1, "चाँद सूर्य के प्रकाश को परावर्तित करता है।", g(0, w="तीन बार", d=.4, fx="pop", until=1)) +
-    note(560, 800, "Check what matters", g(0, w="जाँचिए", fx="pop", until=1), YEL, size=60) +
+    note(60, 330, "🤖 An AI can be wrong, and sound very sure", g(0, w="पूरे भरोसे", fx="pop", until=1), RED, 1300, 60) + note(60, 520, "✓ Check every answer that matters", g(0, w="जाँचिए", fx="pop", until=1), GRN, 1300, 60) +
     note(60, 330, "🎤 Window open = microphone open", g(1, w="माइक", fx="pop"), YEL, 1100, 56) + note(60, 500, "✖️ Close the window to stop Jarvis", g(1, w="बंद कर", fx="pop"), CYA, 1100, 56), 7))
 
 # ---- the proof, and your turn
 S.append(scene("challenge", full("challenge", piece(0, at("c: run") - 1.4, at("c: result"), 6, CHECK) + hold(1, at("c: result"), CHECK) + hold(1, at("c: result"), ALL, "सातवीं", -.3) + hold(2, at("c: result"), ALL)) +
     note(1200, 330, '<span style="font-family:JB">python check_me.py</span>', g(0, w="चेक मी", fx="pop", until=1), GRN, size=44) + note(1200, 60, "It tests YOUR file", g(0, w="अपनी फ़ाइल", fx="pop", until=1), YEL, size=52) + note(1200, 190, "Seven checks", g(0, w="सात बातें", fx="pop", until=1), CYA, size=52) +
-    f'<div class="chal" {g(1, w="सातवीं", fx="pop")}><h3>Your challenge 🏆</h3><p>"जार्विस, आज तारीख क्या है?"</p><pre {g(2, w="एक लिस्ट", fx="pop")}>{hi(chr(68) + "ATE = [" + chr(34) + "तारीख" + chr(34) + ", ...]")}\n\n{hi("elif any(word in text for word in DATE):")}\n    answer = <i>?</i></pre><div class="seven" {g(2, w="सात में", fx="pop")}>7 of 7<small>You can build this alone</small></div><small {g(2, w="अकेले", fx="pop")}>Stuck? steps/step8_date.py</small></div>', 7))
+    f'<div class="chal" {g(1, w="सातवीं", fx="pop")}><h3>Your challenge 🏆</h3><p>"जार्विस, आज तारीख क्या है?"</p><pre {g(2, w="एक लिस्ट", fx="pop")}>{hi(chr(68) + "ATE = [" + chr(34) + "तारीख" + chr(34) + ", ...]")}\n\n{hi("elif any(word in text for word in DATE):")}\n    {hi("now = datetime.now()")}\n    answer = <i>?</i></pre><div class="seven" {g(2, w="सात में", fx="pop")}>7 of 7<small>You can build this alone</small></div><small {g(2, w="अकेले", fx="pop")}>Stuck? steps/step8_date.py</small></div>', 7))
 
 # ---- the way on
 S.append(scene("outro", f'<div class="end1" {g(0, fx="pop", until=1)}>You wrote it.<br>You got stuck.<br>You repaired it.<small>That is what programmers do every day.</small></div>' +

@@ -177,7 +177,7 @@
    "n": 1,
    "kind": "hook",
    "title": "Internet OFF, and my Hindi Jarvis still answers 🤖 #shorts",
-   "text": "It hears, thinks and talks on this laptop. No API key, no daily limit, 24 lines of Python that you type yourself. Free code.",
+   "text": "It hears, thinks and talks on this computer. No API key, no daily limit, 24 lines of Python that you type yourself. Free code.",
    "tags": [
     "jarvis",
     "python",
@@ -187,7 +187,7 @@
    ],
    "say": [
     "मैंने इंटरनेट बंद कर दिया, जार्विस फिर भी बोला!",
-    "यह इसी लैपटॉप पर हिंदी सुनता है।",
+    "यह इसी कंप्यूटर पर हिंदी सुनता है।",
     "जो बात उसे न आए, वो जेम्मा फ़ोर से पूछ लेता है।",
     "न एपीआई की, न रोज़ की कोई लिमिट।",
     "कहो, यूट्यूब खोलो, तो वो भी खोल देता है।",
@@ -197,7 +197,7 @@
    ],
    "screen": [
     "Internet OFF. He still answers",
-    "It hears Hindi, on this laptop",
+    "It hears Hindi, on this computer",
     "Gemma 4 thinks, right here",
     "No API key. No daily limit",
     "It opens YouTube too",
@@ -329,7 +329,7 @@
     "4 lines = one new job",
     "1. A list of words",
     "2. One elif",
-    "3. The job: open the page",
+    "3. The job (import webbrowser first)",
     "4. What he says",
     "“यूट्यूब खोलो” works",
     "Your first job for Jarvis?",

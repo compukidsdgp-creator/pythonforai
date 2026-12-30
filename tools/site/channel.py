@@ -42,6 +42,7 @@ def apply(web, posts, ledger, public=is_public):
     for slug, p, yt in live:
         (web / f"blog/{slug}.html").write_text(blog.page(slug, p, yt, asset, [(s, o) for s, o, _ in live if s != slug]), encoding="utf-8"); made.add(f"blog/{slug}.html")
         asset(slug + ".jpg", blog.thumb(p).read_bytes())
+        blog.code_zip(p["project"], web / f"blog/files/{slug}.zip"); made.add(f"blog/files/{slug}.zip")       # the small ZIP of the guide and the video description
     site = lambda n, d: asset(n, d, "blog/assets/")
     for name, items, gap in (("portfolio.html", live, "64px"), ("index.html", live[:3], "56px")):
         f = web / name; f.write_text(blog.inject(f.read_text(encoding="utf-8"), "project", HEAD.format(gap=gap) + blog.cards(items, "project", site)), encoding="utf-8")

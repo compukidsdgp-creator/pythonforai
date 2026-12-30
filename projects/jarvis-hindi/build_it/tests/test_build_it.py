@@ -80,6 +80,20 @@ def test_check_me_sees_how_far_the_student_is(step, points, capsys):
     assert f"{points} of 7" in out and ("You can build this alone" in out) == (points == 7)
 
 
+def test_check_me_finds_an_old_line_and_a_missing_clock(tmp_path, capsys):
+    import check_me
+    step = lambda n: next(s for s in STEPS if s.stem.startswith(n)).read_text(encoding="utf-8")
+    f = tmp_path / "my_jarvis.py"
+    f.write_text(step("step6").replace('    face.show("You", text)\n', '    face.show("You", text)\n    mouth.say("आपने कहा, " + text)\n'), encoding="utf-8")
+    check_me.main(f)
+    out = capsys.readouterr().out
+    assert "5 of 7" in out and "Delete the old line" in out
+    f.write_text(step("step8").replace("        now = datetime.now()\n        answer = f\"आज", "        answer = f\"आज"), encoding="utf-8")
+    check_me.main(f)                                           # works only after somebody has asked for the time
+    out = capsys.readouterr().out
+    assert "6 of 7" in out and "NameError" in out
+
+
 def test_check_me_explains_a_broken_file(tmp_path, capsys):
     import check_me
     f = tmp_path / "my_jarvis.py"

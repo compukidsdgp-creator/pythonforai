@@ -72,7 +72,7 @@ def long_youtube(item, spec, scenes, total, root=ROOT):
     if not slug: raise NotReady("its website guide has not been written yet")
     ch = chapters(scenes, {s["id"]: s["label"] for s in spec["scenes"]}, total)
     parts = [cost_line(item, seo), "\n\n".join(seo["lead"]),
-             f"Free code: {CODE}{post['project']}\nWritten guide, with code you can run in the page: {SITE}/blog/{slug}.html",
+             f"Free code: {CODE}{post['project']}\nAs a small ZIP: {SITE}/blog/files/{slug}.zip\nWritten guide, with code you can run in the page: {SITE}/blog/{slug}.html",
              "Chapters\n" + "\n".join(f"{clock(t)} {n}" for t, n in ch) if ch else "",
              f"More projects: {CHANNEL}", "The voice in this video is AI-generated.", hashtags(seo, 3)]
     d = "\n\n".join(p for p in parts if p).replace("<", "").replace(">", "")

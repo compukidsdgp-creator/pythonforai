@@ -53,8 +53,9 @@ def results(log, loops=True):
     get = lambda k: log.get(k, dict(said=[], opened=[], ai=0))
     said = lambda k: " ".join(get(k)["said"])
     clock = lambda k: bool(re.search(r"\d", said(k))) and not get(k)["ai"]
+    echo = len(get("clock")["said"]) > 1 and said("clock").startswith("आपने कहा")
     return [
-        ("It hears you and answers", bool(said("clock")), "Is mouth.say(answer) at the end?"),
+        ("It hears you and answers", bool(said("clock")) and not echo, 'Delete the old line mouth.say("आपने कहा, " + text).' if echo else "Is mouth.say(answer) at the end?"),
         ("It tells the time from the clock, not from the AI", clock("clock"), 'Look at the if with "समय" and at datetime.now().'),
         ("It keeps listening after an answer", loops, "Put while True: above, and all lines below it 4 spaces further in."),
         ("It understands टाइम too", clock("clock 2"), "Is टाइम in your list TIME, and does the if use any(...)?"),
@@ -73,6 +74,10 @@ def main(file="my_jarvis.py"):
     for k in ASK:                                              # no loop yet: ask every question in a new start
         if k not in log:
             log.update(run(file, (k,))[0])
+    if "NameError" not in str(crash) and log.get("date", {}).get("said"):  # does the date also work as the very first question?
+        first, wrong = run(file, ("date",))
+        if wrong:
+            log["date"], crash = first["date"], wrong
     rows = results(log, loops)
     print("\n  Your Jarvis\n")
     for what, right, hint in rows:

@@ -5,7 +5,7 @@ python3 blog/build_blog.py --preview DIR   -> every post as one self-contained p
 Each post is a folder in blog/posts: post.json, run.py, hero.html (interactive opening), demo.html (optional),
 before.html (optional, a section shown before the code).
 When a live guide's text changes, set "updated": "YYYY-MM-DD" in its post.json; Google then sees the new date."""
-import base64, html, io, json, re, shutil, sys
+import base64, html, io, json, re, shutil, subprocess, sys, zipfile
 from pathlib import Path
 from PIL import Image
 from pygments import lex
@@ -153,6 +153,19 @@ def load(): return {f.parent.name: json.loads(f.read_text(encoding="utf-8")) for
 _b = io.BytesIO(); _i = Image.open(ROOT / "studio/assets/brand/logo_v2.png"); _i.resize((96, round(_i.height * 96 / _i.width)), Image.LANCZOS).save(_b, "WEBP", lossless=True); LOGO = _b.getvalue()
 
 
+def code_zip(project, to):
+    """The student gets only this project, a few kilobytes, not the whole repository. Only files that git knows."""
+    folder = ROOT / project
+    files = subprocess.run(["git", "ls-files", "."], cwd=folder, capture_output=True, text=True, check=True).stdout.splitlines()
+    to.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(to, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in files:
+            if not f.startswith("tests/") and f != "pytest.ini":
+                i = zipfile.ZipInfo(f"{folder.name}/{f}", (2027, 1, 1, 0, 0, 0))
+                i.compress_type, i.external_attr = zipfile.ZIP_DEFLATED, (0o755 if f.endswith(".sh") else 0o644) << 16
+                z.writestr(i, (folder / f).read_bytes())
+
+
 def main(argv):
     posts, ledger = load(), json.loads((ROOT / "posting/ledger.json").read_text(encoding="utf-8"))
     if argv[:1] == ["--preview"]:
@@ -169,6 +182,7 @@ def main(argv):
     for slug, p, yt in live:
         (dist / f"blog/{slug}.html").write_text(page(slug, p, yt, asset, [(s, o) for s, o, _ in live if s != slug]), encoding="utf-8")
         shutil.copy(thumb(p), dist / f"blog/assets/{slug}.jpg")
+        code_zip(p["project"], dist / f"blog/files/{slug}.zip")
     site = lambda n, d: asset(n, d, "blog/assets/")
     if live:
         for k in ("blog", "project"): (dist / f"cards-{k}.html").write_text(cards(live, k, site), encoding="utf-8")
