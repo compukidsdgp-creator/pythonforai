@@ -7,6 +7,10 @@
   "day": "2026-12-29",
   "mark": "1aa563c9caa22262"
  },
+ "bitwise-operators": {
+  "day": "2026-12-30",
+  "mark": "93e0cd92730267b3"
+ },
  "booleans": {
   "day": "2026-12-28",
   "mark": "d9a81975ccfb1ab2"
@@ -35,6 +39,10 @@
   "day": "2026-12-27",
   "mark": "72967bf5f42c2a5f"
  },
+ "in-and-not-in": {
+  "day": "2026-12-30",
+  "mark": "69b037d4b60140a3"
+ },
  "indentation": {
   "day": "2026-12-28",
   "mark": "1e2cd6343ee97656"
@@ -50,6 +58,10 @@
  "integers-and-floats": {
   "day": "2026-12-28",
   "mark": "46938714c6b69975"
+ },
+ "is-and-equals": {
+  "day": "2026-12-30",
+  "mark": "e74b544932787150"
  },
  "logical-operators": {
   "day": "2026-12-30",
@@ -70,6 +82,10 @@
  "numbers-from-input": {
   "day": "2026-12-29",
   "mark": "9e5203c87fa3ba7d"
+ },
+ "operator-precedence": {
+  "day": "2026-12-30",
+  "mark": "815503d8b0c6dcf2"
  },
  "print-with-sep-and-end": {
   "day": "2026-12-28",
