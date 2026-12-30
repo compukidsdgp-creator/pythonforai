@@ -119,9 +119,9 @@ S.append(scene("help", ch("IF IT DOES NOT WORK", "Five problems, five repairs") 
 
 # ---- step 3
 T3 = at("3: typing")
-S.append(scene("three", full("three", piece(0, T3 + .3, T3 + 4.0, 8.5, CODE) + piece(1, T3 + 4.4, T3 + 11.2, 9.5) + piece(2, T3 + 11.2, at("3: saved") - .1, 7, LOW) + ask(3, "3") + answer(4, "3") + hold(5, at("3: saved"), LOW)) +
+S.append(scene("three", full("three", piece(0, T3 + .3, T3 + 4.0, 8.5, CODE) + piece(1, T3 + 4.0, T3 + 11.2, 11) + piece(2, T3 + 11.2, at("3: saved") - .1, 7, LOW) + ask(3, "3") + answer(4, "3") + hold(5, at("3: saved"), LOW)) +
     note(1050, 130, "🤖 An AI model has no clock", g(0, w="घड़ी नहीं", fx="pop", until=1), RED, size=44) + note(1050, 250, f'🐍 Python has: {mono("datetime.now()", YEL)}', g(0, w="पाइथन", fx="pop", until=1), GRN, size=40) +
-    note(1180, 640, "✂️ the old line goes away", g(1, w="पुरानी", fx="pop", until=2), RED, size=42) + note(980, 120, f'Is "समय" in the text?', g(1, w="समय", fx="pop", until=2), YEL, size=46) + note(980, 240, "Yes → read the clock", g(1, w="घड़ी", fx="pop", until=2), GRN, size=46) + note(980, 720, f'{mono(chr(102) + chr(34) + "..." + chr(34), YEL)} puts the real hour and<br>minute into the {mono("{ }", YEL)}', g(1, w="एफ़ है", fx="pop", until=2), CYA, size=42) + note(1000, 690, 'No → "यह मुझे नहीं आता।"', g(2, w="नहीं आता", fx="pop", until=3), RED, size=42) +
+    note(980, 360, "✂️ first, the old line goes away", g(1, w="पुरानी", fx="pop", until=2), RED, size=42) + note(980, 120, f'Is "समय" in the text?', g(1, w="समय", fx="pop", until=2), YEL, size=46) + note(980, 240, "Yes → read the clock", g(1, w="घड़ी", fx="pop", until=2), GRN, size=46) + note(980, 720, f'{mono(chr(102) + chr(34) + "..." + chr(34), YEL)} puts the real hour and<br>minute into the {mono("{ }", YEL)}', g(1, w="एफ़ है", fx="pop", until=2), CYA, size=42) + note(1000, 690, 'No → "यह मुझे नहीं आता।"', g(2, w="नहीं आता", fx="pop", until=3), RED, size=42) +
     note(1130, 640, "4 spaces inside the if", g(5, w="चार स्पेस", fx="pop"), YEL, size=46) + pause(), 3))
 
 # ---- it fails
@@ -172,7 +172,7 @@ S.append(scene("yours", full("yours", piece(0, T8 + .3, at("8: saved") - .2, 9, 
 
 # ---- good to know
 S.append(scene("limits", ch("GOOD TO KNOW", "Two honest things") +
-    note(60, 330, "🤖 An AI can be wrong, and sound very sure", g(0, w="पूरे भरोसे", fx="pop", until=1), RED, 1300, 60) + note(60, 520, "✓ Check every answer that matters", g(0, w="जाँचिए", fx="pop", until=1), GRN, 1300, 60) +
+    note(60, 330, "🤖 An AI can be wrong, and sound very sure", g(0, w="पूरे भरोसे", fx="pop", until=1), RED, 1560, 60) + note(60, 500, "✓ Check every answer that matters", g(0, w="जाँचिए", fx="pop", until=1), GRN, 1300, 60) +
     note(60, 330, "🎤 Window open = microphone open", g(1, w="माइक", fx="pop"), YEL, 1100, 56) + note(60, 500, "✖️ Close the window to stop Jarvis", g(1, w="बंद कर", fx="pop"), CYA, 1100, 56), 7))
 
 # ---- the proof, and your turn
