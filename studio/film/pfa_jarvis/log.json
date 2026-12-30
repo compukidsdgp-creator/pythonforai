@@ -6,96 +6,96 @@
    "name": "beep"
   },
   {
-   "t": 4.94,
-   "name": "0: pip"
+   "t": 3.85,
+   "name": "0: start"
   },
   {
-   "t": 15.8,
-   "name": "0: ollama"
+   "t": 26.24,
+   "name": "0: stop"
   },
   {
-   "t": 24.77,
+   "t": 37.25,
    "name": "0: ready"
   },
   {
-   "t": 50.0,
+   "t": 50.57,
    "name": "0: question",
    "text": "नमस्ते जार्विस, क्या तुम मुझे सुन सकते हो?"
   },
   {
-   "t": 53.93,
+   "t": 54.49,
    "name": "0: question ends"
   },
   {
-   "t": 61.2,
+   "t": 62.99,
    "name": "0: Jarvis starts to speak"
   },
   {
-   "t": 62.5,
+   "t": 63.99,
    "name": "0: Jarvis has spoken"
   },
   {
-   "t": 64.17,
+   "t": 65.63,
    "name": "0: done",
    "said": "नमस्ते जार्विस क्या तुम मुझे सुन सकते हो"
   },
   {
-   "t": 69.58,
+   "t": 72.16,
    "name": "1: new file"
   },
   {
-   "t": 75.93,
+   "t": 78.54,
    "name": "1: typing"
   },
   {
-   "t": 81.42,
+   "t": 84.2,
    "name": "1: saved",
    "code": "import mouth\n\nmouth.say(\"नमस्ते, मैं जार्विस हूँ।\")"
   },
   {
-   "t": 84.38,
+   "t": 87.17,
    "name": "1: run"
   },
   {
-   "t": 88.3,
+   "t": 91.39,
    "name": "1: Jarvis starts to speak"
   },
   {
-   "t": 90.2,
+   "t": 93.29,
    "name": "1: Jarvis has spoken"
   },
   {
-   "t": 96.91,
+   "t": 100.03,
    "name": "2: typing"
   },
   {
-   "t": 108.26,
+   "t": 111.43,
    "name": "2: saved",
    "code": "import mouth\nimport ears\nimport face\n\ntext = ears.listen()\nface.show(\"You\", text)\nmouth.say(\"आपने कहा, \" + text)"
   },
   {
-   "t": 111.31,
+   "t": 114.38,
    "name": "2: run"
   },
   {
-   "t": 115.79,
+   "t": 135.86,
    "name": "2: question",
    "text": "नमस्ते जार्विस, क्या तुम मुझे सुन सकते हो?"
   },
   {
-   "t": 119.71,
+   "t": 139.77,
    "name": "2: question ends"
   },
   {
-   "t": 131.0,
+   "t": 148.89,
    "name": "2: Jarvis starts to speak"
   },
   {
-   "t": 134.89,
+   "t": 152.79,
    "name": "2: Jarvis has spoken"
   },
   {
-   "t": 136.53,
+   "t": 154.44,
    "name": "2: talk",
    "said": [
     {
@@ -109,37 +109,37 @@
    ]
   },
   {
-   "t": 141.58,
+   "t": 159.48,
    "name": "3: typing"
   },
   {
-   "t": 161.06,
+   "t": 179.18,
    "name": "3: saved",
    "code": "import mouth\nimport ears\nimport face\nfrom datetime import datetime\n\ntext = ears.listen()\nface.show(\"You\", text)\n\nif \"समय\" in text:\n    now = datetime.now()\n    answer = f\"अभी {now.hour} बजकर {now.minute} मिनट हुए हैं।\"\nelse:\n    answer = \"यह मुझे नहीं आता।\"\n\nface.show(\"Jarvis\", answer)\nmouth.say(answer)"
   },
   {
-   "t": 164.02,
+   "t": 182.19,
    "name": "3: run"
   },
   {
-   "t": 168.66,
+   "t": 186.95,
    "name": "3: question",
    "text": "जार्विस, अभी समय क्या हुआ है?"
   },
   {
-   "t": 171.33,
+   "t": 189.62,
    "name": "3: question ends"
   },
   {
-   "t": 179.89,
+   "t": 197.79,
    "name": "3: Jarvis starts to speak"
   },
   {
-   "t": 182.69,
+   "t": 200.89,
    "name": "3: Jarvis has spoken"
   },
   {
-   "t": 184.33,
+   "t": 202.53,
    "name": "3: talk",
    "said": [
     {
@@ -148,38 +148,38 @@
     },
     {
      "who": "Jarvis",
-     "text": "अभी 14 बजकर 57 मिनट हुए हैं।"
+     "text": "अभी 3 बजकर 35 मिनट हुए हैं।"
     }
    ]
   },
   {
-   "t": 190.46,
+   "t": 208.68,
    "name": "3b: saved",
    "code": "import mouth\nimport ears\nimport face\nfrom datetime import datetime\n\ntext = ears.listen()\nface.show(\"You\", text)\n\nif \"समय\" in text:\n    now = datetime.now()\n    answer = f\"अभी {now.hour} बजकर {now.minute} मिनट हुए हैं।\"\nelse:\n    answer = \"यह मुझे नहीं आता।\"\n\nface.show(\"Jarvis\", answer)\nmouth.say(answer)"
   },
   {
-   "t": 193.69,
+   "t": 211.74,
    "name": "3b: run"
   },
   {
-   "t": 198.19,
+   "t": 216.24,
    "name": "3b: question",
    "text": "जार्विस, टाइम बताओ।"
   },
   {
-   "t": 200.07,
+   "t": 218.12,
    "name": "3b: question ends"
   },
   {
-   "t": 207.19,
+   "t": 224.99,
    "name": "3b: Jarvis starts to speak"
   },
   {
-   "t": 209.29,
+   "t": 226.79,
    "name": "3b: Jarvis has spoken"
   },
   {
-   "t": 210.97,
+   "t": 228.48,
    "name": "3b: talk",
    "said": [
     {
@@ -193,37 +193,37 @@
    ]
   },
   {
-   "t": 215.99,
+   "t": 233.56,
    "name": "4: typing"
   },
   {
-   "t": 225.59,
+   "t": 243.12,
    "name": "4: saved",
    "code": "import mouth\nimport ears\nimport face\nfrom datetime import datetime\n\nTIME = [\"समय\", \"टाइम\"]\n\ntext = ears.listen()\nface.show(\"You\", text)\n\nif any(word in text for word in TIME):\n    now = datetime.now()\n    answer = f\"अभी {now.hour} बजकर {now.minute} मिनट हुए हैं।\"\nelse:\n    answer = \"यह मुझे नहीं आता।\"\n\nface.show(\"Jarvis\", answer)\nmouth.say(answer)"
   },
   {
-   "t": 228.39,
+   "t": 246.23,
    "name": "4: run"
   },
   {
-   "t": 233.02,
+   "t": 250.74,
    "name": "4: question",
    "text": "जार्विस, टाइम बताओ।"
   },
   {
-   "t": 234.9,
+   "t": 252.63,
    "name": "4: question ends"
   },
   {
-   "t": 243.09,
+   "t": 260.39,
    "name": "4: Jarvis starts to speak"
   },
   {
-   "t": 246.19,
+   "t": 263.39,
    "name": "4: Jarvis has spoken"
   },
   {
-   "t": 247.84,
+   "t": 265.03,
    "name": "4: talk",
    "said": [
     {
@@ -232,46 +232,94 @@
     },
     {
      "who": "Jarvis",
-     "text": "अभी 14 बजकर 58 मिनट हुए हैं।"
+     "text": "अभी 3 बजकर 36 मिनट हुए हैं।"
     }
    ]
   },
   {
-   "t": 252.9,
+   "t": 270.07,
+   "name": "y: typing"
+  },
+  {
+   "t": 288.59,
+   "name": "y: saved",
+   "code": "import mouth\nimport ears\nimport face\nimport webbrowser\nfrom datetime import datetime\n\nTIME = [\"समय\", \"टाइम\"]\nOPEN = [\"यूट्यूब\", \"यूटयूब\", \"youtube\"]\n\ntext = ears.listen()\nface.show(\"You\", text)\n\nif any(word in text for word in TIME):\n    now = datetime.now()\n    answer = f\"अभी {now.hour} बजकर {now.minute} मिनट हुए हैं।\"\nelif any(word in text for word in OPEN):\n    webbrowser.open(\"https://www.youtube.com\")\n    answer = \"यूट्यूब खोल रहा हूँ।\"\nelse:\n    answer = \"यह मुझे नहीं आता।\"\n\nface.show(\"Jarvis\", answer)\nmouth.say(answer)"
+  },
+  {
+   "t": 291.65,
+   "name": "y: run"
+  },
+  {
+   "t": 296.25,
+   "name": "y: question",
+   "text": "जार्विस, यूट्यूब खोलो।"
+  },
+  {
+   "t": 298.44,
+   "name": "y: question ends"
+  },
+  {
+   "t": 308.6,
+   "name": "y: Jarvis starts to speak"
+  },
+  {
+   "t": 311.39,
+   "name": "y: Jarvis has spoken"
+  },
+  {
+   "t": 313.07,
+   "name": "y: talk",
+   "said": [
+    {
+     "who": "You",
+     "text": "जार्विस यूट्यूब खोलो"
+    },
+    {
+     "who": "Jarvis",
+     "text": "यूट्यूब खोल रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "t": 316.29,
+   "name": "y: page"
+  },
+  {
+   "t": 322.03,
    "name": "5: typing"
   },
   {
-   "t": 276.54,
+   "t": 345.99,
    "name": "5: loop"
   },
   {
-   "t": 282.93,
+   "t": 352.32,
    "name": "5: saved",
-   "code": "import mouth\nimport ears\nimport face\nimport ollama\nfrom datetime import datetime\n\nTIME = [\"समय\", \"टाइम\"]\nRULE = \"तुम्हारा नाम जार्विस है। आसान हिंदी में, दो छोटे वाक्यों में जवाब दो।\"\n\nwhile True:\n    text = ears.listen()\n    face.show(\"You\", text)\n\n    if any(word in text for word in TIME):\n        now = datetime.now()\n        answer = f\"अभी {now.hour} बजकर {now.minute} मिनट हुए हैं।\"\n    else:\n        talk = [{\"role\": \"system\", \"content\": RULE}, {\"role\": \"user\", \"content\": text}]\n        reply = ollama.chat(\"gemma4:e2b\", talk, think=False)\n        answer = reply[\"message\"][\"content\"]\n\n    face.show(\"Jarvis\", answer)\n    mouth.say(answer)"
+   "code": "import mouth\nimport ears\nimport face\nimport ollama\nimport webbrowser\nfrom datetime import datetime\n\nTIME = [\"समय\", \"टाइम\"]\nOPEN = [\"यूट्यूब\", \"यूटयूब\", \"youtube\"]\nRULE = \"तुम्हारा नाम जार्विस है। आसान हिंदी में, दो छोटे वाक्यों में जवाब दो।\"\n\nwhile True:\n    text = ears.listen()\n    face.show(\"You\", text)\n\n    if any(word in text for word in TIME):\n        now = datetime.now()\n        answer = f\"अभी {now.hour} बजकर {now.minute} मिनट हुए हैं।\"\n    elif any(word in text for word in OPEN):\n        webbrowser.open(\"https://www.youtube.com\")\n        answer = \"यूट्यूब खोल रहा हूँ।\"\n    else:\n        talk = [{\"role\": \"system\", \"content\": RULE}, {\"role\": \"user\", \"content\": text}]\n        reply = ollama.chat(\"gemma4:e2b\", talk, think=False)\n        answer = reply[\"message\"][\"content\"]\n\n    face.show(\"Jarvis\", answer)\n    mouth.say(answer)"
   },
   {
-   "t": 286.0,
+   "t": 355.33,
    "name": "5: run"
   },
   {
-   "t": 291.04,
+   "t": 361.5,
    "name": "5: question",
    "text": "जार्विस, चाँद क्यों चमकता है?"
   },
   {
-   "t": 293.78,
+   "t": 364.25,
    "name": "5: question ends"
   },
   {
-   "t": 325.89,
+   "t": 388.6,
    "name": "5: Jarvis starts to speak"
   },
   {
-   "t": 338.19,
+   "t": 398.29,
    "name": "5: Jarvis has spoken"
   },
   {
-   "t": 339.82,
+   "t": 399.96,
    "name": "5: talk",
    "said": [
     {
@@ -280,60 +328,29 @@
     },
     {
      "who": "Jarvis",
-     "text": "चाँद इसलिए चमकता है क्योंकि उसकी सतह से परावर्तित रोशनी पृथ्वी तक पहुँचती है। यह रोशनी हमारी आँखों तक पहुँचकर हमें चाँद को चमकता हुआ दिखाती है।"
+     "text": "चाँद इसलिए चमकता है क्योंकि सूरज की रोशनी उस पर पड़ती है। यह रोशनी चाँद की सतह से परावर्तित होकर पृथ्वी तक पहुँचती है।"
     }
    ]
   },
   {
-   "t": 343.26,
-   "name": "6: question",
-   "text": "जार्विस, परीक्षा से पहले घबराहट होती है, क्या करूँ?"
-  },
-  {
-   "t": 348.0,
-   "name": "6: question ends"
-  },
-  {
-   "t": 364.19,
-   "name": "6: Jarvis starts to speak"
-  },
-  {
-   "t": 371.29,
-   "name": "6: Jarvis has spoken"
-  },
-  {
-   "t": 372.89,
-   "name": "6: talk",
-   "said": [
-    {
-     "who": "You",
-     "text": "जार्विस परीक्षा से पहले घबराहट होती है क्या करूँ"
-    },
-    {
-     "who": "Jarvis",
-     "text": "घबराहट होने पर गहरी साँस लें और शांत रहें। कुछ देर ध्यान लगाकर खुद को आराम दें।"
-    }
-   ]
-  },
-  {
-   "t": 374.67,
+   "t": 404.13,
    "name": "7: question",
    "text": "जार्विस, टाइम बताओ।"
   },
   {
-   "t": 376.55,
+   "t": 406.02,
    "name": "7: question ends"
   },
   {
-   "t": 385.89,
+   "t": 415.4,
    "name": "7: Jarvis starts to speak"
   },
   {
-   "t": 388.69,
+   "t": 418.6,
    "name": "7: Jarvis has spoken"
   },
   {
-   "t": 390.34,
+   "t": 420.28,
    "name": "7: talk",
    "said": [
     {
@@ -342,46 +359,102 @@
     },
     {
      "who": "Jarvis",
-     "text": "अभी 15 बजकर 0 मिनट हुए हैं।"
+     "text": "अभी 3 बजकर 39 मिनट हुए हैं।"
     }
    ]
   },
   {
-   "t": 394.06,
+   "t": 423.91,
    "name": "7: stopped"
   },
   {
-   "t": 399.04,
+   "t": 430.12,
+   "name": "off: online"
+  },
+  {
+   "t": 434.59,
+   "name": "off: cut"
+  },
+  {
+   "t": 495.16,
+   "name": "off: offline"
+  },
+  {
+   "t": 501.79,
+   "name": "off: run"
+  },
+  {
+   "t": 568.84,
+   "name": "6: question",
+   "text": "जार्विस, परीक्षा से पहले घबराहट होती है, क्या करूँ?"
+  },
+  {
+   "t": 573.59,
+   "name": "6: question ends"
+  },
+  {
+   "t": 585.3,
+   "name": "6: Jarvis starts to speak"
+  },
+  {
+   "t": 591.3,
+   "name": "6: Jarvis has spoken"
+  },
+  {
+   "t": 593.0,
+   "name": "6: talk",
+   "said": [
+    {
+     "who": "You",
+     "text": "जार्विस परीक्षा से पहले घबराहट होती है क्या करूँ"
+    },
+    {
+     "who": "Jarvis",
+     "text": "परीक्षा से पहले घबराहट सामान्य है। गहरी साँस लें और सकारात्मक सोचें।"
+    }
+   ]
+  },
+  {
+   "t": 594.71,
+   "name": "off: still offline",
+   "online": false
+  },
+  {
+   "t": 596.64,
+   "name": "off: end"
+  },
+  {
+   "t": 597.69,
    "name": "8: typing"
   },
   {
-   "t": 412.8,
+   "t": 610.65,
    "name": "8: saved",
-   "code": "import mouth\nimport ears\nimport face\nimport ollama\nfrom datetime import datetime\n\nTIME = [\"समय\", \"टाइम\"]\nRULE = \"तुम जार्विस हो, मेरे पाइथन टीचर। आसान हिंदी में एक मिसाल देकर समझाओ, कुल तीन छोटे वाक्य।\"\nmouth.VOICE = \"hf_alpha\"\n\nwhile True:\n    text = ears.listen()\n    face.show(\"You\", text)\n\n    if any(word in text for word in TIME):\n        now = datetime.now()\n        answer = f\"अभी {now.hour} बजकर {now.minute} मिनट हुए हैं।\"\n    else:\n        talk = [{\"role\": \"system\", \"content\": RULE}, {\"role\": \"user\", \"content\": text}]\n        reply = ollama.chat(\"gemma4:e2b\", talk, think=False)\n        answer = reply[\"message\"][\"content\"]\n\n    face.show(\"Jarvis\", answer)\n    mouth.say(answer)"
+   "code": "import mouth\nimport ears\nimport face\nimport ollama\nimport webbrowser\nfrom datetime import datetime\n\nTIME = [\"समय\", \"टाइम\"]\nOPEN = [\"यूट्यूब\", \"यूटयूब\", \"youtube\"]\nRULE = \"तुम जार्विस हो, मेरे पाइथन टीचर। आसान हिंदी में एक मिसाल देकर समझाओ, कुल तीन छोटे वाक्य।\"\nmouth.VOICE = \"hf_alpha\"\n\nwhile True:\n    text = ears.listen()\n    face.show(\"You\", text)\n\n    if any(word in text for word in TIME):\n        now = datetime.now()\n        answer = f\"अभी {now.hour} बजकर {now.minute} मिनट हुए हैं।\"\n    elif any(word in text for word in OPEN):\n        webbrowser.open(\"https://www.youtube.com\")\n        answer = \"यूट्यूब खोल रहा हूँ।\"\n    else:\n        talk = [{\"role\": \"system\", \"content\": RULE}, {\"role\": \"user\", \"content\": text}]\n        reply = ollama.chat(\"gemma4:e2b\", talk, think=False)\n        answer = reply[\"message\"][\"content\"]\n\n    face.show(\"Jarvis\", answer)\n    mouth.say(answer)"
   },
   {
-   "t": 415.88,
+   "t": 613.71,
    "name": "8: run"
   },
   {
-   "t": 477.4,
+   "t": 618.93,
    "name": "8: question",
    "text": "जार्विस, पाइथन क्या है?"
   },
   {
-   "t": 479.58,
+   "t": 621.11,
    "name": "8: question ends"
   },
   {
-   "t": 513.52,
+   "t": 636.5,
    "name": "8: Jarvis starts to speak"
   },
   {
-   "t": 533.32,
+   "t": 657.7,
    "name": "8: Jarvis has spoken"
   },
   {
-   "t": 534.95,
+   "t": 659.38,
    "name": "8: talk",
    "said": [
     {
@@ -390,12 +463,24 @@
     },
     {
      "who": "Jarvis",
-     "text": "नमस्ते! मैं आपका पाइथन टीचर हूँ। पायथन एक प्रोग्रामिंग भाषा है, जैसे हिंदी बोलने के लिए हिंदी भाषा का उपयोग करते हैं। यह कंप्यूटर को निर्देश देने का एक आसान तरीका है, ताकि वह कुछ काम कर सके। जैसे, आप कंप्यूटर को कहें \"नमस्ते दुनिया\", और वह उसे \"नमस्ते दुनिया\" लिखकर दिखाएगा।"
+     "text": "नमस्ते! मैं आपका पाइथन टीचर हूँ। पाइथन एक प्रोग्रामिंग भाषा है, जैसे हिंदी बोलना। इसे सीखकर हम कंप्यूटर को निर्देश दे सकते हैं। जैसे, आप कह सकते हैं, \"नमस्ते दुनिया\" - पाइथन में हम कोड लिखते हैं ताकि कंप्यूटर यह काम करे।"
     }
    ]
   },
   {
-   "t": 538.54,
+   "t": 663.0,
+   "name": "8: stopped"
+  },
+  {
+   "t": 668.56,
+   "name": "c: run"
+  },
+  {
+   "t": 674.96,
+   "name": "c: result"
+  },
+  {
+   "t": 678.04,
    "name": "the end"
   }
  ],
@@ -403,49 +488,5 @@
   1920,
   1080
  ],
- "final_code": "import mouth\nimport ears\nimport face\nimport ollama\nfrom datetime import datetime\n\nTIME = [\"समय\", \"टाइम\"]\nRULE = \"तुम जार्विस हो, मेरे पाइथन टीचर। आसान हिंदी में एक मिसाल देकर समझाओ, कुल तीन छोटे वाक्य।\"\nmouth.VOICE = \"hf_alpha\"\n\nwhile True:\n    text = ears.listen()\n    face.show(\"You\", text)\n\n    if any(word in text for word in TIME):\n        now = datetime.now()\n        answer = f\"अभी {now.hour} बजकर {now.minute} मिनट हुए हैं।\"\n    else:\n        talk = [{\"role\": \"system\", \"content\": RULE}, {\"role\": \"user\", \"content\": text}]\n        reply = ollama.chat(\"gemma4:e2b\", talk, think=False)\n        answer = reply[\"message\"][\"content\"]\n\n    face.show(\"Jarvis\", answer)\n    mouth.say(answer)",
- "zero": 4.2,
- "zero_sound": 4.92,
- "answers": {
-  "0": {
-   "lead": 1.4,
-   "len": 1.28
-  },
-  "1": {
-   "lead": 0.05,
-   "len": 1.98
-  },
-  "2": {
-   "lead": 1.4,
-   "len": 4.04
-  },
-  "3": {
-   "lead": 1.4,
-   "len": 2.86
-  },
-  "3b": {
-   "lead": 1.4,
-   "len": 2.15
-  },
-  "4": {
-   "lead": 1.4,
-   "len": 3.25
-  },
-  "5": {
-   "lead": 1.2,
-   "len": 6.74
-  },
-  "6": {
-   "lead": 1.4,
-   "len": 7.11
-  },
-  "7": {
-   "lead": 1.4,
-   "len": 2.74
-  },
-  "8": {
-   "lead": 1.4,
-   "len": 8.0
-  }
- }
+ "final_code": "import mouth\nimport ears\nimport face\nimport ollama\nimport webbrowser\nfrom datetime import datetime\n\nTIME = [\"समय\", \"टाइम\"]\nOPEN = [\"यूट्यूब\", \"यूटयूब\", \"youtube\"]\nRULE = \"तुम जार्विस हो, मेरे पाइथन टीचर। आसान हिंदी में एक मिसाल देकर समझाओ, कुल तीन छोटे वाक्य।\"\nmouth.VOICE = \"hf_alpha\"\n\nwhile True:\n    text = ears.listen()\n    face.show(\"You\", text)\n\n    if any(word in text for word in TIME):\n        now = datetime.now()\n        answer = f\"अभी {now.hour} बजकर {now.minute} मिनट हुए हैं।\"\n    elif any(word in text for word in OPEN):\n        webbrowser.open(\"https://www.youtube.com\")\n        answer = \"यूट्यूब खोल रहा हूँ।\"\n    else:\n        talk = [{\"role\": \"system\", \"content\": RULE}, {\"role\": \"user\", \"content\": text}]\n        reply = ollama.chat(\"gemma4:e2b\", talk, think=False)\n        answer = reply[\"message\"][\"content\"]\n\n    face.show(\"Jarvis\", answer)\n    mouth.say(answer)"
 }
