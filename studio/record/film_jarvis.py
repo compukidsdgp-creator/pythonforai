@@ -194,8 +194,9 @@ def run(name):
 
 def setup():
     shutil.rmtree(WORK, ignore_errors=True)
-    shutil.copytree(PRO / "build_it", WORK, ignore=shutil.ignore_patterns("steps", "tests", "pytest.ini", "__pycache__"))
-    shutil.copytree(ROOT / "hindi-ears", WORK / "models/hindi-ears")
+    (WORK / "my_jarvis.py").unlink(missing_ok=True)
+    shutil.copytree(PRO / "build_it", WORK, ignore=shutil.ignore_patterns("steps", "tests", "pytest.ini", "__pycache__"), dirs_exist_ok=True)
+    shutil.copytree(ROOT / "hindi-ears", WORK / "models/hindi-ears", dirs_exist_ok=True)
     env = {**os.environ, "PYTHONUTF8": "1"}
     r = subprocess.run([sys.executable, "-c", "import mouth, ears, numpy as np; list(ears._model.transcribe(np.zeros(16000, 'float32'), language='hi')[0]); print('models ready')"], cwd=WORK, env=env, capture_output=True, text=True, encoding="utf-8")
     print(r.stdout[-500:], r.stderr[-1500:])
@@ -362,7 +363,7 @@ def lesson():
     n = opened()
     talk("7", TIME_2)
     listening(n)
-    click(1840, 397)                                           # the student closes the window of Jarvis
+    click(1875, 395)                                           # the student closes the window of Jarvis
     time.sleep(1.5)
     event("7: stopped")
     time.sleep(4)
@@ -378,13 +379,14 @@ def lesson():
     n = opened()
     talk("8", PYTHON)
     listening(n)
-    click(1840, 397)
+    click(1875, 395)
     time.sleep(1.5)
     event("the end")
     time.sleep(3)
 
 
-subprocess.run(["taskkill", "/F", "/IM", "Code.exe"], capture_output=True)     # a take before this one
+subprocess.run(["taskkill", "/F", "/T", "/IM", "Code.exe"], capture_output=True)     # a take before this one
+time.sleep(3)
 TALK.unlink(missing_ok=True)
 setup()
 code = r"C:\Program Files\Microsoft VS Code\Code.exe"
