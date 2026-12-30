@@ -37,6 +37,7 @@ def record():
         print("Listening ...")
         while quiet < 10 and len(said) < 150:                  # one second of silence, or 15 seconds in all
             block = mic.read(BLOCK)[0][:, 0].copy()
+            face.alive()                                       # window closed: stop
             if loud(block) > max(room * 3, 0.01):
                 said.append(block)
                 quiet = 0

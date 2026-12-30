@@ -117,7 +117,7 @@ def parts(monkeypatch):
     monkeypatch.setitem(sys.modules, "faster_whisper", types.SimpleNamespace(WhisperModel=Model))
     monkeypatch.setitem(sys.modules, "kokoro_onnx", types.SimpleNamespace(Kokoro=Voice))
     monkeypatch.setitem(sys.modules, "sounddevice", types.SimpleNamespace(InputStream=Mic, play=lambda *a: None, wait=lambda: None))
-    monkeypatch.setitem(sys.modules, "face", types.SimpleNamespace(state=lambda s: None, show=lambda *a: None, clean=face.clean))
+    monkeypatch.setitem(sys.modules, "face", types.SimpleNamespace(state=lambda s: None, show=lambda *a: None, clean=face.clean, alive=lambda: None))
     monkeypatch.setattr(Path, "exists", lambda self: True)
     for m in ("ears", "mouth"):
         monkeypatch.delitem(sys.modules, m, raising=False)

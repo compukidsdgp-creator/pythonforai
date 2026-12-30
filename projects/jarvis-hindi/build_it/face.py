@@ -1,11 +1,12 @@
 """The window of Jarvis, ready to use:  face.show("You", text)
 It shows the ring and the last lines of the talk. The black terminal often breaks Hindi letters, this window does not.
-It runs as a small program of its own, so your own program stays simple."""
+Close it, and Jarvis stops. It runs as a small program of its own, so your own program stays simple."""
 import json
 import math
 import os
 import queue
 import re
+import signal
 import subprocess
 import sys
 import threading
@@ -15,15 +16,23 @@ LOOK = {"loading": ("#5b6f92", "Loading"), "listening": ("#22d3ff", "Listening")
 _window = None
 
 
+def alive():
+    """Ends your program, quietly, when the window has been closed."""
+    if _window is not None and _window.poll() is not None:
+        print("Jarvis has stopped.")
+        sys.exit()
+
+
 def _send(**what):
     global _window
+    alive()
     if _window is None:
         _window = subprocess.Popen([sys.executable, __file__], stdin=subprocess.PIPE)
     try:
         _window.stdin.write((json.dumps(what) + "\n").encode())
         _window.stdin.flush()
-    except OSError:                                            # the window was closed by hand: Jarvis goes on without it
-        pass
+    except OSError:
+        pass                                                   # closed just now: the next call of alive() ends the program
     if os.environ.get("JARVIS_LOG"):
         with open(os.environ["JARVIS_LOG"], "a", encoding="utf-8") as f:
             f.write(json.dumps(what, ensure_ascii=False) + "\n")
@@ -46,6 +55,7 @@ def state(name):
 
 def _main():
     import tkinter as tk
+    signal.signal(signal.SIGINT, signal.SIG_IGN)               # Ctrl + C is meant for your program, not for the window
     if sys.platform == "win32":                                # sharp letters on large screens
         import ctypes
         ctypes.windll.shcore.SetProcessDpiAwareness(1)
@@ -101,6 +111,7 @@ def _main():
         root.after(40, draw)
     draw()
     root.mainloop()
+    os._exit(0)
 
 
 if __name__ == "__main__":
