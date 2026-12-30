@@ -27,14 +27,16 @@ jobs:
           python -c "import sounddevice as sd; print(sd.query_devices()); print(sd.default.device)"
       - name: Ollama and its model
         shell: pwsh
+        timeout-minutes: 12
         run: |
-          Invoke-WebRequest https://ollama.com/download/OllamaSetup.exe -OutFile $env:TEMP\o.exe
-          Start-Process $env:TEMP\o.exe -ArgumentList '/VERYSILENT','/SP-','/SUPPRESSMSGBOXES' -Wait
-          "$env:LOCALAPPDATA\Programs\Ollama" | Out-File -Append $env:GITHUB_PATH
-          Start-Sleep 5
-          & "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe" pull gemma3:4b 2>&1 | Select-Object -Last 1
-          Get-Process "ollama app" -ErrorAction SilentlyContinue | Stop-Process -Force
-          Start-Process "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe" -ArgumentList serve -WindowStyle Hidden
+          $ProgressPreference = 'SilentlyContinue'
+          Invoke-WebRequest https://github.com/ollama/ollama/releases/latest/download/ollama-windows-amd64.zip -OutFile C:\ollama.zip
+          Expand-Archive C:\ollama.zip C:\ollama
+          "C:\ollama" | Out-File -Append $env:GITHUB_PATH
+          Start-Process C:\ollama\ollama.exe -ArgumentList serve -WindowStyle Hidden
+          Start-Sleep 6
+          C:\ollama\ollama.exe pull gemma3:4b *> C:\pull.txt
+          C:\ollama\ollama.exe list
           Set-DisplayResolution -Width 1920 -Height 1080 -Force
           (New-Object -ComObject Shell.Application).MinimizeAll()
       - run: python "studio/record/film_$VIDEO.py"

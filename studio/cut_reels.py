@@ -184,7 +184,7 @@ def main():
     spec, d = render.load(vid), load(vid); scenes, _, _ = render.timeline(spec)
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        b = p.chromium.launch(); src = b.new_page(viewport={"width": 1920, "height": 1080}, device_scale_factor=2); f = out / "page.html"; f.write_text(render.page_html(vid, scenes), encoding="utf-8"); src.goto(f.resolve().as_uri()); render.pictures_ready(src); src.wait_for_timeout(500)
+        b = p.chromium.launch(); src = b.new_page(viewport={"width": 1920, "height": 1080}, device_scale_factor=2); f = out / "page.html"; f.write_text(render.page_html(vid, scenes), encoding="utf-8"); render.prepare(vid, out); src.goto(f.resolve().as_uri()); render.pictures_ready(src); src.wait_for_timeout(500)
         for r in d["reels"]:
             if "--only" in a and str(r["n"]) != a[a.index("--only") + 1]: continue
             make(spec, r, d["views"], scenes, out / f"{vid}_reel{r['n']}.{'jpg' if '--stills' in a else 'mp4'}", b, src, "--stills" in a, est)
