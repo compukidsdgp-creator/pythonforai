@@ -21,3 +21,10 @@ Measure (still watching at 30 seconds, where they leave, who returns, questions)
 ## Day 2, state on 30 Dec, late evening
 Done and tested: start_here.bat / .sh, get_ready.py as doctor, check_me.py, step 5 "it opens YouTube" (steps are now 1 to 8, the file has 24 lines), first sentence spoken early, AI model woken at the first question. Measured on Windows without filming: hearing 2.2 s, thinking 1.8 s, voice 1.8 s; before: 6.9 s thinking when cold. Student sheet: plan/compare/jarvis_students.md.
 **Next (31 Dec, 10 AM), after his remarks:** new script (24 lines, six steps, first code before 1:20, error help, check_me at the end, under 10 minutes), new film (record with less load), scenes, reels, guide, thumbnail and title "100% local, no API key", fresh reviewer, render. The video in the admin and the guide still show the 19-line version: the guide must be updated together with the new video.
+
+## The owner's remarks, 30 Dec, 11:32 PM (after watching the 19-line version)
+"it looks much better and very much value added ... our target is to beat the highest standard available in the youtube universe not just to match them ... something astonishing by the third day". This is praise, NOT an approval and NOT a yes to lock.
+**So day 2 must also bring:**
+- 7 of 7 checks (the best others have 4 of 7), shown in the video, not only in the kit.
+- One astonishing moment that is true: the internet is cut on screen (a ping fails), and Jarvis still hears, thinks and answers. Film it for real (block outgoing traffic for about 40 seconds on the rented Windows computer, then open it again). If it cannot be filmed honestly, leave it out.
+- Keep what he liked: real screen, practical value.
