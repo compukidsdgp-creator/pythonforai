@@ -110,7 +110,11 @@
       2,
       3
     ],
-    "pfa_gst_invoice": []
+    "pfa_gst_invoice": [
+      1,
+      2,
+      3
+    ]
   },
   "reels_approved": {
     "pfa_excel_dash": "2026-12-27",
