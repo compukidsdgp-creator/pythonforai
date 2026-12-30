@@ -1,213 +1,12 @@
 {
  "id": "pfa_jarvis",
- "views": {
-  "ring": [
-   "hook+1.1",
-   [
-    660,
-    0,
-    1260,
-    1010
-   ],
-   1.8
-  ],
-  "moon": [
-   "hook+6.5",
-   [
-    660,
-    0,
-    1260,
-    1010
-   ],
-   1.8
-  ],
-  "lines19": [
-   "hook+18.6",
-   [
-    540,
-    240,
-    800,
-    640
-   ],
-   1.4
-  ],
-  "two": [
-   "one+10.4",
-   [
-    0,
-    0,
-    1010,
-    480
-   ],
-   1.8
-  ],
-  "speak": [
-   "one+17.1",
-   [
-    1100,
-    330,
-    820,
-    680
-   ],
-   1.6
-  ],
-  "hear": [
-   "two+12.5",
-   [
-    0,
-    0,
-    1010,
-    480
-   ],
-   1.8
-  ],
-  "echo": [
-   "two+29.7",
-   [
-    660,
-    0,
-    1260,
-    1010
-   ],
-   1.8
-  ],
-  "talkc": [
-   "five+31.9",
-   [
-    130,
-    240,
-    1100,
-    420
-   ],
-   1.8
-  ],
-  "exam": [
-   "talk+18.3",
-   [
-    660,
-    0,
-    1260,
-    1010
-   ],
-   1.8
-  ],
-  "fail": [
-   "stuck+6.9",
-   [
-    580,
-    0,
-    1340,
-    1010
-   ],
-   1.6
-  ],
-  "failw": [
-   "why+3.4",
-   [
-    660,
-    0,
-    1260,
-    1010
-   ],
-   1.8
-  ],
-  "ifone": [
-   "why+8.9",
-   [
-    60,
-    430,
-    1060,
-    540
-   ],
-   1.8
-  ],
-  "list": [
-   "four+5.3",
-   [
-    0,
-    220,
-    1010,
-    440
-   ],
-   1.6
-  ],
-  "anyc": [
-   "four+11.8",
-   [
-    60,
-    430,
-    1300,
-    420
-   ],
-   1.8
-  ],
-  "fixed": [
-   "four+16.6",
-   [
-    660,
-    0,
-    1260,
-    1010
-   ],
-   1.8
-  ],
-  "whole": [
-   "five+56.6",
-   [
-    20,
-    20,
-    1240,
-    900
-   ],
-   1.8
-  ],
-  "bad": [
-   "ears+6.6",
-   [
-    60,
-    240,
-    880,
-    410
-   ],
-   1.8
-  ],
-  "badai": [
-   "ears+9.8",
-   [
-    60,
-    560,
-    880,
-    390
-   ],
-   1.8
-  ],
-  "good": [
-   "ears+21.9",
-   [
-    980,
-    240,
-    880,
-    405
-   ],
-   1.8
-  ],
-  "six": [
-   "ears+23.1",
-   [
-    980,
-    560,
-    880,
-    390
-   ],
-   1.6
-  ]
- },
+ "views": {},
  "reels": [
   {
    "n": 1,
    "kind": "hook",
-   "title": "Jarvis in Hindi: only 19 lines of Python 🤖 #shorts",
-   "text": "From an empty file to a Hindi voice assistant that hears, thinks and talks on your own laptop. No API key, no daily limit. Free code.",
+   "title": "Internet OFF, and my Hindi Jarvis still answers 🤖 #shorts",
+   "text": "It hears, thinks and talks on this laptop. No API key, no daily limit, 24 lines of Python that you type yourself. Free code.",
    "tags": [
     "jarvis",
     "python",
@@ -216,41 +15,33 @@
     "pythonprojects"
    ],
    "say": [
-    "मेरा जार्विस, सिर्फ़ उन्नीस लाइनों में!",
-    "यह इसी कंप्यूटर पर हिंदी सुनता है।",
-    "दो लाइनें लिखिए, और जार्विस बोलने लगता है।",
-    "दो इम्पोर्ट और जोड़िए, और वो सुनने भी लगता है।",
+    "मैंने इंटरनेट बंद कर दिया, जार्विस फिर भी बोला!",
+    "यह इसी लैपटॉप पर हिंदी सुनता है।",
     "जो बात उसे न आए, वो जेम्मा फ़ोर से पूछ लेता है।",
     "न एपीआई की, न रोज़ की कोई लिमिट।",
+    "कहो, यूट्यूब खोलो, तो वो भी खोल देता है।",
+    "और कोड? सिर्फ़ चौबीस लाइनें, जो आप ख़ुद लिखेंगे।",
     "पर एक आसान सवाल पर यह अटक गया। कौन-सा?",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "My Jarvis: 19 lines",
-    "It hears Hindi, on this computer",
-    "Two lines: it speaks",
-    "Two imports: it hears",
-    "Gemma 4 thinks",
+    "Internet OFF. He still answers",
+    "It hears Hindi, on this laptop",
+    "Gemma 4 thinks, right here",
     "No API key. No daily limit",
+    "It opens YouTube too",
+    "24 lines. You type them",
     "One easy question stopped it",
     "Full video + free code"
    ],
    "shots": [
     [
-     "lines19",
-     "ring"
+     "nonet",
+     "offans"
     ],
     [
      "ring",
-     "moon"
-    ],
-    [
-     "two",
-     "speak"
-    ],
-    [
-     "hear",
-     "echo"
+     "offans"
     ],
     [
      "talkc",
@@ -258,7 +49,14 @@
     ],
     [
      "moon",
-     "exam"
+     "ring"
+    ],
+    [
+     "open"
+    ],
+    [
+     "lines24",
+     "whole"
     ],
     [
      "fail",
@@ -336,59 +134,59 @@
   },
   {
    "n": 3,
-   "kind": "teaser",
-   "title": "An Indian AI model hears Hindi better 🇮🇳 #shorts",
-   "text": "The usual small Whisper model wrote चान्त for चाँद. A model trained on Hindi by ARTPARK at IISc Bengaluru understood all six of our questions.",
+   "kind": "value",
+   "title": "Teach Jarvis a new job with 4 lines of Python 🖐️ #shorts",
+   "text": "One list, one elif, one new job. With this pattern your voice assistant can open any website or tell the date.",
    "tags": [
-    "ai",
-    "whisper",
-    "hindi",
-    "iisc",
-    "python"
+    "python",
+    "jarvis",
+    "pythontips",
+    "automation",
+    "learnpython"
    ],
    "say": [
-    "मैंने पूछा चाँद, एआई ने सुना चान्त!",
-    "फिर उसने जवाब दिया, जार्विस बहुत स्मार्ट है। वाह!",
-    "ग़लती सोचने वाले मॉडल की नहीं थी, सुनने वाले की थी।",
-    "तब मैंने हिंदी पर ट्रेन किया हुआ मॉडल लगाया।",
-    "यह बेंगलुरु के आई-आई-एस-सी के आर्टपार्क ने बनाया है।",
-    "मेरे छह के छह सवाल उसने सही समझे।",
-    "इसी से बना मेरा हिंदी जार्विस। आप भी बनाएँगे?",
+    "सिर्फ़ चार लाइनों में जार्विस को नया काम सिखाइए!",
+    "पहली लाइन, शब्दों की एक लिस्ट।",
+    "दूसरी, एक एलिफ़। क्या वो शब्द सुनाई दिया?",
+    "तीसरी, वो काम। वेब-ब्राउज़र डॉट ओपन।",
+    "चौथी, वो जवाब, जो जार्विस बोलेगा।",
+    "अब कहिए, यूट्यूब खोलो। और वो खुल गया!",
+    "आप अपने जार्विस से पहला काम क्या करवाएँगे?",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "I said चाँद. It wrote चान्त",
-    "And the AI? Nonsense",
-    "The ears were wrong",
-    "A model trained on Hindi",
-    "ARTPARK at IISc, Bengaluru",
-    "6 of 6 understood",
-    "Build it with me",
+    "4 lines = one new job",
+    "1. A list of words",
+    "2. One elif",
+    "3. The job: open the page",
+    "4. What he says",
+    "“यूट्यूब खोलो” works",
+    "Your first job for Jarvis?",
     "Full video + free code"
    ],
    "shots": [
     [
-     "bad"
+     "open"
     ],
     [
-     "badai"
+     "olist"
     ],
     [
-     "bad",
-     "badai"
+     "oelif"
     ],
     [
-     "good"
+     "oelif"
     ],
     [
-     "good"
-    ],
-    [
-     "six"
+     "oelif",
+     "ring"
     ],
     [
      "ring",
-     "moon"
+     "open"
+    ],
+    [
+     "pattern"
     ],
     [
      "whole",

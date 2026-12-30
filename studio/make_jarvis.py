@@ -70,7 +70,7 @@ row = lambda n, z=CODE, top=1: (86 + (n - top) * 40.5 - 19.5 - z[1]) * 1920 / z[
 
 # ---- the opening: the finished Jarvis answers
 S.append(scene("hook", full("hook", ask(0, "y", ALL) + answer(1, "y") + [(2, None, 0, at("off: offline") + .3, at("off: offline") + 5, 1.2, TERM), (2, "क्या यह", -.1, at("6: question") + .3, at("6: question") + 3.6, 1, FACE)] + hold(3, at("5: saved") - 1, [0, 28, 1500])) +
-    note(60, 60, "My own Jarvis, in Hindi", g(0, d=.15, fx="pop", until=2), YEL, size=52) +
+    note(60, 830, "My own Jarvis, in Hindi", g(0, d=.15, fx="pop", until=2), YEL, size=52) +
     f'<div class="off" {g(2, w="इंटरनेट ही", fx="pop", until=3)}>🔌 INTERNET OFF</div>' + note(60, 130, "Will he still answer?", g(2, w="क्या यह", fx="pop", until=3), YEL, 520, 54) +
     f'<div style="position:absolute;inset:0 0 70px 0;background:#0b1424cc;z-index:5" {g(3)}></div>' + f'<div class="big19" {g(3, w="चौबीस", fx="pop")}>24<small>lines of code</small></div>' +
     "".join(note(1330, 170 + i * 150, t, g(3, w=w, fx="pop"), c, 520, 44) for i, (t, w, c) in enumerate((("₹0", "न पैसे", GRN), ("No API key", "न एपीआई", CYA), ("Start: an empty file", "ख़ाली", YEL), ("You type it yourself", "ख़ुद", YEL))))).replace(bar(0), '<div class="way"></div>'))
@@ -115,7 +115,7 @@ bug = lambda i, err, fix, a: f'<div class="bug" style="top:{235 + i * 146}px" {a
 S.append(scene("help", ch("IF IT DOES NOT WORK", "Five problems, five repairs") +
     bug(0, "'python' is not recognized", "Install Python again.<br>Tick: Add python.exe to PATH", g(0, w="पाइथन न", fx="pop")) + bug(1, "No module named 'ollama'", "Run <u>start_here.bat</u> again", g(0, w="मॉड्यूल", fx="pop")) +
     bug(2, "It stays on “Listening”", "Settings › Privacy › Microphone:<br>allow desktop apps", g(1, w="लिसनिंग", fx="pop")) + bug(3, "IndentationError", "Select the lines inside if, else, while. Press Tab", g(1, w="इजाज़त", d=.5, fx="pop")) + bug(4, "Failed to connect to Ollama", "Open the Ollama app, then run it again", g(1, w="इजाज़त", d=.9, fx="pop")) +
-    pause("Pause, take a photo", "bottom:6px;right:36px;transform-origin:100% 100%;scale:.72;top:auto"), 2))
+    pause("Pause, take a photo", "bottom:auto;right:60px;top:60px"), 2))
 
 # ---- step 3
 T3 = at("3: typing")
@@ -143,7 +143,7 @@ TY = at("y: typing")
 S.append(scene("act", full("act", piece(0, TY + .4, TY + 9.0, 11, CODE) + piece(1, TY + 9.2, at("y: saved") - .1, 10, LOW) + ask(2, "y", ALL) + answer(3, "y") + hold(4, at("y: saved"), CODE)) +
     note(1090, 250, f'{mono("webbrowser", YEL)}<br>Python can open any page', g(0, w="वेब-ब्राउज़र", fx="pop", until=1), CYA, 720, 44) + note(1090, 460, "A second list: OPEN", g(0, w="नई लिस्ट", fx="pop", until=1), YEL, 720, 48) +
     note(1180, 60, f'{mono("elif", YEL)} = or else, if ...', g(1, w="एलिफ़", fx="pop", until=2), YEL, size=48) + note(1180, 180, "Heard it? Open the page", g(1, w="ओपन", fx="pop", until=2), GRN, size=48) +
-    "".join(note(1080, 90 + i * 135, t, g(4, w=w, fx="pop"), c, 760, 52) for i, (t, w, c) in enumerate((("1. one list", "एक लिस्ट", YEL), ("2. one elif", "एक एलिफ़", CYA), ("3. one new job", "एक नया", GRN), ("Weather, music, your website ...", "बहुत कुछ", "#9db3d8")))) + pause(), 5))
+    "".join(note(1080, 60 + i * 118, t, g(4, w=w, fx="pop"), c, 760, 46) for i, (t, w, c) in enumerate((("1. one list", "एक लिस्ट", YEL), ("2. one elif", "एक एलिफ़", CYA), ("3. one new job", "एक नया", GRN), ("Any website, music, the date ...", "बहुत कुछ", "#9db3d8")))) + pause(), 5))
 
 # ---- step 6
 T5, LOOP = at("5: typing"), at("5: loop")
