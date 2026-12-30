@@ -179,7 +179,7 @@ def run(name):
     time.sleep(.5)
     code = (WORK / "my_jarvis.py").read_text(encoding="utf-8")
     event(f"{name}: saved", code=code)
-    want = {"1": 1, "2": 2, "3": 3, "3b": 3, "4": 4, "5": 5, "8": 6}[name]
+    want = {"1": 1, "2": 2, "3": 3, "3b": 3, "4": 4, "y": 5, "5": 6, "off": 6, "8": 7}[name]
     want = next((PRO / "build_it/steps").glob(f"step{want}_*.py")).read_text(encoding="utf-8")
     lines = lambda t: [x.rstrip() for x in t.splitlines() if x.strip()]
     if lines(code) != lines(want):                             # a key was lost: this take is of no use
@@ -221,6 +221,40 @@ def close_strangers():
     """Messages of this rented computer about its own memory: nothing of ours."""
     subprocess.run(["taskkill", "/F", "/IM", "SystemPropertiesAdvanced.exe"], capture_output=True)
     subprocess.run(["taskkill", "/F", "/IM", "SystemPropertiesPerformance.exe"], capture_output=True)
+
+
+def browser(on=True):
+    """The first start of a browser asks many questions: they are answered here, before the film. Later: closes it again."""
+    if on:
+        for k in (r"Microsoft\Edge", r"Google\Chrome"):
+            for n, v in (("HideFirstRunExperience", 1), ("HideRestoreDialogEnabled", 1), ("DefaultBrowserSettingEnabled", 0)):
+                subprocess.run(["reg", "add", "HKLM\\SOFTWARE\\Policies\\" + k, "/v", n, "/t", "REG_DWORD", "/d", str(v), "/f"], capture_output=True)
+        import webbrowser
+        for _ in range(2):                                     # at the second start Edge adds a page of its own
+            webbrowser.open("https://www.youtube.com")
+            time.sleep(12)
+            subprocess.run(["taskkill", "/IM", "msedge.exe"], capture_output=True)
+            time.sleep(3)
+    for b in ("msedge.exe", "chrome.exe", "firefox.exe"):
+        subprocess.run(["taskkill", "/IM", b], capture_output=True)
+    time.sleep(2.5)
+
+
+POWER = ["powershell", "-NoProfile", "-Command"]
+
+
+def cut_the_internet():
+    """Really switches the network card off. A helper program switches it on again after 3 minutes, whatever happens here."""
+    subprocess.Popen(POWER + ["$a=(Get-NetAdapter | Where-Object Status -eq 'Up').Name; Disable-NetAdapter -Name $a -Confirm:$false; Start-Sleep 180; Enable-NetAdapter -Name $a -Confirm:$false"], creationflags=0x08000000)
+
+
+def internet(want, timeout=300):
+    begin = time.time()
+    while time.time() - begin < timeout:
+        if (subprocess.run(["curl", "-s", "-I", "-m", "6", "https://www.google.com"], capture_output=True).returncode == 0) == want:
+            return
+        time.sleep(1)
+    raise SystemExit(f"internet is not {want}")
 
 
 def shot(name):
@@ -266,18 +300,28 @@ def file_line(start):
     return next(n for n, x in enumerate(lines, 1) if x.startswith(start))
 
 
+def ollama(on):
+    if not on:
+        for p in ("ollama.exe", "ollama app.exe", "llama-server.exe", "ollama_llama_server.exe"):
+            subprocess.run(["taskkill", "/F", "/T", "/IM", p], capture_output=True)
+        return time.sleep(2)
+    subprocess.Popen([shutil.which("ollama"), "serve"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=0x08000000)
+    time.sleep(5)
+
+
 def lesson():
-    # 0 the setup
+    # 0 the setup: the doctor finds a real problem (Ollama is not running), then all is well
     terminal()
-    write("pip install -r requirements.txt")
-    event("0: pip")
+    write("start_here.bat")
+    event("0: start")
     key("enter")
-    time.sleep(9)
-    write("ollama pull gemma4:e2b")
-    event("0: ollama")
-    key("enter")
-    time.sleep(7)
+    time.sleep(22)
+    event("0: stop")
     shot("0a")
+    time.sleep(3)
+    key("enter")
+    time.sleep(1)
+    ollama(True)
     write("cls\n", 3)
     write("python get_ready.py")
     n = opened()
@@ -287,8 +331,9 @@ def lesson():
     ask("0", HELLO)
     wait_answer("0")
     event("0: done", said=heard())
+    time.sleep(2)
     shot("0c")
-    time.sleep(4)
+    time.sleep(3)
     write("cls\n", 3)
     # 1 it speaks
     write("code my_jarvis.py")
@@ -337,11 +382,26 @@ def lesson():
     listening(n)
     talk("4", TIME_2)
     time.sleep(4)
-    # 5 it thinks, and never stops listening
+    # 5 it does something: YouTube opens
+    editor()
+    event("y: typing")
+    add_after(3, "import webbrowser")
+    add_after(file_line("TIME = "), 'OPEN = ["यूट्यूब", "यूटयूब", "youtube"]')
+    add_after(file_line('    answer = f"'), 'elif any(word in text for word in OPEN):\n    webbrowser.open("https://www.youtube.com")\n    answer = "यूट्यूब खोल रहा हूँ।"')
+    n = opened()
+    run("y")
+    listening(n)
+    talk("y", YOUTUBE)
+    time.sleep(3)
+    shot("y")
+    event("y: page")
+    time.sleep(2)
+    browser(False)
+    # 6 it thinks, and never stops listening
     editor()
     event("5: typing")
     add_after(3, "import ollama")
-    add_after(file_line("TIME = "), 'RULE = "तुम्हारा नाम जार्विस है। आसान हिंदी में, दो छोटे वाक्यों में जवाब दो।"')
+    add_after(file_line("OPEN = "), 'RULE = "तुम्हारा नाम जार्विस है। आसान हिंदी में, दो छोटे वाक्यों में जवाब दो।"')
     replace(file_line('    answer = "यह'), '    talk = [{"role": "system", "content": RULE}, {"role": "user", "content": text}]\n    reply = ollama.chat("gemma4:e2b", talk, think=False)\n    answer = reply["message"]["content"]')
     a = file_line("text = ")
     goto(a)
@@ -358,16 +418,45 @@ def lesson():
     talk("5", MOON)
     listening(n)
     n = opened()
-    talk("6", EXAM)
-    listening(n)
-    n = opened()
     talk("7", TIME_2)
     listening(n)
     click(1875, 395)                                           # the student closes the window of Jarvis
     time.sleep(1.5)
     event("7: stopped")
+    time.sleep(3)
+    # the internet goes off, for real, and Jarvis starts and answers without it
+    terminal()
+    write("cls\n", 3)
+    write("curl -I https://www.google.com")
+    event("off: online")
+    key("enter")
     time.sleep(4)
-    # 6 your own: another voice and another rule
+    shot("off1")
+    cut_the_internet()
+    event("off: cut")
+    internet(False)
+    time.sleep(1)
+    write("cls\n", 3)
+    write("curl -I https://www.google.com")
+    event("off: offline")
+    key("enter")
+    time.sleep(5)
+    shot("off2")
+    n = opened()
+    write("python my_jarvis.py")
+    event("off: run")
+    key("enter")
+    listening(n)
+    n = opened()
+    talk("6", EXAM)
+    listening(n)
+    event("off: still offline", online=subprocess.run(["curl", "-s", "-I", "-m", "4", "https://www.google.com"], capture_output=True).returncode == 0)
+    if LOG["events"][-1]["online"]:
+        raise SystemExit("the internet was back too early")
+    click(1875, 395)
+    time.sleep(1.5)
+    event("off: end")
+    # 7 your own: another voice and another rule
     editor()
     event("8: typing")
     n = file_line("RULE = ")
@@ -381,14 +470,30 @@ def lesson():
     listening(n)
     click(1875, 395)
     time.sleep(1.5)
-    event("the end")
+    event("8: stopped")
     time.sleep(3)
+    # the proof
+    terminal()
+    write("cls\n", 3)
+    write("python check_me.py")
+    event("c: run")
+    key("enter")
+    time.sleep(6)
+    event("c: result")
+    shot("c")
+    time.sleep(3)
+    event("the end")
 
 
 subprocess.run(["taskkill", "/F", "/T", "/IM", "Code.exe"], capture_output=True)     # a take before this one
 time.sleep(3)
 TALK.unlink(missing_ok=True)
+ollama(False)
+ollama(True)
+internet(True)
 setup()
+browser()
+ollama(False)
 code = r"C:\Program Files\Microsoft VS Code\Code.exe"
 subprocess.run(["tzutil", "/s", "India Standard Time"])
 subprocess.Popen([code, str(WORK)], env={**os.environ, "PATH": r"C:\Program Files\Microsoft VS Code\bin;" + os.environ["PATH"], "TZ": ""})
@@ -419,7 +524,7 @@ shot("0")
 mon = monitor()
 film = OUT / "film.mp4"
 ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "warning", "-f", "dshow", "-rtbufsize", "200M", "-i", "audio=CABLE Output (VB-Audio Virtual Cable)", "-f", "gdigrab", "-framerate", "15", "-i", "desktop",
-                       "-map", "1:v", "-map", "0:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "25", "-g", "30", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", str(film)], stdin=subprocess.PIPE)
+                       "-map", "1:v", "-map", "0:a", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "23", "-g", "30", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", str(film)], stdin=subprocess.PIPE)
 time.sleep(4)
 T0 = time.time() + 1
 event("beep")
@@ -429,8 +534,13 @@ time.sleep(1.5)
 try:
     lesson()
 finally:
-    ff.communicate(b"q", timeout=60)
+    ff.communicate(b"q", timeout=90)
     shot("last")
     LOG["final_code"] = (WORK / "my_jarvis.py").read_text(encoding="utf-8") if (WORK / "my_jarvis.py").exists() else ""
     (OUT / "log.json").write_text(json.dumps(LOG, ensure_ascii=False, indent=1), encoding="utf-8")
     print(LOG["final_code"])
+
+small = OUT / "small.mp4"
+subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(film), "-c:v", "libx264", "-preset", "medium", "-crf", "24", "-g", "30", "-pix_fmt", "yuv420p", "-c:a", "copy", str(small)], check=True)
+small.replace(film)
+internet(True)                                                 # the film has to be saved
