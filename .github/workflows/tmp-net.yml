@@ -1,0 +1,30 @@
+name: "Temporary: how long does Jarvis need to start without internet"
+on: {workflow_dispatch: {}}
+permissions: {contents: read}
+jobs:
+  t:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env: {PYTHONUTF8: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: LABSN/sound-ci-helpers@v1
+      - run: pip install -q -r projects/jarvis-hindi/build_it/requirements.txt
+      - shell: python
+        working-directory: projects/jarvis-hindi/build_it
+        run: |
+          import subprocess, sys, time
+          def start(name):
+              t=time.time(); r=subprocess.run([sys.executable,"-X","importtime","-c","import time;t=time.time()\nimport mouth;print('mouth',round(time.time()-t,1));t=time.time()\nimport ears;print('ears',round(time.time()-t,1));t=time.time()\nimport ollama,webbrowser;print('ollama',round(time.time()-t,1));t=time.time()\nmouth._voice.create('नमस्ते',voice='hm_omega',lang='hi');print('voice',round(time.time()-t,1))"],capture_output=True,text=True)
+              print("START",name,round(time.time()-t,1),r.stdout.split("\n"),flush=True)
+              rows=[(int(l.split("|")[0].split(":")[1]),l.split("|")[2].strip()) for l in r.stderr.splitlines() if l.startswith("import time:") and l.split("|")[0].split(":")[1].strip().isdigit()]
+              print("  slowest",[(round(a/1e6,1),b) for a,b in sorted(rows,reverse=True)[:8]],flush=True)
+          start("first"); start("online"); start("online")
+          subprocess.Popen(["powershell","-NoProfile","-Command","$a=(Get-NetAdapter | Where-Object Status -eq 'Up').Name; Disable-NetAdapter -Name $a -Confirm:$false; Start-Sleep 200; Enable-NetAdapter -Name $a -Confirm:$false"])
+          t=time.time()
+          while subprocess.run("curl -s -I -m 5 https://www.google.com",shell=True,capture_output=True).returncode==0: time.sleep(1)
+          print("off after",round(time.time()-t,1),flush=True)
+          start("offline 1"); start("offline 2"); start("offline 3")
+          while subprocess.run("curl -s -I -m 5 https://www.google.com",shell=True,capture_output=True).returncode: time.sleep(3)
