@@ -100,7 +100,11 @@
       2,
       3
     ],
-    "pfa_support_desk": []
+    "pfa_support_desk": [
+      1,
+      2,
+      3
+    ]
   },
   "reels_approved": {
     "pfa_excel_dash": "2026-12-27",
