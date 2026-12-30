@@ -96,7 +96,7 @@ def monitor():
 loud = lambda since: [t for t, v in LEVEL if t > since and v > .004]
 
 
-TALK, SPOKEN = WORK / "talk.log", [0]
+TALK, SPOKEN = Path("C:/jarvis_talk.log"), [0]
 states = lambda name: TALK.read_text(encoding="utf-8").count(f'"state": "{name}"') if TALK.exists() else 0
 
 
@@ -205,7 +205,7 @@ def setup():
         "editor.autoClosingBrackets": "never", "editor.autoClosingQuotes": "never", "editor.autoIndent": "none", "editor.quickSuggestions": {"other": "off", "comments": "off", "strings": "off"}, "editor.suggestOnTriggerCharacters": False, "editor.wordBasedSuggestions": "off",
         "editor.parameterHints.enabled": False, "extensions.ignoreRecommendations": True, "workbench.activityBar.location": "hidden", "workbench.statusBar.visible": False, "window.commandCenter": False, "workbench.layoutControl.enabled": False, "chat.commandCenter.enabled": False, "chat.disableAIFeatures": True,
         "workbench.secondarySideBar.defaultVisibility": "hidden", "editor.scrollBeyondLastLine": False, "editor.renderLineHighlight": "all", "editor.unicodeHighlight.ambiguousCharacters": False, "editor.unicodeHighlight.nonBasicASCII": False, "editor.stickyScroll.enabled": False, "window.menuBarVisibility": "compact",
-        "terminal.integrated.stickyScroll.enabled": False, "terminal.integrated.shellIntegration.enabled": False, "terminal.integrated.enableMultiLinePasteWarning": "never", "terminal.integrated.defaultProfile.windows": "Command Prompt", "terminal.integrated.env.windows": {"PYTHONUTF8": "1", "HF_HUB_DISABLE_SYMLINKS_WARNING": "1", "HF_HUB_OFFLINE": "1", "JARVIS_LOG": str(WORK / "talk.log")}, "workbench.editor.showTabs": "single", "workbench.sideBar.location": "left", "git.enabled": False}), encoding="utf-8")
+        "terminal.integrated.stickyScroll.enabled": False, "terminal.integrated.shellIntegration.enabled": False, "terminal.integrated.enableMultiLinePasteWarning": "never", "terminal.integrated.defaultProfile.windows": "Command Prompt", "terminal.integrated.env.windows": {"PYTHONUTF8": "1", "HF_HUB_DISABLE_SYMLINKS_WARNING": "1", "HF_HUB_OFFLINE": "1", "JARVIS_LOG": "C:/jarvis_talk.log"}, "workbench.editor.showTabs": "single", "workbench.sideBar.location": "left", "git.enabled": False, "terminal.integrated.commandsToSkipShell": ["workbench.action.closeSidebar", "workbench.action.focusActiveEditorGroup", "workbench.action.terminal.focus"]}), encoding="utf-8")
 
 
     (cfg / "keybindings.json").write_text(json.dumps([{"key": "f7", "command": "workbench.action.focusActiveEditorGroup"}, {"key": "f8", "command": "workbench.action.terminal.focus"}, {"key": "f9", "command": "workbench.action.closeSidebar"}]), encoding="utf-8")
@@ -357,8 +357,8 @@ def lesson():
     n = opened()
     talk("7", TIME_2)
     listening(n)
-    terminal()
-    key("ctrl+c", 1.5)
+    click(1840, 397)                                           # the student closes the window of Jarvis
+    time.sleep(1.5)
     event("7: stopped")
     time.sleep(4)
     # 6 your own: another voice and another rule
@@ -373,8 +373,8 @@ def lesson():
     n = opened()
     talk("8", PYTHON)
     listening(n)
-    terminal()
-    key("ctrl+c", 1.5)
+    click(1840, 397)
+    time.sleep(1.5)
     event("the end")
     time.sleep(3)
 
@@ -400,19 +400,21 @@ def big(h, _):
 u.EnumWindows(kind(big), 0)
 time.sleep(2)
 u.SetCursorPos(1900, 1040)
+click(1000, 400)
 key("f9", 1)                                                   # the file list away, more room for the code
 terminal()
 time.sleep(4)
 write("cls\n", 3)
+key("f9", 1)
 shot("0")
 mon = monitor()
 film = OUT / "film.mp4"
 ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "warning", "-f", "dshow", "-rtbufsize", "200M", "-i", "audio=CABLE Output (VB-Audio Virtual Cable)", "-f", "gdigrab", "-framerate", "15", "-i", "desktop",
                        "-map", "1:v", "-map", "0:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "25", "-g", "30", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", str(film)], stdin=subprocess.PIPE)
 time.sleep(4)
-T0 = time.time()
+T0 = time.time() + 1
 event("beep")
-sd.play(.4 * np.sin(2 * np.pi * 1000 * np.arange(4800) / 48000).astype("float32"), 48000)     # sets picture, sound and this log to one clock
+sd.play(np.concatenate([np.zeros(48000), .4 * np.sin(2 * np.pi * 1000 * np.arange(9600) / 48000), np.zeros(4800)]).astype("float32"), 48000)     # sets picture, sound and this log to one clock
 sd.wait()
 time.sleep(1.5)
 try:
