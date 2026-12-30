@@ -45,7 +45,7 @@ def send(vk=0, scan=0, flags=0):
     u.SendInput(1, ctypes.byref(i), ctypes.sizeof(IN))
 
 
-VK = {"ctrl": 0x11, "shift": 0x10, "alt": 0x12, "enter": 0x0D, "tab": 0x09, "home": 0x24, "end": 0x23, "up": 0x26, "down": 0x28, "esc": 0x1B, "back": 0x08, "del": 0x2E, "`": 0xC0}
+VK = {"ctrl": 0x11, "shift": 0x10, "alt": 0x12, "enter": 0x0D, "tab": 0x09, "home": 0x24, "end": 0x23, "up": 0x26, "down": 0x28, "esc": 0x1B, "back": 0x08, "del": 0x2E, "f7": 0x76, "f8": 0x77}
 
 
 def key(combo, pause=.35):
@@ -148,16 +148,17 @@ def replace(line, text, count=1):
 
 
 def editor():
-    key("ctrl+1", .4)
+    key("f7", .5)
 
 
 def terminal():
-    key("ctrl+`", .6)
+    key("f8", .6)
 
 
 def run(name):
     editor()
     key("ctrl+s", .5)
+    time.sleep(.5)
     event(f"{name}: saved", code=(WORK / "my_jarvis.py").read_text(encoding="utf-8"))
     terminal()
     write("cls\n", 3)
@@ -187,6 +188,9 @@ def setup():
         "terminal.integrated.stickyScroll.enabled": False, "terminal.integrated.shellIntegration.enabled": False, "terminal.integrated.enableMultiLinePasteWarning": "never", "terminal.integrated.defaultProfile.windows": "Command Prompt", "terminal.integrated.env.windows": {"PYTHONUTF8": "1", "HF_HUB_DISABLE_SYMLINKS_WARNING": "1", "HF_HUB_OFFLINE": "1"}, "workbench.editor.showTabs": "single", "workbench.sideBar.location": "left", "git.enabled": False}), encoding="utf-8")
 
 
+    (cfg / "keybindings.json").write_text(json.dumps([{"key": "f7", "command": "workbench.action.focusActiveEditorGroup"}, {"key": "f8", "command": "workbench.action.terminal.focus"}]), encoding="utf-8")
+
+
 def close_strangers():
     """Messages of this rented computer about its own memory: nothing of ours."""
     subprocess.run(["taskkill", "/F", "/IM", "SystemPropertiesAdvanced.exe"], capture_output=True)
@@ -209,7 +213,8 @@ def lesson():
     write("code my_jarvis.py")
     event("1: new file")
     key("enter")
-    time.sleep(4)
+    time.sleep(5)
+    shot("0b")
     editor()
     event("1: typing")
     write('import mouth\n\nmouth.say("नमस्ते, मैं जार्विस हूँ।")')
@@ -282,9 +287,24 @@ def lesson():
 
 setup()
 code = r"C:\Program Files\Microsoft VS Code\Code.exe"
-subprocess.Popen([code, str(WORK), "--disable-extensions"])
+subprocess.run(["tzutil", "/s", "India Standard Time"])
+subprocess.Popen([code, str(WORK)], env={**os.environ, "PATH": r"C:\Program Files\Microsoft VS Code\bin;" + os.environ["PATH"], "TZ": ""})
 time.sleep(20)
 close_strangers()
+kind = ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)
+
+
+def big(h, _):
+    b = ctypes.create_unicode_buffer(200)
+    u.GetWindowTextW(ctypes.c_void_p(h), b, 200)
+    if u.IsWindowVisible(ctypes.c_void_p(h)) and "Visual Studio Code" in b.value:
+        u.ShowWindow(ctypes.c_void_p(h), 3)                    # as large as the screen
+        u.SetForegroundWindow(ctypes.c_void_p(h))
+    return True
+
+
+u.EnumWindows(kind(big), 0)
+time.sleep(2)
 u.SetCursorPos(1900, 1040)
 key("ctrl+b", 1)                                               # the file list away, more room for the code
 terminal()
@@ -305,6 +325,7 @@ try:
     lesson()
 finally:
     ff.communicate(b"q", timeout=60)
-    LOG["final_code"] = (WORK / "my_jarvis.py").read_text(encoding="utf-8")
+    shot("last")
+    LOG["final_code"] = (WORK / "my_jarvis.py").read_text(encoding="utf-8") if (WORK / "my_jarvis.py").exists() else ""
     (OUT / "log.json").write_text(json.dumps(LOG, ensure_ascii=False, indent=1), encoding="utf-8")
     print(LOG["final_code"])
