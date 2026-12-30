@@ -1,0 +1,19 @@
+name: "Jarvis — does the student download of the ears work?"
+# Downloads the ears exactly as projects/jarvis-hindi/build_it/ears.py does, and lets them hear six recorded questions. Publishes nothing.
+on:
+  workflow_dispatch:
+  schedule: [{cron: "17 5 1 * *"}]
+permissions:
+  contents: read
+jobs:
+  hear:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env: {PYTHONUTF8: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q faster-whisper requests numpy
+      - run: python tools/hear_test.py

@@ -17,6 +17,3 @@ jobs:
       - run: |
           gh release create hindi-ears-v1 hindi-ears/* --title "Hindi ears for Jarvis" --latest=false --notes "Speech model for projects/jarvis-hindi/build_it. Made from [ARTPARK-IISc/whisper-small-vaani-hindi](https://huggingface.co/ARTPARK-IISc/whisper-small-vaani-hindi) (ARTPARK at IISc Bengaluru, a fine-tuned OpenAI Whisper small, Apache License 2.0). Change: converted to CTranslate2 with int8 numbers. Licence: https://www.apache.org/licenses/LICENSE-2.0"
         env: {GH_TOKEN: "${{ github.token }}"}
-      - run: |
-          cd projects/jarvis-hindi/build_it && pip install -q faster-whisper requests numpy && sudo apt-get install -y -qq libportaudio2 && pip install -q sounddevice
-          JARVIS_LOG=/tmp/l python -c "import types,sys; sys.modules['face']=types.SimpleNamespace(state=lambda s: None); import ears; print('the student download works')"
