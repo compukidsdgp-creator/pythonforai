@@ -191,6 +191,13 @@ def test_the_customer_writes_again_and_the_ai_sees_the_story(con, monkeypatch):
     assert support.answer(con, t, "Thank you, we come and collect it.") == ""
 
 
+def test_the_wedding_still_counts_in_the_second_mail(con):
+    t = ticket(con, "Torn. The wedding is near")
+    support.save(con, post.read(raw("Here is my address", id="<b@x>", In_Reply_To="<a@x>")))
+    support.set_kind(con, t, "question")
+    assert support.board(con)[0]["urgent"] == "wedding"
+
+
 def test_mail_server_says_no(con, monkeypatch):
     fake(monkeypatch)
     t = ticket(con)

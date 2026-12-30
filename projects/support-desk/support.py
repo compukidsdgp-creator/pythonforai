@@ -133,7 +133,8 @@ def deadline(kind, text, at):
 def set_kind(con, ticket, kind):
     """The AI or a person says the kind. The deadline follows from client.toml."""
     line, t = last(con, ticket), con.execute("SELECT * FROM tickets WHERE id = ?", (ticket,)).fetchone()
-    due, w = deadline(kind, f"{t['subject']} {line['text']}", datetime.fromisoformat(line["at"]))
+    said = " ".join(r["text"] for r in con.execute("SELECT text FROM ticket_lines WHERE ticket_id = ? AND by = 'customer'", (ticket,)))
+    due, w = deadline(kind, f"{t['subject']} {said}", datetime.fromisoformat(line["at"]))      # the wedding of the first mail still counts in the second
     with con:
         con.execute("UPDATE tickets SET kind = ?, due = ?, urgent = ? WHERE id = ?", (kind, due.isoformat(timespec="seconds"), w, ticket))
 
