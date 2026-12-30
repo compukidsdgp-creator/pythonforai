@@ -22,11 +22,12 @@ jobs:
       - run: reg add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v HideFirstRunExperience /t REG_DWORD /d 1 /f
         shell: cmd
       - run: python "studio/record/windows_$VIDEO.py"
-      - if: always()
+      - if: ${{ !cancelled() }}      # a cancelled recording must not touch the old pictures
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add studio/screens
           git diff --cached --quiet && exit 0
           git commit -q -m "record: real Windows screens for $VIDEO [skip ci]"
-          for i in 1 2 3 4; do git pull -q --no-rebase -X ours origin main && git push -q && break; sleep 5; done
+          for i in 1 2 3 4; do git pull -q --no-rebase -X ours origin main && git push -q && exit 0; git merge --abort 2>/dev/null || true; sleep 5; done
+          echo 'The pictures could not be saved'; exit 1
