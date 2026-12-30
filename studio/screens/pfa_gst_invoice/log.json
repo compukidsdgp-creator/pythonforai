@@ -1,0 +1,216 @@
+{
+ "when": "2026-12-30",
+ "shots": [
+  "orders",
+  "joya",
+  "joya_made",
+  "joya_invoice",
+  "joya_sent",
+  "half_typed",
+  "half",
+  "paid_typed",
+  "paid",
+  "kabir_home",
+  "kabir_state",
+  "kabir_wrong",
+  "kabir_right",
+  "ravi",
+  "cancel_why",
+  "cancelled",
+  "list",
+  "tailor"
+ ],
+ "places": {
+  "open_joya": [
+   80,
+   243.984375,
+   248,
+   40
+  ],
+  "make": [
+   392,
+   673.765625,
+   148,
+   40
+  ],
+  "tab_Invoices": [
+   156,
+   267.984375,
+   84,
+   32
+  ],
+  "mail": [
+   666.65625,
+   285.578125,
+   258.671875,
+   40
+  ],
+  "half": [
+   1023.546875,
+   457.578125,
+   160.453125,
+   40
+  ],
+  "paid": [
+   1023.546875,
+   457.578125,
+   160.453125,
+   40
+  ],
+  "tab_Orders": [
+   80,
+   267.984375,
+   77,
+   32
+  ],
+  "open_kabir": [
+   80,
+   243.984375,
+   248,
+   40
+  ],
+  "gst": [
+   805,
+   315.78125,
+   394,
+   35.59375
+  ],
+  "make2": [
+   392,
+   643.765625,
+   148,
+   40
+  ],
+  "open_ravi": [
+   80,
+   371.984375,
+   248,
+   40
+  ],
+  "open_meera": [
+   80,
+   243.984375,
+   248,
+   40
+  ],
+  "cancel": [
+   941.328125,
+   285.578125,
+   258.671875,
+   40
+  ],
+  "cancel_yes": [
+   965.3333129882812,
+   437.3333435058594,
+   136.99993896484375,
+   40
+  ],
+  "open_ravi2": [
+   80,
+   299.984375,
+   248,
+   40
+  ]
+ },
+ "saw": {
+  "joya": [
+   "₹25,200 at 5%: CGST ₹630 + SGST ₹630",
+   "Total ₹26,460"
+  ],
+  "half": [
+   "INV/26-27/001 · Joya Sen · total ₹26,460 · still open ₹13,230",
+   "REC/26-27/001 · ₹13,230 · UPI 4471 · 30 December 2026"
+  ],
+  "paid": [
+   "INV/26-27/001 · Joya Sen · total ₹26,460 · paid ✅",
+   "REC/26-27/001 · ₹13,230 · UPI 4471 · 30 December 2026",
+   "REC/26-27/002 · ₹13,230 · Cash · 30 December 2026"
+  ],
+  "kabir_home": [
+   "₹2,640 at 5%: CGST ₹66 + SGST ₹66",
+   "Total ₹2,772"
+  ],
+  "kabir_state": [
+   "₹2,640 at 5%: IGST ₹132",
+   "Total ₹2,772"
+  ],
+  "kabir_wrong": [
+   "⚠️\n\nSomething in this GST number is typed wrong: the last character does not fit."
+  ],
+  "closed": true,
+  "ravi": [
+   "₹19,950 at 5%: CGST ₹498.75 + SGST ₹498.75",
+   "Total ₹20,947.50"
+  ],
+  "list": [
+   "🟡 INV/26-27/004 · Ravi",
+   "⛔ INV/26-27/003 · Meera",
+   "🟡 INV/26-27/002 · Kabir",
+   "✅ INV/26-27/001 · Joya"
+  ],
+  "tailor": [
+   "Total ₹1,830"
+  ]
+ },
+ "sizes": {
+  "receipt": [
+   1310,
+   1853
+  ],
+  "pdf_kabir": [
+   1310,
+   1853
+  ],
+  "pdf_tailor": [
+   1310,
+   1853
+  ],
+  "pdf_joya": [
+   1310,
+   1853
+  ]
+ },
+ "practice": [
+  "O-SAMPLE-001  Joya Sen     ₹25,200",
+  "O-SAMPLE-002  Kabir Das     ₹2,640",
+  "O-SAMPLE-003  Meera Pal     ₹1,830",
+  "O-SAMPLE-004  Ravi Ghosh   ₹19,950",
+  "",
+  "Now open the desk:  streamlit run desk.py --server.address localhost"
+ ],
+ "csv": [
+  "number,date,kind,status,buyer,gstin,state,taxable,cgst,sgst,igst,total,paid,reason",
+  "INV/26-27/001,2026-12-30,regular,paid,\"Joya Sen\",,West Bengal,25200.00,630.00,630.00,0.00,26460.00,26460.00,\"\"",
+  "INV/26-27/002,2026-12-30,regular,open,\"Kabir Das\",20BBBBB0000B1Z7,Jharkhand,2640.00,0.00,0.00,132.00,2772.00,0.00,\"\"",
+  "INV/26-27/003,2026-12-30,regular,cancelled,\"Meera Pal\",,West Bengal,1830.00,45.75,45.75,0.00,1921.50,0.00,\"Wrong state chosen\"",
+  "INV/26-27/004,2026-12-30,regular,open,\"Ravi Ghosh\",,West Bengal,19950.00,498.75,498.75,0.00,20947.50,0.00,\"\""
+ ],
+ "outbox": [
+  "INV-26-27-001.eml",
+  "INV-26-27-001.pdf"
+ ],
+ "mail": "From: shop@example.com\nTo: joya@example.com\nSubject: Invoice INV/26-27/001 from Demo Kapda Ghar\nMessage-ID: <179860463390.3168.305338342399387249@quotation.local>\nDate: Wed, 30 Dec 2026 04:23:53 +0000\nMIME-Version: 1.0\nContent-Type: multipart/mixed; boundary=\"===============8996767851327077600==\"\n\n--===============8996767851327077600==\nContent-Type: text/plain; charset=\"utf-8\"\nContent-Transfer-Encoding: quoted-printable\n\nHello Joya,\n\nthank you for your order. Our invoice INV/26-27/001 over =E2=82=B926,460 is a=\nttached.\nPay by UPI or bank transfer. Please write the invoice number into the note.\n\nTeam Demo Kapda Ghar\n\n--===============8996767851327077600==\n",
+ "five_clicks": [
+  "INV/26-27/005 new invoice",
+  "INV/26-27/005 the same invoice",
+  "INV/26-27/005 the same invoice",
+  "INV/26-27/005 the same invoice",
+  "INV/26-27/005 the same invoice"
+ ],
+ "paisa": [
+  "{",
+  " \"orders\": 10000,",
+  " \"usual_way_does_not_add_up\": 2556,",
+  " \"worst_paise\": 3,",
+  " \"whole_paise_does_not_add_up\": 0,",
+  " \"ravi\": [",
+  "  20947.52,",
+  "  20947.5",
+  " ],",
+  " \"ravi_ours\": [",
+  "  20947.5,",
+  "  20947.5",
+  " ]",
+  "}"
+ ]
+}
