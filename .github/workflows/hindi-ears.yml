@@ -1,0 +1,22 @@
+name: "Jarvis — publish the Hindi ears"
+# Makes the small version of ARTPARK-IISc/whisper-small-vaani-hindi (Apache 2.0) and puts it into the release hindi-ears-v1,
+# where projects/jarvis-hindi/build_it/ears.py downloads it. RUN ONLY AFTER THE OWNER HAS SAID YES: it publishes a file.
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  ears:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q transformers ctranslate2 torch --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: python tools/hindi_ears.py hindi-ears
+        env: {HF_TOKEN: "${{ secrets.HF_TOKEN }}"}
+      - run: |
+          gh release create hindi-ears-v1 hindi-ears/* --title "Hindi ears for Jarvis" --latest=false --notes "Speech model for projects/jarvis-hindi/build_it. Made from [ARTPARK-IISc/whisper-small-vaani-hindi](https://huggingface.co/ARTPARK-IISc/whisper-small-vaani-hindi) (ARTPARK at IISc Bengaluru, a fine-tuned OpenAI Whisper small, Apache License 2.0). Change: converted to CTranslate2 with int8 numbers. Licence: https://www.apache.org/licenses/LICENSE-2.0"
+        env: {GH_TOKEN: "${{ github.token }}"}
+      - run: |
+          cd projects/jarvis-hindi/build_it && pip install -q faster-whisper requests numpy && sudo apt-get install -y -qq libportaudio2 && pip install -q sounddevice
+          JARVIS_LOG=/tmp/l python -c "import types,sys; sys.modules['face']=types.SimpleNamespace(state=lambda s: None); import ears; print('the student download works')"
