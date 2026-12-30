@@ -89,7 +89,7 @@
    ]
   },
   "setup": [
-   "start_here.bat (Mac, Linux: sh start_here.sh)",
+   "start_here.bat",
    "python check_me.py"
   ],
   "wins": [

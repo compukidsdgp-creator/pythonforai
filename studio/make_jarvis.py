@@ -180,7 +180,7 @@ S.append(scene("limits", ch("GOOD TO KNOW", "Two honest things") +
 
 # ---- the proof, and your turn
 S.append(scene("challenge", full("challenge", piece(0, at("c: run") - 1.4, at("c: result"), 6, CHECK) + hold(1, at("c: result"), CHECK) + hold(1, at("c: result"), ALL, "सातवीं", -.3) + hold(2, at("c: result"), ALL)) +
-    note(1200, 60, "It tests YOUR file", g(0, w="अपनी फ़ाइल", fx="pop", until=1), YEL, size=52) + note(1200, 190, "Seven checks", g(0, w="सात बातें", fx="pop", until=1), CYA, size=52) +
+    note(1200, 330, '<span style="font-family:JB">python check_me.py</span>', g(0, w="चेक मी", fx="pop", until=1), GRN, size=44) + note(1200, 60, "It tests YOUR file", g(0, w="अपनी फ़ाइल", fx="pop", until=1), YEL, size=52) + note(1200, 190, "Seven checks", g(0, w="सात बातें", fx="pop", until=1), CYA, size=52) +
     f'<div class="chal" {g(1, w="सातवीं", fx="pop")}><h3>Your challenge 🏆</h3><p>"जार्विस, आज तारीख क्या है?"</p><pre {g(2, w="एक लिस्ट", fx="pop")}>{hi(chr(68) + "ATE = [" + chr(34) + "तारीख" + chr(34) + ", ...]")}\n\n{hi("elif any(word in text for word in DATE):")}\n    answer = <i>?</i></pre><div class="seven" {g(2, w="सात में", fx="pop")}>7 of 7<small>You can build this alone</small></div><small {g(2, w="अकेले", fx="pop")}>Stuck? steps/step8_date.py</small></div>', 7))
 
 # ---- the way on

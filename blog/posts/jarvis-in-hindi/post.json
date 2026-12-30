@@ -1,11 +1,11 @@
 {
  "video": "pfa_jarvis",
  "name": "Jarvis in Hindi",
- "title": "Jarvis in Hindi: build it yourself in 19 lines of Python",
+ "title": "Jarvis in Hindi: build it yourself, 100% local, no API key",
  "h1": "Type your own Jarvis, line by line, in Hindi",
- "dek": "Start with an empty file. In five steps your Jarvis speaks, hears Hindi, tells the time, gets stuck, is repaired and learns to think. It runs on your own laptop: no API key, no bill and no daily limit.",
- "description": "Jarvis in Hindi with Python, step by step from an empty file: 19 lines, Hindi ears from IISc, Gemma 4 with Ollama and a Kokoro voice. Free code, no API key.",
- "card": "Nineteen lines from an empty file, and a mistake that you find yourself.",
+ "dek": "Start with an empty file. In six steps your Jarvis speaks, hears Hindi, tells the time, gets stuck, is repaired, opens YouTube and learns to think. It runs on your own laptop, even with the internet switched off: no API key, no bill and no daily limit.",
+ "description": "Jarvis in Hindi with Python, step by step from an empty file: 24 lines, 100% local with Ollama and Gemma 4, Hindi ears from IISc. Free code, no API key.",
+ "card": "24 lines from an empty file, and a mistake that you find yourself.",
  "thumb_alt": "My Jarvis in Hindi thumbnail: a green ring of light with a sound symbol, and the question Jarvis, what is the time in Hindi",
  "category": "Projects",
  "tech": "AI assistants",
@@ -21,7 +21,9 @@
   "steps/step2_hears.py",
   "steps/step3_time.py",
   "steps/step4_repair.py",
-  "steps/step5_thinks.py",
+  "steps/step5_acts.py",
+  "steps/step6_thinks.py",
+  "check_me.py",
   "ears.py",
   "mouth.py"
  ],
@@ -63,21 +65,30 @@
    "text": "A friend says टाइम instead of समय, and Jarvis does not understand. A list of words helps: one of them is enough for <code>any(...)</code>."
   },
   {
-   "file": "step5_thinks.py",
+   "file": "step5_acts.py",
+   "lines": [
+    "OPEN = ",
+    "OPEN = "
+   ],
+   "title": "5. It opens YouTube",
+   "text": "One list, one <code>elif</code>, one new job. With this pattern you can teach your Jarvis almost anything: another website, the date, a joke."
+  },
+  {
+   "file": "step6_thinks.py",
    "lines": [
     "        talk = ",
     "        answer = reply"
    ],
-   "title": "5. It thinks",
+   "title": "6. It thinks",
    "text": "Everything else goes to Gemma 4. <code>system</code> is your rule, <code>user</code> is the question. <code>think=False</code> stops long thinking, so the answer comes sooner."
   },
   {
-   "file": "step5_thinks.py",
+   "file": "step6_thinks.py",
    "lines": [
     "while True",
     "    face.show(\"You\""
    ],
-   "title": "6. It keeps listening",
+   "title": "7. It keeps listening",
    "text": "Select the lines below, press Tab, and they belong to the loop. Close the window to stop Jarvis."
   }
  ],
@@ -87,68 +98,76 @@
    "Ask my Jarvis"
   ],
   [
-   29,
+   27,
    "What you will write"
   ],
   [
-   64,
+   44,
    "Get ready"
   ],
   [
-   116,
+   72,
    "Step 1: Jarvis speaks"
   ],
   [
-   153,
+   109,
    "Step 2: Jarvis hears"
   ],
   [
-   210,
-   "Why these ears"
+   168,
+   "If it does not work"
   ],
   [
-   238,
-   "Step 3: Jarvis does a job"
+   193,
+   "Step 3: Jarvis tells the time"
   ],
   [
-   287,
+   242,
    "Now it fails"
   ],
   [
-   310,
+   264,
    "Find the reason"
   ],
   [
-   324,
+   278,
    "Step 4: Repair it"
   ],
   [
-   356,
-   "Step 5: Jarvis thinks"
+   310,
+   "Step 5: Jarvis opens YouTube"
   ],
   [
-   422,
+   353,
+   "Step 6: Jarvis thinks"
+  ],
+  [
+   419,
    "Talk to it"
   ],
   [
-   466,
+   450,
+   "The internet goes off"
+  ],
+  [
+   485,
    "Make it yours"
   ],
   [
-   507,
+   521,
    "Good to know"
   ],
   [
    539,
-   "Your turn"
+   "Prove it to yourself"
   ]
  ],
  "run_lead": "The repair of step 4. Change what was heard, or add a word to the list. Nothing to install.",
- "setup": "<li><b>Get the code</b>On GitHub press Code, then Download ZIP, and unzip it. In VS Code choose File, Open Folder, and open <code>projects/jarvis-hindi/build_it</code>. Then open Terminal, New Terminal.</li>\n<li><b>Install the libraries</b>You need Python 3.10 to 3.13. On Linux also install <code>libportaudio2</code> and <code>python3-tk</code>.<div class=\"cmd\"><span>pip install -r requirements.txt</span><button>Copy</button></div></li>\n<li><b>Get the AI model</b>Install the app from ollama.com first. The model is about 4.6 GB, so give it time.<div class=\"cmd\"><span>ollama pull gemma4:e2b</span><button>Copy</button></div></li>\n<li><b>Check everything</b>This downloads the ears (about 250 MB) and the voice (about 350 MB), listens to you once, and tells you what is missing.<div class=\"cmd\"><span>python get_ready.py</span><button>Copy</button></div></li>\n<li><b>Make an empty file</b>Call it <code>my_jarvis.py</code>, in the same folder, and follow the video. After every step run it.<div class=\"cmd\"><span>python my_jarvis.py</span><button>Copy</button></div></li>\n<li><b>Stuck?</b>The file of every step is in the folder <code>steps</code>. Copy the text into <code>my_jarvis.py</code> and go on from there. You can also copy only the Hindi words, if typing Hindi is hard.</li>\n<li><b>Make it yours</b>Change <code>RULE</code>, and your Jarvis is a Python teacher, a shop helper or an interview partner. Change the voice with <code>mouth.VOICE = \"hf_alpha\"</code>.</li>",
- "know": "<div><h3>How fast is it?</h3><p>In the video the time came 8 to 9 seconds after the question, with the screen recording running. The first AI answer took 32 seconds, because the model had to be loaded, and the next one 16. Without the recording, on a similar computer, hearing took about 1.5 seconds and the AI 2 to 3.</p></div><div><h3>Can it be wrong?</h3><p>Yes. We asked three times why the moon shines. Once it said that the light comes from the earth. Check anything important.</p></div><div><h3>Why not the usual Whisper model?</h3><p>With six questions in a real voice it wrote चान्त for चाँद and गव्राहत for घबराहट, and the AI then answered nonsense. The model by ARTPARK at IISc Bengaluru learned from about 700 hours of Hindi and understood all six.</p></div><div><h3>The microphone stays open</h3><p>As long as the window is open. The sound is not saved and does not leave your laptop. Close the window when you are done.</p></div><div><h3>Is 8 GB of memory enough?</h3><p>It works, but close the browser and other programs. With 16 GB it is comfortable. If it is still slow, try <code>gemma3:1b</code> and leave out <code>think=False</code>: it is faster, but its answers are weaker.</p></div><div><h3>It does not hear you?</h3><p>On Windows open Settings, Privacy, Microphone, and allow desktop apps. On a Mac allow the terminal or VS Code. Then check that the right microphone is selected.</p></div><div><h3>“IndentationError” appears</h3><p>The lines inside <code>if</code>, <code>else</code> and <code>while</code> must stand 4 spaces further in. Select them and press Tab, or Shift + Tab to go back.</p></div><div><h3>Does it work on a phone?</h3><p>No, it needs a laptop or a desktop computer. Internet is needed only for the downloads.</p></div><div><h3>What comes next?</h3><p>The folder above has a larger Jarvis with weather, notes and a memory, and in the next video Jarvis opens apps, files and songs.</p></div>",
- "github": "The kit, the file of every step, 14 tests and the README, under the MIT licence.",
- "turn": "Teach your Jarvis to say today’s date. You need one more list and one <code>elif</code>. Then compare with <code>steps/step7_date.py</code>, and tell us which words your family uses.",
- "share": "I typed my own Jarvis in Hindi, 19 lines of Python: ",
+ "setup": "<li><b>Get the code</b>On GitHub press Code, then Download ZIP, and unzip it. In VS Code choose File, Open Folder, and open <code>projects/jarvis-hindi/build_it</code>. Then open Terminal, New Terminal.</li>\n<li><b>Install three programs</b>Python 3.12 from python.org (tick “Add python.exe to PATH”), VS Code, and Ollama from ollama.com. All three are free.</li>\n<li><b>Start here</b>Double-click <code>start_here.bat</code>. It installs the packages, downloads the AI model (about 4.6 GB), the ears (about 250 MB) and the voice (about 350 MB), and listens to you once. If something is missing, it says what is wrong and what to do. On a Mac or Linux:<div class=\"cmd\"><span>sh start_here.sh</span><button>Copy</button></div></li>\n<li><b>Make an empty file</b>Call it <code>my_jarvis.py</code>, in the same folder, and follow the video. After every step run it.<div class=\"cmd\"><span>python my_jarvis.py</span><button>Copy</button></div></li>\n<li><b>Stuck?</b>The file of every step is in the folder <code>steps</code>. Copy the text into <code>my_jarvis.py</code> and go on from there. You can also copy only the Hindi words, if typing Hindi is hard.</li>\n<li><b>Test your own Jarvis</b>This file asks your program seven questions. Six are in the video, the seventh is your challenge.<div class=\"cmd\"><span>python check_me.py</span><button>Copy</button></div></li>\n<li><b>Make it yours</b>Change <code>RULE</code>, and your Jarvis is a Python teacher, a shop helper or an interview partner. Change the voice with <code>mouth.VOICE = \"hf_alpha\"</code>.</li>",
+ "know": "<div><h3>How fast is it?</h3><p>In the video, with the screen recording running, the time came about 7 to 9 seconds after the question, the first AI answer after 15 seconds and the next one after 11. Without the recording, on a similar computer, an AI answer begins after about 7 seconds. A faster laptop is faster.</p></div><div><h3>Can it be wrong?</h3><p>Yes. We asked three times why the moon shines. Once it said that the light comes from the earth. Check anything important.</p></div><div><h3>Why not the usual Whisper model?</h3><p>With six questions in a real voice it wrote चान्त for चाँद and गव्राहत for घबराहट, and the AI then answered nonsense. The model by ARTPARK at IISc Bengaluru learned from about 700 hours of Hindi and understood all seven of our questions.</p></div><div><h3>The microphone stays open</h3><p>As long as the window is open. The sound is not saved and does not leave your laptop. Close the window when you are done.</p></div><div><h3>Is 8 GB of memory enough?</h3><p>It works, but close the browser and other programs. With 16 GB it is comfortable. If it is still slow, try <code>gemma3:1b</code> and leave out <code>think=False</code>: it is faster, but its answers are weaker.</p></div><div><h3>It does not hear you?</h3><p>On Windows open Settings, Privacy, Microphone, and allow desktop apps. On a Mac allow the terminal or VS Code. Then check that the right microphone is selected.</p></div><div><h3>“python is not recognized” appears</h3><p>Install Python again and tick “Add python.exe to PATH”. Then open a new terminal.</p></div><div><h3>“No module named ...” appears</h3><p>Run <code>start_here.bat</code> again, and keep <code>my_jarvis.py</code> in the same folder as <code>ears.py</code>.</p></div><div><h3>“IndentationError” appears</h3><p>The lines inside <code>if</code>, <code>else</code> and <code>while</code> must stand 4 spaces further in. Select them and press Tab, or Shift + Tab to go back.</p></div><div><h3>Does it work on a phone?</h3><p>No, it needs a laptop or a desktop computer. Internet is needed only for the downloads, and of course for opening a website.</p></div><div><h3>What comes next?</h3><p>The folder above has a larger Jarvis with weather, notes and a memory, and in the next video Jarvis opens your apps and files and plays songs.</p></div>",
+ "github": "The kit, the file of every step, 26 tests and the README, under the MIT licence.",
+ "turn": "Teach your Jarvis to say today’s date. You need one more list and one <code>elif</code>. <code>check_me.py</code> tells you when it is right. Then compare with <code>steps/step8_date.py</code>, and tell us which words your family uses.",
+ "share": "I typed my own Jarvis in Hindi, 24 lines of Python, no API key: ",
  "needs": "Python 3.10+, 8 GB memory (16 is better), Ollama, a microphone",
- "seconds": 580
+ "seconds": 582
 }
