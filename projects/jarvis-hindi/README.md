@@ -16,7 +16,18 @@ Say "जार्विस, अभी समय क्या हुआ है?" 
 - 8 GB RAM, better 16. In our run the program used about 1.5 GB and the AI model 2.9 GB. With less, use `gemma3:1b` in `brain.py`: it is faster, but its answers are weaker
 - About 5 GB of free space. The models are downloaded once
 
-## Start
+## Build it yourself first (the video)
+In the folder `build_it` you type your own Jarvis, about 20 lines, in one empty file. `ears.py`, `mouth.py` and `face.py` are ready there, you only import them.
+1. Install Ollama from https://ollama.com/download, then: `ollama pull gemma3:4b`
+2. `cd build_it`, then `pip install -r requirements.txt`
+3. `python get_ready.py` downloads the ears and the voice, and checks your microphone and Ollama
+4. Make the file `my_jarvis.py` and follow the video. Stuck? The file of every step is in `build_it/steps`
+
+To run a step file, copy it: `copy steps\step3_time.py my_jarvis.py` on Windows, `cp steps/step3_time.py my_jarvis.py` on Mac and Linux. Stop Jarvis with Ctrl + C.
+Steps: 1 it speaks, 2 it hears, 3 it tells the time, 4 repair, 5 it thinks and keeps listening, 6 your own voice and rule, 7 the answer of the challenge.
+
+## Start the full version
+This is the same idea with more skills, a check for its name, and memory for the last three talks.
 1. `pip install -r requirements.txt`
 2. Install Ollama from https://ollama.com/download, then run `ollama pull gemma3:4b`
 3. Try it without a microphone: `python jarvis.py --type`

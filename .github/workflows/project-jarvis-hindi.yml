@@ -17,6 +17,11 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt pytest
-      - run: pytest -q
+      - run: pytest -q tests
+      - name: Build it with me, every step
+        run: |
+          pip install -r requirements.txt
+          pytest -q
+        working-directory: projects/jarvis-hindi/build_it
       - name: Every part can be loaded on this system
         run: python -c "import faster_whisper, kokoro_onnx, tkinter, jarvis, face; print('ok')"

@@ -33,5 +33,8 @@ def record():
 
 
 def listen():
-    parts, _ = _model.transcribe(record(), language="hi", initial_prompt=HINT or None, condition_on_previous_text=False, vad_filter=True)
-    return " ".join(p.text.strip() for p in parts)
+    while True:                                                # a cough or a door gives no words: listen again
+        parts, _ = _model.transcribe(record(), language="hi", initial_prompt=HINT or None, condition_on_previous_text=False, vad_filter=True)
+        text = " ".join(p.text.strip() for p in parts).strip()
+        if text:
+            return text
