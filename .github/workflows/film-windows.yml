@@ -43,9 +43,9 @@ jobs:
           C:\ollama\ollama.exe list
           Set-DisplayResolution -Width 1920 -Height 1080 -Force
           (New-Object -ComObject Shell.Application).MinimizeAll()
-      - run: python "studio/record/film_$VIDEO.py"
+      - run: for i in 1 2 3; do python "studio/record/film_$VIDEO.py" && exit 0; echo "take $i was not good"; done; exit 1
         env: {HF_TOKEN: "${{ secrets.HF_TOKEN }}"}
-      - if: ${{ !cancelled() }}
+      - if: ${{ success() }}
         env: {TOKEN: "${{ github.token }}"}
         run: |
           git config user.name "github-actions[bot]"

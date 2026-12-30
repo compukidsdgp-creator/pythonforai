@@ -63,7 +63,7 @@ def write(text, speed=1.0):
     """Types like a person, a little uneven."""
     for n, line in enumerate(text.split("\n")):
         if n:
-            key("enter", .12)
+            key("enter", .2)
         lead = len(line) - len(line.lstrip(" "))
         for j, c in enumerate(line):
             units = c.encode("utf-16-le")
@@ -106,8 +106,7 @@ def wait_answer(name, timeout=150, quiet=1.6):
     while states("speaking") <= SPOKEN[0] and time.time() - begin < timeout:
         time.sleep(.05)
     if states("speaking") <= SPOKEN[0]:
-        event("no answer", of=name)
-        return False
+        raise SystemExit(f"no answer: {name}")
     begin = time.time() - .1
     while not loud(begin) and time.time() - begin < 5:
         time.sleep(.05)
@@ -142,8 +141,8 @@ def goto(line):
 
 def add_after(line, text):
     goto(line)
-    key("end", .1)
-    key("enter", .1)
+    key("end", .3)
+    key("enter", .35)
     write(text)
 
 
@@ -178,7 +177,13 @@ def run(name):
     editor()
     key("ctrl+s", .5)
     time.sleep(.5)
-    event(f"{name}: saved", code=(WORK / "my_jarvis.py").read_text(encoding="utf-8"))
+    code = (WORK / "my_jarvis.py").read_text(encoding="utf-8")
+    event(f"{name}: saved", code=code)
+    want = {"1": 1, "2": 2, "3": 3, "3b": 3, "4": 4, "5": 5, "8": 6}[name]
+    want = next((PRO / "build_it/steps").glob(f"step{want}_*.py")).read_text(encoding="utf-8")
+    lines = lambda t: [x.rstrip() for x in t.splitlines() if x.strip()]
+    if lines(code) != lines(want):                             # a key was lost: this take is of no use
+        raise SystemExit(f"step {name} is not what the student gets:\n{code}")
     terminal()
     write("cls\n", 3)
     time.sleep(.5)
@@ -239,7 +244,7 @@ def listening(after, timeout=90):
             time.sleep(1.6)
             return
         time.sleep(.1)
-    event("not listening")
+    raise SystemExit("not listening")
 
 
 opened = lambda: states("listening")
@@ -379,6 +384,8 @@ def lesson():
     time.sleep(3)
 
 
+subprocess.run(["taskkill", "/F", "/IM", "Code.exe"], capture_output=True)     # a take before this one
+TALK.unlink(missing_ok=True)
 setup()
 code = r"C:\Program Files\Microsoft VS Code\Code.exe"
 subprocess.run(["tzutil", "/s", "India Standard Time"])
