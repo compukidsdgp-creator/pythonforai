@@ -1,0 +1,949 @@
+{
+ "date": "2026-12-30",
+ "found": 218,
+ "fitting": 98,
+ "videos": [
+  {
+   "id": "mrgN2-IkTb0",
+   "title": "Qwen 4, but it's JARVIS... it's insane",
+   "channel": "Zubair Trabzada | AI Workshop",
+   "date": "2026-12-28",
+   "minutes": 18.2,
+   "views": 77435,
+   "per_day": 77435.0,
+   "likes_per_1000": 15.1,
+   "comments": 140,
+   "lang": "en-US",
+   "groups": [
+    "world"
+   ],
+   "chapters": [
+    "00:00 Qwen 4 Inside Jarvis ",
+    "00:58 Why Qwen 4 Matters for Local AI",
+    "01:23 How Qwen 4 Runs Locally",
+    "03:18 Jarvis AI Assistant Setup",
+    "05:29 Tool Test: Google Calendar",
+    "06:51 Tool Test: Client Invoice",
+    "09:25 Jarvis Takes Over My Screen (Meta Ads)",
+    "12:16 Vision Mode: What Am I Holding?",
+    "13:17 Second Brain File Recall",
+    "15:06 How to Install Qwen 4 with Ollama",
+    "16:19 Free Jarvis Prompt Pack",
+    "17:54 Wrap Up"
+   ],
+   "code": true,
+   "read": 53,
+   "themes": {
+    "stuck": 4,
+    "code_wanted": 1,
+    "too_fast": 2,
+    "api_cost": 7,
+    "next_wanted": 1,
+    "hindi_wanted": 0,
+    "slow_answer": 0,
+    "praise_teaching": 1,
+    "it_works": 2
+   }
+  },
+  {
+   "id": "UdPR6xLdJwc",
+   "title": "How to Build Your Own JARVIS AI Assistant (Step-by-Step)",
+   "channel": "DHAIBuilds",
+   "date": "2026-12-22",
+   "minutes": 12.0,
+   "views": 266756,
+   "per_day": 38108.0,
+   "likes_per_1000": 0.0,
+   "comments": 107,
+   "lang": "en-US",
+   "groups": [
+    "world"
+   ],
+   "chapters": [],
+   "code": true,
+   "read": 62,
+   "themes": {
+    "stuck": 3,
+    "code_wanted": 1,
+    "too_fast": 1,
+    "api_cost": 20,
+    "next_wanted": 1,
+    "hindi_wanted": 0,
+    "slow_answer": 0,
+    "praise_teaching": 2,
+    "it_works": 3
+   }
+  },
+  {
+   "id": "leCUkApFzmo",
+   "title": "I Built My Own JARVIS AI That Controls My PC!",
+   "channel": "TECH GPT",
+   "date": "2026-12-21",
+   "minutes": 13.3,
+   "views": 241238,
+   "per_day": 26804.2,
+   "likes_per_1000": 0.0,
+   "comments": 1041,
+   "lang": "hi",
+   "groups": [
+    "hindi"
+   ],
+   "chapters": [
+    "00:00 — Meet ITACHI: My Own JARVIS AI",
+    "00:41 — Futuristic UI & Powerful Features",
+    "01:55 — Reverse Engineering & Skydive Integration",
+    "04:07 — Replacing Robotic AI Voices",
+    "11:05 — Build Your Own AI Assistant for Free"
+   ],
+   "code": true,
+   "read": 300,
+   "themes": {
+    "stuck": 44,
+    "code_wanted": 8,
+    "too_fast": 1,
+    "api_cost": 16,
+    "next_wanted": 4,
+    "hindi_wanted": 1,
+    "slow_answer": 3,
+    "praise_teaching": 2,
+    "it_works": 4
+   }
+  },
+  {
+   "id": "pEp0hrwldK0",
+   "title": "I Build DOOM : My Own AI Assistant Like Jarvis (2026)",
+   "channel": "J.A.R.V.I.S",
+   "date": "2026-12-28",
+   "minutes": 9.1,
+   "views": 17543,
+   "per_day": 17543.0,
+   "likes_per_1000": 12.5,
+   "comments": 27,
+   "lang": "en",
+   "groups": [
+    "world"
+   ],
+   "chapters": [
+    "00:00 - Introduction",
+    "00:13 - Create API key",
+    "01:30 - CODE DOWNLOAD",
+    "02:18 - Python Download",
+    "03:47 - SETUP",
+    "05:17 - Plugin",
+    "06:49 - Auto-Restart DOOM",
+    "07:19 - Capabilities",
+    "08:52 - OUTRO"
+   ],
+   "code": true,
+   "read": 17,
+   "themes": {
+    "stuck": 1,
+    "code_wanted": 0,
+    "too_fast": 0,
+    "api_cost": 0,
+    "next_wanted": 0,
+    "hindi_wanted": 0,
+    "slow_answer": 0,
+    "praise_teaching": 0,
+    "it_works": 1
+   }
+  },
+  {
+   "id": "25RGnr407PM",
+   "title": "[Satisfying] Building a Tiny Pocket AI Assistant",
+   "channel": "Huy Vector",
+   "date": "2026-08-27",
+   "minutes": 8.3,
+   "views": 2100528,
+   "per_day": 16939.7,
+   "likes_per_1000": 13.2,
+   "comments": 818,
+   "lang": "en",
+   "groups": [
+    "world"
+   ],
+   "chapters": [],
+   "code": false,
+   "read": 300,
+   "themes": {
+    "stuck": 16,
+    "code_wanted": 4,
+    "too_fast": 2,
+    "api_cost": 9,
+    "next_wanted": 0,
+    "hindi_wanted": 0,
+    "slow_answer": 2,
+    "praise_teaching": 4,
+    "it_works": 6
+   }
+  },
+  {
+   "id": "vZNo648h1e8",
+   "title": "JARVIS 2.0 Is Here 🤯 One-Click Start + Setup Errors Fixed (FREE)",
+   "channel": "ZEON FLOW",
+   "date": "2026-12-27",
+   "minutes": 4.6,
+   "views": 47781,
+   "per_day": 15927.0,
+   "likes_per_1000": 11.2,
+   "comments": 247,
+   "lang": "en",
+   "groups": [
+    "world"
+   ],
+   "chapters": [
+    "0:00 JARVIS 2.0 in action",
+    "0:29 Step 1: Your free key",
+    "1:00 Step 2: Python 3.13",
+    "1:25 Step 3: Get JARVIS",
+    "2:10 Step 4: Start it with one click",
+    "2:56 Step 5: Let's use it",
+    "3:36 Quick fixes",
+    "4:04 Is it safe?"
+   ],
+   "code": true,
+   "read": 90,
+   "themes": {
+    "stuck": 13,
+    "code_wanted": 0,
+    "too_fast": 1,
+    "api_cost": 10,
+    "next_wanted": 0,
+    "hindi_wanted": 0,
+    "slow_answer": 0,
+    "praise_teaching": 0,
+    "it_works": 0
+   }
+  },
+  {
+   "id": "Jwq9XUatNYY",
+   "title": "I Built an Iron Man Suit with JARVIS AI",
+   "channel": "Jake Carlini",
+   "date": "2026-09-12",
+   "minutes": 23.1,
+   "views": 1643907,
+   "per_day": 15081.7,
+   "likes_per_1000": 7.5,
+   "comments": 1404,
+   "lang": "en-US",
+   "groups": [
+    "hindi"
+   ],
+   "chapters": [],
+   "code": false,
+   "read": 300,
+   "themes": {
+    "stuck": 0,
+    "code_wanted": 0,
+    "too_fast": 0,
+    "api_cost": 0,
+    "next_wanted": 3,
+    "hindi_wanted": 0,
+    "slow_answer": 0,
+    "praise_teaching": 1,
+    "it_works": 11
+   }
+  },
+  {
+   "id": "VOmHhN6hBoQ",
+   "title": "I Built JARVIS with Gemini Live (You Can Interrupt It)",
+   "channel": "Eric Tech",
+   "date": "2026-11-27",
+   "minutes": 9.8,
+   "views": 327353,
+   "per_day": 9919.8,
+   "likes_per_1000": 11.8,
+   "comments": 475,
+   "lang": "en-CA",
+   "groups": [
+    "world"
+   ],
+   "chapters": [
+    "0:00 Jarvis Demo",
+    "1:17 Why It's Different",
+    "2:17 Install Jarvis",
+    "4:12 Classic vs Live",
+    "5:00 Gemini API Key",
+    "6:21 Live Demo",
+    "8:12 Memory and Skills"
+   ],
+   "code": true,
+   "read": 212,
+   "themes": {
+    "stuck": 53,
+    "code_wanted": 1,
+    "too_fast": 3,
+    "api_cost": 33,
+    "next_wanted": 1,
+    "hindi_wanted": 0,
+    "slow_answer": 2,
+    "praise_teaching": 3,
+    "it_works": 5
+   }
+  },
+  {
+   "id": "WFZcfBJXkFo",
+   "title": "Build JARVIS 5.0 AI Assistant | Local AI, Agents & PC Control (2026)",
+   "channel": "J.A.R.V.I.S",
+   "date": "2026-11-20",
+   "minutes": 6.4,
+   "views": 314365,
+   "per_day": 8060.6,
+   "likes_per_1000": 8.9,
+   "comments": 492,
+   "lang": "en",
+   "groups": [
+    "world"
+   ],
+   "chapters": [
+    "00:00 Intro",
+    "00:11 CREATE API KEY",
+    "01:10 DOWNLOAD CODE (github)",
+    "01:50 PYTHON DOWNLOAD",
+    "03:09 SETUP",
+    "04:26 Explore JARVIS 5.0 Features",
+    "06:11 OUTRO"
+   ],
+   "code": true,
+   "read": 300,
+   "themes": {
+    "stuck": 94,
+    "code_wanted": 3,
+    "too_fast": 0,
+    "api_cost": 7,
+    "next_wanted": 0,
+    "hindi_wanted": 0,
+    "slow_answer": 0,
+    "praise_teaching": 1,
+    "it_works": 8
+   }
+  },
+  {
+   "id": "BgpRjk4Yoqk",
+   "title": "I Built Jarvis That Runs Entirely on My Computer (No APIs)",
+   "channel": "Zubair Trabzada | AI Workshop",
+   "date": "2026-10-26",
+   "minutes": 24.9,
+   "views": 401727,
+   "per_day": 6277.0,
+   "likes_per_1000": 15.1,
+   "comments": 312,
+   "lang": "en-US",
+   "groups": [
+    "world"
+   ],
+   "chapters": [
+    "00:00 Jarvis Goes 100% Local — Zero API Costs",
+    "00:45 What You'll Build With Local Jarvis",
+    "01:51 Jarvis AI Interface Tour",
+    "02:44 Switch Between Local AI Models",
+    "04:35 Local AI Voice Cloning",
+    "07:35 Real-World Jarvis AI Tests",
+    "09:42 Connect Jarvis to Your AI Second Brain",
+    "10:46 Jarvis Google Calendar Automation",
+    "13:19 Reverse Engineer Websites With Jarvis",
+    "17:42 Jarvis Prompt Pack and Setup",
+    "18:50 Download Free Local Models With Ollama",
+    "21:53 Install and Configure Voice Studio",
+    "23:18 Jarvis Resources and Final Thoughts"
+   ],
+   "code": true,
+   "read": 168,
+   "themes": {
+    "stuck": 13,
+    "code_wanted": 1,
+    "too_fast": 4,
+    "api_cost": 19,
+    "next_wanted": 1,
+    "hindi_wanted": 0,
+    "slow_answer": 5,
+    "praise_teaching": 6,
+    "it_works": 1
+   }
+  },
+  {
+   "id": "ZYxvUudim78",
+   "title": "Jarvis AI Assistant: Build It with Claude Code",
+   "channel": "Caleb Curry",
+   "date": "2026-12-29",
+   "minutes": 8.2,
+   "views": 6085,
+   "per_day": 6085.0,
+   "likes_per_1000": 7.9,
+   "comments": 5,
+   "lang": "en",
+   "groups": [
+    "world"
+   ],
+   "chapters": [
+    "00:00 - Intro",
+    "00:33 - Why I want a Jarvis bot",
+    "01:22 - Basic assistant vs Jarvis",
+    "02:39 - Building Jarvis with voice",
+    "03:35 - Changing your mind mid prompt",
+    "04:04 - Dictating across windows",
+    "05:08 - Asking Jarvis questions",
+    "05:43 - Clip-on mic for quiet voice",
+    "06:33 - Reviewing the new features",
+    "07:30 - Conclusion"
+   ],
+   "code": true,
+   "read": 5,
+   "themes": {
+    "stuck": 0,
+    "code_wanted": 1,
+    "too_fast": 0,
+    "api_cost": 2,
+    "next_wanted": 0,
+    "hindi_wanted": 0,
+    "slow_answer": 0,
+    "praise_teaching": 0,
+    "it_works": 0
+   }
+  },
+  {
+   "id": "bl9646MVDA4",
+   "title": "a JARVIS that actually works",
+   "channel": "Ken Kai does AI",
+   "date": "2026-11-08",
+   "minutes": 5.0,
+   "views": 285644,
+   "per_day": 5600.9,
+   "likes_per_1000": 12.4,
+   "comments": 456,
+   "lang": "",
+   "groups": [
+    "world"
+   ],
+   "chapters": [
+    "00:00 Jarvis Demo: Visual Explanations",
+    "00:34 Why I Built Another Jarvis",
+    "01:10 Using It On-Screen: Identify, Scale, Explain",
+    "02:04 Replies & Reminders",
+    "02:37 Memory & Models (GG Framework)",
+    "02:47 5 Characters with Custom Voices",
+    "03:02 Size Options: Default, Small & Cursor",
+    "03:22 Text vs Voice Mode (Only ~$2 Spent)",
+    "03:39 How to Install (Mac & Windows)",
+    "04:00 Onboarding: Look, Permissions, AI Provider",
+    "04:38 Modify It Yourself (Dev Setup)",
+    "04:53 Issues & Pull Requests"
+   ],
+   "code": true,
+   "read": 254,
+   "themes": {
+    "stuck": 37,
+    "code_wanted": 2,
+    "too_fast": 2,
+    "api_cost": 45,
+    "next_wanted": 0,
+    "hindi_wanted": 1,
+    "slow_answer": 0,
+    "praise_teaching": 4,
+    "it_works": 3
+   }
+  },
+  {
+   "id": "FiOTrxq9ckM",
+   "title": "[Free on Github] My Jarvis AI Assistant",
+   "channel": "jaredrhod",
+   "date": "2026-08-20",
+   "minutes": 9.2,
+   "views": 610517,
+   "per_day": 4625.1,
+   "likes_per_1000": 18.6,
+   "comments": 636,
+   "lang": "",
+   "groups": [
+    "world"
+   ],
+   "chapters": [],
+   "code": true,
+   "read": 300,
+   "themes": {
+    "stuck": 43,
+    "code_wanted": 8,
+    "too_fast": 4,
+    "api_cost": 36,
+    "next_wanted": 0,
+    "hindi_wanted": 0,
+    "slow_answer": 2,
+    "praise_teaching": 8,
+    "it_works": 7
+   }
+  },
+  {
+   "id": "YCkVtEoWYU8",
+   "title": "Build Your Own JARVIS AI 🤖 | Connect 150+ Apps, Voice Control & Automate Everything!",
+   "channel": "Daulat Hussain",
+   "date": "2026-11-14",
+   "minutes": 82.5,
+   "views": 131949,
+   "per_day": 2868.5,
+   "likes_per_1000": 10.8,
+   "comments": 42,
+   "lang": "en-GB",
+   "groups": [
+    "world"
+   ],
+   "chapters": [
+    "00:00:00 ➤ Live AI Call",
+    "00:02:53 ➤ Introduction",
+    "00:10:47 ➤ Features Demo",
+    "00:23:07 ➤ Starter File",
+    "00:23:29 ➤ Final Source Code",
+    "00:24:52 ➤ System Design",
+    "00:30:19 ➤ ENV",
+    "00:38:23 ➤ Installation",
+    "00:39:56 ➤ Testing Live",
+    "00:55:42 ➤ Deployment Production"
+   ],
+   "code": true,
+   "read": 21,
+   "themes": {
+    "stuck": 0,
+    "code_wanted": 0,
+    "too_fast": 0,
+    "api_cost": 2,
+    "next_wanted": 0,
+    "hindi_wanted": 0,
+    "slow_answer": 0,
+    "praise_teaching": 0,
+    "it_works": 0
+   }
+  },
+  {
+   "id": "Fhm8goKN6rM",
+   "title": "How to build a JARVIS AI Voice Agent for FREE | Full Livekit Tutorial (2026)",
+   "channel": "Thanh-y David Nguyen",
+   "date": "2026-09-12",
+   "minutes": 46.8,
+   "views": 266173,
+   "per_day": 2464.6,
+   "likes_per_1000": 13.6,
+   "comments": 529,
+   "lang": "en-US",
+   "groups": [
+    "world"
+   ],
+   "chapters": [
+    "0:00 Intro",
+    "02:07 LiveKit Setup",
+    "07:45 Testing Basic Voice Agent",
+    "08:23 System Prompt",
+    "09:38 Setting Up Gemini",
+    "13:58 Enable Vision",
+    "14:57 Testing Jarvis",
+    "16:14 Basic Web Search",
+    "20:02 Testing Basic Web Search",
+    "21:36 OpenCode Setup",
+    "26:22 Building Browser Tool",
+    "29:30 Testing Browser Tool",
+    "32:31 Local Frontend",
+    "35:50 Testing Local Frontend",
+    "36:36 Customizing Frontend",
+    "38:08 Testing Customized Frontend",
+    "40:21 Launching as App",
+    "44:45 Tesing App",
+    "46:02 Outro"
+   ],
+   "code": true,
+   "read": 243,
+   "themes": {
+    "stuck": 65,
+    "code_wanted": 3,
+    "too_fast": 1,
+    "api_cost": 19,
+    "next_wanted": 1,
+    "hindi_wanted": 0,
+    "slow_answer": 0,
+    "praise_teaching": 3,
+    "it_works": 6
+   }
+  },
+  {
+   "id": "QUvaHKRvfWA",
+   "title": "How to Create Your Own AI Assistant (No Code)",
+   "channel": "Sachdeva AI",
+   "date": "2025-05-10",
+   "minutes": 4.8,
+   "views": 1321299,
+   "per_day": 2205.8,
+   "likes_per_1000": 27.4,
+   "comments": 1336,
+   "lang": "hi",
+   "groups": [
+    "hindi",
+    "world"
+   ],
+   "chapters": [],
+   "code": true,
+   "read": 300,
+   "themes": {
+    "stuck": 63,
+    "code_wanted": 4,
+    "too_fast": 1,
+    "api_cost": 20,
+    "next_wanted": 6,
+    "hindi_wanted": 1,
+    "slow_answer": 1,
+    "praise_teaching": 9,
+    "it_works": 5
+   }
+  },
+  {
+   "id": "XvbVePuP7NY",
+   "title": "my local, AI Voice Assistant (I replaced Alexa!!)",
+   "channel": "NetworkChuck",
+   "date": "2024-11-04",
+   "minutes": 39.7,
+   "views": 1713798,
+   "per_day": 2183.2,
+   "likes_per_1000": 24.5,
+   "comments": 1668,
+   "lang": "en",
+   "groups": [
+    "world"
+   ],
+   "chapters": [],
+   "code": true,
+   "read": 300,
+   "themes": {
+    "stuck": 36,
+    "code_wanted": 0,
+    "too_fast": 6,
+    "api_cost": 13,
+    "next_wanted": 4,
+    "hindi_wanted": 0,
+    "slow_answer": 4,
+    "praise_teaching": 16,
+    "it_works": 9
+   }
+  },
+  {
+   "id": "RfgXug--ouI",
+   "title": "I Installed Iron Man's JARVIS AI on My PC — 100% FREE! 🤯 (Step by Step Hindi)",
+   "channel": "Tricky Ansh",
+   "date": "2026-12-27",
+   "minutes": 5.7,
+   "views": 6163,
+   "per_day": 2054.3,
+   "likes_per_1000": 14.3,
+   "comments": 30,
+   "lang": "",
+   "groups": [
+    "hindi"
+   ],
+   "chapters": [],
+   "code": true,
+   "read": 24,
+   "themes": {
+    "stuck": 4,
+    "code_wanted": 0,
+    "too_fast": 0,
+    "api_cost": 0,
+    "next_wanted": 5,
+    "hindi_wanted": 0,
+    "slow_answer": 0,
+    "praise_teaching": 1,
+    "it_works": 0
+   }
+  },
+  {
+   "id": "fpnKkmfApIg",
+   "title": "Python Voice Agent Tutorial: Clone Your Voice & Talk to AI",
+   "channel": "Tech With Tim",
+   "date": "2026-11-13",
+   "minutes": 15.7,
+   "views": 95008,
+   "per_day": 2021.4,
+   "likes_per_1000": 3.6,
+   "comments": 27,
+   "lang": "en-CA",
+   "groups": [
+    "world"
+   ],
+   "chapters": [
+    "00:00 | Overview & Demo",
+    "00:45 | Architecture",
+    "02:09 | Cloning Your Own Voice",
+    "04:05 | Project Setup",
+    "06:09 | Writing the Code"
+   ],
+   "code": true,
+   "read": 19,
+   "themes": {
+    "stuck": 0,
+    "code_wanted": 0,
+    "too_fast": 0,
+    "api_cost": 1,
+    "next_wanted": 0,
+    "hindi_wanted": 0,
+    "slow_answer": 3,
+    "praise_teaching": 1,
+    "it_works": 0
+   }
+  },
+  {
+   "id": "PWkyXZeXq3Q",
+   "title": "Jarvis Installation -- Step by Step Guide",
+   "channel": "FatihMakes",
+   "date": "2026-05-17",
+   "minutes": 9.4,
+   "views": 447423,
+   "per_day": 1971.0,
+   "likes_per_1000": 14.3,
+   "comments": 717,
+   "lang": "en",
+   "groups": [
+    "hindi",
+    "world"
+   ],
+   "chapters": [],
+   "code": true,
+   "read": 300,
+   "themes": {
+    "stuck": 111,
+    "code_wanted": 2,
+    "too_fast": 3,
+    "api_cost": 24,
+    "next_wanted": 1,
+    "hindi_wanted": 0,
+    "slow_answer": 2,
+    "praise_teaching": 5,
+    "it_works": 7
+   }
+  },
+  {
+   "id": "kFmhSTh167U",
+   "title": "Offline AI on Raspberry Pi 5 — It Talks, Thinks locally without Wi-Fi! (Complete Tutorial)",
+   "channel": "Jdaie Lin",
+   "date": "2025-10-30",
+   "minutes": 19.5,
+   "views": 723347,
+   "per_day": 1698.0,
+   "likes_per_1000": 30.6,
+   "comments": 852,
+   "lang": "en-US",
+   "groups": [
+    "world"
+   ],
+   "chapters": [
+    "00:00 Intro",
+    "00:32 Hardware setup",
+    "01:50 Flash sd card",
+    "03:03 Connect SSH",
+    "03:32 Install whisplay driver",
+    "04:38 Install chatbot",
+    "05:38 Config .env",
+    "07:05 Install ollama",
+    "09:26 Install pisugar-server",
+    "09:50 Install whisper",
+    "11:07 Install piper",
+    "13:10 Test run chatbot",
+    "15:34 Test thinking mode",
+    "18:37 Add to systemctl",
+    "18:46 Ending"
+   ],
+   "code": true,
+   "read": 300,
+   "themes": {
+    "stuck": 27,
+    "code_wanted": 0,
+    "too_fast": 9,
+    "api_cost": 7,
+    "next_wanted": 1,
+    "hindi_wanted": 0,
+    "slow_answer": 2,
+    "praise_teaching": 8,
+    "it_works": 8
+   }
+  },
+  {
+   "id": "lTEw60P2JrE",
+   "title": "How to make Intelligent 🧠 AI Voice Assistant using ESP32 in Hindi || Xiaozhi AI Chat Bot ESP32 🔥",
+   "channel": "SKR Electronics Lab",
+   "date": "2026-04-25",
+   "minutes": 27.4,
+   "views": 360911,
+   "per_day": 1455.3,
+   "likes_per_1000": 19.7,
+   "comments": 475,
+   "lang": "hi",
+   "groups": [
+    "world"
+   ],
+   "chapters": [
+    "00:00 Introduction & Demo  ",
+    "04:00 Components Overview  ",
+    "05:12 Project Connection",
+    "09:08 Firmware Flashing  ",
+    "12:10 Sponsor",
+    "14:03 Set-up & Configuration ",
+    "19:54 Testing "
+   ],
+   "code": false,
+   "read": 300,
+   "themes": {
+    "stuck": 35,
+    "code_wanted": 1,
+    "too_fast": 0,
+    "api_cost": 6,
+    "next_wanted": 4,
+    "hindi_wanted": 1,
+    "slow_answer": 2,
+    "praise_teaching": 2,
+    "it_works": 1
+   }
+  },
+  {
+   "id": "Lp9Ftuq2sVI",
+   "title": "Project 1: Iron Man Jarvis AI Desktop Voice Assistant | Python Tutorials For Absolute Beginners #120",
+   "channel": "CodeWithHarry",
+   "date": "2019-05-01",
+   "minutes": 58.8,
+   "views": 3638541,
+   "per_day": 1299.9,
+   "likes_per_1000": 34.3,
+   "comments": 16958,
+   "lang": "hi",
+   "groups": [
+    "hindi",
+    "world"
+   ],
+   "chapters": [
+    "00:00 – Introduction ",
+    "01:30 – Python Course Information",
+    "02:35 – Jarvis AI Basic Details",
+    "05:45 – Jarvis AI Demo",
+    "09:36 – Downloading VS Code & Python IDLE",
+    "10:08 – Starting VS Code (Coding begins here!)",
+    "27:30 – Coding logic of Jarvis",
+    "28:04 – Defining Task 1: To search something on Wikipedia ",
+    "31:24 – Defining Task 2: To open YouTube site in browser",
+    "32:34 – Defining Task 3 : To open Google site in browser",
+    "33:37 – Defining Task 4 : To play music ",
+    "36:58 – Defining Task 5 : To know current time",
+    "38:45 – Defining Task 6 : To open VS Code Program",
+    "41:05 – Defining Task 7 : To send E-mail",
+    "50:52 – Free Python Course Details",
+    "51:26 – Recapitulate",
+    "56:13 – Is it an AI?",
+    "58:30 – The END"
+   ],
+   "code": true,
+   "read": 300,
+   "themes": {
+    "stuck": 102,
+    "code_wanted": 2,
+    "too_fast": 0,
+    "api_cost": 1,
+    "next_wanted": 6,
+    "hindi_wanted": 0,
+    "slow_answer": 0,
+    "praise_teaching": 14,
+    "it_works": 11
+   }
+  },
+  {
+   "id": "j1uT_vGvXjI",
+   "title": "Instal free JARVIS AI in your android Phone! 🤯 | Full Setup Features (Hindi)",
+   "channel": "h4harshill",
+   "date": "2026-11-07",
+   "minutes": 12.3,
+   "views": 66234,
+   "per_day": 1249.7,
+   "likes_per_1000": 13.2,
+   "comments": 158,
+   "lang": "hi",
+   "groups": [
+    "hindi"
+   ],
+   "chapters": [],
+   "code": true,
+   "read": 69,
+   "themes": {
+    "stuck": 18,
+    "code_wanted": 1,
+    "too_fast": 1,
+    "api_cost": 4,
+    "next_wanted": 0,
+    "hindi_wanted": 1,
+    "slow_answer": 0,
+    "praise_teaching": 1,
+    "it_works": 0
+   }
+  },
+  {
+   "id": "PBTzoiGjW3s",
+   "title": "Turn Your Laptop Into JARVIS! 🤖 FREE AI Assistant",
+   "channel": "Earnastic",
+   "date": "2026-09-18",
+   "minutes": 6.1,
+   "views": 119713,
+   "per_day": 1162.3,
+   "likes_per_1000": 7.4,
+   "comments": 56,
+   "lang": "hi",
+   "groups": [
+    "hindi"
+   ],
+   "chapters": [],
+   "code": false,
+   "read": 32,
+   "themes": {
+    "stuck": 6,
+    "code_wanted": 0,
+    "too_fast": 0,
+    "api_cost": 3,
+    "next_wanted": 0,
+    "hindi_wanted": 0,
+    "slow_answer": 0,
+    "praise_teaching": 0,
+    "it_works": 1
+   }
+  },
+  {
+   "id": "s_8b5iq4Rvk",
+   "title": "J.A.R.V.I.S - OpenAI + Python  Powered AI Desktop Assistant that Talks Like a Human (FROM SCRATCH!)",
+   "channel": "CodeWithHarry",
+   "date": "2023-05-14",
+   "minutes": 81.5,
+   "views": 1469660,
+   "per_day": 1108.3,
+   "likes_per_1000": 21.8,
+   "comments": 1806,
+   "lang": "hi",
+   "groups": [
+    "hindi",
+    "world"
+   ],
+   "chapters": [
+    "00:00:00 Introduction",
+    "00:00:36 Installing PyCharm",
+    "00:04:34 Setting up the Project",
+    "00:05:54 Installing Required Packages in Mac",
+    "00:10:12 Installing PyCharm and Packages in Windows",
+    "00:12:58 Coding the Basic App",
+    "00:23:06 Making Jarvis do Tasks",
+    "00:43:40 Using OpenAI to make JARVIS more Advanced",
+    "01:03:46 Code Whisperer AI",
+    "01:07:19 Making Jarvis Talk to the user",
+    "01:17:20 Conclusion and where to go from here"
+   ],
+   "code": true,
+   "read": 300,
+   "themes": {
+    "stuck": 158,
+    "code_wanted": 2,
+    "too_fast": 4,
+    "api_cost": 14,
+    "next_wanted": 4,
+    "hindi_wanted": 2,
+    "slow_answer": 1,
+    "praise_teaching": 5,
+    "it_works": 2
+   }
+  }
+ ]
+}
