@@ -1,0 +1,16 @@
+# Improvement engine (owner, 30 Dec 2026: "you can start today after 9:30 PM")
+Goal, in his words: the viewer feels "full satisfaction and immense confidence in a fully equipped practical scenario".
+Scope: pfa_jarvis only. **No new videos and no other remakes until he approves the standard. The sprint video slots are used for this work.**
+
+## Three days, then stop
+1. **Day 1, from 30 Dec 9:30 PM: compare.** About 10 leading videos on the topic, India and abroad. The same score list for all, with evidence. Result: the 5 biggest gaps.
+2. **Day 2: repair.** Close the gaps, add a short "prove it yourself" test at the end, fresh reviewer, all checks, render to private Drive.
+3. **Day 3: real students.** 3 to 5 beginners build it with written instructions and a short form. We note where they stop. Final repairs, then he approves, and only then the standard is locked.
+Pass mark: 4 of 5 finish without help, solve one small change alone, and would come back.
+
+## After launch, every week
+Measure (still watching at 30 seconds, where they leave, who returns, questions) > compare with new leading videos > change ONE thing > keep it only if the numbers improve > five-line report. The locked standard changes only with his yes.
+
+## Still open, needs his answer
+- Publish the Hindi speech model as a release (hindi-ears.yml)? Not answered yet, so NOT run. Needed before day 3.
+- Usage percentage in Settings (Max plan ends 5 January).
