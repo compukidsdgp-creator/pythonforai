@@ -1,0 +1,142 @@
+{
+ "video": "pfa_gst_invoice",
+ "name": "Invoice desk",
+ "title": "GST invoice in Python: PDF, email and receipt, right to the last paisa",
+ "h1": "A bill that adds up, to the last paisa.",
+ "dek": "An order becomes a tax invoice as a PDF, goes out by email, and every payment gets a receipt. No AI this time, because a bill must not guess. See it on real screens, find out why one bill in four did not add up in our test, and prepare the desk for your own client. A programming lesson, not tax advice. Part 6 of our series for freelancers.",
+ "description": "Make a GST invoice in Python: PDF, email, receipt, CGST, SGST and IGST from your own rates, and numbers without a gap. Tested free code, no tax advice.",
+ "card": "We calculated 10,000 bills in the usual way, and every fourth one did not add up. Here is the reason, and a desk that gets it right.",
+ "thumb_alt": "A brass scale compares a bill over 20,947.52 with its total of 20,947.50, with four half coins on the heavy side",
+ "category": "Projects",
+ "tech": "Streamlit",
+ "stack": [
+  "Python",
+  "Streamlit",
+  "SQLite",
+  "fpdf2"
+ ],
+ "level": "You can install a Python package and run a command.",
+ "project": "projects/invoice-desk",
+ "files": [
+  "invoice.py",
+  "pdf.py"
+ ],
+ "steps": [
+  {
+   "file": "invoice.py",
+   "lines": [
+    "def lines(con, order):",
+    "    return rows"
+   ],
+   "title": "Read, never type again",
+   "text": "The lines and prices come from the order. The codes and rates come from items.csv, which you fill in with an accountant."
+  },
+  {
+   "file": "invoice.py",
+   "lines": [
+    "def problems(state, address",
+    "    return bad"
+   ],
+   "title": "First everything is checked",
+   "text": "The kind of shop, the GST number, the address, even whether the PDF has the letters of the name. Only then a number is given."
+  },
+  {
+   "file": "invoice.py",
+   "lines": [
+    "def calc(rows, same):",
+    "    return out, sum("
+   ],
+   "title": "The total is made from the printed numbers",
+   "text": "Every tax is rounded once, in whole paise. The total is the sum of exactly these numbers, so it must fit."
+  },
+  {
+   "file": "invoice.py",
+   "lines": [
+    "def last(first14):",
+    "    return abc["
+   ],
+   "title": "A number that checks itself",
+   "text": "The last character of a GST number is calculated from the 14 before it. A typing mistake shows at once."
+  },
+  {
+   "file": "invoice.py",
+   "lines": [
+    "def make(con, order, state",
+    "    return i, True"
+   ],
+   "title": "Number and invoice together",
+   "text": "Both are saved, or none of them. So there is no gap, and five clicks still make one invoice."
+  },
+  {
+   "file": "invoice.py",
+   "lines": [
+    "def pay(con, i, amount",
+    "    return p"
+   ],
+   "title": "Every payment gets a receipt",
+   "text": "Never more than the open rest, and the same reference only once."
+  }
+ ],
+ "chapters": [
+  [
+   0,
+   "One bill in four does not add up"
+  ],
+  [
+   29,
+   "See it work"
+  ],
+  [
+   63,
+   "Five steps, and why this order"
+  ],
+  [
+   90,
+   "Set it up"
+  ],
+  [
+   121,
+   "May this shop take GST?"
+  ],
+  [
+   142,
+   "Your list, your rates"
+  ],
+  [
+   174,
+   "Where the two paise come from"
+  ],
+  [
+   213,
+   "No missing number"
+  ],
+  [
+   238,
+   "For your own client"
+  ],
+  [
+   258,
+   "Say the limits first"
+  ],
+  [
+   282,
+   "What you can do now"
+  ],
+  [
+   298,
+   "Take the code"
+  ],
+  [
+   310,
+   "Your challenge"
+  ]
+ ],
+ "run_lead": "The mistake and the repair in 40 lines: the usual way and the right way for 10,000 random bills. Change the price or the rate and run it again.",
+ "setup": "<li><b>Get the project</b>On GitHub press Code, then Download ZIP, and unzip it. Open the folder projects/invoice-desk. On Windows type cmd into the address bar of the folder and press Enter: a terminal opens.<div class=\"cmd\"><span>pip install -r requirements.txt</span><button>Copy</button></div></li>\n<li><b>Make four orders</b>They are invented. If you built the quotation desk of part 5, its orders can appear here instead: the README shows how.<div class=\"cmd\"><span>python practice.py</span><button>Copy</button></div></li>\n<li><b>Open the desk</b>Open Joya, press Make the tax invoice, then look at the page Invoices. In practice the mail and the PDF go into the folder outbox. Streamlit may ask for your email at the first start: just press Enter.<div class=\"cmd\"><span>streamlit run desk.py --server.address localhost</span><button>Copy</button></div></li>\n<li><b>Write down a payment</b>Type half of the amount, and a receipt is ready. The open rest stands at the top.</li>\n<li><b>Try a shop without GST</b>Write <code>gst = \"no\"</code> into <code>client.toml</code>, save it, stop the desk with Ctrl+C and start it again. New bills have no tax. Old ones stay as they were.</li>\n<li><b>Make it your own</b>Take a clean copy of the folder for each client. Fill in <code>client.toml</code> and <code>items.csv</code>, then make one of his old bills again and compare every number. Start only when his accountant says yes.</li>\n<li><b>Later: a real mailbox</b>Make a new Gmail address for tests, turn on 2-Step Verification and make an app password. Copy <code>secrets.toml.example</code> to <code>secrets.toml</code>, put both in, and never upload this file. Copy <code>shop.db</code> to another disk every day.</li>",
+ "know": "<div><h3>What does it cost?</h3><p>Nothing. You need only Python, no AI model and no account.</p></div><div><h3>Is this tax advice?</h3><p>No. It is a programming lesson. You type the codes and rates, and an accountant checks them. Rules change; we read them on 30 December 2026.</p></div><div><h3>Why did one bill in four not add up?</h3><p>The usual way rounds and prints the taxes, and then calculates the total a second time, 5% on everything. In 2,556 of 10,000 bills the two did not fit, mostly by 1 paisa, at most by 3.</p></div><div><h3>Does one paisa matter?</h3><p>The amount is tiny. But two numbers that should be the same are not, and somebody has to search for the reason.</p></div><div><h3>My shop is not registered. Can I use it?</h3><p>Yes, with <code>gst = \"no\"</code>. The bill then has no tax, because a shop that is not registered must not collect GST. There is also a setting for composition shops.</p></div><div><h3>CGST, SGST, IGST: who decides?</h3><p>The state where the goods go. The same state: two equal halves. Another state: one tax, IGST. Special cases, for example a bill to one place and a delivery to another, belong to the accountant.</p></div><div><h3>Does it know whether a GST number is real?</h3><p>No. It only finds typing mistakes. Look the number up on gst.gov.in.</p></div><div><h3>I made a wrong bill. What now?</h3><p>If it was not sent and no money came in, cancel it with a reason. The number stays in the list. If the customer already has it, ask the accountant about a credit note.</p></div><div><h3>Does it make e-invoices or file returns?</h3><p>No. It sends nothing to the government. Businesses above ₹5 crore turnover need e-invoices for sales to other businesses.</p></div><div><h3>What about the signature?</h3><p>The program does not sign. Ask the accountant how your client should do it.</p></div><div><h3>Does it work on a phone?</h3><p>The desk needs a computer. The PDF opens on every phone.</p></div><div><h3>“has no line in items.csv” appears</h3><p>A product of the order is missing in your list. Add a line with its name, code and rate, and open the order again.</p></div><div><h3>Is it ready for a real shop?</h3><p>Start next to the old way for some weeks, and compare. The desk has no login, so it stays on one computer.</p></div>",
+ "github": "The desk, the PDFs, 30 tests and the experiment with 10,000 bills. MIT licence.",
+ "turn": "Take an old bill from home and calculate its tax in Python. Does it fit to the last paisa? Tell us only the difference, no names and no numbers of the bill.",
+ "share": "Why one bill in four does not add up, and a free GST invoice desk in Python: ",
+ "needs": "Python 3.11 or newer",
+ "seconds": 340
+}
