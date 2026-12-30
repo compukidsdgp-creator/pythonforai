@@ -65,6 +65,7 @@ with right:
     for x in con.execute("SELECT * FROM ticket_lines WHERE ticket_id = ? ORDER BY id", (t["id"],)):
         with st.chat_message("user" if x["by"] == "customer" else "assistant", avatar="🙂" if x["by"] == "customer" else "🧑"):
             st.text(x["text"])
+    seen, shown = support.last(con, t["id"])["id"], st.session_state.get("shown")
     draft = con.execute("SELECT * FROM drafts WHERE ticket_id = ? AND line_id = ?", (t["id"], support.last(con, t["id"])["id"])).fetchone()
     warn = json.loads(draft["warnings"]) if draft else []
     for w in warn:
@@ -73,19 +74,20 @@ with right:
         for title, text in json.loads(draft["used"]):
             st.caption(f"📄 From your documents · {title}")
             st.text(text)
-    with st.form(f"answer-{t['id']}-{draft['line_id'] if draft else 0}"):
-        words = st.text_area("Your answer" if not draft else "Draft of the AI. Read it, change it", draft["text"] if draft else "", height=170, max_chars=3000)
+    with st.form(f"answer-{t['id']}"):
+        words = st.text_area("Your answer" if not draft else "Draft of the AI. Read it, change it", draft["text"] if draft else "", height=170, max_chars=3000, key=f"words-{t['id']}-{draft['line_id'] if draft else 0}")
         sure = st.checkbox("I have checked every ⚠️ point") if warn else True
         if t["channel"] == "whatsapp":
             st.caption("This customer wrote on WhatsApp. Copy the text and send it from the WhatsApp desk.")
         if st.form_submit_button("Send", type="primary", disabled=t["channel"] == "whatsapp"):
             if not sure and (points := support.check_again(con, t["id"], words)):
                 st.error("Still to check:\n\n" + "\n\n".join(points))
-            elif bad := support.answer(con, t["id"], words):
+            elif bad := support.answer(con, t["id"], words, seen=shown[1] if shown and shown[0] == t["id"] else seen):
                 st.error(bad)
             else:
                 st.session_state.done = f"Sent to {t['name']}." if post.settings() else f"Practice: the answer to {t['name']} lies in the folder outbox."
                 st.rerun()
+    st.session_state.shown = (t["id"], seen)                   # what the person can read now. Send compares it with the newest mail
     if st.button("Close without an answer"):
         support.close(con, t["id"])
         st.rerun()

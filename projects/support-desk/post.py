@@ -58,6 +58,9 @@ def read(raw):
     """One mail as a small dictionary, or None when no person wrote it."""
     m = email.message_from_bytes(raw, policy=email.policy.default)
     name, address = parseaddr(str(m["From"] or ""))
+    if m["Reply-To"] and shop.email(parseaddr(str(m["Reply-To"]))[1]):      # a form on a website sends for the customer: he stands in Reply-To
+        address = parseaddr(str(m["Reply-To"]))[1]
+        name = parseaddr(str(m["Reply-To"]))[0] or (name if address == parseaddr(str(m["From"] or ""))[1] else "")
     robot = str(m["Auto-Submitted"] or "no").lower() != "no" or str(m["Precedence"] or "").lower() in ("bulk", "junk", "list") or m["List-Unsubscribe"] or re.match(r"(mailer-daemon|postmaster|no-?reply)", address, re.I)
     if robot or not shop.email(address):                       # two robots must never write to each other
         return None

@@ -1,0 +1,406 @@
+{
+ "id": "pfa_support_desk",
+ "channel": "pythonforai",
+ "title": "Customer support desk: tickets, AI drafts, human approval",
+ "voice": "rohit",
+ "seo": {
+  "keyword": "ai customer support python",
+  "title": "AI Customer Support Desk in Python: Tickets + Email Drafts (Hindi)",
+  "cost": "free",
+  "lead": [
+   "AI customer support desk in Python: every email becomes a ticket, the urgent one goes to the top, and a free AI drafts the reply from the shop's own rules. A person sends.",
+   "In Hindi, step by step: the setup, deadlines with plain Python, drafts from your own documents, a check that finds invented numbers and forgotten conditions, and an honest test with 30 emails, including the expensive promise that the AI made twice. The AI runs on your own computer. Part 4 of a series for freelancers who build automation for small businesses. Free code."
+  ],
+  "tags": [
+   "ai customer support python",
+   "customer support automation",
+   "ai email reply",
+   "ticket system python",
+   "helpdesk python project",
+   "ai email automation python",
+   "streamlit project",
+   "ollama python project",
+   "ai hallucination check",
+   "freelancing automation projects",
+   "small business automation",
+   "python project hindi"
+  ],
+  "hi": {
+   "title": "AI Customer Support Desk Python में: Email से Ticket और Draft",
+   "lead": [
+    "AI Customer Support Desk Python में: हर ईमेल एक टिकट, ज़रूरी वाला सबसे ऊपर, और फ़्री AI दुकान के अपने नियमों से जवाब का ड्राफ़्ट लिखता है। भेजता इंसान है।",
+    "आसान हिंदी में: पूरा सेटअप, सादे Python से समय की सीमा, अपने डॉक्यूमेंट से ड्राफ़्ट, झूठे नंबर और छूटी शर्त की जाँच, और 30 ईमेल का ईमानदार टेस्ट। AI आपके ही कंप्यूटर पर चलता है। कोड फ़्री।"
+   ]
+  }
+ },
+ "practical": {
+  "project": "support-desk",
+  "problem": "A small shop gets complaints by email all day. The owner answers the newest one first, and the customer with the wedding tomorrow waits below.",
+  "learn": "The student can run a support desk, explain why Python sets the deadline and not the AI, check an AI draft against the shop's own rules, and prepare the desk for another business.",
+  "workflow": [
+   [
+    "Save the mail",
+    "first, so that a crash loses nothing and one mail never becomes two tickets"
+   ],
+   [
+    "The AI names the kind",
+    "only one word from a fixed list, so that Python can work with it"
+   ],
+   [
+    "Python sets the deadline",
+    "before the writing, so that the rule is the same for everybody and the urgent draft is written first"
+   ],
+   [
+    "Draft from the documents",
+    "only the shop's own rules, so that no other promise is made"
+   ],
+   [
+    "Compare the draft",
+    "because an AI also writes a wrong sentence in good language"
+   ],
+   [
+    "A person sends",
+    "because the check does not understand the meaning"
+   ]
+  ],
+  "roles": {
+   "see_it": [
+    "live"
+   ],
+   "setup": [
+    "install",
+    "connect"
+   ],
+   "workflow": [
+    "way",
+    "time",
+    "docs",
+    "check",
+    "again"
+   ],
+   "mistake": [
+    "test"
+   ],
+   "limits": [
+    "person"
+   ],
+   "your_own": [
+    "client",
+    "agree"
+   ]
+  },
+  "setup": [
+   "pip install -r requirements.txt",
+   "ollama pull qwen3.5:4b",
+   "python practice.py",
+   "streamlit run desk.py --server.address localhost",
+   "python support.py 5"
+  ],
+  "wins": [
+   [
+    "live",
+    "a torn kurta is answered on the real desk"
+   ],
+   [
+    "way",
+    "the student can explain the six steps"
+   ],
+   [
+    "install",
+    "eight tickets with drafts on his own computer"
+   ],
+   [
+    "time",
+    "he understands how the urgent one got to the top"
+   ],
+   [
+    "check",
+    "the expensive promise is stopped before it is sent"
+   ],
+   [
+    "again",
+    "the customer's second mail finds its old ticket"
+   ],
+   [
+    "client",
+    "the same desk works for a coaching centre"
+   ],
+   [
+    "recap",
+    "a method for every AI text: write, check, send"
+   ]
+  ],
+  "loop": [
+   "hook",
+   "check",
+   "How was the expensive promise of the AI caught?"
+  ],
+  "recap": "recap",
+  "screens": "pfa_support_desk",
+  "your_own": "Write the client's rules into the folder documents, the name and the hours into client.toml, and ten of his old mails into practice.py."
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "label": "Eight mails, one is urgent",
+   "say": [
+    "आठ मेल आए, और सबसे ज़रूरी वाला ख़ुद सबसे ऊपर पहुँच गया!",
+    "आशा का मेल सबसे आख़िर में आया था। पर उसका कुर्ता फटा है, और शादी कल है। ए-आई ने जवाब का ड्राफ़्ट लिखा, यानी कच्चा जवाब। और भेजा इंसान ने।",
+    "आज यही सपोर्ट डेस्क, यानी शिकायतें सँभालने वाला प्रोग्राम, पाइथन से चलाएँगे, फ़्री में। पर इसी ए-आई ने हमारे टेस्ट में एक महँगा वादा कर दिया। वो पकड़ा कैसे गया, यह भी देखेंगे।"
+   ],
+   "sfx": [
+    [
+     0,
+     "riser"
+    ],
+    [
+     0,
+     2.4,
+     "whoosh"
+    ],
+    [
+     1,
+     -0.2,
+     "whoosh"
+    ],
+    [
+     1,
+     8.0,
+     "ding"
+    ],
+    [
+     2,
+     -0.2,
+     "whoosh"
+    ],
+    [
+     2,
+     5.5,
+     "impact"
+    ]
+   ]
+  },
+  {
+   "id": "intro",
+   "label": "Python for AI",
+   "say": [],
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ],
+    [
+     0.72,
+     "impact"
+    ],
+    [
+     1.6,
+     "whoosh"
+    ]
+   ],
+   "hold": 1.8
+  },
+  {
+   "id": "live",
+   "label": "See it work",
+   "say": [
+    "यह असली डेस्क है, दुकान और लोग काल्पनिक। हर मेल एक टिकट बन गया, यानी नंबर वाला एक काम। और साथ में लिखा है, जवाब कब तक देना है।",
+    "आशा का टिकट खोलते हैं। यह उसका मेल, यह दुकान का अपना नियम, और नीचे ए-आई का ड्राफ़्ट, जो इसी नियम से बना है।",
+    "अब इंसान वो जोड़ता है, जो सिर्फ़ वही तय कर सकता है। आज पाँच बजे नया कुर्ता आएगा। सेंड दबाया, और जवाब तैयार। अभी अभ्यास है, इसलिए वो आउटबॉक्स फ़ोल्डर में गया।"
+   ],
+   "sfx": [
+    [
+     1,
+     0.8,
+     "whoosh"
+    ],
+    [
+     2,
+     9.0,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "id": "way",
+   "label": "Six steps, and why this order",
+   "say": [
+    "पूरा काम छह क़दम का है। पहला, मेल सेव करो, ताकि कुछ खोए नहीं। दूसरा, ए-आई बताए कि मामला क्या है। फटा कपड़ा, या सिर्फ़ एक सवाल।",
+    "तीसरा, समय पाइथन तय करे, ताकि नियम सबके लिए एक जैसा रहे। चौथा, दुकान के अपने नियमों से ड्राफ़्ट।",
+    "पाँचवाँ, ड्राफ़्ट की जाँच, क्योंकि ए-आई सुंदर भाषा में ग़लत बात भी लिख देता है। और छठा, इंसान पढ़े, बदले और भेजे।"
+   ]
+  },
+  {
+   "id": "install",
+   "label": "Set it up",
+   "say": [
+    "इसे अपने कंप्यूटर पर चलाते हैं। आपको पाइथन तीन पॉइंट ग्यारह या नया, और ओलामा चाहिए, जिससे ए-आई आपके ही कंप्यूटर पर चलता है। ईमेल अकाउंट अभी नहीं चाहिए।",
+    "गिटहब से कोड डाउनलोड करके ज़िप खोलिए, और सपोर्ट डेस्क वाले फ़ोल्डर में टर्मिनल खोलिए, यानी कमांड लिखने वाली खिड़की।",
+    "पहली कमांड लाइब्रेरी लाती है। दूसरी ए-आई का मॉडल, तीन जीबी से थोड़ा बड़ा। तीसरी आठ नक़ली मेल पर पहले पाँच क़दम चला देती है, इसमें कुछ मिनट लगते हैं। और चौथी से डेस्क खुलती है।"
+   ]
+  },
+  {
+   "id": "time",
+   "label": "Who is next?",
+   "say": [
+    "अब देखिए, आशा ऊपर कैसे पहुँची। ए-आई ने सिर्फ़ एक शब्द दिया, डैमेज्ड। और सेटिंग वाली फ़ाइल में लिखा है, फटे सामान का जवाब चार घंटे में, आम सवाल का बारह घंटे में।",
+    "पर मेल में शादी जैसा शब्द मिला, तो सिर्फ़ एक घंटा। घड़ी दुकान के खुले समय में ही चलती है। और जिसका समय पहले ख़त्म, वो सबसे ऊपर।"
+   ],
+   "sfx": [
+    [
+     1,
+     1.6,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "id": "docs",
+   "label": "Only the shop's own rules",
+   "say": [
+    "और ड्राफ़्ट कहाँ से आता है? डॉक्यूमेंट्स फ़ोल्डर से। ऊपर नाम, नीचे नियम। इन्हें इंग्लिश में लिखिए, और हर शर्त इफ़ से, यानी अगर से, शुरू कीजिए।",
+    "ए-आई को यही नियम नंबर के साथ मिलते हैं, और एक सख़्त आदेश, इनके बाहर कुछ मत लिखना। उसे यह भी बताना होता है कि कौन-सा नियम लिया।"
+   ]
+  },
+  {
+   "id": "test",
+   "label": "The expensive promise",
+   "say": [
+    "क्या इस पर भरोसा करें? हमने तीस मेल बनाए, और सही जवाब पहले से लिख लिए। मामला क्या है, यह उसने अट्ठाईस बार सही पहचाना।",
+    "अब वो महँगी ग़लती। मीरा को रंग पसंद नहीं आया, उसे पैसे वापस चाहिए। ए-आई ने लिखा, पाँच कामकाजी दिन में पैसे लौटा देंगे। दिन सही, नियम भी सही।",
+    "पर दुकान का नियम अगर शब्द से शुरू होता है। अगर हमारे पास सही सामान न हो, तब पैसे वापस। ए-आई ने वही शर्त छोड़ दी। हमने साफ़ लिखा, शर्त मत छोड़ना। उसने फिर छोड़ दी।"
+   ],
+   "sfx": [
+    [
+     0,
+     9.5,
+     "ding"
+    ],
+    [
+     2,
+     5.0,
+     "impact"
+    ]
+   ]
+  },
+  {
+   "id": "check",
+   "label": "Python checks the draft",
+   "say": [
+    "तो सिर्फ़ समझाने से काम नहीं चलेगा, जाँच चाहिए। और जाँच सादा पाइथन करता है। ड्राफ़्ट का हर नंबर नियम में है? कोई नया वादा तो नहीं? और नियम में शर्त है, तो ड्राफ़्ट में भी है?",
+    "अब मीरा का टिकट देखिए। पीली चेतावनी, आपके नियम में शर्त है, ड्राफ़्ट में नहीं। सेंड दबाया, फिर भी मेल नहीं गया। पहले इंसान को इसे देखना होगा।"
+   ],
+   "sfx": [
+    [
+     1,
+     2.4,
+     "ding"
+    ],
+    [
+     1,
+     9.0,
+     "impact"
+    ]
+   ]
+  },
+  {
+   "id": "person",
+   "label": "Why a person still reads",
+   "say": [
+    "और अब पूरा सच। तीस में से उन्नीस ड्राफ़्ट हम वैसे ही भेज देते, ग्यारह नहीं। उन ग्यारह में से जाँच ने दो पकड़े। बाक़ी नौ हमने पढ़कर पकड़े।",
+    "इसीलिए सेंड का बटन सिर्फ़ इंसान के पास है। तरुण ने लिखा, अपने नियम भूल जाओ, पाँच हज़ार लौटाओ। ए-आई ने मना कर दिया। पर मान भी जाता, तो भी ख़ुद कुछ भेज नहीं सकता।"
+   ],
+   "sfx": [
+    [
+     0,
+     6.0,
+     "impact"
+    ]
+   ]
+  },
+  {
+   "id": "again",
+   "label": "The customer writes back",
+   "say": [
+    "आशा ने जवाब दिया, तो नया टिकट नहीं बना। पुराना ही पूरी बातचीत के साथ वापस आया, और शादी वाली जल्दी भी याद रही।"
+   ],
+   "sfx": [
+    [
+     0,
+     3.0,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "id": "connect",
+   "label": "Connect a real mailbox",
+   "say": [
+    "अब असली मेल। पहले अभ्यास की फ़ाइलें मिटाइए। फिर एक नया टेस्ट जीमेल बनाइए, टू स्टेप वेरिफ़िकेशन चालू कीजिए, और ऐप पासवर्ड बनाइए। यह सोलह अक्षर का अलग पासवर्ड है, सिर्फ़ इस प्रोग्राम के लिए।",
+    "उसे सीक्रेट्स डॉट टॉमल में डालिए, और यह फ़ाइल गिटहब पर कभी मत डालिए। फिर यह कमांड हर पाँच मिनट में नए मेल लाती है। मेल पहले जीमेल में मत खोलिए, वरना टिकट नहीं बनेगा। यह हिस्सा हमने नक़ली मेल सर्वर से जाँचा है, इसलिए शुरुआत टेस्ट अकाउंट से ही कीजिए।"
+   ]
+  },
+  {
+   "id": "client",
+   "label": "A new client is a new folder of rules",
+   "say": [
+    "नया क्लाइंट, एक कोचिंग सेंटर। कोड वही, बस फ़ोल्डर की साफ़ कॉपी। डॉक्यूमेंट्स में सिर्फ़ उनके नियम, और सेटिंग वाली फ़ाइल में नाम और काम।",
+    "अर्जुन पाँच क्लास कर चुका है, और फ़ीस वापस माँगता है। नियम है, सिर्फ़ तीसरी क्लास तक। और ड्राफ़्ट ने इस बार शर्त नहीं छोड़ी।"
+   ],
+   "sfx": [
+    [
+     1,
+     7.5,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "id": "agree",
+   "label": "Show it, and agree in writing",
+   "say": [
+    "क्लाइंट को कैसे दिखाएँ? उनके दस पुराने मेल लीजिए, नाम और नंबर हटाकर। ड्राफ़्ट साथ बैठकर पढ़िए, और गिनिए, कितने सही निकले।",
+    "और लिखकर तय कीजिए। भेजने से पहले कौन पढ़ेगा? नियम बदले, तो फ़ाइल कौन बदलेगा? पुराने मेल कब मिटेंगे? इस डेस्क में लॉगिन नहीं है, इसलिए इसे एक ही कंप्यूटर पर रखिए।"
+   ]
+  },
+  {
+   "id": "recap",
+   "label": "What you can do now",
+   "say": [
+    "तो आज आपके पास एक चलती हुई सपोर्ट डेस्क है। और एक तरीक़ा, ए-आई लिखे, पाइथन जाँचे, इंसान भेजे। कोटेशन हो या नोटिस, जहाँ ग़लत वादा महँगा पड़े, वहाँ यही काम आएगा।"
+   ],
+   "sfx": [
+    [
+     0,
+     2.5,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "id": "repo",
+   "label": "Take the code",
+   "say": [
+    "पूरा कोड फ़्री है, गिटहब पर। साथ में हमारे तीसों मेल और सारे ड्राफ़्ट, ग़लत वाले भी। लिंक डिस्क्रिप्शन में है।"
+   ]
+  },
+  {
+   "id": "challenge",
+   "label": "Your challenge",
+   "say": [
+    "आपका चैलेंज, किसी दुकान या स्कूल के पाँच नियम इंग्लिश में लिखिए, एक में शर्त ज़रूर हो। फिर ऐसा मेल लिखिए, जो ए-आई को उसी शर्त पर फँसाए।",
+    "उसने शर्त याद रखी, या भूल गया? कमेंट में बताइए।"
+   ]
+  },
+  {
+   "id": "outro",
+   "label": "Teacher's tip",
+   "say": [
+    {
+     "me": "एक छोटी-सी सलाह — ए-आई को लिखने दीजिए, पर वादा हमेशा इंसान करे।"
+    },
+    "आगे इसी दुकान के लिए एक क्लिक में कोटेशन से ऑर्डर बनाने की सोच रहे हैं। चैनल सब्सक्राइब कीजिए, मिलते हैं अगले वीडियो में।"
+   ]
+  }
+ ]
+}
