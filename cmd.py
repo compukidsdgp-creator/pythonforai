@@ -1,1 +1,1 @@
-t(184,472,2.5); t(85,182,2.5); sh("input swipe 500 1800 500 700 700"); time.sleep(2); pic("ed")
+t(306,563,1.5); pic("off"); sh("input keyevent 4"); time.sleep(1.5); sh("input keyevent 4"); time.sleep(2); pic("back"); t(200,300,1.2); F.typ('⇥\nlist.innerHTML = ""',.8); time.sleep(1.5); pic("pop"); F.typ(';'); time.sleep(1); F.typ('\nite',.8); time.sleep(1.5); pic("ite"); F.typ('\n<h1 id="x">'); time.sleep(1); pic("enter")
