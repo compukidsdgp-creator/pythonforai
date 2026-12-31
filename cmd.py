@@ -1,1 +1,1 @@
-press("Download"); press("kharcha"); pic("k"); press("USE THIS FOLDER"); press("ALLOW"); time.sleep(2); pic("back"); t(233,449,2.5); pic("added")
+t(80,147,2.5); pic("in"); t(308,692,3); pic("opened"); t(24,63,2.5); pic("side")
