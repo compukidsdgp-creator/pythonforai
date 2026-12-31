@@ -13,7 +13,7 @@
   "On your Android phone, install Acode, a free editor. Then get the ZIP file from the description, and extract it in your Files app.",
   "One setting matters. In Editor Settings, switch Live autocompletion off. Otherwise the editor puts its own words into your lines. And for long lines, switch Text wrap on.",
   "Now tap Open folder, the plus sign, Add path, Select folder. Inside Download, choose the folder kharcha, and allow it.",
-  "Tap OK, open the folder, and tap the round tick below. Now the side menu, the three dots of the folder, New file. Its name is index dot HTML."
+  "OK, open the folder, then the round tick. Then the side menu, the folder's three dots, New file. Name: index dot HTML."
  ],
  "one": [
   "Step one, the screen. The file is empty. The first line is H1, big letters. The total will stand here, so we call it total.",
@@ -27,7 +27,7 @@
   "Now the job add. Take what stands in amount, make a number of it, and put it into the list. Then empty the field, and call show.",
   "Show counts from the start every time. Sum is zero. Then add every number of the list, and write the result into total.",
   "At the end, call show once, and close the script. Save, and play.",
-  "Forty for breakfast. Twenty-five for the auto. Sixty-five in all. Now your app does the maths.",
+  "Forty for breakfast. Twenty-five for the auto. Sixty-five. Your app does the maths.",
   "Notice one thing. We never stored the total. We only keep the list, and count the total from it each time. So the two can never disagree.",
   "This is the longest step. Pause the video, and take your time."
  ],
@@ -38,7 +38,7 @@
  "three": [
   "Step three, show every expense. Below the button, an empty list, U L.",
   "Two new lines inside show. First, wipe the old list. Then add one new line for every number, L I.",
-  "Save, play. Forty, twenty-five, and one hundred and fifty. Now you can see every expense.",
+  "Save, play. Forty, twenty-five, one fifty. Now you see every expense.",
   "Pause the video, and add these three lines."
  ],
  "stuck": [
@@ -52,7 +52,7 @@
  "four": [
   "Step four, the repair. Every browser has a small diary, called local storage. Change line six. Instead of an empty list, read from the diary. Only if nothing is there, take an empty list.",
   "And one new line inside add. After every expense, write the whole list into the diary. The diary keeps only text. JSON turns the list into text, and the text back into a list.",
-  "The same three expenses again. And now, the same reload.",
+  "The same three expenses. And reload.",
   "Two hundred and fifteen! Everything is still there.",
   "Pause the video. One line changes, and one is new."
  ],
@@ -73,13 +73,13 @@
  "offline": [
   "Now the real test. All apps closed, Acode too. And airplane mode on.",
   "No internet, and no editor. Now we tap the icon.",
-  "It opens, and it remembers both expenses. Add one hundred and fifty. Two hundred and fifteen.",
+  "It opens, and remembers both. Add one fifty. Two hundred and fifteen.",
   "When it opened for the first time, the app kept a copy of all its files on the phone. Now it needs no internet, and no company's server."
  ],
  "yours": [
   "Now make it yours. The first line of the style file has a colour code. Change it, save, and play.",
   "The whole app is orange now. And if you want a completely new look, give the text from ask the AI to any free AI chat, and put the answer into this style file.",
-  "Instead of expenses, count the sales of a shop, minutes of study, or glasses of water. The same code, your own job."
+  "Instead of expenses, count a shop's sales, study minutes, or glasses of water. Same code, your own job."
  ],
  "limits": [
   "Remember two things. These entries are only on this phone. If you clear Chrome's data, or lose the phone, they are gone.",
@@ -91,7 +91,7 @@
   "A hint: one if, as the very first line of add. If the amount is not more than zero, return, which means stop here. When you get seven of seven, tell us in the comments."
  ],
  "outro": [
-  "Today you did not just use an app on your phone. You built one. And when it forgot everything, you found out why. That is what learning is.",
+  "Today you did not just use an app. You built one. And when it forgot everything, you found out why. That is learning.",
   "The next step is to put these same files on the internet, for free, so that you can send anybody the link. That is in our free website video."
  ]
 }
