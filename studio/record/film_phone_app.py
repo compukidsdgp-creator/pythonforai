@@ -179,7 +179,10 @@ def install():
 
 
 def offline():
-    sh("am force-stop com.foxdebug.acode"); ev("7: editor off"); sh("cmd statusbar expand-settings"); time.sleep(2); pic("tiles"); ev("7: tiles"); press("Airplane mode.*"); time.sleep(2); ev("7: airplane"); pic("air"); sh("cmd statusbar collapse"); time.sleep(1.5)
+    sh("input keyevent 187"); time.sleep(2); ev("7: all apps")
+    for _ in range(3):
+        sh("input swipe 540 1300 540 200 220"); time.sleep(1.1)
+    home(1.5); sh("am force-stop com.foxdebug.acode"); ev("7: editor off"); sh("cmd statusbar expand-settings"); time.sleep(2); pic("tiles"); ev("7: tiles"); press("Airplane mode.*"); time.sleep(1); sh("am broadcast -a com.android.systemui.demo -e command network -e wifi hide -e mobile hide -e airplane show"); time.sleep(1); ev("7: airplane"); pic("air"); sh("cmd statusbar collapse"); time.sleep(1.5)
     r = sh("ping -c 1 -W 2 8.8.8.8 2>&1"); ev("7: no net", ping=r[-120:]); find_icon(); time.sleep(4); ev("7: opens", total=total()); put("150"); time.sleep(2); ev("7: works", total=total()); pic("offline")
 
 
@@ -189,7 +192,7 @@ def editor():
 
 def yours():
     """One changed line of style.css, and the app has another colour."""
-    sh("cmd connectivity airplane-mode disable"); editor(); ev("8: editor"); tap(60, 187, 2); tap(330, 985, 2.5); ev("8: style"); line(1); ev("8: typing"); typ("⇥←←←⌫⌫⌫⌫⌫⌫ffb35c"); time.sleep(.8); ev("8: typed"); save(); time.sleep(1); play(4); ev("8: orange", total=total()); pic("orange"); time.sleep(2); back(3)
+    sh("cmd connectivity airplane-mode disable"); sh("am broadcast -a com.android.systemui.demo -e command network -e airplane hide -e wifi show -e level 4 -e fully true"); editor(); ev("8: editor"); tap(60, 187, 2); tap(330, 985, 2.5); ev("8: style"); line(1); ev("8: typing"); typ("⇥←←←⌫⌫⌫⌫⌫⌫ffb35c"); time.sleep(.8); ev("8: typed"); save(); time.sleep(1); play(4); ev("8: orange", total=total()); pic("orange"); time.sleep(2); back(3)
 
 
 def check():
