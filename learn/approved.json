@@ -95,6 +95,22 @@
   "day": "2026-12-28",
   "mark": "b64ab6d1c3caa90c"
  },
+ "string-basics-and-quotes": {
+  "day": "2026-12-31",
+  "mark": "f7b52d324c3ec3c8"
+ },
+ "string-indexing": {
+  "day": "2026-12-31",
+  "mark": "568974bd4eca2d94"
+ },
+ "string-slicing": {
+  "day": "2026-12-31",
+  "mark": "506f9e2a42ea371c"
+ },
+ "the-math-module": {
+  "day": "2026-12-31",
+  "mark": "34c761397a4c285a"
+ },
  "truthy-and-falsy-values": {
   "day": "2026-12-30",
   "mark": "fd3710440eba1005"
