@@ -1,1 +1,1 @@
-pic("now"); print("hi", "F" in globals())
+pic("now"); F.typ('⇥\nlist.innerHTML = ""',.8); time.sleep(1.5); pic("pop"); F.typ(';'); time.sleep(1); pic("semi"); F.typ('\nite',.8); time.sleep(1.5); pic("ite"); F.typ('\n'); time.sleep(1); pic("enter")
