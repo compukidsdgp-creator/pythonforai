@@ -10,5 +10,10 @@ def js(e,wait=True):
     while True:
         r=json.loads(ws.recv())
         if r.get("id")==n: return r["result"].get("result",{}).get("value", r["result"])
-print(js("import('https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.js').then(m=>JSON.stringify(Object.keys(m))).catch(e=>String(e.stack||e))"))
-print(js("(async()=>{const m=await import('https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.js');const d=document.createElement('div');document.body.append(d);try{const c=(m.mount||m.default)({entrypoint:'app.py',files:{'app.py':'import streamlit as st\\nst.write(1)'}},d);return 'mounted '+Object.keys(c)}catch(e){return String(e.stack||e)}})()"))
+print(js("navigator.userAgent"))
+POLY="""(()=>{const P=Object.getPrototypeOf(Object.getPrototypeOf([][Symbol.iterator]()));const d=(k,f)=>{if(!P[k])Object.defineProperty(P,k,{value:f,writable:true,configurable:true})};
+d('toArray',function(){return [...this]});d('map',function*(f){let i=0;for(const x of this)yield f(x,i++)});d('filter',function*(f){let i=0;for(const x of this)if(f(x,i++))yield x});d('some',function(f){for(const x of this)if(f(x))return true;return false});d('every',function(f){for(const x of this)if(!f(x))return false;return true});d('find',function(f){for(const x of this)if(f(x))return x});d('forEach',function(f){let i=0;for(const x of this)f(x,i++)});d('reduce',function(f,...a){return [...this].reduce(f,...a)});d('take',function*(n){for(const x of this){if(n--<=0)return;yield x}});d('drop',function*(n){for(const x of this)if(n--<=0)yield x});d('flatMap',function*(f){for(const x of this)yield* f(x)})})()"""
+VER="1.16.0"
+print(js(POLY+";(async()=>{window.__e=[];addEventListener('error',e=>__e.push(e.message));const m=await import('https://cdn.jsdelivr.net/npm/@stlite/browser@"+VER+"/build/stlite.js?x=1');const d=document.createElement('div');d.id='zz';d.style.cssText='position:fixed;inset:0;z-index:99;background:#fff';document.body.append(d);try{const c=m.mount({entrypoint:'app.py',files:{'app.py':'import streamlit as st\\nst.title(\"It works\")\\nst.bar_chart([1,2,3])'}},d);return 'mounted '+Object.keys(c)}catch(e){return String(e.stack||e)}})()"))
+for i in range(5): time.sleep(11); pic(f"s{i}")
+print(js("JSON.stringify(__e)"), js("document.getElementById('zz').innerText"))
