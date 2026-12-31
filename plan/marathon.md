@@ -1,5 +1,5 @@
 # Video marathon (owner, 31 Dec 2026, 19:25: "focus on the videos straight away with our locked standard")
-From 31 Dec 7:35 PM to Sun 3 Jan 3 PM (then the quality review). Lessons pause until then: 38 are written.
+From 31 Dec 7:35 PM to Mon 4 Jan 7 PM (extended by the owner, 31 Dec 19:29; then the quality review). Lessons pause until then: 38 are written.
 
 Order: phone_app, upi_scams, research_agent, free_website, excel_dash, xlookup, excel_auto (ai_faceoff only when the real answers are here). Then the "build it with me" parts of the business videos.
 
