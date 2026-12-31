@@ -175,7 +175,7 @@ def install():
     put("40"); put("25"); ev("6: menu"); press("More options|Customize and control Google Chrome", pause=1.8); ev("6: menu open"); pic("menu")
     if not press("Install app", 4, must=False):
         press("Add to Home screen")
-    time.sleep(1.5); ev("6: ask"); pic("ask"); press("Install", pause=1.5); ev("6: install"); time.sleep(9); home(2); ev("6: icon"); pic("icon")
+    time.sleep(1.5); ev("6: ask"); pic("ask"); press("Install", pause=2.5); ev("6: install"); press("Add to home screen", pause=2.5, wait=20); ev("6: added"); home(2.5); ev("6: icon"); pic("icon")
 
 
 def offline():
