@@ -135,7 +135,7 @@ def same(target):
     strip = lambda t: [x.rstrip() for x in t.rstrip().split("\n")]
     have = text()
     if strip(have) != strip(target):
-        print("WANT\n" + target + "\nHAVE\n" + have); pic("differs"); raise SystemExit("the text differs")
+        print("DIFFERS", *[x for x in difflib.ndiff(strip(target), strip(have)) if x[0] != " "], sep="\n"); pic("differs"); raise SystemExit("the text differs")
 
 
 def step(n, target=None):
@@ -164,9 +164,19 @@ def add(v, what=None, want=None):
         field(0, what); sh("input keyevent 66"); time.sleep(.6)
     field(-1, v); sh("input keyevent 66"); time.sleep(.6)
     fa.back(1.2)                                               # the keyboard goes away
-    press("Add", pause=1.8); t = total(); ev(f"put {v}", total=t)
+    old = total(); press("Add", pause=1.0)
+    for _ in range(12):
+        t = total()
+        if t != old:
+            break
+        time.sleep(.5)
+    time.sleep(.6); ev(f"put {v}", total=t)
     if want is not None and t != str(want):
         pic("total"); raise SystemExit(f"total {t}, not {want}")
+
+
+def bytes_in():
+    return sum(int(x.split(":")[1].split()[0]) for x in sh("cat /proc/net/dev").splitlines() if re.match(r"\s*(eth0|wlan0|radio0|dummy0)", x) and ":" in x)
 
 
 def before():
@@ -184,7 +194,7 @@ def before():
         press(w, 4, must=False)
     go(PAD, 6); press("No thanks", 3, must=False); adb("forward", "tcp:9222", "localabstract:chrome_devtools_remote"); link(); pic("start")
     # the finished app, already open, for the opening of the video
-    js("var s_=document.getElementById('src');s_.value=" + json.dumps(STEP["6"]) + ";s_.dispatchEvent(new Event('input'));1"); press("▶ Run", pause=.5); ready("warm")
+    js("var s_=document.getElementById('src');s_.value=" + json.dumps(STEP["6"]) + ";s_.dispatchEvent(new Event('input'));1"); n = bytes_in(); press("▶ Run", pause=.5); ready("warm"); LOG_MB = round((bytes_in() - n) / 1e6, 1); print("first start loads", LOG_MB, "MB", flush=True); fa.LOG["first_start_mb"] = LOG_MB
 
 
 def opening():

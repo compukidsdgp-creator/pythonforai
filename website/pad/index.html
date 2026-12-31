@@ -40,7 +40,8 @@ const keep=()=>{lines();try{localStorage.setItem(KEY,src.value)}catch{}};
 src.addEventListener("input",keep);
 const put=t=>{src.focus();if(!document.execCommand("insertText",false,t))src.setRangeText(t,src.selectionStart,src.selectionEnd,"end");keep()};
 // ---- Enter keeps the distance from the left, and adds 4 spaces after a colon
-const enter=()=>{const a=src.value.slice(0,src.selectionStart),l=a.slice(a.lastIndexOf("\n")+1);put("\n"+l.match(/^ */)[0]+(/:\s*(#.*)?$/.test(l)?"    ":""))};
+const enter=()=>{const p=src.selectionStart,a=src.value.slice(0,p),l=a.slice(a.lastIndexOf("\n")+1);if(l&&!l.trim()){src.setSelectionRange(p-l.length,p);put("\n");return}      // Enter on an empty line: back to the left
+  put("\n"+l.match(/^ */)[0]+(/:\s*(#.*)?$/.test(l)?"    ":""))};
 src.addEventListener("beforeinput",e=>{if(e.inputType==="insertLineBreak"||e.inputType==="insertText"&&e.data==="\n"){e.preventDefault();setTimeout(enter)}});
 src.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();put("    ")}if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}});
 const less=()=>{const p=src.selectionStart,s=src.value.lastIndexOf("\n",p-1)+1,n=Math.min(4,src.value.slice(s).match(/^ */)[0].length);if(!n)return;src.setRangeText("",s,s+n,"end");src.selectionStart=src.selectionEnd=Math.max(s,p-n);keep()};
