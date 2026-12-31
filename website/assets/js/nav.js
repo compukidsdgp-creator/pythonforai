@@ -11,6 +11,7 @@
       <div class="sn-links">
         <a href="index.html" class="sn-link" data-page="home">Home</a>
         <a href="index.html#courses" class="sn-link">Courses</a>
+        <a href="skill-to-job.html" class="sn-link" style="white-space:nowrap">Skill to Job</a>
         <a href="blog.html" class="sn-link" data-page="blog">Blog</a>
 
         <div class="sn-drop">
@@ -57,6 +58,7 @@
     <div class="sn-mob-links">
       <a href="index.html" class="sn-ml">🏠 Home</a>
       <a href="index.html#courses" class="sn-ml">📚 Courses</a>
+      <a href="skill-to-job.html" class="sn-ml">🧭 Skill to Job (free)</a>
       <a href="blog.html" class="sn-ml">✍️ Blog</a>
       <div class="sn-mob-group">
         <div class="sn-mob-label">Resources</div>

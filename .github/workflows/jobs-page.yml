@@ -1,0 +1,24 @@
+name: "Skill to Job: test the page"
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["website/skill-to-job.html", "website/assets/jobs/*.js", "tools/jobs/**"]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pytest playwright && playwright install --with-deps chromium > /dev/null
+      - run: PICS=/tmp/pics python -m pytest -q tools/jobs && python tools/jobs/look_home.py
+      - if: always()
+        env: {TOKEN: "${{ github.token }}"}
+        run: |
+          cd /tmp/pics && git init -q -b pics && git config user.name bot && git config user.email bot@example.com
+          git add . && git commit -q -m "test pictures [skip ci]" && git push -q -f "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" HEAD:refs/heads/tmp-net

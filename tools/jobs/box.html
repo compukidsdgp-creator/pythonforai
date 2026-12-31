@@ -1,0 +1,15 @@
+<section id="skill-to-job" aria-label="Skill to Job">
+<style>#skill-to-job{padding:40px 0;background:linear-gradient(100deg,#0c1729,#16294a 60%,#0c1729);border-block:1px solid rgba(99,179,255,.22);color:#edf3fc}
+.sj{display:flex;align-items:center;gap:44px}.sj-t{flex:1;min-width:0}.sj h2{font-size:1.9rem;font-weight:800;margin:0 0 8px;color:#fff}.sj p{margin:0 0 20px;color:#b4c3da;max-width:52ch}.sj svg{flex:0 0 440px;max-width:100%;height:auto}.sj text{font:600 15px Inter,sans-serif;fill:#edf3fc}.sj .d{fill:#8fa3c4;font-weight:500}
+.sj .ln{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:240}.sj.go .ln{stroke-dashoffset:0;transition:stroke-dashoffset 1.3s ease-in-out}.sj.go .g{transition-delay:1s}
+@media(prefers-reduced-motion:reduce){.sj.go .ln{transition:none}}@media(max-width:900px){.sj{flex-direction:column;align-items:stretch;gap:24px}.sj svg{flex:none}}</style>
+  <div class="container"><div class="sj" id="sjb">
+    <div class="sj-t"><h2>Skill to Job: what can I do with my skills?</h2>
+      <p>Tap your skills, languages and activities. You see which sectors fit, real openings from company career pages, and the one skill to learn next. Free, no login, English and Hindi.</p>
+      <a href="skill-to-job.html" class="btn-p"><i class="bi bi-diagram-3-fill"></i>Analyse my skills</a></div>
+    <svg viewBox="0 0 440 190" aria-hidden="true"><path class="ln" stroke="#FFD43B" d="M112 32C160 32 160 62 206 62"/><path class="ln" stroke="#FFD43B" d="M112 95C160 95 160 62 206 62"/><path class="ln" stroke="#FFD43B" d="M112 158C160 158 160 62 206 62"/><path class="ln" stroke="#FFD43B" d="M112 158C160 158 160 128 206 128"/><path class="ln g" stroke="#6ADB97" d="M218 62C290 62 290 36 336 36"/><path class="ln g" stroke="#6ADB97" d="M218 62C290 62 290 95 336 95"/><path class="ln g" stroke="#6ADB97" d="M218 128C290 128 290 154 336 154"/>
+    <g fill="#FFD43B"><circle cx="112" cy="32" r="7"/><circle cx="112" cy="95" r="7"/><circle cx="112" cy="158" r="7"/><circle cx="212" cy="62" r="10"/><circle cx="212" cy="128" r="8"/></g><g fill="#6ADB97"><circle cx="340" cy="36" r="7"/><circle cx="340" cy="95" r="7"/><circle cx="340" cy="154" r="7"/></g>
+    <g text-anchor="end"><text x="98" y="37">Excel</text><text x="98" y="100">English</text><text x="98" y="163">Debate</text></g><g text-anchor="middle"><text x="214" y="42">Finance</text><text x="214" y="154">Support</text></g><text x="354" y="41">Opening</text><text x="354" y="100">Exam</text><text x="354" y="159">Training</text></svg>
+  </div></div>
+<script>(function(){var b=document.getElementById("sjb");if(!("IntersectionObserver" in window)){b.classList.add("go");return}new IntersectionObserver(function(e,o){if(e[0].isIntersecting){b.classList.add("go");o.disconnect()}},{threshold:.4}).observe(b)})()</script>
+</section>
