@@ -35,3 +35,5 @@ Seven checks, by the independent reviewer BEFORE the last repairs: 6 of 7 (missi
 The reviewer also found: check_me gave a false 7 of 7, an old line that nobody told the student to delete, a wrong step number. All repaired, 27 tests. No proof was saved for "asked three times about the moon": the claim is out.
 New: small ZIP of only the project (blog/files/<slug>.zip) for guide and description, because the whole repository is about 340 MB.
 **The 10 AM slot on 31 Dec has nothing left to build here.** Open: his remarks, 3 to 5 beginners (plan/compare/jarvis_students.md), then his approval, then lock.
+
+Lessons, 31 Dec: the-math-module, string-basics-and-quotes, string-indexing, string-slicing finished (34 of 286), waiting for the owner. Next: the lesson with order 35 in learn/curriculum.json.

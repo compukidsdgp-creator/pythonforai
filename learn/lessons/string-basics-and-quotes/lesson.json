@@ -1,0 +1,893 @@
+{
+ "updated": "2026-12-31",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "16-minute lesson, then 6 challenges",
+  "16 minute का lesson, फिर 6 challenges"
+ ],
+ "play_input": "",
+ "slug": "string-basics-and-quotes",
+ "title": "Python strings for beginners: quotes, joining, repeating, len()",
+ "name": "String basics and quotes",
+ "description": "Single, double or triple quotes? Join texts with +, repeat them with * and count letters with len(). Animation, 6 programs and 6 challenges. Free, English and Hindi.",
+ "h1": [
+  "Letters on a string",
+  "धागे में पिरोए अक्षर"
+ ],
+ "dek": [
+  "A text in Python is called a string: letters in a row, like beads. You can join, repeat and count them.",
+  "Python में text को string कहते हैं: एक क़तार में अक्षर, जैसे धागे में मोती। इन्हें जोड़ सकते हैं, दोहरा सकते हैं और गिन सकते हैं।"
+ ],
+ "need": [
+  "You should know variables, print() and numbers.",
+  "आपको variables, print() और numbers आने चाहिए।"
+ ],
+ "explain": [
+  "Quotes show where it begins and ends",
+  "quotes बताते हैं कि text कहाँ से कहाँ तक है"
+ ],
+ "intro": [
+  [
+   "Single and double quotes do the same job. Take the ones that are not inside your text: \"It's late\" or 'He said \"Yes\"'. The quotes themselves are not part of the string.",
+   "single और double quotes एक ही काम करते हैं। वे quotes लीजिए, जो आपके text के अंदर न हों: \"It's late\" या 'He said \"Yes\"'। quotes ख़ुद string का हिस्सा नहीं होते।"
+  ],
+  [
+   "Three quotes at both ends are for a text over several lines.",
+   "दोनों तरफ़ तीन-तीन quotes लगाने पर text कई lines में लिखा जा सकता है।"
+  ],
+  [
+   "With + two strings become one, and Python adds no space. With * a string is repeated. len() counts every sign, also spaces.",
+   "+ से दो strings एक बन जाती हैं, और Python बीच में space नहीं डालता। * से string दोहराई जाती है। len() हर चिह्न गिनता है, space भी।"
+  ]
+ ],
+ "anatomy": {
+  "code": "\"Hi \" * 3 + \"Asha\"",
+  "parts": [
+   [
+    "\"Hi \"",
+    [
+     "A string with a space at the end.",
+     "एक string, जिसके आख़िर में space है।"
+    ]
+   ],
+   [
+    "* 3",
+    [
+     "Three times in a row: Hi Hi Hi",
+     "लगातार तीन बार: Hi Hi Hi"
+    ]
+   ],
+   [
+    "+",
+    [
+     "Join. * is done first.",
+     "जोड़ो। * पहले होता है।"
+    ]
+   ],
+   [
+    "\"Asha\"",
+    [
+     "The second string.",
+     "दूसरी string।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "What comes out?",
+   "क्या निकलेगा?"
+  ],
+  "text": [
+   "Watch the spaces.",
+   "space पर ध्यान दीजिए।"
+  ],
+  "rows": [
+   [
+    "\"tea\" + \"pot\"",
+    [
+     "teapot"
+    ]
+   ],
+   [
+    "\"tea\" + \" \" + \"pot\"",
+    [
+     "tea pot"
+    ]
+   ],
+   [
+    "\"no\" * 3",
+    [
+     "nonono"
+    ]
+   ],
+   [
+    "len(\"tea pot\")",
+    [
+     "7"
+    ]
+   ],
+   [
+    "len(\"\")",
+    [
+     "0"
+    ]
+   ],
+   [
+    "\"4\" + \"4\"",
+    [
+     "44"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "print('It's raining')",
+   "good": "print(\"It's raining\")",
+   "text": [
+    "The second ' ends the text too early, and Python gives a SyntaxError. Use double quotes outside.",
+    "दूसरा ' text को पहले ही ख़त्म कर देता है, और Python SyntaxError देता है। बाहर double quotes लगाइए।"
+   ]
+  },
+  {
+   "bad": "floor = 3\nprint(\"Floor \" + floor)",
+   "good": "floor = 3\nprint(\"Floor \" + str(floor))",
+   "text": [
+    "+ joins a string only with a string. A number gives a TypeError. str() makes a string out of it.",
+    "+ string को सिर्फ़ string से जोड़ता है। number देने पर TypeError आता है। str() उसे string बना देता है।"
+   ]
+  },
+  {
+   "bad": "print(\"New\" + \"Delhi\")",
+   "good": "print(\"New\" + \" \" + \"Delhi\")",
+   "text": [
+    "+ never adds a space. The first line prints NewDelhi.",
+    "+ अपने आप space नहीं डालता। पहली line NewDelhi दिखाती है।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "scene",
+  "look": "strip",
+  "title": [
+   "Watch the letters",
+   "अक्षरों को देखिए"
+  ],
+  "lead": [
+   "Type your own words. Every sign has its own cell, also a space.",
+   "अपने शब्द लिखिए। हर चिह्न का अपना खाना है, space का भी।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "Join",
+     "जोड़िए"
+    ],
+    "code": "first = \"{a}\"\nsecond = \"{b}\"\nprint(first + second)\nprint(first + \" \" + second)",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "first",
+       "first"
+      ],
+      "value": "gulab",
+      "max": 8
+     },
+     {
+      "id": "b",
+      "label": [
+       "second",
+       "second"
+      ],
+      "value": "jamun",
+      "max": 8
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "The first string.",
+       "पहली string।"
+      ],
+      "set": {
+       "first": "\"{a}\""
+      },
+      "strip": {
+       "rows": [
+        [
+         "first",
+         "{a}",
+         "0",
+         ""
+        ]
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "The second string.",
+       "दूसरी string।"
+      ],
+      "set": {
+       "second": "\"{b}\""
+      },
+      "strip": {
+       "rows": [
+        [
+         "first",
+         "{a}",
+         "0",
+         ""
+        ],
+        [
+         "second",
+         "{b}",
+         "0",
+         ""
+        ]
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "Joined, and there is *no space* between them.",
+       "जुड़ गईं, और बीच में *कोई space नहीं*।"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "first",
+         "{a}",
+         "0",
+         ""
+        ],
+        [
+         "second",
+         "{b}",
+         "{=a.length}",
+         ""
+        ],
+        [
+         "result",
+         "{a}{b}",
+         "0",
+         "",
+         "ok"
+        ]
+       ]
+      },
+      "out": "{a}{b}\n"
+     },
+     {
+      "l": 4,
+      "say": [
+       "Now a string with one *space* stands between them.",
+       "अब बीच में एक *space* वाली string है।"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "first",
+         "{a}",
+         "0",
+         ""
+        ],
+        [
+         "second",
+         "{b}",
+         "{=a.length+1}",
+         ""
+        ],
+        [
+         "result",
+         "{a} {b}",
+         "0",
+         "{=a.length}",
+         "ok"
+        ]
+       ]
+      },
+      "out": "{a} {b}\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Repeat",
+     "दोहराइए"
+    ],
+    "code": "part = \"{p}\"\nline = part * {n}\nprint(line)",
+    "fields": [
+     {
+      "id": "p",
+      "label": [
+       "part",
+       "part"
+      ],
+      "value": "=-",
+      "pick": [
+       [
+        "=-",
+        "=-"
+       ],
+       [
+        "ha",
+        "ha"
+       ],
+       [
+        "la ",
+        "la "
+       ]
+      ]
+     },
+     {
+      "id": "n",
+      "label": [
+       "How often",
+       "कितनी बार"
+      ],
+      "value": 4,
+      "num": 1,
+      "min": 0,
+      "top": 7
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "A short string.",
+       "एक छोटी string।"
+      ],
+      "set": {
+       "part": "\"{p}\""
+      },
+      "strip": {
+       "rows": [
+        [
+         "part",
+         "{p}",
+         "0",
+         ""
+        ]
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "The same signs, *{n} times* in a row.",
+       "वही चिह्न, लगातार *{n} बार*।"
+      ],
+      "when": "n>0",
+      "set": {
+       "line": "\"{=p.repeat(n)}\""
+      },
+      "strip": {
+       "rows": [
+        [
+         "part",
+         "{p}",
+         "0",
+         ""
+        ],
+        [
+         "line",
+         "{=p.repeat(n)}",
+         "0",
+         "",
+         "ok"
+        ]
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "Zero times: an *empty* string is left.",
+       "शून्य बार: एक *ख़ाली* string बचती है।"
+      ],
+      "when": "n===0",
+      "set": {
+       "line": "\"\""
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "One string, shown once.",
+       "एक ही string, एक बार दिखाई।"
+      ],
+      "out": "{=p.repeat(n)}\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Count",
+     "गिनिए"
+    ],
+    "code": "text = \"{t}\"\nprint(len(text))",
+    "fields": [
+     {
+      "id": "t",
+      "label": [
+       "text",
+       "text"
+      ],
+      "value": "chai time",
+      "max": 14
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "The quotes are only the border. They are *not* counted.",
+       "quotes सिर्फ़ सीमा हैं। वे *नहीं* गिने जाते।"
+      ],
+      "set": {
+       "text": "\"{t}\""
+      },
+      "strip": {
+       "rows": [
+        [
+         "text",
+         "{t}",
+         "0",
+         ""
+        ]
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "Python counts every sign{=t.includes(' ')?', also the *space*':''}.",
+       "Python हर चिह्न गिनता है{=t.includes(' ')?', *space* भी':''}।"
+      ],
+      "when": "t!==''",
+      "strip": {
+       "rows": [
+        [
+         "text",
+         "{t}",
+         "0",
+         "{=[...t].map((x,i)=>x===' '?i:'').filter(x=>x!=='').join(',')}"
+        ]
+       ],
+       "head": "{=[...t].map((x,i)=>i+1).join('|')+'|'}"
+      },
+      "out": "{=t.length}\n"
+     },
+     {
+      "l": 2,
+      "say": [
+       "Nothing between the quotes: *0*.",
+       "quotes के बीच कुछ नहीं: *0*।"
+      ],
+      "when": "t===''",
+      "out": "0\n"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "quotes",
+   "level": 1,
+   "title": [
+    "Which quotes do I need?",
+    "कौन-से quotes लगाऊँ?"
+   ],
+   "goal": [
+    "Look into the text first, then choose the quotes outside.",
+    "पहले text के अंदर देखिए, फिर बाहर के quotes चुनिए।"
+   ],
+   "code": "print(\"Grandma's pickle\")\nprint('The board says \"No parking\"')\nprint('plain' == \"plain\")",
+   "lines": [
+    [
+     1,
+     [
+      "There is a ' inside, so double quotes outside.",
+      "अंदर ' है, इसलिए बाहर double quotes।"
+     ]
+    ],
+    [
+     2,
+     [
+      "There are \" inside, so single quotes outside.",
+      "अंदर \" हैं, इसलिए बाहर single quotes।"
+     ]
+    ],
+    [
+     3,
+     [
+      "True: the kind of quotes makes no difference.",
+      "True: quotes किस तरह के हैं, इससे कोई फ़र्क़ नहीं पड़ता।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "badge",
+   "level": 1,
+   "title": [
+    "A name badge",
+    "नाम का badge"
+   ],
+   "goal": [
+    "+ joins the pieces. You decide where the spaces go.",
+    "+ टुकड़ों को जोड़ता है। space कहाँ आएगा, यह आप तय करते हैं।"
+   ],
+   "code": "first = \"Farhan\"\nlast = \"Qureshi\"\nbadge = first + \" \" + last\nprint(badge)\nprint(last + \", \" + first)",
+   "lines": [
+    [
+     1,
+     [
+      "The first name.",
+      "पहला नाम।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The last name.",
+      "आख़िरी नाम।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Three strings become one.",
+      "तीन strings से एक बनी।"
+     ]
+    ],
+    [
+     4,
+     [
+      "The badge.",
+      "badge तैयार।"
+     ]
+    ],
+    [
+     5,
+     [
+      "The same names in the order of a list.",
+      "वही नाम, सूची वाले क्रम में।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "sms",
+   "level": 2,
+   "title": [
+    "Does it fit into one SMS?",
+    "क्या यह एक SMS में आएगा?"
+   ],
+   "goal": [
+    "One SMS holds 160 signs. len() counts them for you.",
+    "एक SMS में 160 चिह्न आते हैं। len() उन्हें गिन देता है।"
+   ],
+   "code": "message = \"Train is late, start dinner without me\"\nused = len(message)\nprint(\"Used:\", used)\nprint(\"Free:\", 160 - used)",
+   "lines": [
+    [
+     1,
+     [
+      "The message.",
+      "message।"
+     ]
+    ],
+    [
+     2,
+     [
+      "All letters, spaces and commas.",
+      "सारे अक्षर, space और comma।"
+     ]
+    ],
+    [
+     3,
+     [
+      "38 signs.",
+      "38 चिह्न।"
+     ]
+    ],
+    [
+     4,
+     [
+      "len() gives a number, so you can calculate with it.",
+      "len() एक number देता है, इसलिए उससे हिसाब कर सकते हैं।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "song",
+   "level": 2,
+   "title": [
+    "A chorus for the class",
+    "class के लिए chorus"
+   ],
+   "goal": [
+    "* repeats a string. It is done before +, just as in maths.",
+    "* string को दोहराता है। गणित की तरह यहाँ भी यह + से पहले होता है।"
+   ],
+   "code": "clap = \"clap \"\nprint(clap * 4)\nprint(\"hip \" * 2 + \"hurray!\")\nprint(\"-\" * 24)",
+   "lines": [
+    [
+     1,
+     [
+      "With a space at the end.",
+      "आख़िर में space के साथ।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Four times.",
+      "चार बार।"
+     ]
+    ],
+    [
+     3,
+     [
+      "First repeat, then join.",
+      "पहले दोहराओ, फिर जोड़ो।"
+     ]
+    ],
+    [
+     4,
+     [
+      "A line of 24 dashes. Nobody has to count them.",
+      "24 dash की एक लकीर। गिनने की ज़रूरत नहीं।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "invite",
+   "level": 3,
+   "title": [
+    "An invitation over three lines",
+    "तीन lines का न्योता"
+   ],
+   "goal": [
+    "Three quotes keep your line breaks. For len() each line break is one sign too.",
+    "तीन quotes आपकी नई lines को वैसे ही रखते हैं। len() के लिए हर नई line भी एक चिह्न है।"
+   ],
+   "code": "card = \"\"\"Housewarming\nSunday, 6 pm\nPlease come!\"\"\"\nprint(card)\nprint(len(card))\nprint(len(\"Housewarming\" + \"Sunday, 6 pm\" + \"Please come!\"))",
+   "lines": [
+    [
+     1,
+     [
+      "The string starts here and ends only at the next three quotes.",
+      "string यहाँ शुरू होती है, और अगले तीन quotes पर ही ख़त्म होती है।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Three lines.",
+      "तीन lines।"
+     ]
+    ],
+    [
+     5,
+     [
+      "38: the letters and two line breaks.",
+      "38: सारे अक्षर और दो बार नई line।"
+     ]
+    ],
+    [
+     6,
+     [
+      "Without the line breaks it is 36.",
+      "नई lines के बिना 36।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "frame",
+   "level": 4,
+   "title": [
+    "A frame that always fits",
+    "हमेशा सही नाप का frame"
+   ],
+   "goal": [
+    "The program measures the title and makes the border as long as it needs to be.",
+    "program title को नापता है, और border उतना ही लंबा बनाता है।"
+   ],
+   "code": "title = \"Science Fair 2027\"\nborder = \"+\" + \"-\" * (len(title) + 2) + \"+\"\nprint(border)\nprint(\"| \" + title + \" |\")\nprint(border)",
+   "lines": [
+    [
+     1,
+     [
+      "Change this text, and the frame follows.",
+      "यह text बदलिए, frame अपने आप बदल जाएगा।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The dashes: the length and two spaces.",
+      "dash कितने: लंबाई और दो space।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Top.",
+      "ऊपर।"
+     ]
+    ],
+    [
+     4,
+     [
+      "The middle, with one space on each side.",
+      "बीच में, दोनों तरफ़ एक-एक space।"
+     ]
+    ],
+    [
+     5,
+     [
+      "The same string once more.",
+      "वही string एक बार और।"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# Put your own name here. Is the line under it exactly as long?\nname = \"Zoya\"\nprint(name)\nprint(\"~\" * len(name))\nprint(\"Letters:\", len(name))",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "quotes",
+   "title": [
+    "Repair the sign",
+    "board ठीक कीजिए"
+   ],
+   "text": [
+    "This program does not start at all. The text has a ' inside.",
+    "यह program शुरू ही नहीं होता। text के अंदर एक ' है।"
+   ],
+   "start": "print('Today's special: poha')\n",
+   "solution": "print(\"Today's special: poha\")",
+   "hint": [
+    "Use double quotes outside.",
+    "बाहर double quotes लगाइए।"
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "badge",
+   "title": [
+    "An email address",
+    "email address"
+   ],
+   "text": [
+    "Join the name, an @ and the domain. There must be no spaces.",
+    "नाम, @ और domain को जोड़िए। बीच में कोई space नहीं होना चाहिए।"
+   ],
+   "start": "user = \"tanvi22\"\ndomain = \"school.example\"\nprint(user, \"@\", domain)\n",
+   "solution": "user = \"tanvi22\"\ndomain = \"school.example\"\nprint(user + \"@\" + domain)",
+   "hint": [
+    "+ adds no spaces, commas in print() do.",
+    "+ space नहीं डालता, print() का comma डालता है।"
+   ],
+   "cases": [
+    {
+     "user": "\"om\""
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "sms",
+   "title": [
+    "Is the password long enough?",
+    "password काफ़ी लंबा है?"
+   ],
+   "text": [
+    "A password needs at least 8 signs. This program always says yes.",
+    "password में कम से कम 8 चिह्न चाहिए। यह program हमेशा हाँ कहता है।"
+   ],
+   "start": "password = \"mango7\"\nif password:\n    print(\"Long enough\")\nelse:\n    print(\"Too short\")\n",
+   "solution": "password = \"mango7\"\nif len(password) >= 8:\n    print(\"Long enough\")\nelse:\n    print(\"Too short\")",
+   "hint": [
+    "Compare len(password) with 8.",
+    "len(password) को 8 से मिलाइए।"
+   ],
+   "cases": [
+    {
+     "password": "\"mangotree\""
+    },
+    {
+     "password": "\"mangotre\""
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "song",
+   "title": [
+    "Show the stars",
+    "सितारे दिखाइए"
+   ],
+   "text": [
+    "A film gets 4 of 5 stars. Show the full stars, and then a dot for every missing one.",
+    "एक film को 5 में से 4 सितारे मिले। पहले पूरे सितारे दिखाइए, फिर हर कम सितारे के लिए एक dot।"
+   ],
+   "start": "rating = 4\nprint(\"*\" + \".\" * 4)\n",
+   "solution": "rating = 4\nprint(\"*\" * rating + \".\" * (5 - rating))",
+   "hint": [
+    "\"*\" * rating, and then \".\" * (5 - rating)",
+    "\"*\" * rating, और फिर \".\" * (5 - rating)"
+   ],
+   "cases": [
+    {
+     "rating": "2"
+    },
+    {
+     "rating": "5"
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "invite",
+   "title": [
+    "An address label",
+    "पते का label"
+   ],
+   "text": [
+    "The address must stand on three lines, but there may be only one print(). Use three quotes.",
+    "पता तीन lines में आना चाहिए, पर print() एक ही हो। तीन quotes लगाइए।"
+   ],
+   "start": "label = \"Leela Nair, 12 Lake Road, Kochi 682001\"\nprint(label)\n",
+   "solution": "label = \"\"\"Leela Nair\n12 Lake Road\nKochi 682001\"\"\"\nprint(label)",
+   "hint": [
+    "Name, street and town on their own lines, without commas, between \"\"\" and \"\"\".",
+    "नाम, सड़क और शहर अलग-अलग lines में, बिना comma, \"\"\" और \"\"\" के बीच।"
+   ]
+  },
+  {
+   "id": "t6",
+   "like": "frame",
+   "title": [
+    "Prices in line",
+    "दाम एक सीध में"
+   ],
+   "text": [
+    "Put dots between the dish and the price, so that every line is 20 signs long.",
+    "नाम और दाम के बीच dots डालिए, ताकि हर line 20 चिह्न की हो।"
+   ],
+   "start": "dish = \"Masala dosa\"\nprice = \"90\"\ndots = \".\" * 3\nprint(dish + dots + price)\n",
+   "solution": "dish = \"Masala dosa\"\nprice = \"90\"\ndots = \".\" * (20 - len(dish) - len(price))\nprint(dish + dots + price)",
+   "hint": [
+    "How many of the 20 signs are left after the dish and the price?",
+    "नाम और दाम के बाद 20 में से कितने चिह्न बचते हैं?"
+   ],
+   "cases": [
+    {
+     "dish": "\"Idli\""
+    },
+    {
+     "dish": "\"Filter coffee\"",
+     "price": "\"125\""
+    }
+   ]
+  }
+ ],
+ "hero": "print(\"tea\" + \"pot\")\nprint(\"ha\" * 3)\nprint(len(\"hello\"))"
+}

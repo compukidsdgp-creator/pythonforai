@@ -1,0 +1,947 @@
+{
+ "updated": "2026-12-31",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "16-minute lesson, then 6 challenges",
+  "16 minute का lesson, फिर 6 challenges"
+ ],
+ "play_input": "",
+ "slug": "string-indexing",
+ "title": "Python string index: first, last and negative index explained",
+ "name": "String indexing",
+ "description": "word[0] is the first letter, word[-1] the last. See how Python counts from both ends, and why IndexError comes. Animation, 6 programs, 6 challenges. Free, English and Hindi.",
+ "h1": [
+  "Pick one letter",
+  "एक अक्षर चुनिए"
+ ],
+ "dek": [
+  "Every letter in a string has a number. The first one is not 1. It is 0.",
+  "string के हर अक्षर का एक number होता है। पहला अक्षर 1 नहीं, 0 होता है।"
+ ],
+ "need": [
+  "You should know strings, len() and the for loop with range().",
+  "आपको strings, len() और range() वाला for loop आना चाहिए।"
+ ],
+ "explain": [
+  "Count the steps from the start",
+  "शुरू से कितने क़दम?"
+ ],
+ "intro": [
+  [
+   "The number in square brackets is called the index. Think of it as steps from the start: the first letter is 0 steps away, the next one is 1 step away.",
+   "square brackets के अंदर वाले number को index कहते हैं। इसे शुरू से क़दमों की गिनती समझिए: पहला अक्षर 0 क़दम दूर है, अगला 1 क़दम दूर।"
+  ],
+  [
+   "A minus counts from the end. word[-1] is always the last letter, and you do not have to know how long the word is.",
+   "minus लगाने पर गिनती आख़िर से होती है। word[-1] हमेशा आख़िरी अक्षर है, और आपको शब्द की लंबाई जानने की ज़रूरत नहीं।"
+  ],
+  [
+   "A word with 5 letters has the indexes 0 to 4. If you ask for word[5], Python stops with an IndexError.",
+   "5 अक्षरों वाले शब्द में index 0 से 4 तक होते हैं। word[5] माँगने पर Python IndexError देकर रुक जाता है।"
+  ]
+ ],
+ "anatomy": {
+  "code": "city[-1]",
+  "parts": [
+   [
+    "city",
+    [
+     "The string.",
+     "string।"
+    ]
+   ],
+   [
+    "[",
+    [
+     "One letter from it, please.",
+     "इसमें से एक अक्षर दो।"
+    ]
+   ],
+   [
+    "-1",
+    [
+     "Which one? Minus means: count from the end.",
+     "कौन-सा? minus मतलब: आख़िर से गिनो।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "Which letter?",
+   "कौन-सा अक्षर?"
+  ],
+  "text": [
+   "word = \"PLANET\" has six letters.",
+   "word = \"PLANET\" में छह अक्षर हैं।"
+  ],
+  "rows": [
+   [
+    "word[0]",
+    [
+     "P"
+    ]
+   ],
+   [
+    "word[1]",
+    [
+     "L"
+    ]
+   ],
+   [
+    "word[-1]",
+    [
+     "T"
+    ]
+   ],
+   [
+    "word[-6]",
+    [
+     "P"
+    ]
+   ],
+   [
+    "word[len(word) - 1]",
+    [
+     "T"
+    ]
+   ],
+   [
+    "word[6]",
+    [
+     "IndexError"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "day = \"Monday\"\nprint(day[1])",
+   "good": "day = \"Monday\"\nprint(day[0])",
+   "text": [
+    "day[1] is o, the second letter. The first letter has the index 0.",
+    "day[1] का मतलब o है, यानी दूसरा अक्षर। पहले अक्षर का index 0 होता है।"
+   ]
+  },
+  {
+   "bad": "day = \"Monday\"\nprint(day[len(day)])",
+   "good": "day = \"Monday\"\nprint(day[len(day) - 1])",
+   "text": [
+    "Six letters end at index 5, so day[6] is an IndexError. Shorter: day[-1].",
+    "छह अक्षर index 5 पर ख़त्म हो जाते हैं, इसलिए day[6] पर IndexError आता है। छोटा तरीक़ा: day[-1]।"
+   ]
+  },
+  {
+   "bad": "name = \"kiran\"\nname[0] = \"K\"",
+   "good": "name = \"kiran\"\nname = \"K\" + \"iran\"\nprint(name)",
+   "text": [
+    "You can read a letter, but you cannot change it. This gives a TypeError. Make a new string.",
+    "अक्षर को पढ़ सकते हैं, बदल नहीं सकते। इस पर TypeError आता है। नई string बनाइए।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "scene",
+  "look": "strip",
+  "title": [
+   "Find the letter",
+   "अक्षर ढूँढिए"
+  ],
+  "lead": [
+   "Change the word and the index. Then ask for a letter that does not exist.",
+   "शब्द और index बदलिए। फिर ऐसा अक्षर माँगिए, जो है ही नहीं।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "From the start",
+     "शुरू से"
+    ],
+    "code": "word = \"{w}\"\nprint(word[{i}])",
+    "fields": [
+     {
+      "id": "w",
+      "label": [
+       "word",
+       "word"
+      ],
+      "value": "monsoon",
+      "max": 10
+     },
+     {
+      "id": "i",
+      "label": [
+       "index",
+       "index"
+      ],
+      "value": 2,
+      "num": 1,
+      "min": 0,
+      "top": 12
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "Each letter gets a number. The first is *0*.",
+       "हर अक्षर को एक number मिलता है। पहला *0* है।"
+      ],
+      "set": {
+       "word": "\"{w}\""
+      },
+      "strip": {
+       "rows": [
+        [
+         "word",
+         "{w}",
+         "0",
+         ""
+        ]
+       ],
+       "head": "{=[...w].map((x,i)=>i).join('|')+'|'}"
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "Go *{i} step{=i===1?'':'s'}* from the start. Here it is.",
+       "शुरू से *{i} क़दम* चलिए। यह रहा।"
+      ],
+      "when": "i<w.length",
+      "q": [
+       "\"{w}\"[{i}] == \"{=w[i]}\"",
+       "True"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "word",
+         "{w}",
+         "0",
+         "{i}"
+        ]
+       ],
+       "head": "{=[...w].map((x,i)=>i).join('|')+'|'}"
+      },
+      "out": "{=w[i]}\n"
+     },
+     {
+      "l": 2,
+      "say": [
+       "The last index is {=w.length-1}. There is *no letter* at {i}: IndexError. Python stops here.",
+       "आख़िरी index {=w.length-1} है। {i} पर *कोई अक्षर नहीं*: IndexError। Python यहीं रुक जाता है।"
+      ],
+      "when": "i>=w.length",
+      "bad": 1,
+      "strip": {
+       "rows": [
+        [
+         "word",
+         "{w}",
+         "0",
+         "",
+         "no"
+        ]
+       ],
+       "head": "{=[...w].map((x,i)=>i).join('|')+'|'}"
+      }
+     }
+    ]
+   },
+   {
+    "name": [
+     "From the end",
+     "आख़िर से"
+    ],
+    "code": "word = \"{w}\"\nprint(word[-{i}])",
+    "fields": [
+     {
+      "id": "w",
+      "label": [
+       "word",
+       "word"
+      ],
+      "value": "monsoon",
+      "max": 10
+     },
+     {
+      "id": "i",
+      "label": [
+       "Minus",
+       "minus"
+      ],
+      "value": 1,
+      "num": 1,
+      "min": 1,
+      "top": 12
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "The same letters, but numbered from the *end*. The last one is *-1*.",
+       "वही अक्षर, पर गिनती *आख़िर* से। आख़िरी अक्षर *-1* है।"
+      ],
+      "set": {
+       "word": "\"{w}\""
+      },
+      "strip": {
+       "rows": [
+        [
+         "word",
+         "{w}",
+         "0",
+         ""
+        ]
+       ],
+       "head": "{=[...w].map((x,i)=>i-w.length).join('|')+'|'}"
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "Number *{i}* from the end.",
+       "आख़िर से *{i}* नंबर वाला अक्षर।"
+      ],
+      "when": "i<=w.length",
+      "q": [
+       "\"{w}\"[-{i}] == \"{=w[w.length-i]}\"",
+       "True"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "word",
+         "{w}",
+         "0",
+         "{=w.length-i}"
+        ]
+       ],
+       "head": "{=[...w].map((x,i)=>i-w.length).join('|')+'|'}"
+      },
+      "out": "{=w[w.length-i]}\n"
+     },
+     {
+      "l": 2,
+      "say": [
+       "The word has only {=w.length} letters. -{i} is *too far*: IndexError. Python stops here.",
+       "शब्द में सिर्फ़ {=w.length} अक्षर हैं। -{i} *बहुत दूर* है: IndexError। Python यहीं रुक जाता है।"
+      ],
+      "when": "i>w.length",
+      "bad": 1,
+      "strip": {
+       "rows": [
+        [
+         "word",
+         "{w}",
+         "0",
+         "",
+         "no"
+        ]
+       ],
+       "head": "{=[...w].map((x,i)=>i-w.length).join('|')+'|'}"
+      }
+     }
+    ]
+   },
+   {
+    "name": [
+     "With a loop",
+     "loop के साथ"
+    ],
+    "code": "word = \"{w}\"\nfor i in range(len(word)):\n    print(i, word[i])",
+    "fields": [
+     {
+      "id": "w",
+      "label": [
+       "word",
+       "word"
+      ],
+      "value": "RAIN",
+      "pick": [
+       [
+        "RAIN",
+        "RAIN"
+       ],
+       [
+        "SKY",
+        "SKY"
+       ],
+       [
+        "WIND",
+        "WIND"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "{=w.length} letters.",
+       "{=w.length} अक्षर।"
+      ],
+      "set": {
+       "word": "\"{w}\""
+      },
+      "strip": {
+       "rows": [
+        [
+         "word",
+         "{w}",
+         "0",
+         ""
+        ]
+       ],
+       "head": "{=[...w].map((x,i)=>i).join('|')+'|'}"
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "i is *0*, so word[i] is *{=w[0]}*.",
+       "i है *0*, इसलिए word[i] है *{=w[0]}*।"
+      ],
+      "when": "w.length>0",
+      "set": {
+       "i": "0"
+      },
+      "strip": {
+       "rows": [
+        [
+         "word",
+         "{w}",
+         "0",
+         "0"
+        ]
+       ],
+       "head": "{=[...w].map((x,i)=>i).join('|')+'|'}"
+      },
+      "out": "0 {=w[0]}\n"
+     },
+     {
+      "l": 3,
+      "say": [
+       "i is *1*, so word[i] is *{=w[1]}*.",
+       "i है *1*, इसलिए word[i] है *{=w[1]}*।"
+      ],
+      "when": "w.length>1",
+      "set": {
+       "i": "1"
+      },
+      "strip": {
+       "rows": [
+        [
+         "word",
+         "{w}",
+         "0",
+         "1"
+        ]
+       ],
+       "head": "{=[...w].map((x,i)=>i).join('|')+'|'}"
+      },
+      "out": "1 {=w[1]}\n"
+     },
+     {
+      "l": 3,
+      "say": [
+       "i is *2*, so word[i] is *{=w[2]}*.",
+       "i है *2*, इसलिए word[i] है *{=w[2]}*।"
+      ],
+      "when": "w.length>2",
+      "set": {
+       "i": "2"
+      },
+      "strip": {
+       "rows": [
+        [
+         "word",
+         "{w}",
+         "0",
+         "2"
+        ]
+       ],
+       "head": "{=[...w].map((x,i)=>i).join('|')+'|'}"
+      },
+      "out": "2 {=w[2]}\n"
+     },
+     {
+      "l": 3,
+      "say": [
+       "i is *3*, so word[i] is *{=w[3]}*.",
+       "i है *3*, इसलिए word[i] है *{=w[3]}*।"
+      ],
+      "when": "w.length>3",
+      "set": {
+       "i": "3"
+      },
+      "strip": {
+       "rows": [
+        [
+         "word",
+         "{w}",
+         "0",
+         "3"
+        ]
+       ],
+       "head": "{=[...w].map((x,i)=>i).join('|')+'|'}"
+      },
+      "out": "3 {=w[3]}\n"
+     },
+     {
+      "l": 2,
+      "say": [
+       "range() ends before {=w.length}, so *no IndexError* can come.",
+       "range() {=w.length} से पहले रुक जाता है, इसलिए *IndexError आ ही नहीं सकता*।"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "word",
+         "{w}",
+         "0",
+         ""
+        ]
+       ],
+       "head": "{=[...w].map((x,i)=>i).join('|')+'|'}"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "initials",
+   "level": 1,
+   "title": [
+    "Initials on a suitcase",
+    "suitcase पर नाम के पहले अक्षर"
+   ],
+   "goal": [
+    "The first letter of a name has the index 0.",
+    "नाम के पहले अक्षर का index 0 होता है।"
+   ],
+   "code": "first = \"Ishita\"\nlast = \"Verma\"\nprint(first[0] + \".\" + last[0] + \".\")",
+   "lines": [
+    [
+     1,
+     [
+      "The first name.",
+      "पहला नाम।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The last name.",
+      "आख़िरी नाम।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Two letters and two dots become one string.",
+      "दो अक्षर और दो dots मिलकर एक string बन गए।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "antakshari",
+   "level": 1,
+   "title": [
+    "The next word must start with ...",
+    "अगला शब्द किससे शुरू होगा?"
+   ],
+   "goal": [
+    "In a word game the last letter decides. -1 finds it in every word, short or long.",
+    "शब्दों के खेल में आख़िरी अक्षर से अगला शब्द बनता है। -1 उसे हर शब्द में ढूँढ लेता है, छोटा हो या लंबा।"
+   ],
+   "code": "word = \"elephant\"\nanswer = \"tiger\"\nprint(\"Start with:\", word[-1])\nprint(\"Good answer:\", answer[0] == word[-1])\nprint(\"Next letter:\", answer[-1])",
+   "lines": [
+    [
+     1,
+     [
+      "The word before.",
+      "पिछला शब्द।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The answer of the player.",
+      "खिलाड़ी का जवाब।"
+     ]
+    ],
+    [
+     3,
+     [
+      "The last letter: t.",
+      "आख़िरी अक्षर: t।"
+     ]
+    ],
+    [
+     4,
+     [
+      "First letter of one, last letter of the other: True.",
+      "एक का पहला अक्षर, दूसरे का आख़िरी: True।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Now r.",
+      "अब r।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "ticket",
+   "level": 2,
+   "title": [
+    "Read a cinema ticket",
+    "cinema का ticket पढ़िए"
+   ],
+   "goal": [
+    "Codes have a fixed plan. Each place in the text has its own meaning.",
+    "code का एक तय ढाँचा होता है। text की हर जगह का अपना मतलब है।"
+   ],
+   "code": "ticket = \"G14E\"\nprint(\"Row:\", ticket[0])\nprint(\"Seat:\", ticket[1] + ticket[2])\nif ticket[-1] == \"E\":\n    print(\"Evening show\")",
+   "lines": [
+    [
+     1,
+     [
+      "Row, seat, show.",
+      "row, seat और show।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Index 0: G.",
+      "index 0: G।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Two digits next to each other. They are texts, so + joins them.",
+      "पास-पास दो अंक। ये text हैं, इसलिए + उन्हें जोड़ता है।"
+     ]
+    ],
+    [
+     4,
+     [
+      "The last sign decides.",
+      "आख़िरी चिह्न से तय होता है।"
+     ]
+    ],
+    [
+     5,
+     [
+      "It is an E.",
+      "यह E है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "safe",
+   "level": 3,
+   "title": [
+    "Ask before you pick",
+    "लेने से पहले पूछिए"
+   ],
+   "goal": [
+    "A letter that is not there stops the program. One question prevents it.",
+    "जो अक्षर है ही नहीं, उसे माँगने पर program रुक जाता है। एक सवाल इसे बचा लेता है।"
+   ],
+   "code": "word = \"kite\"\nplace = 6\nif place < len(word):\n    print(word[place])\nelse:\n    print(\"There are only\", len(word), \"letters\")",
+   "lines": [
+    [
+     1,
+     [
+      "Four letters: index 0 to 3.",
+      "चार अक्षर: index 0 से 3।"
+     ]
+    ],
+    [
+     2,
+     [
+      "This is too far.",
+      "यह बहुत आगे है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "6 < 4 is False. So word[6], which would give an IndexError, is skipped.",
+      "6 < 4 का जवाब False है। इसलिए word[6], जिस पर IndexError आता, छूट गया।"
+     ]
+    ],
+    [
+     6,
+     [
+      "No crash, but a clear message.",
+      "program रुका नहीं, और बात भी साफ़ हो गई।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "spell",
+   "level": 3,
+   "title": [
+    "Spell the word",
+    "शब्द की spelling"
+   ],
+   "goal": [
+    "range(len(word)) gives every index of the word, and no other.",
+    "range(len(word)) शब्द का हर index देता है, और उससे ज़्यादा कुछ नहीं।"
+   ],
+   "code": "word = \"DOSA\"\nfor i in range(len(word)):\n    print(\"Letter\", i + 1, \"is\", word[i])",
+   "lines": [
+    [
+     1,
+     [
+      "Four letters.",
+      "चार अक्षर।"
+     ]
+    ],
+    [
+     2,
+     [
+      "i is 0, 1, 2, 3.",
+      "i बनेगा 0, 1, 2, 3।"
+     ]
+    ],
+    [
+     3,
+     [
+      "People count from 1, so show i + 1. Python needs i.",
+      "लोग 1 से गिनते हैं, इसलिए i + 1 दिखाइए। Python को i चाहिए।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "double",
+   "level": 4,
+   "title": [
+    "Find double letters",
+    "दोहरे अक्षर ढूँढिए"
+   ],
+   "goal": [
+    "Compare every letter with its neighbour. A spell checker does the same.",
+    "हर अक्षर को उसके पड़ोसी से मिलाइए। spelling जाँचने वाले programs यही करते हैं।"
+   ],
+   "code": "word = \"bookkeeper\"\npairs = 0\nfor i in range(len(word) - 1):\n    if word[i] == word[i + 1]:\n        print(\"Double\", word[i], \"at\", i)\n        pairs += 1\nprint(\"Pairs:\", pairs)",
+   "lines": [
+    [
+     1,
+     [
+      "A famous word: three pairs in a row.",
+      "एक मशहूर शब्द: लगातार तीन जोड़े।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Nothing found yet.",
+      "अभी कुछ नहीं मिला।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Stop one earlier: the last letter has no neighbour.",
+      "एक पहले रुकिए: आख़िरी अक्षर का कोई पड़ोसी नहीं।"
+     ]
+    ],
+    [
+     4,
+     [
+      "This letter and the next.",
+      "यह अक्षर और अगला।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Show it.",
+      "दिखाइए।"
+     ]
+    ],
+    [
+     6,
+     [
+      "Count it.",
+      "गिनिए।"
+     ]
+    ],
+    [
+     7,
+     [
+      "Three.",
+      "तीन।"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# Guess all three letters first. Then change the word.\nword = \"python\"\nprint(word[2])\nprint(word[-2])\nprint(word[len(word) - 1])",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "initials",
+   "title": [
+    "The first letter",
+    "पहला अक्षर"
+   ],
+   "text": [
+    "The program shows the second letter of the month. It should show the first.",
+    "program महीने का दूसरा अक्षर दिखाता है। पहला दिखना चाहिए।"
+   ],
+   "start": "month = \"July\"\nprint(\"Starts with:\", month[1])\n",
+   "solution": "month = \"July\"\nprint(\"Starts with:\", month[0])",
+   "hint": [
+    "Zero steps from the start.",
+    "शुरू से शून्य क़दम।"
+   ],
+   "cases": [
+    {
+     "month": "\"April\""
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "antakshari",
+   "title": [
+    "Does it end with s?",
+    "क्या आख़िर में s है?"
+   ],
+   "text": [
+    "The program looks at a fixed place. It must work for every word, long or short.",
+    "program एक ही तय जगह देखता है। उसे हर शब्द के लिए चलना चाहिए, लंबा हो या छोटा।"
+   ],
+   "start": "word = \"mangoes\"\nprint(\"Ends with s:\", word[3] == \"s\")\n",
+   "solution": "word = \"mangoes\"\nprint(\"Ends with s:\", word[-1] == \"s\")",
+   "hint": [
+    "Count from the end.",
+    "आख़िर से गिनिए।"
+   ],
+   "cases": [
+    {
+     "word": "\"bus\""
+    },
+    {
+     "word": "\"train\""
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "ticket",
+   "title": [
+    "The size of a shirt",
+    "shirt का size"
+   ],
+   "text": [
+    "In the code B2-L the last sign is the size, and the first is the colour. They are mixed up.",
+    "B2-L code में आख़िरी चिह्न size है और पहला रंग। यहाँ दोनों उलट गए हैं।"
+   ],
+   "start": "code = \"B2-L\"\nprint(\"Size:\", code[0])\nprint(\"Colour:\", code[-1])\n",
+   "solution": "code = \"B2-L\"\nprint(\"Size:\", code[-1])\nprint(\"Colour:\", code[0])",
+   "hint": [
+    "Change the two index numbers.",
+    "दोनों index आपस में बदलिए।"
+   ],
+   "cases": [
+    {
+     "code": "\"R10-M\""
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "safe",
+   "title": [
+    "Middle names",
+    "बीच का नाम"
+   ],
+   "text": [
+    "Some people have no middle name. Then middle is an empty string, and middle[0] stops the program. Show a dash instead.",
+    "कुछ लोगों का बीच का नाम नहीं होता। तब middle एक ख़ाली string है, और middle[0] program रोक देता है। उसकी जगह - दिखाइए।"
+   ],
+   "start": "middle = \"\"\nprint(\"Middle:\", middle[0])\n",
+   "solution": "middle = \"\"\nif len(middle) > 0:\n    print(\"Middle:\", middle[0])\nelse:\n    print(\"Middle:\", \"-\")",
+   "hint": [
+    "Ask first: if len(middle) > 0:",
+    "पहले पूछिए: if len(middle) > 0:"
+   ],
+   "cases": [
+    {
+     "middle": "\"Kumar\""
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "spell",
+   "title": [
+    "Backwards, letter by letter",
+    "उल्टा, एक-एक अक्षर"
+   ],
+   "text": [
+    "Print the word from the last letter to the first, one letter on each line.",
+    "शब्द को आख़िरी अक्षर से पहले तक दिखाइए, हर line पर एक अक्षर।"
+   ],
+   "start": "word = \"GOLD\"\nfor i in range(len(word)):\n    print(word[i])\n",
+   "solution": "word = \"GOLD\"\nfor i in range(len(word)):\n    print(word[-1 - i])",
+   "hint": [
+    "For i = 0 you need -1, for i = 1 you need -2: word[-1 - i]",
+    "i = 0 पर -1 चाहिए, i = 1 पर -2: word[-1 - i]"
+   ],
+   "cases": [
+    {
+     "word": "\"AIR\""
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "like": "double",
+   "title": [
+    "Spot the difference",
+    "फ़र्क़ ढूँढिए"
+   ],
+   "text": [
+    "Two codes have the same length. Count the places where they are different.",
+    "दो codes की लंबाई बराबर है। गिनिए कि कितनी जगह वे अलग हैं।"
+   ],
+   "start": "one = \"KA05MH\"\ntwo = \"KA06MN\"\ndifferent = 0\nfor i in range(len(one)):\n    different += 1\nprint(\"Different places:\", different)\n",
+   "solution": "one = \"KA05MH\"\ntwo = \"KA06MN\"\ndifferent = 0\nfor i in range(len(one)):\n    if one[i] != two[i]:\n        different += 1\nprint(\"Different places:\", different)",
+   "hint": [
+    "Inside the loop: if one[i] != two[i]:",
+    "loop के अंदर: if one[i] != two[i]:"
+   ],
+   "cases": [
+    {
+     "two": "\"KA05MH\""
+    },
+    {
+     "two": "\"TN99XY\""
+    }
+   ]
+  }
+ ],
+ "hero": "word = \"monsoon\"\nprint(word[0])\nprint(word[-1])\nprint(word[2])"
+}

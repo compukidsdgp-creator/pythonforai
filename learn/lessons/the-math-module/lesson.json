@@ -1,0 +1,997 @@
+{
+ "updated": "2026-12-31",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "16-minute lesson, then 6 challenges",
+  "16 minute का lesson, फिर 6 challenges"
+ ],
+ "play_input": "",
+ "slug": "the-math-module",
+ "title": "Python math module: sqrt, ceil, floor, pi, gcd, factorial",
+ "name": "The math module",
+ "description": "Python has a box of ready maths tools. Learn sqrt, ceil, floor, pi, gcd and factorial with an animation, 6 programs and 6 challenges. Free, English and Hindi.",
+ "h1": [
+  "A box of maths tools",
+  "गणित के औज़ारों का डिब्बा"
+ ],
+ "dek": [
+  "Square roots, rounding up, pi: somebody has already written them for you. You only open the box.",
+  "वर्गमूल, ऊपर की तरफ़ round करना, pi: यह सब पहले से लिखा हुआ है। आपको बस डिब्बा खोलना है।"
+ ],
+ "need": [
+  "You should know numbers, / and **, variables and print().",
+  "आपको numbers, / और **, variables और print() आने चाहिए।"
+ ],
+ "explain": [
+  "First import, then use",
+  "पहले import, फिर इस्तेमाल"
+ ],
+ "intro": [
+  [
+   "A module is a file full of ready tools. The math module comes with Python, but it stays closed until you ask for it. One line at the top opens it: import math.",
+   "module एक ऐसी file है, जिसमें बने-बनाए औज़ार होते हैं। math module Python के साथ ही आता है, पर जब तक आप न माँगें, बंद रहता है। सबसे ऊपर एक line उसे खोलती है: import math।"
+  ],
+  [
+   "After that, write math, a dot, and the name of the tool: math.sqrt(49). The dot means: look inside the box.",
+   "इसके बाद math लिखिए, फिर dot, फिर औज़ार का नाम: math.sqrt(49)। dot का मतलब है: डिब्बे के अंदर देखो।"
+  ],
+  [
+   "ceil goes up to the next whole number, like a ceiling. floor goes down, like the floor. sqrt always gives a float, even when the answer is a whole number.",
+   "ceil अगले पूरे number तक ऊपर जाता है, जैसे छत। floor नीचे आता है, जैसे फ़र्श। sqrt हमेशा float देता है, चाहे जवाब पूरा number ही क्यों न हो।"
+  ]
+ ],
+ "anatomy": {
+  "code": "math.sqrt(49)",
+  "parts": [
+   [
+    "math",
+    [
+     "The box. It must be imported first.",
+     "डिब्बा। इसे पहले import करना ज़रूरी है।"
+    ]
+   ],
+   [
+    ".",
+    [
+     "Look inside.",
+     "अंदर देखो।"
+    ]
+   ],
+   [
+    "sqrt",
+    [
+     "The name of the tool: square root.",
+     "औज़ार का नाम: square root, यानी वर्गमूल।"
+    ]
+   ],
+   [
+    "(49)",
+    [
+     "The number that you give to it.",
+     "वह number, जो आप इसे देते हैं।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "Six tools",
+   "छह औज़ार"
+  ],
+  "text": [
+   "Say each answer before you look.",
+   "देखने से पहले हर जवाब बोलिए।"
+  ],
+  "rows": [
+   [
+    "math.sqrt(81)",
+    [
+     "9.0"
+    ]
+   ],
+   [
+    "math.ceil(4.1)",
+    [
+     "5"
+    ]
+   ],
+   [
+    "math.floor(4.9)",
+    [
+     "4"
+    ]
+   ],
+   [
+    "math.gcd(12, 18)",
+    [
+     "6"
+    ]
+   ],
+   [
+    "math.factorial(4)",
+    [
+     "24"
+    ]
+   ],
+   [
+    "math.pi",
+    [
+     "3.141592653589793"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "print(math.sqrt(25))",
+   "good": "import math\nprint(math.sqrt(25))",
+   "text": [
+    "Without the import line there is no name math, and you get a NameError. One import at the top is enough for the whole file.",
+    "import वाली line न हो, तो math नाम ही नहीं होता, और NameError आता है। सबसे ऊपर एक import पूरी file के लिए काफ़ी है।"
+   ]
+  },
+  {
+   "bad": "import math\nprint(math.pi())",
+   "good": "import math\nprint(math.pi)",
+   "text": [
+    "pi is a value, not a tool that does something. Brackets after it give a TypeError.",
+    "pi एक value है, कोई काम करने वाला औज़ार नहीं। इसके बाद brackets लगाने पर TypeError आता है।"
+   ]
+  },
+  {
+   "bad": "import math\nprint(math.sqrt(-9))",
+   "good": "import math\nnumber = -9\nif number >= 0:\n    print(math.sqrt(number))\nelse:\n    print(\"No square root here\")",
+   "text": [
+    "math.sqrt cannot take a number below zero. It stops with a ValueError. Ask first.",
+    "math.sqrt शून्य से छोटा number नहीं ले सकता। वह ValueError देकर रुक जाता है। पहले जाँच लीजिए।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "stage",
+  "look": "box",
+  "title": [
+   "Watch the tools work",
+   "औज़ारों को काम करते देखिए"
+  ],
+  "lead": [
+   "Change the numbers. When do ceil and floor give the same answer?",
+   "numbers बदलिए। ceil और floor का जवाब एक जैसा कब आता है?"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "Up or down",
+     "ऊपर या नीचे"
+    ],
+    "code": "import math\ncans = {a} / 4\nprint(math.floor(cans))\nprint(math.ceil(cans))",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "Litres of oil",
+       "कितने litre तेल"
+      ],
+      "value": 18,
+      "num": 1,
+      "min": 1,
+      "top": 99
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "open the maths box",
+       "गणित का डिब्बा खोलो"
+      ],
+      "say": [
+       "Now the tools are ready.",
+       "अब औज़ार तैयार हैं।"
+      ]
+     },
+     {
+      "l": 2,
+      "do": [
+       "{a} / 4, keep it in cans",
+       "{a} / 4, cans में रखो"
+      ],
+      "say": [
+       "Each can holds 4 litres. A division always gives a *float*.",
+       "हर can में 4 litre आता है। भाग का जवाब हमेशा *float* होता है।"
+      ],
+      "set": {
+       "cans": [
+        "{=Number.isInteger(a/4)?a/4+'.0':a/4}",
+        "float"
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "do": [
+       "go down to a whole number",
+       "नीचे के पूरे number पर जाओ"
+      ],
+      "say": [
+       "These cans are *full*.",
+       "इतने can *पूरे भरेंगे*।"
+      ],
+      "out": "{=Math.floor(a/4)}\n",
+      "from": "cans"
+     },
+     {
+      "l": 4,
+      "do": [
+       "go up to a whole number",
+       "ऊपर के पूरे number पर जाओ"
+      ],
+      "say": [
+       "So many cans you must *buy*. The last one is not full.",
+       "इतने can *ख़रीदने* होंगे। आख़िरी वाला पूरा नहीं भरेगा।"
+      ],
+      "out": "{=Math.ceil(a/4)}\n",
+      "from": "cans",
+      "when": "a%4!==0"
+     },
+     {
+      "l": 4,
+      "do": [
+       "go up to a whole number",
+       "ऊपर के पूरे number पर जाओ"
+      ],
+      "say": [
+       "It is already a whole number, so both answers are the *same*.",
+       "यह पहले से पूरा number है, इसलिए दोनों जवाब *एक जैसे* हैं।"
+      ],
+      "out": "{=Math.ceil(a/4)}\n",
+      "from": "cans",
+      "when": "a%4===0"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Square root",
+     "वर्गमूल"
+    ],
+    "code": "import math\narea = {a}\nside = math.sqrt(area)\nprint(side)\nprint(side * side)",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "Area",
+       "क्षेत्रफल"
+      ],
+      "value": "49",
+      "pick": [
+       [
+        "49",
+        "49"
+       ],
+       [
+        "81",
+        "81"
+       ],
+       [
+        "50",
+        "50"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "open the maths box",
+       "गणित का डिब्बा खोलो"
+      ],
+      "say": [
+       "One time, at the top.",
+       "एक ही बार, सबसे ऊपर।"
+      ]
+     },
+     {
+      "l": 2,
+      "do": [
+       "put {a} into area",
+       "area में {a} रखो"
+      ],
+      "say": [
+       "The area of a square floor.",
+       "एक चौकोर फ़र्श का क्षेत्रफल।"
+      ],
+      "set": {
+       "area": [
+        "{a}",
+        "int"
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "do": [
+       "square root of {a}, keep it in side",
+       "{a} का वर्गमूल, side में रखो"
+      ],
+      "say": [
+       "Which number times itself gives {a}? The answer is always a *float*.",
+       "कौन-सा number ख़ुद से गुणा होकर {a} देता है? जवाब हमेशा *float* होता है।"
+      ],
+      "set": {
+       "side": [
+        "{=Number.isInteger(Math.sqrt(Number(a)))?Math.sqrt(Number(a))+'.0':Math.sqrt(Number(a))}",
+        "float"
+       ]
+      }
+     },
+     {
+      "l": 4,
+      "do": [
+       "show side",
+       "side दिखाओ"
+      ],
+      "say": [
+       "So long is one side.",
+       "एक भुजा इतनी लंबी है।"
+      ],
+      "out": "{=Number.isInteger(Math.sqrt(Number(a)))?Math.sqrt(Number(a))+'.0':Math.sqrt(Number(a))}\n",
+      "from": "side"
+     },
+     {
+      "l": 5,
+      "do": [
+       "side * side, show it",
+       "side * side, दिखाओ"
+      ],
+      "say": [
+       "The proof: back at {a}.",
+       "जाँच: वापस {a} पर आ गए।"
+      ],
+      "out": "{a}.0\n",
+      "from": "side",
+      "when": "a!=='50'"
+     },
+     {
+      "l": 5,
+      "do": [
+       "side * side, show it",
+       "side * side, दिखाओ"
+      ],
+      "say": [
+       "Only *nearly* 50. A float cannot keep endless digits.",
+       "50 के *बहुत पास*, पर पूरा 50 नहीं। float में अनगिनत अंक नहीं आ सकते।"
+      ],
+      "out": "{=Math.sqrt(50)*Math.sqrt(50)}\n",
+      "from": "side",
+      "when": "a==='50'"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Equal packs",
+     "बराबर packets"
+    ],
+    "code": "import math\npacks = math.gcd({a}, {b})\nprint(packs)\nprint({a} // packs, {b} // packs)",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "Toffees",
+       "toffees"
+      ],
+      "value": 24,
+      "num": 1,
+      "min": 1,
+      "top": 500
+     },
+     {
+      "id": "b",
+      "label": [
+       "Balloons",
+       "ग़ुब्बारे"
+      ],
+      "value": "18",
+      "pick": [
+       [
+        "18",
+        "18"
+       ],
+       [
+        "30",
+        "30"
+       ],
+       [
+        "7",
+        "7"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "do": [
+       "open the maths box",
+       "गणित का डिब्बा खोलो"
+      ],
+      "say": [
+       "The tool gcd is inside.",
+       "gcd नाम का औज़ार इसी में है।"
+      ]
+     },
+     {
+      "l": 2,
+      "do": [
+       "biggest number that divides {a} and {b}",
+       "सबसे बड़ा number, जो {a} और {b} दोनों को पूरा बाँटे"
+      ],
+      "say": [
+       "In school this is called *HCF*.",
+       "school में इसे *HCF*, यानी महत्तम समापवर्तक कहते हैं।"
+      ],
+      "set": {
+       "packs": [
+        "{=(function g(x,y){return y?g(y,x%y):x})(a,Number(b))}",
+        "int"
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "do": [
+       "show packs",
+       "packs दिखाओ"
+      ],
+      "say": [
+       "So many equal packs, and *nothing is left over*.",
+       "इतने बराबर packets, और *कुछ नहीं बचता*।"
+      ],
+      "out": "{=(function g(x,y){return y?g(y,x%y):x})(a,Number(b))}\n",
+      "from": "packs",
+      "when": "(function g(x,y){return y?g(y,x%y):x})(a,Number(b))!==1"
+     },
+     {
+      "l": 3,
+      "do": [
+       "show packs",
+       "packs दिखाओ"
+      ],
+      "say": [
+       "Only 1. These two numbers *share no* bigger divisor.",
+       "सिर्फ़ 1। इन दोनों को पूरा बाँटने वाला इससे बड़ा कोई number *नहीं है*।"
+      ],
+      "out": "1\n",
+      "from": "packs",
+      "when": "(function g(x,y){return y?g(y,x%y):x})(a,Number(b))===1"
+     },
+     {
+      "l": 4,
+      "do": [
+       "share both, show it",
+       "दोनों को बाँटो, दिखाओ"
+      ],
+      "say": [
+       "This goes into every pack.",
+       "हर packet में इतना जाएगा।"
+      ],
+      "out": "{=a/(function g(x,y){return y?g(y,x%y):x})(a,Number(b))} {=Number(b)/(function g(x,y){return y?g(y,x%y):x})(a,Number(b))}\n",
+      "from": "packs"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "field",
+   "level": 1,
+   "title": [
+    "How long is one side?",
+    "एक भुजा कितनी लंबी है?"
+   ],
+   "goal": [
+    "You know the area of a square field. The square root gives the side.",
+    "एक चौकोर खेत का क्षेत्रफल पता है। वर्गमूल से उसकी भुजा मिलती है।"
+   ],
+   "code": "import math\narea = 1600\nside = math.sqrt(area)\nprint(\"One side:\", side, \"m\")\nprint(\"Fence:\", 4 * side, \"m\")",
+   "lines": [
+    [
+     1,
+     [
+      "Open the box.",
+      "डिब्बा खोलिए।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The area in square metres.",
+      "क्षेत्रफल, वर्ग metre में।"
+     ]
+    ],
+    [
+     3,
+     [
+      "40 times 40 is 1600.",
+      "40 गुणा 40, यानी 1600।"
+     ]
+    ],
+    [
+     4,
+     [
+      "The answer is a float: 40.0.",
+      "जवाब float में है: 40.0।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Four sides need a fence.",
+      "चारों तरफ़ बाड़ लगेगी।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "paint",
+   "level": 1,
+   "title": [
+    "Buy enough paint",
+    "रंग कम न पड़े"
+   ],
+   "goal": [
+    "Nobody sells three quarters of a tin. Round up with ceil.",
+    "पौना डिब्बा कोई नहीं बेचता। इसलिए ceil से ऊपर round कीजिए।"
+   ],
+   "code": "import math\nwall = 46\none_tin = 8\nneed = wall / one_tin\nprint(need)\nprint(\"Full tins used:\", math.floor(need))\nprint(\"Tins to buy:\", math.ceil(need))",
+   "lines": [
+    [
+     1,
+     [
+      "Open the box.",
+      "डिब्बा खोलिए।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The wall in square metres.",
+      "दीवार, वर्ग metre में।"
+     ]
+    ],
+    [
+     3,
+     [
+      "One tin is enough for 8.",
+      "एक डिब्बा 8 के लिए काफ़ी है।"
+     ]
+    ],
+    [
+     4,
+     [
+      "46 / 8.",
+      "46 / 8।"
+     ]
+    ],
+    [
+     5,
+     [
+      "5.75 tins.",
+      "5.75 डिब्बे।"
+     ]
+    ],
+    [
+     6,
+     [
+      "Down: 5.",
+      "नीचे: 5।"
+     ]
+    ],
+    [
+     7,
+     [
+      "Up: 6.",
+      "ऊपर: 6।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "garden",
+   "level": 2,
+   "title": [
+    "A round flower bed",
+    "गोल क्यारी"
+   ],
+   "goal": [
+    "pi is a value in the box. You need it for everything that is round.",
+    "pi डिब्बे में रखी एक value है। हर गोल चीज़ के लिए यह चाहिए।"
+   ],
+   "code": "import math\nradius = 3\nborder = 2 * math.pi * radius\narea = math.pi * radius ** 2\nprint(border)\nprint(\"Bricks around:\", math.ceil(border / 0.2))\nprint(\"Area:\", round(area, 1))",
+   "lines": [
+    [
+     1,
+     [
+      "Open the box.",
+      "डिब्बा खोलिए।"
+     ]
+    ],
+    [
+     2,
+     [
+      "From the middle to the edge: 3 m.",
+      "बीच से किनारे तक: 3 m।"
+     ]
+    ],
+    [
+     3,
+     [
+      "The way around the circle.",
+      "गोले के चारों तरफ़ की लंबाई।"
+     ]
+    ],
+    [
+     4,
+     [
+      "The area inside.",
+      "अंदर का क्षेत्रफल।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Many digits, because pi has no end.",
+      "बहुत सारे अंक, क्योंकि pi कभी ख़त्म नहीं होता।"
+     ]
+    ],
+    [
+     6,
+     [
+      "One brick is 0.2 m long. Round up.",
+      "एक ईंट 0.2 m लंबी है। ऊपर round कीजिए।"
+     ]
+    ],
+    [
+     7,
+     [
+      "round() needs no import.",
+      "round() के लिए import नहीं चाहिए।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "photo",
+   "level": 2,
+   "title": [
+    "Five friends, one photo",
+    "पाँच दोस्त, एक photo"
+   ],
+   "goal": [
+    "In how many orders can they stand? 5 * 4 * 3 * 2 * 1. This is called a factorial.",
+    "वे कितने अलग क्रम में खड़े हो सकते हैं? 5 * 4 * 3 * 2 * 1। इसे factorial कहते हैं।"
+   ],
+   "code": "import math\nprint(5 * 4 * 3 * 2 * 1)\nprint(math.factorial(5))\nprint(\"Ten friends:\", math.factorial(10))",
+   "lines": [
+    [
+     1,
+     [
+      "Open the box.",
+      "डिब्बा खोलिए।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The long way: 120.",
+      "लंबा तरीक़ा: 120।"
+     ]
+    ],
+    [
+     3,
+     [
+      "The same with one tool.",
+      "वही काम, एक औज़ार से।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Five more friends, and there are more than 36 lakh ways!",
+      "बस पाँच दोस्त और, और 36 लाख से ज़्यादा तरीक़े!"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "gifts",
+   "level": 3,
+   "title": [
+    "The same gift for every child",
+    "हर बच्चे को एक जैसा तोहफ़ा"
+   ],
+   "goal": [
+    "84 pencils and 60 erasers. How many equal gift bags can you make, with nothing left over?",
+    "84 pencils और 60 erasers। कितने एक जैसे gift bags बनेंगे कि कुछ न बचे?"
+   ],
+   "code": "import math\npencils = 84\nerasers = 60\nbags = math.gcd(pencils, erasers)\nprint(\"Bags:\", bags)\nprint(\"Pencils in each:\", pencils // bags)\nprint(\"Erasers in each:\", erasers // bags)",
+   "lines": [
+    [
+     1,
+     [
+      "Open the box.",
+      "डिब्बा खोलिए।"
+     ]
+    ],
+    [
+     2,
+     [
+      "All pencils.",
+      "सारी pencils।"
+     ]
+    ],
+    [
+     3,
+     [
+      "All erasers.",
+      "सारे erasers।"
+     ]
+    ],
+    [
+     4,
+     [
+      "The biggest number that divides both.",
+      "सबसे बड़ा number, जो दोनों को पूरा बाँटे।"
+     ]
+    ],
+    [
+     5,
+     [
+      "12 bags.",
+      "12 bags।"
+     ]
+    ],
+    [
+     6,
+     [
+      "7 pencils.",
+      "7 pencils।"
+     ]
+    ],
+    [
+     7,
+     [
+      "5 erasers.",
+      "5 erasers।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "cable",
+   "level": 4,
+   "title": [
+    "Cable across the playground",
+    "मैदान के आर-पार तार"
+   ],
+   "goal": [
+    "From corner to corner is the shortest way. Pythagoras and two tools of the box find how much to buy.",
+    "कोने से कोने तक का रास्ता सबसे छोटा है। Pythagoras और डिब्बे के दो औज़ार बता देंगे कि कितना ख़रीदना है।"
+   ],
+   "code": "import math\nlength = 80\nwidth = 60\nacross = math.sqrt(length ** 2 + width ** 2)\nrolls = math.ceil(across / 30)\nprint(\"Corner to corner:\", across, \"m\")\nprint(\"Rolls of 30 m:\", rolls)\nprint(\"Left over:\", rolls * 30 - across, \"m\")",
+   "lines": [
+    [
+     1,
+     [
+      "Open the box.",
+      "डिब्बा खोलिए।"
+     ]
+    ],
+    [
+     2,
+     [
+      "One side.",
+      "एक भुजा।"
+     ]
+    ],
+    [
+     3,
+     [
+      "The other side.",
+      "दूसरी भुजा।"
+     ]
+    ],
+    [
+     4,
+     [
+      "First the two squares, then their sum, then the root.",
+      "पहले दोनों के वर्ग, फिर जोड़, फिर वर्गमूल।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Three rolls are too short, so 4.",
+      "तीन rolls कम पड़ेंगे, इसलिए 4।"
+     ]
+    ],
+    [
+     6,
+     [
+      "100.0 m.",
+      "100.0 m।"
+     ]
+    ],
+    [
+     7,
+     [
+      "Four rolls.",
+      "चार rolls।"
+     ]
+    ],
+    [
+     8,
+     [
+      "20 m remain.",
+      "20 m बचता है।"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# Change the number. Which line changes first?\nimport math\nnumber = 10\nprint(math.sqrt(number))\nprint(math.floor(number / 3))\nprint(math.ceil(number / 3))",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "field",
+   "title": [
+    "A chessboard",
+    "शतरंज की board"
+   ],
+   "text": [
+    "A chessboard has 64 squares. How many are in one row? Something is missing at the top.",
+    "शतरंज की board में 64 खाने होते हैं। एक row में कितने हैं? सबसे ऊपर कुछ छूट गया है।"
+   ],
+   "start": "squares = 64\nprint(\"In one row:\", math.sqrt(squares))\n",
+   "solution": "import math\nsquares = 64\nprint(\"In one row:\", math.sqrt(squares))",
+   "hint": [
+    "The box is still closed. Which line opens it?",
+    "डिब्बा अभी बंद है। कौन-सी line उसे खोलती है?"
+   ],
+   "cases": [
+    {
+     "squares": "100"
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "paint",
+   "title": [
+    "Enough plates",
+    "plates कम न पड़ें"
+   ],
+   "text": [
+    "50 guests come, and plates are sold in packs of 12. With 4 packs two people get no plate.",
+    "50 मेहमान आएँगे, और plates 12-12 के pack में मिलती हैं। 4 pack लेने पर दो लोगों को plate नहीं मिलेगी।"
+   ],
+   "start": "import math\nguests = 50\npacks = math.floor(guests / 12)\nprint(\"Packs:\", packs)\n",
+   "solution": "import math\nguests = 50\npacks = math.ceil(guests / 12)\nprint(\"Packs:\", packs)",
+   "hint": [
+    "Go up like a ceiling, not down like the floor.",
+    "छत की तरह ऊपर जाइए, फ़र्श की तरह नीचे नहीं।"
+   ],
+   "cases": [
+    {
+     "guests": "60"
+    },
+    {
+     "guests": "61"
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "garden",
+   "title": [
+    "Lace for a round cake",
+    "गोल cake के लिए lace"
+   ],
+   "text": [
+    "The program uses 3 for pi, so the lace is too short. Use the real pi.",
+    "program में pi की जगह 3 है, इसलिए lace छोटी पड़ जाती है। असली pi लगाइए।"
+   ],
+   "start": "import math\nradius = 10\nlace = 2 * 3 * radius\nprint(\"Lace in cm:\", math.ceil(lace))\n",
+   "solution": "import math\nradius = 10\nlace = 2 * math.pi * radius\nprint(\"Lace in cm:\", math.ceil(lace))",
+   "hint": [
+    "math.pi, without brackets.",
+    "math.pi, बिना brackets के।"
+   ],
+   "cases": [
+    {
+     "radius": "14"
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "photo",
+   "title": [
+    "Seven books on a shelf",
+    "shelf पर सात किताबें"
+   ],
+   "text": [
+    "In how many orders can seven books stand? 7 * 7 is wrong.",
+    "सात किताबें कितने अलग क्रम में रखी जा सकती हैं? 7 * 7 ग़लत है।"
+   ],
+   "start": "import math\nbooks = 7\nprint(\"Orders:\", books * books)\n",
+   "solution": "import math\nbooks = 7\nprint(\"Orders:\", math.factorial(books))",
+   "hint": [
+    "7 * 6 * 5 * 4 * 3 * 2 * 1 has its own tool.",
+    "7 * 6 * 5 * 4 * 3 * 2 * 1 के लिए एक अलग औज़ार है।"
+   ],
+   "cases": [
+    {
+     "books": "3"
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "gifts",
+   "title": [
+    "Tiles for the kitchen",
+    "रसोई की tiles"
+   ],
+   "text": [
+    "The floor is 360 cm by 280 cm. Find the biggest square tile that fits without cutting.",
+    "फ़र्श 360 cm गुणा 280 cm का है। सबसे बड़ी चौकोर tile कौन-सी होगी, जिसे काटना न पड़े?"
+   ],
+   "start": "import math\nlong = 360\nwide = 280\ntile = 10\nprint(\"Tile:\", tile, \"cm\")\nprint(\"Tiles:\", (long // tile) * (wide // tile))\n",
+   "solution": "import math\nlong = 360\nwide = 280\ntile = math.gcd(long, wide)\nprint(\"Tile:\", tile, \"cm\")\nprint(\"Tiles:\", (long // tile) * (wide // tile))",
+   "hint": [
+    "The tile must divide both sides, and it should be as big as possible.",
+    "tile से दोनों तरफ़ पूरी बँटनी चाहिए, और वह जितनी हो सके उतनी बड़ी हो।"
+   ],
+   "cases": [
+    {
+     "wide": "300"
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "like": "cable",
+   "title": [
+    "How long must the ladder be?",
+    "सीढ़ी कितनी लंबी हो?"
+   ],
+   "text": [
+    "The window is 8 m high, and the ladder stands 3 m away from the wall. Ladders are sold in whole metres.",
+    "खिड़की 8 m ऊपर है, और सीढ़ी दीवार से 3 m दूर टिकी है। सीढ़ियाँ पूरे metre में मिलती हैं।"
+   ],
+   "start": "import math\nhigh = 8\naway = 3\nladder = high + away\nprint(\"Buy a ladder of\", ladder, \"m\")\n",
+   "solution": "import math\nhigh = 8\naway = 3\nladder = math.ceil(math.sqrt(high ** 2 + away ** 2))\nprint(\"Buy a ladder of\", ladder, \"m\")",
+   "hint": [
+    "First math.sqrt(high ** 2 + away ** 2), then round it up.",
+    "पहले math.sqrt(high ** 2 + away ** 2), फिर उसे ऊपर round कीजिए।"
+   ],
+   "cases": [
+    {
+     "high": "4"
+    },
+    {
+     "high": "12",
+     "away": "5"
+    }
+   ]
+  }
+ ],
+ "hero": "import math\nprint(math.sqrt(49))\nprint(math.ceil(4.2))\nprint(math.floor(4.2))"
+}

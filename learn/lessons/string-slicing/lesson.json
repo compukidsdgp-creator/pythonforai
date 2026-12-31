@@ -1,0 +1,964 @@
+{
+ "updated": "2026-12-31",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "16-minute lesson, then 6 challenges",
+  "16 minute का lesson, फिर 6 challenges"
+ ],
+ "play_input": "",
+ "slug": "string-slicing",
+ "title": "Python string slicing: start, stop, step and reverse a string",
+ "name": "String slicing",
+ "description": "Cut a piece out of a text with [start:stop:step], take the last four digits and reverse a string. Animation, 6 programs and 6 challenges. Free, English and Hindi.",
+ "h1": [
+  "Cut a piece of text",
+  "text का टुकड़ा काटिए"
+ ],
+ "dek": [
+  "Two numbers and a colon cut out any piece. Python begins at start and ends just before stop.",
+  "दो numbers और एक colon से कोई भी टुकड़ा कट जाता है। Python start से शुरू करता है और stop से ठीक पहले रुकता है।"
+ ],
+ "need": [
+  "You should know string indexing with 0 and -1.",
+  "आपको 0 और -1 वाली string indexing आनी चाहिए।"
+ ],
+ "explain": [
+  "Start is in, stop is out",
+  "start अंदर, stop बाहर"
+ ],
+ "intro": [
+  [
+   "word[1:4] gives the letters at 1, 2 and 3. The letter at 4 is not in the piece. So 4 - 1 = 3 tells you how long it is.",
+   "word[1:4] से 1, 2 और 3 वाले अक्षर मिलते हैं। 4 वाला अक्षर टुकड़े में नहीं आता। इसलिए 4 - 1 = 3 बताता है कि टुकड़ा कितना लंबा है।"
+  ],
+  [
+   "Leave out start, and Python begins at the first letter. Leave out stop, and it goes to the end. Minus numbers count from the end: word[-4:] is the last four.",
+   "start न लिखें, तो Python पहले अक्षर से शुरू करता है। stop न लिखें, तो आख़िर तक जाता है। minus वाले numbers आख़िर से गिनते हैं: word[-4:] यानी आख़िरी चार।"
+  ],
+  [
+   "A third number is the step. word[::2] takes every second letter, and word[::-1] walks backwards. A slice never gives an IndexError, and the old string stays as it was.",
+   "तीसरा number step है। word[::2] हर दूसरा अक्षर लेता है, और word[::-1] उल्टा चलता है। slice से कभी IndexError नहीं आता, और पुरानी string वैसी ही रहती है।"
+  ]
+ ],
+ "anatomy": {
+  "code": "word[1:6:2]",
+  "parts": [
+   [
+    "1",
+    [
+     "Start: the first letter that you get.",
+     "start: पहला अक्षर, जो मिलेगा।"
+    ]
+   ],
+   [
+    ":6",
+    [
+     "Stop: Python ends just before it.",
+     "stop: Python इससे ठीक पहले रुक जाता है।"
+    ]
+   ],
+   [
+    ":2",
+    [
+     "Step: how far to go each time. Without it: 1.",
+     "step: हर बार कितना आगे जाना है। न लिखें, तो 1।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "Cut it in your head",
+   "मन में काटिए"
+  ],
+  "text": [
+   "word = \"RAINBOW\" has seven letters.",
+   "word = \"RAINBOW\" में सात अक्षर हैं।"
+  ],
+  "rows": [
+   [
+    "word[0:4]",
+    [
+     "RAIN"
+    ]
+   ],
+   [
+    "word[4:]",
+    [
+     "BOW"
+    ]
+   ],
+   [
+    "word[-3:]",
+    [
+     "BOW"
+    ]
+   ],
+   [
+    "word[:-3]",
+    [
+     "RAIN"
+    ]
+   ],
+   [
+    "word[::-1]",
+    [
+     "WOBNIAR"
+    ]
+   ],
+   [
+    "word[2:99]",
+    [
+     "INBOW"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "word = \"sunflower\"\nprint(word[0:2])",
+   "good": "word = \"sunflower\"\nprint(word[0:3])",
+   "text": [
+    "You want sun, but stop is not included. For three letters from 0 write 0:3.",
+    "आपको sun चाहिए, पर stop वाला अक्षर शामिल नहीं होता। 0 से तीन अक्षरों के लिए 0:3 लिखिए।"
+   ]
+  },
+  {
+   "bad": "word = \"sunflower\"\nprint(word[-3])",
+   "good": "word = \"sunflower\"\nprint(word[-3:])",
+   "text": [
+    "Without the colon you get only one letter. With it you get the last three.",
+    "colon के बिना सिर्फ़ एक अक्षर मिलता है। colon के साथ आख़िरी तीन।"
+   ]
+  },
+  {
+   "bad": "word = \"sunflower\"\nword[3:]\nprint(word)",
+   "good": "word = \"sunflower\"\nword = word[3:]\nprint(word)",
+   "text": [
+    "A slice makes a new string and does not change the old one. Keep the piece in a variable.",
+    "slice एक नई string बनाता है और पुरानी को नहीं बदलता। टुकड़े को variable में रखिए।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "scene",
+  "look": "strip",
+  "title": [
+   "Move the knife",
+   "चाकू चलाइए"
+  ],
+  "lead": [
+   "Change start and stop. What happens when stop is too big, or smaller than start?",
+   "start और stop बदलिए। stop बहुत बड़ा हो, या start से छोटा हो, तब क्या होता है?"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "Start and stop",
+     "start और stop"
+    ],
+    "code": "word = \"{w}\"\nprint(word[{a}:{b}])",
+    "fields": [
+     {
+      "id": "w",
+      "label": [
+       "word",
+       "word"
+      ],
+      "value": "sandstorm",
+      "max": 11
+     },
+     {
+      "id": "a",
+      "label": [
+       "start",
+       "start"
+      ],
+      "value": 4,
+      "num": 1,
+      "min": 0,
+      "top": 12
+     },
+     {
+      "id": "b",
+      "label": [
+       "stop",
+       "stop"
+      ],
+      "value": 9,
+      "num": 1,
+      "min": 0,
+      "top": 12
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "Every letter has its index.",
+       "हर अक्षर का अपना index है।"
+      ],
+      "set": {
+       "word": "\"{w}\""
+      },
+      "strip": {
+       "rows": [
+        [
+         "word",
+         "{w}",
+         "0",
+         ""
+        ]
+       ],
+       "head": "{=[...w].map((x,i)=>i).join('|')+'|'}"
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "Begin at *{a}*{=b>w.length?'. The word ends before '+b+', and Python *does not mind*':', and end just before *'+b+'*'}.",
+       "*{a}* से शुरू{=b>w.length?'। शब्द '+b+' से पहले ही ख़त्म है, और Python को इससे *कोई परेशानी नहीं*':', और *'+b+'* से ठीक पहले ख़त्म'}।"
+      ],
+      "when": "w.slice(a,Math.max(a,b))!==''",
+      "q": [
+       "\"{w}\"[{a}:{b}] == \"{=w.slice(a,Math.max(a,b))}\"",
+       "True"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "word",
+         "{w}",
+         "0",
+         "{=[...w].map((x,i)=>i).filter(i=>i>=a&&i<b).join(',')}"
+        ],
+        [
+         "piece",
+         "{=w.slice(a,Math.max(a,b))}",
+         "{a}",
+         "",
+         "ok"
+        ]
+       ],
+       "head": "{=[...w].map((x,i)=>i).join('|')+'|'}"
+      },
+      "out": "{=w.slice(a,Math.max(a,b))}\n"
+     },
+     {
+      "l": 2,
+      "say": [
+       "There is *nothing* from {a} to {b}. You get an *empty* string, and no error.",
+       "{a} से {b} तक *कुछ नहीं* है। एक *ख़ाली* string मिलती है, error नहीं।"
+      ],
+      "when": "w.slice(a,Math.max(a,b))===''",
+      "strip": {
+       "rows": [
+        [
+         "word",
+         "{w}",
+         "0",
+         "",
+         "no"
+        ]
+       ],
+       "head": "{=[...w].map((x,i)=>i).join('|')+'|'}"
+      },
+      "out": "\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Leave one out",
+     "एक छोड़ दीजिए"
+    ],
+    "code": "word = \"{w}\"\nprint(word{s})",
+    "fields": [
+     {
+      "id": "w",
+      "label": [
+       "word",
+       "word"
+      ],
+      "value": "notebook",
+      "pick": [
+       [
+        "notebook",
+        "notebook"
+       ],
+       [
+        "football",
+        "football"
+       ],
+       [
+        "teapot",
+        "teapot"
+       ]
+      ]
+     },
+     {
+      "id": "s",
+      "label": [
+       "Slice",
+       "slice"
+      ],
+      "value": "[:3]",
+      "pick": [
+       [
+        "[:3]",
+        "[:3]"
+       ],
+       [
+        "[3:]",
+        "[3:]"
+       ],
+       [
+        "[-3:]",
+        "[-3:]"
+       ],
+       [
+        "[:-3]",
+        "[:-3]"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "The whole word.",
+       "पूरा शब्द।"
+      ],
+      "set": {
+       "word": "\"{w}\""
+      },
+      "strip": {
+       "rows": [
+        [
+         "word",
+         "{w}",
+         "0",
+         ""
+        ]
+       ],
+       "head": "{=s.includes('-')?[...w].map((x,i)=>i-w.length).join('|')+'|':[...w].map((x,i)=>i).join('|')+'|'}"
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "{=({'[:3]':'No start: from the *beginning*, and end just before 3.','[3:]':'No stop: from 3 *to the end*.','[-3:]':'The *last three* letters.','[:-3]':'Everything *without* the last three.'})[s]}",
+       "{=({'[:3]':'start नहीं है: *शुरू* से, 3 से पहले तक।','[3:]':'stop नहीं है: 3 से *आख़िर तक*।','[-3:]':'*आख़िरी तीन* अक्षर।','[:-3]':'आख़िरी तीन को *छोड़कर* सब।'})[s]}"
+      ],
+      "q": [
+       "\"{w}\"{s} == \"{=({'[:3]':w.slice(0,3),'[3:]':w.slice(3),'[-3:]':w.slice(-3),'[:-3]':w.slice(0,-3)})[s]}\"",
+       "True"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "word",
+         "{w}",
+         "0",
+         "{=[...w].map((x,i)=>i).filter(i=>({'[:3]':i<3,'[3:]':i>2,'[-3:]':i>=w.length-3,'[:-3]':i<w.length-3})[s]).join(',')}"
+        ],
+        [
+         "piece",
+         "{=({'[:3]':w.slice(0,3),'[3:]':w.slice(3),'[-3:]':w.slice(-3),'[:-3]':w.slice(0,-3)})[s]}",
+         "{=s==='[3:]'?3:s==='[-3:]'?w.length-3:0}",
+         "",
+         "ok"
+        ]
+       ],
+       "head": "{=s.includes('-')?[...w].map((x,i)=>i-w.length).join('|')+'|':[...w].map((x,i)=>i).join('|')+'|'}"
+      },
+      "out": "{=({'[:3]':w.slice(0,3),'[3:]':w.slice(3),'[-3:]':w.slice(-3),'[:-3]':w.slice(0,-3)})[s]}\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Step",
+     "step"
+    ],
+    "code": "word = \"{w}\"\nprint(word[::{s}])",
+    "fields": [
+     {
+      "id": "w",
+      "label": [
+       "word",
+       "word"
+      ],
+      "value": "stressed",
+      "max": 11
+     },
+     {
+      "id": "s",
+      "label": [
+       "step",
+       "step"
+      ],
+      "value": "-1",
+      "pick": [
+       [
+        "-1",
+        "-1"
+       ],
+       [
+        "2",
+        "2"
+       ],
+       [
+        "3",
+        "3"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "No start and no stop, so the *whole* word.",
+       "न start, न stop, यानी *पूरा* शब्द।"
+      ],
+      "set": {
+       "word": "\"{w}\""
+      },
+      "strip": {
+       "rows": [
+        [
+         "word",
+         "{w}",
+         "0",
+         ""
+        ]
+       ],
+       "head": "{=[...w].map((x,i)=>i).join('|')+'|'}"
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "Step -1 walks from the end to the start: the word is *reversed*.",
+       "step -1 आख़िर से शुरू की तरफ़ चलता है: शब्द *उल्टा* हो गया।"
+      ],
+      "when": "s==='-1'",
+      "q": [
+       "\"{w}\"[::-1] == \"{=[...w].reverse().join('')}\"",
+       "True"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "word",
+         "{w}",
+         "0",
+         ""
+        ],
+        [
+         "result",
+         "{=[...w].reverse().join('')}",
+         "0",
+         "",
+         "ok"
+        ]
+       ],
+       "head": "{=[...w].map((x,i)=>i).join('|')+'|'}"
+      },
+      "out": "{=[...w].reverse().join('')}\n"
+     },
+     {
+      "l": 2,
+      "say": [
+       "Every *{=s==='2'?'second':'third'}* letter, beginning with the first.",
+       "हर *{=s==='2'?'दूसरा':'तीसरा'}* अक्षर, पहले से शुरू करके।"
+      ],
+      "when": "s!=='-1'",
+      "q": [
+       "\"{w}\"[::{s}] == \"{=[...w].map((x,i)=>i).filter(i=>i%Number(s)===0).map(i=>w[i]).join('')}\"",
+       "True"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "word",
+         "{w}",
+         "0",
+         "{=[...w].map((x,i)=>i).filter(i=>i%Number(s)===0).join(',')}"
+        ],
+        [
+         "result",
+         "{=[...w].map((x,i)=>i).filter(i=>i%Number(s)===0).map(i=>w[i]).join('')}",
+         "0",
+         "",
+         "ok"
+        ]
+       ],
+       "head": "{=[...w].map((x,i)=>i).join('|')+'|'}"
+      },
+      "out": "{=[...w].map((x,i)=>i).filter(i=>i%Number(s)===0).map(i=>w[i]).join('')}\n"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "date",
+   "level": 1,
+   "title": [
+    "Take a date apart",
+    "तारीख़ के टुकड़े"
+   ],
+   "goal": [
+    "Year, month and day always stand at the same places.",
+    "साल, महीना और दिन हमेशा एक ही जगह होते हैं।"
+   ],
+   "code": "date = \"2027-08-15\"\nyear = date[0:4]\nmonth = date[5:7]\nday = date[8:10]\nprint(day + \"/\" + month + \"/\" + year)",
+   "lines": [
+    [
+     1,
+     [
+      "Four digits, a dash, two digits, a dash, two digits.",
+      "चार अंक, dash, दो अंक, dash, दो अंक।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Index 0, 1, 2, 3.",
+      "index 0, 1, 2, 3।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Index 5 and 6. The dash at 4 is left out.",
+      "index 5 और 6। 4 वाला dash छूट गया।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Index 8 and 9.",
+      "index 8 और 9।"
+     ]
+    ],
+    [
+     5,
+     [
+      "The Indian way to write it.",
+      "हमारे यहाँ लिखने का तरीक़ा।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "card",
+   "level": 1,
+   "title": [
+    "Hide a card number",
+    "card number छिपाइए"
+   ],
+   "goal": [
+    "A receipt shows only the last four digits. The rest becomes X.",
+    "रसीद पर सिर्फ़ आख़िरी चार अंक दिखते हैं। बाक़ी X बन जाते हैं।"
+   ],
+   "code": "card = \"4000123456789010\"\nlast = card[-4:]\nhidden = \"X\" * (len(card) - 4) + last\nprint(hidden)",
+   "lines": [
+    [
+     1,
+     [
+      "An invented number with 16 digits.",
+      "16 अंकों का एक बनाया हुआ number।"
+     ]
+    ],
+    [
+     2,
+     [
+      "From -4 to the end.",
+      "-4 से आख़िर तक।"
+     ]
+    ],
+    [
+     3,
+     [
+      "12 times X, and then the four digits.",
+      "12 बार X, और फिर वे चार अंक।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Safe to print.",
+      "अब print करना सुरक्षित है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "codes",
+   "level": 2,
+   "title": [
+    "Short names for the timetable",
+    "timetable के लिए छोटे नाम"
+   ],
+   "goal": [
+    "[:3] takes the first three letters. It works for every subject in the list.",
+    "[:3] पहले तीन अक्षर लेता है। list के हर विषय पर यह चलता है।"
+   ],
+   "code": "subjects = [\"History\", \"Physics\", \"Art\"]\nfor subject in subjects:\n    print(subject[:3] + \" | \" + subject)",
+   "lines": [
+    [
+     1,
+     [
+      "Three subjects.",
+      "तीन विषय।"
+     ]
+    ],
+    [
+     2,
+     [
+      "One after the other.",
+      "एक के बाद एक।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Art has only three letters. That is no problem.",
+      "Art में तीन ही अक्षर हैं। कोई दिक़्क़त नहीं।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "secret",
+   "level": 3,
+   "title": [
+    "Read the secret message",
+    "गुप्त संदेश पढ़िए"
+   ],
+   "goal": [
+    "Between the real letters there is always one false letter. Step 2 jumps over it.",
+    "हर असली अक्षर के बाद एक नक़ली अक्षर है। step 2 उसे छोड़ देता है।"
+   ],
+   "code": "message = \"rauknx nfwagsbt\"\nreal = message[::2]\nfalse = message[1::2]\nprint(real)\nprint(false)\nprint(len(real) + len(false) == len(message))",
+   "lines": [
+    [
+     1,
+     [
+      "Who can read this?",
+      "इसे कौन पढ़ पाएगा?"
+     ]
+    ],
+    [
+     2,
+     [
+      "Index 0, 2, 4 and so on.",
+      "index 0, 2, 4 और आगे।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Index 1, 3, 5 and so on.",
+      "index 1, 3, 5 और आगे।"
+     ]
+    ],
+    [
+     4,
+     [
+      "run fast",
+      "run fast"
+     ]
+    ],
+    [
+     5,
+     [
+      "The false letters.",
+      "नक़ली अक्षर।"
+     ]
+    ],
+    [
+     6,
+     [
+      "Together they are the whole message: True.",
+      "दोनों मिलाकर पूरा संदेश: True।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "mirror",
+   "level": 3,
+   "title": [
+    "The same from both sides",
+    "दोनों तरफ़ से एक जैसा"
+   ],
+   "goal": [
+    "A word like madam is called a palindrome. One slice is enough to test it.",
+    "madam जैसे शब्द को palindrome कहते हैं। जाँचने के लिए एक slice काफ़ी है।"
+   ],
+   "code": "words = [\"madam\", \"radio\", \"level\"]\nfor word in words:\n    back = word[::-1]\n    if word == back:\n        print(word, \"is a mirror word\")\n    else:\n        print(word, \"becomes\", back)",
+   "lines": [
+    [
+     1,
+     [
+      "Three words.",
+      "तीन शब्द।"
+     ]
+    ],
+    [
+     2,
+     [
+      "One at a time.",
+      "एक-एक करके।"
+     ]
+    ],
+    [
+     3,
+     [
+      "The reversed word.",
+      "उल्टा किया हुआ शब्द।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Is it still the same?",
+      "क्या यह अब भी वही है?"
+     ]
+    ],
+    [
+     5,
+     [
+      "madam and level.",
+      "madam और level।"
+     ]
+    ],
+    [
+     7,
+     [
+      "radio becomes oidar.",
+      "radio बन जाता है oidar।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "preview",
+   "level": 4,
+   "title": [
+    "Cut long titles for a phone",
+    "phone के लिए लंबे titles काटिए"
+   ],
+   "goal": [
+    "A small screen shows only 18 signs. Short titles stay whole, long ones get three dots.",
+    "छोटी screen पर सिर्फ़ 18 चिह्न आते हैं। छोटे titles पूरे रहते हैं, लंबे titles के बाद तीन dots आते हैं।"
+   ],
+   "code": "titles = [\"Monsoon alert\", \"How to grow tomatoes at home\", \"New metro line\"]\nroom = 18\nfor title in titles:\n    if len(title) > room:\n        title = title[:room - 3] + \"...\"\n    print(title)",
+   "lines": [
+    [
+     1,
+     [
+      "Titles of different length.",
+      "अलग-अलग लंबाई के titles।"
+     ]
+    ],
+    [
+     2,
+     [
+      "So much fits.",
+      "इतना ही आता है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "One title at a time.",
+      "एक-एक title।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Too long?",
+      "बहुत लंबा है?"
+     ]
+    ],
+    [
+     5,
+     [
+      "Keep 15 signs and add three dots: 18 again.",
+      "15 चिह्न रखिए और तीन dots जोड़िए: फिर से 18।"
+     ]
+    ],
+    [
+     6,
+     [
+      "Every title is shown.",
+      "हर title दिखता है।"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# Try [2:5], [:5], [-5:] and [::-1]\nword = \"butterfly\"\nprint(word[0:6])\nprint(word[6:])\nprint(word)",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "date",
+   "title": [
+    "Only the hour",
+    "सिर्फ़ घंटा"
+   ],
+   "text": [
+    "Take the hour out of the time. One digit is missing now.",
+    "समय में से घंटा निकालिए। अभी एक अंक कम आ रहा है।"
+   ],
+   "start": "time = \"18:45\"\nprint(\"Hour:\", time[0:1])\n",
+   "solution": "time = \"18:45\"\nprint(\"Hour:\", time[0:2])",
+   "hint": [
+    "Stop is not included. Which number comes after index 1?",
+    "stop शामिल नहीं होता। index 1 के बाद कौन-सा number आता है?"
+   ],
+   "cases": [
+    {
+     "time": "\"07:10\""
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "card",
+   "title": [
+    "What kind of file?",
+    "file किस तरह की है?"
+   ],
+   "text": [
+    "Show the last three letters of the file name. It must work for long and short names.",
+    "file के नाम के आख़िरी तीन अक्षर दिखाइए। लंबे और छोटे, दोनों नामों पर चलना चाहिए।"
+   ],
+   "start": "file = \"holiday.jpg\"\nprint(\"Kind:\", file[8:9])\n",
+   "solution": "file = \"holiday.jpg\"\nprint(\"Kind:\", file[-3:])",
+   "hint": [
+    "Count from the end, and leave out stop.",
+    "आख़िर से गिनिए, और stop मत लिखिए।"
+   ],
+   "cases": [
+    {
+     "file": "\"cv.pdf\""
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "codes",
+   "title": [
+    "Make a user name",
+    "user name बनाइए"
+   ],
+   "text": [
+    "Take the first four letters of the name and the last two digits of the year: anan09",
+    "नाम के पहले चार अक्षर और साल के आख़िरी दो अंक लीजिए: anan09"
+   ],
+   "start": "name = \"ananya\"\nyear = \"2009\"\nprint(name + year)\n",
+   "solution": "name = \"ananya\"\nyear = \"2009\"\nprint(name[:4] + year[-2:])",
+   "hint": [
+    "name[:4] and year[-2:], joined with +.",
+    "name[:4] और year[-2:], + से जोड़े हुए।"
+   ],
+   "cases": [
+    {
+     "name": "\"devika\"",
+     "year": "\"2011\""
+    },
+    {
+     "name": "\"raj\""
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "secret",
+   "title": [
+    "Every third letter",
+    "हर तीसरा अक्षर"
+   ],
+   "text": [
+    "In this message every third letter is real, beginning with the first.",
+    "इस संदेश में हर तीसरा अक्षर असली है, पहले अक्षर से शुरू करके।"
+   ],
+   "start": "message = \"hxpoqamwteb\"\nprint(message[::2])\n",
+   "solution": "message = \"hxpoqamwteb\"\nprint(message[::3])",
+   "hint": [
+    "Change only the step.",
+    "सिर्फ़ step बदलिए।"
+   ],
+   "cases": [
+    {
+     "message": "\"sabucdn\""
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "mirror",
+   "title": [
+    "Mirror number",
+    "दर्पण वाली संख्या"
+   ],
+   "text": [
+    "Is the number the same from both sides? Now the program compares only the first and the last digit.",
+    "क्या number दोनों तरफ़ से एक जैसा है? अभी program सिर्फ़ पहला और आख़िरी अंक मिलाता है।"
+   ],
+   "start": "number = \"12341\"\nprint(\"Mirror:\", number[0] == number[-1])\n",
+   "solution": "number = \"12341\"\nprint(\"Mirror:\", number == number[::-1])",
+   "hint": [
+    "Compare the whole string with the reversed string.",
+    "पूरी string को उल्टी string से मिलाइए।"
+   ],
+   "cases": [
+    {
+     "number": "\"12321\""
+    },
+    {
+     "number": "\"7007\""
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "like": "preview",
+   "title": [
+    "Write the phone number in groups",
+    "phone number को हिस्सों में लिखिए"
+   ],
+   "text": [
+    "Ten digits are hard to read. Write five digits, a space, and five digits. Any other length is wrong.",
+    "दस अंक एक साथ पढ़ना मुश्किल है। पाँच अंक, space, और पाँच अंक लिखिए। कोई और लंबाई ग़लत है।"
+   ],
+   "start": "phone = \"5550123467\"\nprint(phone)\n",
+   "solution": "phone = \"5550123467\"\nif len(phone) == 10:\n    print(phone[:5] + \" \" + phone[5:])\nelse:\n    print(\"Check the number\")",
+   "hint": [
+    "if len(phone) == 10: and then phone[:5] + \" \" + phone[5:]. In the else block: Check the number",
+    "if len(phone) == 10: और फिर phone[:5] + \" \" + phone[5:]। else में: Check the number"
+   ],
+   "cases": [
+    {
+     "phone": "\"55501\""
+    },
+    {
+     "phone": "\"5550198765\""
+    }
+   ]
+  }
+ ],
+ "hero": "word = \"rainbow\"\nprint(word[0:4])\nprint(word[-3:])\nprint(word[::-1])"
+}
