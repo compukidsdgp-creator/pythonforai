@@ -44,6 +44,7 @@
  "videos": {
   "pfa_jarvis": {"topic": "jarvis", "no": {"en": "The assistant speaks Hindi in the video", "bn": "The assistant speaks Hindi in the video"}},
   "pfa_phone_app": {"topic": "app_ai"},
+  "pfa_phone_python": {"topic": "chatbot"},
   "pfa_upi_scams": {"topic": "", "no": {"en": "Only about India", "bn": "Only about India"}},
   "pfa_phone_distraction": {"topic": "vision"},
   "pfa_ai_faceoff": {"topic": "ai_compare"},
