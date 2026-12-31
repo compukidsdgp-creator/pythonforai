@@ -1,1 +1,1 @@
-sh("input swipe 500 500 500 2100 200"); sh("input swipe 500 500 500 2100 200"); time.sleep(1.5); t(306,444); t(200,349,2); pic("fs")
+sh("input keyevent 67 67 67 67 67"); sh("input text 14px"); time.sleep(.5); t(233,429,2); pic("set"); sh("input keyevent 4"); time.sleep(1.5); sh("input keyevent 4"); time.sleep(1.5); pic("w"); t(90,300,3); pic("open")
