@@ -1,9 +1,0 @@
-name: "Which names exist (no values)"
-on: {workflow_dispatch: {}}
-permissions: {contents: read}
-jobs:
-  names:
-    runs-on: ubuntu-latest
-    steps:
-      - run: python3 -c "import json,os;print('names', [k for k in json.loads(os.environ['S']) if k.lower()!='github_token'], [k for k in json.loads(os.environ['V'])])"
-        env: {S: "${{ toJSON(secrets) }}", V: "${{ toJSON(vars) }}"}
