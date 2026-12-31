@@ -13,8 +13,8 @@ Rules for every slot
 | Video | Kit + tests | Real film | Script checked | Voice | Render + reels | Guide + thumbnail | Seven checks (independent) |
 |---|---|---|---|---|---|---|---|
 | phone_app | yes | yes, one take | yes | yes | yes, 31 Dec 10 PM, private Drive | yes | 7 of 7, repairs made. Waits for the owner |
-| upi_scams | design in upi_scams_remake.md | | | | | | |
-| phone_python (new) | | | | | | | |
+| upi_scams | yes, 20 tests | yes, one take | yes | yes, voice check fine | started 1 Jan 1:50 AM | yes | 7 of 7, 4 must-fix and 7 should-fix points repaired |
+| phone_python (new) | design in phone_python.md, next: Python App Pad | | | | | | |
 | research_agent | | | | | | | |
 | free_website | | | | | | | |
 | excel_dash | | | | | | | |
@@ -28,3 +28,6 @@ Type slowly in tests, like a student: only then the autocompletion fault of Acod
 
 Admin (owner, 31 Dec 23:34: only the newest versions): `"update": true` in posting/plan.json hides an old version from his approval list ("New version coming"). **When the new version is rendered, take the word away in the same commit.** Ten days before its date an old version comes back by itself.
 After the order above: phone_distraction, weather_alert, person_alert, claude_cronjob, jarvis_control (goes on with the student's my_jarvis.py), then ai_faceoff when the answers are here.
+
+Faster from now on (1 Jan): `studio/record/win.py` (tools for every Windows film: edit_to() types only what differs from the next step file), `studio/film_page.py` (shared page parts, see make_upi.py), `studio/work_notes/*_upi.py` (spec, guide, reels as patterns). Two pictures per line: /tmp/pv2.sh with VID= and MK=.
+Start the teacher's voice (myvoice.yml) first: it needs about 40 minutes.
