@@ -9,7 +9,13 @@ A small Python tool for families and shopkeepers in India. It does three things:
 It runs on your own laptop. No picture, statement or number is sent anywhere. Free, no API key.
 
 ## Build it yourself first
-The folder `build_it` is the lesson of the video: you start with an empty file and write 17 lines. Begin with `build_it/READ_ME_FIRST.txt`, and test your work with `python check_me.py`.
+The folder `build_it` is the lesson of the video: you start with an empty file and write 17 lines. Begin with `build_it/READ_ME_FIRST.txt`. In a terminal in the folder `build_it`:
+```
+.\start_here.bat
+python my_shield.py
+python check_me.py
+```
+Mac and Linux: `sh start_here.sh`. The files of all steps are in `build_it/steps`.
 
 ## The full version
 ```
