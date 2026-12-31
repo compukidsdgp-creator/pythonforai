@@ -149,6 +149,9 @@ def _sfx(kind):
         tone = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.5 * np.sin(4 * np.pi * np.cumsum(f) / SR)
         out = tone * (t / t[-1]) ** 2
         return (out / np.abs(out).max() * 0.16).astype(np.float32)
+    if kind == "alarm":                                 # the same six tones as projects/upi-shield/build_it/sign.py
+        n = int(4800 / 22050 * SR); x = np.arange(n) / SR
+        return np.concatenate([.2 * np.sin(2 * np.pi * f * x) * np.minimum(1, np.minimum(x, x[::-1]) / .0136) for f in (988, 698) * 3]).astype(np.float32)
     if kind == "ding":
         n = int(0.9 * SR); t = np.arange(n) / SR
         out = (np.sin(2 * np.pi * 1318 * t) + 0.4 * np.sin(2 * np.pi * 2637 * t)) * env(n, 0.004, 0.22)
