@@ -1,11 +1,14 @@
-import importlib, sys
-top=subprocess.run(["git","rev-parse","--show-toplevel"],capture_output=True,text=True).stdout.strip()
-U=f"https://x-access-token:{os.environ['TOKEN']}@github.com/{os.environ['GITHUB_REPOSITORY']}" if "os" in globals() else None
-import os
-U=f"https://x-access-token:{os.environ['TOKEN']}@github.com/{os.environ['GITHUB_REPOSITORY']}"
-def reload():
-    subprocess.run(["git","-C",top,"fetch","-q",U,"main"]); subprocess.run(["git","-C",top,"reset","-q","--hard","FETCH_HEAD"])
-    sys.path.insert(0, top+"/studio/record"); import phone; importlib.reload(phone); import film_phone_app; return importlib.reload(film_phone_app)
-F=reload()
-adb("uninstall","com.foxdebug.acode")
-F.before()
+import threading
+def watch(fn, every=20):
+    stop=[0]
+    def w():
+        while not stop[0]:
+            time.sleep(every)
+            try: pic("w")
+            except Exception: pass
+    th=threading.Thread(target=w); th.start()
+    try: fn()
+    finally: stop[0]=1; th.join()
+F.LOG["events"].clear(); F.T0[0]=time.time()
+F.ready(); pic("ready")
+watch(F.steps)
