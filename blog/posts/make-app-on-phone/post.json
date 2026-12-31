@@ -109,55 +109,55 @@
    "Step 1: the screen"
   ],
   [
-   130,
+   131,
    "Step 2: it adds"
   ],
   [
-   191,
+   192,
    "If it does not work"
   ],
   [
-   216,
+   217,
    "Step 3: the list"
   ],
   [
-   243,
+   245,
    "Everything is gone"
   ],
   [
-   264,
+   266,
    "Find the reason"
   ],
   [
-   282,
+   283,
    "Step 4: it remembers"
   ],
   [
-   324,
+   327,
    "Step 5: it looks good"
   ],
   [
-   380,
+   386,
    "Step 6: your own icon"
   ],
   [
-   408,
+   414,
    "The real test"
   ],
   [
-   433,
+   439,
    "Make it yours"
   ],
   [
-   460,
+   471,
    "Good to know"
   ],
   [
-   478,
+   490,
    "Prove it to yourself"
   ],
   [
-   511,
+   525,
    "The next step"
   ]
  ],
@@ -168,5 +168,5 @@
  "turn": "Change the colour in the first line of style.css, or count something else: sales of a shop, minutes of study, glasses of water.",
  "share": "I built my own app with only a phone: ",
  "needs": "An Android phone with Chrome, the free editor Acode",
- "seconds": 529
+ "seconds": 543
 }

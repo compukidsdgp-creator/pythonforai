@@ -32,7 +32,7 @@
    1.8
   ],
   "code": [
-   "five+47.3",
+   "five+50.1",
    [
     0,
     10,
@@ -42,7 +42,7 @@
    1.8
   ],
   "orange": [
-   "yours+21.7",
+   "yours+25.4",
    [
     150,
     0,
@@ -62,7 +62,7 @@
    1.8
   ],
   "three": [
-   "three+18.3",
+   "stuck+1.1",
    [
     0,
     0,
@@ -92,7 +92,7 @@
    1.8
   ],
   "still": [
-   "four+30.8",
+   "four+32.8",
    [
     0,
     0,
@@ -119,17 +119,17 @@
     780,
     1000
    ],
-   1.8
+   0.1
   ],
   "add": [
-   "six+22.4",
+   "six+22.6",
    [
     150,
     0,
     780,
     1000
    ],
-   1.8
+   0.1
   ]
  },
  "reels": [
@@ -219,7 +219,7 @@
     "One reload. Everything gone",
     "Three entries",
     "Total: 0. No error",
-    "The empty list runs again",
+    "Line 6 empties the list again",
     "The repair: localStorage",
     "Write after every entry, read at the start",
     "Reload again: 215",

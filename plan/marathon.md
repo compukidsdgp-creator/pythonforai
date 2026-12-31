@@ -12,7 +12,7 @@ Rules for every slot
 
 | Video | Kit + tests | Real film | Script checked | Voice | Render + reels | Guide + thumbnail | Seven checks (independent) |
 |---|---|---|---|---|---|---|---|
-| phone_app | yes | idea tested | | | | | |
+| phone_app | yes | yes, one take | yes | yes | render started 31 Dec | yes | 7 of 7, repairs made |
 | upi_scams | | | | | | | |
 | research_agent | | | | | | | |
 | free_website | | | | | | | |
@@ -21,3 +21,6 @@ Rules for every slot
 | excel_auto | | | | | | | |
 
 Usage (owner's picture, 31 Dec 19:32): week 11% used on day 1, reset Wed 6 Jan 9:30 PM; double usage ends 3 Jan. Aim: at most about 80% by Mon 4 Jan 7 PM. Keep tool output short; heavy work (film, script, review) before 3 Jan ends.
+
+How the phone video was made (use it again): film script `studio/record/film_<video>.py` (Android: `film-android.yml`, Windows: `film-windows.yml`), test it live with `film_phone_live.py`; template `studio/make_<video>.py` with film left, explanation right; line lengths come from the voice files; two pictures per spoken line are looked at before the review; then an independent reviewer rebuilds the lesson; then `render.yml`.
+Type slowly in tests, like a student: only then the autocompletion fault of Acode was seen.
