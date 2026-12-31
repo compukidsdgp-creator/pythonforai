@@ -1,0 +1,21 @@
+# Video marathon (owner, 31 Dec 2026, 19:25: "focus on the videos straight away with our locked standard")
+From 31 Dec 7:35 PM to Sun 3 Jan 3 PM (then the quality review). Lessons pause until then: 38 are written.
+
+Order: phone_app, upi_scams, research_agent, free_website, excel_dash, xlookup, excel_auto (ai_faceoff only when the real answers are here). Then the "build it with me" parts of the business videos.
+
+Rules for every slot
+1. Pull main. Read this file, `STYLE_GUIDE.md` (version 2, LOCKED) and the notes of the running video (`plan/<video>_remake.md`).
+2. One video at a time. Go on from the first open box. Quality before speed: a video that does not pass stays open.
+3. Tick a box only when it is really done and pushed. Write what the next slot must know in the notes.
+4. While a render or a voice job runs on GitHub, prepare the next video (kit, tests, film script).
+5. Render to private Drive only. Do not post, upload or approve.
+
+| Video | Kit + tests | Real film | Script checked | Voice | Render + reels | Guide + thumbnail | Seven checks (independent) |
+|---|---|---|---|---|---|---|---|
+| phone_app | yes | idea tested | | | | | |
+| upi_scams | | | | | | | |
+| research_agent | | | | | | | |
+| free_website | | | | | | | |
+| excel_dash | | | | | | | |
+| xlookup | | | | | | | |
+| excel_auto | | | | | | | |
