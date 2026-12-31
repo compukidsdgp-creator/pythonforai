@@ -1,3 +1,2 @@
-F=reload(); F.phone.DUMP="/data/local/tmp/u.xml"
-F.typ("</script>"); time.sleep(1); F.save(); F.same(5); F.play(4); pic("look"); F.put("60"); pic("look2"); print(F.total())
-F.install(); F.offline()
+print(sh("pm list packages | grep -i webapk")); pic("now"); sh("input swipe 540 1700 540 500 300"); time.sleep(2); pic("drawer"); print([x[0] for x in F.names(False)][-30:])
+print(sh("dumpsys shortcut com.android.chrome | grep -i 'kharcha' | head -5"))
