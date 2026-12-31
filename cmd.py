@@ -11,6 +11,7 @@ def js(e,wait=True):
         r=json.loads(ws.recv())
         if r.get("id")==n: return r["result"].get("result",{}).get("value", r["result"])
 print(js("navigator.userAgent"))
+js("setTimeout(()=>location.reload(),300)"); time.sleep(6)
 POLY="""(()=>{const P=Object.getPrototypeOf(Object.getPrototypeOf([][Symbol.iterator]()));const d=(k,f)=>{if(!P[k])Object.defineProperty(P,k,{value:f,writable:true,configurable:true})};
 d('toArray',function(){return [...this]});d('map',function*(f){let i=0;for(const x of this)yield f(x,i++)});d('filter',function*(f){let i=0;for(const x of this)if(f(x,i++))yield x});d('some',function(f){for(const x of this)if(f(x))return true;return false});d('every',function(f){for(const x of this)if(!f(x))return false;return true});d('find',function(f){for(const x of this)if(f(x))return x});d('forEach',function(f){let i=0;for(const x of this)f(x,i++)});d('reduce',function(f,...a){return [...this].reduce(f,...a)});d('take',function*(n){for(const x of this){if(n--<=0)return;yield x}});d('drop',function*(n){for(const x of this)if(n--<=0)yield x});d('flatMap',function*(f){for(const x of this)yield* f(x)})})()"""
 VER="1.16.0"
