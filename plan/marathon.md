@@ -19,3 +19,5 @@ Rules for every slot
 | excel_dash | | | | | | | |
 | xlookup | | | | | | | |
 | excel_auto | | | | | | | |
+
+Usage (owner's picture, 31 Dec 19:32): week 11% used on day 1, reset Wed 6 Jan 9:30 PM; double usage ends 3 Jan. Aim: at most about 80% by Mon 4 Jan 7 PM. Keep tool output short; heavy work (film, script, review) before 3 Jan ends.
