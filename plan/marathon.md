@@ -1,7 +1,7 @@
 # Video marathon (owner, 31 Dec 2026, 19:25: "focus on the videos straight away with our locked standard")
 From 31 Dec 7:35 PM to Mon 4 Jan 7 PM (extended by the owner, 31 Dec 19:29; then the quality review). Lessons pause until then: 38 are written.
 
-Order: phone_app, upi_scams, research_agent, free_website, excel_dash, xlookup, excel_auto (ai_faceoff only when the real answers are here). Then the "build it with me" parts of the business videos.
+Order: phone_app, upi_scams, **phone_python (new, owner 31 Dec 11 PM: a Python version with Streamlit and GitHub)**, research_agent, free_website, excel_dash, xlookup, excel_auto (ai_faceoff only when the real answers are here). Then the "build it with me" parts of the business videos.
 
 Rules for every slot
 1. Pull main. Read this file, `STYLE_GUIDE.md` (version 2, LOCKED) and the notes of the running video (`plan/<video>_remake.md`).
@@ -14,6 +14,7 @@ Rules for every slot
 |---|---|---|---|---|---|---|---|
 | phone_app | yes | yes, one take | yes | yes | yes, 31 Dec 10 PM, private Drive | yes | 7 of 7, repairs made. Waits for the owner |
 | upi_scams | design in upi_scams_remake.md | | | | | | |
+| phone_python (new) | | | | | | | |
 | research_agent | | | | | | | |
 | free_website | | | | | | | |
 | excel_dash | | | | | | | |
