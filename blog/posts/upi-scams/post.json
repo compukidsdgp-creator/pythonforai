@@ -96,67 +96,67 @@
    "Would you scan this?"
   ],
   [
-   25,
+   26,
    "The one rule"
   ],
   [
-   46,
+   48,
    "Get ready"
   ],
   [
-   70,
+   73,
    "Step 1: read the code"
   ],
   [
-   103,
+   108,
    "Step 2: take it apart"
   ],
   [
-   143,
+   148,
    "Step 3: the red light"
   ],
   [
-   195,
+   202,
    "If it does not work"
   ],
   [
-   210,
+   219,
    "Step 4: my own shop"
   ],
   [
-   240,
+   250,
    "A stranger at night"
   ],
   [
-   269,
+   280,
    "Find the reason"
   ],
   [
-   286,
+   297,
    "Step 5: repair it"
   ],
   [
-   318,
+   334,
    "Step 6: any photo"
   ],
   [
-   369,
+   387,
    "Make it yours"
   ],
   [
-   391,
+   410,
    "What it cannot see"
   ],
   [
-   420,
+   443,
    "Money gone? 1930"
   ],
   [
-   432,
+   455,
    "Prove it to yourself"
   ],
   [
-   465,
+   491,
    "The next step"
   ]
  ],
@@ -167,5 +167,5 @@
  "turn": "Write the words on the light in Hindi, or put your own UPI ID into MY_ID and check the code on your counter every morning.",
  "share": "I built my own UPI scam detector in Python: ",
  "needs": "A computer with Python 3.12 and VS Code",
- "seconds": 482
+ "seconds": 508
 }
