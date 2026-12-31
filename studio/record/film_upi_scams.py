@@ -63,7 +63,7 @@ def lesson():
     code.unlink()
     time.sleep(1.5)
     # the setup, and a look at the photo of the scam
-    command("start_here.bat", "0")
+    command(".\\start_here.bat", "0")
     begin = time.time()
     while "All ready" not in log_of_ready() and time.time() - begin < 100:
         time.sleep(1)
@@ -140,6 +140,17 @@ def lesson():
     event("c: result")
     time.sleep(9)
     shot("c")
+    # your own words: the sign in Hindi
+    terminal()
+    key("f10", 1)
+    editor()
+    event("8: typing")
+    edit_to(FILE, STEP["6"].replace('"You will PAY " + cost', '"पैसे कटेंगे: " + cost'))
+    time.sleep(1.5)
+    command("python my_shield.py", "8")
+    choose("8", "refund.png")
+    sign("8", 7)
+    stop("8")
 
 
 def log_of_ready():
