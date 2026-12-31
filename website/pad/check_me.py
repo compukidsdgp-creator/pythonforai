@@ -92,7 +92,7 @@ def results(code):
     big, _ = run(code, [shoes])
     back, _ = run(code, [undo, tea, bus, undo])
     kinds = {t[0] for t in told(0)}
-    alarm = lambda t: any(x[0] in ("error", "warning") for x in t)
+    alarm = lambda t: any(x[0] in ("error", "warning", "balloons", "snow") for x in t)
     names = chart(told(2))
     return [
         ("It has a title, a number field and the button Add", {"title", "number_input"} <= kinds and any("add" in str(t[1]).lower() for t in told(0) if t[0] == "button"), "Look at step 1 and at the line with st.button."),
@@ -101,7 +101,7 @@ def results(code):
         ("Every entry has a name", "text_input" in kinds and "Tea" in names and "Bus" in names, 'Look at st.text_input and at {"What": what, "Rs": amount}.'),
         ("The bar chart shows both entries", "40" in names and "25" in names, 'Look at st.bar_chart(items, x="What", y="Rs").'),
         ("It warns above your limit, and only then", bool(big) and alarm(big[-1]) and bool(told(1)) and not alarm(told(1)), "Look at if total > limit: and at st.error."),
-        ("CHALLENGE: Undo takes the last entry away", len(back) == 4 and total(back[3]) == 40, 'A second button "Undo". items.pop() takes the last one away, but only if the list has something in it.'),
+        ("CHALLENGE: Undo takes the last entry away", len(back) == 4 and total(back[3]) == 40, 'A second button "Undo", right below the lines of Add and before the total. items.pop() takes the last one away, but only if the list has something in it.'),
     ], crash
 
 

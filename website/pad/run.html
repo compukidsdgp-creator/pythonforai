@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The app of the App Pad</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.css">
+<style>html,body{height:100%;margin:0;background:#fff}#stage{position:absolute;inset:0}</style></head><body><div id="stage"></div>
+<script>/* small helpers that browsers before Chrome 122 do not have */
+(()=>{const P=Object.getPrototypeOf(Object.getPrototypeOf([][Symbol.iterator]()));const d=(k,f)=>{if(!P[k])Object.defineProperty(P,k,{value:f,writable:true,configurable:true})};
+d('toArray',function(){return [...this]});d('map',function*(f){let i=0;for(const x of this)yield f(x,i++)});d('filter',function*(f){let i=0;for(const x of this)if(f(x,i++))yield x});d('some',function(f){for(const x of this)if(f(x))return true;return false});d('every',function(f){for(const x of this)if(!f(x))return false;return true});d('find',function(f){for(const x of this)if(f(x))return x});d('forEach',function(f){let i=0;for(const x of this)f(x,i++)});d('reduce',function(f,...a){return [...this].reduce(f,...a)});d('take',function*(n){for(const x of this){if(n--<=0)return;yield x}});d('drop',function*(n){for(const x of this)if(n--<=0)yield x});d('flatMap',function*(f){for(const x of this)yield* f(x)})})()</script>
+<script type="module">
+// Only index.html opens this page, in a closed frame (sandbox without allow-same-origin). There the origin is "null": the code of the app cannot read what this website keeps in the browser.
+// Anywhere else this page does nothing.
+if(self.origin==="null"&&parent!==self){
+  for(const k of ["localStorage","sessionStorage"])try{void window[k]}catch{const m=new Map();Object.defineProperty(window,k,{value:{getItem:a=>m.get(String(a))??null,setItem:(a,b)=>{m.set(String(a),String(b))},removeItem:a=>{m.delete(String(a))},clear:()=>m.clear(),key:i=>[...m.keys()][i]??null,get length(){return m.size}}})}
+  try{void document.cookie}catch{Object.defineProperty(document,"cookie",{get:()=>"",set(){}})}
+  const stage=document.getElementById("stage"),tell=m=>parent.postMessage(m,"*"),rest=ms=>new Promise(r=>setTimeout(r,ms));let ctl,charts=false;
+  const tools=async code=>{if(charts||!/chart/.test(code))return;charts=true;tell({note:"Getting the chart tools ready…"});try{await ctl.runPython("import pandas, altair")}catch(e){console.warn(e)}};      // loaded now, so that the first press of a button does not wait for them
+  const FRESH=`from streamlit.runtime import get_instance as _g
+for _s in _g()._session_mgr.list_active_sessions():
+    _s.session.session_state.clear()
+`;      // Run means: a new visitor. Nothing is left from the try before
+  const q=t=>JSON.stringify(t).replace(/[\u007f-\uffff]/g,c=>"\\u"+c.charCodeAt(0).toString(16).padStart(4,"0"));
+  const ops={
+    async start({code}){
+      const {mount}=await import("https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.js");
+      ctl=mount({entrypoint:"app.py",files:{"app.py":code},requirements:[],streamlitConfig:{"client.toolbarMode":"viewer","server.runOnSave":true}},stage);
+      // ready = the messages of the start ("Loading Pyodide." ...) were there and are gone
+      const busy=()=>/Loading Pyodide|Mounting files|Installing packages|Booting up/.test(document.body.innerText);
+      for(let was=false,quiet=0;;await rest(300)){if(busy()){was=true;quiet=0}else if(was&&(++quiet>25||quiet>3&&[...stage.querySelectorAll("[data-testid=stElementContainer]")].some(e=>e.innerText.trim()||e.querySelector("input,button,canvas,svg"))))break}
+      await tools(code)},
+    async again({code}){await tools(code);await ctl.runPython(FRESH);await ctl.writeFile("app.py",code);await rest(900)},      // Python is already there: only the file is new, and the app starts again
+    async check({py,code}){return String(await ctl.runPython(`_ns = {"__name__": "check_me"}\nexec(compile(${q(py)}, "check_me.py", "exec"), _ns)\n_ns["report"](${q(code)})`))}
+  };
+  addEventListener("message",async e=>{if(e.source!==parent||!Object.hasOwn(ops,e.data?.op))return;const {id,op}=e.data;try{tell({id,ok:true,value:await ops[op](e.data)})}catch(x){tell({id,ok:false,value:String(x)})}});
+}
+</script></body></html>
