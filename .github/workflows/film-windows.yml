@@ -22,14 +22,16 @@ jobs:
       - uses: LABSN/sound-ci-helpers@v1          # a virtual sound card: this computer has no microphone and no speaker
       - run: |
           [[ "$VIDEO" =~ ^[a-z_]+$ && "$PROJECT" =~ ^[a-z/_-]+$ ]]
-          pip install -q -r "projects/$PROJECT/requirements.txt" soundfile pillow
+          pip install -q -r "projects/$PROJECT/requirements.txt" sounddevice soundfile pillow
           choco install vscode ffmpeg -y --no-progress | tail -4
           python -c "import sounddevice as sd; print(sd.query_devices()); print(sd.default.device)"
       - name: Hindi ears, as the student downloads them
+        if: ${{ startsWith(inputs.video, 'jarvis') }}
         run: |
           python -m venv conv && conv/Scripts/python -m pip install -q transformers ctranslate2 torch --extra-index-url https://download.pytorch.org/whl/cpu
           conv/Scripts/python tools/hindi_ears.py hindi-ears
       - name: Ollama and its model
+        if: ${{ startsWith(inputs.video, 'jarvis') }}
         shell: pwsh
         timeout-minutes: 12
         run: |
@@ -41,6 +43,9 @@ jobs:
           Start-Sleep 6
           C:\ollama\ollama.exe pull gemma4:e2b *> C:\pull.txt
           C:\ollama\ollama.exe list
+      - name: A screen of 1920 x 1080
+        shell: pwsh
+        run: |
           Set-DisplayResolution -Width 1920 -Height 1080 -Force
           (New-Object -ComObject Shell.Application).MinimizeAll()
       - run: for i in 1 2 3; do python "studio/record/film_$VIDEO.py" && exit 0; echo "take $i was not good"; done; exit 1
