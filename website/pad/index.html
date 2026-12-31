@@ -40,7 +40,8 @@ const keep=()=>{lines();try{localStorage.setItem(KEY,src.value)}catch{}};
 src.addEventListener("input",keep);
 const put=t=>{src.focus();if(!document.execCommand("insertText",false,t))src.setRangeText(t,src.selectionStart,src.selectionEnd,"end");keep()};
 // ---- Enter keeps the distance from the left, and adds 4 spaces after a colon
-const enter=()=>{const a=src.value.slice(0,src.selectionStart),l=a.slice(a.lastIndexOf("\n")+1);put("\n"+l.match(/^ */)[0]+(/:\s*(#.*)?$/.test(l)?"    ":""))};
+const enter=()=>{const p=src.selectionStart,a=src.value.slice(0,p),l=a.slice(a.lastIndexOf("\n")+1);if(l&&!l.trim()){src.setSelectionRange(p-l.length,p);put("\n");return}      // Enter on an empty line: back to the left
+  put("\n"+l.match(/^ */)[0]+(/:\s*(#.*)?$/.test(l)?"    ":""))};
 src.addEventListener("beforeinput",e=>{if(e.inputType==="insertLineBreak"||e.inputType==="insertText"&&e.data==="\n"){e.preventDefault();setTimeout(enter)}});
 src.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();put("    ")}if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}});
 const less=()=>{const p=src.selectionStart,s=src.value.lastIndexOf("\n",p-1)+1,n=Math.min(4,src.value.slice(s).match(/^ */)[0].length);if(!n)return;src.setRangeText("",s,s+n,"end");src.selectionStart=src.selectionEnd=Math.max(s,p-n);keep()};
@@ -49,6 +50,8 @@ for(const [t,f,n] of [["⇥",()=>put("    "),"4 spaces in"],["⇤",less,"4 space
 const show=w=>{const c=w==="code";$("code").hidden=!c;$("app").hidden=c;$("tc").setAttribute("aria-selected",c);$("ta").setAttribute("aria-selected",!c);if(c)lines()};
 $("tc").onclick=()=>show("code");$("ta").onclick=()=>show("app");
 let ctl,stage,mount,warm=false;
+let charts=false;
+const tools=async()=>{if(charts||!/chart/.test(src.value))return;charts=true;const s=$('wait').querySelector('span');if(s)s.textContent='Getting the chart tools ready…';await ctl.runPython('import pandas, altair, streamlit as _s\n_s.elements.lib.built_in_chart_utils')};      // loaded now, so that the first press of a button does not wait for them
 const FRESH=`from streamlit.runtime import get_instance as _g
 for _s in _g()._session_mgr.list_active_sessions():
     _s.session.session_state.clear()
@@ -62,10 +65,10 @@ async function run(){
     mount??=(await import(PKG)).mount;
     // ready = the messages of the start ("Loading Pyodide." ...) were there and are gone
     const busy=()=>/Loading Pyodide|Mounting files|Installing packages|Booting up/.test(document.body.innerText);let was=false,quiet=0;
-    if(warm){await ctl.runPython(FRESH);await ctl.writeFile("app.py",src.value);await new Promise(r=>setTimeout(r,900));done();return}                 // Python is already there: only the file is new, and the app starts again
+    if(warm){await tools();await ctl.runPython(FRESH);await ctl.writeFile("app.py",src.value);await new Promise(r=>setTimeout(r,900));done();return}                 // Python is already there: only the file is new, and the app starts again
     ctl?.unmount();stage?.remove();stage=document.createElement("div");stage.className="stage";$("app").append(stage);
     ctl=mount({entrypoint:"app.py",files:{"app.py":src.value},requirements:[],streamlitConfig:{"client.toolbarMode":"viewer","server.runOnSave":true}},stage);
-    const o=setInterval(()=>{if(busy()){was=true;quiet=0}else if(was&&(++quiet>25||quiet>3&&[...stage.querySelectorAll("[data-testid=stElementContainer]")].some(e=>e.innerText.trim()||e.querySelector("input,button,canvas,svg")))){clearInterval(o);warm=true;done()}},300);
+    const o=setInterval(()=>{if(busy()){was=true;quiet=0}else if(was&&(++quiet>25||quiet>3&&[...stage.querySelectorAll("[data-testid=stElementContainer]")].some(e=>e.innerText.trim()||e.querySelector("input,button,canvas,svg")))){clearInterval(o);warm=true;tools().finally(done)}},300);
   }catch(e){clearInterval(tick);w.innerHTML="<b>It could not start</b><span>Check the internet, then press ▶ Run again.</span>";console.error(e)}
 }
 $("run").onclick=run;
