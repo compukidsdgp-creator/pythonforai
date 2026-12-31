@@ -11,7 +11,7 @@ Design: finder (60 new sites a night, at most 7 pages, robots.txt first, 2 s pau
 Readers: 1 Greenhouse, Lever, Ashby, SmartRecruiters; 2 SuccessFactors, Oracle, Workday, Zoho Recruit; 3 JobPosting data in pages; 4 Darwinbox, RippleHire (browser, after launch). A refusal is final: no disguise, no proxies. Read each system's terms before launch.
 Targets: 31 Jan 200 read + 100 cards; 21 Mar 400 + 300; Dec 2027 700 + 800. Beginner-rich sectors first.
 
-## Live since 31 Dec 2026, about 5:50 PM (owner: "I want the section to be incorporate in the site now and we can grow gradually")
+## Live since 31 Dec 2026, about 5:35 PM (owner: "I want the section to be incorporate in the site now and we can grow gradually")
 - Repository compukidsdgp-creator/skill-to-job (made by the owner): engine.py, boards.json, skills.json, names.json, official.json, data/. Runs every night 2:40 AM IST (engine.yml). First night: 1,728 openings, 98 companies, 25 clearly for beginners, 91 without years.
 - Website: website/skill-to-job.html, website/assets/jobs/ (words.js, app.js). The page reads the newest data straight from the engine's repository, so no upload is needed every night; assets/jobs/openings.json is only the reserve. After a change: python3 tools/jobs/site.py, tests tools/jobs, workflow jobs-page.yml (input live=yes looks at the live page), then site-publish.yml.
 - Rules read on 31 Dec 2026 (studies/terms_probe.py): closed for us: SmartRecruiters (robots.txt), EXL, Genpact, Fortis, Kotak, Mahindra, Hero (terms) = cards with a link. Birlasoft: terms not found yet. Read: Greenhouse, Lever, Ashby, Trent, Vodafone Idea, Lupin, Startek, Zensar.
