@@ -17,7 +17,8 @@ START
 
 BUILD
   In VS Code open this folder (build_it), make the empty file my_shield.py, and follow the video.
-  Run it:       python my_shield.py
+  Run it:       python my_shield.py      (Mac, Linux: python3 my_shield.py)
+                Cancel in the window for photos stops the program.
   Test it:      python check_me.py        (7 of 7 means that you solved the challenge too)
   Stuck?        The finished file of every step is in the folder "steps".
                 Copy its text into my_shield.py. The steps do not run inside their folder.
@@ -40,5 +41,8 @@ YOUR OWN PHOTOS
 
 GOOD TO KNOW
   Green means only: this is the UPI ID that you wrote in MY_ID. It never means "this seller is honest".
+  Red means: money will go out. In an honest shop that is normal. Read the name and the amount in your UPI app, then pay.
+  Yellow means: no UPI link was found. Some shops use Bharat QR, a payment code that begins with 000201. This program does not read it.
+  Is your own code red? A shop code can have another UPI ID than you. Look it up in the app of your payment provider.
   To RECEIVE money you scan nothing and type no UPI PIN.
   Money gone? Call 1930 at once, and report it on cybercrime.gov.in. Tell your bank too.
