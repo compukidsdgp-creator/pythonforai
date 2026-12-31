@@ -44,7 +44,8 @@ def press(what, wait=12, pause=1.2, must=True):
 
 def typ(s, gap=.05):
     """⇥ end of the line, ↓ next line, ⌫ delete, everything else is typed, one sign after the other."""
-    c = [(f"input keyevent {KEYS[ch]}" if ch in KEYS else "input text " + shlex.quote(ch)) + f"; sleep {gap}" for ch in s]
+    slow = lambda ch, nx: .45 if ch in ">{\n" or nx == ">" else gap              # the editor needs a moment to write the closing part itself
+    c = [(f"input keyevent {KEYS[ch]}" if ch in KEYS else "input text " + shlex.quote(ch)) + f"; sleep {slow(ch, nx)}" for ch, nx in zip(s, s[1:] + " ")]
     for i in range(0, len(c), 40):
         r = sh("; ".join(c[i:i + 40]))
         if r.strip():
@@ -80,7 +81,11 @@ def play(wait=3.5):
 def same(step):
     """The file on the phone is exactly the file of this step."""
     want = next(KIT.glob(f"steps/step{step}_*.html")).read_text(encoding="utf-8").strip()
-    have = sh("cat /sdcard/Download/kharcha/index.html").replace("\r", "").strip()
+    for _ in range(12):
+        have = sh("cat /sdcard/Download/kharcha/index.html").replace("\r", "").strip()
+        if have == want:
+            break
+        time.sleep(.7)
     if want != have:
         print("WANT\n" + want + "\nHAVE\n" + have); pic("differs"); raise SystemExit(f"step {step} differs")
     ev(f"{step}: saved", lines=len([x for x in have.split("\n") if x.strip()]))
