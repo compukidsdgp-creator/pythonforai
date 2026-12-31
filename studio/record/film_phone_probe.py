@@ -1,15 +1,16 @@
-"""First look: which browser, does the editor run, where does it stop."""
+"""Second look: how a folder is opened, how a file is made, typed and run in the editor."""
 import time
 from phone import *
-print(sh("wm size; wm density; pm list packages | grep -E 'chrome|acode|documentsui'"))
-print(adb("install", "-g", "/tmp/acode.apk"))
-pic("home")
-sh("monkey -p com.foxdebug.acode -c android.intent.category.LAUNCHER 1"); time.sleep(14)
-pic("acode"); names()
-for t in ("Close|Skip|Got it|Ok|Allow|While using the app",) * 3:
-    if press(t, 2, False): pic("after"); names()
-sh("am start -a android.intent.action.VIEW -d https://pythonforai.in com.android.chrome"); time.sleep(10)
-pic("chrome"); names()
-for t in ("Use without an account|Accept & continue|No thanks|Got it|Not now",) * 4:
-    if press(t, 3, False): pic("chrome")
-time.sleep(5); pic("chrome_end"); names()
+adb("install", "-g", "/tmp/acode.apk"); sh("mkdir -p /sdcard/Documents/kharcha")
+def look(n, w=1.5): time.sleep(w); pic(n); print("==", n); names()
+sh("monkey -p com.foxdebug.acode -c android.intent.category.LAUNCHER 1"); time.sleep(12)
+press("Cancel"); look("start")
+press("Open Folder", 4, False); look("folder1", 3)
+for t in ("Add.*storage|Add a storage|Select document|add storage",):
+    press(t, 3, False); look("folder2", 3)
+sh("input keyevent 4"); look("back1"); sh("input keyevent 4"); look("back2")
+press("New File", 4, False); look("newfile", 2)
+sh("input text index.html"); look("named"); press("OK", 3, False); look("file", 2)
+tap(500, 700); time.sleep(1.5); look("tapped")
+sh("input text '<h1%sid=\"total\">'"); time.sleep(1); look("typed")
+sh("input text '0</h1>'"); sh("input keyevent 66"); sh("input text '<button%sonclick=\"add()\">Add</button>'"); look("typed2")

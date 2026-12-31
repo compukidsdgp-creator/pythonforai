@@ -45,6 +45,6 @@ jobs:
             git add -f studio/film; git commit -q -m "film: $VIDEO [skip ci]"
             for i in 1 2 3 4; do git pull -q --no-rebase -X ours origin main && git push -q && exit 0; git merge --abort || true; sleep 5; done; exit 1
           else
-            git checkout -q --orphan pics; git rm -rqf --cached .; git add -f /tmp/pics 2>/dev/null || { rm -rf pics; cp -r /tmp/pics pics; git add -f pics; }
-            git commit -q -m "test pictures [skip ci]"; git push -q -f origin HEAD:tmp-net
+            U=$(git remote get-url origin); cd /tmp/pics && git init -q -b pics && git config user.name bot && git config user.email bot@example.com
+            git add . && git commit -q -m "test pictures [skip ci]" && git push -q -f "$U" HEAD:refs/heads/tmp-net
           fi
