@@ -10,4 +10,4 @@ with sync_playwright() as p:
     for ks in (["college"], ["0"], ["excel", "excel", "python", "customer"], ["l_en", "l_hi"], ["debate"], ["data", "support"], [], ["10"]):
         for k in ks: g.click(f'.chip[data-k="{k}"]')
         g.click("#nx")
-    g.wait_for_timeout(7200); g.screenshot(path=str(O / "live3.png")); g.wait_for_selector("#rep", timeout=15000); g.screenshot(path=str(O / "live4.png")); print("live", g.inner_text("#rep")[:900]); print("live errors", bad)
+    g.wait_for_timeout(7200); g.screenshot(path=str(O / "live3.png")); g.wait_for_selector("#rep", timeout=15000); g.screenshot(path=str(O / "live4.png")); print("live", g.inner_text("#rep")[:900]); print("live adzuna", g.locator(".adz").count(), "| own", g.locator(".job").count()); print("live errors", bad)
