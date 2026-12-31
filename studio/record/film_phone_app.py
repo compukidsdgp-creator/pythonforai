@@ -121,7 +121,7 @@ def before():
 
 def demo(*c):
     """A quiet status bar, always the same time. The flight sign is only switched on after the real flight mode."""
-    for x in ("enter", "clock -e hhmm 1015", "battery -e level 90 -e plugged false", "notifications -e visible false", *(c or ("network -e airplane hide -e mobile hide -e wifi show -e level 4 -e fully true",))):
+    for x in ("exit", "enter", "clock -e hhmm 1015", "battery -e level 90 -e plugged false", "notifications -e visible false", *(c or ("network -e airplane hide -e mobile hide -e wifi show -e level 4 -e fully true",))):
         sh("am broadcast -a com.android.systemui.demo -e command " + x)
 
 
@@ -155,7 +155,7 @@ def settings():
     """Two switches. With live autocompletion the editor writes its own words into the lines: list becomes FileList."""
     ev("s: start"); tap(262, 1509, 2.5); ev("s: settings"); tap(262, 576, 2.5); ev("s: editor"); tap(980, 1434, 1.5); ev("s: wrap"); sh("input swipe 500 1800 500 700 700"); time.sleep(2); ev("s: down")
     tap(980, 1823, 1.6); ev("s: off"); pic("switches")
-    if not dark(1000, 1823) or dark(1000, 376):
+    if not dark(950, 1812) or dark(950, 366):
         raise SystemExit("the switches stand wrong")
     time.sleep(1); back(); back()
 
