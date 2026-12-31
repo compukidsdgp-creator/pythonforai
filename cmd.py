@@ -1,14 +1,3 @@
-import threading
-def watch(fn, every=20):
-    stop=[0]
-    def w():
-        while not stop[0]:
-            time.sleep(every)
-            try: pic("w")
-            except Exception: pass
-    th=threading.Thread(target=w); th.start()
-    try: fn()
-    finally: stop[0]=1; th.join()
-F.LOG["events"].clear(); F.T0[0]=time.time()
-F.ready(); pic("ready")
-watch(F.steps)
+F=reload(); F.phone.DUMP="/data/local/tmp/u.xml"
+F.save(); F.same(2); F.play(); F.put("40"); F.put("25"); pic("s2"); F.back(3)
+F.s3(); pic("s3"); F.s4(); pic("s4"); F.s5(); pic("s5")
