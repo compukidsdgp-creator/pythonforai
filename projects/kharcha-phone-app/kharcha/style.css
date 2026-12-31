@@ -1,6 +1,5 @@
-@charset "utf-8";
-/* The look of the app. An AI chat wrote this file (the prompt is in ask_the_ai.txt). You do not need to type it. */
 :root { --main: #7ee0a1; }
+/* The look of the app. An AI chat wrote this file (the prompt is in ask_the_ai.txt). You do not need to type it. */
 * { box-sizing: border-box; margin: 0; }
 body { background: #0f1115; color: #e8e8e8; font-family: system-ui, sans-serif; max-width: 480px; margin: 0 auto; padding: 28px 18px 40px; }
 #total { font-size: 60px; text-align: center; color: var(--main); padding: 34px 0; overflow-wrap: anywhere; }

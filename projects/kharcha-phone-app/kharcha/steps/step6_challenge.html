@@ -4,23 +4,23 @@
 <button onclick="add()">Add</button>
 <ul id="list"></ul>
 <script>
-let items = JSON.parse(localStorage.kharcha || "[]");
-function add() {
+  let items = JSON.parse(localStorage.kharcha || "[]");
+  function add() {
     if (!(amount.value > 0)) return;
     items.push(Number(amount.value));
     amount.value = "";
     localStorage.kharcha = JSON.stringify(items);
     show();
-}
-function show() {
+  }
+  function show() {
     let sum = 0;
     list.innerHTML = "";
     for (let x of items) {
-        sum += x;
-        list.innerHTML += "<li>" + x;
+      sum += x;
+      list.innerHTML += "<li>" + x;
     }
     total.textContent = sum;
-}
-show();
+  }
+  show();
 </script>
 <script src="app.js"></script>

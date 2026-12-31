@@ -2,18 +2,18 @@
 <input id="amount" type="number">
 <button onclick="add()">Add</button>
 <script>
-let items = [];
-function add() {
+  let items = [];
+  function add() {
     items.push(Number(amount.value));
     amount.value = "";
     show();
-}
-function show() {
+  }
+  function show() {
     let sum = 0;
     for (let x of items) {
-        sum += x;
+      sum += x;
     }
     total.textContent = sum;
-}
-show();
+  }
+  show();
 </script>

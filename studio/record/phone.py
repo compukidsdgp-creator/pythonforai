@@ -10,6 +10,7 @@ PICS = Path("/tmp/pics")
 PICS.mkdir(exist_ok=True)
 rnd = random.Random(3)
 N = [0]
+DUMP = "/sdcard/u.xml"
 
 
 def adb(*a, out=True):
@@ -31,8 +32,8 @@ def pic(name):
 
 def nodes():
     for _ in range(3):
-        sh("uiautomator dump /sdcard/u.xml")
-        x = sh("cat /sdcard/u.xml")
+        sh(f"uiautomator dump {DUMP}")
+        x = sh(f"cat {DUMP}")
         if "<hierarchy" in x:
             try:
                 return [n.attrib for n in ET.fromstring(x[x.index("<?xml"):]).iter("node")]
