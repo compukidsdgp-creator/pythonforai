@@ -17,3 +17,9 @@ Open: 1. the ready check fires too early (the grey placeholder also has stElemen
 Test way: first send the code with ph.sh, then start film-android.yml with video=phone_live; serve the folder website on the runner and `adb reverse tcp:8000`; Chrome can be asked through adb forward tcp:9222 (see the first lines of the last test in the branch tmp-cmd).
 
 **State 1 Jan, 4:05 AM:** pad finished and tested on Android (Run, quick second run, check, link, chart tools; first start loads 52 MB). Kit: projects/kharcha-python-app, 16 tests. Script and voices done (studio/work_notes/spec_pyphone.py), page make_pyphone.py written, not yet looked at. Film script film_phone_python.py worked up to step 4; next film run started 4:05 AM.
+
+## Finished, 1 January 2027
+- Independent review: 7 of 7 checks; 7 must-fix and the should-fix points repaired. English and Bengali: not chosen by the numbers.
+- Exception to the kit rule: no ZIP, READ_ME_FIRST or one-click start. The App Pad takes their place, because the student has only a phone.
+- App Pad: the app runs in `website/pad/run.html`, a closed frame without our origin, so code from a link cannot read anything of this website. Linked code has its own place. Test with the real Python: `pad-test.yml` (first start 9 to 12 seconds, about 70 MB).
+- Before 12 February: publish `website/pad/` (index.html, run.html, check_me.py) after the owner's yes: entry in website/known.json, then site-publish.

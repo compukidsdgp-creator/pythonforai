@@ -91,7 +91,7 @@
    "Python or JavaScript?"
   ],
   [
-   49,
+   50,
    "Open the App Pad"
   ],
   [
@@ -107,7 +107,7 @@
    "Why it forgets"
   ],
   [
-   157,
+   158,
    "Step 3: it remembers"
   ],
   [
@@ -119,44 +119,44 @@
    "Step 4: names and a chart"
   ],
   [
-   236,
+   241,
    "Step 5: my limit"
   ],
   [
-   263,
+   268,
    "Check your own app"
   ],
   [
-   276,
+   280,
    "Step 6: your link"
   ],
   [
-   295,
+   300,
    "A short address"
   ],
   [
-   324,
+   329,
    "Make it yours"
   ],
   [
-   342,
+   353,
    "Good to know"
   ],
   [
-   369,
+   380,
    "Your challenge: Undo"
   ],
   [
-   396,
+   410,
    "The next step"
   ]
  ],
  "run_lead": "Why does the app forget? This small piece of Python shows it without Streamlit: the same file runs again and again, with and without a memory.",
- "setup": "<li><b>Open the App Pad</b>On your phone, in Chrome. No account and nothing to install. The first start loads about 50 MB, so use Wi-Fi if you can.<div class=\"cmd\"><span>pythonforai.in/pad</span><button>Copy</button></div></li>\n<li><b>Type a step, then press Run</b>The keys above the keyboard give you brackets and 4 spaces. Your code stays on your phone.</li>\n<li><b>Press Check</b>It runs your own code and tests seven things. 7 of 7 means that you solved the challenge too.</li>\n<li><b>Press Link</b>Your app travels inside the link. Whoever opens it gets an own, empty list.</li>\n<li><b>For a short address: GitHub</b>Make a free account on github.com and a new public repository. Add <code>app.py</code> with your code and <code>requirements.txt</code> with the one word <code>streamlit</code>.</li>\n<li><b>Then Streamlit Community Cloud</b>Sign in with GitHub, choose Create app, then “Yup, I have an app”, your repository and <code>app.py</code>, and Deploy.<div class=\"cmd\"><span>share.streamlit.io</span><button>Copy</button></div></li>",
- "know": "<div><h3>Are my entries saved?</h3><p>Only while the page is open. On the free cloud too, an app without visitors goes to sleep, and files written there are not kept. For entries that stay, use a database, or our <a href=\"make-app-on-phone.html\">JavaScript app</a>, which keeps them on your phone.</p></div><div><h3>Who can see my code?</h3><p>Everybody who has the link. Never write a password, a key or a phone number into it.</p></div><div><h3>The first start takes long</h3><p>Your phone loads Python itself, about 50 MB. A normal browser on a computer needed about 10 seconds in our test. Our simulated phone was much slower: more than two minutes. After that, a new Run needs only a few seconds.</p></div><div><h3>Does it work on an iPhone?</h3><p>The page uses normal web technology and should open in Safari. We have tested it on Android 14 with Chrome.</p></div><div><h3>Python or JavaScript?</h3><p>Python with Streamlit is quicker for charts and data and opens from a link. JavaScript is better for an app that works without internet and remembers.</p></div><div><h3>How does Python run in a browser?</h3><p>With two free open source projects: Pyodide is Python made for browsers, and stlite brings Streamlit to it.</p></div>",
+ "setup": "<li><b>Open the App Pad</b>On your phone, in Chrome. No account and nothing to install. The first start loads about 70 MB, so use Wi-Fi if you can.<div class=\"cmd\"><span>pythonforai.in/pad</span><button>Copy</button></div></li>\n<li><b>Type a step, then press Run</b>The keys above the keyboard give you brackets and 4 spaces. Your code stays on your phone.</li>\n<li><b>Press Check</b>It runs your own code and tests seven things. 7 of 7 means that you solved the challenge too.</li>\n<li><b>Press Link</b>Your app travels inside the link. Whoever opens it gets an own, empty list.</li>\n<li><b>For a short address: GitHub</b>Make a free account on github.com and a new public repository. Add <code>app.py</code> with your code and <code>requirements.txt</code> with the one word <code>streamlit</code>.</li>\n<li><b>Then Streamlit Community Cloud</b>Sign in with GitHub, choose Create app, then “Yup, I have an app”, your repository and <code>app.py</code>, and Deploy.<div class=\"cmd\"><span>share.streamlit.io</span><button>Copy</button></div></li>",
+ "know": "<div><h3>Are my entries saved?</h3><p>Only while the page is open. On the free cloud too, an app without visitors goes to sleep, and files written there are not kept. For entries that stay, use a database, or our <a href=\"make-app-on-phone.html\">JavaScript app</a>, which keeps them on your phone.</p></div><div><h3>Who can see my code?</h3><p>Everybody who has the link. Never write a password, a key or a phone number into it.</p></div><div><h3>The first start takes long</h3><p>Your phone loads Python itself, about 70 MB. A normal browser on a computer needed about 10 seconds in our test. Our simulated phone was much slower: more than two minutes. After that, a new Run needs only a few seconds.</p></div><div><h3>Does it work on an iPhone?</h3><p>The page uses normal web technology and should open in Safari. We have tested it on Android 14 with Chrome.</p></div><div><h3>Python or JavaScript?</h3><p>Python with Streamlit is quicker for charts and data and opens from a link. JavaScript is better for an app that works without internet and remembers.</p></div><div><h3>How does Python run in a browser?</h3><p>With two free open source projects: Pyodide is Python made for browsers, and stlite brings Streamlit to it.</p></div>",
  "github": "The app, the file of every step, the checker and 16 tests, under the MIT licence.",
  "turn": "Change the title, turn the limit into a goal with balloons, and count something else: sales, hours of study, runs in cricket.",
  "share": "I built my own Python app with only a phone: ",
  "needs": "A phone with Chrome and internet",
- "seconds": 414
+ "seconds": 428
 }
