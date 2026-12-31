@@ -1,8 +1,9 @@
 name: "Skill to Job: Adzuna openings"
 on:
+  schedule: [{cron: "20 22 * * *"}]          # 3:50 AM in India
   workflow_dispatch:
     inputs:
-      file: {description: "adzuna.py or adzuna_test.py", default: "adzuna.py"}
+      show: {description: "yes = print a sample", default: "no"}
 permissions: {contents: write}
 concurrency: {group: jobs-adzuna}
 jobs:
@@ -11,7 +12,13 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: git clone -q --depth 1 https://github.com/compukidsdgp-creator/skill-to-job /tmp/stj && pip install -q requests
-      - run: |
-          [[ "$FILE" =~ ^adzuna(_test)?\.py$ ]] && python "tools/jobs/$FILE"
-        env: {FILE: "${{ inputs.file || 'adzuna.py' }}", PYTHONPATH: /tmp/stj, ADZUNA_ID: "${{ secrets.ADZUNA_ID }}", ADZUNA_KEY: "${{ secrets.ADZUNA_KEY }}"}
+        with: {persist-credentials: false}
+      - run: git clone -q --depth 1 https://github.com/compukidsdgp-creator/skill-to-job /tmp/stj && pip install -q requests pytest && python -m pytest -q tools/jobs/test_adzuna.py
+      - run: mkdir /tmp/out && python tools/jobs/adzuna.py /tmp/out/adzuna.json
+        env: {SHOW: "${{ inputs.show == 'yes' && '1' || '' }}", PYTHONPATH: /tmp/stj, ADZUNA_ID: "${{ secrets.ADZUNA_ID }}", ADZUNA_KEY: "${{ secrets.ADZUNA_KEY }}"}
+      - name: One file on a branch of its own, without a history, so that closed jobs are really gone
+        env: {TOKEN: "${{ github.token }}"}
+        run: |
+          cd /tmp/out && git init -q -b data && git config user.name "github-actions[bot]" && git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          echo "Adverts by Adzuna, https://www.adzuna.in. Only for pythonforai.in/skill-to-job.html. Not covered by the licence of this repository." > README.md
+          git add . && git commit -q -m "openings by Adzuna, $(TZ=Asia/Kolkata date +%F)" && git push -q -f "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" HEAD:refs/heads/jobs-data
