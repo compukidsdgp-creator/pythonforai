@@ -28,11 +28,14 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     def page(url="http://localhost:8000/pad/", ctx=None):
         c = ctx or b.new_context(viewport=dict(width=412, height=915)); g = c.new_page()
-        g.on("console", lambda m: m.type in ("error", "warning") and print("   console:", m.text[:200], flush=True)); g.goto(url); return g
-    def run(g, code=None, sec=240):
+        g.on("console", lambda m: m.type in ("error", "warning") and print("   console:", m.text[:200], flush=True)); g.on("pageerror", lambda e: print("   pageerror:", str(e)[:300], flush=True)); g.on("requestfailed", lambda q: print("   failed:", q.url[:120], q.failure, flush=True)); g.on("worker", lambda w: print("   worker:", w.url[:80], flush=True)); g.goto(url); return g
+    def run(g, code=None, sec=70):
         if code is not None:
             g.click("#tc"); g.fill("#src", code)
-        g.evaluate("delete document.documentElement.dataset.ready"); g.click("#run"); g.wait_for_selector("html[data-ready]", timeout=sec * 1000, state="attached")
+        g.evaluate("delete document.documentElement.dataset.ready"); g.click("#run")
+        try: g.wait_for_selector("html[data-ready]", timeout=sec * 1000, state="attached")
+        except Exception:
+            print("NOT READY", repr(app(g).inner_text("body")[:600]), app(g).evaluate("self.origin"), repr(g.inner_text("#app")[:200]), flush=True); raise SystemExit(1)
         return int(g.evaluate("document.documentElement.dataset.ready"))
     app = lambda g: next(f for f in g.frames if "run.html" in f.url)
     for n in "14":
