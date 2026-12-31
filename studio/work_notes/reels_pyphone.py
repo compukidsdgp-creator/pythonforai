@@ -13,7 +13,7 @@ dict(n=1,kind="hook",title="I wrote this Python app on my phone 📱🐍 #shorts
  screen=["Made only on a phone","No laptop, no installation","Type, Run, done","Total and chart by themselves","Over the limit: red","16 lines of Python","Send it as a link","Full video + free code"],
  shots=[["add"],["pad"],["one","start"],["three"],["over"],["code"],["friend"],["party"]]),
 dict(n=2,kind="mistake",title="40 + 25 = 25?! Why my Streamlit app forgets 😵 #shorts",text="Streamlit runs the whole file again after every press. One small bag, session_state, repairs it.",tags=["streamlit","python","codingmistakes","sessionstate","learntocode"],
- say=["चालीस और पच्चीस, कुल पच्चीस?","पहले चालीस डाले। कुल चालीस, ठीक।","फिर पच्चीस डाले। और चालीस ग़ायब!","वजह? हर बटन पर स्ट्रीमलिट पूरी फ़ाइल फिर चलाता है।","तो यह लाइन लिस्ट को हर बार ख़ाली कर देती है।","इलाज है सेशन स्टेट, एक थैला, जो याद रखता है।","अब चालीस और पच्चीस, पूरे पैंसठ।",END],
+ say=["चालीस और पच्चीस, कुल पच्चीस?","पहले चालीस डाले। कुल चालीस, ठीक।","फिर पच्चीस डाले। और चालीस ग़ायब!","वजह? हर बटन पर स्ट्रीमलिट पूरी फ़ाइल फिर चलाता है।","तो यह लाइन लिस्ट को हर बार ख़ाली कर देती है।","इलाज है, सेशन स्टेट। यह एक थैला है, जो याद रखता है।","अब चालीस और पच्चीस, पूरे पैंसठ।",END],
  screen=["40 + 25 = 25 ?","First 40. Total 40","Then 25. The 40 is gone","Streamlit runs the whole file again","Line 6 empties the list","st.session_state remembers","65","Full video + free code"],
  shots=[["wrong"],["forty"],["wrong"],["line6"],["line6"],["bag"],["sixty"],["chart"]]),
 dict(n=3,kind="trick",title="One line of Python = balloons 🎈 #shorts",text="st.balloons() makes your app celebrate. Change three words, and an expense app becomes a sales app with a goal.",tags=["streamlit","python","pythontricks","shop","learntocode"],
