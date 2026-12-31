@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>Python App Pad: write a Streamlit app on your phone | Python for AI</title>
+<meta name="description" content="Write a small Python app in your browser and run it at once. No account, no installation. Your code stays on this device.">
+<meta name="robots" content="noindex"><link rel="canonical" href="https://pythonforai.in/python-app-pad.html"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.css">
+<style>
+:root{--bg:#13213a;--panel:#0d1829;--line:#38527f;--ink:#edf3fc;--soft:#b4c3da;--sun:#ffd43b}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 17px/1.5 Inter,"Noto Sans Devanagari",system-ui,sans-serif;height:100dvh}
+header{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line)}header b{margin-right:auto;font-size:17px;white-space:nowrap}header b i{font-style:normal;color:var(--sun)}
+button{font:700 17px Inter,system-ui,sans-serif;color:inherit;background:#22375c;border:0;border-radius:11px;min-height:46px;padding:8px 14px}button:focus-visible,textarea:focus-visible{outline:3px solid #7db1ff;outline-offset:-2px}#run{background:var(--sun);color:#14223a;min-width:88px}
+[role=tablist]{display:flex}[role=tab]{flex:1;border-radius:0;background:none;color:var(--soft);border-bottom:4px solid transparent}[role=tab][aria-selected=true]{color:var(--ink);border-color:var(--sun)}
+#code{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--panel)}#ed{flex:1;min-height:0;display:flex;overflow:auto}#ln{padding:12px 6px 40px 10px;text-align:right;color:#6f84a8;font:500 17px/1.55 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;white-space:pre;user-select:none}
+#src{flex:1;border:0;resize:none;outline:0;background:none;color:var(--ink);caret-color:var(--sun);padding:12px 10px 40px 6px;font:500 17px/1.55 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow-x:auto;overflow-y:hidden;font-variant-ligatures:none;tab-size:4}
+#keys{display:flex;gap:6px;overflow-x:auto;padding:7px 8px;border-top:1px solid var(--line);scrollbar-width:none}#keys button{min-width:46px;padding:6px 12px;font-family:"JetBrains Mono",ui-monospace,monospace;white-space:nowrap}
+#app{flex:1;min-height:0;position:relative;background:#fff;color:#222;overflow:auto}#app>.stage{position:absolute;inset:0}#wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:10px;padding:24px;background:#fff;color:#334;font-size:18px;z-index:3}#wait b{font-size:21px}[hidden]{display:none!important}
+#toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--ink);color:#14223a;padding:11px 18px;border-radius:11px;font-weight:700;width:max-content;max-width:90vw;z-index:9}
+@media(min-width:900px){#both{flex-direction:row!important}[role=tablist]{display:none}#code,#app{display:flex!important;flex:1}}
+</style></head><body>
+<header><b>App Pad, <i>Python</i></b><button id="more" aria-label="Copy the code">Copy</button><button id="link">Link</button><button id="run">▶ Run</button></header>
+<div role="tablist"><button role="tab" id="tc" aria-selected="true" aria-controls="code">Code</button><button role="tab" id="ta" aria-selected="false" aria-controls="app">App</button></div>
+<div id="both" style="flex:1;min-height:0;display:flex;flex-direction:column">
+<div id="code" role="tabpanel" aria-labelledby="tc"><div id="ed"><div id="ln" aria-hidden="true">1</div><textarea id="src" aria-label="Your Python code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" placeholder="import streamlit as st"></textarea></div>
+<div id="keys" aria-label="Extra keys"></div></div>
+<div id="app" role="tabpanel" aria-labelledby="ta" hidden><div id="wait"><b>Your app will appear here</b><span>Write your code, then press ▶ Run.</span></div></div></div>
+<div id="toast" role="status" hidden></div>
+<script type="module">
+const $=i=>document.getElementById(i),src=$("src"),PKG="https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.js",KEY="app-pad";
+const say=t=>{const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>e.hidden=true,2600)};
+// ---- the text: kept on this device, or taken from a link (the part after # is never sent to a server)
+const pack=async t=>{const b=new Uint8Array(await new Response(new Blob([t]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer());return btoa(String.fromCharCode(...b)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+const unpack=async s=>new Response(new Blob([Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+const lines=()=>{const n=src.value.split("\n").length;$("ln").textContent=Array.from({length:n},(_,i)=>i+1).join("\n");src.style.height="auto";src.style.height=Math.max(src.scrollHeight,$("ed").clientHeight-4)+"px"};
+const keep=()=>{lines();try{localStorage.setItem(KEY,src.value)}catch{}};
+src.addEventListener("input",keep);
+const put=t=>{src.focus();if(!document.execCommand("insertText",false,t))src.setRangeText(t,src.selectionStart,src.selectionEnd,"end");keep()};
+// ---- Enter keeps the distance from the left, and adds 4 spaces after a colon
+const enter=()=>{const a=src.value.slice(0,src.selectionStart),l=a.slice(a.lastIndexOf("\n")+1);put("\n"+l.match(/^ */)[0]+(/:\s*(#.*)?$/.test(l)?"    ":""))};
+src.addEventListener("beforeinput",e=>{if(e.inputType==="insertLineBreak"||e.inputType==="insertText"&&e.data==="\n"){e.preventDefault();setTimeout(enter)}});
+src.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();put("    ")}if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}});
+const less=()=>{const p=src.selectionStart,s=src.value.lastIndexOf("\n",p-1)+1,n=Math.min(4,src.value.slice(s).match(/^ */)[0].length);if(!n)return;src.setRangeText("",s,s+n,"end");src.selectionStart=src.selectionEnd=Math.max(s,p-n);keep()};
+for(const [t,f,n] of [["⇥",()=>put("    "),"4 spaces in"],["⇤",less,"4 spaces back"],...[..."()[]\"=.:_+,#"].map(c=>[c,()=>put(c),c])]){const b=document.createElement("button");b.textContent=t;b.setAttribute("aria-label",n);b.onpointerdown=e=>e.preventDefault();b.onclick=f;$("keys").append(b)}
+// ---- code and app
+const show=w=>{const c=w==="code";$("code").hidden=!c;$("app").hidden=c;$("tc").setAttribute("aria-selected",c);$("ta").setAttribute("aria-selected",!c);if(c)lines()};
+$("tc").onclick=()=>show("code");$("ta").onclick=()=>show("app");
+let ctl,stage,mount;
+async function run(){
+  if(!src.value.trim()){say("The page is empty. Type your code first.");return}
+  keep();src.blur();show("app");const w=$("wait"),t0=performance.now();w.hidden=false;
+  w.innerHTML="<b>Python is starting…</b><span>The first time it loads about 30 MB. Later it is faster.</span><span id='sec'></span>";
+  const tick=setInterval(()=>{const s=$("sec");if(s)s.textContent=Math.round((performance.now()-t0)/1000)+" seconds"},500),done=()=>{clearInterval(tick);w.hidden=true;document.documentElement.dataset.ready=Math.round(performance.now()-t0)};
+  try{
+    mount??=(await import(PKG)).mount;
+    ctl?.unmount();stage?.remove();stage=document.createElement("div");stage.className="stage";$("app").append(stage);      // every run is a new start, like on a server
+    ctl=mount({entrypoint:"app.py",files:{"app.py":src.value},requirements:[],streamlitConfig:{"client.toolbarMode":"viewer"}},stage);
+    const o=new MutationObserver(()=>{if(stage.querySelector("[data-testid=stMainBlockContainer] [data-testid=stElementContainer],[data-testid=stException]")){o.disconnect();done()}});o.observe(stage,{childList:true,subtree:true});
+  }catch(e){clearInterval(tick);w.innerHTML="<b>It could not start</b><span>Check the internet, then press ▶ Run again.</span>";console.error(e)}
+}
+$("run").onclick=run;
+$("more").onclick=async()=>{try{await navigator.clipboard.writeText(src.value);say("Code copied")}catch{src.focus();src.select();say("Selected. Now choose Copy")}};
+$("link").onclick=async()=>{const u=location.href.split("#")[0]+"#run="+await pack(src.value);try{if(navigator.share&&matchMedia("(pointer:coarse)").matches)await navigator.share({url:u,title:"My Python app"});else{await navigator.clipboard.writeText(u);say("Link copied. The code is inside the link")}}catch(e){if(e.name!=="AbortError")prompt("Your link:",u)}};
+const h=location.hash.match(/^#(run|code)=(.+)/);
+if(h)try{src.value=await unpack(h[2]);lines();if(h[1]==="run"){show("app");$("wait").innerHTML="<b>A Python app from a link</b><span>Somebody wrote this code. It runs only in this browser.</span><button id='go' style='background:#13213a;color:#fff'>▶ Start the app</button>";$("go").onclick=run}}catch{say("This link is not complete")}
+else{try{src.value=localStorage.getItem(KEY)||""}catch{}lines()}
+addEventListener("resize",lines);
+</script></body></html>
