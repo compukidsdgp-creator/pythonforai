@@ -11,12 +11,12 @@
  ],
  "ready": [
   "On your Android phone, install Acode, a free editor. Then get the ZIP file from the description, and extract it in your Files app.",
-  "One setting matters. In Editor Settings, switch Live autocompletion off. Otherwise the editor puts its own words into your lines. And for long lines, switch Text wrap on.",
+  "In Acode, open Settings, then Editor Settings. Switch Text wrap on. And further down, Live autocompletion off. Otherwise the editor puts its own words into your lines.",
   "Now tap Open folder, the plus sign, Add path, Select folder. Inside Download, choose the folder kharcha, and allow it.",
   "OK, open the folder, then the round tick. Then the side menu, the folder's three dots, New file. Name: index dot HTML."
  ],
  "one": [
-  "Step one, the screen. The file is empty. The first line is H1, big letters. The total will stand here, so we call it total.",
+  "Step one, the screen. The file is empty. The first line is H1, a big heading. The total will stand here, so we call it total.",
   "The editor writes the closing part by itself. Just go to the end of the line, and press Enter.",
   "The second line is the place for a number, called amount. The third line is a button. When you press it, it calls a job named add.",
   "Tap the save sign below, then play at the top. Three lines, and here is your own screen.",
@@ -52,7 +52,7 @@
  "four": [
   "Step four, the repair. Every browser has a small diary, called local storage. Change line six. Instead of an empty list, read from the diary. Only if nothing is there, take an empty list.",
   "And one new line inside add. After every expense, write the whole list into the diary. The diary keeps only text. JSON turns the list into text, and the text back into a list.",
-  "The same three expenses. And reload.",
+  "Save, play, and the same three expenses. Now the same reload.",
   "Two hundred and fifteen! Everything is still there.",
   "Pause the video. One line changes, and one is new."
  ],
@@ -60,7 +60,7 @@
   "Step five, the look. One line at the very top connects style dot CSS. An AI wrote that file. What we asked for is in your folder too.",
   "And one line at the very bottom, for app dot JS. The name, the icon, and running without internet all come from it. This time, type the closing part yourself.",
   "Now save, and play.",
-  "The same maths, the same expenses, but now it really looks like an app.",
+  "The old expenses are still there. Sixty more, two hundred and seventy-five. And now it really looks like an app.",
   "Give AI the work that you can check by looking. Whether a colour is good, you see at one glance. But you wrote the money part yourself, so you know why it is right.",
   "This is the complete file, twenty-five lines. Pause the video, and compare it with yours."
  ],
@@ -78,12 +78,12 @@
  ],
  "yours": [
   "Now make it yours. The first line of the style file has a colour code. Change it, save, and play.",
-  "The whole app is orange now. And if you want a completely new look, give the text from ask the AI to any free AI chat, and put the answer into this style file.",
-  "Instead of expenses, count a shop's sales, study minutes, or glasses of water. Same code, your own job."
+  "The whole app is orange now. For a completely new look, give the text from ask the AI, and your index file, to any free AI chat. Put the answer into the style file.",
+  "Instead of expenses, count a shop's sales, study minutes, or glasses of water. The code stays the same. Just remove the rupee sign from the style file."
  ],
  "limits": [
   "Remember two things. These entries are only on this phone. If you clear Chrome's data, or lose the phone, they are gone.",
-  "And for now, the app is only on your phone. To give it to friends, the same files have to go on the internet."
+  "There is no button yet to delete a wrong expense. And the app is only on your phone. To give it to friends, the same files have to go on the internet."
  ],
  "challenge": [
   "Is your app built correctly? Open the check me file, and hold the play sign. It runs your own file, and checks seven things.",

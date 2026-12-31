@@ -5,7 +5,7 @@ You type 25 lines on your phone, and an expense app stands on your home screen, 
 You need an Android phone, Chrome, and the free editor **Acode** (Play Store or F-Droid). No laptop, no new account, no API key.
 
 ## Build it (the video)
-1. Install Acode. Download the ZIP of this project, tap it in your Files app and choose **Extract**.
+1. Install Acode. Download the small `make-app-on-phone.zip` from the video description (not the whole repository), tap it in your Files app and choose **Extract**.
 2. In Acode: **Settings**, **Editor Settings**. Switch **Live autocompletion off**, otherwise the editor writes its own words into your lines (`list` becomes `FileList`). Switch **Text wrap** on.
 3. **Open folder**, **+**, **Add path**, **Select folder**. Choose the folder `kharcha`, then **Use this folder**, **Allow**, **OK**. Open the folder and tap the round tick.
 4. Open the side menu, tap the three dots of the folder, **New file**, name: `index.html`. Type the steps from the video. Stuck? The finished file of every step is in `kharcha/steps`.
@@ -22,7 +22,7 @@ Bigger letters: Editor Settings, font size 14.
 | 3 | the list | every entry is visible |
 | 4 | `localStorage` | nothing is lost after a reload |
 | 5 | `style.css` and `app.js` | it looks like an app, and opens without internet |
-| 6 | one `if`, your challenge | empty fields, 0 and -5 are refused |
+| Challenge | one `if` (`steps/step6_challenge.html`) | empty fields, 0 and -5 are refused |
 
 `style.css` was written by an AI. The text for the AI chat is in `ask_the_ai.txt`. `app.js`, `sw.js`, `manifest.json` and `icon.png` give the name, the icon and the start without internet.
 

@@ -1,5 +1,5 @@
 BUILD YOUR OWN APP, ONLY WITH AN ANDROID PHONE
-The video shows every step. You need no laptop, no account and no internet after the download.
+The video shows every step. You need no laptop, no new account and no internet after the download.
 
 1. Install the free editor Acode (Play Store or F-Droid).
 2. Unzip this file: open your Files app, tap the ZIP, then Extract.
@@ -7,6 +7,7 @@ The video shows every step. You need no laptop, no account and no internet after
 4. Open folder, +, Add path, Select folder. Choose this folder, then Use this folder, Allow, OK. Open the folder and tap the round tick.
 5. Make a new file with the name index.html and type the steps from the video.
 6. Save (the disk sign), then press play. You see your app.
+7. Your own icon: leave Acode open. In Chrome open 127.0.0.1:8158/index.html, then the three dots, Install app (or Add to Home screen).
 
 WHAT IS IN THE FOLDER
 index.html         your file, you make it yourself
@@ -26,4 +27,4 @@ IT DOES NOT WORK?
 - I see the old page: save the file, then press play again.
 - "This site can't be reached" in Chrome: open Acode, press play once, then try again.
 
-iPhone: the finished app works there too, but Acode is only for Android.
+iPhone: Acode is only for Android. The finished app also runs in Safari when the folder is on a website.
