@@ -24,6 +24,9 @@ button{font:700 17px Inter,system-ui,sans-serif;color:inherit;background:#22375c
 <div id="keys" aria-label="Extra keys"></div></div>
 <div id="app" role="tabpanel" aria-labelledby="ta" hidden><div id="wait"><b>Your app will appear here</b><span>Write your code, then press ▶ Run.</span></div></div></div>
 <div id="toast" role="status" hidden></div>
+<script>/* small helpers that browsers before Chrome 122 do not have */
+(()=>{const P=Object.getPrototypeOf(Object.getPrototypeOf([][Symbol.iterator]()));const d=(k,f)=>{if(!P[k])Object.defineProperty(P,k,{value:f,writable:true,configurable:true})};
+d('toArray',function(){return [...this]});d('map',function*(f){let i=0;for(const x of this)yield f(x,i++)});d('filter',function*(f){let i=0;for(const x of this)if(f(x,i++))yield x});d('some',function(f){for(const x of this)if(f(x))return true;return false});d('every',function(f){for(const x of this)if(!f(x))return false;return true});d('find',function(f){for(const x of this)if(f(x))return x});d('forEach',function(f){let i=0;for(const x of this)f(x,i++)});d('reduce',function(f,...a){return [...this].reduce(f,...a)});d('take',function*(n){for(const x of this){if(n--<=0)return;yield x}});d('drop',function*(n){for(const x of this)if(n--<=0)yield x});d('flatMap',function*(f){for(const x of this)yield* f(x)})})()</script>
 <script type="module">
 const $=i=>document.getElementById(i),src=$("src"),PKG="https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.js",KEY="app-pad";
 const say=t=>{const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>e.hidden=true,2600)};
