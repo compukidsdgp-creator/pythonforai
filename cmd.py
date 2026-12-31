@@ -1,1 +1,6 @@
-t(306,563,1.5); pic("off"); sh("input keyevent 4"); time.sleep(1.5); sh("input keyevent 4"); time.sleep(2); pic("back"); t(200,300,1.2); F.typ('⇥\nlist.innerHTML = ""',.8); time.sleep(1.5); pic("pop"); F.typ(';'); time.sleep(1); F.typ('\nite',.8); time.sleep(1.5); pic("ite"); F.typ('\n<h1 id="x">'); time.sleep(1); pic("enter")
+import shutil
+F=reload(); adb("uninstall","com.foxdebug.acode"); adb("shell","pm clear com.android.chrome"); F.before(); rec=F.begin()
+try:
+    F.ready(); F.s1(); F.s2(); F.s3(); F.s4(); F.s5(); F.install(); F.offline(); F.yours(); F.check()
+finally:
+    F.end(rec); shutil.copy(F.OUT/"film.mp4", PICS); shutil.copy(F.OUT/"log.json", PICS)
