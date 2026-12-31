@@ -1,1 +1,1 @@
-sh("input keyevent 4"); time.sleep(1.5); t(85,182,2.5); t(200,349,2); sh("input keyevent 67 67 67 67 67"); sh("input text 14px"); time.sleep(.5); t(233,429,1.5); t(233,429,2); pic("set"); sh("input keyevent 4"); time.sleep(1.5); sh("input keyevent 4"); time.sleep(1.5); t(90,300,3); pic("open")
+t(282,63,2); pic("plus"); t(200,100,2.5); pic("addpath")
