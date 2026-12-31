@@ -60,7 +60,7 @@ async function run(){
   if(!src.value.trim()){say("The page is empty. Type your code first.");return}
   if($("run").disabled)return;
   const me=++turn,mine=()=>me===turn;$("run").disabled=true;keep();src.blur();show("app");const w=$("wait"),t0=performance.now();w.hidden=false;
-  w.innerHTML="<b>Python is starting…</b><span>The first time it loads about 50 MB. Later it is faster.</span><span id='sec'></span><button id='again' hidden style='background:#13213a;color:#fff'>Stop and start again</button>";
+  w.innerHTML="<b>Python is starting…</b><span>The first time it loads about 70 MB. Later it is faster.</span><span id='sec'></span><button id='again' hidden style='background:#13213a;color:#fff'>Stop and start again</button>";
   $("again").onclick=()=>{clearInterval(tick);turn++;close();$("run").disabled=false;run()};
   const tick=setInterval(()=>{const t=Math.round((performance.now()-t0)/1000);$("sec").textContent=t+" seconds";if(t===60)$("again").hidden=false},500);
   try{
