@@ -87,6 +87,12 @@
    "ok": true,
    "state": "Submitted and indexed"
   },
+  "https://pythonforai.in/skill-to-job.html": {
+   "checked": "2026-12-31",
+   "crawled": "",
+   "ok": false,
+   "state": "URL is unknown to Google"
+  },
   "https://pythonforai.in/terms.html": {
    "checked": "2026-12-31",
    "crawled": "2026-12-26",
@@ -101,5 +107,5 @@
   }
  },
  "property": "https://pythonforai.in/",
- "sitemap_sent": "2026-12-27"
+ "sitemap_sent": "2026-12-31"
 }
