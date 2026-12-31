@@ -1,0 +1,416 @@
+{
+ "id": "pfa_phone_python",
+ "channel": "pythonforai",
+ "title": "A Python app, built only on a phone",
+ "voice": "rohit",
+ "seo": {
+  "keyword": "python app on mobile",
+  "title": "Python App on Mobile: Build with Streamlit, No Laptop (Free, Hindi)",
+  "cost": "free",
+  "lead": [
+   "Python app on mobile: write a real Streamlit app with me, using only your phone. No laptop and nothing to install. 16 lines, typed from an empty page in our free App Pad.",
+   "Six steps, filmed on a real Android 14 system: a screen, a total, find out why the app forgets everything and repair it with session_state, a bar chart, a limit with a warning, and your own link. Then the way to a short address with GitHub and Streamlit Community Cloud. The button Check tests your own app."
+  ],
+  "tags": [
+   "python app on mobile",
+   "python on phone",
+   "streamlit tutorial hindi",
+   "streamlit on mobile",
+   "python project for beginners hindi",
+   "python without laptop",
+   "streamlit session state",
+   "streamlit community cloud",
+   "github for beginners hindi",
+   "expense tracker python",
+   "python app kaise banaye",
+   "mobile se python kaise sikhe"
+  ],
+  "hi": {
+   "title": "Mobile पर Python App बनाइए: Streamlit, बिना Laptop, 16 लाइनें",
+   "lead": [
+    "सिर्फ़ अपने फ़ोन पर पाइथन का असली ऐप लिखिए। न laptop, न कुछ install। हमारे फ़्री App Pad में ख़ाली पेज से 16 लाइनें, मेरे साथ।",
+    "छह क़दम, असली Android स्क्रीन पर: स्क्रीन, जोड़, ऐप सब भूल क्यों जाता है और session_state से उसका इलाज, चार्ट, लिमिट, और अपना लिंक। फिर GitHub और Streamlit Cloud से छोटा पता।"
+   ]
+  }
+ },
+ "practical": {
+  "project": "kharcha-python-app",
+  "problem": "Many learners have only a phone, but Python lessons need a laptop and an installation, so they never run their first own app.",
+  "learn": "The student can write a small Streamlit app on the phone, explain why the file runs again after every press, keep data in session_state, draw a chart, and give the app to others with a link.",
+  "workflow": [
+   [
+    "Build the screen",
+    "one title and one field show at once that Python works on this phone"
+   ],
+   [
+    "Add it up",
+    "the first button brings the surprise that the app forgets"
+   ],
+   [
+    "Keep it in session_state",
+    "without it every press begins with an empty list"
+   ],
+   [
+    "Add names and a chart",
+    "only now can one see where the money goes"
+   ],
+   [
+    "Set a limit",
+    "the app begins to give advice, not only numbers"
+   ],
+   [
+    "Share the link",
+    "an app is of use when others can open it"
+   ]
+  ],
+  "roles": {
+   "see_it": [
+    "hook"
+   ],
+   "setup": [
+    "ready",
+    "help"
+   ],
+   "workflow": [
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "cloud"
+   ],
+   "mistake": [
+    "two",
+    "why"
+   ],
+   "limits": [
+    "limits"
+   ],
+   "your_own": [
+    "yours",
+    "challenge"
+   ]
+  },
+  "setup": [
+   "pythonforai.in/pad",
+   "share.streamlit.io"
+  ],
+  "wins": [
+   [
+    "hook",
+    "an app that runs from a link"
+   ],
+   [
+    "one",
+    "three lines make an app on the phone"
+   ],
+   [
+    "two",
+    "the button and the total work once"
+   ],
+   [
+    "why",
+    "he understands the habit of Streamlit"
+   ],
+   [
+    "three",
+    "65: the app remembers"
+   ],
+   [
+    "four",
+    "the chart grows by itself"
+   ],
+   [
+    "five",
+    "a red warning above the limit"
+   ],
+   [
+    "proof",
+    "6 of 7 checks are done"
+   ],
+   [
+    "six",
+    "a friend opens the app"
+   ],
+   [
+    "yours",
+    "balloons for the goal of a shop"
+   ],
+   [
+    "challenge",
+    "the last check is his own"
+   ]
+  ],
+  "loop": [
+   "two",
+   "why",
+   "Where did the first 40 rupees go?"
+  ],
+  "recap": "five",
+  "screens": "none: a full film of a real Android 14 screen, studio/film/pfa_phone_python",
+  "your_own": "Change the title, turn the limit into a goal, and count something else: sales, hours of study, runs in cricket."
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "label": "An app inside a link",
+   "say": [
+    "यह ऐप एक लिंक में रहता है। दोस्त को लिंक भेजिए, और ऐप उसके फ़ोन पर चल पड़ेगा। कुछ इंस्टॉल नहीं करना।",
+    "यह पाइथन में लिखा है, पूरा का पूरा फ़ोन पर। ख़र्चा डालिए, जोड़ और चार्ट ख़ुद बनते हैं।",
+    "सिर्फ़ सोलह लाइनें, और आज वो आप लिखेंगे। लैपटॉप नहीं चाहिए। और शुरू करने के लिए कोई अकाउंट भी नहीं।"
+   ]
+  },
+  {
+   "id": "intro",
+   "label": "Python for AI",
+   "say": [],
+   "hold": 1.8,
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ],
+    [
+     0.72,
+     "impact"
+    ],
+    [
+     1.6,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "id": "plan",
+   "label": "Python or JavaScript?",
+   "say": [
+    "हमारा पहला फ़ोन वाला ऐप जावास्क्रिप्ट में था। वो फ़ोन के अंदर रहता है, और बिना इंटरनेट भी चलता है।",
+    "पाइथन में हम स्ट्रीमलिट लेते हैं। चार्ट, स्लाइडर, बटन, सब एक-एक लाइन में। और पूरा ऐप एक लिंक से खुलता है। बस, इंटरनेट चाहिए।"
+   ]
+  },
+  {
+   "id": "ready",
+   "label": "Open the App Pad",
+   "say": [
+    "क्रोम में लिखिए, पाइथन फ़ॉर एआई डॉट इन, स्लैश पैड। यह हमारा ऐप पैड है, सीखने वालों के लिए, और फ़्री है। ऊपर रन। नीचे वो निशान, जो फ़ोन के कीबोर्ड पर मुश्किल से मिलते हैं।",
+    "आपका कोड इसी फ़ोन में रहता है। हमारे पास कुछ नहीं आता।"
+   ]
+  },
+  {
+   "id": "one",
+   "label": "Step 1: the screen",
+   "say": [
+    "पहला क़दम, स्क्रीन। पहली लाइन स्ट्रीमलिट को बुलाती है, और उसे छोटा नाम देती है, एस-टी। फिर टाइटल। फिर रक़म लिखने की जगह। ज़ीरो मतलब, इससे नीचे नहीं जाएगा।",
+    "अब रन। पहली बार आपका फ़ोन पूरा पाइथन डाउनलोड करता है, इसलिए थोड़ा रुकिए। स्क्रीन पर असली सेकंड चल रहे हैं।",
+    "और यह रहा आपका ऐप! टाइटल, ख़ाना, प्लस और माइनस, सब तीन लाइनों से।",
+    "वीडियो रोकिए, और ये तीन लाइनें लिखिए।"
+   ],
+   "hold": 5,
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "id": "two",
+   "label": "Step 2: it adds",
+   "say": [
+    "दूसरा क़दम, जोड़। एक ख़ाली लिस्ट, आइटम्स। फिर ऐड नाम का बटन। बटन दबा, तो रक़म लिस्ट में डालो।",
+    "आख़िरी लाइन जोड़ दिखाती है। मेट्रिक, यानी बड़ा नंबर। रन दबाइए, अब ऐप तुरंत खुलता है।",
+    "चालीस, ऐड। कुल चालीस। बढ़िया!",
+    "अब पच्चीस, ऐड। पच्चीस? पैंसठ होना चाहिए था! पुराने चालीस कहाँ गए?",
+    "वीडियो रोकिए, ये चार लाइनें लिखिए, और ख़ुद आज़माइए।"
+   ],
+   "hold": 5,
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ],
+    [
+     3,
+     2.2,
+     "impact"
+    ]
+   ]
+  },
+  {
+   "id": "why",
+   "label": "Why it forgets",
+   "say": [
+    {
+     "me": "स्ट्रीमलिट की एक आदत है। आप कोई भी बटन दबाइए, वो पूरी फ़ाइल ऊपर से नीचे फिर चलाता है।"
+    },
+    {
+     "me": "यानी हर बार यह लाइन भी चलती है, आइटम्स बराबर ख़ाली लिस्ट। और पुराना हिसाब मिट जाता है। हमें बस उसे याद रखने की जगह देनी है।"
+    }
+   ]
+  },
+  {
+   "id": "three",
+   "label": "Step 3: it remembers",
+   "say": [
+    "तीसरा क़दम, इलाज। स्ट्रीमलिट के पास एक थैला है, सेशन स्टेट। उसमें रखी चीज़ अगली बार भी मिलती है। आइटम्स वहाँ नहीं है, तभी ख़ाली लिस्ट रखो। वरना जो रखी है, वही निकालो।",
+    "रन। चालीस। फिर पच्चीस। पैंसठ!",
+    "वीडियो रोकिए। एक लाइन हटानी है, और उसकी जगह तीन लिखनी हैं।"
+   ],
+   "hold": 5,
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ],
+    [
+     1,
+     2.4,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "id": "help",
+   "label": "If it does not work",
+   "say": [
+    "नहीं चला? ये पाँच बातें देखिए। लाल डिब्बे में सबसे नीचे वजह लिखी होती है, और ऊपर लाइन का नंबर।",
+    "और इस लिस्ट का स्क्रीनशॉट ले लीजिए।"
+   ],
+   "hold": 4
+  },
+  {
+   "id": "four",
+   "label": "Step 4: names and a chart",
+   "say": [
+    "चौथा क़दम, नाम और चार्ट। किस चीज़ पर ख़र्च हुआ, उसके लिए टेक्स्ट इनपुट। अब लिस्ट में सिर्फ़ नंबर नहीं, नाम और रक़म साथ जाते हैं।",
+    "इसलिए जोड़ भी बदलेगा। हर चीज़ से उसकी रक़म उठाओ, और जोड़ो। फिर बार चार्ट, सिर्फ़ एक लाइन में।",
+    "चाय, बस, लंच। चार्ट ख़ुद बनता जा रहा है।",
+    "यह सबसे लंबा क़दम है। वीडियो रोकिए, और आराम से लिखिए।"
+   ],
+   "hold": 6,
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ],
+    [
+     2,
+     -0.1,
+     "swish"
+    ]
+   ]
+  },
+  {
+   "id": "five",
+   "label": "Step 5: my limit",
+   "say": [
+    "पाँचवाँ क़दम, लिमिट। एक स्लाइडर, सौ से पाँच हज़ार तक, और शुरू में एक हज़ार। जोड़ इससे ऊपर गया, तो लाल चेतावनी।",
+    "चाय के चालीस। फिर जूते, डेढ़ हज़ार। लिमिट पार!",
+    "यही है पूरा ऐप, सोलह लाइनें। वीडियो रोकिए, और अपने कोड से मिलाइए।"
+   ],
+   "hold": 6,
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ],
+    [
+     1,
+     3.0,
+     "impact"
+    ]
+   ]
+  },
+  {
+   "id": "proof",
+   "label": "Check your own app",
+   "say": [
+    "सही बना या नहीं? चेक दबाइए। ऐप पैड आपका अपना कोड चलाता है, और सात बातें जाँचता है।",
+    "छह पूरी हैं। सातवीं थोड़ी देर में, वो आपकी है।"
+   ],
+   "sfx": [
+    [
+     1,
+     -0.1,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "id": "six",
+   "label": "Step 6: your link",
+   "say": [
+    "छठा क़दम, अपना लिंक। लिंक दबाइए, और किसी को भेज दीजिए। पूरा कोड इसी लिंक के अंदर है, किसी सर्वर पर नहीं।",
+    "दोस्त के फ़ोन पर यह खुलता है। उसने स्टार्ट दबाया, और आपका ऐप चल पड़ा। उसकी लिस्ट अलग है, आपका ख़र्चा उसे नहीं दिखता।"
+   ],
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "id": "cloud",
+   "label": "A short address",
+   "say": [
+    "यह लिंक लंबा है। छोटा पता चाहिए, तो कोड गिटहब पर रखिए। नई पब्लिक रिपॉज़िटरी, और दो फ़ाइलें। ऐप डॉट पी-वाई, यानी आपका कोड। और रिक्वायरमेंट्स डॉट टी-एक्स-टी, जिसमें बस एक शब्द है, स्ट्रीमलिट।",
+    "फिर शेयर डॉट स्ट्रीमलिट डॉट आई-ओ। गिटहब से साइन इन, क्रिएट ऐप, अपनी रिपॉज़िटरी चुनिए, और डिप्लॉय। दोनों अकाउंट फ़्री हैं। पासवर्ड सिर्फ़ इन्हीं की वेबसाइट पर डालिए।"
+   ],
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "id": "yours",
+   "label": "Make it yours",
+   "say": [
+    "अब इसे अपना बनाइए। टाइटल बदला, शॉप सेल्स। लिमिट की जगह गोल। और चेतावनी की जगह, बलून्स।",
+    "समोसे सात सौ। चाय नौ सौ। गोल पूरा, और यह रहा जश्न!",
+    "पढ़ाई के घंटे, क्रिकेट के रन, जो चाहें गिनिए।"
+   ],
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ],
+    [
+     1,
+     3.0,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "id": "limits",
+   "label": "Good to know",
+   "say": [
+    "एक बात याद रखिए। यह लिस्ट तभी तक है, जब तक पेज खुला है। फ़्री क्लाउड पर भी ऐप ख़ाली पड़ा रहे, तो सो जाता है, और फिर शून्य से शुरू होता है। हमेशा याद रखना हो, तो डेटाबेस चाहिए, या फिर जावास्क्रिप्ट वाला ऐप।",
+    "और लिंक वाला ऐप कोई भी खोल सकता है, और कोड पढ़ सकता है। उसमें पासवर्ड या किसी का फ़ोन नंबर कभी मत लिखिए।"
+   ]
+  },
+  {
+   "id": "challenge",
+   "label": "Your challenge: Undo",
+   "say": [
+    "अब सातवीं बात, आपका चैलेंज। अनडू, यानी एक और बटन, जो आख़िरी ख़र्चा हटा दे।",
+    "इशारा, आइटम्स डॉट पॉप आख़िरी चीज़ निकाल देता है। पर लिस्ट ख़ाली हो, तो एरर आता है। इसलिए इफ़ में दोनों बातें पूछिए। बटन दबा, और लिस्ट में कुछ है। सात में से सात आएँ, तो कमेंट में लिखिए।"
+   ],
+   "hold": 4
+  },
+  {
+   "id": "outro",
+   "label": "The next step",
+   "say": [
+    {
+     "me": "आज आपने सिर्फ़ ऐप नहीं बनाया, यह भी समझा कि वो भूलता क्यों है। जो वजह समझ लेता है, वो अगला ऐप अपने आप बना लेता है।"
+    },
+    "अगला क़दम, दुकान के लिए एक फ़ॉर्म, जो हर ग्राहक को तुरंत जवाब भेजता है, और किसी को भूलता नहीं।"
+   ]
+  }
+ ]
+}
