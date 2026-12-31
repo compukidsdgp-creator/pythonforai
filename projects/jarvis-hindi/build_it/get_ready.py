@@ -32,6 +32,8 @@ def packages():
             importlib.import_module(name)
         except ModuleNotFoundError:
             stop(f"The package {name} is missing.", f'"{sys.executable}" -m pip install -r requirements.txt')
+        except ImportError as e:                               # a DLL is missing on Windows
+            stop(f"The package {name} does not start: {e}", "On Windows install the 'Microsoft Visual C++ Redistributable' (x64) from microsoft.com and restart the computer.")
         except OSError:                                        # sounddevice on Linux
             stop("The sound library PortAudio is missing.", "On Linux: sudo apt install libportaudio2")
         except Exception as e:                                 # sounddevice finds no sound system at all

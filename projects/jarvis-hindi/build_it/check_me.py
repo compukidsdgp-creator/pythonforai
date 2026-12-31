@@ -87,7 +87,7 @@ def main(file="my_jarvis.py"):
     n = sum(r[1] for r in rows)
     print(f"\n  {n} of {len(rows)}")
     if n == len(rows):
-        print("\n  You can build this alone. The challenge was not shown in the video: you solved it yourself.\n")
+        print("\n  You can build this alone. You wrote the last part yourself.\n")
     elif n == len(rows) - 1 and not rows[-1][1]:
         print("\n  Your Jarvis is complete. Now the challenge: that part you do alone.\n")
     else:
