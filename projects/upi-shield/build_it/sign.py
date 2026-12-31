@@ -1,8 +1,12 @@
 """Ready file: a window with the photo on the left and a traffic light with your warning on the right."""
 import base64
+import io
+import math
+import struct
 import sys
 import threading
 import tkinter
+import wave
 from tkinter import font
 
 import cv2
@@ -22,11 +26,27 @@ def _picture(root, wide, high):
     return tkinter.PhotoImage(master=root, data=base64.b64encode(cv2.imencode(".png", small)[1].tobytes()))
 
 
+def _siren():
+    """Six short tones as a sound file in the memory."""
+    out, rate = io.BytesIO(), 22050
+    with wave.open(out, "wb") as w:
+        w.setparams((1, 2, rate, 0, "NONE", ""))
+        for tone in (988, 698) * 3:
+            w.writeframes(b"".join(struct.pack("<h", int(9000 * math.sin(2 * math.pi * tone * i / rate) * min(1, i / 300, (4800 - i) / 300))) for i in range(4800)))
+    return out.getvalue()
+
+
 def _alarm(root):
     if sys.platform != "win32":
         return root.bell()
     import winsound
-    threading.Thread(target=lambda: [winsound.Beep(tone, 230) for tone in (988, 698) * 3], daemon=True).start()
+
+    def play():
+        try:
+            winsound.PlaySound(_siren(), winsound.SND_MEMORY)
+        except RuntimeError:                           # a computer without a loudspeaker: the red light is enough
+            pass
+    threading.Thread(target=play, daemon=True).start()
 
 
 def show(colour, headline, small=""):

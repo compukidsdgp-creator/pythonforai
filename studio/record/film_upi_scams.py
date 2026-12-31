@@ -133,10 +133,10 @@ def lesson():
     stop("6")
     time.sleep(2)
     # the proof
-    command("python check_me.py", "c")
-    time.sleep(3)
     terminal()
     key("f10", 1)                                              # the terminal as large as the window
+    command("python check_me.py", "c")
+    time.sleep(3)
     event("c: result")
     time.sleep(9)
     shot("c")

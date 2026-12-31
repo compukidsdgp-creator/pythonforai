@@ -98,3 +98,12 @@ def test_no_code_is_not_a_crash(tmp_path):
 def test_get_ready():
     r = subprocess.run([sys.executable, "get_ready.py"], cwd=HERE, capture_output=True, text=True)
     assert "All ready" in r.stdout or "tkinter is missing" in r.stdout
+
+
+def test_siren_is_a_sound_file():
+    pytest.importorskip("tkinter")
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("real_sign", HERE / "sign.py")
+    real = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(real)
+    assert real._siren()[:4] == b"RIFF" and len(real._siren()) > 50000
