@@ -303,5 +303,6 @@
   1920,
   1080
  ],
- "final_code": "import photo\nimport sign\nfrom urllib.parse import urlsplit, parse_qs\n\nMY_ID = \"asha.tea@example\"\n\nwhile True:\n    text = photo.read(photo.choose())\n    link = urlsplit(text)\n    if link.scheme != \"upi\":\n        sign.show(\"yellow\", \"Not a UPI link\", text)\n        continue\n    parts = parse_qs(link.query)\n    to = parts[\"pa\"][0]\n    cost = \"Rs \" + parts[\"am\"][0] if \"am\" in parts else \"money\"\n\n    if to == MY_ID:\n        sign.show(\"green\", \"This is my shop code\", to)\n    else:\n        sign.show(\"red\", \"पैसे कटेंगे: \" + cost, \"to \" + to)"
+ "final_code": "import photo\nimport sign\nfrom urllib.parse import urlsplit, parse_qs\n\nMY_ID = \"asha.tea@example\"\n\nwhile True:\n    text = photo.read(photo.choose())\n    link = urlsplit(text)\n    if link.scheme != \"upi\":\n        sign.show(\"yellow\", \"Not a UPI link\", text)\n        continue\n    parts = parse_qs(link.query)\n    to = parts[\"pa\"][0]\n    cost = \"Rs \" + parts[\"am\"][0] if \"am\" in parts else \"money\"\n\n    if to == MY_ID:\n        sign.show(\"green\", \"This is my shop code\", to)\n    else:\n        sign.show(\"red\", \"पैसे कटेंगे: \" + cost, \"to \" + to)",
+ "zero": 4.94
 }
