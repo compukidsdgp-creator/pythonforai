@@ -1,7 +1,7 @@
 import json, urllib.request
 adb("forward","tcp:9222","localabstract:chrome_devtools_remote")
 t=[x for x in json.load(urllib.request.urlopen("http://localhost:9222/json")) if "app-pad" in x["url"]][0]
-subprocess.run(["pip","install","-q","websocket-client","--break-system-packages"],capture_output=True)
+import sys, importlib, site; r=subprocess.run([sys.executable,"-m","pip","install","--user","-q","websocket-client","--break-system-packages"],capture_output=True,text=True); print(r.stderr[-300:]); sys.path.append(site.getusersitepackages()); importlib.invalidate_caches()
 import websocket
 ws=websocket.create_connection(t["webSocketDebuggerUrl"],suppress_origin=True); n=0
 def js(e,wait=True):
