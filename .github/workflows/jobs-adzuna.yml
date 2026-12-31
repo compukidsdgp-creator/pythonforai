@@ -1,0 +1,17 @@
+name: "Skill to Job: Adzuna openings"
+on:
+  workflow_dispatch:
+    inputs:
+      file: {description: "adzuna.py or adzuna_test.py", default: "adzuna.py"}
+permissions: {contents: write}
+concurrency: {group: jobs-adzuna}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: git clone -q --depth 1 https://github.com/compukidsdgp-creator/skill-to-job /tmp/stj && pip install -q requests
+      - run: |
+          [[ "$FILE" =~ ^adzuna(_test)?\.py$ ]] && python "tools/jobs/$FILE"
+        env: {FILE: "${{ inputs.file || 'adzuna.py' }}", PYTHONPATH: /tmp/stj, ADZUNA_ID: "${{ secrets.ADZUNA_ID }}", ADZUNA_KEY: "${{ secrets.ADZUNA_KEY }}"}
