@@ -51,7 +51,7 @@ const show=w=>{const c=w==="code";$("code").hidden=!c;$("app").hidden=c;$("tc").
 $("tc").onclick=()=>show("code");$("ta").onclick=()=>show("app");
 let ctl,stage,mount,warm=false;
 let charts=false;
-const tools=async()=>{if(charts||!/chart/.test(src.value))return;charts=true;const s=$('wait').querySelector('span');if(s)s.textContent='Getting the chart tools ready…';await ctl.runPython('import pandas, altair, streamlit as _s\n_s.elements.lib.built_in_chart_utils')};      // loaded now, so that the first press of a button does not wait for them
+const tools=async()=>{if(charts||!/chart/.test(src.value))return;charts=true;const s=$('wait').querySelector('span');if(s)s.textContent='Getting the chart tools ready…';try{await ctl.runPython('import pandas, altair')}catch(e){console.warn(e)}};      // loaded now, so that the first press of a button does not wait for them
 const FRESH=`from streamlit.runtime import get_instance as _g
 for _s in _g()._session_mgr.list_active_sessions():
     _s.session.session_state.clear()
@@ -59,7 +59,7 @@ for _s in _g()._session_mgr.list_active_sessions():
 async function run(){
   if(!src.value.trim()){say("The page is empty. Type your code first.");return}
   keep();src.blur();show("app");const w=$("wait"),t0=performance.now();w.hidden=false;
-  w.innerHTML="<b>Python is starting…</b><span>The first time it loads about 30 MB. Later it is faster.</span><span id='sec'></span>";
+  w.innerHTML="<b>Python is starting…</b><span>The first time it loads about 50 MB. Later it is faster.</span><span id='sec'></span>";
   const tick=setInterval(()=>{const s=$("sec");if(s)s.textContent=Math.round((performance.now()-t0)/1000)+" seconds"},500),done=()=>{clearInterval(tick);w.hidden=true;document.documentElement.dataset.ready=Math.round(performance.now()-t0)};
   try{
     mount??=(await import(PKG)).mount;
