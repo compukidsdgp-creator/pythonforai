@@ -1,0 +1,50 @@
+name: "Video — film a lesson on a real Android system"
+run-name: "Android film ${{ inputs.video }}"
+on:
+  workflow_dispatch:
+    inputs:
+      video: {description: "file in studio/record, without film_ and .py", required: true}
+      keep: {description: "yes = save the film to main, no = only test pictures to the branch tmp-net", default: "no"}
+permissions:
+  contents: write
+concurrency: {group: "android-${{ inputs.video }}"}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: {VIDEO: "${{ inputs.video }}", KEEP: "${{ inputs.keep }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: KVM, tools and the editor from F-Droid
+        run: |
+          [[ "$VIDEO" =~ ^[a-z_]+$ ]]
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          sudo apt-get -qq install -y ffmpeg > /dev/null
+          V=$(curl -s https://f-droid.org/api/v1/packages/com.foxdebug.acode | tee /dev/stderr | python3 -c "import json,sys; print(json.load(sys.stdin)['suggestedVersionCode'])")
+          curl -sfL "https://f-droid.org/repo/com.foxdebug.acode_$V.apk" -o /tmp/acode.apk && ls -l /tmp/acode.apk
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis_playstore
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          disk-size: 6000M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: false
+          script: python3 studio/record/film_${{ inputs.video }}.py
+      - if: always()
+        env: {TOKEN: "${{ github.token }}"}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY"
+          if [ "$KEEP" = yes ] && [ "${{ job.status }}" = success ]; then
+            git add -f studio/film; git commit -q -m "film: $VIDEO [skip ci]"
+            for i in 1 2 3 4; do git pull -q --no-rebase -X ours origin main && git push -q && exit 0; git merge --abort || true; sleep 5; done; exit 1
+          else
+            git checkout -q --orphan pics; git rm -rqf --cached .; git add -f /tmp/pics 2>/dev/null || { rm -rf pics; cp -r /tmp/pics pics; git add -f pics; }
+            git commit -q -m "test pictures [skip ci]"; git push -q -f origin HEAD:tmp-net
+          fi
