@@ -1,0 +1,12 @@
+Prompt for any free AI chat. Paste your own index.html below it.
+
+---
+Here is my index.html, a small expense app for my phone. Write one file, style.css, that makes it look good:
+- dark background, one bright main colour (put it in a variable called --main)
+- the total very big, in the middle, with the ₹ sign in front of it
+- a big input field and a big button that I can press with my thumb
+- every entry as its own card, the newest one on top, with the ₹ sign
+Do not change index.html. No libraries, nothing from the internet. Give me only the code of style.css.
+---
+
+Then replace the text in style.css with the answer and press play again.

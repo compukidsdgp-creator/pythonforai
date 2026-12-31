@@ -1,0 +1,22 @@
+<h1 id="total">0</h1>
+<input id="amount" type="number">
+<button onclick="add()">Add</button>
+<ul id="list"></ul>
+<script>
+let items = [];
+function add() {
+    items.push(Number(amount.value));
+    amount.value = "";
+    show();
+}
+function show() {
+    let sum = 0;
+    list.innerHTML = "";
+    for (let x of items) {
+        sum += x;
+        list.innerHTML += "<li>" + x;
+    }
+    total.textContent = sum;
+}
+show();
+</script>

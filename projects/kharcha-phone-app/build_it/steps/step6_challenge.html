@@ -1,0 +1,26 @@
+<link rel="stylesheet" href="style.css">
+<h1 id="total">0</h1>
+<input id="amount" type="number">
+<button onclick="add()">Add</button>
+<ul id="list"></ul>
+<script>
+let items = JSON.parse(localStorage.kharcha || "[]");
+function add() {
+    if (!(amount.value > 0)) return;
+    items.push(Number(amount.value));
+    amount.value = "";
+    localStorage.kharcha = JSON.stringify(items);
+    show();
+}
+function show() {
+    let sum = 0;
+    list.innerHTML = "";
+    for (let x of items) {
+        sum += x;
+        list.innerHTML += "<li>" + x;
+    }
+    total.textContent = sum;
+}
+show();
+</script>
+<script src="app.js"></script>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Check my app</title>
+<style>
+*{box-sizing:border-box;margin:0}body{background:#0f1115;color:#e8e8e8;font:18px/1.4 system-ui,sans-serif;padding:22px 16px 40px}
+h1{font-size:30px}#score{font-size:64px;font-weight:800;color:#ffd43b;margin:6px 0 14px}p{color:#9aa0a6;margin-bottom:16px}
+div.c{background:#1b1e25;border-radius:14px;padding:13px 16px;margin-bottom:9px;font-size:20px;font-weight:600;border-left:8px solid #58c17c}div.c.no{border-color:#ef6b6b}div.c small{display:block;font-weight:400;font-size:17px;color:#ffd43b;margin-top:4px}
+iframe{position:absolute;left:-2000px;width:390px;height:800px;border:0}
+</style></head><body>
+<h1>Check my app</h1><div id="score">...</div><p>This page uses your own index.html like a visitor. Your saved entries stay as they are.</p><section id="out"></section><iframe id="f"></iframe>
+<script>
+const KEY = "kharcha", f = document.getElementById("f"), wait = ms => new Promise(r => setTimeout(r, ms)), results = [];
+
+const doc = () => f.contentDocument, el = s => doc().querySelector(s);
+const open = () => new Promise(r => { f.onload = async () => { await wait(350); r(); }; f.src = "index.html?check=" + Date.now(); });
+const total = () => (el("#total")?.textContent || "").trim();
+const add = async v => { el("#amount").value = v; el("button").click(); await wait(60); };
+async function check(name, test, help) {
+  let ok = false;
+  try { ok = await test(); } catch { ok = false; }
+  results.push(ok);
+  const d = document.createElement("div"); d.className = "c" + (ok ? "" : " no"); d.textContent = (ok ? "✓ " : "✗ ") + name;
+  if (!ok) { const s = document.createElement("small"); s.textContent = help; d.append(s); }
+  document.getElementById("out").append(d);
+  document.getElementById("score").textContent = results.filter(Boolean).length + " of 7";
+}
+(async () => {
+  const mine = localStorage.getItem(KEY);
+  try {
+    localStorage.removeItem(KEY);
+    await open();
+    await check("The screen has a total, a field and a button", () => !!(el("h1#total") && el("input#amount") && el("button")), 'Step 1: check id="total", id="amount" and the button line. Is the file saved?');
+    await check("A number goes into the total", async () => { await add(40); return Number(total()) === 40; }, "Step 2: compare add() and show() with steps/step2_adds.html. Does the last line of the script say show(); ?");
+    await check("The next number is added, and the field is empty again", async () => { await add(25); return Number(total()) === 65 && el("#amount").value === ""; }, 'Step 2: check sum += x; and amount.value = "";');
+    await check("Every entry stands in the list", () => el("#list").children.length === 2 && /25/.test(el("#list").textContent), 'Step 3: check <ul id="list"></ul> and the two lines with list.innerHTML');
+    await check("It remembers everything after closing", async () => { await open(); return Number(total()) === 65; }, "Step 4: check both lines with localStorage.kharcha");
+    await check("The look and the app file are connected", () => doc().styleSheets.length > 0 && [...doc().scripts].some(s => s.src.endsWith("/app.js")) && getComputedStyle(el("#total")).textAlign === "center", 'Step 5: the first line is <link rel="stylesheet" href="style.css">, the last line is <script src="app.js"></' + "script>");
+    await check("Your challenge: an empty field, 0 and -5 are not saved", async () => { await open(); const n = el("#list").children.length; for (const v of ["", 0, -5]) await add(v); return el("#list").children.length === n && n === 2; }, "Not done yet. One new line at the start of add(): if the amount is not more than 0, stop. Stuck? steps/step6_challenge.html");
+  } finally {
+    mine === null ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, mine);
+    f.remove();
+  }
+})();
+</script></body></html>
