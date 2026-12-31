@@ -1,0 +1,162 @@
+{
+ "video": "pfa_phone_python",
+ "name": "Python app on your phone",
+ "title": "Python app on mobile: build it with Streamlit, free",
+ "h1": "Build a Python app using only your phone",
+ "dek": "Type 16 lines of Python in a free page in your phone's browser, and get an app with buttons, a chart and its own link. No laptop, nothing to install.",
+ "description": "Python app on mobile: type 16 lines in a free page on your phone, get a Streamlit app with a chart, and send it to friends as a link. No laptop needed.",
+ "card": "Type 16 lines of Python on your phone and get an app inside a link.",
+ "thumb_alt": "Python app on your phone thumbnail: a phone that shows an expense app with a blue bar chart, and the words 16 lines, no laptop",
+ "category": "Projects",
+ "tech": "AI and web",
+ "stack": [
+  "Python",
+  "Streamlit",
+  "GitHub"
+ ],
+ "level": "For beginners. You type every line yourself.",
+ "project": "projects/kharcha-python-app",
+ "files": [
+  "steps/step1_screen.py",
+  "steps/step2_adds.py",
+  "steps/step3_remembers.py",
+  "steps/step4_chart.py",
+  "steps/step5_limit.py",
+  "requirements.txt",
+  "check_me.py"
+ ],
+ "steps": [
+  {
+   "file": "step1_screen.py",
+   "lines": [
+    "import streamlit",
+    "amount ="
+   ],
+   "title": "1. Three lines make a screen",
+   "text": "Streamlit draws the title and the number field for you. The 0 means that the number cannot go below zero."
+  },
+  {
+   "file": "step2_adds.py",
+   "lines": [
+    "items = []",
+    "st.metric"
+   ],
+   "title": "2. A button that adds, once",
+   "text": "It works for the first number. After the second one, the total shows only the second number, because Streamlit runs the whole file again after every press."
+  },
+  {
+   "file": "step3_remembers.py",
+   "lines": [
+    "if \"items\" not in",
+    "items = st.session_state"
+   ],
+   "title": "3. Keep the list",
+   "text": "What lies in st.session_state is still there in the next run. The empty list is made only once, at the very first start."
+  },
+  {
+   "file": "step4_chart.py",
+   "lines": [
+    "items.append",
+    "items.append"
+   ],
+   "title": "4. A name for every number",
+   "text": "Every entry now carries two things: what it was for, and how many rupees."
+  },
+  {
+   "file": "step4_chart.py",
+   "lines": [
+    "total = sum",
+    "st.bar_chart"
+   ],
+   "title": "Total and chart",
+   "text": "The total takes the rupees from every entry. The chart is one line, and it is drawn only if there is something to draw."
+  },
+  {
+   "file": "step5_limit.py",
+   "lines": [
+    "limit = ",
+    "st.error"
+   ],
+   "title": "5. A limit",
+   "text": "A slider sets the limit. If the total is higher, a red box appears."
+  }
+ ],
+ "chapters": [
+  [
+   0,
+   "An app inside a link"
+  ],
+  [
+   27,
+   "Python or JavaScript?"
+  ],
+  [
+   49,
+   "Open the App Pad"
+  ],
+  [
+   69,
+   "Step 1: the screen"
+  ],
+  [
+   105,
+   "Step 2: it adds"
+  ],
+  [
+   139,
+   "Why it forgets"
+  ],
+  [
+   157,
+   "Step 3: it remembers"
+  ],
+  [
+   185,
+   "If it does not work"
+  ],
+  [
+   202,
+   "Step 4: names and a chart"
+  ],
+  [
+   236,
+   "Step 5: my limit"
+  ],
+  [
+   263,
+   "Check your own app"
+  ],
+  [
+   276,
+   "Step 6: your link"
+  ],
+  [
+   295,
+   "A short address"
+  ],
+  [
+   324,
+   "Make it yours"
+  ],
+  [
+   342,
+   "Good to know"
+  ],
+  [
+   369,
+   "Your challenge: Undo"
+  ],
+  [
+   396,
+   "The next step"
+  ]
+ ],
+ "run_lead": "Why does the app forget? This small piece of Python shows it without Streamlit: the same file runs again and again, with and without a memory.",
+ "setup": "<li><b>Open the App Pad</b>On your phone, in Chrome. No account and nothing to install. The first start loads about 50 MB, so use Wi-Fi if you can.<div class=\"cmd\"><span>pythonforai.in/pad</span><button>Copy</button></div></li>\n<li><b>Type a step, then press Run</b>The keys above the keyboard give you brackets and 4 spaces. Your code stays on your phone.</li>\n<li><b>Press Check</b>It runs your own code and tests seven things. 7 of 7 means that you solved the challenge too.</li>\n<li><b>Press Link</b>Your app travels inside the link. Whoever opens it gets an own, empty list.</li>\n<li><b>For a short address: GitHub</b>Make a free account on github.com and a new public repository. Add <code>app.py</code> with your code and <code>requirements.txt</code> with the one word <code>streamlit</code>.</li>\n<li><b>Then Streamlit Community Cloud</b>Sign in with GitHub, choose Create app, then “Yup, I have an app”, your repository and <code>app.py</code>, and Deploy.<div class=\"cmd\"><span>share.streamlit.io</span><button>Copy</button></div></li>",
+ "know": "<div><h3>Are my entries saved?</h3><p>Only while the page is open. On the free cloud too, an app without visitors goes to sleep, and files written there are not kept. For entries that stay, use a database, or our <a href=\"make-app-on-phone.html\">JavaScript app</a>, which keeps them on your phone.</p></div><div><h3>Who can see my code?</h3><p>Everybody who has the link. Never write a password, a key or a phone number into it.</p></div><div><h3>The first start takes long</h3><p>Your phone loads Python itself, about 50 MB. A normal browser on a computer needed about 10 seconds in our test. Our simulated phone was much slower: more than two minutes. After that, a new Run needs only a few seconds.</p></div><div><h3>Does it work on an iPhone?</h3><p>The page uses normal web technology and should open in Safari. We have tested it on Android 14 with Chrome.</p></div><div><h3>Python or JavaScript?</h3><p>Python with Streamlit is quicker for charts and data and opens from a link. JavaScript is better for an app that works without internet and remembers.</p></div><div><h3>How does Python run in a browser?</h3><p>With two free open source projects: Pyodide is Python made for browsers, and stlite brings Streamlit to it.</p></div>",
+ "github": "The app, the file of every step, the checker and 16 tests, under the MIT licence.",
+ "turn": "Change the title, turn the limit into a goal with balloons, and count something else: sales, hours of study, runs in cricket.",
+ "share": "I built my own Python app with only a phone: ",
+ "needs": "A phone with Chrome and internet",
+ "seconds": 414
+}
