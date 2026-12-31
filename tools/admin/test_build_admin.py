@@ -6,6 +6,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import build_admin as b
 
 PLAN = json.loads((b.ROOT / "posting/plan.json").read_text(encoding="utf-8"))
+for _v in PLAN["longs"]: _v.pop("update", None)      # the tests do not depend on which videos get a new version
 FIRST = ["pfa_person_alert", "pfa_excel_dash", "pfa_phone_distraction", "pfa_weather_alert"]          # finished videos, so the tests do not depend on the plan's order
 PLAN["longs"].sort(key=lambda v: FIRST.index(v["id"]) if v["id"] in FIRST else 9)
 EMPTY = {"approved": {}, "reels_built": {}, "posts": []}
@@ -133,3 +134,13 @@ def test_development_view(monkeypatch):
     assert b.development({"build_on": "2027-01-28"}, [True], None, b.today()) == "In work"
     shown = [x["id"] for p in t["playlists"] for x in p["topics"] if x["id"]]
     assert sorted(shown) == sorted([*plan, *(v["id"] for v in PLAN["longs"] if v.get("also"))]) and all(p["youtube"] for p in t["playlists"])
+
+
+def test_old_version_waits_for_the_new_one(monkeypatch):
+    """The owner sees only the newest version. Ten days before its date an old one comes back, so that no date stays empty."""
+    plan = json.loads(json.dumps(PLAN)); v = plan["longs"][1]; v.update(update=True, finished="2026-12-26")
+    day = b.slots(plan["launch_date"], plan["long_days"], 2)[1]
+    for now, stage in ((day - timedelta(days=30), "New version coming"), (day - timedelta(days=5), "Your approval")):
+        monkeypatch.setattr(b, "today", lambda: now)
+        t = b.tracker(plan, dict(EMPTY, reels_built={v["id"]: [1, 2, 3]}))
+        assert t["longs"][1]["stage"] == stage and all(r["stage"] == stage for r in t["reels"] if r["id"] == v["id"])

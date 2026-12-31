@@ -135,6 +135,7 @@ const stats=a=>`<div class="stats">${a.map(([l,v])=>`<div><strong>${esc(v)}</str
 // Buttons for one video: view it in Drive, approve it, or take an approval back. "sent" holds decisions made on this screen.
 const sent={};
 function actions(v){
+  if(v.stage==='New version coming') return '<span class="wait" style="font-size:13px">Nothing to do. You will see it here when the new version is ready</span>';
   const view=/^https:\/\//.test(v.video||'')?`<a href="${esc(v.video)}" target="_blank" rel="noopener">▶ View video</a>`:v.finished?'<span class="wait" style="font-size:13px">Video link coming</span>':'';
   const s=sent[v.id],T=D.tracker; let b='';
   const reels=v.reels==='built'?T.reels.filter(r=>r.id===v.id&&r.stage==='Your approval').map(r=>r.video?`<a href="${esc(r.video)}" target="_blank" rel="noopener">▶ Reel ${r.n}</a>`:'').join(''):'',all=v.reels==='built';
@@ -182,7 +183,7 @@ function posting(){
   const T=D.tracker,table=(rows,pf,reel)=>{
     rows=rows.filter(r=>(!F.stage||r.stage===F.stage)&&(!F.pl||(r.playlist||D.tracker.longs.find(v=>v.id===r.id).playlist)===F.pl)&&(r.title+' '+(r.name||'')).toLowerCase().includes(F.q.toLowerCase()));
     return rows.length?`<div class="scroll"><table><thead><tr><th>Video</th><th>Stage</th>${reel?'':'<th>Review</th>'}${pf.map(p=>`<th>${reel&&p==='youtube'?'YouTube Shorts':NAMES[p]}</th>`).join('')}</tr></thead><tbody>${
-      rows.map(r=>`<tr><td>${reel?esc(r.name):esc(r.title)}<small>${esc(reel?r.title:r.playlist)}</small>${reel&&r.video?`<small>${link(r.video,'▶ View reel')}</small>`:''}</td><td class="c"><span class="tag ${COL[r.stage]||'wait'}">${esc(r.stage)}</span></td>${reel?'':`<td class="c">${actions(r)}</td>`}${pf.map(p=>`<td class="c">${cell(r.cells[p])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<p class="empty">No matching videos.</p>'};
+      rows.map(r=>`<tr><td>${reel?esc(r.name):esc(r.title)}<small>${esc(reel?r.title:r.playlist)}</small>${reel&&r.video&&r.stage!=='New version coming'?`<small>${link(r.video,'▶ View reel')}</small>`:''}</td><td class="c"><span class="tag ${COL[r.stage]||'wait'}">${esc(r.stage)}</span></td>${reel?'':`<td class="c">${actions(r)}</td>`}${pf.map(p=>`<td class="c">${cell(r.cells[p])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<p class="empty">No matching videos.</p>'};
   const st=[...new Set([...T.longs,...T.reels].map(r=>r.stage))];
   return `<div class="filters">${search()}${plSelect()}<select id="stage" aria-label="Stage"><option value="">All stages</option>${st.map(s=>`<option${s===F.stage?' selected':''}>${esc(s)}</option>`).join('')}</select></div>
   <p class="sub" style="font-size:13px;margin-bottom:0">✓ posted &nbsp; ◷ scheduled &nbsp; ○ waiting &nbsp; ✗ failed</p>

@@ -114,6 +114,7 @@ def slots(launch, days, n):
     return out
 
 
+RENEW_DAYS = 10
 STEPS = ["Script", "Voices", "Scenes", "Thumbnail", "Reels plan", "Written guide", "Video file", "Your approval", "Posted"]
 
 
@@ -185,7 +186,9 @@ def tracker(plan, ledger, root=ROOT):
         c = cells(vid, "long", 0, LONG_PLATFORMS,
                   lambda pf: plus(plan["facebook_full_video_offset_days"] if pf == "facebook" else 0))
         done = sum(x["status"] == "posted" for x in c.values())
-        stage = ("Posted" if done == len(c) else "Posting" if done else "Approved" if approved else
+        # an older version is not shown for approval while its new version is on the way. Ten days before its date it comes back, so that no date stays empty
+        renew = bool(v.get("update")) and not done and not (day and (day - now).days <= RENEW_DAYS)
+        stage = ("Posted" if done == len(c) else "Posting" if done else "New version coming" if renew else "Approved" if approved else
                  "Your approval" if v.get("finished") else "Scenes" if scenes else "Voice" if voice else
                  "Script" if spec else "Planned")
         longs.append({"id": vid, "title": v["title"], "playlist": v["playlist"], "also": v.get("also", ""), "series": v.get("series"), "stage": stage,
@@ -196,12 +199,12 @@ def tracker(plan, ledger, root=ROOT):
                          reel_dates=[plus(k) for k in plan["reel_offsets_days"]], angle=v.get("angle", ""), care=v.get("must_include", ""),
                          demand=t.get("demand", ""), why=t.get("why", ""))
         built, ok = ledger["reels_built"].get(vid, []), vid in ledger.get("reels_approved", {})
-        longs[-1]["reels"] = "approved" if built and ok else "built" if built else ""
+        longs[-1]["reels"] = "" if renew else "approved" if built and ok else "built" if built else ""
         for n, name in enumerate(plan["reels_per_long"], 1):
             rc = cells(vid, "reel", n, REEL_PLATFORMS, lambda pf: plus(plan["reel_offsets_days"][n - 1]))
             rd = sum(x["status"] == "posted" for x in rc.values())
             reels.append({"id": vid, "n": n, "name": name, "title": v["title"], "cells": rc,
-                          "stage": "Posted" if rd == len(rc) else "Posting" if rd else "Approved" if n in built and ok else "Your approval" if n in built else "Not cut yet"})
+                          "stage": "Posted" if rd == len(rc) else "Posting" if rd else "New version coming" if renew else "Approved" if n in built and ok else "Your approval" if n in built else "Not cut yet"})
     titles = {v["id"]: v["title"] for v in plan["longs"]}
     recent = sorted((dict(p, title=titles.get(p["id"], p["id"])) for p in ledger["posts"] if p["status"] == "posted"),
                     key=lambda p: p.get("date") or "", reverse=True)[:40]

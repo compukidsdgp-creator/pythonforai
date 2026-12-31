@@ -25,3 +25,6 @@ Usage (owner's picture, 31 Dec 19:32): week 11% used on day 1, reset Wed 6 Jan 9
 
 How the phone video was made (use it again): film script `studio/record/film_<video>.py` (Android: `film-android.yml`, Windows: `film-windows.yml`), test it live with `film_phone_live.py`; template `studio/make_<video>.py` with film left, explanation right; line lengths come from the voice files; two pictures per spoken line are looked at before the review; then an independent reviewer rebuilds the lesson; then `render.yml`.
 Type slowly in tests, like a student: only then the autocompletion fault of Acode was seen.
+
+Admin (owner, 31 Dec 23:34: only the newest versions): `"update": true` in posting/plan.json hides an old version from his approval list ("New version coming"). **When the new version is rendered, take the word away in the same commit.** Ten days before its date an old version comes back by itself.
+After the order above: phone_distraction, weather_alert, person_alert, claude_cronjob, jarvis_control (goes on with the student's my_jarvis.py), then ai_faceoff when the answers are here.
