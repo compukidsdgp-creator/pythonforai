@@ -84,7 +84,12 @@ def publish(f, todo, reconnect, check=opens):
 
 def main(argv):
     if argv not in (["check"], ["publish"]): raise site.SiteError("usage: publish.py check | publish")
-    known = json.loads((WEB / "known.json").read_text()); f = site.connect(); todo = plan(f, WEB, known)
+    known = json.loads((WEB / "known.json").read_text())
+    for i in range(4):                                  # GoDaddy sometimes turns GitHub away or cuts the line; nothing has been uploaded at this point
+        try: f = site.connect(); todo = plan(f, WEB, known); break
+        except (site.SiteError, OSError, EOFError, ftplib.Error) as e:
+            if i == 3 or "changed on GoDaddy" in str(e) or "refused: check" in str(e): raise e if isinstance(e, site.SiteError) else site.SiteError(f"the connection broke ({type(e).__name__})")
+            print(f"no connection, try {i + 1}: {e}", flush=True); time.sleep(45)
     for n, a, b in todo: print(f"{'will change' if argv == ['check'] else 'changing'}: {n} ({len(a) if a is not None else 'new'} to {len(b)} bytes)")
     if argv == ["publish"] and todo: publish(f, todo, site.connect); print(f"Published {len(todo)} files; every page opens")
     elif not todo: print("The website already matches")
