@@ -1,12 +1,13 @@
+@charset "utf-8";
 /* The look of the app. An AI chat wrote this file (the prompt is in ask_the_ai.txt). You do not need to type it. */
 :root { --main: #7ee0a1; }
 * { box-sizing: border-box; margin: 0; }
 body { background: #0f1115; color: #e8e8e8; font-family: system-ui, sans-serif; max-width: 480px; margin: 0 auto; padding: 28px 18px 40px; }
 #total { font-size: 60px; text-align: center; color: var(--main); padding: 34px 0; overflow-wrap: anywhere; }
-#total::before { content: "₹"; }
+#total::before { content: "\20B9"; }
 input { width: 100%; font-size: 30px; text-align: center; padding: 16px; background: #1b1e25; color: #fff; border: 2px solid #333844; border-radius: 16px; outline-color: var(--main); }
 button { width: 100%; font-size: 26px; font-weight: 700; padding: 18px; margin: 14px 0 26px; border: 0; border-radius: 16px; background: var(--main); color: #0f1115; }
 button:active { transform: scale(.97); opacity: .85; }
 ul { list-style: none; padding: 0; display: flex; flex-direction: column-reverse; gap: 10px; }
 li { background: #1b1e25; border-radius: 14px; padding: 16px 20px; font-size: 24px; font-weight: 600; }
-li::before { content: "₹"; }
+li::before { content: "\20B9"; }
