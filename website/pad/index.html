@@ -8,17 +8,17 @@
 :root{--bg:#13213a;--panel:#0d1829;--line:#38527f;--ink:#edf3fc;--soft:#b4c3da;--sun:#ffd43b}
 *{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 17px/1.5 Inter,"Noto Sans Devanagari",system-ui,sans-serif;height:100dvh}
 header{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line)}header b{margin-right:auto;font-size:17px;white-space:nowrap}header b i{font-style:normal;color:var(--sun)}
-button{font:700 17px Inter,system-ui,sans-serif;color:inherit;background:#22375c;border:0;border-radius:11px;min-height:46px;padding:8px 14px}button:focus-visible,textarea:focus-visible{outline:3px solid #7db1ff;outline-offset:-2px}#run{background:var(--sun);color:#14223a;min-width:88px}
+button{font:700 17px Inter,system-ui,sans-serif;color:inherit;background:#22375c;border:0;border-radius:11px;min-height:46px;padding:8px 14px;white-space:nowrap}button:focus-visible,textarea:focus-visible{outline:3px solid #7db1ff;outline-offset:-2px}#run{background:var(--sun);color:#14223a;min-width:88px}
 [role=tablist]{display:flex;align-items:center;padding-right:10px}#more{min-height:38px;font-size:15px;padding:4px 14px}[role=tab]{flex:1;border-radius:0;background:none;color:var(--soft);border-bottom:4px solid transparent}[role=tab][aria-selected=true]{color:var(--ink);border-color:var(--sun)}
-#code{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--panel)}#ed{flex:1;min-height:0;display:flex;overflow:auto}#ln{padding:12px 6px 40px 10px;text-align:right;color:#6f84a8;font:500 17px/1.55 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;white-space:pre;user-select:none}
-#src{flex:1;border:0;resize:none;outline:0;background:none;color:var(--ink);caret-color:var(--sun);padding:12px 10px 40px 6px;font:500 17px/1.55 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow-x:auto;overflow-y:hidden;font-variant-ligatures:none;tab-size:4}
+#code{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--panel)}#ed{flex:1;min-height:0;display:flex;overflow:auto}#ln{padding:12px 6px 40px 10px;text-align:right;color:#6f84a8;font:500 16px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;white-space:pre;user-select:none}
+#src{flex:1;border:0;resize:none;outline:0;background:none;color:var(--ink);caret-color:var(--sun);padding:12px 10px 40px 6px;font:500 16px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow-x:auto;overflow-y:hidden;font-variant-ligatures:none;tab-size:4}
 #keys{display:flex;gap:6px;overflow-x:auto;padding:7px 8px;border-top:1px solid var(--line);scrollbar-width:none}#keys button{min-width:46px;padding:6px 12px;font-family:"JetBrains Mono",ui-monospace,monospace;white-space:nowrap}
 #app{flex:1;min-height:0;position:relative;background:#fff;color:#222;overflow:auto}#app>.stage{position:absolute;inset:0}#wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:10px;padding:24px;background:#fff;color:#334;font-size:18px;z-index:3}#wait b{font-size:21px}[hidden]{display:none!important}
 #toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--ink);color:#14223a;padding:11px 18px;border-radius:11px;font-weight:700;width:max-content;max-width:90vw;z-index:9}
 dialog{width:min(640px,94vw);border:0;border-radius:18px;background:#1b2f50;color:var(--ink);padding:20px}dialog::backdrop{background:#000a}dialog pre{font:500 16px/1.5 Inter,system-ui,sans-serif;white-space:pre-wrap;margin:0 0 16px}dialog .y{color:#6adb97;font-weight:700}dialog .n{color:#ffb27a;font-weight:700}dialog .h{color:var(--soft);padding-left:28px;display:block}dialog .z{font-size:30px;font-weight:800}dialog button{width:100%;background:var(--sun);color:#14223a}
 @media(min-width:900px){#both{flex-direction:row!important}[role=tablist]{display:none}#code,#app{display:flex!important;flex:1}}
 </style></head><body>
-<header><b>App Pad, <i>Python</i></b><button id="chk">✓ Check</button><button id="link">Link</button><button id="run">▶ Run</button></header>
+<header><b>App <i>Pad</i></b><button id="chk">✓ Check</button><button id="link">Link</button><button id="run">▶ Run</button></header>
 <div role="tablist"><button role="tab" id="tc" aria-selected="true" aria-controls="code">Code</button><button role="tab" id="ta" aria-selected="false" aria-controls="app">App</button><button id="more" aria-label="Copy the code">Copy</button></div>
 <div id="both" style="flex:1;min-height:0;display:flex;flex-direction:column">
 <div id="code" role="tabpanel" aria-labelledby="tc"><div id="ed"><div id="ln" aria-hidden="true">1</div><textarea id="src" aria-label="Your Python code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" placeholder="import streamlit as st"></textarea></div>
@@ -49,6 +49,10 @@ for(const [t,f,n] of [["⇥",()=>put("    "),"4 spaces in"],["⇤",less,"4 space
 const show=w=>{const c=w==="code";$("code").hidden=!c;$("app").hidden=c;$("tc").setAttribute("aria-selected",c);$("ta").setAttribute("aria-selected",!c);if(c)lines()};
 $("tc").onclick=()=>show("code");$("ta").onclick=()=>show("app");
 let ctl,stage,mount,warm=false;
+const FRESH=`from streamlit.runtime import get_instance as _g
+for _s in _g()._session_mgr.list_active_sessions():
+    _s.session.session_state.clear()
+`;      // Run means: a new visitor. Nothing is left from the try before
 async function run(){
   if(!src.value.trim()){say("The page is empty. Type your code first.");return}
   keep();src.blur();show("app");const w=$("wait"),t0=performance.now();w.hidden=false;
@@ -58,10 +62,10 @@ async function run(){
     mount??=(await import(PKG)).mount;
     // ready = the messages of the start ("Loading Pyodide." ...) were there and are gone
     const busy=()=>/Loading Pyodide|Mounting files|Installing packages|Booting up/.test(document.body.innerText);let was=false,quiet=0;
-    if(warm){await ctl.writeFile("app.py",src.value);await new Promise(r=>setTimeout(r,900));done();return}                 // Python is already there: only the file is new, and the app starts again
+    if(warm){await ctl.runPython(FRESH);await ctl.writeFile("app.py",src.value);await new Promise(r=>setTimeout(r,900));done();return}                 // Python is already there: only the file is new, and the app starts again
     ctl?.unmount();stage?.remove();stage=document.createElement("div");stage.className="stage";$("app").append(stage);
     ctl=mount({entrypoint:"app.py",files:{"app.py":src.value},requirements:[],streamlitConfig:{"client.toolbarMode":"viewer","server.runOnSave":true}},stage);
-    const o=setInterval(()=>{if(busy()){was=true;quiet=0}else if(was&&++quiet>3){clearInterval(o);warm=true;done()}},300);
+    const o=setInterval(()=>{if(busy()){was=true;quiet=0}else if(was&&(++quiet>25||quiet>3&&[...stage.querySelectorAll("[data-testid=stElementContainer]")].some(e=>e.innerText.trim()||e.querySelector("input,button,canvas,svg")))){clearInterval(o);warm=true;done()}},300);
   }catch(e){clearInterval(tick);w.innerHTML="<b>It could not start</b><span>Check the internet, then press ▶ Run again.</span>";console.error(e)}
 }
 $("run").onclick=run;
