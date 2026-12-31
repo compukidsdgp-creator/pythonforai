@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 from playwright.sync_api import sync_playwright
 
-KIT = Path(__file__).resolve().parents[1] / "build_it"
+KIT = Path(__file__).resolve().parents[1] / "kharcha"
 STEPS = {"step1_screen": 1, "step2_adds": 3, "step3_list": 4, "step4_remembers": 5, "step5_looks_good": 6, "step6_challenge": 7}
 
 
