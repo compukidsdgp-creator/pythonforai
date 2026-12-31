@@ -20,7 +20,7 @@ def test_facts_without_text_or_id():
     assert r["t"] == "Accounts Trainee" and r["c"] == ["Kolkata"] and r["l"] == 0 and r["u"].endswith("/details/1") and {"accounts", "excel"} <= set(r["k"]) and "Freshers" not in str(r)
 
 
-@pytest.mark.parametrize("bad", [dict(company={}), dict(description="Pay registration fee first"), dict(description="Earn Rs 5000 daily from mobile"), dict(created="2026-11-01T00:00:00Z"), dict(title="Senior Manager"), dict(redirect_url="http://x.example/1"), dict(description="Send your CV on WhatsApp")])
+@pytest.mark.parametrize("bad", [dict(company={}), dict(description="Pay registration fee first"), dict(description="Earn Rs 5000 daily from mobile"), dict(created="2026-11-01T00:00:00Z"), dict(title="Senior Manager"), dict(redirect_url="http://x.example/1"), dict(title="Backdoor&Fresher&&Hyderabad"), dict(title="Receptionist Female"), dict(description="Send your CV on WhatsApp")])
 def test_left_out(bad): assert a.fact(job(**bad), DAY) is None
 
 

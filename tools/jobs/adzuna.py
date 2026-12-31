@@ -19,7 +19,7 @@ CITIES = "Kolkata,Delhi,Mumbai,Pune,Hyderabad,Chennai,Bangalore".split(",")
 ASK = [(dict(what="fresher"), 6), (dict(what="internship"), 4), (dict(what="trainee"), 3), (dict(what_phrase="graduate trainee"), 2), (dict(what="junior"), 2), (dict(what_phrase="entry level"), 1)] + [(dict(what="fresher", where=c), 1) for c in CITIES] + [(dict(what=w), 1) for w in ("accounts assistant", "data entry", "customer support fresher", "sales executive fresher", "nurse fresher")]
 DAYS = 30
 # signs of a fake offer, or of an advert that is not one job
-BAD = re.compile(r"registration fee|security deposit|refundable|(pay|deposit|invest)\w* (rs|₹|inr|\d)|processing fee|earn (up ?to |rs|₹|\d|daily|money)|daily payment|part.?time.{0,20}(mobile|ghar)|ghar baithe|whats ?app|telegram|captcha|\bmlm\b|network marketing|100% (job|placement)|job guarantee|course fee|training fee|escort|dating", re.I)
+BAD = re.compile(r"back ?door|&&|non-it fresher|\b(fe)?males?\b|\bbond\b|registration fee|security deposit|refundable|(pay|deposit|invest)\w* (rs|₹|inr|\d)|processing fee|earn (up ?to |rs|₹|\d|daily|money)|daily payment|part.?time.{0,20}(mobile|ghar)|ghar baithe|whats ?app|telegram|captcha|\bmlm\b|network marketing|100% (job|placement)|job guarantee|course fee|training fee|escort|dating", re.I)
 WELCOME = re.compile(r"\bfreshers?\b", re.I)
 
 

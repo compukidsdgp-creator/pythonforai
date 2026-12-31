@@ -5,11 +5,11 @@ const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 const two = (en, hi) => `<span class="en">${en}</span><span class="hi">${hi}</span>`, tw = a => two(esc(a[0]), esc(a[1])), L = a => a[R.dataset.l === "hi" ? 1 : 0];
 const RAW = "https://raw.githubusercontent.com/compukidsdgp-creator/skill-to-job/main/", calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const A = { edu: "", exp: "", skills: {}, langs: [], acts: [], ints: [], places: [], time: "" };
-let D = null, O = [], step = 0, stop = null;
+let D = null, AD = [], step = 0, stop = null;
 
 /* ---- data */
 async function read(name) {
-  for (const u of [RAW + (name === "openings.json" ? "data/" : "") + name, "assets/jobs/" + name]) {
+  for (const u of name === "adzuna.json" ? ["https://raw.githubusercontent.com/compukidsdgp-creator/pythonforai/jobs-data/adzuna.json"] : [RAW + (name === "openings.json" ? "data/" : "") + name, "assets/jobs/" + name]) {
     try { const r = await fetch(u, { cache: "no-cache" }); if (r.ok) return await r.json(); } catch (e) { /* next address */ }
   }
   return null;
@@ -27,6 +27,12 @@ function unpack(d) {
     D.need[s] = Object.entries(m).sort((x, y) => y[1] - x[1]).slice(0, 9);
   }
   D.count = Object.fromEntries(Object.entries(all).map(([s, a]) => [s, a.n]));
+}
+
+/* Adverts by Adzuna stay apart: with their label, never in our counts, and not at all if the list is older than three days */
+function adverts(d) {
+  if (!d || !d.rows || Date.now() - Date.parse(d.checked) > 3 * 864e5) return;
+  AD = d.rows.filter(r => /^https:\/\/www\.adzuna\.in\//.test(r[3])).map(r => ({ t: r[0], co: r[1], c: r[2].map(i => d.cities[i]), u: r[3], d: r[4], l: r[5], y: r[6], s: d.sectors[r[7]], k: r[8].map(i => d.skills[i]) }));
 }
 
 /* ---- the matching: clear rules, the same answers always give the same result */
@@ -73,7 +79,10 @@ function analyse(a) {
   for (const j of wide) for (const k of j.k) if (counts(k, j.s) && !h[k] && !isSoft(k)) asked[k] = (asked[k] || 0) + 1;
   const first = k => top.reduce((x, t, i) => x + (t.miss.includes(k) ? 3 - i : 0), 0);
   const basic = new Set([...good].flatMap(s => W.base[s] || [])), next = [...new Set([...Object.keys(asked), ...top.flatMap(t => t.miss.filter(k => !isSoft(k)))])].filter(k => basic.has(k)).map(k => ({ k, gain: gain[k] || 0, asked: asked[k] || 0, v: first(k) * 4 + (gain[k] || 0) * 2 + 20 * (asked[k] || 0) / (wide.length || 1) })).filter(x => first(x.k) || x.gain).sort((x, y) => y.v - x.v).slice(0, 5);
-  return { h, open, sectors, top, jobs, next, wide: wide.length };
+  /* beginners also get adverts by Adzuna, at most two of one company */
+  const ads = [], co = {}, twice = new Set(jobs.map(q => q.j.co + q.j.t));
+  if (+a.exp <= 1) for (const q of AD.filter(j => allowed(j, a) && near(j, a) && good.has(j.s)).map(j => rate(j, a, h)).sort((x, y) => y.score - x.score)) if (ads.length < 12 && q.score >= 34 && !twice.has(q.j.co + q.j.t) && (co[q.j.co] = (co[q.j.co] || 0) + 1) <= 2) { ads.push(q); twice.add(q.j.co + q.j.t); }
+  return { h, open, sectors, top, jobs, ads, next, wide: wide.length };
 }
 
 /* ---- the skill map: the real calculation, drawn */
@@ -124,7 +133,7 @@ const STEPS = [
   { h: ["Which languages do you speak?", "कौन-सी भाषाएँ बोलते हैं?"], p: ["Some jobs need exactly your language.", "कुछ jobs को ठीक आपकी भाषा चाहिए।"], many: "langs", o: () => W.langs },
   { h: ["What have you done besides studies?", "पढ़ाई के अलावा क्या किया है?"], p: ["Employers read these as proof of soft skills.", "Employers इन्हें आपके गुणों का सबूत मानते हैं।"], many: "acts", o: () => W.acts, free: 1 },
   { h: ["What would you like to try?", "क्या करके देखना चाहेंगे?"], p: ["Choose up to three, or leave it open.", "तीन तक चुनिए, या खुला छोड़ दीजिए।"], many: "ints", max: 3, o: () => W.sectors, free: 1 },
-  { h: ["Where do you want to work?", "कहाँ काम करना चाहते हैं?"], p: ["Choose nothing if the place does not matter.", "जगह से फ़र्क़ नहीं पड़ता, तो कुछ मत चुनिए।"], many: "places", free: 1, skip: () => A.edu === "school", o: () => Object.fromEntries(D.cities.map(c => [c, D.jobs.filter(j => j.c.includes(c)).length]).filter(x => x[1]).sort((x, y) => (y[0] === "Remote") - (x[0] === "Remote") || y[1] - x[1]).map(([c, n]) => [c, c === "Remote" ? [`From home (${n})`, `घर से (${n})`] : [`${c} (${n})`, `${c} (${n})`]])) },
+  { h: ["Where do you want to work?", "कहाँ काम करना चाहते हैं?"], p: ["Choose nothing if the place does not matter.", "जगह से फ़र्क़ नहीं पड़ता, तो कुछ मत चुनिए।"], many: "places", free: 1, skip: () => A.edu === "school", o: () => Object.fromEntries(D.cities.map(c => [c, D.jobs.filter(j => j.c.includes(c)).length]).filter(x => x[1] || AD.some(j => j.c.includes(x[0]))).sort((x, y) => (y[0] === "Remote") - (x[0] === "Remote") || y[1] - x[1]).map(([c]) => [c, c === "Remote" ? ["From home", "घर से"] : [c, c]])) },
   { h: ["How much time can you give to learning?", "सीखने के लिए कितना समय है?"], p: ["Your 30-day plan uses this.", "आपका 30 दिन का plan इसी से बनेगा।"], one: "time", o: () => W.time }];
 function quiz() {
   const s = STEPS[step], ok = () => s.free || (s.one ? A[s.one] !== "" : s.skills ? Object.keys(A.skills).length : A[s.many].length);
@@ -156,7 +165,7 @@ function report(r) {
   const school = A.edu === "school", best = r.top[0], w = when(), strong = Object.keys(A.skills).sort((x, y) => A.skills[y] - A.skills[x]), hours = +A.time;
   const sec = (h, p, body, id = "") => `<section${id && ` id="${id}"`}><h2>${h}</h2>${p ? `<p class="small">${p}</p>` : "<br>"}${body}</section>`;
   const threeCards = r.top.map((q, i) => `<div class="card${i ? "" : " top"}"><h3>${tw(W.sectors[q.s])}</h3><div class="fit" role="img" aria-label="${q.score} / 100"><i style="width:${q.score}%"></i></div><b>${two(`Fit ${q.score} of 100`, `Fit 100 में ${q.score}`)}</b>${q.have.length ? `<p>${two("You bring", "आपके पास है")}: <span class="have">${names(q.have, 4)}</span></p>` : ""}${q.miss.length ? `<p>${two("Often asked and missing", "अक्सर माँगा जाता है, अभी नहीं है")}: <span class="gap">${names(q.miss)}</span></p>` : ""}${school ? "" : `<p class="small">${two(`${q.n} opening${q.n === 1 ? "" : "s"} for your level and place today`, `आज आपके level और जगह की ${q.n} openings`)}</p>`}</div>`).join("");
-  const job = q => `<div class="job"><div><h3>${esc(q.j.t)}</h3><p>${esc(q.j.co)}, ${q.j.c.length ? esc(q.j.c.slice(0, 3).join(", ")) : two("India", "भारत")}. <b>${tw(W.levels[q.j.l])}</b>.${fresh(q)}</p><p class="why">${q.have.length ? `${two("You have", "आपके पास")}: <span class="have">${names(q.have, 4)}</span>. ` : ""}${q.miss.length ? `${two("Missing", "कमी")}: <span class="gap">${names(q.miss, 3)}</span>. ` : ""}${q.lang.length ? `${two("Also names", "यह भाषा भी")}: <span class="gap">${esc(q.lang.map(k => W.langs[k][0]).join(", "))}</span>.` : ""}</p></div><a class="btn" target="_blank" rel="noopener nofollow" href="${esc(q.j.u)}">${two("See it at the company", "कंपनी की site पर देखिए")}</a></div>`;
+  const job = (q, by) => `<div class="job"><div><h3>${esc(q.j.t)}</h3><p>${esc(q.j.co)}, ${q.j.c.length ? esc(q.j.c.slice(0, 3).join(", ")) : two("India", "भारत")}. <b>${tw(W.levels[q.j.l])}</b>.${fresh(q)}</p><p class="why">${q.have.length ? `${two("You have", "आपके पास")}: <span class="have">${names(q.have, 4)}</span>. ` : ""}${q.miss.length ? `${two("Missing", "कमी")}: <span class="gap">${names(q.miss, 3)}</span>. ` : ""}${q.lang.length ? `${two("Also names", "यह भाषा भी")}: <span class="gap">${esc(q.lang.map(k => W.langs[k][0]).join(", "))}</span>.` : ""}</p></div><a class="btn" target="_blank" rel="noopener nofollow" href="${esc(q.j.u)}">${by ? two("See the advert", "विज्ञापन देखिए") : two("See it at the company", "कंपनी की site पर देखिए")}</a>${by ? `<a class="adz" href="https://www.adzuna.in" target="_blank" rel="noopener">by Adzuna</a>` : ""}</div>`;
   const few = r.jobs.length < 4, max = Math.max(1, ...r.next.map(q => q.asked));
   const nextBars = `<div class="bars">${r.next.map(q => `<div class="bar"><b>${tw(W.skills[q.k])}</b><div class="fit"><i style="width:${Math.max(3, 100 * q.asked / max)}%"></i></div><span class="small">${two(`${q.asked} of ${r.wide} openings`, `${r.wide} में से ${q.asked} openings`)}${q.gain ? two(`, ${q.gain} more fit you`, `, ${q.gain} और आपके लायक़`) : ""}</span></div>`).join("")}</div>`;
   const g = r.next.map(q => q.k), g1 = g[0] || best.miss[0] || "communication", g2 = g.find(k => k !== g1) || "project", task = k => two(esc(W.skills[k][2]), esc(W.skills[k][3]));
@@ -168,10 +177,11 @@ function report(r) {
   const start = CARDS.filter(c => c.k === "start" && fits(c)), exam = CARDS.filter(c => c.k === "exam" && fits(c)), emp = CARDS.filter(c => c.k === "emp" && c.s.some(s => r.top.some(q => q.s === s)));
   const act = A.acts.map(k => `<li><b>${tw(W.acts[k])}</b>: ${two(esc(W.acts[k][3]), esc(W.acts[k][4]))}</li>`).join("");
   M.innerHTML = `<div class="w" id="rep"><div class="sum"><h1>${two(`Look at ${esc(W.sectors[best.s][0])} first.`, `सबसे पहले ${esc(W.sectors[best.s][1])} देखिए।`)}</h1><p class="lead">${best.have.length ? two(`Your ${esc(best.have.slice(0, 2).map(k => W.skills[k][0]).join(" and "))} ${best.have.length > 1 ? "are" : "is"} asked for there again and again.`, `वहाँ ${esc(best.have.slice(0, 2).map(k => W.skills[k][1]).join(" और "))} बार-बार माँगे जाते हैं।`) : two("You named this sector as your wish. The plan below shows how to get in.", "यह sector आपकी पसंद है। नीचे का plan वहाँ पहुँचने का रास्ता दिखाता है।")} ${r.next[0] ? two(`The next step with the most effect is ${esc(W.skills[g1][0])}.`, `अगला सबसे असरदार क़दम है ${esc(W.skills[g1][1])}।`) : ""}</p>
-  ${school ? "" : `<div class="facts"><div><b>${num(D.jobs.length)}</b><span>${two("openings compared", "openings से तुलना")}</span></div><div><b>${num(r.open.length)}</b><span>${two("for your level and place", "आपके level और जगह की")}</span></div><div><b>${r.jobs.length}</b><span>${two("chosen for you below", "नीचे आपके लिए चुनी गईं")}</span></div></div>`}</div>
+  ${school ? "" : `<div class="facts"><div><b>${num(D.jobs.length)}</b><span>${two("openings compared", "openings से तुलना")}</span></div><div><b>${num(r.open.length)}</b><span>${two("for your level and place", "आपके level और जगह की")}</span></div><div><b>${r.jobs.length}</b><span>${two("chosen from them for you", "उनमें से आपके लिए चुनी गईं")}</span></div></div>`}</div>
   ${sec(two(r.top.length > 1 ? "Sectors that fit you" : "The sector that fits you", "आपके लायक़ sector"), two("The bar counts your skills against what today's openings ask for, your wishes, and how many openings there are.", "पट्टी में आपके हुनर, आज की openings की माँग, आपकी पसंद और openings की संख्या गिनी जाती है।"), `<div class="three">${threeCards}</div>`)}
   ${act ? sec(two("What your activities prove", "आपकी activities क्या साबित करती हैं"), two("Say these sentences in an interview, with one example each.", "Interview में ये बातें एक-एक उदाहरण के साथ कहिए।"), `<ul class="safe">${act}</ul>`) : ""}
-  ${school ? "" : sec(few ? two("Openings for you: few today", "आपके लिए openings: आज कम हैं") : two("Openings you can apply for", "जहाँ आप apply कर सकते हैं"), few ? two("Company career pages ask mostly for experienced people, and our list is still young. So for you the official routes below come first. Look again next week, the list grows.", "कंपनियों के career pages ज़्यादातर अनुभवी लोग ढूँढते हैं, और हमारी सूची अभी नई है। इसलिए आपके लिए नीचे के official रास्ते पहले आते हैं। अगले हफ़्ते फिर देखिए, सूची बढ़ रही है।") : two(`From the companies' own pages, last checked on ${w[0]}. "Fits your answers" is not a promise: read the full text at the company.`, `कंपनियों के अपने pages से, आख़िरी जाँच ${w[1]}। यह कोई वादा नहीं है: पूरी जानकारी कंपनी की site पर पढ़िए।`), r.jobs.map(job).join(""))}
+  ${school ? "" : sec(few ? two("Openings for you: few today", "आपके लिए openings: आज कम हैं") : two("Openings you can apply for", "जहाँ आप apply कर सकते हैं"), few ? two(`Company career pages ask mostly for experienced people, and our list is still young. ${r.ads.length ? "So look at the adverts by Adzuna and the official routes below too." : "So for you the official routes below come first. Look again next week, the list grows."}`, `कंपनियों के career pages ज़्यादातर अनुभवी लोग ढूँढते हैं, और हमारी सूची अभी नई है। ${r.ads.length ? "इसलिए नीचे Adzuna के विज्ञापन और official रास्ते भी देखिए।" : "इसलिए आपके लिए नीचे के official रास्ते पहले आते हैं। अगले हफ़्ते फिर देखिए, सूची बढ़ रही है।"}`) : two(`From the companies' own pages, last checked on ${w[0]}. "Fits your answers" is not a promise: read the full text at the company.`, `कंपनियों के अपने pages से, आख़िरी जाँच ${w[1]}। यह कोई वादा नहीं है: पूरी जानकारी कंपनी की site पर पढ़िए।`), r.jobs.map(q => job(q)).join(""))}
+  ${!school && r.ads.length ? sec(two("More for beginners, from Adzuna", "Beginners के लिए और, Adzuna से"), two("Adverts from many employers and placement agencies. We cannot check each of them, so please read \"Stay safe\" below first, and never pay for a job.", "कई employers और placement agencies के विज्ञापन। हम हर एक को जाँच नहीं सकते, इसलिए पहले नीचे \"सुरक्षित रहिए\" पढ़िए, और नौकरी के लिए कभी पैसे मत दीजिए।"), r.ads.map(q => job(q, true)).join("")) : ""}
   ${sec(school ? two("After Class 12: official routes", "Class 12 के बाद: official रास्ते") : two("Apprenticeships, internships and government exams", "Apprenticeship, internship और सरकारी परीक्षाएँ"), two("Official portals only. Dates, age limits and fees stand there, please read them on the portal itself.", "सिर्फ़ official portals। तारीख़, उम्र और fees वहीं लिखी हैं, कृपया portal पर ही पढ़िए।"), `<div class="off">${(school ? CARDS.filter(c => c.for && c.for.includes("c12")) : [...start, ...exam]).map(card).join("")}</div>`)}
   ${!school && emp.length ? sec(two("Large employers to check yourself", "बड़ी कंपनियाँ, जिन्हें ख़ुद देखिए"), two("We do not read these pages automatically. The links go to their official career pages.", "इन pages को हम अपने-आप नहीं पढ़ते। Links उनके official career pages पर जाते हैं।"), `<div class="emp">${emp.slice(0, 12).map(c => `<a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.n)}</a>`).join("")}</div>`) : ""}
   ${r.next.length ? sec(two("One skill away", "बस एक हुनर दूर"), two(`How often the skills you do not have yet are asked for in your sectors${A.places.length ? " and places" : ""}, at every level of experience.`, `जो हुनर अभी आपके पास नहीं, वे आपके sectors${A.places.length ? " और जगहों" : ""} में कितनी बार माँगे जाते हैं, अनुभव के हर level पर।`), nextBars) : ""}
@@ -191,8 +201,8 @@ addEventListener("resize", () => { if ($(".hero")) again(); });
 face();
 (async () => {
   M.innerHTML = `<div class="w" style="padding:80px 0"><p>${two("Loading today's openings …", "आज की openings आ रही हैं …")}</p></div>`;
-  const [d, o] = await Promise.all([read("openings.json"), read("official.json")]);
+  const [d, o, z] = await Promise.all([read("openings.json"), read("official.json"), read("adzuna.json")]);
   if (!d || !d.rows || !d.rows.length) { M.innerHTML = `<div class="w" style="padding:80px 0"><h2>${two("The openings could not be loaded", "Openings load नहीं हो पाईं")}</h2><p class="lead">${two("Check the internet connection and open the page again.", "Internet देखिए और page दोबारा खोलिए।")}</p></div>`; return; }
-  CARDS = o ? o.cards : []; unpack(d); home(); if (document.fonts) document.fonts.ready.then(() => $(".hero") && again());
+  CARDS = o ? o.cards : []; adverts(z); unpack(d); home(); if (document.fonts) document.fonts.ready.then(() => $(".hero") && again());
   fetch("learn.html", { method: "HEAD" }).then(x => { window.LEARN = x.ok; }).catch(() => { });
 })();

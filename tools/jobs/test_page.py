@@ -1,4 +1,5 @@
 """Skill to Job in a real browser: six people answer, every report must make sense. Pictures with PICS=folder."""
+import datetime
 import functools
 import http.server
 import json
@@ -10,6 +11,7 @@ import pytest
 from playwright.sync_api import sync_playwright
 
 WEB = Path(__file__).resolve().parents[2] / "website"
+ADS = ""          # filled below
 PEOPLE = {
     "commerce_kolkata": dict(edu="grad", exp="0", skills=dict(excel=2, accounts=2, gst=1), langs=["l_en", "l_hi", "l_bn"], acts=["shop"], ints=["finance"], places=[], time="10"),
     "college_python": dict(edu="college", exp="0", skills=dict(python=2, sql=1, git=1), langs=["l_en", "l_hi"], acts=["project"], ints=["data", "software"], places=["Bengaluru"], time="20"),
@@ -36,10 +38,23 @@ def browser():
         b = p.chromium.launch(); yield b; b.close()
 
 
+def advert_list():
+    """Made-up adverts in the form of tools/jobs/adzuna.py: no real advert is kept in this repository."""
+    o = json.loads((WEB / "assets/jobs/openings.json").read_text(encoding="utf-8")); S, K, C = o["sectors"], o["skills"], o["cities"]
+    now = datetime.datetime.now(datetime.timezone.utc); day = now.date().isoformat()
+    mk = lambda i, t, s, c, k, l=0: [t, f"Example Company {i}", [C.index(x) for x in c], f"https://www.adzuna.in/details/{i}", day, l, None, S.index(s), [K.index(x) for x in k]]
+    rows = [mk(1, "Accounts Trainee", "finance", ["Kolkata"], ["excel", "accounts"]), mk(2, "Fresher Python Developer", "software", ["Bengaluru"], ["python", "sql"]), mk(3, "Data Analyst Intern", "data", [], ["excel", "sql"]), mk(4, "Customer Care Fresher", "support", ["Kolkata"], ["customer", "communication"]), mk(5, "Store Trainee", "retail", ["Patna"], ["sales"]), mk(6, "Graphic Design Intern", "design", ["Pune"], ["design"])]
+    rows.append(["<img src=x onerror=alert(1)>", "Example Company 7", [], "https://www.adzuna.in/details/7", day, 0, None, S.index("finance"), [K.index("excel")]])
+    return json.dumps(dict(source="Adzuna", checked=now.isoformat(), cities=C, sectors=S, skills=K, rows=rows))
+
+
+ADS = advert_list()
+
+
 def new(browser, base, w=390, h=844, **k):
     c = browser.new_context(viewport=dict(width=w, height=h), **k); g = c.new_page(); g.bad = []; g.sent = []
     g.on("pageerror", lambda e: g.bad.append(str(e))); g.on("request", lambda r: g.sent.append((r.method, r.url)))
-    g.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.fulfill(path=str(WEB / "assets/jobs" / r.request.url.split("/")[-1])) if "raw.githubusercontent" in r.request.url and not r.request.url.endswith("x") else r.abort())
+    g.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.fulfill(body=ADS, content_type="application/json") if "jobs-data" in r.request.url else r.fulfill(path=str(WEB / "assets/jobs" / r.request.url.split("/")[-1])) if "raw.githubusercontent" in r.request.url and not r.request.url.endswith("x") else r.abort())
     g.goto(base + "/skill-to-job.html"); g.wait_for_selector("#go"); return g
 
 
@@ -71,6 +86,9 @@ def test_report(browser, base, who):
     if p["ints"]: assert p["ints"][0] in r["top"]
     if p["exp"] == "0": assert all(j[2] <= 1 or j[3] <= 1 for j in r["jobs"])
     if p["places"]: assert all(not j[4] or set(j[4]) & set(p["places"]) for j in r["jobs"])
+    ads = g.locator(".adz").count(); assert (ads > 0) == (p["exp"] in "01" and p["edu"] != "school"), ads
+    if ads: b = g.locator(".adz").first.bounding_box(); assert b["width"] >= 116 and b["height"] >= 23 and "More for beginners" in text
+    assert g.evaluate("D.jobs.every(j => !j.u.includes('adzuna'))") and "Example Company" not in str(r["jobs"])
     if p["edu"] == "school": assert g.locator(".job").count() == 0 and "Apply" not in text
     assert all(u.startswith(("http://127", "https://raw.g", "https://www.googletagmanager")) and m in ("GET", "HEAD") for m, u in g.sent), g.sent
 
