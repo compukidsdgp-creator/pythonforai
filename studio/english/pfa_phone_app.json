@@ -1,85 +1,97 @@
 {
  "hook": [
-  "No laptop? You can still build your own app, with just your phone.",
-  "Take a look at this expense app. It has its own icon, and it even opens without the internet.",
-  "AI writes the code, and GitHub puts it online. Free accounts are enough for both, and you don't need an app store."
+  "This app is not from the Play Store. It was written on this very phone, and it has its own icon.",
+  "Now airplane mode is on, so there is no internet. The app still opens, adds a new expense, and remembers the old ones.",
+  "No laptop, no new account, and it costs nothing. Just twenty-five lines, and today you will type them yourself, on your phone."
  ],
  "intro": [],
  "plan": [
-  "This won't cost you anything. All you need is a phone, a free AI chat, and a free GitHub account. The full code is on GitHub, and the link is in the description.",
-  "There are five parts. Tell the AI exactly what you want, put the app online, find what's wrong, get it fixed, and finally, test it with Python.",
-  "One thing up front: we used Claude for the code. Any AI chat will do, but its code will look a little different."
+  "An expense app has three jobs. Take a number, add it up, and remember it. You will write all three. The colours and the icon are ready for you.",
+  "But halfway, this app will forget everything. Why? You will find that out yourself."
  ],
- "flow": [
-  "Here's the whole path in one picture.",
-  "On your phone, you describe the app you want. The AI writes the whole app as one file: index dot HTML.",
-  "You put that file on GitHub. GitHub Pages turns it into a link, and the link opens on any phone.",
-  "And your expenses? They don't go to GitHub. They stay in the browser on your phone."
+ "ready": [
+  "On your Android phone, install Acode, a free editor. Then get the ZIP file from the description, and extract it in your Files app.",
+  "One setting matters. In Editor Settings, switch Live autocompletion off. Otherwise the editor puts its own words into your lines. And for long lines, switch Text wrap on.",
+  "Now tap Open folder, the plus sign, Add path, Select folder. Inside Download, choose the folder kharcha, and allow it.",
+  "Tap OK, open the folder, and tap the round tick below. Now the side menu, the three dots of the folder, New file. Its name is index dot HTML."
  ],
- "prompt": [
-  "Part one: tell the AI exactly what you want. If you only say, make me an expense app, it has to guess everything else.",
-  "So be clear. First: everything in a single file, with no libraries and no server. One file is easy to paste on a phone.",
-  "Next, say what's on the screen. This month's total on top, today's below it. Type an amount, tap a category, saved.",
-  "Also ask for data that stays on the phone, big buttons, and your currency. Ours is rupees. Last line: give me only the code."
+ "one": [
+  "Step one, the screen. The file is empty. The first line is H1, big letters. The total will stand here, so we call it total.",
+  "The editor writes the closing part by itself. Just go to the end of the line, and press Enter.",
+  "The second line is the place for a number, called amount. The third line is a button. When you press it, it calls a job named add.",
+  "Tap the save sign below, then play at the top. Three lines, and here is your own screen.",
+  "But the button does nothing. Of course not, we have not written yet what add should do. Pause the video, and type these three lines."
  ],
- "code": [
-  "Back came a hundred and thirty lines of code. You don't need to understand it all, but look at three places.",
-  "First, local storage. That's what keeps your entries on your phone.",
-  "Second, the app counts in paise, India's cents. Forty-five and a half rupees become four thousand five hundred fifty paise. Whole numbers add up without decimal mistakes.",
-  "Third, if you type zero or a negative number, it won't save the entry. We checked, and that really works."
+ "two": [
+  "Step two, adding up. Inside script we write JavaScript, which every browser understands. First, an empty list called items.",
+  "Now the job add. Take what stands in amount, make a number of it, and put it into the list. Then empty the field, and call show.",
+  "Show counts from the start every time. Sum is zero. Then add every number of the list, and write the result into total.",
+  "At the end, call show once, and close the script. Save, and play.",
+  "Forty for breakfast. Twenty-five for the auto. Sixty-five in all. Now your app does the maths.",
+  "Notice one thing. We never stored the total. We only keep the list, and count the total from it each time. So the two can never disagree.",
+  "This is the longest step. Pause the video, and take your time."
  ],
- "publish": [
-  "Part two: put the app online. Open GitHub in your phone's browser, and make a public repository. We called ours kharcha, Hindi for expense.",
-  "Add a new file, and name it exactly this: index dot HTML. Paste in the code from the AI, and tap commit.",
-  "Now open Pages in the settings. Choose deploy from a branch, then main, and save.",
-  "In a few minutes, your link is ready. Your username, dot GitHub dot I O, slash kharcha.",
-  "Can't find a button on the small screen? Turn on desktop site in your browser's menu."
+ "help": [
+  "Not working? It is usually one of these five. If the button stays silent, a bracket or a quote is missing. If you see zero four zero two five instead of sixty-five, the word Number is missing, and the digits are only glued together.",
+  "The other three are here too. Take a screenshot of this list."
  ],
- "mistake": [
-  "The app works. But stopping here would be a big mistake.",
-  "Try it in real life. We turned off the internet, and the app didn't open at all.",
-  "It had no icon of its own on the home screen. And if you clear your browser data, every entry is gone.",
-  "Don't dig into the code yourself. Just tell the AI what you saw: three problems, one by one."
+ "three": [
+  "Step three, show every expense. Below the button, an empty list, U L.",
+  "Two new lines inside show. First, wipe the old list. Then add one new line for every number, L I.",
+  "Save, play. Forty, twenty-five, and one hundred and fifty. Now you can see every expense.",
+  "Pause the video, and add these three lines."
  ],
- "fix": [
-  "Part four: get the problems fixed. Write a second message in the same chat, with one important rule. I only have a phone, so give me every file as text.",
-  "This time we got four files. A new index, S W dot J S, which makes it work offline, a manifest with the app's name, and the icon.",
-  "And here's the fun part: the icon is text too! It says, draw a dark square, with a green rupee sign in it.",
-  "On GitHub, open the old index file, tap the pencil, and replace all the code. Then add the other three as new files, with exactly the same names."
+ "stuck": [
+  "Now imagine you close the app, and open it again tomorrow. We simply reload the page once.",
+  "Zero! All three expenses are gone, and there is no error. Pause the video, and look at the code. Where did the list go?"
  ],
- "install": [
-  "Now bring the app to your home screen. On Android, open Chrome's menu, tap add to home screen, then install. On some phones it says install app, or install and create shortcut. On an iPhone, tap share in Safari, then add to home screen, and leave open as web app turned on.",
-  "From now on, always open it from the icon. On an iPhone, entries you made in Safari don't show up here. Add an entry, turn on airplane mode, and tap the icon. The app opens, and your entry is still there.",
-  "Tap backup, and your whole list becomes one file. Keep a copy outside your phone, in your cloud drive for example. Restore brings it all back."
+ "why": [
+  "Look at line six. Let items, and empty brackets. Whenever the page opens, this line runs again, and the list is empty again.",
+  "So the adding was never wrong. We just never taught the app to remember."
  ],
- "oldcopy": [
-  "One thing may confuse you. You changed the code, but your phone still opens the old app.",
-  "That's because the app first opens the copy saved on your phone, and gets the new one in the background.",
-  "The fix is easy. After you commit, wait a few minutes, open the app, close it, and open it again. In our test, the new app was there the second time."
+ "four": [
+  "Step four, the repair. Every browser has a small diary, called local storage. Change line six. Instead of an empty list, read from the diary. Only if nothing is there, take an empty list.",
+  "And one new line inside add. After every expense, write the whole list into the diary. The diary keeps only text. JSON turns the list into text, and the text back into a list.",
+  "The same three expenses again. And now, the same reload.",
+  "Two hundred and fifteen! Everything is still there.",
+  "Pause the video. One line changes, and one is new."
  ],
- "demo": [
-  "Now watch the whole journey. Your message goes from your phone to the AI.",
-  "The AI turns it into code.",
-  "The code goes to GitHub, and becomes a link.",
-  "From the link, the app lands on your home screen, with its own icon.",
-  "And your expenses? They never left your phone."
+ "five": [
+  "Step five, the look. One line at the very top connects style dot CSS. An AI wrote that file. What we asked for is in your folder too.",
+  "And one line at the very bottom, for app dot JS. The name, the icon, and running without internet all come from it. This time, type the closing part yourself.",
+  "Now save, and play.",
+  "The same maths, the same expenses, but now it really looks like an app.",
+  "Give AI the work that you can check by looking. Whether a colour is good, you see at one glance. But you wrote the money part yourself, so you know why it is right.",
+  "This is the complete file, twenty-five lines. Pause the video, and compare it with yours."
  ],
- "pytests": [
-  "Part five: test it with Python. You can skip this, but it's really useful. A library called Playwright opens a phone-sized screen, and uses the app by itself. It's not a real phone, just Chrome in that size.",
-  "It adds an entry, deletes it, turns off the internet, and restores the backup.",
-  "Ten tests on two screen sizes. Twenty out of twenty passed. GitHub can run them after every change, even if you commit from your phone."
+ "six": [
+  "Step six, your own icon. Leave Acode open, and type this address in Chrome. It means this phone itself. So the page does not come from the internet, it comes from your Acode.",
+  "Chrome has its own diary, so here the total starts at zero. Add two expenses.",
+  "Now the three dots, Install app, Install, and Add to home screen.",
+  "And here it is. Your own app, on your own phone."
+ ],
+ "offline": [
+  "Now the real test. All apps closed, Acode too. And airplane mode on.",
+  "No internet, and no editor. Now we tap the icon.",
+  "It opens, and it remembers both expenses. Add one hundred and fifty. Two hundred and fifteen.",
+  "When it opened for the first time, the app kept a copy of all its files on the phone. Now it needs no internet, and no company's server."
+ ],
+ "yours": [
+  "Now make it yours. The first line of the style file has a colour code. Change it, save, and play.",
+  "The whole app is orange now. And if you want a completely new look, give the text from ask the AI to any free AI chat, and put the answer into this style file.",
+  "Instead of expenses, count the sales of a shop, minutes of study, or glasses of water. The same code, your own job."
  ],
  "limits": [
-  "Remember three things. Your code is public, so never put a password or anything private in it.",
-  "Your entries live only on your phone. If you lose it, only a backup helps.",
-  "And AI makes mistakes. Before you trust the totals, add them up yourself once."
+  "Remember two things. These entries are only on this phone. If you clear Chrome's data, or lose the phone, they are gone.",
+  "And for now, the app is only on your phone. To give it to friends, the same files have to go on the internet."
  ],
  "challenge": [
-  "Now your challenge. Ask the AI to add one new feature, like a monthly limit, or a total for each category.",
-  "Build your app, and post the link in the comments."
+  "Is your app built correctly? Open the check me file, and hold the play sign. It runs your own file, and checks seven things.",
+  "Six are done. The seventh is your challenge. Right now, an empty field still adds a zero, and minus five makes the total smaller. Stop that.",
+  "A hint: one if, as the very first line of add. If the amount is not more than zero, return, which means stop here. When you get seven of seven, tell us in the comments."
  ],
  "outro": [
-  "One small piece of advice. Don't wait until you have everything. Start with what's already in your hand.",
-  "We're also thinking about a video on spotting payment scams. Subscribe, and see you in the next one."
+  "Today you did not just use an app on your phone. You built one. And when it forgot everything, you found out why. That is what learning is.",
+  "The next step is to put these same files on the internet, for free, so that you can send anybody the link. That is in our free website video."
  ]
 }

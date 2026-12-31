@@ -1,14 +1,20 @@
-# The app keeps money as paise, whole numbers. Here is why.
-expenses = [("Tea", 0.10), ("Toffee", 0.20), ("Bus", 45.50)]
+import json
 
-as_rupees = sum(amount for name, amount in expenses[:2])
-as_paise = sum(round(amount * 100) for name, amount in expenses[:2])
+diary = {}                                   # like localStorage: it keeps only text
 
-print("Adding rupees:", as_rupees)
-print("Adding paise: ", as_paise, "paise =", as_paise / 100, "rupees")
 
-total = sum(round(amount * 100) for name, amount in expenses)
-print()
-for name, amount in expenses:
-    print(f"{name:8} Rs {amount:8.2f}")
-print(f"{'Total':8} Rs {total / 100:8.2f}")
+def load():
+    return json.loads(diary.get("kharcha", "[]"))
+
+
+def add(amount):
+    items = load()
+    items.append(amount)
+    diary["kharcha"] = json.dumps(items)     # the list becomes text
+
+
+for amount in (40, 25, 150):
+    add(amount)
+
+print("In the diary:", diary["kharcha"])
+print("App opened again, total:", sum(load()))
