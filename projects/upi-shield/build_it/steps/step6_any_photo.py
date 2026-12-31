@@ -8,7 +8,7 @@ while True:
     text = photo.read(photo.choose())
     link = urlsplit(text)
     if link.scheme != "upi":
-        sign.show("yellow", "Not a payment code", text)
+        sign.show("yellow", "Not a UPI link", text)
         continue
     parts = parse_qs(link.query)
     to = parts["pa"][0]

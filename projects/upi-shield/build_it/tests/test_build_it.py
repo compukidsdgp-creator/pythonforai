@@ -107,3 +107,9 @@ def test_siren_is_a_sound_file():
     real = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(real)
     assert real._siren()[:4] == b"RIFF" and len(real._siren()) > 50000
+
+
+def test_the_challenge_in_hindi(tmp_path):
+    mine = tmp_path / "my_shield.py"
+    mine.write_text(STEPS[-1].read_text(encoding="utf-8").replace("It can take money LATER", "पैसे बाद में कटेंगे"), encoding="utf-8")
+    assert check_me.main(mine) == 0

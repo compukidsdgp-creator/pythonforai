@@ -64,7 +64,7 @@ def results(log, loops=True):
         ("The stranger's sticker is red", colour("sticker") == "red", "Do you still compare the name? Anyone can write any name. Compare: if to == MY_ID:"),
         ("A website is yellow", colour("website") == "yellow", 'Look at if link.scheme != "upi":  It must stand above parts = ...'),
         ("It goes on with the next photo", loops, "Put while True: above, and all lines below it 4 spaces further in."),
-        ("CHALLENGE: autopay is red and says that money can go LATER", colour("autopay") == "red" and "later" in words("autopay").lower(), 'link.netloc is "pay" or "mandate". One more if above the check of MY_ID, and the word LATER on the sign.'),
+        ("CHALLENGE: autopay is red and says that money can go LATER", colour("autopay") == "red" and re.search("later|बाद", words("autopay").lower()) is not None, 'if link.netloc == "mandate": a red sign with LATER (or बाद में).\n        Then the line  if to == MY_ID:  becomes  elif to == MY_ID:'),
     ]
 
 
