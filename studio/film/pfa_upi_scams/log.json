@@ -6,89 +6,89 @@
    "name": "beep"
   },
   {
-   "t": 4.99,
+   "t": 4.96,
    "name": "a: run"
   },
   {
-   "t": 7.15,
+   "t": 7.22,
    "name": "a1: choose"
   },
   {
-   "t": 12.07,
+   "t": 12.12,
    "name": "a1: sign"
   },
   {
-   "t": 22.1,
+   "t": 22.15,
    "name": "a1: closed"
   },
   {
-   "t": 22.5,
+   "t": 22.55,
    "name": "a2: choose"
   },
   {
-   "t": 27.55,
+   "t": 27.7,
    "name": "a2: sign"
   },
   {
-   "t": 35.62,
+   "t": 35.76,
    "name": "a2: closed"
   },
   {
-   "t": 37.16,
+   "t": 37.3,
    "name": "a: stopped"
   },
   {
-   "t": 41.49,
+   "t": 41.62,
    "name": "0: run"
   },
   {
-   "t": 56.16,
+   "t": 56.3,
    "name": "0: ready"
   },
   {
-   "t": 64.82,
+   "t": 64.99,
    "name": "0p: run"
   },
   {
-   "t": 72.3,
+   "t": 72.62,
    "name": "0p: end"
   },
   {
-   "t": 75.29,
+   "t": 75.62,
    "name": "1n: run"
   },
   {
-   "t": 81.67,
+   "t": 81.98,
    "name": "1: typing"
   },
   {
-   "t": 88.11,
+   "t": 88.41,
    "name": "saved",
    "code": "import photo\n\ntext = photo.read(\"photos/refund.png\")\nprint(text)"
   },
   {
-   "t": 91.19,
+   "t": 91.49,
    "name": "1: run"
   },
   {
-   "t": 100.61,
+   "t": 100.91,
    "name": "2: typing"
   },
   {
-   "t": 120.98,
+   "t": 121.14,
    "name": "saved",
    "code": "import photo\nfrom urllib.parse import urlsplit, parse_qs\n\ntext = photo.read(\"photos/refund.png\")\nlink = urlsplit(text)\nparts = parse_qs(link.query)\nto = parts[\"pa\"][0]\ncost = parts[\"am\"][0]\nprint(\"Money goes to:\", to)\nprint(\"Amount:\", cost)"
   },
   {
-   "t": 125.63,
+   "t": 125.73,
    "name": "2: run"
   },
   {
-   "t": 135.05,
+   "t": 135.19,
    "name": "3: typing"
   },
   {
-   "t": 151.46,
+   "t": 151.54,
    "name": "saved",
    "code": "import photo\nimport sign\nfrom urllib.parse import urlsplit, parse_qs\n\ntext = photo.read(\"photos/refund.png\")\nlink = urlsplit(text)\nparts = parse_qs(link.query)\nto = parts[\"pa\"][0]\ncost = \"Rs \" + parts[\"am\"][0] if \"am\" in parts else \"money\"\n\nsign.show(\"red\", \"You will PAY \" + cost, \"to \" + to)"
   },
@@ -101,172 +101,172 @@
    "name": "3: sign"
   },
   {
-   "t": 166.87,
+   "t": 166.89,
    "name": "3: closed"
   },
   {
-   "t": 167.85,
+   "t": 167.87,
    "name": "4: typing"
   },
   {
-   "t": 187.22,
+   "t": 187.65,
    "name": "saved",
    "code": "import photo\nimport sign\nfrom urllib.parse import urlsplit, parse_qs\n\ntext = photo.read(\"photos/shop_1.png\")\nlink = urlsplit(text)\nparts = parse_qs(link.query)\nto = parts[\"pa\"][0]\ncost = \"Rs \" + parts[\"am\"][0] if \"am\" in parts else \"money\"\n\nif parts[\"pn\"][0] == \"Asha Tea Stall\":\n    sign.show(\"green\", \"This is my shop code\", to)\nelse:\n    sign.show(\"red\", \"You will PAY \" + cost, \"to \" + to)"
   },
   {
-   "t": 191.77,
+   "t": 192.19,
    "name": "4: run"
   },
   {
-   "t": 192.57,
+   "t": 192.99,
    "name": "4: sign"
   },
   {
-   "t": 200.75,
+   "t": 201.01,
    "name": "4: closed"
   },
   {
-   "t": 201.71,
+   "t": 201.99,
    "name": "4b: typing"
   },
   {
-   "t": 210.17,
+   "t": 210.47,
    "name": "saved",
    "code": "import photo\nimport sign\nfrom urllib.parse import urlsplit, parse_qs\n\ntext = photo.read(\"photos/shop_2.png\")\nlink = urlsplit(text)\nparts = parse_qs(link.query)\nto = parts[\"pa\"][0]\ncost = \"Rs \" + parts[\"am\"][0] if \"am\" in parts else \"money\"\n\nif parts[\"pn\"][0] == \"Asha Tea Stall\":\n    sign.show(\"green\", \"This is my shop code\", to)\nelse:\n    sign.show(\"red\", \"You will PAY \" + cost, \"to \" + to)"
   },
   {
-   "t": 213.16,
+   "t": 213.48,
    "name": "4b: run"
   },
   {
-   "t": 213.96,
+   "t": 214.41,
    "name": "4b: sign"
   },
   {
-   "t": 226.03,
+   "t": 226.49,
    "name": "4b: closed"
   },
   {
-   "t": 226.97,
+   "t": 227.45,
    "name": "5: typing"
   },
   {
-   "t": 237.59,
+   "t": 238.24,
    "name": "saved",
    "code": "import photo\nimport sign\nfrom urllib.parse import urlsplit, parse_qs\n\nMY_ID = \"asha.tea@example\"\n\ntext = photo.read(\"photos/shop_2.png\")\nlink = urlsplit(text)\nparts = parse_qs(link.query)\nto = parts[\"pa\"][0]\ncost = \"Rs \" + parts[\"am\"][0] if \"am\" in parts else \"money\"\n\nif to == MY_ID:\n    sign.show(\"green\", \"This is my shop code\", to)\nelse:\n    sign.show(\"red\", \"You will PAY \" + cost, \"to \" + to)"
   },
   {
-   "t": 242.17,
+   "t": 242.9,
    "name": "5: run"
   },
   {
-   "t": 242.97,
+   "t": 243.8,
    "name": "5: sign"
   },
   {
-   "t": 253.03,
+   "t": 253.81,
    "name": "5: closed"
   },
   {
-   "t": 254.0,
+   "t": 254.78,
    "name": "5b: typing"
   },
   {
-   "t": 262.32,
+   "t": 263.15,
    "name": "saved",
    "code": "import photo\nimport sign\nfrom urllib.parse import urlsplit, parse_qs\n\nMY_ID = \"asha.tea@example\"\n\ntext = photo.read(\"photos/shop_1.png\")\nlink = urlsplit(text)\nparts = parse_qs(link.query)\nto = parts[\"pa\"][0]\ncost = \"Rs \" + parts[\"am\"][0] if \"am\" in parts else \"money\"\n\nif to == MY_ID:\n    sign.show(\"green\", \"This is my shop code\", to)\nelse:\n    sign.show(\"red\", \"You will PAY \" + cost, \"to \" + to)"
   },
   {
-   "t": 265.33,
+   "t": 266.09,
    "name": "5b: run"
   },
   {
-   "t": 266.13,
+   "t": 266.96,
    "name": "5b: sign"
   },
   {
-   "t": 273.15,
+   "t": 274.0,
    "name": "5b: closed"
   },
   {
-   "t": 274.11,
+   "t": 274.98,
    "name": "6: typing"
   },
   {
-   "t": 280.87,
+   "t": 281.67,
    "name": "6: moved"
   },
   {
-   "t": 296.71,
+   "t": 297.5,
    "name": "saved",
    "code": "import photo\nimport sign\nfrom urllib.parse import urlsplit, parse_qs\n\nMY_ID = \"asha.tea@example\"\n\nwhile True:\n    text = photo.read(photo.choose())\n    link = urlsplit(text)\n    if link.scheme != \"upi\":\n        sign.show(\"yellow\", \"Not a payment code\", text)\n        continue\n    parts = parse_qs(link.query)\n    to = parts[\"pa\"][0]\n    cost = \"Rs \" + parts[\"am\"][0] if \"am\" in parts else \"money\"\n\n    if to == MY_ID:\n        sign.show(\"green\", \"This is my shop code\", to)\n    else:\n        sign.show(\"red\", \"You will PAY \" + cost, \"to \" + to)"
   },
   {
-   "t": 301.2,
+   "t": 302.0,
    "name": "6: run"
   },
   {
-   "t": 302.28,
+   "t": 302.99,
    "name": "61: choose"
   },
   {
-   "t": 307.24,
+   "t": 307.95,
    "name": "61: sign"
   },
   {
-   "t": 314.28,
+   "t": 314.97,
    "name": "61: closed"
   },
   {
-   "t": 314.68,
+   "t": 315.37,
    "name": "62: choose"
   },
   {
-   "t": 319.43,
+   "t": 320.1,
    "name": "62: sign"
   },
   {
-   "t": 326.58,
+   "t": 327.14,
    "name": "62: closed"
   },
   {
-   "t": 326.98,
+   "t": 327.55,
    "name": "63: choose"
   },
   {
-   "t": 331.7,
+   "t": 332.31,
    "name": "63: sign"
   },
   {
-   "t": 338.75,
+   "t": 339.37,
    "name": "63: closed"
   },
   {
-   "t": 339.15,
+   "t": 339.77,
    "name": "64: choose"
   },
   {
-   "t": 343.96,
+   "t": 344.55,
    "name": "64: sign"
   },
   {
-   "t": 351.03,
+   "t": 351.59,
    "name": "64: closed"
   },
   {
-   "t": 352.58,
+   "t": 353.14,
    "name": "6: stopped"
   },
   {
-   "t": 357.63,
+   "t": 360.23,
    "name": "c: run"
   },
   {
-   "t": 363.23,
+   "t": 363.62,
    "name": "c: result"
   },
   {
-   "t": 372.31,
+   "t": 372.68,
    "name": "the end"
   }
  ],
