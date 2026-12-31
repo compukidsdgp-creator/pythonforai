@@ -45,6 +45,15 @@ def link():
 
 def js(e):
     N[0] += 1
+    try:
+        return ask(e)
+    except Exception as x:                                     # Chrome was closed by the system: say why, connect again
+        print("lost", type(x).__name__, sh("logcat -d -t 4000 | grep -iE 'am_kill|am_proc_died|lowmemory|Killing .*chrome|PackageManager.*chrome|has died' | tail -8"), flush=True)
+        pic("lost"); link()
+        return ask(e)
+
+
+def ask(e):
     WS[0].send(json.dumps(dict(id=N[0], method="Runtime.evaluate", params=dict(expression=e, awaitPromise=True, returnByValue=True))))
     while True:
         r = json.loads(WS[0].recv())
@@ -164,6 +173,7 @@ def before():
     fa.phone.DUMP = "/data/local/tmp/u.xml"
     subprocess.run([sys.executable, "-m", "pip", "install", "--user", "-q", "websocket-client", "--break-system-packages"], capture_output=True)
     sys.path.append(site.getusersitepackages()); importlib.invalidate_caches()
+    sh("pm disable-user --user 0 com.android.vending")         # the store would update Chrome in the middle of the film and close it
     time.sleep(45)                                             # a system that has just started is busy with itself
     threading.Thread(target=http.server.ThreadingHTTPServer(("", 8000), functools.partial(Quiet, directory=str(ROOT / "website"))).serve_forever, daemon=True).start()
     adb("reverse", "tcp:8000", "tcp:8000")
