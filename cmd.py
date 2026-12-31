@@ -1,1 +1,1 @@
-t(233,429,3); pic("created"); names(False); 
+t(106,225,3); t(150,300,2); pic("empty"); keys('<h1 id="total">0'); pic("a"); sh("input keyevent 123"); keys("\n"+'<input id="amount" type="number">'); pic("b"); sh("input keyevent 123"); keys("\n"+'<button onclick="add()">Add'); sh("input keyevent 123"); time.sleep(1); pic("c")
