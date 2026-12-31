@@ -34,7 +34,8 @@ for sid, i, v, text, key in clips.items(SPEC):
     LEN[sid, i] = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)])) if f.exists() else len(text) * .07
 
 # ---- the parts of the phone screen (1080 x 2400): [left, top, width]
-CODE, PAGE, KEYB, FULL = [0, 262, 1080], [0, 134, 1080], [0, 1180, 1080], [-740, 0, 2566]
+CODE, PAGE, FULL = [0, 312, 1080], [0, 134, 1080], [-743, 0, 2566]
+TOP, MID, LOW = [-210, 0, 1500], [-210, 500, 1500], [-210, 997, 1500]
 H = 1010
 at = F.at
 NAMES = ["Screen", "Adds", "List", "Remembers", "Looks", "Icon", "Yours"]
@@ -49,6 +50,13 @@ def piece(sid, line, a, b, z=None, word=None, share=(0, .95), d=0.0, label=""):
     sec = LEN[sid, line] * (share[1] - share[0])
     r = max(.05, (b - a) / sec)
     return [(line, word, d + (0 if word else LEN[sid, line] * share[0]), a, b, r, z, *([label] if label else []))]
+
+
+def path(sid, line, stops, share=(0, .95)):
+    """One run through the film, with another part of the screen at some seconds: [second, part], ..., [last second]."""
+    a, b, sec = stops[0][0], stops[-1][0], LEN[sid, line] * (share[1] - share[0])
+    r = (b - a) / sec
+    return [(line, None, LEN[sid, line] * share[0] + (t - a) / r, t, n[0], r, z) for (t, z), n in zip(stops, stops[1:])]
 
 
 hold = lambda line, t, z=None, word=None, d=0.0: [(line, word, d, t, t, 1, z)]
@@ -71,8 +79,9 @@ def code(x):
 
 
 # ---- the opening: the finished app, from the icon, in airplane mode
-S.append(scene("hook", film("hook", piece("hook", 0, at("6: icon") + .2, at("6: icon") + 1.4, FULL) + piece("hook", 1, at("7: tiles") + 1.2, at("7: airplane"), FULL, share=(0, .3)) + piece("hook", 1, at("7: no net") + .3, at("7: works") - .5, FULL, share=(.32, .98)) + hold(2, at("5: typed"), CODE)) +
+S.append(scene("hook", film("hook", piece("hook", 0, at("6: icon") + .2, at("6: icon") + 1.4, TOP) + piece("hook", 1, at("7: tiles") + 1.2, at("7: airplane"), TOP, share=(0, .3)) + piece("hook", 1, at("7: no net") + .3, at("7: works") - .5, TOP, share=(.32, .98)) + hold(2, at("5: typed"), CODE)) +
     note(150, "My own app.<br>Not from the Play Store", g(0, d=.2, fx="pop", until=1), YEL, size=58) + note(420, "Written on this phone", g(0, w="इसी फ़ोन", fx="pop", until=1), GRN, size=50) +
+    ring(120, 250, g(0, w="आइकन", fx="pop", until=1), 166, 200) +
     note(150, "✈️ Airplane mode ON", g(1, w="एयरप्लेन", fx="pop", until=2), RED, size=58) + note(330, "It opens", g(1, w="खुलता", fx="pop", until=2), GRN, size=52) + note(470, "It adds", g(1, w="नया", fx="pop", until=2), GRN, size=52) + note(610, "It remembers", g(1, w="पुराने", fx="pop", until=2), GRN, size=52) +
     f'<div class="big25" {g(2, w="पच्चीस", fx="pop")}>25<small>lines, typed by you</small></div>' + note(560, "No laptop", g(2, d=.2, fx="pop"), YEL, w=350, size=44) + note(560, "No new account", g(2, w="अकाउंट", fx="pop"), CYA, x=1490, w=390, size=38) + note(700, "₹0", g(2, w="रुपया", fx="pop"), GRN, w=350, size=50)).replace(bar(0), '<div class="way"></div>'))
 S.append(INTRO)
@@ -85,20 +94,20 @@ S.append(scene("plan", ch("THE PLAN", "An expense app has three jobs") + job(0, 
 
 # ---- get ready
 need = lambda y, ic, t, p, w: f'<div class="need" style="top:{y}px" {g(0, w=w, fx="pop", until=1)}><span>{ic}</span><div>{t}<small>{p}</small></div></div>'
-S.append(scene("ready", film("ready", hold(0, at("s: start"), FULL) + piece("ready", 1, at("s: settings") - 2, at("s: off") + 1, FULL) + piece("ready", 2, at("0: acode") - .3, at("0: allowed") + .4, FULL) + piece("ready", 3, at("0: allowed") + .8, at("0: empty"), FULL)) +
+S.append(scene("ready", film("ready", hold(0, at("s: start"), MID) + piece("ready", 1, at("s: settings") - 2, at("s: off") + 1, MID) + path("ready", 2, [[at("0: acode") - .3, TOP], [at("0: folder") - .4, LOW], [at("0: allowed") - .5, TOP], [at("0: allowed") + .6]]) + path("ready", 3, [[at("0: allowed") + .8, FULL], [at("0: opened") + .2, TOP], [at("0: empty")]])) +
     f'<div style="position:absolute;inset:0 0 70px 0;background:#0b1424;z-index:5" {g(0, until=1)}></div>' + need(110, "📱", "An Android phone with Chrome", "any normal phone is enough", "एंड्रॉइड") + need(330, "📝", "Acode, a free code editor", "Play Store or F-Droid", "एकोड") + need(550, "🗂️", "kharcha.zip from the description", "Files app: tap the ZIP, then Extract", "ज़िप") +
 note(60, "One setting first", g(1, d=.1, fx="pop", until=2), YEL, size=50) + note(190, f"{mono('Settings')} › {mono('Editor Settings')}", g(1, w="एडिटर सेटिंग्स", fx="pop", until=2), YEL, size=38) + note(310, f"{mono('Live autocompletion')}: <b style='color:{RED}'>OFF</b>", g(1, w="लाइव", fx="pop", until=2), RED, size=40) + note(430, f"Otherwise {mono('list')} becomes {mono('FileList', RED)}", g(1, w="वरना", fx="pop", until=2), CYA, size=38) + note(550, f"{mono('Text wrap')}: <b style='color:{GRN}'>ON</b>", g(1, w="टेक्स्ट रैप", fx="pop", until=2), GRN, size=40) +
     note(60, f"<b>1</b> &nbsp;{mono('Open folder')}", g(2, w="ओपन", fx="pop", until=3), YEL) + note(180, f"<b>2</b> &nbsp;{mono('+')} › {mono('Add path')}", g(2, w="प्लस", fx="pop", until=3), YEL) + note(300, f"<b>3</b> &nbsp;{mono('Select folder')}", g(2, w="सिलेक्ट", fx="pop", until=3), YEL) + note(420, f"<b>4</b> &nbsp;Download › {mono('kharcha')}", g(2, w="डाउनलोड", fx="pop", until=3), YEL) + note(540, f"<b>5</b> &nbsp;{mono('Use this folder')}, {mono('Allow')}", g(2, w="इजाज़त", fx="pop", until=3), YEL) +
-    note(60, f"<b>6</b> &nbsp;{mono('OK')}, tap {mono('kharcha')}", g(3, d=.1, fx="pop", until=4), YEL) + note(180, "<b>7</b> &nbsp;the round tick ✓ below", g(3, w="टिक", fx="pop", until=4), YEL) + note(300, "<b>8</b> &nbsp;☰ side menu, then ⋮ of the folder", g(3, w="साइड", fx="pop", until=4), YEL, size=38) + note(420, f"<b>9</b> &nbsp;{mono('New file')}: {mono('index.html')}", g(3, w="न्यू", fx="pop", until=4), GRN) ))
+    note(60, f"<b>6</b> &nbsp;{mono('OK')}, tap {mono('kharcha')}", g(3, d=.1, fx="pop"), YEL) + note(180, "<b>7</b> &nbsp;the round tick ✓ below", g(3, w="टिक", fx="pop"), YEL) + note(300, "<b>8</b> &nbsp;☰ side menu, then ⋮ of the folder", g(3, w="साइड", fx="pop"), YEL, size=38) + note(420, f"<b>9</b> &nbsp;{mono('New file')}: {mono('index.html')}", g(3, w="न्यू", fx="pop"), GRN) ))
 
 # ---- step 1
-S.append(scene("one", film("one", piece("one", 0, at("1: typing") - .5, at("1: closed"), CODE) + hold(1, at("1: closed") + .5, CODE) + piece("one", 2, at("1: closed") + 1.0, at("1: typed"), CODE) + piece("one", 3, at("1: typed"), at("1: saved"), FULL, share=(0, .3)) + piece("one", 3, at("1: play") - .2, at("1: runs") + .3, FULL, share=(.3, .95)) + piece("one", 4, at("1: runs") + 3, at("1: nothing"), PAGE, share=(0, .45)) + hold(4, at("1: typed"), CODE, "वीडियो रोकिए")) +
-    note(80, f'{mono("<h1>")} = big letters', g(0, w="एच-वन", fx="pop", until=2), YEL) + note(200, f'{mono("id")} = its name: {mono("total", GRN)}', g(0, w="टोटल", fx="pop", until=2), GRN) + note(360, f'The editor writes {mono("</h1>")} itself', g(1, w="एडिटर", fx="pop", until=2), CYA) + note(480, "Tap behind the line, then Enter ⏎", g(1, w="आख़िर", fx="pop", until=2), YEL) +
+S.append(scene("one", film("one", piece("one", 0, at("1: typing") - .5, at("1: closed"), CODE) + hold(1, at("1: closed") + .5, CODE) + piece("one", 2, at("1: closed") + 1.0, at("1: typed"), CODE) + piece("one", 3, at("1: typed"), at("1: saved"), TOP, share=(0, .3)) + piece("one", 3, at("1: play") - .2, at("1: runs") + 3, TOP, share=(.3, .95)) + piece("one", 4, at("1: runs") + 3, at("1: nothing"), PAGE, share=(0, .45)) + hold(4, at("1: typed"), CODE, "वीडियो रोकिए")) +
+    note(80, f'{mono("<h1>")} = big letters', g(0, w="एच-वन", fx="pop", until=2), YEL) + note(200, f'{mono("id")} = its name: {mono("total", GRN)}', g(0, w="टोटल", fx="pop", until=2), GRN) + note(360, f'The editor writes {mono("</h1>")} itself', g(1, w="एडिटर", fx="pop", until=2), CYA) + note(480, "Tap behind the line, then ⏎", g(1, w="आख़िर", fx="pop", until=2), YEL) +
     note(80, f'{mono("<input>")} = you type a number', g(2, w="रक़म", fx="pop", until=3), YEL) + note(200, f'{mono("<button>")} = you press it', g(2, w="बटन", fx="pop", until=3), YEL) + note(320, f'{mono(ONC)}<br>pressed? Do the job {mono("add", GRN)}', g(2, w="ऐड", fx="pop", until=3), GRN) +
     note(80, "💾 save, below", g(3, d=.1, fx="pop", until=4), YEL, size=50) + note(220, "▶ play, at the top", g(3, w="प्ले", fx="pop", until=4), GRN, size=50) + note(80, f"The button calls {mono('add')}.<br>But nobody has written {mono('add')} yet", g(4, w="ऐड", fx="pop"), RED, size=44) + pause(), 1))
 
 # ---- step 2
-S.append(scene("two", film("two", piece("two", 0, at("2: typing"), at("2: add"), CODE) + piece("two", 1, at("2: add"), at("2: show"), CODE) + piece("two", 2, at("2: show"), at("2: last"), CODE) + piece("two", 3, at("2: last"), at("2: typed"), CODE, share=(0, .6)) + piece("two", 3, at("2: play") - .2, at("2: runs"), FULL, share=(.62, .98)) + piece("two", 4, at("2: runs") + .3, at("2: works"), PAGE) + hold(5, at("2: works"), PAGE) + hold(6, at("2: typed"), CODE)) +
+S.append(scene("two", film("two", piece("two", 0, at("2: typing"), at("2: add"), CODE) + piece("two", 1, at("2: add"), at("2: show"), CODE) + piece("two", 2, at("2: show"), at("2: last"), CODE) + piece("two", 3, at("2: last"), at("2: typed"), CODE, share=(0, .6)) + piece("two", 3, at("2: play") - .2, at("2: runs") + 2.5, TOP, share=(.62, .98)) + piece("two", 4, at("2: runs") + 2.5, at("2: works"), PAGE) + hold(5, at("2: works"), PAGE) + hold(6, at("2: typed"), CODE)) + note(80, "19 lines so far", g(6, d=.1, fx="pop"), YEL, size=48) + note(220, f"{mono('add')} puts a number into the list", g(6, d=.5, fx="pop"), CYA, size=38) + note(330, f"{mono('show')} counts the list and shows it", g(6, d=.9, fx="pop"), CYA, size=38) +
     note(80, f'{mono("<script>")} = here the page learns to work', g(0, w="स्क्रिप्ट", fx="pop", until=1), YEL, size=38) + note(230, "JavaScript runs in every browser", g(0, w="जावास्क्रिप्ट", fx="pop", until=1), CYA, size=40) + beads(370, "items", [], g(0, w="लिस्ट", fx="pop", until=1)) +
     note(60, f"<b>add</b>, when you press the button", g(1, d=.1, fx="pop", until=2), YEL) + note(190, f"1. text → number, {mono('Number( )')}", g(1, w="नंबर", fx="pop", until=2), GRN, size=38) + note(300, f"2. into the list, {mono('push')}", g(1, w="लिस्ट", fx="pop", until=2), GRN, size=38) + note(410, "3. empty the field", g(1, w="ख़ाना", fx="pop", until=2), GRN, size=38) + note(520, f"4. call {mono('show')}", g(1, w="शो", fx="pop", until=2), GRN, size=38) +
     note(60, "<b>show</b> counts from the start", g(2, d=.1, fx="pop", until=3), YEL) + beads(200, "items", [40, 25], g(2, w="लिस्ट", fx="pop", until=3)) + note(370, f"{mono('sum')} 0 → 40 → 65", g(2, w="जोड़ो", fx="pop", until=3), GRN, size=50) + note(510, f"write it into {mono('total')}", g(2, w="टोटल", fx="pop", until=3), GRN) +
@@ -114,14 +123,14 @@ S.append(scene("help", ch("IF IT DOES NOT WORK", "Five problems, five repairs") 
 
 # ---- step 3
 S.append(scene("three", film("three", piece("three", 0, at("3: typing"), at("3: empty it"), CODE) + piece("three", 1, at("3: empty it"), at("3: typed"), CODE) + piece("three", 2, at("3: play") - .2, at("3: runs"), PAGE, share=(0, .2)) + piece("three", 2, at("3: runs") + .3, at("3: works"), PAGE, share=(.22, .97)) + hold(3, at("3: typed"), CODE)) +
-    note(80, f'{mono("<ul>")} = a list, still empty', g(0, w="ख़ाली", fx="pop", until=1), YEL) + note(80, "1. wipe the old list", g(1, w="साफ़", fx="pop", until=2), RED) + note(200, f'2. one {mono("<li>")} for every number', g(1, w="हर नंबर", fx="pop", until=2), GRN) + note(340, f'{mono("+=")} means: add it behind', g(1, w="एल-आई", fx="pop", until=2), CYA) +
-    note(120, "Now you can check the total<br>with your own eyes", g(2, w="सामने", fx="pop", until=3), GRN, size=46) + note(80, "New: line 4, 14 and 17", g(3, d=.1, fx="pop"), YEL) + pause(), 3))
+    note(80, f'{mono("<ul>")} = a list, still empty', g(0, d=.3, fx="pop", until=1), YEL) + note(80, "1. wipe the old list", g(1, w="साफ़", fx="pop", until=2), RED) + note(200, f'2. one {mono("<li>")} for every number', g(1, w="हर नंबर", fx="pop", until=2), GRN) + note(340, f'{mono("+=")} means: add it behind', g(1, w="एल-आई", fx="pop", until=2), CYA) +
+    note(100, "40 + 25 + 150", g(2, w="चालीस", fx="pop", until=3), YEL, size=56) + note(260, "Now you can check the total<br>with your own eyes", g(2, w="सामने", fx="pop", until=3), GRN, size=46) + note(80, "New: line 4, 14 and 17", g(3, d=.1, fx="pop"), YEL) + pause(), 3))
 
 # ---- everything is gone
 S.append(scene("stuck", film("stuck", hold(0, at("3: works") + .2, PAGE) + piece("stuck", 0, at("3: works") + .2, at("3: gone") - .4, PAGE, word="रीलोड", share=(.8, 1)) + hold(1, at("3: gone"), PAGE)) +
     note(120, "Closed today, opened tomorrow", g(0, w="बंद", fx="pop", until=1), YEL) + note(240, "↻ one reload does the same", g(0, w="रीलोड", fx="pop", until=1), YEL) + f'<div class="what" style="left:1120px;top:110px;font-size:120px" {g(1, fx="pop")}>0 !</div>' + note(330, "Three entries gone. No error", g(1, w="ग़ायब", fx="pop"), RED, size=46) + note(460, "Where did the list go?", g(1, w="लिस्ट", fx="pop"), YEL, size=50) + pause("Look for it yourself"), 3))
 S.append(scene("why", film("why", hold(0, at("3: typed"), CODE) + hold(1, at("3: gone"), PAGE)) + ring(row(6) - 4, 60, g(0, w="छठी", fx="pop", until=1)) +
-    beads(120, "items", [40, 25, 150], g(0, d=.2, fx="pop", until=1)) + note(280, f"The page opens → line 6 runs again", g(0, w="फिर से", fx="pop", until=1), YEL) + beads(420, "items", [], g(0, w="ख़ाली हो", fx="pop", until=1), RED) + note(140, "✓ The adding was right", g(1, w="जोड़ में", fx="pop"), GRN, size=48) + note(290, "✗ Nobody told the app to remember", g(1, w="याद", fx="pop"), RED, size=44), 3))
+    beads(120, "items", [40, 25, 150], g(0, d=.2, fx="pop", until=1)) + note(280, "Page opens → line 6 runs again", g(0, w="फिर से", fx="pop", until=1), YEL, size=38) + beads(420, "items", [], g(0, w="ख़ाली हो", fx="pop", until=1), RED) + note(140, "✓ The adding was right", g(1, w="जोड़ में", fx="pop"), GRN, size=48) + note(290, "✗ Nobody told the app to remember", g(1, w="याद", fx="pop"), RED, size=44), 3))
 
 # ---- step 4
 diary = lambda y, t, a: f'<div class="diary" style="top:{y}px" {a}><em>📒 localStorage</em>{t}</div>'
@@ -131,7 +140,7 @@ S.append(scene("four", film("four", piece("four", 0, at("4: typing"), at("4: wri
     note(120, "The same three entries", g(2, d=.1, fx="pop", until=3), YEL) + note(240, "↻ and the same reload", g(2, w="रीलोड", fx="pop", until=3), YEL) + note(120, "215 ✓", g(3, d=.05, fx="pop", until=4), GRN, w=430, size=110) + note(330, "Nothing is lost", g(3, w="सब", fx="pop", until=4), GRN, size=50) + note(80, "Change line 6<br>New: line 10", g(4, d=.1, fx="pop"), YEL, size=48) + pause(), 4))
 
 # ---- step 5
-S.append(scene("five", film("five", piece("five", 0, at("5: typing"), at("5: end"), CODE, share=(0, .6)) + piece("five", 1, at("5: end"), at("5: typed"), CODE, share=(0, .9)) + piece("five", 2, at("5: play") - 1.5, at("5: play") + .5, PAGE) + piece("five", 3, at("5: looks") - .2, at("5: done"), FULL, share=(0, 1.0)) + hold(4, at("5: done"), FULL) + hold(5, at("5: typed"), CODE)) +
+S.append(scene("five", film("five", piece("five", 0, at("5: typing"), at("5: end"), CODE, share=(0, .6)) + piece("five", 1, at("5: end"), at("5: typed"), CODE, share=(0, .9)) + piece("five", 2, at("5: play") - 2.6, at("5: play") + .5, TOP) + piece("five", 3, at("5: looks") - .2, at("5: done"), TOP, share=(0, 1.0)) + hold(4, at("5: done"), TOP) + hold(5, at("5: typed"), CODE)) +
     note(80, f"First line: {mono('style.css')}<br>all the colours and sizes", g(0, w="स्टाइल", fx="pop", until=1), YEL) + note(270, "🤖 an AI wrote this file", g(0, w="एआई", fx="pop", until=1), CYA) + note(390, f"The question for the AI: {mono('ask_the_ai.txt')}", g(0, w="माँगा", fx="pop", until=1), CYA, size=38) +
     note(80, f"Last line: {mono('app.js')}", g(1, w="ऐप डॉट", fx="pop", until=2), YEL) + note(200, "✓ its name &nbsp; ✓ its icon", g(1, w="नाम", fx="pop", until=2), GRN) + note(320, "✓ opens without internet", g(1, w="बिना", fx="pop", until=2), GRN) + note(460, f"Type {mono('</script>')} yourself", g(1, w="ख़ुद", fx="pop", until=2), RED) +
     note(160, "The same 25 lines.<br>A new look", g(3, d=.2, fx="pop", until=4), YEL, size=56) +
@@ -139,18 +148,18 @@ S.append(scene("five", film("five", piece("five", 0, at("5: typing"), at("5: end
     f'<div class="whole" {g(5, fx="pop")}><div class="ln">{"".join(f"{i + 1}<br>" for i in range(25))}</div><div>{"".join(f"<div>{code(x)}</div>" for x in STEP5)}</div></div>' + note(60, "25 lines", g(5, d=.3, fx="pop"), YEL, x=1500, w=340, size=52) + pause("Pause and compare"), 5))
 
 # ---- step 6
-S.append(scene("six", film("six", piece("six", 0, at("6: home"), at("6: page"), FULL) + piece("six", 1, at("6: page"), at("6: menu"), PAGE) + piece("six", 2, at("6: menu"), at("6: icon") - 1.5, FULL, share=(0, 1.0)) + piece("six", 3, at("6: icon") - 1.5, at("6: icon") + .5, FULL)) +
-    note(80, "Leave Acode open", g(0, w="खुला", fx="pop", until=1), YEL) + note(200, f"Chrome: {mono('127.0.0.1:8158/index.html')}", g(0, w="पता", fx="pop", until=1), GRN, size=36) + note(320, f"{mono('127.0.0.1')} = this phone itself", g(0, w="यही फ़ोन", fx="pop", until=1), CYA, size=38) + note(430, f"{mono('8158')} = the door of Acode", g(0, w="एकोड से", fx="pop", until=1), CYA, size=38) +
+S.append(scene("six", film("six", path("six", 0, [[at("6: home"), FULL], [at("6: address") - 3.5, TOP], [at("6: page")]]) + piece("six", 1, at("6: page"), at("6: menu"), TOP) + path("six", 2, [[at("6: menu"), TOP], [at("6: install") - .6, LOW], [at("6: icon") - 2.4]], (0, 1.0)) + piece("six", 3, at("6: icon") - 2.4, at("6: icon") + 2, TOP, share=(0, .7))) +
+    note(80, "Leave Acode open", g(0, w="खुला", fx="pop", until=1), YEL) + note(200, f"Chrome: {mono('127.0.0.1:8158/index.html')}".replace("Chrome: ", "Chrome:<br>"), g(0, w="पता", fx="pop", until=1), GRN, size=38) + note(350, f"{mono('127.0.0.1')} = this phone itself", g(0, w="यही फ़ोन", fx="pop", until=1), CYA, size=38) + note(460, f"{mono('8158')} = the door of Acode", g(0, w="एकोड से", fx="pop", until=1), CYA, size=38) +
     note(120, "Chrome has its own diary:<br>it starts at 0", g(1, d=.2, fx="pop", until=2), YEL, size=46) + note(80, "<b>1</b> &nbsp;⋮ three dots", g(2, w="तीन", fx="pop", until=3), YEL) + note(200, f"<b>2</b> &nbsp;{mono('Install app')}", g(2, w="इंस्टॉल ऐप", fx="pop", until=3), YEL) + note(320, f"<b>3</b> &nbsp;{mono('Install')}", g(2, w="इंस्टॉल, और", fx="pop", until=3), YEL) + note(440, f"<b>4</b> &nbsp;{mono('Add to home screen')}", g(2, w="ऐड टू", fx="pop", until=3), GRN) + note(590, f"No “Install app”? Then {mono('Add to Home screen')}", g(2, w="ऐड टू", d=.3, fx="pop", until=3), CYA, size=33) +
     note(200, "Your phone.<br>Your icon.<br>Your app.", g(3, d=.2, fx="pop"), GRN, size=72), 6))
 
 # ---- airplane mode
-S.append(scene("offline", film("offline", piece("offline", 0, at("7: all apps") - 1.2, at("7: airplane"), FULL) + piece("offline", 1, at("7: airplane"), at("7: no net") + 3, FULL) + piece("offline", 2, at("7: opens") - 4.6, at("7: works") - 1, FULL) + hold(3, at("7: works"), FULL)) +
+S.append(scene("offline", film("offline", path("offline", 0, [[at("7: all apps") - 1.2, FULL], [at("7: tiles") - 1, TOP], [at("7: airplane")]]) + piece("offline", 1, at("7: airplane"), at("7: no net") + 3, TOP) + piece("offline", 2, at("7: opens") - 4.6, at("7: works") - 1, TOP) + hold(3, at("7: works"), TOP)) +
     note(80, "✗ all apps closed", g(0, w="सारे", fx="pop", until=2), RED, size=48) + note(200, "✗ Acode closed", g(0, w="एकोड", fx="pop", until=2), RED, size=48) + note(320, "✈️ airplane mode ON", g(0, w="एयरप्लेन", fx="pop", until=2), RED, size=48) + note(480, "Does it open?", g(1, w="आइकन", fx="pop", until=2), YEL, size=64) +
     note(100, "It opens ✓", g(2, d=.1, fx="pop", until=3), GRN, size=64) + note(260, "Both entries are there ✓", g(2, w="याद", fx="pop", until=3), GRN, size=46) + note(390, "+ 150 = 215 ✓", g(2, w="दो सौ", fx="pop", until=3), GRN, size=60) + note(100, f"{mono('app.js')} and {mono('sw.js')}<br>keep a copy of every file on the phone", g(3, w="फ़ाइलें", fx="pop"), CYA, size=44) + note(330, "✗ no internet", g(3, w="न इंटरनेट", fx="pop"), YEL, size=46) + note(450, "✗ no server of a company", g(3, w="सर्वर", fx="pop"), YEL, size=46), 6))
 
 # ---- yours
-S.append(scene("yours", film("yours", piece("yours", 0, at("8: editor") + .2, at("8: typed"), CODE, share=(0, .85)) + piece("yours", 1, at("8: orange") - 3, at("8: orange") + .5, FULL, share=(0, .25)) + hold(2, at("8: orange") + .5, FULL)) +
+S.append(scene("yours", film("yours", piece("yours", 0, at("8: editor") + .2, at("8: typed"), CODE, share=(0, .85)) + piece("yours", 1, at("8: orange") - 3, at("8: orange") + .5, TOP, share=(0, .25)) + hold(2, at("8: orange") + .5, TOP)) +
     note(80, f"{mono('style.css')}, line 1", g(0, w="पहली", fx="pop", until=1), YEL) + note(200, f"{mono('#7ee0a1', '#7ee0a1')} → {mono('#ffb35c', '#ffb35c')}", g(0, w="बदलिए", fx="pop", until=1), GRN, size=50) + note(80, "One code, a new colour", g(1, d=.1, fx="pop", until=2), "#ffb35c", size=48) + note(220, f"A whole new look?<br>{mono('ask_the_ai.txt')} → any free AI chat<br>→ its answer into {mono('style.css')}", g(1, w="आस्क", fx="pop", until=2), CYA, size=38) +
     note(100, "🏪 sales of a shop", g(2, w="दुकान", fx="pop"), YEL, size=50) + note(240, "📚 minutes of study", g(2, w="पढ़ाई", fx="pop"), CYA, size=50) + note(380, "💧 glasses of water", g(2, w="पानी", fx="pop"), GRN, size=50), 7))
 
@@ -159,9 +168,9 @@ S.append(scene("limits", ch("GOOD TO KNOW", "Two honest things") + note(320, "�
     note(320, "👥 The app is only on your phone", g(1, w="सिर्फ़ आपके", fx="pop"), YEL, x=60, w=1500, size=60) + note(490, "For friends: put the same files on a free website", g(1, w="इंटरनेट", fx="pop"), GRN, x=60, w=1700, size=54), 7))
 
 # ---- the proof, and your turn
-S.append(scene("challenge", film("challenge", piece("challenge", 0, at("c: side"), at("c: result"), FULL) + piece("challenge", 1, at("c: result"), at("c: end"), FULL, share=(0, .5)) + hold(2, at("c: end"), FULL)) +
+S.append(scene("challenge", film("challenge", piece("challenge", 0, at("c: side"), at("c: result") + 2.2, TOP) + piece("challenge", 1, at("c: result") + 2.2, at("c: end"), MID, word="सातवीं", share=(0, .3)) + hold(2, at("c: end"), MID)) +
     note(60, f"Open {mono('check_me.html')}", g(0, w="चेक मी", fx="pop", until=1), YEL) + note(180, "HOLD the play sign ▶", g(0, w="दबाकर", fx="pop", until=1), YEL, size=50) + note(320, "It uses YOUR file, seven checks", g(0, w="सात", fx="pop", until=1), GRN) +
-    f'<div class="chal" style="left:1110px;width:770px;top:60px;height:830px" {g(1, w="सातवीं", fx="pop")}><h3>Your challenge 🏆</h3><p>Empty field, 0 and -5<br>must not be saved</p><pre {g(2, w="ऐड की", fx="pop")}>{html.escape("function add() {")}\n  <b style="color:{YEL}">if (</b> <i>?</i> <b style="color:{YEL}">) return;</b>\n  ...</pre><div class="seven" {g(2, w="सात में", fx="pop")}>7 of 7<small>Tell me in the comments</small></div><small {g(2, w="रिटर्न", fx="pop")}>return = stop here<br>Stuck? steps/step6_challenge.html</small></div>', 7))
+    f'<div class="chal" style="left:1110px;width:770px;top:60px;height:830px" {g(1, w="सातवीं", fx="pop")}><h3>Your challenge 🏆</h3><p>Empty field, 0 and -5<br>must not be saved</p><p {g(1, w="शून्य जुड़", fx="pop", until=2)} style="color:{YEL}">empty + Add → 0 in the list</p><p {g(1, w="घट", fx="pop", until=2)} style="color:{RED}">-5 + Add → the total falls</p><pre {g(2, w="ऐड की", fx="pop")}>{html.escape("function add() {")}\n  <b style="color:{YEL}">if (</b> <i>?</i> <b style="color:{YEL}">) return;</b>\n  ...</pre><div class="seven" {g(2, w="सात में", fx="pop")}>7 of 7<small>Tell me in the comments</small></div><small {g(2, w="रिटर्न", fx="pop")}>return = stop here<br>Stuck? steps/step6_challenge.html</small></div>', 7))
 
 # ---- the way on
 S.append(scene("outro", f'<div class="end1" {g(0, fx="pop", until=1)}>You did not only use an app.<br>You built one.<br>It forgot. You found out why.</div>' +
@@ -192,7 +201,7 @@ CSS2 = f"""{FILMCSS}<style>.film .fast{{top:auto;bottom:40px;right:auto;left:50%
 .beads,.diary{{position:absolute;left:1120px;width:740px;box-sizing:border-box;border:5px solid {CYA};border-radius:24px;background:#0d1a2e;padding:18px 26px;font:800 44px JB;color:#fff;z-index:6}}.beads{{display:flex;align-items:center;gap:16px;height:120px}}.beads em{{font:700 38px JB;color:#ffd43b;margin-right:10px}}.beads b{{background:#ffd43b;color:{INK};border-radius:16px;padding:8px 20px}}.beads i{{color:#8fa3c0;font:700 40px Inter}}
 .diary{{border-color:#ffb35c;background:#3a2a14;height:200px;font-size:56px;text-align:center}}.diary em{{display:block;font:800 42px Inter;color:#ffb35c;margin-bottom:14px}}
 .arrow{{position:absolute;left:1120px;width:740px;text-align:center;font:800 48px JB;color:#ffd43b;z-index:6}}.big25{{position:absolute;left:1120px;top:60px;font:900 380px/1 'Inter Display',Inter;color:#ffd43b;z-index:7}}.big25 small{{display:block;font:800 52px Inter;color:#fff;margin-top:6px}}
-.film{{background:#0b1424!important}}.film .fast{{left:50%}}.whole{{right:auto!important;width:1080px;font-size:29px!important;line-height:36.5px!important;padding:40px 36px!important;box-sizing:border-box}}
+.film{{background:radial-gradient(700px 800px at 50% 45%,#1c3560,#0b1424)!important}}.need{{left:300px!important;width:1320px!important;font-size:52px!important}}.film .fast{{left:50%}}.whole{{right:auto!important;width:1080px;font-size:29px!important;line-height:36.5px!important;padding:40px 36px!important;box-sizing:border-box}}
 .brand{{left:auto!important;right:36px;top:auto!important;bottom:9px;z-index:40}}</style>"""
 
 for part_ in S:                                                # every cue word must really be spoken in its line

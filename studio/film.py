@@ -57,11 +57,12 @@ class Film:
         self.video, self.say = video, say
         self.log = json.loads((HERE / f"film/{video}/log.json").read_text(encoding="utf-8"))
         self.zero, (self.w, self.h) = self.log["zero"], self.log.get("size", [1920, 1080])
+        self.last = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(HERE / f"film/{video}/film.mp4")])) - .3   # nothing moves after it
         self.taps = [[round(self.zero + t, 2), x, y] for t, x, y in self.log.get("taps", [])]
 
     def at(self, name, n=0):
         """Film second of an event of the log."""
-        return self.zero + [e["t"] for e in self.log["events"] if e["name"] == name][n]
+        return min(self.zero + [e["t"] for e in self.log["events"] if e["name"] == name][n], self.last)
 
     def show(self, scene, x, y, w, h, keys, a="", more=""):
         """keys = (line, spoken word or None, seconds later, from film second, to film second, speed, [x, y, width] of the part or None, optional label such as "9 seconds")."""
@@ -69,6 +70,7 @@ class Film:
         for s, word, d, fa, fb, r, z, *lab in keys:
             line = self.say[scene][s]
             assert not word or word in line, f"{scene} {s}: {word}"
+            fa, fb = min(fa, self.last), min(fb, self.last)
             assert fb >= fa, (scene, s, fa, fb)
             K.append(dict(s=s, f=round(line.index(word) / len(line), 4) if word else 0, d=round(d, 2), a=round(fa, 2), b=round(fb, 2), r=round(r, 3), z=z, l=lab[0] if lab else ""))
             marks += f'<i data-s="{s}" data-d="{round(d, 2)}"' + (f' data-w="{word}"' if word else "") + ' style="position:absolute"></i>'
