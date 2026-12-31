@@ -1,0 +1,1049 @@
+{
+ "updated": "2026-12-31",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "16-minute lesson, then 6 challenges",
+  "16 minute का lesson, फिर 6 challenges"
+ ],
+ "play_input": "",
+ "slug": "find-count-and-replace",
+ "title": "Python find(), index(), count() and replace() with examples",
+ "name": "find(), count() and replace()",
+ "description": "Find where a word stands in a text, count how often it comes and replace it everywhere. find() or index()? Animation, 6 programs and 6 challenges. Free, English and Hindi.",
+ "h1": [
+  "Search, count, replace",
+  "ढूँढिए, गिनिए, बदलिए"
+ ],
+ "dek": [
+  "The same three things that you do in a text editor, now in one line of Python.",
+  "जो तीन काम आप text editor में करते हैं, वही अब Python की एक line में।"
+ ],
+ "need": [
+  "You should know index, slices and in.",
+  "आपको index, slices और in आने चाहिए।"
+ ],
+ "explain": [
+  "A place, a number, a new text",
+  "एक जगह, एक गिनती, एक नया text"
+ ],
+ "intro": [
+  [
+   "text.find(\"a\") gives the index where it begins for the first time. If it is not there, you get -1, and no error.",
+   "text.find(\"a\") वह index देता है, जहाँ वह पहली बार शुरू होता है। न मिले, तो -1 मिलता है, error नहीं।"
+  ],
+  [
+   "index() searches in the same way, but it stops with a ValueError when nothing is found. Use find() when it may be missing, and index() when it must be there.",
+   "index() भी ऐसे ही ढूँढता है, पर कुछ न मिले, तो ValueError देकर रुक जाता है। जो शायद न हो, उसके लिए find(), और जो होना ही चाहिए, उसके लिए index()।"
+  ],
+  [
+   "count() tells you how often. replace(old, new) gives a new text in which every old piece is exchanged. All of them care about capital letters.",
+   "count() बताता है कि कितनी बार। replace(old, new) एक नया text देता है, जिसमें हर पुराना टुकड़ा बदल चुका है। सब छोटे-बड़े अक्षर में फ़र्क़ करते हैं।"
+  ]
+ ],
+ "anatomy": {
+  "code": "text.replace(\"old\", \"new\", 1)",
+  "parts": [
+   [
+    "text",
+    [
+     "Where to look. It is not changed.",
+     "कहाँ देखना है। यह ख़ुद नहीं बदलता।"
+    ]
+   ],
+   [
+    "\"old\"",
+    [
+     "What must go.",
+     "क्या हटाना है।"
+    ]
+   ],
+   [
+    "\"new\"",
+    [
+     "What comes in its place. \"\" means: nothing.",
+     "उसकी जगह क्या आएगा। \"\" मतलब: कुछ नहीं।"
+    ]
+   ],
+   [
+    "1",
+    [
+     "Only the first one. Without this number: all.",
+     "सिर्फ़ पहला वाला। यह number न हो, तो सब।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "Look and tell",
+   "देखिए और बताइए"
+  ],
+  "text": [
+   "text = \"mississippi\"",
+   "text = \"mississippi\""
+  ],
+  "rows": [
+   [
+    "text.find(\"s\")",
+    [
+     "2"
+    ]
+   ],
+   [
+    "text.find(\"sip\")",
+    [
+     "6"
+    ]
+   ],
+   [
+    "text.find(\"z\")",
+    [
+     "-1"
+    ]
+   ],
+   [
+    "text.count(\"ss\")",
+    [
+     "2"
+    ]
+   ],
+   [
+    "text.count(\"i\")",
+    [
+     "4"
+    ]
+   ],
+   [
+    "text.replace(\"ss\", \"l\")",
+    [
+     "mililippi"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "mail = \"no sign here\"\nif mail.find(\"@\"):\n    print(\"Found\")",
+   "good": "mail = \"no sign here\"\nif \"@\" in mail:\n    print(\"Found\")\nelse:\n    print(\"Not found\")",
+   "text": [
+    "find() gives -1 here, and -1 counts as True. For a yes-or-no question use in.",
+    "यहाँ find() से -1 मिलता है, और -1 True गिना जाता है। हाँ या नहीं वाले सवाल के लिए in लगाइए।"
+   ]
+  },
+  {
+   "bad": "line = \"red bus\"\nline.replace(\"red\", \"blue\")\nprint(line)",
+   "good": "line = \"red bus\"\nline = line.replace(\"red\", \"blue\")\nprint(line)",
+   "text": [
+    "replace() makes a new text. Store it, or the old one stays.",
+    "replace() नया text बनाता है। उसे रखिए, नहीं तो पुराना ही रहेगा।"
+   ]
+  },
+  {
+   "bad": "text = \"The cat is in the category\"\nprint(text.replace(\"cat\", \"dog\"))",
+   "good": "text = \"The cat is in the category\"\nprint(text.replace(\"cat \", \"dog \"))",
+   "text": [
+    "cat is also a piece of category, and you would get dogegory. A space after the word helps here.",
+    "cat, category का भी एक टुकड़ा है, इसलिए dogegory बन जाता। यहाँ शब्द के बाद का space काम आता है।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "scene",
+  "look": "strip",
+  "title": [
+   "Watch Python search",
+   "Python को ढूँढते देखिए"
+  ],
+  "lead": [
+   "Yellow is what Python found. Type another piece, also one that is not there.",
+   "पीला वह है, जो Python को मिला। कोई और टुकड़ा लिखिए, ऐसा भी जो वहाँ न हो।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "find()",
+     "find()"
+    ],
+    "code": "text = \"{t}\"\nplace = text.find(\"{s}\")\nprint(place)",
+    "fields": [
+     {
+      "id": "t",
+      "label": [
+       "text",
+       "text"
+      ],
+      "value": "pineapple",
+      "max": 13
+     },
+     {
+      "id": "s",
+      "label": [
+       "Look for",
+       "क्या ढूँढें"
+      ],
+      "value": "app",
+      "max": 4
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "Every sign has its index.",
+       "हर चिह्न का अपना index है।"
+      ],
+      "set": {
+       "text": "\"{t}\""
+      },
+      "strip": {
+       "rows": [
+        [
+         "text",
+         "{t}",
+         "0",
+         ""
+        ]
+       ],
+       "head": "{=[...t].map((x,i)=>i).join('|')+'|'}"
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "Python looks from the left and finds \"{s}\". It *begins at {=t.indexOf(s)}*.",
+       "Python बाईं तरफ़ से देखता है और \"{s}\" मिल जाता है। वह *{=t.indexOf(s)} पर शुरू* होता है।"
+      ],
+      "when": "s!==''&&t.includes(s)",
+      "set": {
+       "place": "{=t.indexOf(s)}"
+      },
+      "strip": {
+       "rows": [
+        [
+         "text",
+         "{t}",
+         "0",
+         "{=(n=>n<0?'':[...Array(s.length)].map((x,k)=>n+k).join(','))(t.indexOf(s))}"
+        ],
+        [
+         "found",
+         "{s}",
+         "{=t.indexOf(s)}",
+         "",
+         "ok"
+        ]
+       ],
+       "head": "{=[...t].map((x,i)=>i).join('|')+'|'}"
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "\"{s}\" is *not there*. Python says this with *-1*, because no letter from the left has this number.",
+       "\"{s}\" वहाँ *नहीं है*। Python यह *-1* से बताता है, क्योंकि बाईं तरफ़ से किसी अक्षर का यह number नहीं होता।"
+      ],
+      "when": "s!==''&&!t.includes(s)",
+      "set": {
+       "place": "-1"
+      },
+      "strip": {
+       "rows": [
+        [
+         "text",
+         "{t}",
+         "0",
+         "",
+         "no"
+        ]
+       ],
+       "head": "{=[...t].map((x,i)=>i).join('|')+'|'}"
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "You look for nothing at all. Nothing is found at once: at *0*.",
+       "आप कुछ भी नहीं ढूँढ रहे। वह तुरंत मिल जाता है: *0* पर।"
+      ],
+      "when": "s===''",
+      "set": {
+       "place": "0"
+      },
+      "strip": {
+       "rows": [
+        [
+         "text",
+         "{t}",
+         "0",
+         ""
+        ]
+       ],
+       "head": "{=[...t].map((x,i)=>i).join('|')+'|'}"
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "Only the first place is told.",
+       "सिर्फ़ पहली जगह बताई जाती है।"
+      ],
+      "out": "{=t.indexOf(s)}\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "count()",
+     "count()"
+    ],
+    "code": "text = \"{t}\"\nprint(text.count(\"{s}\"))",
+    "fields": [
+     {
+      "id": "t",
+      "label": [
+       "text",
+       "text"
+      ],
+      "value": "banana",
+      "max": 13
+     },
+     {
+      "id": "s",
+      "label": [
+       "Count",
+       "क्या गिनें"
+      ],
+      "value": "an",
+      "pick": [
+       [
+        "an",
+        "an"
+       ],
+       [
+        "a",
+        "a"
+       ],
+       [
+        "ana",
+        "ana"
+       ],
+       [
+        "A",
+        "A"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "The text.",
+       "यह text है।"
+      ],
+      "set": {
+       "text": "\"{t}\""
+      },
+      "strip": {
+       "rows": [
+        [
+         "text",
+         "{t}",
+         "0",
+         ""
+        ]
+       ],
+       "head": "{=[...t].map((x,i)=>i).join('|')+'|'}"
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "Python goes on *behind* every find. {=t==='banana'&&s==='ana'?'So \"ana\" counts only once here, although you can see two.':'Every find is yellow.'}",
+       "Python हर बार मिलने के *बाद* से आगे ढूँढता है। {=t==='banana'&&s==='ana'?'इसलिए यहाँ \"ana\" एक ही बार गिना जाता है, हालाँकि दिखते दो हैं।':'जो मिला, वह पीला है।'}"
+      ],
+      "when": "t.includes(s)",
+      "strip": {
+       "rows": [
+        [
+         "text",
+         "{t}",
+         "0",
+         "{=t.split(s).slice(0,-1).map((p,k,a)=>a.slice(0,k+1).join(s).length).flatMap(n=>[...s].map((x,j)=>n+j)).join(',')}"
+        ]
+       ],
+       "head": "{=[...t].map((x,i)=>i).join('|')+'|'}"
+      },
+      "out": "{=t.split(s).length-1}\n"
+     },
+     {
+      "l": 2,
+      "say": [
+       "Not one time: *0*. {=s==='A'?'A capital A is another letter than a small a.':''}",
+       "एक बार भी नहीं: *0*। {=s==='A'?'बड़ा A और छोटा a अलग अक्षर हैं।':''}"
+      ],
+      "when": "!t.includes(s)",
+      "strip": {
+       "rows": [
+        [
+         "text",
+         "{t}",
+         "0",
+         "",
+         "no"
+        ]
+       ],
+       "head": "{=[...t].map((x,i)=>i).join('|')+'|'}"
+      },
+      "out": "0\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "replace()",
+     "replace()"
+    ],
+    "code": "text = \"{t}\"\nnew = text.replace(\"{s}\", \"{r}\")\nprint(new)\nprint(text)",
+    "fields": [
+     {
+      "id": "t",
+      "label": [
+       "text",
+       "text"
+      ],
+      "value": "10-12-2027",
+      "max": 12
+     },
+     {
+      "id": "s",
+      "label": [
+       "Old",
+       "पुराना"
+      ],
+      "value": "-",
+      "pick": [
+       [
+        "-",
+        "-"
+       ],
+       [
+        "2",
+        "2"
+       ],
+       [
+        "0",
+        "0"
+       ]
+      ]
+     },
+     {
+      "id": "r",
+      "label": [
+       "New",
+       "नया"
+      ],
+      "value": "/",
+      "pick": [
+       [
+        "/",
+        "/"
+       ],
+       [
+        "**",
+        "**"
+       ],
+       [
+        "",
+        "nothing"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "The old text.",
+       "पुराना text।"
+      ],
+      "set": {
+       "text": "\"{t}\""
+      },
+      "strip": {
+       "rows": [
+        [
+         "text",
+         "{t}",
+         "0",
+         ""
+        ]
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "*Every* \"{s}\" is exchanged{=r===''?' for nothing, so it is *gone*':''}.",
+       "*हर* \"{s}\" बदल गया{=r===''?', और उसकी जगह कुछ नहीं आया, यानी वह *हट गया*':''}।"
+      ],
+      "when": "t.includes(s)",
+      "set": {
+       "new": "\"{=t.split(s).join(r)}\""
+      },
+      "strip": {
+       "rows": [
+        [
+         "text",
+         "{t}",
+         "0",
+         "{=t.split(s).slice(0,-1).map((p,k,a)=>a.slice(0,k+1).join(s).length).flatMap(n=>[...s].map((x,j)=>n+j)).join(',')}"
+        ],
+        [
+         "new",
+         "{=t.split(s).join(r)}",
+         "0",
+         "",
+         "ok"
+        ]
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "There is no \"{s}\", so nothing happens. That is *no error*.",
+       "\"{s}\" है ही नहीं, इसलिए कुछ नहीं होता। यह *error नहीं* है।"
+      ],
+      "when": "!t.includes(s)",
+      "set": {
+       "new": "\"{t}\""
+      },
+      "strip": {
+       "rows": [
+        [
+         "text",
+         "{t}",
+         "0",
+         "",
+         "no"
+        ],
+        [
+         "new",
+         "{t}",
+         "0",
+         "",
+         "ok"
+        ]
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "The new text.",
+       "नया text।"
+      ],
+      "out": "{=t.split(s).join(r)}\n"
+     },
+     {
+      "l": 4,
+      "say": [
+       "The old one is still there.",
+       "पुराना अब भी वहीं है।"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "text",
+         "{t}",
+         "0",
+         ""
+        ],
+        [
+         "new",
+         "{=t.split(s).join(r)}",
+         "0",
+         "",
+         "ok"
+        ]
+       ]
+      },
+      "out": "{t}\n"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "wish",
+   "level": 1,
+   "title": [
+    "The same letter for another friend",
+    "वही चिट्ठी, दूसरे दोस्त के लिए"
+   ],
+   "goal": [
+    "Write the letter once with a place holder. replace() puts the right name in.",
+    "चिट्ठी एक बार लिखिए, नाम की जगह एक निशान रखिए। replace() सही नाम लगा देता है।"
+   ],
+   "code": "letter = \"Dear NAME, thank you for the kite. Your friend, NAME2\"\nfirst = letter.replace(\"NAME2\", \"Zoya\").replace(\"NAME\", \"Imran\")\nprint(first)",
+   "lines": [
+    [
+     1,
+     [
+      "NAME and NAME2 are place holders.",
+      "NAME और NAME2 की जगह असली नाम आएँगे।"
+     ]
+    ],
+    [
+     2,
+     [
+      "First NAME2! Otherwise NAME inside it would be exchanged too.",
+      "पहले NAME2! नहीं तो उसके अंदर का NAME भी बदल जाता।"
+     ]
+    ],
+    [
+     3,
+     [
+      "A finished letter.",
+      "तैयार चिट्ठी।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "vowel",
+   "level": 1,
+   "title": [
+    "Which letter comes most often?",
+    "कौन-सा अक्षर सबसे ज़्यादा आता है?"
+   ],
+   "goal": [
+    "count() counts one letter. A loop asks for each vowel.",
+    "count() एक अक्षर गिनता है। loop से हर vowel के लिए पूछिए।"
+   ],
+   "code": "line = \"the elephant sees the green trees\"\nfor letter in \"aeiou\":\n    print(letter, line.count(letter))\nprint(\"Words with the:\", line.count(\"the\"))",
+   "lines": [
+    [
+     1,
+     [
+      "A sentence with many e.",
+      "ऐसा वाक्य, जिसमें e बहुत हैं।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Five vowels.",
+      "पाँच vowels।"
+     ]
+    ],
+    [
+     3,
+     [
+      "e wins.",
+      "e जीत गया।"
+     ]
+    ],
+    [
+     4,
+     [
+      "count() also takes a longer piece.",
+      "count() लंबे टुकड़े भी गिनता है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "domain",
+   "level": 2,
+   "title": [
+    "Cut the email at the @",
+    "email को @ पर काटिए"
+   ],
+   "goal": [
+    "find() tells the place, and two slices do the rest.",
+    "find() जगह बताता है, बाक़ी काम दो slices करते हैं।"
+   ],
+   "code": "mail = \"library@example.org\"\nat = mail.find(\"@\")\nprint(\"Name:\", mail[:at])\nprint(\"Place:\", mail[at + 1:])",
+   "lines": [
+    [
+     1,
+     [
+      "An invented address.",
+      "एक बनाया हुआ पता।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The @ is at index 7.",
+      "@, index 7 पर है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Everything before it.",
+      "उससे पहले का सब कुछ।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Everything behind it.",
+      "उसके बाद का सब कुछ।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "price",
+   "level": 2,
+   "title": [
+    "Turn \"Rs 1,25,000\" into a number",
+    "\"Rs 1,25,000\" को number बनाइए"
+   ],
+   "goal": [
+    "int() cannot read commas and letters. Two replace() take them away.",
+    "int() comma और अक्षर नहीं पढ़ सकता। दो replace() उन्हें हटा देते हैं।"
+   ],
+   "code": "price = \"Rs 1,25,000\"\nclean = price.replace(\"Rs \", \"\").replace(\",\", \"\")\nprint(clean)\nnumber = int(clean)\nprint(number + 5000)",
+   "lines": [
+    [
+     1,
+     [
+      "Good for people, not for sums.",
+      "लोगों के लिए अच्छा है, हिसाब के लिए नहीं।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Exchange both for nothing.",
+      "दोनों को हटा दीजिए।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Only digits are left.",
+      "सिर्फ़ अंक बचे।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Now int() can read it.",
+      "अब int() इसे पढ़ सकता है।"
+     ]
+    ],
+    [
+     5,
+     [
+      "And we can add.",
+      "और जोड़ भी हो सकता है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "second",
+   "level": 3,
+   "title": [
+    "Find the second one",
+    "दूसरा वाला ढूँढिए"
+   ],
+   "goal": [
+    "find() takes a second number: the index where the search begins.",
+    "find() एक और number लेता है: वह index, जहाँ से ढूँढना शुरू करना है।"
+   ],
+   "code": "line = \"left, right, left, stop\"\nfirst = line.find(\"left\")\nsecond = line.find(\"left\", first + 1)\nthird = line.find(\"left\", second + 1)\nprint(first, second, third)\nif third == -1:\n    print(\"Only two times left\")",
+   "lines": [
+    [
+     1,
+     [
+      "left comes two times.",
+      "left दो बार आता है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The first one, at 0.",
+      "पहला, 0 पर।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Go on one place behind it.",
+      "उससे एक जगह आगे से ढूँढिए।"
+     ]
+    ],
+    [
+     4,
+     [
+      "There is no third one.",
+      "तीसरा है ही नहीं।"
+     ]
+    ],
+    [
+     5,
+     [
+      "0 13 -1",
+      "0 13 -1"
+     ]
+    ],
+    [
+     6,
+     [
+      "-1 means not found.",
+      "-1 मतलब नहीं मिला।"
+     ]
+    ],
+    [
+     7,
+     [
+      "So we know when to stop.",
+      "इसलिए पता है कि कब रुकना है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "polite",
+   "level": 4,
+   "title": [
+    "A polite message board",
+    "शिष्ट message board"
+   ],
+   "goal": [
+    "Some words must not appear. Stars take their place, as many as the word has letters.",
+    "कुछ शब्द नहीं दिखने चाहिए। उनकी जगह तारे आते हैं, उतने ही जितने अक्षर।"
+   ],
+   "code": "blocked = [\"silly\", \"lazy\"]\nmessage = \"Silly rain! Only a lazy cat stays dry.\"\nclean = message.lower()\nfound = 0\nfor word in blocked:\n    found = found + clean.count(word)\n    clean = clean.replace(word, \"*\" * len(word))\nclean = clean[0].upper() + clean[1:]\nprint(clean)\nprint(\"Words hidden:\", found)",
+   "lines": [
+    [
+     1,
+     [
+      "The words that we hide.",
+      "वे शब्द, जिन्हें छिपाना है।"
+     ]
+    ],
+    [
+     2,
+     [
+      "One of them has a capital letter.",
+      "इनमें से एक बड़े अक्षर से शुरू है।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Small letters, so that nothing slips through.",
+      "सब छोटे अक्षर, ताकि कोई छूट न जाए।"
+     ]
+    ],
+    [
+     4,
+     [
+      "The counter.",
+      "गिनती।"
+     ]
+    ],
+    [
+     5,
+     [
+      "One word after the other.",
+      "एक के बाद एक शब्द।"
+     ]
+    ],
+    [
+     6,
+     [
+      "Count before you replace.",
+      "बदलने से पहले गिनिए।"
+     ]
+    ],
+    [
+     7,
+     [
+      "Five stars for five letters.",
+      "पाँच अक्षरों के लिए पाँच तारे।"
+     ]
+    ],
+    [
+     8,
+     [
+      "The first sign as a capital. A star stays a star.",
+      "पहला चिह्न बड़ा। तारा तो तारा ही रहता है।"
+     ]
+    ],
+    [
+     9,
+     [
+      "The clean message.",
+      "साफ़ message।"
+     ]
+    ],
+    [
+     10,
+     [
+      "2",
+      "2"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# Look for \"o\", \"row\" and \"z\". Then replace \"row\" with \"fly\"\nsong = \"row, row, row your boat\"\nprint(song.find(\"o\"))\nprint(song.count(\"row\"))\nprint(song.replace(\"row\", \"sail\", 1))",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "wish",
+   "title": [
+    "The train is late",
+    "train देर से आएगी"
+   ],
+   "text": [
+    "The new time is 7:30. The old time must not stand in the text any more.",
+    "नया समय 7:30 है। text में पुराना समय नहीं रहना चाहिए।"
+   ],
+   "start": "text = \"The train leaves at 6:45\"\ntext.replace(\"6:45\", \"7:30\")\nprint(text)\n",
+   "solution": "text = \"The train leaves at 6:45\"\ntext = text.replace(\"6:45\", \"7:30\")\nprint(text)",
+   "hint": [
+    "replace() gives you a new text. Keep it.",
+    "replace() नया text देता है। उसे रख लीजिए।"
+   ],
+   "cases": [
+    {
+     "text": "\"6:45 is the time, not 6:54\""
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "vowel",
+   "title": [
+    "How many likes?",
+    "कितने likes?"
+   ],
+   "text": [
+    "Count the + signs in the votes. Now all signs are counted.",
+    "votes में + के चिह्न गिनिए। अभी सब चिह्न गिने जा रहे हैं।"
+   ],
+   "start": "votes = \"++-+--+\"\nprint(\"Likes:\", len(votes))\n",
+   "solution": "votes = \"++-+--+\"\nprint(\"Likes:\", votes.count(\"+\"))",
+   "hint": [
+    "Which method counts one sign?",
+    "एक चिह्न गिनने वाला method कौन-सा है?"
+   ],
+   "cases": [
+    {
+     "votes": "\"---\""
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "domain",
+   "title": [
+    "What stands after the colon?",
+    "colon के बाद क्या है?"
+   ],
+   "text": [
+    "Show only the value: 38. It must work for other labels too.",
+    "सिर्फ़ value दिखाइए: 38। दूसरे labels के साथ भी चलना चाहिए।"
+   ],
+   "start": "line = \"Temperature:38\"\nprint(line[11:])\n",
+   "solution": "line = \"Temperature:38\"\nplace = line.find(\":\")\nprint(line[place + 1:])",
+   "hint": [
+    "Let find(\":\") tell you the place, and begin one behind it.",
+    "जगह find(\":\") से पूछिए, और उससे एक आगे से शुरू कीजिए।"
+   ],
+   "cases": [
+    {
+     "line": "\"Age:14\""
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "price",
+   "title": [
+    "Two weights",
+    "दो वज़न"
+   ],
+   "text": [
+    "Add both weights. First take away \" kg\" so that int() can read them.",
+    "दोनों वज़न जोड़िए। पहले \" kg\" हटाइए, ताकि int() पढ़ सके।"
+   ],
+   "start": "a = \"12 kg\"\nb = \"8 kg\"\nprint(\"Together:\", a + b)\n",
+   "solution": "a = \"12 kg\"\nb = \"8 kg\"\ntotal = int(a.replace(\" kg\", \"\")) + int(b.replace(\" kg\", \"\"))\nprint(\"Together:\", total, \"kg\")",
+   "hint": [
+    "int(a.replace(\" kg\", \"\")). At the end print the word kg again.",
+    "int(a.replace(\" kg\", \"\"))। आख़िर में kg फिर से print कीजिए।"
+   ],
+   "cases": [
+    {
+     "a": "\"105 kg\""
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "second",
+   "title": [
+    "Between the brackets",
+    "brackets के बीच"
+   ],
+   "text": [
+    "Show the text between ( and ). The places are different in every line.",
+    "( और ) के बीच का text दिखाइए। हर line में जगह अलग होती है।"
+   ],
+   "start": "line = \"Mango (ripe) 60\"\nstart = line.find(\"(\")\nprint(line[start:])\n",
+   "solution": "line = \"Mango (ripe) 60\"\nstart = line.find(\"(\")\nend = line.find(\")\")\nprint(line[start + 1:end])",
+   "hint": [
+    "You need two places: one from find(\"(\"), one from find(\")\").",
+    "दो जगहें चाहिए: एक find(\"(\") से, एक find(\")\") से।"
+   ],
+   "cases": [
+    {
+     "line": "\"Bus 12 (night) runs\""
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "like": "polite",
+   "title": [
+    "Look for it safely",
+    "सँभलकर ढूँढिए"
+   ],
+   "text": [
+    "Say at which index the word begins. If it is missing, print Not in the text. Now you see -1.",
+    "बताइए कि शब्द किस index पर शुरू होता है। न हो, तो Not in the text print कीजिए। अभी -1 दिखता है।"
+   ],
+   "start": "text = \"tea with milk\"\nword = \"sugar\"\nprint(\"Found at\", text.find(word))\n",
+   "solution": "text = \"tea with milk\"\nword = \"sugar\"\nplace = text.find(word)\nif place == -1:\n    print(\"Not in the text\")\nelse:\n    print(\"Found at\", place)",
+   "hint": [
+    "Keep the result in a variable and compare it with -1.",
+    "नतीजा variable में रखिए और उसे -1 से मिलाइए।"
+   ],
+   "cases": [
+    {
+     "word": "\"tea\""
+    },
+    {
+     "word": "\"milk\""
+    }
+   ]
+  }
+ ],
+ "hero": "text = \"pineapple\"\nprint(text.find(\"app\"))\nprint(text.count(\"p\"))\nprint(text.replace(\"pine\", \"\"))"
+}

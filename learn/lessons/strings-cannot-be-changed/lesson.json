@@ -1,0 +1,1096 @@
+{
+ "updated": "2026-12-31",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "16-minute lesson, then 6 challenges",
+  "16 minute का lesson, फिर 6 challenges"
+ ],
+ "play_input": "",
+ "slug": "strings-cannot-be-changed",
+ "title": "Python strings are immutable: why word[0] = 'x' fails, and the fix",
+ "name": "Strings cannot be changed",
+ "description": "Why Python refuses to change one letter of a string, and how to build a new one with slices and +. Animation, 6 programs and 6 challenges. Free, English and Hindi.",
+ "h1": [
+  "Carved in stone",
+  "पत्थर पर लिखा हुआ"
+ ],
+ "dek": [
+  "You can read every letter of a string, but you cannot swap one. You make a new string and give it the old name.",
+  "string का हर अक्षर पढ़ सकते हैं, पर किसी एक को बदल नहीं सकते। नई string बनाइए और उसे पुराना नाम दे दीजिए।"
+ ],
+ "need": [
+  "You should know indexing and slicing of strings.",
+  "आपको strings की indexing और slicing आनी चाहिए।"
+ ],
+ "explain": [
+  "Not changed, but made new",
+  "बदला नहीं, नया बनाया"
+ ],
+ "intro": [
+  [
+   "A string that exists stays as it is. Python calls this immutable. word[0] = \"b\" gives a TypeError.",
+   "जो string बन गई, वह वैसी ही रहती है। Python में इसे immutable कहते हैं। word[0] = \"b\" लिखने पर TypeError आता है।"
+  ],
+  [
+   "So you cut out the good pieces with slices, join them with the new letter, and store the result: word = \"b\" + word[1:].",
+   "इसलिए slice से सही टुकड़े लीजिए, नए अक्षर के साथ जोड़िए और नतीजा रख लीजिए: word = \"b\" + word[1:]।"
+  ],
+  [
+   "Think of a variable as a name tag. word = ... ties the tag to a new string. Another tag on the old string does not notice anything.",
+   "variable को नाम का tag समझिए। word = ... से tag नई string पर बँध जाता है। पुरानी string पर लगे दूसरे tag को इसका पता भी नहीं चलता।"
+  ]
+ ],
+ "anatomy": {
+  "code": "word = \"b\" + word[1:]",
+  "parts": [
+   [
+    "word =",
+    [
+     "At the end the name moves to the new string.",
+     "आख़िर में नाम नई string पर चला जाता है।"
+    ]
+   ],
+   [
+    "\"b\"",
+    [
+     "The new letter.",
+     "नया अक्षर।"
+    ]
+   ],
+   [
+    "+",
+    [
+     "Join both into a new string.",
+     "दोनों को जोड़कर एक नई string।"
+    ]
+   ],
+   [
+    "word[1:]",
+    [
+     "The old string without its first letter. It is only read.",
+     "पुरानी string, पहले अक्षर के बिना। इसे सिर्फ़ पढ़ा जाता है।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "Repair it with slices",
+   "slices से ठीक कीजिए"
+  ],
+  "text": [
+   "word = \"hat\". What comes out?",
+   "word = \"hat\" है। क्या निकलेगा?"
+  ],
+  "rows": [
+   [
+    "\"c\" + word[1:]",
+    [
+     "cat"
+    ]
+   ],
+   [
+    "word[:-1] + \"m\"",
+    [
+     "ham"
+    ]
+   ],
+   [
+    "word[0] + \"i\" + word[2]",
+    [
+     "hit"
+    ]
+   ],
+   [
+    "word[::-1]",
+    [
+     "tah"
+    ]
+   ],
+   [
+    "word",
+    [
+     "hat"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "name = \"Sohan\"\nname[0] = \"R\"\nprint(name)",
+   "good": "name = \"Sohan\"\nname = \"R\" + name[1:]\nprint(name)",
+   "text": [
+    "TypeError: 'str' object does not support item assignment. You cannot put a letter into a string, but you can build a new one.",
+    "TypeError: 'str' object does not support item assignment. string में अक्षर नहीं डाल सकते, पर नई string बना सकते हैं।"
+   ]
+  },
+  {
+   "bad": "sign = \"OPEN\"\nsign + \" TODAY\"\nprint(sign)",
+   "good": "sign = \"OPEN\"\nsign = sign + \" TODAY\"\nprint(sign)",
+   "text": [
+    "The second line makes a new string and nobody keeps it. There is no error, but OPEN is printed. Store the result.",
+    "दूसरी line नई string बनाती है, पर उसे कोई रखता नहीं। error नहीं आता, पर OPEN ही छपता है। नतीजा रख लीजिए।"
+   ]
+  },
+  {
+   "bad": "a = \"north\"\nb = a\nb = \"south\"\nprint(a)",
+   "good": "a = \"north\"\na = \"south\"\nprint(a)",
+   "text": [
+    "A new value for b moves only the tag b. The name a stays with north. Change the name that you mean.",
+    "b को नई value देने से सिर्फ़ b का tag खिसकता है। a वहीं north पर रहता है। जिस नाम को बदलना है, उसी को बदलिए।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "scene",
+  "look": "tags",
+  "title": [
+   "Watch the name tag move",
+   "नाम का tag खिसकते देखिए"
+  ],
+  "lead": [
+   "The string on the right never changes. Which tag moves?",
+   "दाईं तरफ़ की string कभी नहीं बदलती। कौन-सा tag खिसकता है?"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "A new string",
+     "नई string"
+    ],
+    "code": "word = \"{w}\"\nword = \"{c}\" + word[1:]\nprint(word)",
+    "fields": [
+     {
+      "id": "w",
+      "label": [
+       "word",
+       "word"
+      ],
+      "value": "cake",
+      "max": 9
+     },
+     {
+      "id": "c",
+      "label": [
+       "New first letter",
+       "नया पहला अक्षर"
+      ],
+      "value": "l",
+      "pick": [
+       [
+        "l",
+        "l"
+       ],
+       [
+        "b",
+        "b"
+       ],
+       [
+        "m",
+        "m"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "The tag word is tied to \"{w}\".",
+       "word का tag \"{w}\" से बँधा।"
+      ],
+      "tags": {
+       "o": [
+        [
+         "1",
+         "\"{w}\"",
+         "str"
+        ]
+       ],
+       "n": [
+        [
+         "word",
+         "1"
+        ]
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "Python only *reads* \"{=w.slice(1)}\" from it.",
+       "Python उसमें से \"{=w.slice(1)}\" सिर्फ़ *पढ़ता* है।"
+      ],
+      "tags": {
+       "o": [
+        [
+         "1",
+         "\"{w}\"",
+         "str"
+        ]
+       ],
+       "n": [
+        [
+         "word",
+         "1"
+        ]
+       ],
+       "q": [
+        "word"
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "\"{c}\" + \"{=w.slice(1)}\" makes a *second* string, and the tag *moves over*. The old string was never changed.",
+       "\"{c}\" + \"{=w.slice(1)}\" से *दूसरी* string बनी और tag *उस पर चला गया*। पुरानी string बदली ही नहीं।"
+      ],
+      "tags": {
+       "o": [
+        [
+         "2",
+         "\"{c}{=w.slice(1)}\"",
+         "str"
+        ],
+        [
+         "1",
+         "\"{w}\"",
+         "str"
+        ]
+       ],
+       "n": [
+        [
+         "word",
+         "2"
+        ]
+       ],
+       "q": [
+        "word"
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "The name leads to the new string.",
+       "नाम अब नई string तक ले जाता है।"
+      ],
+      "tags": {
+       "o": [
+        [
+         "2",
+         "\"{c}{=w.slice(1)}\"",
+         "str"
+        ],
+        [
+         "1",
+         "\"{w}\"",
+         "str"
+        ]
+       ],
+       "n": [
+        [
+         "word",
+         "2"
+        ]
+       ]
+      },
+      "out": "{c}{=w.slice(1)}\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Two names",
+     "दो नाम"
+    ],
+    "code": "first = \"{w}\"\nsecond = first\nfirst = first + \"{e}\"\nprint(first)\nprint(second)",
+    "fields": [
+     {
+      "id": "w",
+      "label": [
+       "first",
+       "first"
+      ],
+      "value": "sun",
+      "max": 8
+     },
+     {
+      "id": "e",
+      "label": [
+       "Add",
+       "जोड़िए"
+      ],
+      "value": "day",
+      "pick": [
+       [
+        "day",
+        "day"
+       ],
+       [
+        "light",
+        "light"
+       ],
+       [
+        "set",
+        "set"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "One string, one tag.",
+       "एक string, एक tag।"
+      ],
+      "tags": {
+       "o": [
+        [
+         "1",
+         "\"{w}\"",
+         "str"
+        ]
+       ],
+       "n": [
+        [
+         "first",
+         "1"
+        ]
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "The *same* string gets a second tag. Nothing is copied.",
+       "*उसी* string पर दूसरा tag लगा। कुछ copy नहीं हुआ।"
+      ],
+      "tags": {
+       "o": [
+        [
+         "1",
+         "\"{w}\"",
+         "str"
+        ]
+       ],
+       "n": [
+        [
+         "first",
+         "1"
+        ],
+        [
+         "second",
+         "1"
+        ]
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "+ makes a new string, and only *first* moves.",
+       "+ से नई string बनी, और सिर्फ़ *first* खिसका।"
+      ],
+      "tags": {
+       "o": [
+        [
+         "2",
+         "\"{w}{e}\"",
+         "str"
+        ],
+        [
+         "1",
+         "\"{w}\"",
+         "str"
+        ]
+       ],
+       "n": [
+        [
+         "first",
+         "2"
+        ],
+        [
+         "second",
+         "1"
+        ]
+       ],
+       "q": [
+        "first"
+       ]
+      }
+     },
+     {
+      "l": 4,
+      "say": [
+       "The new one.",
+       "नई वाली।"
+      ],
+      "tags": {
+       "o": [
+        [
+         "2",
+         "\"{w}{e}\"",
+         "str"
+        ],
+        [
+         "1",
+         "\"{w}\"",
+         "str"
+        ]
+       ],
+       "n": [
+        [
+         "first",
+         "2"
+        ],
+        [
+         "second",
+         "1"
+        ]
+       ],
+       "q": [
+        "first"
+       ]
+      },
+      "out": "{w}{e}\n"
+     },
+     {
+      "l": 5,
+      "say": [
+       "*second* still has the old one. That is safe: nobody can change it behind your back.",
+       "*second* के पास पुरानी ही है। यह सुरक्षित है: कोई चुपके से उसे बदल नहीं सकता।"
+      ],
+      "tags": {
+       "o": [
+        [
+         "2",
+         "\"{w}{e}\"",
+         "str"
+        ],
+        [
+         "1",
+         "\"{w}\"",
+         "str"
+        ]
+       ],
+       "n": [
+        [
+         "first",
+         "2"
+        ],
+        [
+         "second",
+         "1"
+        ]
+       ],
+       "q": [
+        "second"
+       ]
+      },
+      "out": "{w}\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Not allowed",
+     "मना है"
+    ],
+    "code": "word = \"{w}\"\nprint(word[{i}])\nword[{i}] = \"x\"\nprint(word)",
+    "fields": [
+     {
+      "id": "w",
+      "label": [
+       "word",
+       "word"
+      ],
+      "value": "stone",
+      "pick": [
+       [
+        "stone",
+        "stone"
+       ],
+       [
+        "brick",
+        "brick"
+       ],
+       [
+        "glass",
+        "glass"
+       ]
+      ]
+     },
+     {
+      "id": "i",
+      "label": [
+       "Index",
+       "index"
+      ],
+      "value": 0,
+      "num": 1,
+      "min": 0,
+      "top": 4
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "Five letters.",
+       "पाँच अक्षर।"
+      ],
+      "tags": {
+       "o": [
+        [
+         "1",
+         "\"{w}\"",
+         "str"
+        ]
+       ],
+       "n": [
+        [
+         "word",
+         "1"
+        ]
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "*Reading* a letter is fine.",
+       "अक्षर *पढ़ना* ठीक है।"
+      ],
+      "tags": {
+       "o": [
+        [
+         "1",
+         "\"{w}\"",
+         "str"
+        ]
+       ],
+       "n": [
+        [
+         "word",
+         "1"
+        ]
+       ],
+       "q": [
+        "word"
+       ]
+      },
+      "out": "{=w[i]}\n"
+     },
+     {
+      "l": 3,
+      "say": [
+       "*Writing* is not: TypeError. Python stops here, and the string is still \"{w}\".",
+       "*बदलना* मना है: TypeError। Python यहीं रुक जाता है, और string अब भी \"{w}\" है।"
+      ],
+      "bad": 1,
+      "tags": {
+       "o": [
+        [
+         "1",
+         "\"{w}\"",
+         "str"
+        ]
+       ],
+       "n": [
+        [
+         "word",
+         "1"
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "typo",
+   "level": 1,
+   "title": [
+    "Repair a shop sign",
+    "दुकान का board ठीक कीजिए"
+   ],
+   "goal": [
+    "One letter in the middle is wrong. Keep what is good on both sides and put the right letter between.",
+    "बीच का एक अक्षर ग़लत है। दोनों तरफ़ का सही हिस्सा रखिए और बीच में सही अक्षर लगाइए।"
+   ],
+   "code": "sign = \"BAKARY\"\nsign = sign[:3] + \"E\" + sign[4:]\nprint(sign)\nprint(len(sign))",
+   "lines": [
+    [
+     1,
+     [
+      "The A at index 3 should be an E.",
+      "index 3 का A, असल में E होना चाहिए।"
+     ]
+    ],
+    [
+     2,
+     [
+      "BAK, then E, then RY.",
+      "BAK, फिर E, फिर RY।"
+     ]
+    ],
+    [
+     3,
+     [
+      "A new string with the old name.",
+      "पुराने नाम वाली नई string।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Still six letters.",
+      "अब भी छह अक्षर।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "keep",
+   "level": 1,
+   "title": [
+    "Keep the first draft",
+    "पहला draft सँभालकर रखिए"
+   ],
+   "goal": [
+    "A second name keeps the old text while you go on writing.",
+    "आप आगे लिखते रहिए, दूसरा नाम पुराना text सँभाले रखता है।"
+   ],
+   "code": "poem = \"The rain\"\ndraft = poem\npoem = poem + \" is singing\"\npoem = poem + \" tonight\"\nprint(draft)\nprint(poem)",
+   "lines": [
+    [
+     1,
+     [
+      "The first words.",
+      "पहले शब्द।"
+     ]
+    ],
+    [
+     2,
+     [
+      "A second tag on the same string.",
+      "उसी string पर दूसरा tag।"
+     ]
+    ],
+    [
+     3,
+     [
+      "A new string. draft stays behind.",
+      "नई string। draft पीछे रह गया।"
+     ]
+    ],
+    [
+     4,
+     [
+      "And one more new string.",
+      "और एक नई string।"
+     ]
+    ],
+    [
+     5,
+     [
+      "The rain",
+      "The rain"
+     ]
+    ],
+    [
+     6,
+     [
+      "The whole line.",
+      "पूरी पंक्ति।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "acro",
+   "level": 2,
+   "title": [
+    "A short form, letter by letter",
+    "एक-एक अक्षर से छोटा नाम"
+   ],
+   "goal": [
+    "A string can grow in a loop: every round makes a new string that is one letter longer.",
+    "loop में string बढ़ सकती है: हर बार एक अक्षर लंबी नई string बनती है।"
+   ],
+   "code": "words = [\"Automatic\", \"Teller\", \"Machine\"]\nshort = \"\"\nfor word in words:\n    short = short + word[0]\n    print(short)",
+   "lines": [
+    [
+     1,
+     [
+      "Three words.",
+      "तीन शब्द।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Begin with an empty string.",
+      "ख़ाली string से शुरुआत।"
+     ]
+    ],
+    [
+     3,
+     [
+      "One word after the other.",
+      "एक के बाद एक शब्द।"
+     ]
+    ],
+    [
+     4,
+     [
+      "The old letters and one new letter.",
+      "पुराने अक्षर और एक नया अक्षर।"
+     ]
+    ],
+    [
+     5,
+     [
+      "A, AT, ATM: three different strings.",
+      "A, AT, ATM: तीन अलग strings।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "family",
+   "level": 2,
+   "title": [
+    "One letter, a new word",
+    "एक अक्षर, नया शब्द"
+   ],
+   "goal": [
+    "Only the first letter is new. The rest is cut out one time and used again and again.",
+    "सिर्फ़ पहला अक्षर नया है। बाक़ी हिस्सा एक बार काटा और बार-बार इस्तेमाल किया।"
+   ],
+   "code": "word = \"pen\"\nend = word[1:]\nfor letter in \"dht\":\n    print(letter + end)\nprint(word)",
+   "lines": [
+    [
+     1,
+     [
+      "The first word.",
+      "पहला शब्द।"
+     ]
+    ],
+    [
+     2,
+     [
+      "en",
+      "en"
+     ]
+    ],
+    [
+     3,
+     [
+      "d, then h, then t.",
+      "d, फिर h, फिर t।"
+     ]
+    ],
+    [
+     4,
+     [
+      "den, hen, ten.",
+      "den, hen, ten।"
+     ]
+    ],
+    [
+     5,
+     [
+      "pen is still there, untouched.",
+      "pen अब भी वैसा ही है।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "swap",
+   "level": 3,
+   "title": [
+    "Two letters changed places",
+    "दो अक्षर आपस में बदल गए"
+   ],
+   "goal": [
+    "Fast typing gave us a wrong word. The letters at 2 and 3 must be exchanged.",
+    "जल्दी में ग़लत type हो गया। 2 और 3 वाले अक्षर आपस में बदलने हैं।"
+   ],
+   "code": "word = \"mnoey\"\nfixed = word[0] + word[2] + word[1] + word[3:]\nprint(fixed)\nprint(word == fixed)\nword = fixed\nprint(word)",
+   "lines": [
+    [
+     1,
+     [
+      "It should be money.",
+      "यह money होना चाहिए।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Index 0, then 2, then 1, and the rest.",
+      "index 0, फिर 2, फिर 1, और बाक़ी।"
+     ]
+    ],
+    [
+     3,
+     [
+      "money",
+      "money"
+     ]
+    ],
+    [
+     4,
+     [
+      "Two different strings: False.",
+      "दो अलग strings: False।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Now the name word moves too.",
+      "अब word नाम भी वहाँ चला गया।"
+     ]
+    ],
+    [
+     6,
+     [
+      "money",
+      "money"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "seats",
+   "level": 4,
+   "title": [
+    "Book a seat in the van",
+    "van में seat book कीजिए"
+   ],
+   "goal": [
+    "O is a free seat, X is taken. For every booking a new row is built, if the seat is free.",
+    "O मतलब ख़ाली seat, X मतलब भरी हुई। seat ख़ाली हो, तो हर booking पर नई row बनती है।"
+   ],
+   "code": "row = \"OOXOOX\"\nwishes = [1, 2, 4]\nfor seat in wishes:\n    if row[seat] == \"O\":\n        row = row[:seat] + \"X\" + row[seat + 1:]\n        print(\"Seat\", seat, \"booked:\", row)\n    else:\n        print(\"Seat\", seat, \"is taken\")\nprint(\"Free seats left:\", len([s for s in row if s == \"O\"]))",
+   "lines": [
+    [
+     1,
+     [
+      "Six seats, two are taken.",
+      "छह seats, दो भरी हुई।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Three people ask.",
+      "तीन लोग पूछते हैं।"
+     ]
+    ],
+    [
+     3,
+     [
+      "One wish at a time.",
+      "एक-एक माँग।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Reading one letter is allowed.",
+      "एक अक्षर पढ़ना ठीक है।"
+     ]
+    ],
+    [
+     5,
+     [
+      "The part before, an X, the part after.",
+      "पहले का हिस्सा, एक X, बाद का हिस्सा।"
+     ]
+    ],
+    [
+     6,
+     [
+      "The new row.",
+      "नई row।"
+     ]
+    ],
+    [
+     8,
+     [
+      "Seat 2 was an X already.",
+      "seat 2 पर पहले से X था।"
+     ]
+    ],
+    [
+     9,
+     [
+      "Count the O letters that are left.",
+      "बचे हुए O गिनिए।"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# Make \"tiger\" out of \"tiler\", then \"timer\"\nword = \"tiler\"\nword = word[:2] + \"g\" + word[3:]\nprint(word)",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "typo",
+   "title": [
+    "The wrong class",
+    "ग़लत class"
+   ],
+   "text": [
+    "The label says Class 7, but it should be Class 8. The program stops with a TypeError.",
+    "label पर Class 7 लिखा है, पर Class 8 होना चाहिए। program TypeError देकर रुक जाता है।"
+   ],
+   "start": "label = \"Class 7\"\nlabel[6] = \"8\"\nprint(label)\n",
+   "solution": "label = \"Class 7\"\nlabel = label[:6] + \"8\"\nprint(label)",
+   "hint": [
+    "Keep label[:6] and join the new digit.",
+    "label[:6] रखिए और नया अंक जोड़िए।"
+   ],
+   "cases": [
+    {
+     "label": "\"Grade 4\""
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "keep",
+   "title": [
+    "Old price, new price",
+    "पुराना दाम, नया दाम"
+   ],
+   "text": [
+    "First the old tag must be shown, then the new one. Now both lines show the new one.",
+    "पहले पुराना tag दिखना चाहिए, फिर नया। अभी दोनों lines नया दिखाती हैं।"
+   ],
+   "start": "tag = \"Rs 80\"\ntag = tag + \" only\"\nold = tag\nprint(\"Before:\", old)\nprint(\"Now:\", tag)\n",
+   "solution": "tag = \"Rs 80\"\nold = tag\ntag = tag + \" only\"\nprint(\"Before:\", old)\nprint(\"Now:\", tag)",
+   "hint": [
+    "When must old get its value: before or after the +?",
+    "old को value कब मिलनी चाहिए: + से पहले या बाद में?"
+   ],
+   "cases": [
+    {
+     "tag": "\"Rs 25\""
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "acro",
+   "title": [
+    "The secret last letters",
+    "आख़िरी अक्षरों का राज़"
+   ],
+   "text": [
+    "Take the last letter of every word. At the moment only one letter is left at the end.",
+    "हर शब्द का आख़िरी अक्षर लीजिए। अभी अंत में एक ही अक्षर बचता है।"
+   ],
+   "start": "words = [\"club\", \"tea\", \"lamp\"]\nanswer = \"\"\nfor word in words:\n    answer = word[-1]\nprint(answer)\n",
+   "solution": "words = [\"club\", \"tea\", \"lamp\"]\nanswer = \"\"\nfor word in words:\n    answer = answer + word[-1]\nprint(answer)",
+   "hint": [
+    "Do not forget the letters that you already have.",
+    "जो अक्षर पहले से हैं, उन्हें मत भूलिए।"
+   ],
+   "cases": [
+    {
+     "words": "[\"book\", \"sofa\", \"arch\"]"
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "family",
+   "title": [
+    "Words that rhyme",
+    "तुक वाले शब्द"
+   ],
+   "text": [
+    "Make fall, tall and wall out of ball. Now the b is still there: fball.",
+    "ball से fall, tall और wall बनाइए। अभी b बना रहता है: fball।"
+   ],
+   "start": "word = \"ball\"\nfor letter in \"ftw\":\n    print(letter + word)\n",
+   "solution": "word = \"ball\"\nfor letter in \"ftw\":\n    print(letter + word[1:])",
+   "hint": [
+    "Which slice leaves out the first letter?",
+    "कौन-सा slice पहला अक्षर छोड़ देता है?"
+   ],
+   "cases": [
+    {
+     "word": "\"bill\""
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "swap",
+   "title": [
+    "Both ends exchanged",
+    "दोनों सिरे बदल दीजिए"
+   ],
+   "text": [
+    "Exchange the first and the last letter. Everything between them stays.",
+    "पहला और आख़िरी अक्षर आपस में बदलिए। बीच का सब वैसा ही रहे।"
+   ],
+   "start": "word = \"parrot\"\nprint(word[-1] + word + word[0])\n",
+   "solution": "word = \"parrot\"\nprint(word[-1] + word[1:-1] + word[0])",
+   "hint": [
+    "The middle is word[1:-1].",
+    "बीच का हिस्सा word[1:-1] है।"
+   ],
+   "cases": [
+    {
+     "word": "\"lemon\""
+    },
+    {
+     "word": "\"go\""
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "like": "seats",
+   "title": [
+    "Hangman",
+    "शब्द पहेली"
+   ],
+   "text": [
+    "Show the guessed letter at every place where it stands. All other places stay a dash.",
+    "अनुमान वाला अक्षर जहाँ-जहाँ है, वहाँ दिखाइए। बाक़ी जगह dash रहे।"
+   ],
+   "start": "word = \"banana\"\nguess = \"a\"\nshown = \"-\" * len(word)\nprint(shown)\n",
+   "solution": "word = \"banana\"\nguess = \"a\"\nshown = \"\"\nfor letter in word:\n    if letter == guess:\n        shown = shown + letter\n    else:\n        shown = shown + \"-\"\nprint(shown)",
+   "hint": [
+    "Begin with an empty string. For every letter add either the letter or a dash.",
+    "ख़ाली string से शुरू कीजिए। हर अक्षर के लिए या तो वही अक्षर जोड़िए, या dash।"
+   ],
+   "cases": [
+    {
+     "guess": "\"n\""
+    },
+    {
+     "word": "\"kite\"",
+     "guess": "\"z\""
+    }
+   ]
+  }
+ ],
+ "hero": "word = \"cake\"\nword = \"l\" + word[1:]\nprint(word)"
+}

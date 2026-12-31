@@ -1,0 +1,1085 @@
+{
+ "updated": "2026-12-31",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "16-minute lesson, then 6 challenges",
+  "16 minute का lesson, फिर 6 challenges"
+ ],
+ "play_input": "",
+ "slug": "upper-lower-title-and-strip",
+ "title": "Python upper(), lower(), title() and strip(): clean up text",
+ "name": "upper(), lower(), title() and strip()",
+ "description": "Change small and capital letters and cut off spaces at the ends, so that two answers can be compared fairly. Animation, 6 programs and 6 challenges. Free, English and Hindi.",
+ "h1": [
+  "Clean the text first",
+  "पहले text साफ़ कीजिए"
+ ],
+ "dek": [
+  "People type in capitals, in small letters and with extra spaces. Four small tools bring order into it.",
+  "कोई बड़े अक्षरों में लिखता है, कोई छोटे में, कोई फ़ालतू space छोड़ देता है। चार छोटे औज़ार सब ठीक कर देते हैं।"
+ ],
+ "need": [
+  "You should know strings, == and that a string cannot be changed.",
+  "आपको strings, == आने चाहिए, और यह कि string बदली नहीं जा सकती।"
+ ],
+ "explain": [
+  "A tool that hangs on the string",
+  "string से जुड़ा औज़ार"
+ ],
+ "intro": [
+  [
+   "Tools that belong to a value are called methods. You write a dot after the string, the name and brackets: city.upper(). The brackets are needed even when they are empty.",
+   "जो औज़ार किसी value के साथ आते हैं, उन्हें method कहते हैं। string के बाद dot, फिर नाम और brackets: city.upper()। brackets ख़ाली हों, तब भी ज़रूरी हैं।"
+  ],
+  [
+   "upper() gives capital letters, lower() small letters, title() a capital at the start of every word. strip() takes away spaces at both ends, but never in the middle.",
+   "upper() सब बड़े अक्षर देता है, lower() सब छोटे, और title() हर शब्द का पहला अक्षर बड़ा। strip() दोनों सिरों के spaces हटाता है, बीच के कभी नहीं।"
+  ],
+  [
+   "All four give you a new string. If you want to keep it, store it: city = city.upper().",
+   "चारों नई string देते हैं। रखनी हो, तो रख लीजिए: city = city.upper()।"
+  ]
+ ],
+ "anatomy": {
+  "code": "answer.strip().lower()",
+  "parts": [
+   [
+    "answer",
+    [
+     "The string you begin with. It stays as it is.",
+     "शुरू वाली string। यह वैसी ही रहती है।"
+    ]
+   ],
+   [
+    ".strip()",
+    [
+     "First cut off the spaces at the ends.",
+     "पहले सिरों के spaces हटाओ।"
+    ]
+   ],
+   [
+    ".lower()",
+    [
+     "Then make the result small. Methods work from left to right.",
+     "फिर नतीजे को छोटे अक्षरों में बदलो। methods बाएँ से दाएँ चलते हैं।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "Four tools, one text",
+   "चार औज़ार, एक text"
+  ],
+  "text": [
+   "text = \" new DELHI \" with a space at both ends.",
+   "text = \" new DELHI \", दोनों सिरों पर एक-एक space।"
+  ],
+  "rows": [
+   [
+    "text.strip()",
+    [
+     "new DELHI"
+    ]
+   ],
+   [
+    "text.strip().upper()",
+    [
+     "NEW DELHI"
+    ]
+   ],
+   [
+    "text.strip().lower()",
+    [
+     "new delhi"
+    ]
+   ],
+   [
+    "text.strip().title()",
+    [
+     "New Delhi"
+    ]
+   ],
+   [
+    "len(text)",
+    [
+     "11"
+    ]
+   ],
+   [
+    "len(text.strip())",
+    [
+     "9"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "city = \"patna\"\ncity.upper()\nprint(city)",
+   "good": "city = \"patna\"\ncity = city.upper()\nprint(city)",
+   "text": [
+    "upper() gives a new string. If you do not store it, city stays patna. There is no error message.",
+    "upper() नई string देता है। उसे रखा नहीं, तो city में patna ही रहता है। कोई error भी नहीं आता।"
+   ]
+  },
+  {
+   "bad": "city = \"patna\"\nprint(city.upper)",
+   "good": "city = \"patna\"\nprint(city.upper())",
+   "text": [
+    "Without the brackets the tool is not used. Python only prints something like <built-in method upper ...>.",
+    "brackets के बिना औज़ार चलता ही नहीं। Python बस <built-in method upper ...> जैसा कुछ छाप देता है।"
+   ]
+  },
+  {
+   "bad": "note = \"it's mum's day\"\nprint(note.title())",
+   "good": "note = \"it's mum's day\"\nprint(note[0].upper() + note[1:])",
+   "text": [
+    "title() begins a new word after every sign that is not a letter: It'S Mum'S Day. For one capital at the start use index 0.",
+    "title() हर ऐसे चिह्न के बाद नया शब्द मानता है, जो अक्षर नहीं: It'S Mum'S Day। सिर्फ़ शुरू का अक्षर बड़ा चाहिए, तो index 0 लीजिए।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "scene",
+  "look": "strip",
+  "title": [
+   "See which letters change",
+   "देखिए कौन-से अक्षर बदलते हैं"
+  ],
+  "lead": [
+   "The yellow letters are the ones that the tool changes. Type your own text with capitals and spaces.",
+   "पीले अक्षर वे हैं, जिन्हें औज़ार बदलता है। अपना text लिखिए, बड़े अक्षर और spaces भी डालिए।"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "Capital or small",
+     "बड़े या छोटे"
+    ],
+    "code": "text = \"{t}\"\nprint(text.upper())\nprint(text.lower())\nprint(text.title())\nprint(text)",
+    "fields": [
+     {
+      "id": "t",
+      "label": [
+       "text",
+       "text"
+      ],
+      "value": "puri EXPRESS",
+      "max": 13
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "The text as somebody typed it.",
+       "text, जैसा किसी ने लिखा।"
+      ],
+      "set": {
+       "text": "\"{t}\""
+      },
+      "strip": {
+       "rows": [
+        [
+         "text",
+         "{t}",
+         "0",
+         ""
+        ]
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "Every letter becomes a *capital*. Digits and spaces stay.",
+       "हर अक्षर *बड़ा* हो जाता है। अंक और spaces वैसे ही रहते हैं।"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "text",
+         "{t}",
+         "0",
+         "{=[...t].map((x,i)=>x!==(t.toUpperCase())[i]?i:'').filter(x=>x!=='').join(',')}"
+        ],
+        [
+         "upper()",
+         "{=t.toUpperCase()}",
+         "0",
+         "{=[...t].map((x,i)=>x!==(t.toUpperCase())[i]?i:'').filter(x=>x!=='').join(',')}",
+         "ok"
+        ]
+       ]
+      },
+      "out": "{=t.toUpperCase()}\n"
+     },
+     {
+      "l": 3,
+      "say": [
+       "Every letter becomes *small*.",
+       "हर अक्षर *छोटा* हो जाता है।"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "text",
+         "{t}",
+         "0",
+         "{=[...t].map((x,i)=>x!==(t.toLowerCase())[i]?i:'').filter(x=>x!=='').join(',')}"
+        ],
+        [
+         "lower()",
+         "{=t.toLowerCase()}",
+         "0",
+         "{=[...t].map((x,i)=>x!==(t.toLowerCase())[i]?i:'').filter(x=>x!=='').join(',')}",
+         "ok"
+        ]
+       ]
+      },
+      "out": "{=t.toLowerCase()}\n"
+     },
+     {
+      "l": 4,
+      "say": [
+       "The *first letter of each word* is a capital, the others are small.",
+       "*हर शब्द का पहला अक्षर* बड़ा, बाक़ी छोटे।"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "text",
+         "{t}",
+         "0",
+         "{=[...t].map((x,i)=>x!==(t.toLowerCase().replace(/(^|[^a-z])([a-z])/g,(m,p,q)=>p+q.toUpperCase()))[i]?i:'').filter(x=>x!=='').join(',')}"
+        ],
+        [
+         "title()",
+         "{=t.toLowerCase().replace(/(^|[^a-z])([a-z])/g,(m,p,q)=>p+q.toUpperCase())}",
+         "0",
+         "{=[...t].map((x,i)=>x!==(t.toLowerCase().replace(/(^|[^a-z])([a-z])/g,(m,p,q)=>p+q.toUpperCase()))[i]?i:'').filter(x=>x!=='').join(',')}",
+         "ok"
+        ]
+       ]
+      },
+      "out": "{=t.toLowerCase().replace(/(^|[^a-z])([a-z])/g,(m,p,q)=>p+q.toUpperCase())}\n"
+     },
+     {
+      "l": 5,
+      "say": [
+       "And the text itself? It was *never changed*.",
+       "और text ख़ुद? वह *बदला ही नहीं*।"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "text",
+         "{t}",
+         "0",
+         ""
+        ]
+       ]
+      },
+      "out": "{t}\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "Spaces at the ends",
+     "सिरों के spaces"
+    ],
+    "code": "text = \"{a}ice tea{b}\"\nprint(len(text))\nclean = text.strip()\nprint(len(clean))\nprint(clean)",
+    "fields": [
+     {
+      "id": "a",
+      "label": [
+       "In front",
+       "आगे"
+      ],
+      "value": "  ",
+      "pick": [
+       [
+        "  ",
+        "2 spaces"
+       ],
+       [
+        " ",
+        "1 space"
+       ],
+       [
+        "",
+        "0 spaces"
+       ]
+      ]
+     },
+     {
+      "id": "b",
+      "label": [
+       "Behind",
+       "पीछे"
+      ],
+      "value": " ",
+      "pick": [
+       [
+        " ",
+        "1 space"
+       ],
+       [
+        "   ",
+        "3 spaces"
+       ],
+       [
+        "",
+        "0 spaces"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "You do not see spaces on the screen, but they are signs too.",
+       "screen पर spaces दिखते नहीं, पर वे भी चिह्न हैं।"
+      ],
+      "set": {
+       "text": "\"{=(a+\"ice tea\"+b).replace(/ /g,\" \")}\""
+      },
+      "strip": {
+       "rows": [
+        [
+         "text",
+         "{=(a+\"ice tea\"+b).replace(/^ +| +$/g,m=>\"·\".repeat(m.length))}",
+         "0",
+         ""
+        ]
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "All together: *{=a.length+7+b.length}* signs.",
+       "कुल मिलाकर *{=a.length+7+b.length}* चिह्न।"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "text",
+         "{=(a+\"ice tea\"+b).replace(/^ +| +$/g,m=>\"·\".repeat(m.length))}",
+         "0",
+         ""
+        ]
+       ]
+      },
+      "out": "{=a.length+7+b.length}\n"
+     },
+     {
+      "l": 3,
+      "say": [
+       "strip() takes away {=a.length+b.length?'the spaces *at both ends*':'nothing, because the ends are *already clean*'}. The space in the middle stays.",
+       "strip() {=a.length+b.length?'*दोनों सिरों* के spaces हटाता है':'कुछ नहीं हटाता, क्योंकि सिरे *पहले से साफ़* हैं'}। बीच का space रहता है।"
+      ],
+      "set": {
+       "clean": "\"ice tea\""
+      },
+      "strip": {
+       "rows": [
+        [
+         "text",
+         "{=(a+\"ice tea\"+b).replace(/^ +| +$/g,m=>\"·\".repeat(m.length))}",
+         "0",
+         "{=[...(a+\"ice tea\"+b)].map((x,i)=>i<a.length||i>=a.length+7?i:\"\").filter(x=>x!==\"\").join(\",\")}"
+        ],
+        [
+         "clean",
+         "ice tea",
+         "{=a.length}",
+         "",
+         "ok"
+        ]
+       ]
+      }
+     },
+     {
+      "l": 4,
+      "say": [
+       "Seven signs are left.",
+       "सात चिह्न बचे।"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "clean",
+         "ice tea",
+         "{=a.length}",
+         "",
+         "ok"
+        ]
+       ]
+      },
+      "out": "7\n"
+     },
+     {
+      "l": 5,
+      "say": [
+       "Ready to compare or to store.",
+       "अब मिलाने या रखने के लिए तैयार।"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "clean",
+         "ice tea",
+         "{=a.length}",
+         "",
+         "ok"
+        ]
+       ]
+      },
+      "out": "ice tea\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "A fair comparison",
+     "बराबरी की तुलना"
+    ],
+    "code": "answer = \"{t}\"\nprint(answer == \"yes\")\nanswer = answer.strip().lower()\nprint(answer == \"yes\")",
+    "fields": [
+     {
+      "id": "t",
+      "label": [
+       "answer",
+       "answer"
+      ],
+      "value": " YES ",
+      "pick": [
+       [
+        " YES ",
+        "\" YES \""
+       ],
+       [
+        "Yes",
+        "\"Yes\""
+       ],
+       [
+        "yes",
+        "\"yes\""
+       ],
+       [
+        "y e s",
+        "\"y e s\""
+       ],
+       [
+        "yess",
+        "\"yess\""
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "So the answer came in.",
+       "जवाब ऐसा आया।"
+      ],
+      "set": {
+       "answer": "\"{=t.replace(/ /g,\" \")}\""
+      },
+      "strip": {
+       "rows": [
+        [
+         "answer",
+         "{=t.replace(/^ +| +$/g,m=>\"·\".repeat(m.length))}",
+         "0",
+         ""
+        ]
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "== is strict: every sign must be equal. *{=t==='yes'?'True':'False'}*.",
+       "== बहुत सख़्त है: हर चिह्न एक जैसा होना चाहिए। *{=t==='yes'?'True':'False'}*।"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "answer",
+         "{=t.replace(/^ +| +$/g,m=>\"·\".repeat(m.length))}",
+         "0",
+         "",
+         "{=t==='yes'?'ok':'no'}"
+        ],
+        [
+         "wanted",
+         "yes",
+         "0",
+         ""
+        ]
+       ]
+      },
+      "out": "{=t==='yes'?'True':'False'}\n"
+     },
+     {
+      "l": 3,
+      "say": [
+       "First the ends, then small letters.",
+       "पहले सिरे साफ़, फिर छोटे अक्षर।"
+      ],
+      "set": {
+       "answer": "\"{=t.trim().toLowerCase()}\""
+      },
+      "strip": {
+       "rows": [
+        [
+         "answer",
+         "{=t.trim().toLowerCase()}",
+         "0",
+         "",
+         "ok"
+        ]
+       ]
+      }
+     },
+     {
+      "l": 4,
+      "say": [
+       "Now it is fair: *True*.",
+       "अब तुलना बराबरी की है: *True*।"
+      ],
+      "when": "t.trim().toLowerCase()==='yes'",
+      "strip": {
+       "rows": [
+        [
+         "answer",
+         "{=t.trim().toLowerCase()}",
+         "0",
+         "",
+         "ok"
+        ],
+        [
+         "wanted",
+         "yes",
+         "0",
+         ""
+        ]
+       ]
+      },
+      "out": "True\n"
+     },
+     {
+      "l": 4,
+      "say": [
+       "Still *False*. Spaces in the middle and extra letters are not repaired.",
+       "अब भी *False*। बीच के spaces और फ़ालतू अक्षर ठीक नहीं होते।"
+      ],
+      "when": "t.trim().toLowerCase()!=='yes'",
+      "strip": {
+       "rows": [
+        [
+         "answer",
+         "{=t.trim().toLowerCase()}",
+         "0",
+         "",
+         "no"
+        ],
+        [
+         "wanted",
+         "yes",
+         "0",
+         ""
+        ]
+       ]
+      },
+      "out": "False\n"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "banner",
+   "level": 1,
+   "title": [
+    "A sign for the sports day",
+    "sports day का board"
+   ],
+   "goal": [
+    "The same text in three styles, without typing it three times.",
+    "एक ही text तीन तरह से, तीन बार लिखे बिना।"
+   ],
+   "code": "text = \"sports day\"\nprint(text.upper() + \"!\")\nprint(text.title())\nprint(text.upper().lower())",
+   "lines": [
+    [
+     1,
+     [
+      "All small.",
+      "सब छोटे अक्षर।"
+     ]
+    ],
+    [
+     2,
+     [
+      "SPORTS DAY!",
+      "SPORTS DAY!"
+     ]
+    ],
+    [
+     3,
+     [
+      "Sports Day",
+      "Sports Day"
+     ]
+    ],
+    [
+     4,
+     [
+      "First big, then small: we are back at the start.",
+      "पहले बड़े, फिर छोटे: वापस वहीं पहुँच गए।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "names",
+   "level": 1,
+   "title": [
+    "Tidy the guest list",
+    "मेहमानों की सूची सँवारिए"
+   ],
+   "goal": [
+    "The names were typed in a hurry. strip() and title() make them look alike.",
+    "नाम जल्दी में लिखे गए थे। strip() और title() से सब एक जैसे दिखते हैं।"
+   ],
+   "code": "guests = [\"  meena rao\", \"ARJUN das \", \"Farida KHAN\"]\nfor guest in guests:\n    print(guest.strip().title())",
+   "lines": [
+    [
+     1,
+     [
+      "Spaces and capitals everywhere.",
+      "जहाँ-तहाँ spaces और बड़े अक्षर।"
+     ]
+    ],
+    [
+     2,
+     [
+      "One guest at a time.",
+      "एक-एक मेहमान।"
+     ]
+    ],
+    [
+     3,
+     [
+      "First the spaces, then the capitals.",
+      "पहले spaces, फिर बड़े अक्षर।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "quiz",
+   "level": 2,
+   "title": [
+    "A quiz that is not too strict",
+    "quiz, जो ज़्यादा सख़्त न हो"
+   ],
+   "goal": [
+    "Delhi, DELHI and delhi with a space are all right. Clean the answer before you compare.",
+    "Delhi, DELHI, या space वाला delhi, सब सही हैं। मिलाने से पहले जवाब साफ़ कीजिए।"
+   ],
+   "code": "answers = [\"Delhi\", \"DELHI \", \"delhi\", \"Dehli\"]\npoints = 0\nfor answer in answers:\n    if answer.strip().lower() == \"delhi\":\n        points = points + 1\n    else:\n        print(\"Not right:\", answer)\nprint(\"Points:\", points)",
+   "lines": [
+    [
+     1,
+     [
+      "Four answers.",
+      "चार जवाब।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The counter.",
+      "गिनती।"
+     ]
+    ],
+    [
+     3,
+     [
+      "One answer at a time.",
+      "एक-एक जवाब।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Compare small letters with small letters.",
+      "छोटे अक्षरों को छोटे अक्षरों से मिलाइए।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Three of them are right.",
+      "इनमें से तीन सही हैं।"
+     ]
+    ],
+    [
+     7,
+     [
+      "A real spelling mistake stays a mistake.",
+      "असली spelling की ग़लती ग़लती ही रहती है।"
+     ]
+    ],
+    [
+     8,
+     [
+      "3",
+      "3"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "ends",
+   "level": 2,
+   "title": [
+    "Only one side, or other signs",
+    "सिर्फ़ एक तरफ़, या दूसरे चिह्न"
+   ],
+   "goal": [
+    "lstrip() cleans the left end, rstrip() the right one. In the brackets you can name the signs that must go.",
+    "lstrip() बायाँ सिरा साफ़ करता है, rstrip() दायाँ। brackets में वे चिह्न लिख सकते हैं, जिन्हें हटाना है।"
+   ],
+   "code": "code = \"00420\"\nprint(code.lstrip(\"0\"))\nshout = \"Goal!!!\"\nprint(shout.rstrip(\"!\"))\ntitle = \"** Offer **\"\nprint(title.strip(\"* \"))",
+   "lines": [
+    [
+     1,
+     [
+      "Zeros in front and one at the end.",
+      "आगे शून्य, और एक आख़िर में भी।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Only the left end: 420.",
+      "सिर्फ़ बायाँ सिरा: 420।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Three signs too many.",
+      "तीन चिह्न ज़्यादा।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Only the right end.",
+      "सिर्फ़ दायाँ सिरा।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Stars and spaces.",
+      "तारे और spaces।"
+     ]
+    ],
+    [
+     6,
+     [
+      "Both signs go, at both ends.",
+      "दोनों चिह्न, दोनों सिरों से हट गए।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "twice",
+   "level": 3,
+   "title": [
+    "Is this name already there?",
+    "क्या यह नाम पहले से है?"
+   ],
+   "goal": [
+    "For a computer Riya and riya are two people. Keep the clean form in a second list and look there.",
+    "computer के लिए Riya और riya दो अलग लोग हैं। साफ़ रूप को दूसरी list में रखिए और वहीं देखिए।"
+   ],
+   "code": "typed = [\"Riya\", \"riya \", \"Kabir\", \"RIYA\"]\nseen = []\nfor name in typed:\n    clean = name.strip().lower()\n    if clean in seen:\n        print(\"Already there:\", clean.title())\n    else:\n        seen.append(clean)\nprint(\"People:\", len(seen))",
+   "lines": [
+    [
+     1,
+     [
+      "Four entries.",
+      "चार entries।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Clean names that we know.",
+      "साफ़ नाम, जो हमें पता हैं।"
+     ]
+    ],
+    [
+     3,
+     [
+      "One entry at a time.",
+      "एक-एक entry।"
+     ]
+    ],
+    [
+     4,
+     [
+      "One form for everybody.",
+      "सबके लिए एक ही रूप।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Do we know it?",
+      "क्या यह पहले से है?"
+     ]
+    ],
+    [
+     6,
+     [
+      "Riya comes three times.",
+      "Riya तीन बार आता है।"
+     ]
+    ],
+    [
+     8,
+     [
+      "A new person.",
+      "नया व्यक्ति।"
+     ]
+    ],
+    [
+     9,
+     [
+      "Only two people.",
+      "असल में सिर्फ़ दो लोग।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "sentence",
+   "level": 4,
+   "title": [
+    "Repair a whole message",
+    "पूरा message ठीक कीजिए"
+   ],
+   "goal": [
+    "Spaces at the ends, capitals everywhere, no full stop. Three small repairs, one after the other.",
+    "सिरों पर spaces, हर जगह बड़े अक्षर, और अंत में full stop नहीं। एक-एक करके तीन छोटी मरम्मत।"
+   ],
+   "code": "message = \"  THE BUS LEAVES AT 6 AM \"\nmessage = message.strip().lower()\nmessage = message[0].upper() + message[1:]\nif message[-1] != \".\":\n    message = message + \".\"\nprint(message)",
+   "lines": [
+    [
+     1,
+     [
+      "Somebody forgot the caps lock key.",
+      "कोई caps lock बंद करना भूल गया।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Clean and small.",
+      "साफ़ और छोटे अक्षर।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Only the first letter becomes a capital.",
+      "सिर्फ़ पहला अक्षर बड़ा होता है।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Is a full stop there?",
+      "क्या full stop है?"
+     ]
+    ],
+    [
+     5,
+     [
+      "No, so add it.",
+      "नहीं है, तो जोड़ दीजिए।"
+     ]
+    ],
+    [
+     6,
+     [
+      "The bus leaves at 6 am.",
+      "The bus leaves at 6 am."
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# Add spaces inside the quotes. Which ones does strip() remove?\ntext = \"  gOOD   mORNING  \"\nprint(text.strip())\nprint(text.strip().title())\nprint(text)",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "banner",
+   "title": [
+    "Shout it",
+    "ज़ोर से लिखिए"
+   ],
+   "text": [
+    "The warning must be in capitals. The program runs, but nothing has changed.",
+    "चेतावनी बड़े अक्षरों में होनी चाहिए। program चलता है, पर कुछ बदला नहीं।"
+   ],
+   "start": "warning = \"wet floor\"\nwarning.upper()\nprint(warning)\n",
+   "solution": "warning = \"wet floor\"\nwarning = warning.upper()\nprint(warning)",
+   "hint": [
+    "upper() gives a new string. Where does it go?",
+    "upper() नई string देता है। वह जाती कहाँ है?"
+   ],
+   "cases": [
+    {
+     "warning": "\"mind the gap\""
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "names",
+   "title": [
+    "A name for the certificate",
+    "certificate पर नाम"
+   ],
+   "text": [
+    "No space at the ends, and a capital at the start of each word.",
+    "सिरों पर कोई space नहीं, और हर शब्द का पहला अक्षर बड़ा।"
+   ],
+   "start": "name = \"  lakshmi NAIR \"\nprint(\"[\" + name + \"]\")\n",
+   "solution": "name = \"  lakshmi NAIR \"\nname = name.strip().title()\nprint(\"[\" + name + \"]\")",
+   "hint": [
+    "Two methods, one after the other. The square brackets show you if a space is left.",
+    "दो methods, एक के बाद एक। चौकोर brackets से दिखेगा कि space बचा है या नहीं।"
+   ],
+   "cases": [
+    {
+     "name": "\"SOHAN lal\""
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "quiz",
+   "title": [
+    "Yes in every form",
+    "yes, चाहे जैसे लिखा हो"
+   ],
+   "text": [
+    "Yes, YES and yes with spaces must all open the door.",
+    "Yes, YES, या spaces वाला yes, सबसे दरवाज़ा खुलना चाहिए।"
+   ],
+   "start": "answer = \" Yes \"\nif answer == \"yes\":\n    print(\"The door opens\")\nelse:\n    print(\"The door stays closed\")\n",
+   "solution": "answer = \" Yes \"\nif answer.strip().lower() == \"yes\":\n    print(\"The door opens\")\nelse:\n    print(\"The door stays closed\")",
+   "hint": [
+    "Clean the answer on the left side of ==.",
+    "== के बाईं तरफ़ जवाब साफ़ कीजिए।"
+   ],
+   "cases": [
+    {
+     "answer": "\"YES\""
+    },
+    {
+     "answer": "\"no\""
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "ends",
+   "title": [
+    "Take off the stars",
+    "तारे हटाइए"
+   ],
+   "text": [
+    "Remove the # signs at both ends. The # in the middle must stay.",
+    "दोनों सिरों के # हटाइए। बीच वाला # रहना चाहिए।"
+   ],
+   "start": "line = \"###Room #4###\"\nprint(line.strip())\n",
+   "solution": "line = \"###Room #4###\"\nprint(line.strip(\"#\"))",
+   "hint": [
+    "Write the sign that must go between the brackets.",
+    "जो चिह्न हटाना है, उसे brackets में लिखिए।"
+   ],
+   "cases": [
+    {
+     "line": "\"#Menu#\""
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "twice",
+   "title": [
+    "Two emails or one?",
+    "दो emails या एक?"
+   ],
+   "text": [
+    "For most mail services small and capital letters make no difference. Are these two the same address?",
+    "ज़्यादातर mail services में छोटे-बड़े अक्षरों से फ़र्क़ नहीं पड़ता। क्या ये दोनों एक ही पता हैं?"
+   ],
+   "start": "first = \"Asha@Example.com\"\nsecond = \"asha@example.com \"\nprint(\"Same:\", first == second)\n",
+   "solution": "first = \"Asha@Example.com\"\nsecond = \"asha@example.com \"\nprint(\"Same:\", first.strip().lower() == second.strip().lower())",
+   "hint": [
+    "Clean both sides in the same way.",
+    "दोनों तरफ़ को एक ही तरह साफ़ कीजिए।"
+   ],
+   "cases": [
+    {
+     "second": "\"usha@example.com\""
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "like": "sentence",
+   "title": [
+    "A capital for every sentence",
+    "हर वाक्य का पहला अक्षर बड़ा"
+   ],
+   "text": [
+    "Every sentence in the list needs a capital at the start. The rest must stay as it is: PIN must not become Pin.",
+    "list के हर वाक्य का पहला अक्षर बड़ा चाहिए। बाक़ी वैसा ही रहे: PIN का Pin नहीं बनना चाहिए।"
+   ],
+   "start": "sentences = [\"hide your PIN.\", \" lock the ATM door.\"]\nfor sentence in sentences:\n    print(sentence.title())\n",
+   "solution": "sentences = [\"hide your PIN.\", \" lock the ATM door.\"]\nfor sentence in sentences:\n    sentence = sentence.strip()\n    print(sentence[0].upper() + sentence[1:])",
+   "hint": [
+    "First strip(), then sentence[0].upper() + sentence[1:].",
+    "पहले strip(), फिर sentence[0].upper() + sentence[1:]।"
+   ],
+   "cases": [
+    {
+     "sentences": "[\"call the NCC office. \"]"
+    }
+   ]
+  }
+ ],
+ "hero": "text = \"  puri EXPRESS \"\ntext = text.strip()\nprint(text.title())"
+}

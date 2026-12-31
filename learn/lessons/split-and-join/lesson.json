@@ -1,0 +1,987 @@
+{
+ "updated": "2026-12-31",
+ "level": [
+  "Beginner level",
+  "Beginner level"
+ ],
+ "time": [
+  "16-minute lesson, then 6 challenges",
+  "16 minute का lesson, फिर 6 challenges"
+ ],
+ "play_input": "",
+ "slug": "split-and-join",
+ "title": "Python split() and join(): text to list and back",
+ "name": "split() and join()",
+ "description": "Cut a sentence into words, read a line with commas and glue the pieces together again. Animation, 6 programs and 6 challenges. Free, English and Hindi.",
+ "h1": [
+  "Scissors and glue",
+  "कैंची और गोंद"
+ ],
+ "dek": [
+  "split() cuts a text into a list of pieces. join() glues a list together into one text.",
+  "split() text को काटकर टुकड़ों की list बनाता है। join() list को जोड़कर एक text बनाता है।"
+ ],
+ "need": [
+  "You should know strings, for loops and lists with square brackets.",
+  "आपको strings, for loop और चौकोर brackets वाली list आनी चाहिए।"
+ ],
+ "explain": [
+  "One text, many pieces",
+  "एक text, कई टुकड़े"
+ ],
+ "intro": [
+  [
+   "text.split() cuts at the spaces. Several spaces count as one cut, so you never get empty pieces. text.split(\",\") cuts at every comma, and the comma itself is gone.",
+   "text.split() spaces पर काटता है। कई spaces हों, तब भी एक ही कट लगता है, इसलिए ख़ाली टुकड़े नहीं बनते। text.split(\",\") हर comma पर काटता है, और comma ख़ुद ग़ायब हो जाता है।"
+  ],
+  [
+   "join() belongs to the glue, not to the list: \", \".join(names). The text before the dot comes between the pieces.",
+   "join() गोंद का method है, list का नहीं: \", \".join(names)। dot से पहले का text टुकड़ों के बीच में आता है।"
+  ],
+  [
+   "The pieces of split() are always strings, also when they look like numbers. And join() takes only strings.",
+   "split() के टुकड़े हमेशा strings होते हैं, चाहे numbers जैसे दिखें। और join() भी सिर्फ़ strings लेता है।"
+  ]
+ ],
+ "anatomy": {
+  "code": "\" - \".join(text.split(\",\"))",
+  "parts": [
+   [
+    "\" - \"",
+    [
+     "The glue. It comes only between the pieces.",
+     "गोंद। यह सिर्फ़ टुकड़ों के बीच में लगता है।"
+    ]
+   ],
+   [
+    ".join(",
+    [
+     "Glue the list together into one text.",
+     "list को जोड़कर एक text बनाओ।"
+    ]
+   ],
+   [
+    "text.split(",
+    [
+     "First the brackets inside: cut the text.",
+     "पहले अंदर का हिस्सा: text काटो।"
+    ]
+   ],
+   [
+    "\",\"",
+    [
+     "Where to cut. This sign disappears.",
+     "कहाँ काटना है। यह चिह्न हट जाता है।"
+    ]
+   ]
+  ]
+ },
+ "side": {
+  "title": [
+   "Cut or glue?",
+   "काटें या जोड़ें?"
+  ],
+  "text": [
+   "Say the result before you look.",
+   "देखने से पहले नतीजा बोलिए।"
+  ],
+  "rows": [
+   [
+    "\"a b c\".split()",
+    [
+     "['a', 'b', 'c']"
+    ]
+   ],
+   [
+    "\"a,b,,c\".split(\",\")",
+    [
+     "['a', 'b', '', 'c']"
+    ]
+   ],
+   [
+    "\"6:45\".split(\":\")",
+    [
+     "['6', '45']"
+    ]
+   ],
+   [
+    "\"-\".join([\"x\", \"y\"])",
+    [
+     "x-y"
+    ]
+   ],
+   [
+    "\"\".join([\"x\", \"y\"])",
+    [
+     "xy"
+    ]
+   ],
+   [
+    "len(\"one two\".split())",
+    [
+     "2"
+    ]
+   ]
+  ]
+ },
+ "mistakes": [
+  {
+   "bad": "names = [\"Tara\", \"Dev\"]\nprint(names.join(\", \"))",
+   "good": "names = [\"Tara\", \"Dev\"]\nprint(\", \".join(names))",
+   "text": [
+    "A list has no join, so you get an AttributeError. The glue stands in front.",
+    "list के पास join नहीं होता, इसलिए AttributeError आता है। गोंद आगे लिखा जाता है।"
+   ]
+  },
+  {
+   "bad": "runs = [4, 6, 1]\nprint(\"+\".join(runs))",
+   "good": "runs = [4, 6, 1]\ntexts = [str(run) for run in runs]\nprint(\"+\".join(texts))",
+   "text": [
+    "join() glues only strings. Numbers give a TypeError. Make strings out of them first.",
+    "join() सिर्फ़ strings जोड़ता है। numbers पर TypeError आता है। पहले उन्हें strings बनाइए।"
+   ]
+  },
+  {
+   "bad": "row = \"5,7\"\nparts = row.split(\",\")\nprint(parts[0] + parts[1])",
+   "good": "row = \"5,7\"\na, b = row.split(\",\")\nprint(int(a) + int(b))",
+   "text": [
+    "The pieces are strings, so + writes them side by side: 57. For a sum use int().",
+    "टुकड़े strings हैं, इसलिए + उन्हें साथ-साथ लिख देता है: 57। जोड़ के लिए int() लगाइए।"
+   ]
+  }
+ ],
+ "watch": {
+  "kind": "scene",
+  "look": "strip",
+  "title": [
+   "Cut it, glue it",
+   "काटिए, जोड़िए"
+  ],
+  "lead": [
+   "Change the text and the sign. What happens with two commas side by side?",
+   "text और चिह्न बदलिए। दो comma साथ-साथ हों, तब क्या होता है?"
+  ],
+  "tabs": [
+   {
+    "name": [
+     "split(\",\")",
+     "split(\",\")"
+    ],
+    "code": "line = \"{t}\"\nparts = line.split(\"{s}\")\nprint(parts)\nprint(len(parts))",
+    "fields": [
+     {
+      "id": "t",
+      "label": [
+       "line",
+       "line"
+      ],
+      "value": "salt,oil,dal",
+      "max": 14
+     },
+     {
+      "id": "s",
+      "label": [
+       "Cut at",
+       "कहाँ काटें"
+      ],
+      "value": ",",
+      "pick": [
+       [
+        ",",
+        ","
+       ],
+       [
+        "-",
+        "-"
+       ],
+       [
+        "o",
+        "o"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "One text, one piece.",
+       "एक text, एक ही टुकड़ा।"
+      ],
+      "set": {
+       "line": "\"{t}\""
+      },
+      "strip": {
+       "rows": [
+        [
+         "line",
+         "{t}",
+         "0",
+         ""
+        ]
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "The scissors look for every \"{s}\".",
+       "कैंची हर \"{s}\" ढूँढती है।"
+      ],
+      "when": "t.includes(s)",
+      "strip": {
+       "rows": [
+        [
+         "line",
+         "{t}",
+         "0",
+         "{=[...t].map((x,i)=>x===s?i:'').filter(x=>x!=='').join(',')}"
+        ]
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "Cut! The \"{s}\" is *gone*, and a list is left.",
+       "कट गया! \"{s}\" *हट गया*, और एक list बची।"
+      ],
+      "when": "t.includes(s)",
+      "set": {
+       "parts": "[{=t.split(s).map(x=>qs(x)).join(', ')}]"
+      },
+      "strip": {
+       "rows": [
+        [
+         "line",
+         "{t}",
+         "0",
+         "{=[...t].map((x,i)=>x===s?i:'').filter(x=>x!=='').join(',')}"
+        ],
+        [
+         "parts",
+         "{=t.split(s).map(x=>qs(x)).join('|')+'|'}",
+         "0",
+         "",
+         "ok"
+        ]
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "There is no \"{s}\". You get a list with *one* piece: the whole text.",
+       "\"{s}\" है ही नहीं। list में *एक* ही टुकड़ा मिलता है: पूरा text।"
+      ],
+      "when": "!t.includes(s)",
+      "set": {
+       "parts": "[{=t.split(s).map(x=>qs(x)).join(', ')}]"
+      },
+      "strip": {
+       "rows": [
+        [
+         "line",
+         "{t}",
+         "0",
+         ""
+        ],
+        [
+         "parts",
+         "{=t.split(s).map(x=>qs(x)).join('|')+'|'}",
+         "0",
+         "",
+         "ok"
+        ]
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "Square brackets and quotes: a *list of strings*.{=t.split(s).includes('')?' Between two signs, or at the end, there is an *empty* piece.':''}",
+       "चौकोर brackets और quotes: *strings की list*।{=t.split(s).includes('')?' दो चिह्नों के बीच या सिरे पर एक *ख़ाली* टुकड़ा है।':''}"
+      ],
+      "out": "[{=t.split(s).map(x=>\"'\"+x+\"'\").join(', ')}]\n"
+     },
+     {
+      "l": 4,
+      "say": [
+       "One piece more than there are cuts.",
+       "जितने कट, उससे एक ज़्यादा टुकड़ा।"
+      ],
+      "out": "{=t.split(s).length}\n"
+     }
+    ]
+   },
+   {
+    "name": [
+     "split()",
+     "split()"
+    ],
+    "code": "text = \"{t}\"\nwords = text.split()\nprint(len(words), \"words\")\nprint(words[-1])",
+    "fields": [
+     {
+      "id": "t",
+      "label": [
+       "text",
+       "text"
+      ],
+      "value": "we  play chess",
+      "max": 16
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "Look at the spaces.",
+       "spaces पर ध्यान दीजिए।"
+      ],
+      "when": "t.trim()!==''",
+      "set": {
+       "text": "\"{=t.replace(/ /g,\" \")}\""
+      },
+      "strip": {
+       "rows": [
+        [
+         "text",
+         "{t}",
+         "0",
+         "{=[...t].map((x,i)=>x===' '?i:'').filter(x=>x!=='').join(',')}"
+        ]
+       ]
+      }
+     },
+     {
+      "l": 1,
+      "say": [
+       "Only spaces, or nothing.",
+       "सिर्फ़ spaces, या कुछ भी नहीं।"
+      ],
+      "when": "t.trim()===''",
+      "set": {
+       "text": "\"{=t.replace(/ /g,\" \")}\""
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "With empty brackets split() cuts at spaces. *Several spaces are one cut*, and spaces at the ends do not matter.",
+       "ख़ाली brackets वाला split() spaces पर काटता है। *कई spaces, फिर भी एक ही कट*, और सिरों के spaces से फ़र्क़ नहीं पड़ता।"
+      ],
+      "when": "t.trim()!==''",
+      "set": {
+       "words": "[{=t.trim().split(/ +/).map(x=>qs(x)).join(', ')}]"
+      },
+      "strip": {
+       "rows": [
+        [
+         "words",
+         "{=t.trim().split(/ +/).filter(x=>x).map(x=>qs(x)).join('|')+'|'}",
+         "0",
+         "",
+         "ok"
+        ]
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "No word, so the list is *empty*.",
+       "कोई शब्द नहीं, इसलिए list *ख़ाली* है।"
+      ],
+      "when": "t.trim()===''",
+      "set": {
+       "words": "[]"
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "So you count words.",
+       "शब्द ऐसे गिने जाते हैं।"
+      ],
+      "out": "{=t.trim()===''?0:t.trim().split(/ +/).length} words\n"
+     },
+     {
+      "l": 4,
+      "say": [
+       "The last word.",
+       "आख़िरी शब्द।"
+      ],
+      "when": "t.trim()!==''",
+      "out": "{=t.trim().split(/ +/).pop()}\n"
+     },
+     {
+      "l": 4,
+      "say": [
+       "An empty list has no last word: *IndexError*.",
+       "ख़ाली list में आख़िरी शब्द नहीं होता: *IndexError*।"
+      ],
+      "bad": 1,
+      "when": "t.trim()===''"
+     }
+    ]
+   },
+   {
+    "name": [
+     "join()",
+     "join()"
+    ],
+    "code": "stops = [\"Howrah\", \"Bardhaman\", \"Durgapur\"]\nroute = \"{g}\".join(stops)\nprint(route)",
+    "fields": [
+     {
+      "id": "g",
+      "label": [
+       "The glue",
+       "गोंद"
+      ],
+      "value": " > ",
+      "pick": [
+       [
+        " > ",
+        "\" > \""
+       ],
+       [
+        ", ",
+        "\", \""
+       ],
+       [
+        "",
+        "\"\" (nothing)"
+       ],
+       [
+        " to ",
+        "\" to \""
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "l": 1,
+      "say": [
+       "Three pieces in a list.",
+       "list में तीन टुकड़े।"
+      ],
+      "strip": {
+       "rows": [
+        [
+         "stops",
+         "\"Howrah\"|\"Bardhaman\"|\"Durgapur\"",
+         "0",
+         ""
+        ]
+       ]
+      }
+     },
+     {
+      "l": 2,
+      "say": [
+       "The glue \"{g}\" goes *between* the pieces: two times for three pieces, never at the end.",
+       "गोंद \"{g}\" टुकड़ों के *बीच* में लगता है: तीन टुकड़ों के लिए दो बार, आख़िर में कभी नहीं।"
+      ],
+      "set": {
+       "route": "\"{=[\"Howrah\",\"Bardhaman\",\"Durgapur\"].join(g)}\""
+      },
+      "strip": {
+       "rows": [
+        [
+         "stops",
+         "\"Howrah\"|\"Bardhaman\"|\"Durgapur\"",
+         "0",
+         ""
+        ],
+        [
+         "route",
+         "Howrah|{=g||\"+\"}|Bardhaman|{=g||\"+\"}|Durgapur",
+         "0",
+         "1,3",
+         "ok"
+        ]
+       ]
+      }
+     },
+     {
+      "l": 3,
+      "say": [
+       "Now it is *one* text.",
+       "अब यह *एक* text है।"
+      ],
+      "out": "{=[\"Howrah\",\"Bardhaman\",\"Durgapur\"].join(g)}\n"
+     }
+    ]
+   }
+  ]
+ },
+ "programs": [
+  {
+   "id": "last",
+   "level": 1,
+   "title": [
+    "First name, last name",
+    "पहला नाम, आख़िरी नाम"
+   ],
+   "goal": [
+    "split() gives a list. Index 0 is the first piece, and -1 the last.",
+    "split() एक list देता है। index 0 पहला टुकड़ा है, और -1 आख़िरी।"
+   ],
+   "code": "full = \"Kamala Devi Sharma\"\nparts = full.split()\nprint(parts)\nprint(parts[-1] + \", \" + parts[0])",
+   "lines": [
+    [
+     1,
+     [
+      "Three words.",
+      "तीन शब्द।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Cut at the spaces.",
+      "spaces पर काटिए।"
+     ]
+    ],
+    [
+     3,
+     [
+      "A list of three strings.",
+      "तीन strings की list।"
+     ]
+    ],
+    [
+     4,
+     [
+      "As in a register: Sharma, Kamala",
+      "जैसे register में: Sharma, Kamala"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "route",
+   "level": 1,
+   "title": [
+    "The metro route on one sign",
+    "एक board पर metro का रास्ता"
+   ],
+   "goal": [
+    "join() puts an arrow between the stops, but not at the end.",
+    "join() stops के बीच तीर लगाता है, आख़िर में नहीं।"
+   ],
+   "code": "stops = [\"Park\", \"Market\", \"Museum\", \"Lake\"]\nprint(\" -> \".join(stops))\nprint(\" <- \".join(stops[::-1]))\nprint(\"Stops:\", len(stops))",
+   "lines": [
+    [
+     1,
+     [
+      "Four stops.",
+      "चार stops।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Three arrows.",
+      "तीन तीर।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Lists can be reversed too: the way back.",
+      "list भी उलटी हो सकती है: वापसी का रास्ता।"
+     ]
+    ],
+    [
+     4,
+     [
+      "4",
+      "4"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "csv",
+   "level": 2,
+   "title": [
+    "One line from an Excel file",
+    "Excel file की एक line"
+   ],
+   "goal": [
+    "Many programs save a table as lines with commas. split(\",\") makes columns of them again.",
+    "कई programs table को comma वाली lines में save करते हैं। split(\",\") से फिर columns बन जाते हैं।"
+   ],
+   "code": "line = \"Notebook,45,12\"\nitem, price, number = line.split(\",\")\ntotal = int(price) * int(number)\nprint(item)\nprint(\"Total: Rs\", total)",
+   "lines": [
+    [
+     1,
+     [
+      "Name, price, number of pieces.",
+      "नाम, दाम, कितने।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Three pieces for three names.",
+      "तीन टुकड़े, तीन नामों के लिए।"
+     ]
+    ],
+    [
+     3,
+     [
+      "The pieces are strings, so int().",
+      "टुकड़े strings हैं, इसलिए int()।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Notebook",
+      "Notebook"
+     ]
+    ],
+    [
+     5,
+     [
+      "540",
+      "540"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "sum",
+   "level": 2,
+   "title": [
+    "Add up what somebody typed",
+    "किसी ने जो लिखा, उसे जोड़िए"
+   ],
+   "goal": [
+    "Any number of values in one line. The loop takes each piece and makes a number of it.",
+    "एक line में जितनी चाहें values। loop हर टुकड़े को number बना देता है।"
+   ],
+   "code": "typed = \"120 45 80 5\"\ntotal = 0\nfor piece in typed.split():\n    total = total + int(piece)\nprint(\" + \".join(typed.split()), \"=\", total)",
+   "lines": [
+    [
+     1,
+     [
+      "Four amounts with spaces between them.",
+      "चार रक़में, बीच में spaces।"
+     ]
+    ],
+    [
+     2,
+     [
+      "Start at 0.",
+      "0 से शुरू।"
+     ]
+    ],
+    [
+     3,
+     [
+      "One piece at a time.",
+      "एक-एक टुकड़ा।"
+     ]
+    ],
+    [
+     4,
+     [
+      "A string becomes a number.",
+      "string से number बना।"
+     ]
+    ],
+    [
+     5,
+     [
+      "The sum as you would write it on paper.",
+      "हिसाब, जैसे आप काग़ज़ पर लिखते।"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "spaces",
+   "level": 3,
+   "title": [
+    "Clean up the spaces in the middle",
+    "बीच के spaces भी साफ़"
+   ],
+   "goal": [
+    "strip() cleans only the ends. Cut into words and glue them with one space: everything is tidy.",
+    "strip() सिर्फ़ सिरे साफ़ करता है। शब्दों में काटिए और एक-एक space से जोड़िए: सब साफ़।"
+   ],
+   "code": "text = \"  please   keep  this lane   clear \"\nprint(len(text))\nwords = text.split()\ntidy = \" \".join(words)\nprint(tidy)\nprint(len(text) - len(tidy), \"spaces removed\")",
+   "lines": [
+    [
+     1,
+     [
+      "Too many spaces, everywhere.",
+      "हर जगह फ़ालतू spaces।"
+     ]
+    ],
+    [
+     2,
+     [
+      "35 signs.",
+      "35 चिह्न।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Only the words.",
+      "सिर्फ़ शब्द।"
+     ]
+    ],
+    [
+     4,
+     [
+      "One space between two words.",
+      "दो शब्दों के बीच एक space।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Tidy.",
+      "साफ़-सुथरा।"
+     ]
+    ],
+    [
+     6,
+     [
+      "8",
+      "8"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "attend",
+   "level": 4,
+   "title": [
+    "Who is absent today?",
+    "आज कौन नहीं आया?"
+   ],
+   "goal": [
+    "Two lines of text are enough: all names, and the names of those who came.",
+    "text की दो lines काफ़ी हैं: सबके नाम, और जो आए, उनके नाम।"
+   ],
+   "code": "everyone = \"Anu, Bala, Chitra, Dinesh, Esha\"\ncame = \"Bala, Esha, Anu\"\nabsent = []\nfor name in everyone.split(\", \"):\n    if name not in came.split(\", \"):\n        absent.append(name)\nif len(absent) > 0:\n    print(\"Absent:\", \" and \".join(absent))\nelse:\n    print(\"Everybody is here\")\nprint(\"Present:\", len(came.split(\", \")))",
+   "lines": [
+    [
+     1,
+     [
+      "Five names in one text.",
+      "एक text में पाँच नाम।"
+     ]
+    ],
+    [
+     2,
+     [
+      "The order does not matter.",
+      "क्रम से फ़र्क़ नहीं पड़ता।"
+     ]
+    ],
+    [
+     3,
+     [
+      "Empty at first.",
+      "शुरू में ख़ाली।"
+     ]
+    ],
+    [
+     4,
+     [
+      "Cut at comma and space.",
+      "comma और space पर काटिए।"
+     ]
+    ],
+    [
+     5,
+     [
+      "Look in the list, not in the text.",
+      "text में नहीं, list में देखिए।"
+     ]
+    ],
+    [
+     6,
+     [
+      "Not found: absent.",
+      "नहीं मिला: ग़ैरहाज़िर।"
+     ]
+    ],
+    [
+     7,
+     [
+      "Is anybody missing?",
+      "क्या कोई नहीं आया?"
+     ]
+    ],
+    [
+     8,
+     [
+      "Chitra and Dinesh",
+      "Chitra and Dinesh"
+     ]
+    ],
+    [
+     11,
+     [
+      "3",
+      "3"
+     ]
+    ]
+   ]
+  }
+ ],
+ "play": "# Cut at \"e\", at \" \" and at nothing: split()\ntext = \"tea or  coffee\"\nprint(text.split(\" \"))\nprint(text.split())\nprint(\"+\".join(text.split()))",
+ "tasks": [
+  {
+   "id": "t1",
+   "like": "last",
+   "title": [
+    "How many words?",
+    "कितने शब्द?"
+   ],
+   "text": [
+    "Count the words of the sentence. Now the letters are counted.",
+    "वाक्य के शब्द गिनिए। अभी अक्षर गिने जा रहे हैं।"
+   ],
+   "start": "line = \"The monsoon has come early\"\nprint(\"Words:\", len(line))\n",
+   "solution": "line = \"The monsoon has come early\"\nprint(\"Words:\", len(line.split()))",
+   "hint": [
+    "Cut first, then count the pieces.",
+    "पहले काटिए, फिर टुकड़े गिनिए।"
+   ],
+   "cases": [
+    {
+     "line": "\"So   much  rain\""
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "like": "route",
+   "title": [
+    "Names with commas",
+    "comma वाले नाम"
+   ],
+   "text": [
+    "Show the names as one text: Tara, Dev, Isha. No square brackets.",
+    "नाम एक text में दिखाइए: Tara, Dev, Isha। चौकोर brackets नहीं।"
+   ],
+   "start": "team = [\"Tara\", \"Dev\", \"Isha\"]\nprint(team)\n",
+   "solution": "team = [\"Tara\", \"Dev\", \"Isha\"]\nprint(\", \".join(team))",
+   "hint": [
+    "The glue is \", \" and it stands before .join",
+    "गोंद है \", \" और वह .join से पहले लिखा जाता है।"
+   ],
+   "cases": [
+    {
+     "team": "[\"Om\"]"
+    },
+    {
+     "team": "[\"Raja\", \"Rani\"]"
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "like": "csv",
+   "title": [
+    "Hours and minutes",
+    "घंटे और minute"
+   ],
+   "text": [
+    "How many minutes is 2:35? The program must also work for 10:05.",
+    "2:35 में कितने minute हुए? program 10:05 के लिए भी चलना चाहिए।"
+   ],
+   "start": "time = \"2:35\"\nhours = time[0]\nminutes = time[2:]\nprint(hours * 60 + minutes)\n",
+   "solution": "time = \"2:35\"\nhours, minutes = time.split(\":\")\nprint(int(hours) * 60 + int(minutes))",
+   "hint": [
+    "Cut at \":\" into two names, and use int() for both.",
+    "\":\" पर काटकर दो नामों में रखिए, और दोनों पर int() लगाइए।"
+   ],
+   "cases": [
+    {
+     "time": "\"10:05\""
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "like": "sum",
+   "title": [
+    "The highest score",
+    "सबसे ऊँचा score"
+   ],
+   "text": [
+    "Find the highest number in the text. As a string, 9 comes after 41, and the answer is wrong.",
+    "text में सबसे बड़ा number ढूँढिए। string के रूप में 9, 41 के बाद आता है, इसलिए जवाब ग़लत है।"
+   ],
+   "start": "scores = \"35 9 41 28\"\nbest = \"0\"\nfor piece in scores.split():\n    if piece > best:\n        best = piece\nprint(\"Best:\", best)\n",
+   "solution": "scores = \"35 9 41 28\"\nbest = 0\nfor piece in scores.split():\n    if int(piece) > best:\n        best = int(piece)\nprint(\"Best:\", best)",
+   "hint": [
+    "Compare numbers with numbers: int(piece), and best = 0.",
+    "number को number से मिलाइए: int(piece), और best = 0।"
+   ],
+   "cases": [
+    {
+     "scores": "\"100 99\""
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "like": "spaces",
+   "title": [
+    "A name for a file",
+    "file के लिए नाम"
+   ],
+   "text": [
+    "Make a file name: small letters, and one dash instead of all the spaces.",
+    "file का नाम बनाइए: छोटे अक्षर, और सब spaces की जगह एक dash।"
+   ],
+   "start": "title = \"My  Trip to   Goa\"\nprint(title.replace(\" \", \"-\"))\n",
+   "solution": "title = \"My  Trip to   Goa\"\nprint(\"-\".join(title.lower().split()))",
+   "hint": [
+    "split() treats many spaces as one cut. Then join with \"-\".",
+    "split() कई spaces को एक ही कट मानता है। फिर \"-\" से जोड़िए।"
+   ],
+   "cases": [
+    {
+     "title": "\" Science   Fair \""
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "like": "attend",
+   "title": [
+    "Turn the names around",
+    "नाम पलट दीजिए"
+   ],
+   "text": [
+    "Every entry is \"last name, first name\". Print the first name, a space, and the last name.",
+    "हर entry में पहले उपनाम है, फिर नाम। पहले नाम, फिर space, फिर उपनाम print कीजिए।"
+   ],
+   "start": "people = \"Roy, Mitali; Nair, Suresh\"\nfor person in people.split(\";\"):\n    print(person)\n",
+   "solution": "people = \"Roy, Mitali; Nair, Suresh\"\nfor person in people.split(\"; \"):\n    last, first = person.split(\", \")\n    print(first + \" \" + last)",
+   "hint": [
+    "Cut two times: first at \"; \", then every person at \", \".",
+    "दो बार काटिए: पहले \"; \" पर, फिर हर entry को \", \" पर।"
+   ],
+   "cases": [
+    {
+     "people": "\"Bose, Ananda\""
+    }
+   ]
+  }
+ ],
+ "hero": "line = \"salt,oil,dal\"\nparts = line.split(\",\")\nprint(parts)\nprint(\" + \".join(parts))"
+}
