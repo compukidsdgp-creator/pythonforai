@@ -25,6 +25,7 @@ jobs:
           V=$(curl -s https://f-droid.org/api/v1/packages/com.foxdebug.acode | tee /dev/stderr | python3 -c "import json,sys; print(json.load(sys.stdin)['suggestedVersionCode'])")
           curl -sfL "https://f-droid.org/repo/com.foxdebug.acode_$V.apk" -o /tmp/acode.apk && ls -l /tmp/acode.apk
       - uses: reactivecircus/android-emulator-runner@v2
+        env: {TOKEN: "${{ github.token }}"}
         with:
           api-level: 34
           target: google_apis_playstore
