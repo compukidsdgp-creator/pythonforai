@@ -1,4 +1,11 @@
-typ('script>'); time.sleep(.6); pic("d"); t(274,422,2); print(sh("cat /sdcard/Download/kharcha/index.html")); t(283,63,5); 
-def putin(v):
-    b=find("amount"); tap((b[0]+b[2])/2,(b[1]+b[3])/2); time.sleep(1); typ(v); b=find("Add"); tap((b[0]+b[2])/2,(b[1]+b[3])/2); time.sleep(.8)
-putin("40"); pic("r"); putin("25"); pic("r2"); print(names(False))
+import importlib, sys
+top=subprocess.run(["git","rev-parse","--show-toplevel"],capture_output=True,text=True).stdout.strip()
+U=f"https://x-access-token:{os.environ['TOKEN']}@github.com/{os.environ['GITHUB_REPOSITORY']}" if "os" in globals() else None
+import os
+U=f"https://x-access-token:{os.environ['TOKEN']}@github.com/{os.environ['GITHUB_REPOSITORY']}"
+def reload():
+    subprocess.run(["git","-C",top,"fetch","-q",U,"main"]); subprocess.run(["git","-C",top,"reset","-q","--hard","FETCH_HEAD"])
+    sys.path.insert(0, top+"/studio/record"); import phone; importlib.reload(phone); import film_phone_app; return importlib.reload(film_phone_app)
+F=reload()
+adb("uninstall","com.foxdebug.acode")
+F.before()
