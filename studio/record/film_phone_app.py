@@ -148,7 +148,7 @@ def dark(x, y):
     """Is this switch off?"""
     raw = adb("exec-out", "screencap", out=False)
     r, g, b = raw[len(raw) - 1080 * 2400 * 4 + (y * 1080 + x) * 4:][:3]
-    return not (b > 180 and r < 90)
+    return b - r < 40
 
 
 def settings():
