@@ -1,494 +1,183 @@
 {
  "id": "pfa_phone_app",
- "views": {
-  "stand": [
-   "hook+5.2",
-   [
-    660,
-    60,
-    600,
-    900
-   ]
-  ],
-  "icon": [
-   "hook+8.3",
-   [
-    640,
-    40,
-    640,
-    900
-   ]
-  ],
-  "open": [
-   "hook+11.8",
-   [
-    640,
-    20,
-    640,
-    1000
-   ]
-  ],
-  "parts": [
-   "hook+16",
-   [
-    40,
-    40,
-    1840,
-    940
-   ],
-   1.5
-  ],
-  "chips": [
-   "hook+21",
-   [
-    330,
-    860,
-    1260,
-    200
-   ],
-   0.6
-  ],
-  "lap": [
-   "hook+0.9",
-   [
-    380,
-    60,
-    960,
-    760
-   ]
-  ],
-  "ask": [
-   "demo+3.6",
-   [
-    700,
-    110,
-    520,
-    860
-   ]
-  ],
-  "code": [
-   "demo+7",
-   [
-    620,
-    110,
-    660,
-    840
-   ]
-  ],
-  "live": [
-   "demo+10",
-   [
-    640,
-    110,
-    640,
-    860
-   ]
-  ],
-  "homeic": [
-   "demo+15",
-   [
-    640,
-    110,
-    640,
-    860
-   ]
-  ],
-  "mine": [
-   "demo+20",
-   [
-    640,
-    110,
-    640,
-    860
-   ]
-  ],
-  "prompt": [
-   "prompt+34",
-   [
-    60,
-    385,
-    1080,
-    640
-   ]
-  ],
-  "paste": [
-   "publish+17.5",
-   [
-    70,
-    290,
-    840,
-    710
-   ]
-  ],
-  "pages": [
-   "publish+31",
-   [
-    980,
-    290,
-    840,
-    710
-   ]
-  ],
-  "menu": [
-   "install+9",
-   [
-    80,
-    230,
-    440,
-    800
-   ]
-  ],
-  "ihome": [
-   "install+19.5",
-   [
-    1300,
-    230,
-    400,
-    800
-   ]
-  ],
-  "works": [
-   "mistake+3.2",
-   [
-    90,
-    220,
-    430,
-    800
-   ]
-  ],
-  "dino": [
-   "mistake+9",
-   [
-    90,
-    220,
-    430,
-    800
-   ]
-  ],
-  "noicon": [
-   "mistake+16",
-   [
-    585,
-    390,
-    900,
-    150
-   ]
-  ],
-  "do": [
-   "mistake+24",
-   [
-    1235,
-    725,
-    620,
-    290
-   ]
-  ],
-  "svg": [
-   "fix+27.5",
-   [
-    [
-     50,
-     660,
-     980,
-     290
-    ],
-    [
-     1420,
-     650,
-     370,
-     310
-    ]
-   ]
-  ],
-  "rect": [
-   "fix+24.5",
-   [
-    [
-     50,
-     660,
-     980,
-     290
-    ],
-    [
-     1420,
-     650,
-     370,
-     310
-    ]
-   ]
-  ],
-  "ico": [
-   "fix+27.9",
-   [
-    1420,
-    650,
-    370,
-    310
-   ]
-  ],
-  "files": [
-   "fix+20.8",
-   [
-    1020,
-    240,
-    840,
-    405
-   ]
-  ],
-  "why": [
-   "mistake+16.8",
-   [
-    585,
-    240,
-    1270,
-    460
-   ]
-  ],
-  "air": [
-   "install+34",
-   [
-    1300,
-    230,
-    400,
-    800
-   ]
-  ],
-  "old": [
-   "oldcopy+12.6",
-   [
-    90,
-    225,
-    880,
-    820
-   ]
-  ],
-  "new": [
-   "oldcopy+21.5",
-   [
-    1310,
-    225,
-    420,
-    820
-   ]
-  ],
-  "msg2": [
-   "fix+9.5",
-   [
-    50,
-    240,
-    950,
-    405
-   ]
-  ],
-  "v1": [
-   "code+21",
-   [
-    1490,
-    460,
-    320,
-    590
-   ]
-  ]
- },
+ "views": {},
  "reels": [
   {
    "n": 1,
    "kind": "hook",
-   "title": "Make an app with only your phone 📱 No laptop #shorts",
-   "text": "Tell a free AI chat what app you want, paste its code on GitHub, and add it to your home screen. No laptop and no Play Store.",
+   "title": "No laptop: I wrote this app on my phone 📱 #shorts",
+   "text": "25 lines, one free editor, your own icon. It opens in airplane mode too. Free code, step by step in Hindi.",
    "tags": [
-    "app",
-    "android",
-    "ai",
-    "github",
-    "vibecoding"
+    "appbanao",
+    "mobilecoding",
+    "javascript",
+    "androidapp",
+    "learntocode"
    ],
    "say": [
-    "सिर्फ़ फ़ोन से अपना ऐप बनाइए!",
-    "न लैपटॉप चाहिए, न प्ले स्टोर।",
-    "कोडिंग नहीं आती? वो काम एआई करेगा।",
-    "फ़्री एआई चैट को लिखिए कि कैसा ऐप चाहिए।",
-    "उसका कोड गिटहब पर पेस्ट कीजिए, और लिंक तैयार।",
-    "ऐड टू होम स्क्रीन दबाइए, और ऐप होम स्क्रीन पर आ गया।",
-    "पर इंटरनेट बंद करते ही पहला ऐप खुला ही नहीं। क्यों?",
+    "यह ऐप फ़ोन पर ही लिखा गया है, लैपटॉप के बिना!",
+    "इसका अपना आइकन है।",
+    "एयरप्लेन मोड चालू है, और यह फिर भी खुलता है।",
+    "नया ख़र्चा जोड़िए, और पुराने भी याद रहते हैं।",
+    "कोड? सिर्फ़ पच्चीस लाइनें, एक फ़्री एडिटर में।",
+    "न कोई नया अकाउंट, न एक रुपया।",
+    "आप अपने फ़ोन पर पहला ऐप किस काम का बनाएँगे?",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "Make an app with only your phone",
-    "No laptop. No Play Store",
-    "No coding? AI does it",
-    "Tell AI what app you want",
-    "Paste the code on GitHub",
-    "Add to Home screen",
-    "Internet off. App gone?",
+    "Written on this phone",
+    "Its own icon",
+    "Airplane mode ON. It opens",
+    "It remembers every entry",
+    "25 lines in a free editor",
+    "₹0, no new account",
+    "Your first app?",
     "Full video + free code"
    ],
    "shots": [
     [
-     "stand",
-     "open"
+     "app"
     ],
     [
-     "lap",
      "icon"
     ],
     [
-     "ask",
+     "air",
+     "app"
+    ],
+    [
+     "app"
+    ],
+    [
      "code"
     ],
     [
-     "prompt",
-     "ask"
+     "code"
     ],
     [
-     "paste",
-     "live"
+     "app"
     ],
     [
-     "menu",
-     "ihome"
-    ],
-    [
-     "works",
-     "dino"
-    ],
-    [
-     "parts",
-     "mine"
+     "orange"
     ]
    ]
   },
   {
    "n": 2,
-   "kind": "value",
-   "title": "An app icon in 4 lines of text 🤯 #shorts",
-   "text": "An SVG icon is only text: a size, a dark square and a green rupee sign. You can write it on your phone, without an image editor.",
+   "kind": "mistake",
+   "title": "My app forgot everything after one reload 😱 #shorts",
+   "text": "No error, and still every entry was gone. The reason is one line, and so is the repair: localStorage.",
    "tags": [
-    "svg",
-    "appicon",
-    "webdev",
-    "coding",
-    "codingtips"
+    "javascript",
+    "localstorage",
+    "codingmistakes",
+    "webdevelopment",
+    "learntocode"
    ],
    "say": [
-    "चार लाइन के टेक्स्ट से ऐप का आइकन!",
-    "फ़ोन से ऐप बनाया, पर आइकन की फ़ोटो कहाँ से लाएँ?",
-    "फ़ोटो एडिटर की ज़रूरत ही नहीं है।",
-    "एसवीजी फ़ाइल असल में टेक्स्ट होती है।",
-    "एक लाइन बनाती है गहरे रंग का चौकोर।",
-    "अगली लाइन लिखती है हरा रुपया। बस, आइकन तैयार।",
-    "यही आइकन वाला ऐप बिना इंटरनेट के भी खुलता है। कैसे?",
+    "एक रीलोड, और ऐप सब कुछ भूल गया!",
+    "अभी यहाँ तीन ख़र्चे थे।",
+    "रीलोड किया, तो कुल शून्य। कोई एरर भी नहीं।",
+    "वजह यह लाइन है। पेज खुलते ही लिस्ट फिर ख़ाली।",
+    "इलाज है ब्राउज़र की डायरी, लोकल स्टोरेज।",
+    "हर ख़र्चे के बाद लिखो, और खुलते समय पढ़ो।",
+    "अब रीलोड कीजिए। सब अपनी जगह पर है।",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "App icon in 4 lines of text",
-    "Where do I get an icon?",
-    "No image editor",
-    "SVG is only text",
-    "Line 2: a dark square",
-    "Line 3: a green ₹",
-    "It opens without internet. How?",
+    "One reload. Everything gone",
+    "Three entries",
+    "Total: 0. No error",
+    "let items = [ ]  runs again",
+    "The repair: localStorage",
+    "Write after every entry, read at the start",
+    "Reload again: 215",
     "Full video + free code"
    ],
    "shots": [
     [
-     "ico",
-     "svg"
+     "gone"
     ],
     [
-     "noicon",
-     "v1"
+     "three"
     ],
     [
-     "ico",
-     "rect"
+     "gone"
     ],
     [
-     "files",
-     "svg"
+     "empty"
     ],
     [
-     "rect",
-     "svg"
+     "store"
     ],
     [
-     "svg",
-     "ico"
+     "store"
     ],
     [
-     "homeic",
-     "air"
+     "still"
     ],
     [
-     "open",
-     "parts"
+     "app"
     ]
    ]
   },
   {
    "n": 3,
-   "kind": "teaser",
-   "title": "Internet off, and the AI's app was gone 😳 #shorts",
-   "text": "The first app that AI wrote worked online, but not without internet. One small file, sw.js, keeps a copy on the phone.",
+   "kind": "trick",
+   "title": "Any web page becomes an app icon on Android ✨ #shorts",
+   "text": "Chrome, three dots, Install app. With a small file it even opens without internet.",
    "tags": [
+    "androidtips",
     "pwa",
-    "offline",
-    "ai",
-    "javascript",
-    "webapp"
+    "chrome",
+    "mobilecoding",
+    "javascript"
    ],
    "say": [
-    "इंटरनेट बंद किया, और ऐप ग़ायब!",
-    "एआई का बनाया पहला ऐप ऑनलाइन तो बढ़िया चला।",
-    "पर बिना इंटरनेट के खुला ही नहीं।",
-    "कोड में मत उलझिए। एआई को वही बताइए जो आपने देखा।",
-    "उसकी नई फ़ाइलों में एक ख़ास थी — एस-डब्ल्यू डॉट जेएस।",
-    "यह ऐप की एक कॉपी फ़ोन में रखती है।",
-    "अब ऐप खुलता है। पर फिर एक नई उलझन आई…",
+    "आपका अपना वेब पेज, फ़ोन पर ऐप बन सकता है!",
+    "क्रोम में अपना पेज खोलिए।",
+    "ऊपर तीन डॉट, फिर इंस्टॉल ऐप।",
+    "अब होम स्क्रीन पर जोड़िए।",
+    "यह रहा आपका आइकन।",
+    "खुलता भी पूरी स्क्रीन पर है, ऐप की तरह।",
+    "एक छोटी फ़ाइल जोड़ दें, तो बिना इंटरनेट भी चलता है।",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "Internet off. App gone!",
-    "Online it worked",
-    "No internet: nothing",
-    "Tell AI what you saw",
-    "The key file: sw.js",
-    "A copy stays on the phone",
-    "It opens now. But then…",
+    "Your page becomes an app",
+    "1. Open it in Chrome",
+    "2. Three dots, Install app",
+    "3. Add to home screen",
+    "Your own icon",
+    "Full screen, like an app",
+    "app.js: works offline too",
     "Full video + free code"
    ],
    "shots": [
     [
-     "works",
-     "dino"
+     "icon"
     ],
     [
-     "v1",
-     "works"
+     "chrome"
     ],
     [
-     "dino",
-     "why"
+     "menu"
     ],
     [
-     "do",
-     "msg2"
+     "add"
     ],
     [
-     "files",
-     "live"
+     "icon"
+    ],
+    [
+     "app"
     ],
     [
      "air",
-     "open"
+     "app"
     ],
     [
-     "old",
-     "new"
-    ],
-    [
-     "mine",
-     "parts"
+     "orange"
     ]
    ]
   }
