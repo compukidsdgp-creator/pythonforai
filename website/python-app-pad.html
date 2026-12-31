@@ -46,7 +46,7 @@ for(const [t,f,n] of [["⇥",()=>put("    "),"4 spaces in"],["⇤",less,"4 space
 // ---- code and app
 const show=w=>{const c=w==="code";$("code").hidden=!c;$("app").hidden=c;$("tc").setAttribute("aria-selected",c);$("ta").setAttribute("aria-selected",!c);if(c)lines()};
 $("tc").onclick=()=>show("code");$("ta").onclick=()=>show("app");
-let ctl,stage,mount;
+let ctl,stage,mount,warm=false;
 async function run(){
   if(!src.value.trim()){say("The page is empty. Type your code first.");return}
   keep();src.blur();show("app");const w=$("wait"),t0=performance.now();w.hidden=false;
@@ -54,9 +54,11 @@ async function run(){
   const tick=setInterval(()=>{const s=$("sec");if(s)s.textContent=Math.round((performance.now()-t0)/1000)+" seconds"},500),done=()=>{clearInterval(tick);w.hidden=true;document.documentElement.dataset.ready=Math.round(performance.now()-t0)};
   try{
     mount??=(await import(PKG)).mount;
-    ctl?.unmount();stage?.remove();stage=document.createElement("div");stage.className="stage";$("app").append(stage);      // every run is a new start, like on a server
-    ctl=mount({entrypoint:"app.py",files:{"app.py":src.value},requirements:[],streamlitConfig:{"client.toolbarMode":"viewer"}},stage);
-    const o=new MutationObserver(()=>{if(stage.querySelector("[data-testid=stMainBlockContainer] [data-testid=stElementContainer],[data-testid=stException]")){o.disconnect();done()}});o.observe(stage,{childList:true,subtree:true});
+    const live=()=>!stage.querySelector("[data-testid=stSkeleton],[data-testid=stAppSkeleton]")&&stage.querySelector("[data-testid=stMain] [data-testid=stElementContainer],[data-testid=stException]");
+    if(warm){await ctl.writeFile("app.py",src.value);await new Promise(r=>setTimeout(r,900));done();return}                 // Python is already there: only the file is new, and the app starts again
+    ctl?.unmount();stage?.remove();stage=document.createElement("div");stage.className="stage";$("app").append(stage);
+    ctl=mount({entrypoint:"app.py",files:{"app.py":src.value},requirements:[],streamlitConfig:{"client.toolbarMode":"viewer","server.runOnSave":true}},stage);
+    const o=setInterval(()=>{if(live()){clearInterval(o);warm=true;done()}},300);
   }catch(e){clearInterval(tick);w.innerHTML="<b>It could not start</b><span>Check the internet, then press ▶ Run again.</span>";console.error(e)}
 }
 $("run").onclick=run;
