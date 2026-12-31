@@ -1,1 +1,1 @@
-t(109,453); t(85,182,3); pic("editor"); sh("input swipe 500 1900 500 500 300"); time.sleep(1.5); pic("editor2"); sh("input swipe 500 1900 500 500 300"); time.sleep(1.5); pic("editor3")
+sh("input swipe 500 500 500 2100 200"); sh("input swipe 500 500 500 2100 200"); time.sleep(1.5); t(306,444); t(200,349,2); pic("fs")
