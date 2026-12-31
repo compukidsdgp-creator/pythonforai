@@ -167,7 +167,7 @@ def s4():
 
 
 def s5():
-    line(1); ev("5: typing"); typ('⇤<link rel="stylesheet" href="style.css">'); time.sleep(.4); typ("\n"); time.sleep(.6); ev("5: end"); typ("↓" * 24 + '⇥\n<script src="app.js">⇥'); time.sleep(.8); ev("5: typed"); save(); same(5); time.sleep(1); ev("5: play"); play(4); ev("5: looks", total=total()); put("60"); time.sleep(2); ev("5: done")
+    line(1); ev("5: typing"); typ('⇤<link rel="stylesheet" href="style.css">'); time.sleep(.4); typ("\n"); time.sleep(.6); ev("5: end"); typ("↓" * 24 + '⇥\n<script src="app.js"></script>'); time.sleep(.8); ev("5: typed"); save(); same(5); time.sleep(1); ev("5: play"); play(4); ev("5: looks", total=total()); put("60"); time.sleep(2); ev("5: done")
 
 
 def install():
