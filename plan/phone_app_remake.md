@@ -1,4 +1,4 @@
-# Remake of pfa_phone_app in the locked standard (started 31 Dec 2026, 4 PM; paused 4:30 PM for "Skill to Job", owner's wish)
+# Remake of pfa_phone_app in the locked standard (started 31 Dec 2026, 4 PM; paused 4:30 to 5:50 PM for "Skill to Job", owner's wish; go on in the next video slot, 31 Dec 9:45 PM)
 Idea, tested on a real Android 14 system on GitHub: the student types 25 lines in the free editor Acode, only with the phone. No account, no GitHub, no internet. Then Chrome opens http://127.0.0.1:8158/index.html, menu, "Install app": own icon. Tested: editor killed and airplane mode on, the icon still opens the app with its data. This is the true moment of the video.
 - Kit: projects/kharcha-phone-app/kharcha (style.css, app.js, sw.js, manifest.json, icon.png, check_me.html, steps/, READ_ME_FIRST.txt). 20 tests green.
 - Steps: 1 screen, 2 adds, 3 list, (failure: after reload everything is gone) 4 localStorage repairs it, 5 look (AI wrote style.css, ask_the_ai.txt) and app.js, then install, airplane mode, check_me 6 of 7, challenge: empty, 0, -5.
