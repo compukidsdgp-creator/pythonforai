@@ -56,6 +56,9 @@ class Film:
     def __init__(self, video, say):
         self.video, self.say = video, say
         self.log = json.loads((HERE / f"film/{video}/log.json").read_text(encoding="utf-8"))
+        if "zero" not in self.log:                             # the beep at the start of the film sets the clock of the log
+            self.log["zero"] = round(beep(sound(video)), 2)
+            (HERE / f"film/{video}/log.json").write_text(json.dumps(self.log, ensure_ascii=False, indent=1), encoding="utf-8")
         self.zero, (self.w, self.h) = self.log["zero"], self.log.get("size", [1920, 1080])
         self.last = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(HERE / f"film/{video}/film.mp4")])) - .3   # nothing moves after it
         self.taps = [[round(self.zero + t, 2), x, y] for t, x, y in self.log.get("taps", [])]
