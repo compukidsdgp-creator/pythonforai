@@ -11,6 +11,9 @@ d('toArray',function(){return [...this]});d('map',function*(f){let i=0;for(const
 if(self.origin==="null"&&parent!==self){
   for(const k of ["localStorage","sessionStorage"])try{void window[k]}catch{const m=new Map();Object.defineProperty(window,k,{value:{getItem:a=>m.get(String(a))??null,setItem:(a,b)=>{m.set(String(a),String(b))},removeItem:a=>{m.delete(String(a))},clear:()=>m.clear(),key:i=>[...m.keys()][i]??null,get length(){return m.size}}})}
   try{void document.cookie}catch{Object.defineProperty(document,"cookie",{get:()=>"",set(){}})}
+  // stlite starts its worker with a small script that imports a data: address. A closed frame does not allow that import, so the worker gets the data: address itself
+  const B=Blob,make=URL.createObjectURL.bind(URL),own=new WeakMap();window.Blob=class extends B{constructor(p=[],o){super(p,o);const m=typeof p?.[0]==="string"&&p[0].match(/^import "(data:text\/javascript;base64,[^"]+)";?$/);if(m)own.set(this,m[1])}};
+  URL.createObjectURL=b=>own.get(b)??make(b);
   const stage=document.getElementById("stage"),tell=m=>parent.postMessage(m,"*"),rest=ms=>new Promise(r=>setTimeout(r,ms));let ctl,charts=false;
   const tools=async code=>{if(charts||!/chart/.test(code))return;charts=true;tell({note:"Getting the chart tools ready…"});try{await ctl.runPython("import pandas, altair")}catch(e){console.warn(e)}};      // loaded now, so that the first press of a button does not wait for them
   const FRESH=`from streamlit.runtime import get_instance as _g
@@ -24,7 +27,7 @@ for _s in _g()._session_mgr.list_active_sessions():
       ctl=mount({entrypoint:"app.py",files:{"app.py":code},requirements:[],streamlitConfig:{"client.toolbarMode":"viewer","server.runOnSave":true}},stage);
       // ready = the messages of the start ("Loading Pyodide." ...) were there and are gone
       const busy=()=>/Loading Pyodide|Mounting files|Installing packages|Booting up/.test(document.body.innerText);
-      for(let was=false,quiet=0;;await rest(300)){if(busy()){was=true;quiet=0}else if(was&&(++quiet>25||quiet>3&&[...stage.querySelectorAll("[data-testid=stElementContainer]")].some(e=>e.innerText.trim()||e.querySelector("input,button,canvas,svg"))))break}
+      for(let was=false,quiet=0;;await rest(300)){if(/Error during booting up/.test(document.body.innerText))throw new Error("no start");if(busy()){was=true;quiet=0}else if(was&&(++quiet>25||quiet>3&&[...stage.querySelectorAll("[data-testid=stElementContainer]")].some(e=>e.innerText.trim()||e.querySelector("input,button,canvas,svg"))))break}
       await tools(code)},
     async again({code}){await tools(code);await ctl.runPython(FRESH);await ctl.writeFile("app.py",code);await rest(900)},      // Python is already there: only the file is new, and the app starts again
     async check({py,code}){return String(await ctl.runPython(`_ns = {"__name__": "check_me"}\nexec(compile(${q(py)}, "check_me.py", "exec"), _ns)\n_ns["report"](${q(code)})`))}
