@@ -61,7 +61,7 @@ def go(url, wait=8):
     time.sleep(wait)
 
 
-def ready(name, sec=170):
+def ready(name, sec=420):
     a = time.time()
     while time.time() - a < sec:
         r = js("document.documentElement.dataset.ready||''")
@@ -164,6 +164,7 @@ def before():
     fa.phone.DUMP = "/data/local/tmp/u.xml"
     subprocess.run([sys.executable, "-m", "pip", "install", "--user", "-q", "websocket-client", "--break-system-packages"], capture_output=True)
     sys.path.append(site.getusersitepackages()); importlib.invalidate_caches()
+    time.sleep(45)                                             # a system that has just started is busy with itself
     threading.Thread(target=http.server.ThreadingHTTPServer(("", 8000), functools.partial(Quiet, directory=str(ROOT / "website"))).serve_forever, daemon=True).start()
     adb("reverse", "tcp:8000", "tcp:8000")
     for c in ("settings put secure show_ime_with_hard_keyboard 1", "settings put system screen_off_timeout 1800000", "cmd uimode night no", "settings put global sysui_demo_allowed 1"):
