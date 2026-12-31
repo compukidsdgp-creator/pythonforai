@@ -148,7 +148,7 @@ The reference video is the new `pfa_jarvis` (31 Dec 2026, 9.8 min, 24 lines, six
 **Order of the remakes, before new videos:** phone_app, upi_scams, research_agent, ai_faceoff (skip while the real answers are missing), free_website, excel_dash, xlookup, excel_auto. Then "build it with me" parts for the business videos. Then `posting/plan.json`; suggest to the owner to move agent, n8n and MCP into the first six weeks.
 **Video slots and build reminders that say "the next unfinished video in posting/plan.json" follow this order first.** Every remake waits for the owner's approval in the admin.
 
-**Not done yet:** 3 to 5 beginners try Jarvis on their own laptops before 2 Feb 2027 (`plan/compare/jarvis_students.md`). The owner has locked the standard, not approved the video `pfa_jarvis` in the admin. What the students find is repaired in the kit and the video.
+**Not done yet:** 3 to 5 beginners try Jarvis on their own laptops before 2 Feb 2027 (`plan/compare/jarvis_students.md`). The owner approved the video `pfa_jarvis` with its reels in the admin on 31 Dec 2026, 12:41. What the students find is repaired in the kit first; a new render needs his approval again.
 
 ## Practical protocol (LOCKED by the owner, 30 Dec 2026)
 
