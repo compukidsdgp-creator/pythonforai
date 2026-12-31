@@ -39,3 +39,6 @@ New: small ZIP of only the project (blog/files/<slug>.zip) for guide and descrip
 Lessons, 31 Dec: the-math-module, string-basics-and-quotes, string-indexing, string-slicing finished (34 of 286), waiting for the owner. Next: the lesson with order 35 in learn/curriculum.json.
 
 Jarvis, 31 Dec 10 AM: a second fresh reviewer counted the seven checks in the video: **7 of 7**, and rebuilt the lesson from speech and screen only (6 of 7, then 7 of 7 after the challenge). Small mistakes around the video repaired (READ_ME_FIRST.txt in the ZIP, one word in reel 2). Not proved yet: a clean student laptop. That is day 3. Honest rest: speech waits for the whole AI answer; first typing 1:23, target was 1:20.
+
+## 31 Dec, 12:29 PM: the owner locked the standard ("LOCK THIS STANDARD.")
+It stands in STYLE_GUIDE.md, "Video standard, version 2 (LOCKED)". Video slots are open again: next is the remake of pfa_phone_app (31 Dec, 4 PM). The video pfa_jarvis itself is not approved in the admin yet; the student test is still to come.

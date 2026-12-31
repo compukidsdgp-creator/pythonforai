@@ -3,6 +3,8 @@
 Locked by the owner on 25 Dec 2026 ("lock it"). The reference video is `pfa_person_alert` (Person Detection Alert on Telegram, 7 min 49 s).
 Every new long video copies its structure, look, motion and sound. A change to this standard needs the owner's OK.
 
+**Since 31 Dec 2026 read "Video standard, version 2 (LOCKED)" first. It wins over the structure below.**
+
 ## 1. Structure (in this order)
 
 | # | Part | Length | What it does |
@@ -123,6 +125,31 @@ The approved sample is `learn/lessons/for-loops` built with `learn/template.html
 - **Release:** the owner approves in the admin, Lessons. `learn/release.py` publishes only approved lessons whose date has come.
 - Every lesson must pass `PYODIDE_DIR=... python3 learn/test_all.py <lesson>` before it is shown. Nothing goes on the website without the owner's approval.
 
+## Video standard, version 2 (LOCKED by the owner, 31 Dec 2026, 12:29: "LOCK THIS STANDARD.")
+
+The reference video is the new `pfa_jarvis` (31 Dec 2026, 9.8 min, 24 lines, six steps). It holds for every new and every remade long video. **Where an older section of this file says something else (structure, length, drawn scenes), this section wins.** Everything else stays locked as before: voice, brand, "AI" in yellow, sound, SEO, ads and trademarks, reels, practical protocol, quality gate.
+
+1. **Real screen film**, moving, with the real sound (`film-windows.yml`, `studio/film.py`): at least 60% of the video. Drawings only for the opening and for an idea that no screen can show.
+2. **Build it with me.** The student starts with an empty file and types 10 to 25 lines himself, in 4 to 6 steps. After every step the program runs, and something new works. Hard parts are ready files that he only imports, and we say so.
+3. **Break it, then repair it.** One step fails for real, the student reads the output, finds the reason and repairs it.
+4. **Time to type, and help.** Finished lines stay on the screen with "Pause and type". The usual errors stand on one screen, each with its repair. The first line of code is typed before 1:30, better before 1:20.
+5. **Something visible happens** because of the student's own code.
+6. **Proof at the end.** The student tests his own work (a check file like `check_me.py`), and one part is left as his challenge. The file of every step is in the project (`steps/`), with a one-click start, a check that names problem and repair, `READ_ME_FIRST.txt`, and the small ZIP.
+7. **The teacher speaks** (his cloned voice) at the moments of explanation: why this step, what the mistake teaches, the closing thought.
+8. **Not one template.** Another opening, order, look and ending than the last three videos. The ending names the next video of the path. One true moment that viewers will tell others about, filmed for real, or none.
+9. **Honest.** Waiting time is shown with the real seconds. No claim without saved proof.
+10. **Every change of the code is spoken or written on the screen,** also what is deleted, which folder, which file, which command.
+11. **Length: up to 10 minutes** for a build-with-me video with pauses (approved with this standard; before: 5 to 8).
+
+**The seven checks, all must be met in the video itself, counted by a reviewer who has not built it:** demo in the first minute; does visible things; the viewer writes the code; setup step by step; help with errors; no paid key needed; proof at the end. The reviewer also rebuilds the lesson only from what is said and shown. If the topic makes one check impossible (for example a tool that needs a key), that is written down and told to the owner before the build.
+
+**Locked is not frozen, but a change needs both:** a measurement, a student or a comparison that shows it is better, and the owner's yes.
+
+**Order of the remakes, before new videos:** phone_app, upi_scams, research_agent, ai_faceoff (skip while the real answers are missing), free_website, excel_dash, xlookup, excel_auto. Then "build it with me" parts for the business videos. Then `posting/plan.json`; suggest to the owner to move agent, n8n and MCP into the first six weeks.
+**Video slots and build reminders that say "the next unfinished video in posting/plan.json" follow this order first.** Every remake waits for the owner's approval in the admin.
+
+**Not done yet:** 3 to 5 beginners try Jarvis on their own laptops before 2 Feb 2027 (`plan/compare/jarvis_students.md`). The owner has locked the standard, not approved the video `pfa_jarvis` in the admin. What the students find is repaired in the kit and the video.
+
 ## Practical protocol (LOCKED by the owner, 30 Dec 2026)
 
 "We are teaching professional applications." Every new or remade video must engage through its practical use, and students must learn the workflow and why each step matters. No change to this section without the owner's OK.
@@ -149,7 +176,7 @@ The approved sample is `learn/lessons/for-loops` built with `learn/template.html
 - **One open question** early in the video, answered later. Never a false one, and never something that the video does not answer.
 - **One running story** with the same person or shop, not a list of topics. Cut everything that does not move it forward.
 - **Easy to find the place again:** step pills, chapters and one clear heading for each step, because learners pause, go back and skip in tutorials.
-- **5 to 8 minutes.** Longer topics become a series.
+- **5 to 8 minutes, a build-with-me video up to 10** (owner, 31 Dec 2026). Longer topics become a series.
 - **The end gives satisfaction:** a recap "you have now built ..., you can now ...", one challenge that takes 15 minutes, and what it can be used for. Then the subscribe line, once.
 - Sources read on 30 Dec 2026: YouTube Help on key moments (the first 30 seconds; bring strong moments forward), Guo, Kim and Rubin 2014 (6.9 million sessions: at most 6 minutes of attention in the middle case, tutorials are paused and revisited), and the order of well-known tutorials (Tech With Tim: overview, demo at 0:35, setup at 1:38). We copy no video, only the order. Our own watch time after 2 Feb decides over all of this.
 

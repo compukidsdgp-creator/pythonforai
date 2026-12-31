@@ -1,7 +1,7 @@
-# Video standard, version 2: DRAFT (not locked)
+# Video standard, version 2: the way to it (the LOCKED text of 31 Dec 2026 is in STYLE_GUIDE.md)
 
 Owner, 30 Dec 2026, 11:08: "Yes, because I need my channel to be of top notch standard will plenty of satisfied viewers not just an ordinary channel. keep the standard ultimate high and lock the standard once i finally approve."
-He said yes to: stop new videos, remake Jarvis first in the new style, show it to him before the others are changed. **Nothing else is remade and nothing new is built before he has approved the new Jarvis.** Lessons (Learn with ease) go on. After his approval this file moves into STYLE_GUIDE.md as LOCKED.
+He locked it on 31 Dec 2026, 12:29. This file is only the history now.
 
 ## Why (audit of all 21 finished videos, 30 Dec 2026)
 - 9 videos have no recorded screen: jarvis, phone_app, upi_scams, ai_faceoff, excel_dash, free_website, research_agent, excel_auto, xlookup.
