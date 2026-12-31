@@ -1,5 +1,5 @@
 name: "Study: open jobs in public company job boards"
-on: {workflow_dispatch: {}}
+on: {workflow_dispatch: {inputs: {file: {description: "job_sources_probe.py or job_fresher_probe.py", default: job_sources_probe.py}}}}
 permissions: {contents: read}
 jobs:
   probe:
@@ -10,4 +10,4 @@ jobs:
         with: {sparse-checkout: studies}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q requests && python studies/job_sources_probe.py
+      - run: pip install -q requests && python studies/${{ inputs.file }}
