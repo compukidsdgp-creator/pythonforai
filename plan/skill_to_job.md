@@ -26,3 +26,12 @@ Targets: 31 Jan 200 read + 100 cards; 21 Mar 400 + 300; Dec 2027 700 + 800. Begi
 Done: skills with four levels and own words, "Why we ask this", map with score after every skill, missing skills in blue, speed, replay, never empty, report button at the end, job cards with initial, badges, chips and "why shown", one-skill cards, plan as a timeline with ticks, short report on phones, real "last checked", card to share, answers kept in the tab, keyboard.
 Changed on purpose: no pretended "14 minutes ago", only the real time. Answers in sessionStorage (shared phones and school computers), only the ticks of the plan stay on the device. Company initials, not logos (outside requests, trademarks). Safety line stays visible beside the openings. Adzuna numbers are never shown.
 Lessons and guides: the page reads learn.html and assets/data/blogs.json of the live website, so the button "Start the free animated lesson" comes by itself when the lessons go live on 4 Jan 2027. Check it that day.
+
+## Version 3, owner's four ideas of 31 Dec 2026, 23:45 (studied, NOT decided yet; he asked for feasibility)
+Measured that night in 1,728 openings: software developer 206 (60 companies), sales 154 (40), devops/cloud 68 (30), accounts 55 (31), data science 52 (24), HR 46 (19), support 33 (21), marketing 32 (20), data engineer 25 (16), business analyst 10 (6), DATA ANALYST ONLY 9 (9), none of them for beginners.
+Rule proposed: a role shows percentages only from 30 openings at 10 companies; below that a hand-made list with the words "our list, not measured".
+1. Skill gap by role: yes, first. Priority = how often employers ask x how far the visitor is. No invented percent for a person's skill: four levels, later a short check of 5 questions per skill.
+2. Freelance matcher: yes, second. Services only where we have a video and a tested kit. No promise of income, scraping left out at the start.
+3. Dashboard: yes, without login, kept on the device only when the visitor agrees, with "delete all" and a backup file. Accounts only after a new decision (personal data, visitors under 18).
+4. Career path and pay: path yes; pay last, only as range + source + date + number of salaries + link, after reading each source's terms. Never Indeed, Naukri, LinkedIn. PLFS is official but its groups of jobs are broad.
+Start not before 5 Jan 2027 (video marathon first).
