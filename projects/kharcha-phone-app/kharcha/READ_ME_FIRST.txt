@@ -13,14 +13,15 @@ style.css          the look, written by an AI (see ask_the_ai.txt)
 app.js, sw.js,
 manifest.json,
 icon.png           name, icon, and "opens without internet"
-check_me.html      tests YOUR file: open it in Acode and press play
+check_me.html      tests YOUR file: open it in Acode, then HOLD the play sign
 steps/             the finished file after every step
 
 IT DOES NOT WORK?
-- I see the old page: save the file, then reload.
 - The button does nothing: a bracket or a quote is missing. Compare with the file in steps/.
+- 04025 instead of 65: the word Number( ) is missing in add().
+- NaN: check the spelling of amount.value
 - </h1> or </button> stands there twice: the editor writes the closing part itself. Delete the second one.
+- I see the old page: save the file, then press play again.
 - "This site can't be reached" in Chrome: open Acode, press play once, then try again.
-- Total is wrong or NaN: check the word Number(...) in add().
 
 iPhone: the finished app works there too, but Acode is only for Android.
