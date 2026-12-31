@@ -106,9 +106,6 @@ def before():
     for c in ("settings put global device_name 'My phone'", "settings put secure show_ime_with_hard_keyboard 1", "settings put system screen_off_timeout 1800000", "cmd uimode night no",
               "settings put global sysui_demo_allowed 1", "rm -rf /sdcard/Download/kharcha /sdcard/u.xml", "mkdir -p /sdcard/Download/kharcha"):
         sh(c)
-    demo = "am broadcast -a com.android.systemui.demo -e command "
-    for c in ("enter", "clock -e hhmm 1015", "battery -e level 90 -e plugged false", "network -e wifi show -e level 4 -e fully true -e mobile hide", "notifications -e visible false"):
-        sh(demo + c)
     adb("install", "-r", "/tmp/acode.apk"); adb("push", str(KIT) + "/.", "/sdcard/Download/kharcha/")
     sh("am start -a android.intent.action.VIEW -d about:blank com.android.chrome"); time.sleep(8)
     for w in ("Use without an account", "No thanks", "Got it", "No, thanks"):
@@ -118,11 +115,18 @@ def before():
     press("Allow", 40); time.sleep(14)
     tap(337, 1411, 2)                                       # update checks: Cancel
     tap(262, 1509, 3); tap(337, 1463, 1.5); tap(262, 576, 2.5)      # Settings, (question: Cancel), Editor Settings
-    tap(980, 1434, 1); tap(650, 1123, 2); typ("⌫⌫⌫⌫⌫14px"); tap(743, 1385, 1.5); tap(743, 1385, 1.5)
+    tap(650, 1123, 2); typ("⌫⌫⌫⌫⌫14px"); tap(743, 1385, 1.5); tap(743, 1385, 1.5)
     pic("editor_settings"); back(); back(); pic("start")
 
 
+def demo(*c):
+    """A quiet status bar, always the same time. The flight sign is only switched on after the real flight mode."""
+    for x in ("enter", "clock -e hhmm 1015", "battery -e level 90 -e plugged false", "notifications -e visible false", *(c or ("network -e airplane hide -e mobile hide -e wifi show -e level 4 -e fully true",))):
+        sh("am broadcast -a com.android.systemui.demo -e command " + x)
+
+
 def begin():
+    demo()
     sh("rm -f /sdcard/film.mp4")
     rec = subprocess.Popen(["adb", "shell", "screenrecord --time-limit 0 --bit-rate 10000000 /sdcard/film.mp4"])
     time.sleep(3); T0[0] = time.time(); ev("sync"); sh("cmd statusbar expand-notifications"); time.sleep(1.5); sh("cmd statusbar collapse"); time.sleep(2)
@@ -140,8 +144,24 @@ def end(rec):
     (OUT / "log.json").write_text(json.dumps(LOG, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def dark(x, y):
+    """Is this switch off?"""
+    raw = adb("exec-out", "screencap", out=False)
+    r, g, b = raw[len(raw) - 1080 * 2400 * 4 + (y * 1080 + x) * 4:][:3]
+    return not (b > 180 and r < 90)
+
+
+def settings():
+    """Two switches. With live autocompletion the editor writes its own words into the lines: list becomes FileList."""
+    ev("s: start"); tap(262, 1509, 2.5); ev("s: settings"); tap(262, 576, 2.5); ev("s: editor"); tap(980, 1434, 1.5); ev("s: wrap"); sh("input swipe 500 1800 500 700 700"); time.sleep(2); ev("s: down")
+    tap(980, 1823, 1.6); ev("s: off"); pic("switches")
+    if not dark(1000, 1823) or dark(1000, 376):
+        raise SystemExit("the switches stand wrong")
+    time.sleep(1); back(); back()
+
+
 def ready():
-    ev("0: acode"); tap(280, 962, 2.5); ev("0: browser"); tap(903, 187, 1.8); ev("0: plus"); tap(630, 216, 2.2); tap(370, 1145, 3); ev("0: picker")
+    settings(); ev("0: acode"); tap(280, 962, 2.5); ev("0: browser"); tap(903, 187, 1.8); ev("0: plus"); tap(630, 216, 2.2); tap(370, 1145, 3); ev("0: picker")
     press("Download"); press("kharcha", pause=1.8); ev("0: folder"); press("USE THIS FOLDER"); press("ALLOW", pause=3); ev("0: allowed"); tap(743, 1450, 2.2)
     tap(240, 461, 2.2); tap(988, 2245, 3); ev("0: opened"); tap(60, 187, 2); ev("0: side"); tap(707, 177, 1.8); ev("0: menu"); tap(460, 1028, 1.8); ev("0: name")
     typ("index.html", .1); time.sleep(.6); tap(743, 975 if board() else 1385, 1); time.sleep(1)
@@ -187,7 +207,7 @@ def offline():
     sh("input keyevent 187"); time.sleep(2); ev("7: all apps")
     for _ in range(3):
         sh("input swipe 540 1300 540 200 220"); time.sleep(1.1)
-    home(1.5); sh("am force-stop com.foxdebug.acode"); ev("7: editor off"); sh("cmd statusbar expand-settings"); time.sleep(2); pic("tiles"); ev("7: tiles"); press("Airplane mode.*"); time.sleep(1); sh("am broadcast -a com.android.systemui.demo -e command network -e wifi hide -e mobile hide -e airplane show"); time.sleep(1); ev("7: airplane"); pic("air"); sh("cmd statusbar collapse"); time.sleep(1.5)
+    home(1.5); sh("am force-stop com.foxdebug.acode"); ev("7: editor off"); sh("cmd statusbar expand-settings"); time.sleep(2); pic("tiles"); ev("7: tiles"); press("Airplane mode.*"); time.sleep(1); demo("network -e wifi hide -e mobile hide -e airplane show"); time.sleep(1); ev("7: airplane"); pic("air"); sh("cmd statusbar collapse"); time.sleep(1.5)
     r = sh("ping -c 1 -W 2 8.8.8.8 2>&1"); ev("7: no net", ping=r[-120:]); find_icon(); time.sleep(4); ev("7: opens", total=total()); put("150"); time.sleep(2); ev("7: works", total=total()); pic("offline")
 
 
@@ -197,7 +217,7 @@ def editor():
 
 def yours():
     """One changed line of style.css, and the app has another colour."""
-    sh("cmd connectivity airplane-mode disable"); sh("am broadcast -a com.android.systemui.demo -e command network -e airplane hide -e wifi show -e level 4 -e fully true"); editor(); ev("8: editor"); tap(60, 187, 2); tap(330, 985, 2.5); ev("8: style"); line(1); ev("8: typing"); typ("⇥←←←⌫⌫⌫⌫⌫⌫ffb35c"); time.sleep(.8); ev("8: typed"); save(); time.sleep(1); play(4); ev("8: orange", total=total()); pic("orange"); time.sleep(2); back(3)
+    sh("cmd connectivity airplane-mode disable"); demo(); editor(); ev("8: editor"); tap(60, 187, 2); tap(330, 985, 2.5); ev("8: style"); line(1); ev("8: typing"); typ("⇥←←←⌫⌫⌫⌫⌫⌫ffb35c"); time.sleep(.8); ev("8: typed"); save(); time.sleep(1); play(4); ev("8: orange", total=total()); pic("orange"); time.sleep(2); back(3)
 
 
 def check():
