@@ -12,7 +12,7 @@ Rules for every slot
 
 | Video | Kit + tests | Real film | Script checked | Voice | Render + reels | Guide + thumbnail | Seven checks (independent) |
 |---|---|---|---|---|---|---|---|
-| phone_app | yes | yes, one take | yes | yes | render started 31 Dec | yes | 7 of 7, repairs made |
+| phone_app | yes | yes, one take | yes | yes | yes, 31 Dec 10 PM, private Drive | yes | 7 of 7, repairs made. Waits for the owner |
 | upi_scams | design in upi_scams_remake.md | | | | | | |
 | research_agent | | | | | | | |
 | free_website | | | | | | | |
