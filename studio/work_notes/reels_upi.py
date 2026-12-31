@@ -3,10 +3,10 @@ from pathlib import Path
 R=Path(__file__).resolve().parents[2]
 t={s['id']:s for s in json.load(open(R/'studio/build/pfa_upi_scams/timeline.json'))['scenes']}
 at=lambda s,i,f: round(t[s]['steps'][i]+t[s]['lens'][i]*f-t[s]['start'],1)
-SG=[960,0,840,1000]; WD=[110,0,1700,1000]; CO=[0,0,1240,1000]
-V={"msg":["hook",0,.5,[150,30,640,940]],"red":["hook",1,.72,SG],"redw":["three",2,.5,WD],"line":["one",1,.9,[0,560,1240,400]],"parts":["one",2,.92,[0,0,1920,1000]],"code":["six",5,.6,[0,0,1450,960]],
-"own":["four",2,.4,WD],"fool":["fooled",1,.3,WD],"wrong":["fooled",1,.95,WD],"both":["fooled",2,.5,[200,20,1520,900]],"why":["why",1,.9,[120,560,1700,400]],"caught":["five",1,.5,WD],
-"power":["six",3,.3,WD],"hindi":["yours",1,.3,WD],"rule":["plan",0,.7,[80,280,1760,640]]}
+SG=[800,40,1015,960]; WD=[110,0,1700,1000]; CO=[0,0,1240,1000]
+V={"msg":["hook",0,.5,[150,30,640,940]],"red":["hook",1,.72,SG],"redw":["three",2,.5,SG],"line":["one",1,.62,[0,640,820,250]],"parts":["one",2,.92,[70,50,1080,880]],"code":["six",5,.6,[0,10,1290,900]],
+"own":["four",2,.4,WD],"fool":["fooled",1,.3,WD],"wrong":["fooled",1,.95,WD],"both":["fooled",2,.5,[200,20,1520,900]],"why":["why",1,.9,[140,600,1680,320]],"caught":["five",1,.5,SG],
+"power":["six",3,.3,WD],"hindi":["yours",1,.3,SG],"rule":["plan",0,.7,[80,280,1760,640]]}
 views={k:[f"{v[0]}+{at(*v[:3])}",v[3],1.8] for k,v in V.items()}
 END="पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
 rs=[

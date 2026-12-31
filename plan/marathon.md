@@ -13,8 +13,8 @@ Rules for every slot
 | Video | Kit + tests | Real film | Script checked | Voice | Render + reels | Guide + thumbnail | Seven checks (independent) |
 |---|---|---|---|---|---|---|---|
 | phone_app | yes | yes, one take | yes | yes | yes, 31 Dec 10 PM, private Drive | yes | 7 of 7, repairs made. Waits for the owner |
-| upi_scams | yes, 20 tests | yes, one take | yes | yes, voice check fine | started 1 Jan 1:50 AM | yes | 7 of 7, 4 must-fix and 7 should-fix points repaired |
-| phone_python (new) | design in phone_python.md, next: Python App Pad | | | | | | |
+| upi_scams | yes, 20 tests | yes, one take | yes | yes, voice check fine | yes, 1 Jan 2 AM, private Drive, reels cut | yes | 7 of 7, 4 must-fix and 7 should-fix points repaired. Waits for the owner |
+| phone_python (new) | Python App Pad runs on Android, see phone_python.md | | | | | | |
 | research_agent | | | | | | | |
 | free_website | | | | | | | |
 | excel_dash | | | | | | | |
