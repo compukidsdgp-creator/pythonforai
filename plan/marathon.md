@@ -17,7 +17,7 @@ Rules for every slot
 | **complete flow (check 8)** | owner yes 1 Jan, 1:02 PM | research_agent, upi_scams, jarvis | studio/flow.py | yes | rendered 1 Jan afternoon | | all three wait for the owner. Every next video needs it, also the remakes of the business videos |
 | phone_python (new) | yes, 16 tests, App Pad with its own test | yes, one take, Android 14 | yes | yes, voice check fine | yes, 1 Jan 5:30 AM, private Drive, reels cut | yes | 7 of 7, 7 must-fix points repaired. Waits for the owner. App Pad must go online before 12 Feb |
 | research_agent | yes, 20 tests, three questions with the real model | yes, one take, Windows, real Ollama and browser | yes | yes | yes, 1 Jan 10 AM, private Drive, reels cut | yes | 7 of 7, 6 must-fix and the should-fix points repaired. English and Bengali tracks in the private Drive. Waits for the owner |
-| free_website | plan written (plan/free_website_remake.md) | | | | | | |
+| free_website | kit + 22 tests ✓, film on Windows ✓, pictures on Android ✓, Hindi script ✓, voices started 1 Jan evening. Next: page (studio/make_free_website.py), reels, guide, review | | | | | | |
 | excel_dash | | | | | | | |
 | xlookup | | | | | | | |
 | excel_auto | | | | | | | |
