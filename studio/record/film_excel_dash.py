@@ -56,8 +56,8 @@ def zoom(n):
     u.SetCursorPos(1700, 700)
     time.sleep(.2)
     win.send(vk=0x11)
-    for _ in range(n):
-        u.mouse_event(0x0800, 0, 0, 120, 0)
+    for _ in range(abs(n)):
+        u.mouse_event(0x0800, 0, 0, 120 if n > 0 else 0xFFFFFF88, 0)                # 88 = minus 120
         time.sleep(.12)
     win.send(vk=0x11, flags=2)
     time.sleep(.3)
@@ -139,6 +139,7 @@ def lesson():
     event("a: changed")
     shot("a_changed")
     time.sleep(2.5)
+    zoom(-4)
     key("ctrl+pgup", .3)
     event("a: moved")
     time.sleep(1)

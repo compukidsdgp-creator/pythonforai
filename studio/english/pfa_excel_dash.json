@@ -30,7 +30,7 @@
  "three": [
   "Step three, a new sheet, Dashboard. Four regions, and beside each one a formula, SUMIFS.",
   "Read it like this. Add the money, but only of those rows, where the region is the name that stands beside it.",
-  "North is in front, with nearly twenty-three and a half million rupees."
+  "North is first, with nearly twenty-four million."
  ],
  "four": [
   "Step four, two big numbers. Total sales, and how many things were sold. Both are a simple SUM.",
@@ -43,7 +43,7 @@
  ],
  "five": [
   "Step five, the repair. The first row is the heading, skip it. In every other row, int turns units and price into numbers.",
-  "Four thousand one hundred and thirty-four! And look, the numbers now stand on the right. That's how you can tell."
+  "Four thousand one hundred and thirty-four! And the numbers now stand on the right. That's the sign."
  ],
  "six": [
   "Step six, the chart. The numbers from B five to B eight, the names from A five to A eight, and its place, D one.",
@@ -74,7 +74,7 @@
   "Remember, the program makes a new file every time, over the old one. If you changed something by hand, save it under another name. And never put real customer data into an AI chat."
  ],
  "challenge": [
-  "Now it's your turn. The sales of every product, laptop, printer and tablet. A loop like the one for the regions, but the product is in column C.",
+  "Now it's your turn. The sales of every product, laptop, printer and tablet. The same loop, but the product is in column C.",
   "Seven of seven in check me means, SUMIFS is yours now."
  ],
  "outro": [

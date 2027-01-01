@@ -359,7 +359,6 @@
    ]
   },
   "setup": [
-   "python get_ready.py",
    "python my_dashboard.py",
    "python check_me.py"
   ],

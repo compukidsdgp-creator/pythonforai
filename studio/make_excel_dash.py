@@ -34,15 +34,15 @@ def listing(name, a, first=0, last=99, more=""):
     return f'<div class="whole py{" small" if len(lines) > 22 else ""}" style="z-index:11;{more}" {a}><div class="ln">{"".join(f"{i}<br>" for i, _ in lines)}</div><div>{"".join(f"<div>{colour(x) or '&nbsp;'}</div>" for _, x in lines)}</div></div>'
 
 
-typing = lambda sid, name, line, first=0, last=99: listing(name, g(line, d=round(LEN[sid, line] - .3, 2)), first, last)       # while the viewer types, the code of the step is on the screen
+typing = lambda sid, name, line, first=0, last=99, more="": listing(name, g(line, d=round(LEN[sid, line] - .3, 2)), first, last, more)       # while the viewer types, the code of the step is on the screen
 
 # ---- the complete flow
 FL = flow_.Flow(SAY, {"csv": (190, 300, "🧾", "sales.csv", "144 sales", "#7ee7ff"), "py": (190, 680, "🐍", "Your Python", "30 lines", YEL), "sales": (680, 300, "📋", "Sheet Sales", "D × E", GRN), "sums": (1150, 300, "🧮", "Totals", "SUM, SUMIFS", GRN), "chart": (1150, 680, "📊", "Chart", "looks at cells", "#ffb35c"),
     "you": (1690, 490, "👀", "You", "one look", "#7d93b5"), "check": (680, 680, "🔎", "check_me.py", "counts again", RED)},
-    {"r": ("csv", "py", 0), "w": ("py", "sales", 0), "s": ("sales", "sums", 0), "c": ("sums", "chart", 0), "y": ("sums", "you", 0), "z": ("chart", "you", 0), "k": ("py", "check", 0), "e": ("you", "sales", -330)}, size=(300, 180))
+    {"r": ("csv", "py", 0), "w": ("py", "sales", 0), "s": ("sales", "sums", 0), "c": ("sums", "chart", 0), "y": ("sums", "you", 0), "z": ("chart", "you", 0), "k": ("py", "check", 0), "e": ("you", "sales", 620)}, size=(300, 180))
 
 # ---- the opening: one number is changed in the finished dashboard
-S.append(scene("hook", F.show("hook", 0, 0, 1920, 1010, piece("hook", 0, at("a: cell") + 1, at("a: changed") + .8, [1043, 140, 560], share=(0, .42)) + piece("hook", 0, at("a: moved") - .9, at("a: moved") + 2, [1043, 165, 866], share=(.42, .95)) + hold(1, at("a: seen") + 2, [1043, 165, 866]), g(0, d=0, until=2)) +
+S.append(scene("hook", F.show("hook", 0, 0, 1920, 1010, piece("hook", 0, at("a: cell") + 1, at("a: changed") + .8, [1043, 165, 866], share=(0, .42)) + piece("hook", 0, at("a: moved") - .9, at("a: moved") + 2, [1043, 165, 866], share=(.42, .95)) + hold(1, at("a: seen") + 2, [1043, 165, 866]), g(0, d=0, until=2)) +
     f'<div class="band" {pop(1, "पाइथन", 2)}>Made by Python. <b>You type the 30 lines</b></div>' +
     F.show("hook", 0, 0, 1920, 1010, hold(2, at("4: seen") + 3, [1043, 165, 480]), g(2, d=0)) + f'<div class="band" style="border-color:{RED}" {pop(2, "ज़ीरो")}>4,134 things were sold. <b style="color:{RED2}">The sheet says 0</b></div>').replace(bar(0), '<div class="way"></div>'))
 S.append(INTRO)
@@ -62,7 +62,7 @@ S.append(scene("one", left("one", piece("one", 0, at("1: typing") - .3, at("1: t
     xl("one", piece("one", 2, at("1: seen") - 1, at("1: seen") + 4, XL, share=(.3, .95)), g(2, w="डैशबोर्ड", until=3)) +
     n1(60, "a new Excel file", 0, "वर्कबुक", 1, CYA) + n1(190, f"one sheet, its name: {mono('Sales')}", 0, "शीट", 1) + n1(60, f"{mono('csv.reader')} reads every line", 1, "रीडर", 2, CYA) + n1(220, f"{mono('ws.append')} puts it below the last row", 1, "अपेंड", 2) + n1(390, f"{mono('wb.save')} makes the file", 1, "सेव", 2, GRN) +
     n1(60, "Terminal › New Terminal", 2, None, 3, CYA, 40, .1) + n1(170, mono("python my_dashboard.py"), 2, "चलाइए", 3, YEL, 40) + n1(290, "Then double-click<br>dashboard.xlsx", 2, "डबल", 3, YEL, 44) + n1(480, "144 sales in Excel!", 2, "चवालीस", 3, GRN, 52) + office(pop(2, "पल", 3)) +
-    f'<div class="shut" {pop(3, d=.1)}><b>1</b>Close dashboard.xlsx<br><b>2</b>Start the program<br><b>3</b>Open it again</div>' + typing("one", "1_raw_rows", 3) + pause("Pause and type", "z-index:13"), 1))
+    f'<div class="shut" {pop(3, d=.1)}><b>1</b>Close dashboard.xlsx<br><b>2</b>Start the program<br><b>3</b>Open it again</div>' + typing("one", "1_raw_rows", 3, more="width:1920px!important;") + pause("Pause and type", "z-index:13"), 1))
 
 S.append(scene("flow", FL.map("flow", [(0, "सी-एस-वी", ["csv"], []), (0, "पाइथन", ["py"], ["r"]), (0, "दो शीट", ["sales"], ["w"]), (1, "फ़ॉर्मूले", ["sums"], ["s"]), (1, "चार्ट", ["chart"], ["c"]), (1, "स्क्रीन", ["you"], ["y", "z"]), (1, "आता", ["check"], ["k", "e"])]), 1))
 
@@ -86,7 +86,7 @@ S.append(scene("zero", xl("zero", piece("zero", 0, at("4: text"), at("4: text") 
 
 # ---- step 5
 S.append(scene("five", FL.here("py", "sales") + left("five", piece("five", 0, at("5: typing"), at("5: typed"), CODE, share=(0, .7))) + n1(60, f"{mono('if n > 1')}<br>not the headings", 0, "हेडिंग", 1, CYA) + n1(230, f"{mono('row[3:]')}<br>units and price", 0, "यूनिट्स", 1) + n1(400, f"{mono('int')} makes numbers", 0, "इन्ट", 1, GRN) +
-    xl("five", piece("five", 1, at("5: seen"), at("5: seen") + 3, XL, share=(0, .45)) + piece("five", 1, at("5: numbers"), at("5: numbers") + 3, None, "दाईं", share=(0, .9)), g(1, d=0)) + n1(80, "4,134 ✓", 1, "चौंतीस", None, GRN, 70) + n1(250, "Numbers stand on the right", 1, "दाईं", None, YEL, 46) + typing("five", "5_repaired", 1) + pause("Pause and type", "z-index:13"), 5))
+    xl("five", piece("five", 1, at("5: seen"), at("5: seen") + 3, XL, share=(0, .45)) + piece("five", 1, at("5: numbers"), at("5: numbers") + 3, None, "दाईं", share=(0, .9)), g(1, d=0)) + n1(80, "4,134 ✓", 1, "चौंतीस", None, GRN, 70) + n1(250, "Numbers stand on the right", 1, "दाईं", None, YEL, 46) + typing("five", "5_repaired", 1, 1, 14) + pause("Pause and type", "z-index:13"), 5))
 
 # ---- step 6
 S.append(scene("six", FL.here("sums", "chart") + left("six", piece("six", 0, at("6: typing"), at("6: typed"), CODE)) + n1(60, "numbers: B5 to B8", 0, "नंबर", 1) + n1(180, "names: A5 to A8", 0, "नाम", 1, CYA) + n1(300, "place: D1", 0, "जगह", 1, GRN) +
@@ -108,7 +108,7 @@ S.append(scene("check", FL.here("check") + tall("check", piece("check", 0, at("c
 
 # ---- one sale travels: the real numbers of the film
 S.append(scene("run", FL.run("run", [(0, "चौबीस सौ", "e", "24 → 2400", "D2 = 2400"), (1, "नया", "s", "₹2,35,20,000", "East ₹3,94,90,500"), (2, "टोटल", "c", "East is new", "the bar grows"), (2, "आगे", "z", "the new chart", "East is first")], head="The run from the film") +
-    F.show("run", 30, 540, 620, 430, piece("run", 0, at("a: cell"), at("a: changed") + 1, [1043, 140, 560]) + piece("run", 1, at("a: changed") + 1, at("a: changed") + 2, None) + piece("run", 2, at("a: moved") - .8, at("a: moved") + 3, [1043, 165, 866]), "", "z-index:9;border:5px solid #58c17c;box-sizing:border-box;border-radius:22px;"), 7))
+    F.show("run", 30, 540, 620, 430, piece("run", 0, at("a: cell"), at("a: changed") + 1, [1043, 140, 866]) + piece("run", 1, at("a: changed") + 1, at("a: changed") + 2, None) + piece("run", 2, at("a: moved") - .8, at("a: moved") + 3, [1043, 140, 866]), "", "z-index:9;border:5px solid #58c17c;box-sizing:border-box;border-radius:22px;"), 7))
 
 # ---- your own data
 S.append(scene("own", f'<div class="csv"><small>data/sales.csv, your list</small><pre>Date,Region,Product,Units,Price\n<b {g(0, w="अपनी")}>2026-12-01,Counter 1,Rice 5 kg,3,410\n2026-12-01,Counter 2,Oil 1 l,6,165</b></pre></div>' +
@@ -129,7 +129,7 @@ finish(f"""
 .job{{position:absolute;left:120px;width:800px;height:130px;box-sizing:border-box;border:5px solid #2c4570;border-radius:28px;background:#142746;display:flex;align-items:center;gap:34px;padding:0 40px;font:800 54px Inter}}.job span{{font-size:70px}}
 .learn{{position:absolute;left:1040px;top:260px;width:760px;height:450px;box-sizing:border-box;border:7px solid {YEL};border-radius:36px;background:#142746;text-align:center;font:800 60px Inter;padding-top:40px}}.learn em{{display:block;font:normal 210px Inter;line-height:1.15}}
 .duo{{position:absolute;inset:0 0 70px 0;background:#0b1424;z-index:10}}.duo>div{{position:absolute;top:80px;width:760px;height:620px;box-sizing:border-box;border:7px solid {YEL};border-radius:40px;background:#142746;text-align:center;padding-top:20px;left:140px}}.duo>div+div{{left:1020px}}.duo em{{font:normal 150px Inter;line-height:1.2}}.duo h3{{font:800 72px Inter}}.duo p{{font:600 50px Inter;color:#dbe6f5;margin:10px 0 24px}}.duo code{{font:700 64px JB;color:{YEL};font-variant-ligatures:none}}.duo>b{{position:absolute;left:0;right:0;top:760px;text-align:center;font:800 72px Inter;color:{GRN}}}
-.whole.py{{width:1262px!important;font-size:33px!important;line-height:43px!important;padding:36px 50px!important}}.whole.py.small{{font-size:27px!important;line-height:29px!important;padding:22px 50px!important}}.whole.py i{{font-style:normal}}.pS{{color:#ce9178}}.pK{{color:#c586c0}}.pN{{color:#b5cea8}}
+.whole.py{{width:1262px!important;font-size:32px!important;line-height:43px!important;padding:36px 50px!important}}.whole.py.small{{font-size:27px!important;line-height:29px!important;padding:22px 50px!important}}.whole.py i{{font-style:normal}}.pS{{color:#ce9178}}.pK{{color:#c586c0}}.pN{{color:#b5cea8}}
 .shut{{position:absolute;left:200px;top:180px;width:1520px;box-sizing:border-box;background:#142746;border:6px solid {YEL};border-radius:36px;padding:40px 70px;font:800 74px/1.9 Inter;z-index:10}}.shut b{{display:inline-grid;place-items:center;width:100px;height:100px;border-radius:50%;background:{YEL};color:{INK};margin-right:40px;line-height:1}}
 .nn{{position:absolute;left:1272px;top:190px;width:616px;box-sizing:border-box;background:#0d1a2e;border:5px solid {YEL};border-radius:26px;padding:16px 30px;z-index:8}}.nn p{{font:700 46px/2 JB;font-variant-ligatures:none;white-space:nowrap}}.nn u{{text-decoration:none;color:#b7c7de;font:600 36px Inter;display:inline-block;width:180px}}.nn b{{color:{YEL}}}
 .read{{position:absolute;inset:0 0 70px 0;background:#0b1424;z-index:10}}.read pre{{position:absolute;left:90px;right:90px;top:150px;text-align:center;background:#181818;border-radius:30px;padding:50px 0;font:700 72px JB;font-variant-ligatures:none}}.read pre b{{color:{YEL}}}.read pre i{{color:{CYA};font-style:normal}}.read pre u{{color:{GRN};text-decoration:none}}.read div{{position:absolute;top:470px;width:560px;height:280px;box-sizing:border-box;border:6px solid;border-radius:32px;background:#142746;text-align:center;font:800 56px/1.2 Inter;padding:50px 20px}}.read small{{display:block;font:600 42px Inter;color:#dbe6f5;margin-top:20px}}
