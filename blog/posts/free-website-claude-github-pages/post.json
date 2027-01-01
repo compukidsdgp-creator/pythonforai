@@ -119,59 +119,59 @@
    "Step 2: your facts"
   ],
   [
-   156,
+   157,
    "Step 3: the look"
   ],
   [
-   173,
+   177,
    "Step 4: the dial"
   ],
   [
-   200,
+   206,
    "Step 5: a picture"
   ],
   [
-   219,
+   227,
    "The picture is gone"
   ],
   [
-   244,
+   252,
    "Step 6: the repair"
   ],
   [
-   261,
+   269,
    "If it does not work"
   ],
   [
-   273,
+   281,
    "A look of your own"
   ],
   [
-   303,
+   311,
    "Check before you publish"
   ],
   [
-   324,
+   332,
    "Put it online"
   ],
   [
-   359,
+   367,
    "One word travels"
   ],
   [
-   385,
+   393,
    "On a phone"
   ],
   [
-   405,
+   413,
    "Good to know"
   ],
   [
-   418,
+   426,
    "Your turn"
   ],
   [
-   439,
+   447,
    "The next step"
   ]
  ],
@@ -182,5 +182,5 @@
  "turn": "Pick one thing from your work or hobby, a tape, a book, a spice box, and give your website that look. Then share its address.",
  "share": "I made my own website in one evening, free: ",
  "needs": "VS Code, a browser, Python 3.9+ for the two helpers, a GitHub account for the last part",
- "seconds": 459
+ "seconds": 467
 }
