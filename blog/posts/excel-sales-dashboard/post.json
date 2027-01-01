@@ -138,35 +138,35 @@
    "Step 6: the chart"
   ],
   [
-   257,
+   259,
    "Step 7: the look"
   ],
   [
-   283,
+   286,
    "If it does not work"
   ],
   [
-   298,
+   300,
    "Is it really right?"
   ],
   [
-   318,
+   320,
    "One sale travels"
   ],
   [
-   344,
+   347,
    "Your own data"
   ],
   [
-   362,
+   365,
    "Good to know"
   ],
   [
-   376,
+   380,
    "Your turn"
   ],
   [
-   394,
+   398,
    "The next step"
   ]
  ],
@@ -177,5 +177,5 @@
  "turn": "Put your own list into sales.csv: a shop, a club, your expenses. Then share what your dashboard shows.",
  "share": "I made an Excel dashboard with 30 lines of Python: ",
  "needs": "VS Code, Python 3.9+, and Excel, Excel for the web or LibreOffice",
- "seconds": 417
+ "seconds": 421
 }
