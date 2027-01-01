@@ -37,7 +37,8 @@ src.addEventListener("input",keep);
 const put=t=>{src.focus();if(!document.execCommand("insertText",false,t))src.setRangeText(t,src.selectionStart,src.selectionEnd,"end");keep()};
 // ---- Enter keeps the distance from the left, and adds 4 spaces after a colon
 // The browser puts the new line itself; at once, before the next letter, we add what belongs in front of it
-const enter=()=>{const p=src.selectionStart,v=src.value,a=v.slice(0,p-1),b=a.lastIndexOf("\n")+1,l=a.slice(b),rest=v.slice(p).split("\n")[0];
+const enter=()=>{if(src.value[src.selectionStart-1]!=="\n"&&src.value[src.selectionStart]==="\n")src.setSelectionRange(src.selectionStart+1,src.selectionStart+1);      // a phone can tell us about the new line before it moves the cursor
+  const p=src.selectionStart,v=src.value,a=v.slice(0,p-1),b=a.lastIndexOf("\n")+1,l=a.slice(b),rest=v.slice(p).split("\n")[0];
   if(l&&!l.trim()&&!rest.trim()){src.setRangeText("",b,b+l.length,"end");src.selectionStart=src.selectionEnd=p-l.length;keep();return}      // Enter on an empty line: back to the left
   const n=l.match(/^ */)[0]+(/:\s*(#.*)?$/.test(l)?"    ":"");if(n)put(n)};
 src.addEventListener("input",e=>{if(e.inputType==="insertLineBreak"||e.inputType==="insertText"&&e.data==="\n")enter()});

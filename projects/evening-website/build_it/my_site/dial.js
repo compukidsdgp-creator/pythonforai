@@ -1,10 +1,10 @@
-// Written by Claude with prompt 2 in PROMPTS.md. It builds the radio dial by itself:
+// Written by Claude with prompt 3 in prompts.txt. It builds the radio dial by itself:
 // every <section id="..."> of the page becomes one station.
 const sections = [...document.querySelectorAll("section[id]")];
 if (sections.length) {
   const first = 88, last = 108, name = s => s.id[0].toUpperCase() + s.id.slice(1);
   const fm = sections.map((s, i) => sections.length === 1 ? 98 : first + (last - first) * i / (sections.length - 1));
-  const place = f => 6 + 88 * (f - first) / (last - first) + "%";
+  const place = f => 9 + 82 * (f - first) / (last - first) + "%";
   const dial = document.createElement("div");
   dial.className = "dial";
   dial.innerHTML = `<div class="glass"><div class="marks" aria-hidden="true"></div><div class="needle" aria-hidden="true"></div></div>

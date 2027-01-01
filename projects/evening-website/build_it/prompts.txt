@@ -1,0 +1,25 @@
+THE THREE PROMPTS                                Python for AI
+
+The free chat on claude.ai is enough. Another AI chat works, too. Your answer will look different from ours.
+
+1  YOUR FACTS
+   Ask me five short questions about my work or hobby, one after the other.
+   Then write a heading and one short sentence for each of three things I made.
+   Do not invent anything that I did not tell you.
+
+2  YOUR LOOK (radio.css is an answer to this)
+   Write one file radio.css for the page below. It must look like an old radio:
+   green cabinet, lit amber glass, red needle. Use the font file jost.woff2.
+   It must work on a phone that is 390 pixels wide. No other files.
+   (paste your index.html here)
+
+3  THE DIAL (dial.js is an answer to this)
+   Write one file dial.js, no library. Every <section> with an id becomes one station on a radio dial.
+   The visitor turns the dial or presses a button, and only that section is shown.
+   Between two stations the text gets blurry. It must work with the keyboard and with a thumb.
+   Without JavaScript all sections must stay readable.
+   (paste index.html and radio.css here)
+
+YOUR OWN VERSION
+   Put one thing from YOUR work in the place of the radio: a tailor's tape, a kitchen shelf, a cricket scoreboard.
+   "Modern and beautiful" gives everybody the same page.
