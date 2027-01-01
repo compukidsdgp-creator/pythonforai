@@ -14,14 +14,16 @@ def words(text):
 def sentences(text):
     """Cuts the report into sentences. The [1] stays with its sentence."""
     text = re.sub(r"([.!?])\s*((?:\[[\d, ]+\]\s*)+)", lambda m: f" {m[2].strip()}{m[1]} ", text)
-    return [s.strip() for s in re.split(r"(?<=[.!?])\s+", text) if words(s)]
+    return [s.strip() for s in re.split(r"(?<=[.!?])\s+", text) if re.search("[A-Za-z]{2}", s)]
 
 
 def fits(sentence, quote):
-    """Half of the words that matter must be in the note, and every number."""
+    """Half of the words that matter must be in the note, and every number. A "not" or "never" must be there, too."""
     plain = re.sub(r"\[[\d, ]+\]", "", sentence)
     have = words(plain)
-    return all(n in quote for n in re.findall(r"\d+", plain)) and len(have & words(quote)) >= len(have) / 2
+    numbers = lambda t: set(re.findall(r"\d+(?:\.\d+)?", re.sub(r"(?<=\d),(?=\d{3})", "", t)))
+    no = lambda t: bool(re.search(r"\b(not|never|no|cannot)\b|n['’]t\b", t.lower()))
+    return bool(have) and numbers(plain) <= numbers(quote) and no(plain) <= no(quote) and len(have & words(quote)) >= len(have) / 2
 
 
 def check(text, notes):

@@ -86,6 +86,21 @@ def test_red_pen(kit):
     notes = [hands.Note(t, "Octopus") for t in check_me.FACTS["Octopus"]]
     got = proof.check("The skin has small bags of colour [2]. Octopuses read the newspaper [1]. It has 9 arms and is soft [1]. The octopus is soft.", notes)
     assert [ok for ok, _ in got] == [True, False, False, False]
+    f = proof.fits
+    assert f("It weighs 1000 kg", "It weighs 1,000 kg.") and not f("It has 5 hearts", "It has 15 hearts.")
+    assert not f("An octopus never lives in an ocean", "An octopus lives in every ocean.") and f("It can not fly", "The animal can't fly.") and not f("They are.", "They are.")
+
+
+def test_short_sentence_is_marked_whole(kit):
+    _, hands = kit
+    assert hands.link(hands.Note("Cats purr when they are happy.", "Cat")).endswith("text=Cats%20purr%20when%20they%20are%20happy.")
+
+
+@pytest.mark.parametrize("body,right", [('return open("my_notes.txt", encoding="utf-8").read()', True), ('return "\\n".join(x for x in open("my_notes.txt", encoding="utf-8") if word in x)', True), ('return "my teacher"', False)])
+def test_the_challenge_has_many_answers(tmp_path, body, right):
+    f = tmp_path / "my_agent.py"
+    f.write_text(STEPS[6].read_text(encoding="utf-8").replace('return open("my_notes.txt", encoding="utf-8").read()', body), encoding="utf-8")
+    assert check_me.run(f)["own_read"] == right
 
 
 def test_busy_wikipedia(kit, monkeypatch):

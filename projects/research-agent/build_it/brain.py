@@ -35,6 +35,8 @@ def ask(messages, tools=None):
                                                          "options": {"temperature": 0 if seed == 7 else 0.5, "seed": seed, "num_ctx": 8192}})
         except requests.ConnectionError:
             raise SystemExit("The brain does not answer. DO THIS: start Ollama, then run the program again.")
+        except requests.Timeout:
+            raise SystemExit("The brain needs more than 15 minutes. DO THIS: close other programs, the memory may be full. Then run it again.")
         if r.status_code == 404:
             raise SystemExit(f"The model is missing. DO THIS: ollama pull {MODEL}")
         if r.ok:

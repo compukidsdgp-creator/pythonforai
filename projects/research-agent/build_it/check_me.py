@@ -5,6 +5,7 @@ import builtins
 import io
 import os
 import sys
+import tempfile
 import traceback
 from contextlib import redirect_stdout
 from pathlib import Path
@@ -18,6 +19,8 @@ PLAN = [("search", {"query": "octopus camouflage"}), ("read", {"title": "Octopus
         ("read", {"title": "Camouflage", "look_for": "light"}), ("note", {"page": "Camouflage", "lines": "1, 2"}), ("finish", {})]
 REPORT = "The skin of an octopus has small bags of colour [2]. Some cells in the skin throw back the light of the surroundings [4]. An octopus can also read the newspaper every morning [1]."
 
+SECRET = "4711"
+
 
 class Stop(BaseException):
     pass
@@ -26,7 +29,10 @@ class Stop(BaseException):
 def run(file, never=False):
     """Runs the file. never=True: a brain that never says finish. Gives back what happened."""
     file, here = Path(file).resolve(), os.getcwd()
-    os.chdir(HERE)                                            # my_notes.txt lies here
+    pretend = tempfile.mkdtemp()                              # your notes, with a secret inside: does the agent really read the file?
+    for f in HERE.glob("*.txt"):
+        Path(pretend, f.name).write_text(f"my secret octopus note is {SECRET}\n", encoding="utf-8")
+    os.chdir(pretend)
     for m in ("brain", "hands", "proof"):
         sys.modules.pop(m, None)
     sys.path.insert(0, str(HERE))
@@ -52,7 +58,7 @@ def run(file, never=False):
         if own and not saw["own"]:
             saw["own"] = own[0]["name"]
             return {"tool_calls": [{"function": {"name": own[0]["name"], "arguments": {k: "octopus" for k in own[0]["parameters"]["required"]}}}]}
-        if saw["own"] and done and "teacher" in str(done[0]["content"]).lower():
+        if saw["own"] and done and SECRET in str(done[0]["content"]):
             saw["own_read"] = True
         if never:
             return {"tool_calls": [{"function": {"name": "search", "arguments": {"query": f"octopus {saw['asked']}"}}}]}
@@ -98,9 +104,9 @@ def results(a, b):
         ("The agent remembers", a["memory"], "Inside the loop: talk += [step, result]"),
         ("It collects four notes and stops by itself", a["notes"] >= 4 and a["asked"] <= len(PLAN) + 2, 'if result == "finished": and below it, further in: break'),
         ("It never runs without end", 0 < b["asked"] <= 40 and not b["endless"], "Use  for turn in range(15):  and not  while True:"),
-        ("Every sentence is checked, and the proof opens", bool(a["report"] and good and bad and good.split()[0] != bad.split()[0] and a["opened"]),
+        ("Every sentence is checked, and the proof opens", bool(a["report"] and good and bad and good.split()[0] != bad.split()[0] and not good.startswith("NO PROOF") and a["opened"]),
          "text = report(question, hands.notes), then the loop with check(), then hands.show(input(\"Open proof number: \"))"),
-        ("CHALLENGE: the agent reads your own notes", a["own_read"], "Write the function my_notes(word) above the question, and below it: hands.add(my_notes)"),
+        ("CHALLENGE: the agent reads your own notes", a["own_read"], "Above the question: a function my_notes(word) that returns the text of my_notes.txt. Below it: hands.add(my_notes)"),
     ]
 
 

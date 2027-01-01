@@ -56,7 +56,9 @@ def use(step):
     done.append(key)
     try:
         if step.name in mine:
-            pages[step.name] = [x.strip() for x in str(mine[step.name](*w.values())).splitlines() if x.strip()]
+            need = list(inspect.signature(mine[step.name]).parameters)
+            given = [w.get(k, " ".join(w.values())) for k in need]      # a small model sometimes forgets a name
+            pages[step.name] = [x.strip() for x in str(mine[step.name](*given)).splitlines() if x.strip()]
             return numbered(step.name, range(len(pages[step.name])))
         if step.name == "search":
             return search(w["query"])
@@ -142,7 +144,8 @@ def link(note):
     w = note.text.split()
     a, b = " ".join(w[:5]), " ".join(w[-4:])
     safe = lambda t: quote(t, safe="").replace("-", "%2D")
-    return f"https://en.wikipedia.org/wiki/{quote(note.page.replace(' ', '_'))}#:~:text={safe(a)},{safe(b)}"
+    part = safe(note.text) if len(w) < 10 else f"{safe(a)},{safe(b)}"
+    return f"https://en.wikipedia.org/wiki/{quote(note.page.replace(' ', '_'))}#:~:text={part}"
 
 
 def show(number):

@@ -28,7 +28,7 @@ if MODEL not in have:
     print(f"  ... The AI model {MODEL} comes now, about 7 GB, only this one time.")
     try:
         if subprocess.run(["ollama", "pull", MODEL]).returncode:
-            stop("The model did not arrive.", f"check the internet and the free space, then type: ollama pull {MODEL}")
+            stop("The model did not arrive.", f"update Ollama, check the internet and the free space, then type: ollama pull {MODEL}")
     except FileNotFoundError:
         stop("The command ollama was not found.", "open a new terminal, or start the computer again.")
 print(f"  [x] The AI model {MODEL} is here")

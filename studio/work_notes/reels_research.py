@@ -10,7 +10,7 @@ views={k:[f"{v[0]}+{at(*v[:3],.5 if k in('code','duo','you') else 1.9)}",v[3],.4
 END="पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
 rs=[
 dict(n=1,kind="hook",title="My AI agent said OK. It was not OK 😮 #shorts",text="The report sounds right, and every sentence has a proof. Then we open proof number 2. Free code, 16 lines of Python.",tags=["aiagent","python","ai","factcheck","learntocode"],
- say=["ए-आई ने लिखा, ओके। पर यह सच नहीं था!","सवाल था, हमें उबासी क्यों आती है?","जवाब, ख़ून में कार्बन डाइऑक्साइड बढ़ने से।","पर सबूत खोला, तो लिखा था, एक स्टडी ऐसा कहती है।","ए-आई ने ये शब्द छोड़ दिए।","उसी पन्ने पर आगे लिखा है, ज़्यादा ऑक्सीजन से भी उबासी कम नहीं होती।","इसलिए सबूत माँगिए, और उसे पढ़िए भी।",END],
+ say=["ए-आई ने लिखा, ओके। पर यह पक्का सच नहीं था!","सवाल था, हमें उबासी क्यों आती है?","जवाब, ख़ून में कार्बन डाइऑक्साइड बढ़ने से।","पर सबूत खोला, तो लिखा था, एक स्टडी ऐसा कहती है।","ए-आई ने ये शब्द छोड़ दिए।","उसी पन्ने पर आगे लिखा है, ज़्यादा ऑक्सीजन से भी उबासी कम नहीं होती।","इसलिए सबूत माँगिए, और उसे पढ़िए भी।",END],
  screen=["OK? Not really","Why do we yawn?","“More carbon dioxide”","“One study states that …”","The AI left these words out","The same page says more","Ask for proof. And read it","Full video + free code"],
  shots=[["rep"],["run"],["said"],["real"],["real","said"],["more"],["you"],["mark"]]),
 dict(n=2,kind="mistake",title="Why is my AI agent stuck? 🔁 #shorts",text="Four rounds, four times the same search. The result was on my screen, but not in the memory of the agent.",tags=["aiagent","python","codingmistakes","ollama","learntocode"],
@@ -18,7 +18,7 @@ dict(n=2,kind="mistake",title="Why is my AI agent stuck? 🔁 #shorts",text="Fou
  screen=["My agent is stuck","4 rounds, the same search","The result is on my screen …","The AI cannot see it","It knows only the list","talk += [step, result]","Now it finds its own way","Full video + free code"],
  shots=[["stuck"],["stuck"],["prt"],["blind"],["blind"],["mem"],["diary"],["run"]]),
 dict(n=3,kind="trick",title="Torn QR code, and it still scans? 🤯 #shorts",text="We asked our own AI agent, and it opened the proof. QR codes carry backup data that repairs small damage.",tags=["qrcode","techfacts","aiagent","python","learntocode"],
- say=["फटा हुआ क्यूआर कोड भी स्कैन हो जाता है! कैसे?","यह सवाल हमने अपने ए-आई एजेंट से पूछा।","वो विकिपीडिया पर गया, और सबूत ले आया।","क्यूआर कोड में थोड़ी जानकारी दोहराकर रखी जाती है।","एक हिस्सा ख़राब हो, तो बाक़ी से हिसाब लग जाता है।","ऐसा एजेंट सिर्फ़ सोलह लाइनों में बनता है, आपके कंप्यूटर पर, फ़्री।","आप इससे कौन सा सवाल पूछेंगे?",END],
+ say=["थोड़ा फटा क्यूआर कोड भी स्कैन हो जाता है! कैसे?","यह सवाल हमने अपने ए-आई एजेंट से पूछा।","वो विकिपीडिया पर गया, और सबूत ले आया।","क्यूआर कोड में हिसाब लगाकर थोड़ा बैकअप डेटा रखा जाता है।","एक हिस्सा ख़राब हो, तो बाक़ी से हिसाब लग जाता है।","ऐसा एजेंट सिर्फ़ सोलह लाइनों में बनता है, आपके कंप्यूटर पर, फ़्री।","आप इससे कौन सा सवाल पूछेंगे?",END],
  screen=["Torn, and it still works?","We asked our AI agent","It opened the proof","A QR code keeps backup data","The rest repairs the gap","16 lines, free, on your computer","What would you ask?","Full video + free code"],
  shots=[["qrc"],["ask"],["qr"],["qr"],["qrc"],["code"],["duo"],["run"]])]
 for r in rs: assert len(r['say'])==len(r['screen'])==len(r['shots'])==8
