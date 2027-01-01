@@ -11,7 +11,7 @@
  ],
  "ready": [
   "Install Python, VS Code and Ollama. Ollama runs the AI model on your own computer.",
-  "Get the ZIP from the description, and open the folder build it in VS Code. In the terminal, run start here. The model is about seven gigabytes, and it comes only once.",
+  "Get the ZIP from the description, and open the folder build it in VS Code. In the terminal, run start here. The model is about seven gigabytes, just once.",
   "Three files are ready. Brain. Hands. And proof, the red pen. Turning them into an agent is our job."
  ],
  "one": [
@@ -66,9 +66,9 @@
   "The red pen compares words. It doesn't understand them. You do. So opening the proof and reading it is always your job."
  ],
  "run": [
-  "Now see the whole journey from the inside. The question reached the diary. The AI said, search. Python went to Wikipedia, and wrote the page titles into the diary.",
+  "Now see it all from the inside. The question reached the diary. The AI said, search. Python went to Wikipedia, and put the page titles in the diary.",
   "Next round, read the page Yawn. And the next, note sentences nineteen, twenty, forty nine and sixty. With every round, the diary grew.",
-  "It read a second page too, and now had seven notes. The loop stopped, the report was written, the red pen said OK, and you opened the proof and read it yourself."
+  "It read a second page too, and now had seven notes. The loop stopped, the report came, the red pen said OK, and you read the proof yourself."
  ],
  "yours": [
   "Now make it yours. Write input in place of the question, and ask anything. How does a QR code still work when it's damaged?",

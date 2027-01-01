@@ -112,54 +112,62 @@
   ],
   [
    103,
+   "The complete flow"
+  ],
+  [
+   129,
    "Step 2: show it the tools"
   ],
   [
-   135,
+   161,
    "Step 3: Python does it"
   ],
   [
-   161,
+   187,
    "If it does not work"
   ],
   [
-   176,
+   202,
    "Step 4: again and again"
   ],
   [
-   198,
+   224,
    "Why is it stuck?"
   ],
   [
-   215,
+   241,
    "Step 5: a memory"
   ],
   [
-   255,
+   281,
    "Step 6: report and red pen"
   ],
   [
-   286,
+   312,
    "Test the red pen"
   ],
   [
-   300,
+   326,
    "OK is not the truth"
   ],
   [
-   342,
-   "Ask anything"
-  ],
-  [
-   365,
-   "What it cannot do"
-  ],
-  [
-   378,
-   "Prove it to yourself"
+   368,
+   "Inside one real run"
   ],
   [
    400,
+   "Ask anything"
+  ],
+  [
+   422,
+   "What it cannot do"
+  ],
+  [
+   435,
+   "Prove it to yourself"
+  ],
+  [
+   457,
    "The next step"
   ]
  ],
@@ -170,5 +178,5 @@
  "turn": "Ask your agent something strange. Then open one proof yourself and tell us: did it pass or fail?",
  "share": "I built my first AI agent in Python, and it shows its proof: ",
  "needs": "Python 3.12, VS Code, Ollama, 16 GB RAM (8 GB is tight), about 8 GB of free space",
- "seconds": 419
+ "seconds": 476
 }
