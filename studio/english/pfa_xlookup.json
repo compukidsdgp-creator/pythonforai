@@ -7,7 +7,7 @@
  "intro": [],
  "ready": [
   "Take the ZIP from the description, extract it, and double-click start here. Then open shop dot xlsx.",
-  "You need a new Excel, twenty twenty-one or later. You don't have it? Then LibreOffice, it's free. We open that one in this video."
+  "You need a new Excel, twenty twenty-one or later. You don't have it? Then LibreOffice, it's free. We open that one in this video. Change one setting in it, you see it on the screen."
  ],
  "shop": [
   "One sheet has twelve things, with code, name and prices. The other sheet is the bill, with only the code and the quantity. Your formula must bring the price."
@@ -32,10 +32,10 @@
  ],
  "four": [
   "Step four, XLOOKUP. What to find, where to find it, and which column you want. No FALSE needed. And if the code isn't there, your own message, Not found.",
-  "Let's test it, with a code that doesn't exist. The first two show an error, and XLOOKUP says clearly, Not found. But be careful, the total simply leaves that item out."
+  "Let's test it, with a code that doesn't exist. The first two show an error, and XLOOKUP says clearly, Not found. But be careful, the total simply leaves that item out. Now Control Z, and the old code is back."
  ],
  "five": [
-  "Step five, the real test. A new column in Prices, after the name. In an office this happens every day.",
+  "Step five, the real test. A new column in Prices, after the name. In an office this happens often.",
   "And the VLOOKUP bill is thirteen hundred and twenty-five! The other two, fifteen hundred and sixty-seven.",
   "See why. The table became larger, but the five stayed five. Now the fifth column is the buying price. The shop sells without a profit, and the sheet says nothing.",
   "Look at XLOOKUP, E became F by itself. It doesn't count the column, it holds on to it."
@@ -46,7 +46,7 @@
   "The total is wrong by two hundred and forty-two rupees. And this is the warning that your Python will give now."
  ],
  "six": [
-  "Step six. How many VLOOKUPs are in your old files, who'll count them? Python! In VS Code, a new file, my doctor dot py.",
+  "Step six. How many VLOOKUPs are in your old files, who'll count them? Python! In VS Code, open the folder build it, and make a new file, my doctor dot py.",
   "Every file in the folder office, every sheet, every row, every cell. If a formula has VLOOKUP in it, print its address.",
   "Four files, twenty-three VLOOKUPs. In one second!"
  ],
@@ -55,11 +55,11 @@
   "Three of twenty-three. These three formulas can show a wrong price today, and nobody knows!"
  ],
  "help": [
-  "It doesn't work? Look at these five things. The most common is the comma. Some computers want a semicolon instead."
+  "It doesn't work? Look at these five things. First, the comma. Some computers want a semicolon instead."
  ],
  "check": [
   "Save the file, close it, and run check me dot py.",
-  "It calculates each of your formulas itself, and gives your doctor an unknown file. Six of seven means, all is right!"
+  "It calculates each of your formulas itself, and gives your doctor an unknown file. Six of seven means, all is right! The seventh is your challenge."
  ],
  "choose": [
   "So which one? A new Excel or Google Sheets, then XLOOKUP. If the file must open in an old Excel too, INDEX-MATCH.",
@@ -70,7 +70,7 @@
  ],
  "challenge": [
   "Now it's your turn. In the sheet Bought, lentils were bought three times. You want the newest price, so XLOOKUP, but from the bottom up.",
-  "Minus one in the sixth part. If check me says seven of seven, tell us in the comments."
+  "The sixth part gives the direction. If check me says seven of seven, tell us in the comments."
  ],
  "outro": [
   "A good formula isn't the one that's right today. It's the one that's still right tomorrow, when somebody else touches the file.",

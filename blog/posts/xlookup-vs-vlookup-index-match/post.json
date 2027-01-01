@@ -1,155 +1,172 @@
 {
  "video": "pfa_xlookup",
  "name": "XLOOKUP vs VLOOKUP",
- "title": "XLOOKUP vs VLOOKUP vs INDEX-MATCH, tested",
- "h1": "One new column, and VLOOKUP reads the wrong price",
- "dek": "We gave the same bill to VLOOKUP, INDEX-MATCH and XLOOKUP. Then we added one column. Two of them did not care. One lost the whole profit, without an error.",
- "description": "XLOOKUP vs VLOOKUP vs INDEX-MATCH on one sample bill: what breaks, what stays right, which one your Excel has, and a free tool that finds risky VLOOKUPs.",
- "card": "One new column, and one of them reads the wrong price.",
+ "title": "XLOOKUP vs VLOOKUP vs INDEX-MATCH, and a Python check",
+ "h1": "One new column, and VLOOKUP loses ₹242 without an error",
+ "dek": "Type the same lookup in three ways. Add one column, and one bill is wrong. Then write 13 lines of Python that look for risky VLOOKUPs in a whole folder of Excel files.",
+ "description": "XLOOKUP vs VLOOKUP vs INDEX-MATCH on one bill: type all three, see which one breaks, and find risky VLOOKUPs in every Excel file with 13 lines of Python.",
+ "card": "Three formulas, one new column, one wrong bill. And 13 lines of Python that warn you.",
  "thumb_alt": "A small robot points at the buying price on a shop shelf, next to the words VLOOKUP and XLOOKUP",
  "category": "Projects",
- "tech": "Excel",
+ "tech": "Excel and Python",
  "stack": [
   "Excel",
-  "Google Sheets",
   "LibreOffice",
-  "Python"
+  "Python",
+  "openpyxl"
  ],
- "level": "You can write a simple formula such as =SUM(A1:A5). No Python needed for the practice file.",
- "project": "projects/lookup-doctor",
+ "level": "For beginners. You can write =SUM(A1:A5). Every formula and every line is explained.",
+ "project": "projects/lookup-doctor/build_it",
  "files": [
-  "make_workbook.py",
-  "doctor.py"
+  "steps/formulas.txt",
+  "steps/step6a_find.py",
+  "steps/step6b_warn.py"
  ],
  "steps": [
   {
-   "file": "make_workbook.py",
+   "file": "formulas.txt",
    "lines": [
-    "=VLOOKUP(A{i},{rng},5,FALSE)",
-    "=VLOOKUP(A{i},{rng},5,FALSE)"
+    "1  C2",
+    "1  C2"
    ],
-   "title": "VLOOKUP",
-   "text": "Find the code in the first column of the table, walk to column 5, and FALSE means exactly this code. The 5 is only a number: it does not move when the table grows."
+   "title": "1. VLOOKUP, and tea costs 480",
+   "text": "Find the code of A2 in column A of the sheet Prices, and give back the fifth column. The price is wrong: without the fourth part the list must be in order, and ours is not. Without FALSE, Excel may give another wrong price than LibreOffice in the film."
   },
   {
-   "file": "make_workbook.py",
+   "file": "formulas.txt",
    "lines": [
-    "=INDEX({sell},MATCH",
-    "=INDEX({sell},MATCH"
+    "2  C2",
+    "2  C2"
    ],
-   "title": "INDEX-MATCH",
-   "text": "MATCH says in which row the code is. INDEX takes the price from that row. You point at the price column itself, so nothing is counted."
+   "title": "2. FALSE means exactly this code",
+   "text": "Now it is 260. Mark C2 to C6 and press Ctrl + D to fill the formula down. The bill is 1,567."
   },
   {
-   "file": "make_workbook.py",
+   "file": "formulas.txt",
    "lines": [
-    "{X}(A{i}",
-    "{X}(A{i}"
+    "3  D2",
+    "3  D2"
    ],
-   "title": "XLOOKUP",
-   "text": "What to find, where to look, what to bring back. It looks for the exact code by itself, and the 4th part is your own message."
+   "title": "3. INDEX-MATCH, a team of two",
+   "text": "MATCH says in which row the code is. INDEX takes the price from that row. No column is counted."
   },
   {
-   "file": "make_workbook.py",
+   "file": "formulas.txt",
    "lines": [
-    "First price of K107",
-    "Last price of K107"
+    "4  E2",
+    "4  E2"
    ],
-   "title": "The last one, not the first",
-   "text": "The 6th part is -1: XLOOKUP starts at the end of the list. In a list by date, that is the newest price."
+   "title": "4. XLOOKUP",
+   "text": "What to find, where to find it, which column to give back, and your own words if it is not there. Be careful: a total simply leaves the words out."
   },
   {
-   "file": "make_workbook.py",
+   "file": "formulas.txt",
    "lines": [
-    "A space after the code: VLOOKUP",
-    "The space removed with TRIM"
+    "5  Sheet",
+    "5  Sheet"
    ],
-   "title": "A space breaks all three",
-   "text": "“K104 ” with a space is another code. TRIM removes it."
+   "title": "5. The new column",
+   "text": "VLOOKUP still counts to five, and the fifth column is now the buying price: 1,325. The other two hold their column and stay at 1,567."
   },
   {
-   "file": "doctor.py",
+   "file": "step6a_find.py",
    "lines": [
-    "def check",
-    "f = Finding"
+    "for file in",
+    "print("
    ],
-   "title": "The doctor",
-   "text": "This part of the Python tool looks at one VLOOKUP and decides what can go wrong with it."
+   "title": "6. Python looks through a folder",
+   "text": "Every file, every sheet, every row, every cell. If VLOOKUP is in the formula, print the name of the file and the cell."
   },
   {
-   "file": "doctor.py",
+   "file": "step6b_warn.py",
    "lines": [
-    "    f.index_match =",
-    "f.xlookup ="
+    "note =",
+    "print("
    ],
-   "title": "It writes the safer formulas",
-   "text": "The same lookup, once as INDEX-MATCH and once as XLOOKUP. Copy one, and test it on a few rows."
+   "title": "7. Warn where FALSE is missing",
+   "text": "Three new lines. In the four sample files 3 of 23 formulas have no FALSE."
   }
  ],
  "chapters": [
   [
    0,
-   "One new column"
+   "One bill becomes wrong"
   ],
   [
    27,
-   "The practice file"
+   "Get ready"
   ],
   [
    45,
-   "VLOOKUP: four parts"
+   "The shop"
   ],
   [
-   67,
-   "Trap 1: no FALSE"
+   56,
+   "Step 1: VLOOKUP"
   ],
   [
-   99,
-   "Trap 2: a new column"
+   85,
+   "Step 2: FALSE"
   ],
   [
-   121,
-   "INDEX-MATCH: a team of two"
+   102,
+   "The complete flow"
   ],
   [
-   141,
-   "XLOOKUP: straight to the answer"
+   124,
+   "Step 3: INDEX-MATCH"
   ],
   [
-   162,
-   "Left, and from the end"
+   145,
+   "Step 4: XLOOKUP"
   ],
   [
-   186,
-   "When all three fail"
+   172,
+   "Step 5: the new column"
   ],
   [
-   204,
-   "Which one to use"
+   203,
+   "One code travels"
   ],
   [
-   233,
-   "Lookup Doctor"
+   227,
+   "Step 6: your doctor"
   ],
   [
-   254,
-   "Three ways to one price"
+   252,
+   "Step 7: the warning"
   ],
   [
    272,
-   "Take the files"
+   "If it does not work"
   ],
   [
-   287,
-   "Your challenge"
+   285,
+   "Is it really right?"
+  ],
+  [
+   302,
+   "Which one?"
+  ],
+  [
+   318,
+   "Your own files"
+  ],
+  [
+   331,
+   "Your turn"
+  ],
+  [
+   350,
+   "The next step"
   ]
  ],
- "run_lead": "The same idea in plain Python: a table, one new column, and three ways to find a price. Nothing to install.",
- "setup": "<li><b>Open the practice file</b>Download <code>lookup-practice.xlsx</code> from the project. If Excel shows a yellow bar, press Enable Editing. The shop and its prices are invented.</li>\n<li><b>Look at the sheet Bill</b>The same price comes from three formulas. All three totals are 1,567.</li>\n<li><b>Add one column</b>In the sheet Prices, add a new column between Item and Pack. Now look at Bill again.</li>\n<li><b>Check a file of your own</b>For this you need Python 3.10 or newer. Put your file next to <code>doctor.py</code>. The tool only reads it.<div class=\"cmd\"><span>pip install openpyxl</span><button>Copy</button></div><div class=\"cmd\"><span>python doctor.py my-file.xlsx</span><button>Copy</button></div></li>\n<li><b>Change one formula at a time</b>Take a formula from the list, try it on two or three rows, and compare the answers before you copy it down.</li>",
- "know": "<div><h3>Which one should I use?</h3><p>XLOOKUP, if everyone who opens the file has Microsoft 365, Excel 2021 or newer, or Google Sheets. INDEX-MATCH, if someone has Excel 2016 or 2019. Old VLOOKUPs can stay, if FALSE is there and you check them after a new column.</p></div><div><h3>Why does my Excel show #NAME? for XLOOKUP?</h3><p>Excel 2016 and 2019 do not have this function. The formula then often starts with <code>_xlfn.</code>. Use INDEX-MATCH in that file.</p></div><div><h3>When is TRUE right in VLOOKUP?</h3><p>For slabs in order, such as a discount, a grade or a tax rate. The first column must go from small to big.</p></div><div><h3>The code is there, but I get #N/A</h3><p>Look for a space after the code: use TRIM. Data from a website can have another kind of space: <code>TRIM(SUBSTITUTE(A2,CHAR(160),\" \"))</code>. A number saved as text is also not the same as the number.</p></div><div><h3>Can VLOOKUP look to the left?</h3><p>No. The code must be in the first column of its table. INDEX-MATCH and XLOOKUP can.</p></div><div><h3>Does it work on a phone?</h3><p>XLOOKUP is in the Excel apps for Android and iPhone, and in Google Sheets. The Python tool needs a computer.</p></div><div><h3>Is everything free?</h3><p>The practice file and the tool are free. LibreOffice and Google Sheets are free. Excel on your computer usually needs a paid licence, and Excel for the web is free with a Microsoft account.</p></div><div><h3>How was it tested?</h3><p>In LibreOffice 26.8, on 29 December 2026, and again on GitHub after every change. We did not run it in Microsoft Excel. Without FALSE, Excel may show another wrong price than LibreOffice.</p></div>",
- "github": "The practice file, the Lookup Doctor, its tests and our real run, under the MIT licence.",
- "turn": "Add a column to the practice file and see who breaks. Then check one real file and tell us: how many formulas were at risk?",
- "share": "One new column, and VLOOKUP reads the wrong price. A free practice file: ",
- "needs": "Excel, Google Sheets or LibreOffice 24.8+. Python 3.10+ only for the tool",
- "seconds": 323
+ "run_lead": "The same three ways in plain Python: run it, and watch what one new column does. Nothing to install.",
+ "setup": "<li><b>Get the kit</b><a href=\"files/lookup-doctor.zip\">Download the ZIP</a> (small, only this project) and extract it. For XLOOKUP you need Excel 2021 or newer, Microsoft 365, Excel for the web, or the free LibreOffice 24.8 or newer.</li>\n<li><b>Install one package</b>Double-click <code>start_here.bat</code>. On Mac and Linux: <code>sh start_here.sh</code>. It installs openpyxl, which reads Excel files.</li>\n<li><b>Type the formulas</b>Open <code>shop.xlsx</code>, press Enable Editing if Excel shows a yellow bar, and fill the three columns. Save and close the file.</li>\n<li><b>Write your doctor</b>In VS Code: File, Open Folder, <code>build_it</code>. New file <code>my_doctor.py</code>.<div class=\"cmd\"><span>python my_doctor.py</span><button>Copy</button></div></li>\n<li><b>Check it</b>It calculates your formulas itself and gives your doctor a file that it has never seen. 6 of 7 means right, 7 of 7 means that you solved the challenge too.<div class=\"cmd\"><span>python check_me.py</span><button>Copy</button></div></li>",
+ "know": "<div><h3>Which one should you use?</h3><p>XLOOKUP in Excel 2021 or newer, Microsoft 365 and Google Sheets. INDEX-MATCH if the file must open in Excel 2016 or 2019, too. In an old VLOOKUP, look for FALSE, and check the column number after every new column.</p></div><div><h3>The film shows LibreOffice</h3><p>We filmed on a Windows computer without Microsoft Excel, on 2 January 2027. The formulas are written in the same way in Excel. If your program does not take a comma, write a semicolon.</p></div><div><h3>Your own files</h3><p>Put copies into the folder <code>office</code>. The doctor only reads. Don’t put your customers’ data in a public GitHub repo or in an AI chat.</p></div>",
+ "github": "The kit, all formulas, both Python files, the checker and its tests. The larger doctor.py is there, too: it also writes the safe formulas for you.",
+ "turn": "Let your doctor look at copies of your own files. Then share how many dangers it found.",
+ "share": "13 lines of Python checked my Excel files for risky VLOOKUPs: ",
+ "needs": "Excel 2021+, Microsoft 365 or LibreOffice 24.8+, and Python 3.9+ for the last part",
+ "seconds": 368
 }

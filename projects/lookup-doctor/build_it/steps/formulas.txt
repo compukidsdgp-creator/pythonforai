@@ -1,9 +1,10 @@
 THE FORMULAS OF THE VIDEO, sheet Bill. Type them in row 2, then fill down to row 6.
 
-1  C2   =VLOOKUP(A2,Prices!A:E,5)                    the mistake: tea costs 480
+1  C2   =VLOOKUP(A2,Prices!A:E,5)                    the mistake: tea costs 480 (your program can show another wrong price)
 2  C2   =VLOOKUP(A2,Prices!A:E,5,FALSE)              right: 260
 3  D2   =INDEX(Prices!E:E,MATCH(A2,Prices!A:A,0))
 4  E2   =XLOOKUP(A2,Prices!A:A,Prices!E:E,"Not found")
+   Test: type K199 in A6, look, then Ctrl + Z
 5  Sheet Prices: a new column between Item and Pack. Look at the three bills.
 6  my_doctor.py, step6a and step6b in this folder
 

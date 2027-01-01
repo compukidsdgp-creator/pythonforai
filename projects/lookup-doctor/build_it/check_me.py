@@ -30,6 +30,14 @@ def parts(f):
     return [x.strip() for x in out]
 
 
+def clean(formula):
+    """The formula as it was typed, without IFERROR around it."""
+    f = re.sub(r"_xlfn\.|_xlws\.", "", str(formula or ""), flags=re.I).strip()
+    f = re.sub(r"^=\s*\+\s*", "=", f)
+    m = re.fullmatch(r"=\s*IFERROR\s*\((.*)\)", f, re.I | re.S)
+    return "=" + parts(m[1])[0] if m else f
+
+
 class Book:
     """Calculates the three kinds of lookup."""
 
@@ -45,14 +53,27 @@ class Book:
         return [[ws.cell(r, c).value for c in range(number(m[2].upper()), number(m[4].upper()) + 1)] for r in range(first, last + 1)]
 
     def one(self, here, x):
+        if m := re.fullmatch(r"TRIM\s*\((.*)\)", x, re.I | re.S):
+            return str(self.one(here, m[1].strip())).strip()
         if x.startswith('"'):
             return x.strip('"')
         m = re.fullmatch(r"(?:'?([^'!]+)'?!)?\$?([A-Z]+)\$?(\d+)", x, re.I)
         return self.book[m[1] or here][f"{m[2]}{m[3]}".upper()].value if m else float(x)
 
+    def count(self, here, x):
+        m = re.fullmatch(r"COLUMN\s*\(\s*(?:'?[^'!]+'?!)?\$?([A-Z]+).*\)", x, re.I)
+        return number(m[1].upper()) if m else int(x)
+
+    def last_price(self, formula):
+        """The challenge: K107, in the sheet Bought, from the bottom up."""
+        m = re.fullmatch(r"=\s*XLOOKUP\s*\((.*)\)", clean(formula), re.I | re.S)
+        p = parts(m[1]) if m else []
+        columns = [re.fullmatch(AREA, x, re.I) for x in p[1:3]]
+        return len(p) > 5 and p[5] == "-1" and all(c and (c[1] or "Bought") == "Bought" and c[2].upper() == c[4].upper() == k for c, k in zip(columns, "BC")) and self.one("Bought", p[0]) == "K107" and self.value("Bought", formula)[2] == 128
+
     def value(self, here, formula):
         """(kind, exact match?, result)"""
-        f = re.sub(r"_xlfn\.|_xlws\.", "", str(formula or ""), flags=re.I).strip()
+        f = clean(formula)
         m = re.fullmatch(r"=\s*(VLOOKUP|INDEX|XLOOKUP)\s*\((.*)\)", f, re.I | re.S)
         if not m:
             return "", False, None
@@ -61,7 +82,7 @@ class Book:
         try:
             if kind == "VLOOKUP":
                 exact, t, want = len(p) > 3 and p[3].upper().rstrip("()") in ("FALSE", "0", ""), self.area(here, p[1]), self.one(here, p[0])
-                return kind, exact, next((r[int(p[2]) - 1] for r in t if same(r[0], want)), None) if exact else None
+                return kind, exact, next((r[self.count(here, p[2]) - 1] for r in t if same(r[0], want)), None) if exact else None
             if kind == "INDEX":
                 k = re.fullmatch(r"MATCH\s*\((.*)\)", p[1], re.I | re.S)
                 q = parts(k[1])
@@ -86,14 +107,18 @@ def sheet_part(here):
     x, bill, prices = Book(book), book["Bill"], book["Prices"]
     head = {str(c.value).strip(): c.column for c in prices[1]}
     right = {prices.cell(r, 1).value: prices.cell(r, head.get("Selling price", 5)).value for r in range(2, prices.max_row + 1)}
+    bought = {prices.cell(r, 1).value: prices.cell(r, head.get("Buying price", 4)).value for r in range(2, prices.max_row + 1)}
     got = {c: [x.value("Bill", bill[f"{c}{r}"].value) for r in range(2, 7)] for c in "CDE"}
-    good = {c: [v[2] == right.get(bill[f"A{r}"].value) and v[1] for r, v in zip(range(2, 7), got[c])] for c in "CDE"}
+    good = {c: [v[2] is not None and v[2] == right.get(bill[f"A{r}"].value) and v[1] for r, v in zip(range(2, 7), got[c])] for c in "CDE"}
     kind = lambda c, k: all(v[0] == k and v[1] for v in got[c])
     new = head.get("Selling price", 0) > 5
     rows = lambda c, k: ", ".join(f"{c}{r}" for r, v in zip(range(2, 7), got[c]) if v[0] != k or not v[1])
     save = " Have you saved the file?"
-    last = any(x.value("Bought", c.value)[0] == "XLOOKUP" and x.value("Bought", c.value)[2] == 128 and "128" not in str(c.value) for r in book["Bought"].iter_rows() for c in r)
-    return [(kind("C", "VLOOKUP") and (new or all(good["C"])), f"Look at {rows('C', 'VLOOKUP') or 'the column number'}: =VLOOKUP(A2,Prices!A:E,5,FALSE)." + save),
+    near = all(v[2] is not None and v[2] in (right.get(bill[f"A{r}"].value), bought.get(bill[f"A{r}"].value)) for r, v in zip(range(2, 7), got["C"]))      # after a new column VLOOKUP may show the buying price
+    gone = [f"A{r}" for r in range(2, 7) if bill[f"A{r}"].value not in right]
+    save = f" The code in {gone[0]} is not in Prices: write the old one again." if gone else save
+    last = any(x.last_price(c.value) for r in book["Bought"].iter_rows() for c in r)
+    return [(kind("C", "VLOOKUP") and (near if new else all(good["C"])), f"Look at {rows('C', 'VLOOKUP') or 'the column number'}: =VLOOKUP(A2,Prices!A:E,5,FALSE)." + save),
             (kind("D", "INDEX") and all(good["D"]), f"Look at {rows('D', 'INDEX') or 'the columns'}: =INDEX(Prices!E:E,MATCH(A2,Prices!A:A,0))." + save),
             (kind("E", "XLOOKUP") and all(good["E"]), f"Look at {rows('E', 'XLOOKUP') or 'the columns'}: =XLOOKUP(A2,Prices!A:A,Prices!E:E)." + save),
             (new and all(good["D"]) and all(good["E"]), "Put a new column between Item and Pack in the sheet Prices." + save if not new else "First repair the line above"),
