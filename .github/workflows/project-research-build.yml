@@ -1,0 +1,23 @@
+name: "Project — Research agent, build it: real models"
+on:
+  workflow_dispatch:
+    inputs:
+      models: {description: "Ollama models, with spaces", default: "gemma4:e2b"}
+      questions: {description: "More questions, with |", default: ""}
+      steps: {description: "Numbers of the steps", default: "1234567"}
+permissions: {contents: read}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults: {run: {working-directory: projects/research-agent/build_it}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -r requirements.txt
+      - run: curl -fsSL https://ollama.com/install.sh | sh >/dev/null 2>&1; (ollama serve >/dev/null 2>&1 &); sleep 5; ollama --version
+      - run: for m in $MODELS; do [[ "$m" =~ ^[a-z0-9.:/_-]+$ ]] && ollama pull "$m" >/dev/null 2>&1; done; ollama list
+        env: {MODELS: "${{ inputs.models }}"}
+      - run: python tests/try_models.py
+        env: {MODELS: "${{ inputs.models }}", QUESTIONS: "${{ inputs.questions }}", STEPS: "${{ inputs.steps }}", PYTHONUNBUFFERED: "1"}
