@@ -1,10 +1,11 @@
 """The hands: search Wikipedia, read a page, keep a note. Plain Python, no AI.
 use(step)     does what the AI has chosen, and gives the result as a text
-add(tool)     gives the agent a tool that you wrote yourself
+add(tool)     gives the agent a tool that you wrote yourself. It can keep notes from it, too
 show(note)    opens the page in your browser and marks the sentence"""
 import html
 import inspect
 import re
+import time
 import webbrowser
 from urllib.parse import quote
 
@@ -54,7 +55,8 @@ def use(step):
     done.append(key)
     try:
         if step.name in mine:
-            return str(mine[step.name](*w.values()))
+            pages[step.name] = [x.strip() for x in str(mine[step.name](*w.values())).splitlines() if x.strip()]
+            return numbered(step.name, range(len(pages[step.name])))
         if step.name == "search":
             return search(w["query"])
         if step.name == "read":
@@ -63,19 +65,23 @@ def use(step):
             return note(w["page"], w["lines"])
         if step.name == "finish":
             n, p = len(notes), len({x.page for x in notes})
-            return "finished" if n >= ENOUGH and p >= 2 else f"Not yet. You have {n} notes from {p} pages. You need {ENOUGH} notes from 2 pages."
+            return "finished" if n >= ENOUGH and p >= 2 else f"Not yet. You have {n} notes from {p} pages. Now search with another word, and read a page that is not {' or '.join(pages) or 'known'}."
     except KeyError as e:
         return f"The word {e} is missing. Try again."
     except requests.RequestException:
         done.remove(key)
         return "The internet did not answer. Try again."
-    return "Choose one of your tools."
+    return "Use one of your tools: search, read or note. Search with another word."
 
 
 def get(**what):
-    r = requests.get(API, params={"action": "query", "format": "json", "formatversion": 2, **what}, headers=HEADERS, timeout=20)
-    r.raise_for_status()
-    return r.json().get("query", {})
+    for wait in (1, 3, 0):
+        r = requests.get(API, params={"action": "query", "format": "json", "formatversion": 2, **what}, headers=HEADERS, timeout=20)
+        r.raise_for_status()
+        if "error" not in r.json():
+            return r.json().get("query", {})
+        time.sleep(wait)                                     # Wikipedia is busy: a short rest, then again
+    raise requests.RequestException("Wikipedia is busy")
 
 
 def search(query):
@@ -106,7 +112,11 @@ def read(title, look_for, room=2400):
             break
         take.append(i)
         used += len(lines[i])
-    return f"Page {page['title']}, sentences with numbers:\n" + "\n".join(f"{i + 1}: {lines[i]}" for i in sorted(take)) + "\nNow note the best numbers."
+    return numbered(page["title"], sorted(take))
+
+
+def numbered(page, which):
+    return f"Page {page}, sentences with numbers:\n" + "\n".join(f"{i + 1}: {pages[page][i]}" for i in which) + "\nNow note the best numbers."
 
 
 def note(page, lines):
@@ -132,4 +142,5 @@ def link(note):
 
 def show(note):
     print("Proof:", note)
-    webbrowser.open(link(note))
+    if note.page not in mine:
+        webbrowser.open(link(note))

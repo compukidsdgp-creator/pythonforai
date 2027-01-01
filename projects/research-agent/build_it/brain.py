@@ -55,7 +55,9 @@ def messages(talk, rules):
 
 
 def think(talk, tools=None):
-    a = ask(messages(talk, RULES if tools else PLAIN), tools)
+    own = [t["function"]["name"] for t in tools or [] if t["function"]["name"] not in ("search", "read", "note", "finish")]
+    first = f"\nThe user has made a tool of his own: {', '.join(own)}. Use it first, before search, and note the sentences that help." if own else ""
+    a = ask(messages(talk, RULES + first if tools else PLAIN), tools)
     if not tools:
         return (a.get("content") or "").strip()
     call = (a.get("tool_calls") or [{}])[0].get("function") or {}
