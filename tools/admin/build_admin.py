@@ -187,7 +187,7 @@ def tracker(plan, ledger, root=ROOT):
                   lambda pf: plus(plan["facebook_full_video_offset_days"] if pf == "facebook" else 0))
         done = sum(x["status"] == "posted" for x in c.values())
         # an older version is not shown for approval while its new version is on the way. Ten days before its date it comes back, so that no date stays empty
-        renew = bool(v.get("update")) and not done and not (day and (day - now).days <= RENEW_DAYS)
+        renew = bool(v.get("update")) and (v.get("finished") or "") < "2027-01-01" and not done and not (day and (day - now).days <= RENEW_DAYS)      # finished in 2027: the new version is here
         stage = ("Posted" if done == len(c) else "Posting" if done else "New version coming" if renew else "Approved" if approved else
                  "Your approval" if v.get("finished") else "Scenes" if scenes else "Voice" if voice else
                  "Script" if spec else "Planned")
