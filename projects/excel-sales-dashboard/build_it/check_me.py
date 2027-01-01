@@ -13,6 +13,16 @@ from openpyxl import load_workbook
 HERE = Path(__file__).resolve().parent
 
 
+def more_sales(file):
+    """Two more sales, with regions and products that are in the list already. So the check works with your own data, too."""
+    text = file.read_text(encoding="utf-8-sig").rstrip() + "\n"
+    rows = list(csv.DictReader(text.splitlines()))
+    a, b = (rows[0], rows[-1]) if rows else ({}, {})
+    for day, r, units, price in (("2026-12-30", a, 7, 52000), ("2026-12-31", b, 5, 19000)):
+        text += f"{day},{r.get('Region', 'North')},{r.get('Product', 'Laptop')},{units},{price}\n"
+    file.write_text(text, encoding="utf-8", newline="") if sys.version_info >= (3, 10) else file.write_bytes(text.encode("utf-8"))
+
+
 def run(here):
     """Starts my_dashboard.py in a copy, with two more sales in the data. So a number that somebody typed is found."""
     work = Path(tempfile.mkdtemp()) / "kit"
@@ -20,8 +30,7 @@ def run(here):
     for f in here.iterdir():
         if f.suffix == ".py" or f.name == "data":
             (shutil.copytree if f.is_dir() else shutil.copy)(f, work / f.name)
-    with open(work / "data/sales.csv", "a", newline="", encoding="utf-8") as f:
-        f.write("2026-12-30,North,Laptop,7,52000\n2026-12-31,West,Tablet,5,19000\n")
+    more_sales(work / "data/sales.csv")
     try:
         r = subprocess.run([sys.executable, "my_dashboard.py"], cwd=work, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
     except subprocess.TimeoutExpired:
@@ -42,6 +51,8 @@ class Sheets:
     def cells(self, here, ref):
         sheet, _, area = ref.replace("$", "").rpartition("!")
         ws = self.wb[sheet.strip("'") or here]
+        if not re.fullmatch(r"[A-Z]+:[A-Z]+|[A-Z]+\d+(:[A-Z]+\d+)?", area):
+            raise ValueError(ref)                                            # Sales!D is no address
         if m := re.fullmatch(r"([A-Z]+):([A-Z]+)", area):
             area = f"{m[1]}1:{m[2]}{ws.max_row}"
         found = ws[area]
@@ -66,6 +77,12 @@ class Sheets:
             if len(add) != len(where):
                 return "#VALUE!"
             return sum(number(self.value(a, x)) for x, y in zip(add, where) if str(self.value(b, y)).lower() == str(want).lower())
+        if m := re.fullmatch(r"SUMIF\(([^(),]+),([^(),]+),([^(),]+)\)", f, re.I):
+            return self.formula(sheet, f"SUMIFS({m[3]},{m[1]},{m[2]})")
+        if re.fullmatch(r"[A-Z]+\d+(\+[A-Z]+\d+)+", f):
+            return sum(number(self.value(sheet, self.wb[sheet][c])) for c in f.split("+"))
+        if m := re.fullmatch(r"PRODUCT\(([A-Z]+\d+)[:,]([A-Z]+\d+)\)", f, re.I):
+            return self.formula(sheet, f"{m[1]}*{m[2]}")
         if m := re.fullmatch(r"([A-Z]+\d+)\*([A-Z]+\d+)", f):
             try:
                 return float(self.value(sheet, self.wb[sheet][m[1]])) * float(self.value(sheet, self.wb[sheet][m[2]]))
@@ -83,7 +100,7 @@ def results(here=HERE):
         return [(names[0], False, why)] + [(n, False, "First repair the line above") for n in names[1:]]
     with open(work / "data/sales.csv", newline="", encoding="utf-8") as f:
         data = list(csv.DictReader(f))
-    money = lambda key, name: sum(int(r["Units"]) * int(r["Price"]) for r in data if r[key] == name)
+    money = lambda key, name: sum(float(r["Units"]) * float(r["Price"]) for r in data if r[key] == name)
     sales = wb["Sales"] if "Sales" in wb.sheetnames else None
     board = wb["Dashboard"] if "Dashboard" in wb.sheetnames else None
     x = Sheets(wb)
@@ -92,7 +109,7 @@ def results(here=HERE):
         """The cell on the right of the cell with this text."""
         for row in board.iter_rows() if board else []:
             for c in row:
-                if str(c.value).strip().lower() == name.lower():
+                if str(c.value).strip().rstrip(":").strip().lower() == name.lower():
                     return board.cell(c.row, c.column + 1)
 
     def right(name, want):
@@ -101,24 +118,31 @@ def results(here=HERE):
             return False
         try:
             v = x.value("Dashboard", c)
-        except (KeyError, ValueError, RecursionError):
+        except (KeyError, ValueError, TypeError, AttributeError, RecursionError):
             return False
         return isinstance(v, (int, float)) and abs(v - want) < .5
 
+    def same(v, w):
+        """24, 24.0 and "24" are the same sale."""
+        try:
+            return str(v) == w or float(v) == float(w)
+        except (TypeError, ValueError):
+            return False
+
     rows = sales and [[c.value for c in r] for r in sales.iter_rows(min_row=2)]
-    full = bool(rows) and len(rows) == len(data) and all([str(v) for v in a[:5]] == list(b.values()) for a, b in zip(rows, data))
-    revenue = bool(rows) and sales["F1"].value == "Revenue" and all(len(r) > 5 and str(r[5]).replace(" ", "") in (f"=D{i}*E{i}", f"=E{i}*D{i}") for i, r in enumerate(rows, 2))
+    full = bool(rows) and len(rows) == len(data) and all(all(same(v, w) for v, w in zip(a, b.values())) for a, b in zip(rows, data))
+    revenue = bool(rows) and sales["F1"].value == "Revenue" and all(len(r) > 5 and str(r[5]).replace(" ", "") in (f"=D{i}*E{i}", f"=E{i}*D{i}", f"=PRODUCT(D{i}:E{i})", f"=PRODUCT(D{i},E{i})") for i, r in enumerate(rows, 2))
     regions, products = sorted({r["Region"] for r in data}), sorted({r["Product"] for r in data})
     bad = [r for r in regions if not right(r, money("Region", r))]
-    units = right("Units sold", sum(int(r["Units"]) for r in data))
-    total = right("Total sales", sum(int(r["Units"]) * int(r["Price"]) for r in data))
+    units = right("Units sold", sum(float(r["Units"]) for r in data))
+    total = right("Total sales", sum(float(r["Units"]) * float(r["Price"]) for r in data))
     chart = False
     for c in board._charts if board else []:
         for s in c.series:
             try:
-                a, b = x.cells("Dashboard", s.cat.numRef.f if s.cat.numRef else s.cat.strRef.f)[1], x.cells("Dashboard", s.val.numRef.f)[1]
-                chart |= sorted(str(v.value) for v in a) == regions and [v.row for v in a] == [v.row for v in b] and all(v.column == w.column + 1 for v, w in zip(b, a))
-            except (AttributeError, KeyError, ValueError):
+                (n, a), (m, b) = x.cells("Dashboard", s.cat.numRef.f if s.cat.numRef else s.cat.strRef.f), x.cells("Dashboard", s.val.numRef.f)
+                chart |= n == m == "Dashboard" and sorted(str(v.value) for v in a) == regions and [v.row for v in a] == [v.row for v in b] and all(v.column == w.column + 1 for v, w in zip(b, a))
+            except (AttributeError, KeyError, ValueError, TypeError):
                 pass
     text = bool(rows) and isinstance(rows[0][3], str)
     return [(names[0], True, ""), (names[1], full, 'ws.title = "Sales", and ws.append(...) inside the for loop'), (names[2], revenue, 'ws.append(row + [f"=D{n}*E{n}"]) and ws["F1"] = "Revenue"'),

@@ -30,7 +30,7 @@
  "three": [
   "Step three, a new sheet, Dashboard. Four regions, and beside each one a formula, SUMIFS.",
   "Read it like this. Add the money, but only of those rows, where the region is the name that stands beside it.",
-  "North is first, with nearly twenty-four million."
+  "North is first, with more than twenty-three million."
  ],
  "four": [
   "Step four, two big numbers. Total sales, and how many things were sold. Both are a simple SUM.",
@@ -46,7 +46,7 @@
   "Four thousand one hundred and thirty-four! And the numbers now stand on the right. That's the sign."
  ],
  "six": [
-  "Step six, the chart. The numbers from B five to B eight, the names from A five to A eight, and its place, D one.",
+  "Step six, the chart. One new import line at the top. Then the numbers from B five to B eight, the names from A five to A eight, and its place, D one.",
   "There's the chart! It doesn't hold numbers, it looks at the cells. That's why it's alive, too."
  ],
  "seven": [
@@ -59,10 +59,10 @@
  ],
  "check": [
   "Beautiful isn't enough, it must be right. Run check me dot py.",
-  "It adds two new sales to the data, runs your program, and counts every formula again. Six of seven means your dashboard is right!"
+  "It adds two new sales to the data, runs your program, and calculates every formula again. Six of seven means your dashboard is right!"
  ],
  "run": [
-  "Watch one number travel. The first sale in the Sales sheet, East, twenty-four printers. We typed twenty-four hundred.",
+  "Watch one number travel. Twenty-four printers came from the CSV, and Python wrote them into the Sales sheet. Now we typed twenty-four hundred there.",
   "D times E worked out the new money, more than twenty-three million. SUMIFS changed the sum of East.",
   "The total grew, the chart took its new height, and East moved to the front. Python didn't run again, Excel did all this."
  ],
@@ -74,7 +74,7 @@
   "Remember, the program makes a new file every time, over the old one. If you changed something by hand, save it under another name. And never put real customer data into an AI chat."
  ],
  "challenge": [
-  "Now it's your turn. The sales of every product, laptop, printer and tablet. The same loop, but the product is in column C.",
+  "Now it's your turn. The sales of every product, laptop, printer and tablet. The same loop as for the regions, but column C.",
   "Seven of seven in check me means, SUMIFS is yours now."
  ],
  "outro": [

@@ -318,7 +318,7 @@
    "n": 2,
    "kind": "mistake",
    "title": "4,134 things sold, and Excel says 0 😳 #shorts",
-   "text": "The money is right, the count is zero, and there is no error message. Numbers from a CSV file can be text for Excel.",
+   "text": "The money is right, the count is zero, and there is no error message. Python reads a CSV file as text, and so the numbers arrive in Excel as text.",
    "tags": [
     "excel",
     "exceltips",

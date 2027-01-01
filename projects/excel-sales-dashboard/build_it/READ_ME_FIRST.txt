@@ -6,6 +6,7 @@ YOU NEED
   A computer with Windows, Mac or Linux, VS Code, and Python 3.9 or newer.
   A program that opens Excel files: Microsoft Excel, the free Excel for the web, or LibreOffice (free, libreoffice.org).
   The video shows LibreOffice. The file is a normal .xlsx file.
+  Excel for the web: upload dashboard.xlsx to OneDrive (onedrive.com) and open it there. A double-click does not open it.
 
 BUILD
   1. Unzip this folder. Double-click start_here.bat (Mac, Linux: sh start_here.sh). It installs one package, openpyxl.
@@ -33,4 +34,5 @@ GOOD TO KNOW
   Python writes the formulas, and Excel calculates them when you open the file. Change a sale, and the dashboard changes.
   New sales belong in data/sales.csv. Then start the program again: it makes a new dashboard.xlsx and writes over the old one.
   Changes that you typed into the old dashboard.xlsx are lost then. Save it under another name if you want to keep it.
+  Prices like 410.50? int knows only whole numbers. Write float in the place of int.
   The shop and its sales are invented.

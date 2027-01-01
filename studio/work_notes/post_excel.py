@@ -6,7 +6,7 @@ ch=[[0,spec['hook']['label']]]+[[round(s['start']),spec[s['id']]['label']] for s
 d=json.load(open(P)); st=lambda n,a,b,t,x:dict(file=n,lines=[a,b],title=t,text=x)
 d.update(title="Build an Excel sales dashboard with Python",h1="Change one sale, and the whole Excel dashboard moves",
 dek="Type 30 lines of Python. They turn 144 raw sales into an Excel dashboard with living formulas, totals and a chart. On the way, one total says zero, and you find out why.",
-description="Build an Excel sales dashboard with Python and openpyxl: 30 lines, SUMIFS, totals, a chart, and the repair for numbers that Excel reads as text.",
+description="Build an Excel sales dashboard with Python and openpyxl: 30 lines, SUMIFS, totals, a chart, and the repair for numbers that arrive in Excel as text.",
 card="30 lines of Python, 144 raw sales, one living Excel dashboard.",thumb_alt="Excel dashboard thumbnail: a green dashboard with a chart, and a total that says zero",
 tech="Excel and Python",stack=["Python","openpyxl","Excel"],level="For beginners. You type every line, the seven steps are explained.",project="projects/excel-sales-dashboard/build_it",
 files=[f"steps/step{n}.py" for n in("1_raw_rows","2_revenue","3_regions","4_totals","5_repaired","6_chart","7_look")]+["look.py","prompts.txt"],

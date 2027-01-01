@@ -17,4 +17,5 @@ The free chat on claude.ai is enough. Another AI chat works, too. Your answer wi
 YOUR OWN DATA
    Save your list as CSV with the same five columns: Date, Region, Product, Units, Price. Put it in the folder data as sales.csv.
    Other names in the column Region? Write them in the line regions = [...]. With five or more, the chart needs B5:B9 and A5:A9, and so on.
+   Prices like 410.50? Write float in the place of int.
    Real customer data does not belong in an AI chat. Paste only the first line, with the names of the columns.

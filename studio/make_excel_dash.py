@@ -54,7 +54,7 @@ S.append(scene("plan", ch("EVERY MONTH", "The same work again?") + job(260, "�
 
 # ---- get ready
 need = lambda y, ic, t, p, a: f'<div class="need" style="top:{y}px;z-index:11" {a}><span>{ic}</span><div>{t}<small>{p}</small></div></div>'
-S.append(scene("ready", need(90, "📝", "VS Code and Python", "free. Python setup: tick “Add python.exe to PATH”", pop(0, "वी-एस", 1)) + need(330, "📗", "Microsoft Excel, or Excel for the web", "what you already have is fine", pop(0, "एक्सेल", 1)) + need(570, "📄", "No Excel? LibreOffice, free", "libreoffice.org. We use it in this film, the file is a normal .xlsx", pop(0, "लिब्रे", 1)) +
+S.append(scene("ready", need(90, "📝", "VS Code and Python", "free. Python setup: tick “Add python.exe to PATH”", pop(0, "वी-एस", 1)) + need(330, "📗", "Microsoft Excel, or Excel for the web", "on the web: upload the file to OneDrive first", pop(0, "एक्सेल", 1)) + need(570, "📄", "No Excel? LibreOffice, free", "libreoffice.org. We use it in this film, the file is a normal .xlsx", pop(0, "लिब्रे", 1)) +
     need(60, "📦", "The small ZIP", "link in the description, then Extract All", pop(1, "ज़िप")) + need(280, "⚙️", "Double-click start_here.bat", "it installs openpyxl. Mac, Linux: sh start_here.sh", pop(1, "स्टार्ट")) + need(500, "📂", "VS Code: File › Open Folder", "choose build_it", pop(1, "बिल्ड इट")) + need(720, "✨", "New File: my_dashboard.py", "empty, you fill it", pop(1, "नई फ़ाइल"))))
 
 # ---- step 1
@@ -68,7 +68,7 @@ S.append(scene("flow", FL.map("flow", [(0, "सी-एस-वी", ["csv"], []),
 
 # ---- step 2
 S.append(scene("two", FL.here("py", "sales") + left("two", piece("two", 0, at("2: typing"), at("2: typed"), CODE, share=(0, .6))) +
-    f'<div class="nn" {pop(0, "डी-टू", 1)}><p><u>n = 2</u>=D<b>2</b>*E<b>2</b></p><p {pop(0, "डी-थ्री", 1)}><u>n = 3</u>=D<b>3</b>*E<b>3</b></p><p {pop(0, "आगे", 1)}><u>n = 145</u>=D<b>145</b>*E<b>145</b></p></div>' + n1(60, f"{mono('n')} is the number of the row", 0, "नंबर", 1, CYA) +
+    f'<div class="nn" {pop(0, "डी-टू", 1)}><p><u>n = 2</u>=D<b>2</b>*E<b>2</b></p><p {pop(0, "डी-थ्री", 1)}><u>n = 3</u>=D<b>3</b>*E<b>3</b></p><p {pop(0, "आगे", 1)}><u>n = 145</u>=D<b>145</b>*E<b>145</b></p></div>' + n1(60, f"{mono('n')} is the number of the row", 0, "नंबर", 1, CYA) + n1(580, "line 9 changes,<br>line 10 is new", 0, "आगे", 1, GRN, 46) +
     xl("two", piece("two", 1, at("2: seen") - .5, at("2: formula") + 2, XL, share=(0, .5)), g(1, d=0)) + n1(80, "Above: the formula<br>" + mono("=D2*E2"), 1, "ऊपर", None, YEL, 46) + n1(270, "In the cell: its result", 1, "नंबर", None, CYA, 46) + n1(420, "144 formulas<br>from one line", 1, "चवालीस", None, GRN, 54) + typing("two", "2_revenue", 1) + pause("Pause and type", "z-index:13"), 2))
 
 # ---- step 3: the formula, read aloud
@@ -86,11 +86,11 @@ S.append(scene("zero", xl("zero", piece("zero", 0, at("4: text"), at("4: text") 
 
 # ---- step 5
 S.append(scene("five", FL.here("py", "sales") + left("five", piece("five", 0, at("5: typing"), at("5: typed"), CODE, share=(0, .7))) + n1(60, f"{mono('if n > 1')}<br>not the headings", 0, "हेडिंग", 1, CYA) + n1(230, f"{mono('row[3:]')}<br>units and price", 0, "यूनिट्स", 1) + n1(400, f"{mono('int')} makes numbers", 0, "इन्ट", 1, GRN) +
-    xl("five", piece("five", 1, at("5: seen"), at("5: seen") + 3, XL, share=(0, .45)) + piece("five", 1, at("5: numbers"), at("5: numbers") + 3, None, "दाईं", share=(0, .9)), g(1, d=0)) + n1(80, "4,134 ✓", 1, "चौंतीस", None, GRN, 70) + n1(250, "Numbers stand on the right", 1, "दाईं", None, YEL, 46) + typing("five", "5_repaired", 1, 1, 14) + pause("Pause and type", "z-index:13"), 5))
+    xl("five", piece("five", 1, at("5: seen"), at("5: seen") + 3, XL, share=(0, .45)) + piece("five", 1, at("5: numbers"), at("5: numbers") + 3, None, "दाईं", share=(0, .9)), g(1, d=0)) + n1(80, "4,134 ✓", 1, "चौंतीस", None, GRN, 70) + n1(250, "Numbers stand on the right", 1, "दाईं", None, YEL, 46) + n1(420, "From line 13<br>the rest stays", 1, "पहचान", None, CYA, 46) + typing("five", "5_repaired", 1, 1, 14) + pause("Pause and type", "z-index:13"), 5))
 
 # ---- step 6
-S.append(scene("six", FL.here("sums", "chart") + left("six", piece("six", 0, at("6: typing"), at("6: typed"), CODE)) + n1(60, "numbers: B5 to B8", 0, "नंबर", 1) + n1(180, "names: A5 to A8", 0, "नाम", 1, CYA) + n1(300, "place: D1", 0, "जगह", 1, GRN) +
-    xl("six", piece("six", 1, at("6: seen") - .5, at("6: seen") + 5, XL), g(1, d=0)) + n1(80, "Your chart!", 1, "आ गया", None, GRN, 62) + n1(230, "It holds no numbers.<br>It looks at the cells", 1, "सेल", None, YEL, 46) + typing("six", "6_chart", 1, 14) + pause("Pause and type", "z-index:13"), 6))
+S.append(scene("six", FL.here("sums", "chart") + left("six", piece("six", 0, at("6: typing"), at("6: typed"), CODE)) + n1(60, f"new line 3<br>{mono('import BarChart, Reference')}", 0, "इम्पोर्ट", 1, RED, 34) + n1(230, "numbers: B5 to B8", 0, "नंबर", 1) + n1(350, "names: A5 to A8", 0, "नाम", 1, CYA) + n1(470, "place: D1", 0, "जगह", 1, GRN) +
+    xl("six", piece("six", 1, at("6: seen") - .5, at("6: seen") + 5, XL), g(1, d=0)) + n1(80, "Your chart!", 1, "आ गया", None, GRN, 62) + n1(230, "It holds no numbers.<br>It looks at the cells", 1, "सेल", None, YEL, 46) + typing("six", "6_chart", 1) + pause("Pause and type", "z-index:13"), 6))
 
 # ---- step 7
 S.append(scene("seven", FL.here("py") + left("seven", piece("seven", 0, at("7: typing"), at("7: typed"), CODE)) + mini("seven", hold(0, at("6: seen") + 2, XL), g(0, d=0, until=1)) + n1(560, f"line 4<br>{mono('from look import dress')}", 0, "इम्पोर्ट", 1) + n1(740, f"before the save<br>{mono('dress(wb)')}", 0, "सेव", 1, CYA) +
@@ -107,8 +107,8 @@ S.append(scene("check", FL.here("check") + tall("check", piece("check", 0, at("c
     n1(210, "+ 2 new sales in the data", 1, "दो नई", None, CYA, 44) + n1(330, "every formula counted again", 1, "दोबारा", None, CYA, 44) + n1(500, "6 of 7: it is right", 1, "छह", None, GRN, 56), 7))
 
 # ---- one sale travels: the real numbers of the film
-S.append(scene("run", FL.run("run", [(0, "चौबीस सौ", "e", "24 → 2400", "D2 = 2400"), (1, "नया", "s", "₹2,35,20,000", "East ₹3,94,90,500"), (2, "टोटल", "c", "East is new", "the bar grows"), (2, "आगे", "z", "the new chart", "East is first")], head="The run from the film") +
-    F.show("run", 30, 540, 620, 430, piece("run", 0, at("a: cell"), at("a: changed") + 1, [1043, 140, 866]) + piece("run", 1, at("a: changed") + 1, at("a: changed") + 2, None) + piece("run", 2, at("a: moved") - .8, at("a: moved") + 3, [1043, 140, 866]), "", "z-index:9;border:5px solid #58c17c;box-sizing:border-box;border-radius:22px;"), 7))
+S.append(scene("run", FL.run("run", [(0, "सी-एस-वी", "r", "24 printers", ""), (0, "पाइथन", "w", "writes the sheet", "D2 = 24"), (0, "चौबीस सौ", "e", "24 → 2400", "D2 = 2400"), (1, "नया", "s", "₹2,35,20,000", "East ₹3,94,90,500"), (2, "टोटल", "c", "East is new", "the bar grows"), (2, "आगे", "z", "the new chart", "East is first")], head="The run from the film", zoom=1) +
+    F.show("run", 1375, 655, 510, 345, piece("run", 0, at("a: cell"), at("a: changed") + 1, [1043, 140, 866]) + piece("run", 1, at("a: changed") + 1, at("a: changed") + 2, None) + piece("run", 2, at("a: moved") - .8, at("a: moved") + 3, [1043, 140, 866]), "", "z-index:9;border:5px solid #58c17c;box-sizing:border-box;border-radius:22px;"), 7))
 
 # ---- your own data
 S.append(scene("own", f'<div class="csv"><small>data/sales.csv, your list</small><pre>Date,Region,Product,Units,Price\n<b {g(0, w="अपनी")}>2026-12-01,Counter 1,Rice 5 kg,3,410\n2026-12-01,Counter 2,Oil 1 l,6,165</b></pre></div>' +
