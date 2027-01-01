@@ -1,162 +1,161 @@
 {
  "video": "pfa_excel_auto",
  "name": "Morning Excel Report",
- "title": "Python Excel automation: a daily report on Telegram",
- "h1": "An Excel report that makes itself every morning",
- "dek": "You fill a Google Sheet. Python turns it into an Excel report with a chart, and GitHub sends it to your phone every morning, even with your laptop off.",
- "description": "Automate an Excel report with Python: read a Google Sheet, build the file with openpyxl and send it on Telegram every morning. Free, full code.",
- "card": "A Google Sheet becomes an Excel report on your phone every morning.",
- "thumb_alt": "Auto Excel thumbnail: an Excel sales report with four cards and a seven-day chart, above a Telegram message that says Report is ready",
+ "title": "Python Excel automation: a daily report that sends itself",
+ "h1": "Nobody touches the keyboard, and the Excel report arrives",
+ "dek": "Type 15 lines of Python. They read your list of sales, make an Excel report with a chart and send it. Then Windows starts them every morning.",
+ "description": "Python Excel automation for beginners: 15 lines with pandas make a daily Excel report and send it, and the Windows Task Scheduler starts them every morning.",
+ "card": "15 lines of Python make the report. Windows starts them every morning.",
+ "thumb_alt": "Auto Excel thumbnail: a sales report with seven bars, and a message at 7:13 that says Report is here",
  "category": "Projects",
- "tech": "Automation",
+ "tech": "Python and Excel",
  "stack": [
   "Python",
-  "Excel",
-  "Telegram"
+  "pandas",
+  "openpyxl",
+  "Windows Task Scheduler"
  ],
- "level": "For beginners who know basic Python.",
- "project": "projects/morning-excel-report",
+ "level": "For beginners. You type every line, the steps are explained. No account and no key.",
+ "project": "projects/morning-excel-report/build_it",
  "files": [
-  "sales.py",
-  "report.py",
-  "main.py",
-  ".github/workflows/report.yml"
+  "steps/step1_all_sales.py",
+  "steps/step2_last_day.py",
+  "steps/step3_repaired.py",
+  "steps/step4_report.py",
+  "steps/step5_send.py",
+  "send.py",
+  "every_morning.py",
+  "look.py",
+  "prompts.txt"
  ],
  "steps": [
   {
-   "file": "sales.py",
+   "file": "step1_all_sales.py",
    "lines": [
-    "def csv_link",
-    "format=csv"
+    "sales = pd",
+    "total ="
    ],
-   "title": "Turn the sheet link into data",
-   "text": "The link you copy opens a web page. <code>csv_link</code> takes the sheet's ID out of it and builds the export link, which returns only the rows."
+   "title": "1. Read the whole list",
+   "text": "pandas reads a table in one line. Units times price gives the money of every row."
   },
   {
-   "file": "sales.py",
+   "file": "step2_last_day.py",
    "lines": [
-    "except (requests",
-    "from None"
+    "sales[\"Date\"]",
+    "total ="
    ],
-   "title": "Explain problems, hide the link",
-   "text": "If the sheet does not open, the program tells you to check the sharing setting. It never prints the original error, because that contains your private link."
+   "title": "2. Only the newest day",
+   "text": "It says 2 November, and the list ends in February. For us 11/02 is 11 February. pandas guessed month first. There is no error, until the 13th: then the program stops, because there is no month 13."
   },
   {
-   "file": "sales.py",
+   "file": "step3_repaired.py",
    "lines": [
-    "def to_date",
-    "return dates"
+    "sales[\"Date\"]",
+    "sales[\"Date\"]"
    ],
-   "title": "Read dates day first",
-   "text": "This is the important one. Left alone, pandas can read 11/02/2027 as 2 November. We give the format ourselves, then try a few other common styles."
+   "title": "3. Never let it guess",
+   "text": "Write the format: day, month, year. Now every date is right."
   },
   {
-   "file": "sales.py",
+   "file": "step4_report.py",
    "lines": [
-    "bad = (",
-    "return good"
+    "products =",
+    "days ="
    ],
-   "title": "Skip a bad row, but say so",
-   "text": "A missing price or a word in the Units column should not stop the report. The row is left out and its number goes into the message, so you can fix it."
+   "title": "4. The money of each product and each day",
+   "text": "<code>groupby</code> makes one sum for each name. <code>tail(7)</code> keeps the last seven days. <code>make_excel</code> is a ready file, written by Claude."
   },
   {
-   "file": "sales.py",
+   "file": "step5_send.py",
    "lines": [
-    "by_day =",
-    "total, before"
+    "make_excel(",
+    "send("
    ],
-   "title": "Yesterday and the day before",
-   "text": "<code>groupby</code> adds up the revenue of each day. Picking two days from it gives the total and the change."
+   "title": "5. Make the file, and send it",
+   "text": "Without a bot it arrives on a practice phone, a window on your computer. With your own bot it arrives in Telegram."
   },
   {
-   "file": "report.py",
+   "file": "every_morning.py",
    "lines": [
-    "cards = [",
-    "finished number"
+    "return (f",
+    "Register-ScheduledTask"
    ],
-   "title": "Write numbers, not formulas",
-   "text": "Python can write a formula, but the cell has no answer until Excel opens the file and calculates it. A phone preview may then show an empty cell. A finished number always shows."
-  },
-  {
-   "file": "report.py",
-   "lines": [
-    "chart = BarChart",
-    "ws.add_chart"
-   ],
-   "title": "Add the chart",
-   "text": "The chart points at the seven-day table, so its bars and labels come from the same cells you can read."
-  },
-  {
-   "file": "main.py",
-   "lines": [
-    "def send_file",
-    "return False"
-   ],
-   "title": "Send the file",
-   "text": "<code>sendDocument</code> uploads the Excel file with a short summary as its caption. If the internet fails, we return <code>False</code>, because the error text would contain your bot token."
-  },
-  {
-   "file": "report.yml",
-   "lines": [
-    "schedule:",
-    "timezone"
-   ],
-   "title": "Every morning, in Indian time",
-   "text": "GitHub's schedule uses UTC unless you name a time zone. With this line, 7:13 means 7:13 in India. The odd minute avoids the busy start of the hour."
+   "title": "6. What Windows is asked to do",
+   "text": "You only type <code>python every_morning.py 07:13</code>. This part plans the task: every day at this time, on battery too, and later if the computer was off."
   }
  ],
  "chapters": [
   [
    0,
-   "The result"
+   "Nobody touches the keyboard"
   ],
   [
-   23,
-   "What we will build"
+   27,
+   "Get ready"
   ],
   [
-   71,
-   "Install and try it"
+   43,
+   "Step 1: read the list"
   ],
   [
-   95,
-   "Read the Google Sheet"
+   66,
+   "The complete flow"
   ],
   [
-   127,
-   "Day first or month first?"
+   84,
+   "Step 2: only the last day"
   ],
   [
-   168,
-   "Yesterday's numbers"
+   101,
+   "The mistake that waits"
   ],
   [
-   199,
-   "Build the Excel file"
+   128,
+   "Step 3: the repair"
   ],
   [
-   235,
-   "Send it on Telegram"
+   145,
+   "Step 4: the Excel report"
   ],
   [
-   323,
-   "Put it on GitHub"
+   172,
+   "Step 5: send it"
   ],
   [
-   359,
-   "Run it every morning"
+   194,
+   "Step 6: every morning"
   ],
   [
-   402,
-   "Your challenge"
+   221,
+   "If it does not work"
+  ],
+  [
+   239,
+   "Is it really right?"
+  ],
+  [
+   258,
+   "One morning from the inside"
+  ],
+  [
+   281,
+   "Your own list"
+  ],
+  [
+   300,
+   "Your turn"
+  ],
+  [
+   319,
+   "The next step"
   ]
  ],
- "run_lead": "This is the heart of the report in plain Python, with one bad row on purpose. Change a row, then run it. Nothing to install.",
- "setup": "<li><b>Copy the project and make a sample report</b>No accounts needed. The sample sales are made up.<div class=\"cmd\"><span>pip install -r requirements.txt</span><button>Copy</button></div><div class=\"cmd\"><span>python main.py --dry-run</span><button>Copy</button></div></li>\n<li><b>Make your Google Sheet</b>The first row must be <code>Date</code>, <code>Product</code>, <code>Units</code>, <code>Price</code>. Choose Share, then Anyone with the link, then Viewer, and copy the link.</li>\n<li><b>Make your Telegram bot</b>Open @BotFather, send <code>/newbot</code> and copy the token. Send your new bot any message, then open this address with your token to find your chat ID.<div class=\"cmd\"><span>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</span><button>Copy</button></div></li>\n<li><b>Put it in your own GitHub repo</b>Open Settings, then Secrets and variables, then Actions. Add <code>SHEET_URL</code>, <code>BOT_TOKEN</code> and <code>CHAT_ID</code>.</li>\n<li><b>Test it</b>Open Actions, choose Morning Excel report and press Run workflow. The file should reach your phone. If it does not, open the log: the message tells you what to check.</li>",
- "know": "<div><h3>The link is the key</h3><p>Anyone who has the sheet's link can read the sheet. Keep it in GitHub Secrets, and don't put customer names or phone numbers in it.</p></div><div><h3>GitHub can run late</h3><p>It can also skip a run when it is very busy, and it pauses schedules in public repos after 60 days without activity.</p></div><div><h3>It costs nothing</h3><p>Every tool here has a free plan that covers one small report a day. You can read the file on any phone or computer that opens Excel files.</p></div><div><h3>“No sales for this day”?</h3><p>Look at the dates first. If your sheet shows the month first, change it in File, Settings, Locale to India.</p></div>",
- "github": "Code, sample data, tests and both workflows, under the MIT licence.",
- "turn": "Send a weekly report every Monday, or start the message with a warning when yesterday's sales are below a limit you choose. Then share what you built.",
- "share": "An Excel report that makes itself, with Python: ",
- "needs": "Python 3, pandas, openpyxl, requests",
- "seconds": 437
+ "run_lead": "The mistake that waits until the 13th, in plain Python: one date, read in two ways. Nothing to install.",
+ "setup": "<li><b>Get the kit</b><a href=\"files/morning-excel-report.zip\">Download the ZIP</a> (small, only this project) and extract it. You need VS Code, Python 3.9 or newer, and Excel or the free LibreOffice.</li>\n<li><b>Install the packages</b>Double-click <code>start_here.bat</code>. On Mac and Linux: <code>sh start_here.sh</code>. It tells you whether all is ready.</li>\n<li><b>Type a step</b>In VS Code: File, Open Folder, <code>build_it</code>. Make a new file <code>my_report.py</code>, type the step and run it.<div class=\"cmd\"><span>python my_report.py</span><button>Copy</button></div></li>\n<li><b>Every morning</b>Write your own time. <code>off</code> in the place of the time stops it.<div class=\"cmd\"><span>python every_morning.py 07:13</span><button>Copy</button></div></li>\n<li><b>Check it</b>It tries your program with a list that it has never seen. 6 of 7 means right, 7 of 7 means that you solved the challenge too.<div class=\"cmd\"><span>python check_me.py</span><button>Copy</button></div></li>",
+ "know": "<div><h3>The computer must be on</h3><p>And you must be signed in. If it was off at that time, the report comes some time after you switch it on.</p></div><div><h3>The laptop should stay off?</h3><p>The same project has a second version: GitHub makes the report and sends it to your Telegram. You need a free GitHub account for it.</p></div><div><h3>Keep private things private</h3><p>Everybody with the link of a published Google Sheet can read it. Keep names and phone numbers of customers out, and never show your bot’s token.</p></div>",
+ "github": "The kit, the file of every step, the sample list, the checker and its tests. The version with GitHub Actions is there, too.",
+ "turn": "Put your own list into sales.csv and choose your time. Then share at what time your report comes.",
+ "share": "My Excel report now makes itself every morning, with 15 lines of Python: ",
+ "needs": "VS Code, Python 3.9+, and Excel or LibreOffice",
+ "seconds": 336
 }

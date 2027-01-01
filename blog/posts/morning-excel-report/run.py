@@ -1,31 +1,20 @@
-from collections import defaultdict
-from datetime import datetime, timedelta
+# One date, two ways to read it. Change the list, then run it again.
+from datetime import datetime
 
-# Date (day first), product, units, price. Change a row, then run it again.
-sheet = """10/02/2027, Notebook, 35, 60
-10/02/2027, School bag, 10, 850
-11/02/2027, Notebook, 42, 60
-11/02/2027, School bag, 12, 850
-11/02/2027, Pen set, twenty, 120"""
+dates = ["10/02/2027", "11/02/2027", "12/02/2027", "13/02/2027"]
 
-today = datetime(2027, 2, 12)
-by_day, products = defaultdict(int), defaultdict(int)
+def guess(text):                        # month first, as pandas guessed in the video
+    return datetime.strptime(text, "%m/%d/%Y")
 
-for number, line in enumerate(sheet.splitlines(), start=2):    # row 1 is the header
-    date, product, units, price = [x.strip() for x in line.split(",")]
+def told(text):                         # we write the format: day, month, year
+    return datetime.strptime(text, "%d/%m/%Y")
+
+for text in dates:
     try:
-        day = datetime.strptime(date, "%d/%m/%Y")
-        revenue = int(units) * int(price)
+        wrong = f"{guess(text):%d %B}"
     except ValueError:
-        print(f"Skipped row {number}: please check it.")
-        continue
-    by_day[day] += revenue
-    if day == today - timedelta(days=1):
-        products[product] += revenue
+        wrong = "STOP: there is no month 13"
+    print(f"{text}   guessed: {wrong:<28} told: {told(text):%d %B}")
 
-total, before = by_day[today - timedelta(days=1)], by_day[today - timedelta(days=2)]
-print(f"Yesterday: ₹{total:,}")
-if before:
-    print(f"From the day before: {(total - before) / before:+.0%}")
-if products:
-    print("Top product:", max(products, key=products.get))
+print()
+print("No error for twelve days. That is why you write the format yourself.")
