@@ -22,7 +22,7 @@ Rules for every slot
 | phone_python (new) | yes, 16 tests, App Pad with its own test | yes, one take, Android 14 | yes | yes, voice check fine | yes, 1 Jan 5:30 AM, private Drive, reels cut | yes | 7 of 7, 7 must-fix points repaired. Waits for the owner. App Pad must go online before 12 Feb |
 | research_agent | yes, 20 tests, three questions with the real model | yes, one take, Windows, real Ollama and browser | yes | yes | yes, 1 Jan 10 AM, private Drive, reels cut | yes | 7 of 7, 6 must-fix and the should-fix points repaired. English and Bengali tracks in the private Drive. Waits for the owner |
 | free_website | kit + 40 tests | yes, one take, Windows; Android 14 emulator pictures | yes | yes | 1 Jan evening, private Drive | yes | independent reviewer: 5 must-fix and 6 should-fix points, repaired the same evening |
-| excel_dash | kit + 24 tests, film take 3 (1 Jan, 10:20 PM), script, page, guide, reels file, thumbnail, English and Bengali lines: done. Left: getfilm again, rerun make_excel_dash.py, look at all pictures, fetch voices (Hindi, bn), English voice, run reels_excel.py and post_excel.py again with the real times, practical check, reviewer, render, remove the update flag in posting/plan.json (set finished 2027-01-02) | | | | | | |
+| excel_dash | kit + 34 tests | yes, take 5, Windows, LibreOffice | yes | yes, voice check fine | render started 2 Jan 12:00 AM, private Drive, reels follow by themselves | yes | independent reviewer: 5 must-fix and the should-fix points repaired. 7 steps and 30 lines (standard says 4 to 6 and 10 to 25): tell the owner on Monday |
 | xlookup | | | | | | | |
 | excel_auto | | | | | | | |
 
@@ -37,6 +37,8 @@ After the order above: phone_distraction, weather_alert, person_alert, claude_cr
 Faster from now on (1 Jan): `studio/record/win.py` (tools for every Windows film: edit_to() types only what differs from the next step file), `studio/film_page.py` (shared page parts, see make_upi.py), `studio/work_notes/*_upi.py` (spec, guide, reels as patterns). Two pictures per line: /tmp/pv2.sh with VID= and MK=.
 Start the teacher's voice (myvoice.yml) first: it needs about 40 minutes.
 
-**App Pad, 1 Jan evening:** Enter after a colon was broken on Android (found by the real run), repaired; the whole lesson then ran through on Android 14 and in pad-test. NOT published: wait for a clear yes of the owner.
+**App Pad, 1 Jan evening:** Enter after a colon was broken on Android (found by the real run), repaired; the whole lesson then ran through on Android 14 and in pad-test. Published 1 Jan, 10:35 PM after the owner's yes (pythonforai.in/pad, not in the menu).
 
 **App Pad is online since 1 Jan, 10:35 PM** (owner's yes, 10:28 PM): pythonforai.in/pad.
+
+**Open at 2 Jan, 12:20 AM:** five renders (jarvis, research_agent, upi_scams, free_website, excel_dash) and the English and Bengali track of excel_dash run on GitHub. Next slot first: all seven good? Then look at film frames of the 3D run in one of them, see in the admin data that all five show "Your approval", then xlookup.
