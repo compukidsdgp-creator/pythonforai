@@ -20,6 +20,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libreoffice-calc >/dev/null
       - run: pip install -r requirements.txt
       - run: pytest -q
+      - run: cd build_it && python -m pytest -q
       - run: python build_dashboard.py
       - uses: actions/upload-artifact@v4
         with:
