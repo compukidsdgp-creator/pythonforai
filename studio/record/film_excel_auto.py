@@ -68,6 +68,20 @@ def step(n, wait=5, want=""):
     see(f"{n}: seen", 4)
 
 
+def shells():
+    """How many PowerShell windows work at the moment."""
+    return subprocess.run(["tasklist", "/FI", "IMAGENAME eq powershell.exe"], capture_output=True, text=True).stdout.lower().count("powershell.exe")
+
+
+def answered(before):
+    """Wait until Windows has answered every_morning.py. On this computer it can need half a minute."""
+    time.sleep(4)
+    end = time.time() + 90
+    while shells() > before and time.time() < end:
+        time.sleep(.5)
+    time.sleep(2)
+
+
 def start_here():
     """The folder in the Explorer, and a double click on start_here.bat."""
     env = {k: v for k, v in win.os.environ.items() if k != "CI"}          # the window waits at the end, as at home
@@ -119,14 +133,15 @@ def lesson():
     put_away()
     # the plan: two minutes from now, and no hand on the keyboard
     now = dt.datetime.now()
-    when = (now + dt.timedelta(minutes=3)).strftime("%H:%M")
+    when = (now + dt.timedelta(minutes=4)).strftime("%H:%M")
+    before = shells()
     command(f"python every_morning.py {when}", "6")
     event("6: time", at=when)
-    time.sleep(14)
+    answered(before)
     see("6: done", 5)
     key("win+d", 2)
     see("6: desktop")
-    phone(260)
+    phone(330)
     see("6: arrives", 1)
     shot("6_arrives_2")
     time.sleep(6)
@@ -137,8 +152,9 @@ def lesson():
     office.close()
     key("win+d", 2)
     office.place("Visual Studio Code", 0, WIDE)
+    before = shells()
     command("python every_morning.py off", "7")
-    time.sleep(11)
+    answered(before)
     see("7: off", 3)
     key("f10", 1)
     command("python check_me.py", "c")

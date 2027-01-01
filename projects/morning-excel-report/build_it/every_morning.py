@@ -33,6 +33,7 @@ def main(word):
         print(f"Open your plan with   crontab -e   and " + ("delete the line with my_report.py" if off else f"add this line:\n{int(m[2])} {int(m[1])} * * * cd {shlex.quote(str(HERE))} && {shlex.quote(sys.executable)} my_report.py\nWithout a screen the practice phone cannot open: use this with your own Telegram bot (bot.txt)."))
         return 0
     do = f"Unregister-ScheduledTask -TaskName '{NAME}' -Confirm:$false" if off else plan(time)
+    print("One moment, Windows needs a few seconds ...", flush=True)
     r = subprocess.run(["powershell", "-NoProfile", "-Command", "$ErrorActionPreference = 'Stop'; " + do], capture_output=True, text=True)
     if r.returncode:
         return "Windows said no: " + (r.stderr.strip().splitlines() or ["?"])[0]
