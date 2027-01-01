@@ -574,7 +574,7 @@
   },
   {
    "playlist": "13 AI agents and automation",
-   "title": "Build a research agent that searches and summarises",
+   "title": "Build your first AI agent: it researches and shows its proof",
    "what": "Give a topic, get a short report with links",
    "learn": "LangGraph and web search",
    "source": "New ideas file, 1.1",

@@ -2535,7 +2535,7 @@
   },
   {
    "pl": 13,
-   "topic": "Build a research agent that searches and summarises",
+   "topic": "Build your first AI agent: it researches and shows its proof",
    "what": "Give a topic, get a short report with links",
    "note": "Free search quota is limited",
    "no": "13.9",
