@@ -7,6 +7,7 @@ import subprocess
 from pathlib import Path
 
 import clips
+import flow as flow_
 from film import FILMCSS, FILMJS, Film
 
 HERE = Path(__file__).resolve().parent
@@ -61,7 +62,8 @@ pause = lambda t="Pause and type", more="": f'<div class="pause" style="{more}" 
 
 JS = FILMJS + r"""(function(){const cl=x=>Math.max(0,Math.min(1,x));
 window.LIVE.pause=function(el,t,s){const n=s.steps.length-1,a=s.steps[n]+s.lens[n]-.25,b=s.dur-.15,u=cl((t-a)/.35),e=1-Math.pow(1-u,3);el.style.opacity=e;el.style.transform=`translateY(${(1-e)*40}px)`;el.querySelector('.arc').style.strokeDashoffset=314*cl((t-a)/(b-a));};})();"""
-CSS2 = f"""{FILMCSS}<style>.film .fast{{top:auto;bottom:40px;right:auto;left:50%;transform:translateX(-50%);font-size:46px;padding:14px 34px}}
+JS += flow_.JS
+CSS2 = flow_.CSS + f"""{FILMCSS}<style>.film .fast{{top:auto;bottom:40px;right:auto;left:50%;transform:translateX(-50%);font-size:46px;padding:14px 34px}}
 .way{{position:absolute;left:0;right:0;bottom:0;height:70px;background:#0b1a2d;border-top:2px solid #243a5e;display:flex;align-items:center;gap:12px;padding-left:36px;z-index:20}}.way span{{display:flex;align-items:center;gap:10px;font:700 25px Inter;color:#8fa3c0;padding:8px 20px 8px 10px;border-radius:99px;background:#16263f}}.way b{{width:34px;height:34px;border-radius:50%;background:#2c4268;color:#dbe6f5;display:grid;place-items:center;font-size:20px}}.way .on{{background:#ffd43b;color:#13213a}}.way .on b{{background:#13213a;color:#ffd43b}}.way .done{{color:#58c17c}}.way .done b{{background:#58c17c;color:#0c2a17}}
 .note{{position:absolute;background:#10203aee;color:#fff;border-left:12px solid;border-radius:16px;padding:18px 30px;font:700 36px/1.35 Inter,'Noto Sans Devanagari';box-shadow:0 18px 50px #000a;z-index:6}}.ring{{position:absolute;border:6px solid #ffd43b;border-radius:14px;box-shadow:0 0 0 6px #ffd43b33;z-index:5}}
 .pause{{position:absolute;right:60px;bottom:110px;display:flex;align-items:center;gap:26px;background:#ffd43b;color:{INK};border-radius:30px;padding:22px 44px 22px 26px;font:800 58px/1.1 'Inter Display',Inter;box-shadow:0 24px 70px #000b;opacity:0;z-index:12}}.pause small{{display:block;font:600 30px Inter;margin-top:6px;opacity:.75}}.pause circle:first-child{{stroke:#13213a30}}

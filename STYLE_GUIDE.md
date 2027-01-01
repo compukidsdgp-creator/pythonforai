@@ -141,7 +141,14 @@ The reference video is the new `pfa_jarvis` (31 Dec 2026, 9.8 min, 24 lines, six
 10. **Every change of the code is spoken or written on the screen,** also what is deleted, which folder, which file, which command.
 11. **Length: up to 10 minutes** for a build-with-me video with pauses (approved with this standard; before: 5 to 8).
 
-**The seven checks, all must be met in the video itself, counted by a reviewer who has not built it:** demo in the first minute; does visible things; the viewer writes the code; setup step by step; help with errors; no paid key needed; proof at the end. The reviewer also rebuilds the lesson only from what is said and shown. If the topic makes one check impossible (for example a tool that needs a key), that is written down and told to the owner before the build.
+12. **The complete flow (check number 8, owner's yes on 1 Jan 2027, 13:02).** The student must see how everything works together, not only single steps. Made with `studio/flow.py`:
+    - **The map:** the whole system, drawn part by part while it is spoken, 15 to 25 seconds, right after the first step has worked (within 2:30).
+    - **We are here:** a small map at the start of at least three steps lights up the parts that are being built.
+    - **The run:** in the second half one real run travels through the whole map, with the camera, and with the real data of the film. 20 to 30 seconds.
+    - Every part and every arrow is true: who really sends what to whom. Free of this rule: phone_app and phone_python (small systems, approved before).
+    - Length: this may bring a video a little over 10 minutes, at most 10:30.
+
+**The eight checks, all must be met in the video itself, counted by a reviewer who has not built it:** demo in the first minute; does visible things; the viewer writes the code; setup step by step; help with errors; no paid key needed; proof at the end; **the complete flow** (map, "we are here", one real run). The reviewer also rebuilds the lesson only from what is said and shown. If the topic makes one check impossible (for example a tool that needs a key), that is written down and told to the owner before the build.
 
 **Locked is not frozen, but a change needs both:** a measurement, a student or a comparison that shows it is better, and the owner's yes.
 

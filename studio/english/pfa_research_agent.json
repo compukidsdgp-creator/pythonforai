@@ -11,12 +11,17 @@
  ],
  "ready": [
   "Install Python, VS Code and Ollama. Ollama runs the AI model on your own computer.",
-  "Get the ZIP from the description, and open the folder build it in VS Code. In the terminal, run start here. The model is about seven gigabytes, just once.",
+  "Get the ZIP from the description, and open the folder build it in VS Code. In the terminal, run start here. The model is about seven gigabytes, and it comes only once.",
   "Three files are ready. Brain. Hands. And proof, the red pen. Turning them into an agent is our job."
  ],
  "one": [
   "Step one, only the brain. A new file, my agent dot py. Import think from brain, write your question, and print the answer.",
   "An answer, and it sounds great. But where does it come from? No source. Would you put that in your project?"
+ ],
+ "flow": [
+  "So here is the whole journey of the agent. Your question goes into a diary. The AI reads the diary, and chooses the next step.",
+  "Python does that step, and goes to Wikipedia. The result goes back into the diary, and the same round starts again.",
+  "Enough notes? Then comes the report. The red pen checks it, and you open the proof. Now we build this, part by part."
  ],
  "two": [
   "Step two. Import hands at the top. And make a list called talk. It's the diary of the agent. For now it holds only the question.",
@@ -59,6 +64,11 @@
   "The real sentence begins with, one study states. The AI dropped those three words, and a guess turned into a solid fact!",
   "And two lines further down, the same page says that more oxygen doesn't make people yawn less. So the real reason still isn't certain.",
   "The red pen compares words. It doesn't understand them. You do. So opening the proof and reading it is always your job."
+ ],
+ "run": [
+  "Now see the whole journey from the inside. The question reached the diary. The AI said, search. Python went to Wikipedia, and wrote the page titles into the diary.",
+  "Next round, read the page Yawn. And the next, note sentences nineteen, twenty, forty nine and sixty. With every round, the diary grew.",
+  "It read a second page too, and now had seven notes. The loop stopped, the report was written, the red pen said OK, and you opened the proof and read it yourself."
  ],
  "yours": [
   "Now make it yours. Write input in place of the question, and ask anything. How does a QR code still work when it's damaged?",

@@ -33,3 +33,17 @@ def test_bad(change, word):
 
 def test_every_finished_video_since_the_rule():
     assert {v: C.check(v) for v in C.due() if C.check(v)} == {}
+
+
+def flow_spec(**f):
+    s = [{"id": i, "say": ["x" * 400]} for i in ("hook", "one", "flow", "two", "three", "four", "run", "end")]
+    return {"scenes": s, "practical": {"flow": {"map": "flow", "run": "run", "here": ["two", "three", "four"], **f}}}
+
+
+def test_flow():
+    from check import flow
+    page = "".join(f'<section class="scene" data-scene="{i}"><i data-live="{k}"></i></section>' for i, k in (("flow", "flowmap"), ("run", "flowrun"), ("two", "flowhere"), ("three", "flowhere"), ("four", "flowhere")))
+    assert flow(flow_spec(), page) == []
+    assert flow(flow_spec(here=["two"]), page) and flow({**flow_spec(), "practical": {}}, page)
+    assert "second half" in flow(flow_spec(run="one"), page)[0]
+    assert flow(flow_spec(), page.replace("flowrun", "other")) == ["flow: the scene run has no flowrun"]

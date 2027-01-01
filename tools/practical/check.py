@@ -11,6 +11,7 @@ The spec carries a block "practical":
   your_own  what the viewer changes to use it for himself or a client
   wins      [[scene id, what the viewer has or understands at this point], ...]  the small rewards on the way
   loop      [scene id where a question is opened, scene id where it is answered, the question]
+  flow      {"map": scene, "run": scene, "here": [3 or more scenes]}: check number 8 of the standard, see FLOW below
   recap     scene id where the viewer hears what he has built and can do now"""
 import html
 import json
@@ -22,6 +23,9 @@ ROOT = Path(__file__).resolve().parents[2]
 SINCE = "2026-12-30"
 ROLES = ("see_it", "setup", "workflow", "mistake", "limits", "your_own")
 SEE_BY, HANDS_ON, WIN_GAP = 45, .55, 100                       # the running program within 45 seconds; more than half of the time is doing; never longer than this without a win for the viewer
+
+FLOW_SINCE, FLOW_BY, FLOW_RUN = "2027-01-01", 150, .55          # the complete flow (owner, 1 Jan 2027): the map within 150 seconds, the run through it in the second half
+FLOW_FREE = {"pfa_phone_app": "approved before the rule, small system (owner, 1 Jan 2027)", "pfa_phone_python": "approved before the rule, small system (owner, 1 Jan 2027)"}
 
 
 def seconds(scene):
@@ -86,11 +90,37 @@ def problems(spec, page="", readme=""):
     return out
 
 
+def flow(spec, page=""):
+    """Check number 8: the complete flow as a moving map, a small map during the build, and one real run through it."""
+    f, out = spec.get("practical", {}).get("flow") or {}, []
+    ids, at, t = {s["id"] for s in spec["scenes"]}, {}, 0
+    for s in spec["scenes"]:
+        at[s["id"]] = t
+        t += seconds(s)
+    if f.get("map") not in ids or f.get("run") not in ids or len(set(f.get("here", [])) & ids) < 3:
+        return ["flow: the map of the complete system, one run through it, and at least 3 steps with the small map are needed"]
+    if at[f["map"]] > FLOW_BY:
+        out.append(f"flow: the map comes after {at[f['map']]:.0f} seconds, the limit is {FLOW_BY}")
+    if at[f["run"]] < t * FLOW_RUN:
+        out.append("flow: the run through the map belongs into the second half, when everything is built")
+    parts = dict(re.findall(r'data-scene="(\w+)">(.*?)</section>', page, re.S))
+    for scene, kind in [(f["map"], "flowmap"), (f["run"], "flowrun"), *((h, "flowhere") for h in f["here"])]:
+        if page and f'data-live="{kind}"' not in parts.get(scene, ""):
+            out.append(f"flow: the scene {scene} has no {kind}")
+    return out
+
+
+def needs_flow(video):
+    plan = json.loads((ROOT / "posting/plan.json").read_text(encoding="utf-8"))
+    return video not in FLOW_FREE and any(v["id"] == video and v.get("finished", "9") >= FLOW_SINCE for v in plan["longs"])
+
+
 def check(video):
     spec = json.loads((ROOT / f"studio/specs/{video}.json").read_text(encoding="utf-8"))
     page, project = ROOT / f"studio/templates/{video}.html", spec.get("practical", {}).get("project")
     readme = ROOT / f"projects/{project}/README.md" if project else None
-    return problems(spec, page.read_text(encoding="utf-8") if page.exists() else "", readme.read_text(encoding="utf-8") if readme and readme.exists() else "")
+    shown = page.read_text(encoding="utf-8") if page.exists() else ""
+    return (flow(spec, shown) if needs_flow(video) else []) + problems(spec, shown, readme.read_text(encoding="utf-8") if readme and readme.exists() else "")
 
 
 def due():

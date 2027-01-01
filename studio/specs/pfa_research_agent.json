@@ -69,11 +69,13 @@
    ],
    "workflow": [
     "one",
+    "flow",
     "two",
     "three",
     "four",
     "five",
-    "six"
+    "six",
+    "run"
    ],
    "mistake": [
     "four",
@@ -144,7 +146,17 @@
    "caught",
    "Which sentence has an OK and still cannot be trusted?"
   ],
-  "recap": "six",
+  "recap": "run",
+  "flow": {
+   "map": "flow",
+   "run": "run",
+   "here": [
+    "two",
+    "three",
+    "five",
+    "six"
+   ]
+  },
   "screens": "none: a full film of a real Windows screen, studio/film/pfa_research_agent",
   "your_own": "Ask the question of your next school project or presentation, open every proof, and write a tool that lets the agent read your own notes, a price list or the rules of your office."
  },
@@ -209,6 +221,21 @@
     "जवाब आ गया, और सुनने में बढ़िया है। पर यह बात आई कहाँ से? कोई सबूत नहीं। ऐसे जवाब को प्रोजेक्ट में लिखेंगे?"
    ],
    "hold": 4,
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "id": "flow",
+   "label": "The complete flow",
+   "say": [
+    "तो एजेंट का पूरा रास्ता देखिए। आपका सवाल एक डायरी में जाता है। ए-आई डायरी पढ़ता है, और अगला क़दम चुनता है।",
+    "वो क़दम पाइथन करता है, विकिपीडिया पर जाकर। नतीजा वापस डायरी में, और यही चक्कर फिर से।",
+    "नोट्स पूरे हुए, तो रिपोर्ट। लाल पेन उसे जाँचता है, और आप सबूत खोलते हैं। अब इसे एक-एक हिस्सा बनाते हैं।"
+   ],
    "sfx": [
     [
      0,
@@ -342,6 +369,21 @@
     {
      "me": "लाल पेन शब्द मिलाता है, मतलब नहीं समझता। मतलब आप समझते हैं। इसलिए सबूत खोलकर पढ़ना हमेशा आपका काम है।"
     }
+   ]
+  },
+  {
+   "id": "run",
+   "label": "Inside one real run",
+   "say": [
+    "अब पूरा सफ़र अंदर से देखिए। सवाल डायरी में पहुँचा। ए-आई ने कहा, खोजो। पाइथन विकिपीडिया गया, और पन्नों के नाम डायरी में लिख दिए।",
+    "अगला चक्कर, यॉन पन्ना पढ़ो। और अगला, उन्नीस, बीस, उनचास और साठ नंबर के वाक्य नोट करो। हर चक्कर में डायरी बढ़ती गई।",
+    "दूसरा पन्ना भी पढ़ा, और सात नोट्स हो गए। चक्कर रुका, रिपोर्ट बनी, लाल पेन ने ओके दिया, और सबूत आपने ख़ुद खोलकर पढ़ा।"
+   ],
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
    ]
   },
   {
