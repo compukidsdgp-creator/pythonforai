@@ -194,7 +194,7 @@ def seek(pg, t):
 def prepare(sid, work):
     """The pictures of the screen film, if this video has one."""
     if (HERE / f"film/{sid}/log.json").exists() and not (HERE / f"film/{sid}/film.mp4").exists():
-        raise SystemExit(f"[pfa] the screen film is missing: git add -f studio/film/{sid}/film.mp4")
+        raise SystemExit(f"[pfa] the screen film is missing: bash tools/drive/getfilm.sh {sid}")
     if (HERE / f"film/{sid}/film.mp4").exists():
         import film
         film.frames(sid, work)

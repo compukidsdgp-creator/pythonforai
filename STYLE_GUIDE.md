@@ -141,6 +141,7 @@ The reference video is the new `pfa_jarvis` (31 Dec 2026, 9.8 min, 24 lines, six
 10. **Every change of the code is spoken or written on the screen,** also what is deleted, which folder, which file, which command.
 11. **Length: up to 10 minutes** for a build-with-me video with pauses (approved with this standard; before: 5 to 8).
 
+    Raw films never go into the public repository: the film workflows save them as `film_<video id>.mp4` in the private Drive, render.yml and reels.yml fetch them, `tools/drive/getfilm.sh <video id>` brings one into the workspace.
 12. **The complete flow (check number 8, owner's yes on 1 Jan 2027, 13:02).** The student must see how everything works together, not only single steps. Made with `studio/flow.py`:
     - **The map:** the whole system, drawn part by part while it is spoken, 15 to 25 seconds, right after the first step has worked (within 2:30).
     - **We are here:** a small map at the start of at least three steps lights up the parts that are being built.

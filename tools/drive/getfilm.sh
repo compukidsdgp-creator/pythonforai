@@ -5,4 +5,4 @@ bash /tmp/d.sh film-store.yml -f 'inputs[do]=get' -f "inputs[video]=$1" -f "inpu
 git fetch -q origin +refs/heads/tmp-film:refs/remotes/origin/tmp-film
 mkdir -p studio/film/$1; for f in $(git ls-tree --name-only origin/tmp-film); do git cat-file blob origin/tmp-film:$f; done > /tmp/fk/film.enc
 openssl smime -decrypt -binary -inform DER -in /tmp/fk/film.enc -inkey /tmp/fk/k.pem -out /tmp/fk/film.mp4 && mv /tmp/fk/film.mp4 studio/film/$1/film.mp4 && ls -la studio/film/$1/film.mp4
-git push -q origin --delete tmp-film; rm -f /tmp/fk/film.enc
+bash /tmp/d.sh film-store.yml -f 'inputs[do]=clean'; rm -f /tmp/fk/film.enc

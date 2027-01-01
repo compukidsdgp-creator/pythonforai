@@ -2,7 +2,7 @@ name: "Video — raw films: keep in the private Drive, hand one over encrypted"
 on:
   workflow_dispatch:
     inputs:
-      do: {description: "save = all films of the repository to Drive; get = one film for the workspace, encrypted", type: choice, options: [save, get], required: true}
+      do: {description: "save = all films of the repository to Drive; get = one film for the workspace, encrypted; clean = delete that branch", type: choice, options: [save, get, clean], required: true}
       video: {description: "get: video id", default: ""}
       cert: {description: "get: certificate of the workspace, base64. Only its key can open the file", default: ""}
 permissions: {contents: write}
@@ -36,3 +36,6 @@ jobs:
           mkdir /tmp/b && cd /tmp/b && git init -q -b film && split -b 40m /tmp/film.enc film.enc. && git add . 
           git -c user.name=bot -c user.email=bot@example.com commit -q -m "encrypted film [skip ci]"
           git push -q -f "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" HEAD:refs/heads/tmp-film
+      - if: ${{ inputs.do == 'clean' }}
+        run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/tmp-film"
+        env: {GH_TOKEN: "${{ github.token }}"}
