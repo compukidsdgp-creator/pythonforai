@@ -89,7 +89,7 @@ S.append(scene("five", FL.here("py", "sales") + left("five", piece("five", 0, at
     xl("five", piece("five", 1, at("5: seen"), at("5: seen") + 3, XL, share=(0, .45)) + piece("five", 1, at("5: numbers"), at("5: numbers") + 3, None, "दाईं", share=(0, .9)), g(1, d=0)) + n1(80, "4,134 ✓", 1, "चौंतीस", None, GRN, 70) + n1(250, "Numbers stand on the right", 1, "दाईं", None, YEL, 46) + n1(420, "From line 13<br>the rest stays", 1, "पहचान", None, CYA, 46) + typing("five", "5_repaired", 1, 1, 14) + pause("Pause and type", "z-index:13"), 5))
 
 # ---- step 6
-S.append(scene("six", FL.here("sums", "chart") + left("six", piece("six", 0, at("6: typing"), at("6: typed"), CODE)) + n1(60, f"new line 3: {mono('from openpyxl.chart<br>import BarChart, Reference')}", 0, "इम्पोर्ट", 1, RED, 34) + n1(230, "numbers: B5 to B8", 0, "नंबर", 1) + n1(350, "names: A5 to A8", 0, "नाम", 1, CYA) + n1(470, "place: D1", 0, "जगह", 1, GRN) +
+S.append(scene("six", FL.here("sums", "chart") + left("six", piece("six", 0, at("6: typing"), at("6: typed"), CODE)) + n1(40, f"new line 3:<br>{mono('from openpyxl.chart')}<br>{mono('import BarChart, Reference')}", 0, "इम्पोर्ट", 1, RED, 34) + n1(250, "numbers: B5 to B8", 0, "नंबर", 1) + n1(370, "names: A5 to A8", 0, "नाम", 1, CYA) + n1(490, "place: D1", 0, "जगह", 1, GRN) +
     xl("six", piece("six", 1, at("6: seen") - .5, at("6: seen") + 5, XL), g(1, d=0)) + n1(80, "Your chart!", 1, "आ गया", None, GRN, 62) + n1(230, "It holds no numbers.<br>It looks at the cells", 1, "सेल", None, YEL, 46) + typing("six", "6_chart", 1) + pause("Pause and type", "z-index:13"), 6))
 
 # ---- step 7
