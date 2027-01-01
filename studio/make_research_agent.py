@@ -57,7 +57,7 @@ S.append(scene("three", left("three", piece("three", 0, at("3: typing"), at("3: 
 # ---- when it does not work
 bug = lambda i, err, fix, a: f'<div class="bug" style="top:{235 + i * 146}px" {a}><b>{i + 1}</b><code>{err}</code><p>{fix}</p></div>'
 S.append(scene("help", ch("IF IT DOES NOT WORK", "Five problems, five repairs") +
-    bug(1, "The brain does not answer", "Open the <u>Ollama</u> app, then run your program again", pop(0, d=.3)) + bug(2, "The model is missing", "Type <u>ollama pull gemma4:e2b</u>", pop(0, d=.9)) + bug(3, "No module named 'brain'", "my_agent.py must stand in the same folder as <u>brain.py</u>", pop(0, "लाल")) + bug(0, "'python' is not recognized", "Install Python again, tick <u>Add to PATH</u>, open a new terminal", pop(0, "नीचे")) +
+    bug(0, "'python' is not recognized", "Install Python again, tick <u>Add to PATH</u>, open a new terminal", pop(0, d=.3)) + bug(1, "The brain does not answer", "Open the <u>Ollama</u> app, then run your program again", pop(0, d=.9)) + bug(2, "The model is missing", "Type <u>ollama pull gemma4:e2b</u>", pop(0, "लाल")) + bug(3, "No module named 'brain'", "my_agent.py must stand in the same folder as <u>brain.py</u>", pop(0, "नीचे")) +
     bug(4, "IndentationError", "Lines inside for and if: <u>4 spaces</u>, or once Tab", pop(0, "वजह")) + pause("Pause, take a screenshot", "bottom:auto;right:60px;top:26px"), 3))
 
 # ---- step 4: the loop that forgets
@@ -69,7 +69,7 @@ S.append(scene("why", ch("WHY IS IT STUCK?", "What the AI can see, and what not"
     page_(330, 1180, 620, "📒 talk = the diary", pop(0, "डायरी"), row("Why do we yawn?") + row("…", "", "#a9a08a") + row("nothing else", pop(1, "सिर्फ़"), "#c0392b"), 480) + strip("Every round is its first day", pop(1, "पहला दिन"), RED), 4))
 
 # ---- step 5: the memory
-S.append(scene("five", left("five", piece("five", 0, at("5: typing"), at("5: typing") + 8.2, CODE) + piece("five", 1, at("5: typing") + 8.2, at("5: typed"), CODE) + piece("five", 2, at("5: run") - 1, run(5, 41), TERM, label="about 45 seconds here", share=(0, .97)) + hold(3, at("5: typed"), CODE)) +
+S.append(scene("five", left("five", piece("five", 0, at("5: typing"), at("5: typing") + 8.2, CODE) + piece("five", 1, at("5: typing") + 8.2, at("5: typed"), CODE) + piece("five", 2, at("5: run") - 1, run(5, 41), TERM, label="45 seconds here", share=(0, .97)) + hold(3, at("5: typed"), CODE)) +
     n1(60, f"line 7: {mono('range(15)')}", 0, "पंद्रह", 1, YEL, 38) + n1(170, f"{mono('print(result)', RED)} goes.<br>In its place:<br>{mono('talk += [step, result]', GRN)}", 0, "प्रिंट", 1, YEL, 36) + page_(400, 1272, 616, "📒 talk", pop(0, "दोनों", 1), row("Why do we yawn?") + row("search: why do we yawn", "", "#0b6b3a") + row("Pages: Yawn, …")) +
     n1(60, "At most 15 rounds, then it stops anyway", 1, "इफ़", 2, YEL, 38) + n1(220, f"{mono('if result == \"finished\":')}<br>two equal signs: is it the same?", 1, "फ़िनिश्ड", 2, CYA, 32) + n1(380, f"{mono('break')} = leave the loop", 1, "ब्रेक", 2, GRN, 40) +
     page_(50, 1272, 616, "📒 talk", g(2, d=0, until=3), row("Why do we yawn?") + "".join(row(t, pop(2, w), "#0b6b3a") for t, w in (("🔎 search: why do we yawn", "खोजा"), ("📖 read: Yawn", "पढ़ा"), ("✍️ note: 11, 20, 48", "नोट"), ("🔎 search: theories", "नया"), ("📖 read  ✍️ note  🏁", "रास्ता"))), 560) +
