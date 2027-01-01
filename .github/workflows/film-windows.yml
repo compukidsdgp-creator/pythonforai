@@ -43,6 +43,9 @@ jobs:
           Start-Sleep 6
           C:\ollama\ollama.exe pull gemma4:e2b *> C:\pull.txt
           C:\ollama\ollama.exe list
+      - name: LibreOffice, it opens Excel files
+        if: ${{ startsWith(inputs.video, 'excel') || startsWith(inputs.video, 'xlookup') }}
+        run: choco install libreoffice-fresh -y --no-progress | tail -4
       - name: A screen of 1920 x 1080
         shell: pwsh
         run: |

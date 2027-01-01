@@ -1,0 +1,20 @@
+THE PROMPTS                                      Python for AI
+
+The free chat on claude.ai is enough. Another AI chat works, too. Your answer will look different from ours.
+
+1  THE LOOK (look.py is an answer to a prompt like this)
+   Write one file look.py with one function dress(wb) for my openpyxl workbook.
+   Sheet "Dashboard": two large totals in A1:B2, four regions in A5:B8, one bar chart at D1.
+   Dark green, white and gold. Indian rupees with lakh commas. No grid lines. Labels on the bars, no legend.
+   Change only colours, sizes and number formats. Do not change a number, a name or a formula.
+   (paste my_dashboard.py here)
+
+2  WHEN YOU ARE STUCK
+   I am a beginner. Here is my program and the red message. Explain the mistake in two short sentences.
+   Show me only the line that I must change, not a new program.
+   (paste my_dashboard.py and the last line of the message here)
+
+YOUR OWN DATA
+   Save your list as CSV with the same five columns: Date, Region, Product, Units, Price. Put it in the folder data as sales.csv.
+   Other names in the column Region? Write them in the line regions = [...]. With five or more, the chart needs B5:B9 and A5:A9, and so on.
+   Real customer data does not belong in an AI chat. Paste only the first line, with the names of the columns.
