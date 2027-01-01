@@ -16,4 +16,4 @@ for turn in range(15):
 text = report(question, hands.notes)
 for ok, sentence in check(text, hands.notes):
     print("OK" if ok else "NO PROOF", sentence)
-hands.show(hands.notes[0])
+hands.show(input("Open proof number: "))

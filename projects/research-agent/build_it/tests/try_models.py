@@ -12,5 +12,5 @@ for m in os.environ["MODELS"].split():
     jobs += [(q, six.replace(old, q)) for q in Q2]
     for name, code in jobs:
         (d / "my_agent.py").write_text(code, encoding="utf-8"); t = time.time()
-        r = subprocess.run([sys.executable, "my_agent.py"], cwd=d, capture_output=True, text=True, encoding="utf-8", env={**os.environ, "PYTHONUTF8": "1"})
+        r = subprocess.run([sys.executable, "my_agent.py"], cwd=d, input=os.environ.get("PROOF", "1") + "\n", capture_output=True, text=True, encoding="utf-8", env={**os.environ, "PYTHONUTF8": "1"})
         print(f"\n##### {m} | {name} | {time.time() - t:.0f} s\n{r.stdout[-5000:]}{r.stderr[-800:]}", flush=True)

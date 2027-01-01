@@ -68,7 +68,9 @@ def test_own_tool_gives_notes(kit, monkeypatch):
     hands.add(my_notes)
     assert hands.TOOLS[0]["function"]["name"] == "my_notes" and "1: Our teacher" in hands.use(brain.Step("my_notes", {"word": "octopus"}))
     hands.use(brain.Step("note", {"page": "my_notes", "lines": "1"}))
-    hands.show(hands.notes[0])
+    hands.show("1")
+    hands.show("7")
+    hands.show("")
     assert not opened and hands.notes[0].page == "my_notes"
 
 
@@ -97,3 +99,11 @@ def test_busy_wikipedia(kit, monkeypatch):
     monkeypatch.setattr(hands.time, "sleep", lambda s: None)
     monkeypatch.setattr(hands.requests, "get", Answer)
     assert "Octopus" in hands.search("octopus")
+
+
+def test_a_page_without_a_note_is_named(kit):
+    brain, hands = kit
+    hands.numbered("Octopus", [0, 1])
+    assert "page Octopus" in hands.use(brain.Step("finish", {})) and "page Octopus" in hands.use(brain.Step("nothing", {}))
+    hands.use(brain.Step("note", {"page": "Octopus", "lines": "1"}))
+    assert "another word" in hands.use(brain.Step("finish", {"x": "1"}))

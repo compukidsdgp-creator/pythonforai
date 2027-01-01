@@ -65,9 +65,9 @@ def run(file, never=False):
         saw["used"] = True
         return real(step)
     brain.ask, hands.get, hands.use = ask, get, use
-    hands.show = lambda note: saw["opened"].append(str(note))
+    hands.show = lambda number: saw["opened"].append(str(number))
     out, old = io.StringIO(), builtins.input
-    builtins.input = lambda *_: "How do octopuses hide?"
+    builtins.input = lambda text="": "1" if "proof" in str(text).lower() else "How do octopuses hide?"
     try:
         with redirect_stdout(out):
             exec(compile(Path(file).read_text(encoding="utf-8-sig"), str(file), "exec"), {"__name__": "__main__"})
@@ -95,7 +95,7 @@ def results(a, b):
         ("It collects four notes and stops by itself", a["notes"] >= 4 and a["asked"] <= len(PLAN) + 2, 'if result == "finished": and below it, further in: break'),
         ("It never runs without end", 0 < b["asked"] <= 40 and not b["endless"], "Use  for turn in range(15):  and not  while True:"),
         ("Every sentence is checked, and the proof opens", bool(a["report"] and good and bad and good.split()[0] != bad.split()[0] and a["opened"]),
-         "text = report(question, hands.notes), then the loop with check(), then hands.show(hands.notes[0])"),
+         "text = report(question, hands.notes), then the loop with check(), then hands.show(input(\"Open proof number: \"))"),
         ("CHALLENGE: the agent reads your own notes", a["own_read"], "Write the function my_notes(word) above the question, and below it: hands.add(my_notes)"),
     ]
 

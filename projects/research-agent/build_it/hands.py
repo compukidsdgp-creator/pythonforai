@@ -1,7 +1,7 @@
 """The hands: search Wikipedia, read a page, keep a note. Plain Python, no AI.
 use(step)     does what the AI has chosen, and gives the result as a text
 add(tool)     gives the agent a tool that you wrote yourself. It can keep notes from it, too
-show(note)    opens the page in your browser and marks the sentence"""
+show(number)  opens the page of this proof in your browser and marks the sentence"""
 import html
 import inspect
 import re
@@ -17,6 +17,7 @@ API = "https://en.wikipedia.org/w/api.php"
 HEADERS = {"User-Agent": "my-research-agent/1.0 (https://github.com/compukidsdgp-creator/pythonforai)"}      # Wikipedia wants to know who asks
 ENOUGH = 4                                                   # so many notes, from 2 pages, before the agent may finish
 pages, notes, mine, done = {}, [], {}, []
+fresh = []                                                   # the page that was read last, as long as there is no note from it
 
 
 class Note:
@@ -65,13 +66,15 @@ def use(step):
             return note(w["page"], w["lines"])
         if step.name == "finish":
             n, p = len(notes), len({x.page for x in notes})
-            return "finished" if n >= ENOUGH and p >= 2 else f"Not yet. You have {n} notes from {p} pages. Now search with another word, and read a page that is not {' or '.join(pages) or 'known'}."
+            if n >= ENOUGH and p >= 2:
+                return "finished"
+            return f"Not yet. First use note: page {fresh[-1]}, and the numbers of its best sentences." if fresh else f"Not yet. You have {n} notes from {p} pages. Now search with another word, and read a page that is not {' or '.join(pages) or 'known'}."
     except KeyError as e:
         return f"The word {e} is missing. Try again."
     except requests.RequestException:
         done.remove(key)
         return "The internet did not answer. Try again."
-    return "Use one of your tools: search, read or note. Search with another word."
+    return f"Use the tool note now: page {fresh[-1]}, and the numbers of its best sentences." if fresh else "Use one of your tools: search, read or note. Search with another word."
 
 
 def get(**what):
@@ -116,6 +119,7 @@ def read(title, look_for, room=2400):
 
 
 def numbered(page, which):
+    fresh[:] = [page]
     return f"Page {page}, sentences with numbers:\n" + "\n".join(f"{i + 1}: {pages[page][i]}" for i in which) + "\nNow note the best numbers."
 
 
@@ -124,6 +128,7 @@ def note(page, lines):
     page = next((p for p in pages if p.lower() == page.strip().lower()), None)
     if not page:
         return f"You have not read this page. You have read: {', '.join(pages) or 'nothing'}."
+    fresh.clear()
     new = [int(n) for n in re.findall(r"\d+", lines)][:3]
     new = [pages[page][n - 1] for n in new if 0 < n <= len(pages[page])]
     new = [t for t in dict.fromkeys(new) if t not in [x.text for x in notes]]
@@ -140,7 +145,13 @@ def link(note):
     return f"https://en.wikipedia.org/wiki/{quote(note.page.replace(' ', '_'))}#:~:text={safe(a)},{safe(b)}"
 
 
-def show(note):
+def show(number):
+    """Number 1 is the first note, the [1] in the report."""
+    number = str(number).strip()
+    if not number.isdigit() or not 0 < int(number) <= len(notes):
+        print(f"There is no proof {number}. You have {len(notes)}.")
+        return
+    note = notes[int(number) - 1]
     print("Proof:", note)
     if note.page not in mine:
         webbrowser.open(link(note))
