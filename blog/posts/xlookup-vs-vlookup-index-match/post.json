@@ -93,71 +93,71 @@
    "One bill becomes wrong"
   ],
   [
-   27,
+   28,
    "Get ready"
   ],
   [
-   45,
+   50,
    "The shop"
   ],
   [
-   56,
+   63,
    "Step 1: VLOOKUP"
   ],
   [
-   85,
+   93,
    "Step 2: FALSE"
   ],
   [
-   102,
+   112,
    "The complete flow"
   ],
   [
-   124,
+   135,
    "Step 3: INDEX-MATCH"
   ],
   [
-   145,
+   157,
    "Step 4: XLOOKUP"
   ],
   [
-   172,
+   188,
    "Step 5: the new column"
   ],
   [
-   203,
+   221,
    "One code travels"
   ],
   [
-   227,
+   247,
    "Step 6: your doctor"
   ],
   [
-   252,
+   275,
    "Step 7: the warning"
   ],
   [
-   272,
+   294,
    "If it does not work"
   ],
   [
-   285,
+   309,
    "Is it really right?"
   ],
   [
-   302,
+   329,
    "Which one?"
   ],
   [
-   318,
+   345,
    "Your own files"
   ],
   [
-   331,
+   359,
    "Your turn"
   ],
   [
-   350,
+   379,
    "The next step"
   ]
  ],
@@ -168,5 +168,5 @@
  "turn": "Let your doctor look at copies of your own files. Then share how many dangers it found.",
  "share": "13 lines of Python checked my Excel files for risky VLOOKUPs: ",
  "needs": "Excel 2021+, Microsoft 365 or LibreOffice 24.8+, and Python 3.9+ for the last part",
- "seconds": 368
+ "seconds": 399
 }
