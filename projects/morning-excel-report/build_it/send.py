@@ -1,6 +1,6 @@
 """send(file, text): the report goes out.
-Nothing filled in below: it arrives on the PRACTICE PHONE, a window on this computer. No account is needed, and nothing leaves the computer.
-With your own Telegram bot: write its token and your chat id into bot.txt, one line each. Then it arrives in Telegram. READ_ME_FIRST.txt says how."""
+No bot: it arrives on the PRACTICE PHONE, a window on this computer. No account is needed, and nothing leaves the computer.
+With your own Telegram bot: make the file bot.txt here, line 1 its token, line 2 your chat id. Then it arrives in Telegram. READ_ME_FIRST.txt says how."""
 import subprocess
 import sys
 from pathlib import Path

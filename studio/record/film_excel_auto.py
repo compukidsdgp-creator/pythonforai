@@ -107,7 +107,7 @@ def lesson():
     see("6: arrives", 1)
     shot("6_arrives_2")
     time.sleep(6)
-    win.click(1600, 640)                                       # the green file on the phone
+    win.click(1600, 530)                                       # the green file on the phone
     time.sleep(9)
     see("6: clicked", 5)
     put_away()

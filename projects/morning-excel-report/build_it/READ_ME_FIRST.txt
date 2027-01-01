@@ -36,7 +36,7 @@ THE FIVE USUAL PROBLEMS
 REAL TELEGRAM, IF YOU WANT
   In Telegram open @BotFather (with the blue tick), send /newbot, and copy the token. Send any message to your new bot.
   Open https://api.telegram.org/bot<TOKEN>/getUpdates in the browser and copy the number after "chat":{"id":
-  Write both into bot.txt, one line each. From now on the report arrives in your Telegram.
+  Make a file bot.txt in this folder: the token in line 1, the number in line 2. From now on the report arrives in your Telegram.
   Who has the token can use your bot. Never show bot.txt, and never upload it. Telegram can read the file: no names of customers.
 
 YOUR OWN LIST

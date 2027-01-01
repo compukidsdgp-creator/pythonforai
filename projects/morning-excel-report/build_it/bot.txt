@@ -1,1 +1,0 @@
-# Only for your own Telegram bot. Line 1: the token from BotFather. Line 2: your chat id. Never show this file to anybody, never upload it.

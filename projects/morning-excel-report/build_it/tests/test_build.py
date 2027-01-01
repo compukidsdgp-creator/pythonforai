@@ -100,5 +100,5 @@ def test_lines():
     assert sum(1 for x in STEP["5"].splitlines() if x.strip()) == 15 and max(map(len, STEP["6"].splitlines())) <= 70
 
 
-def test_the_token_is_empty():
-    assert not [x for x in (HERE / "bot.txt").read_text().splitlines() if x.strip() and not x.startswith("#")]
+def test_the_token_is_never_uploaded():
+    assert not (HERE / "bot.txt").exists() and "bot.txt" in (HERE / ".gitignore").read_text()
