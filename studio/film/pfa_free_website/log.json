@@ -6,273 +6,273 @@
    "name": "beep"
   },
   {
-   "t": 2.67,
+   "t": 2.69,
    "name": "a: open"
   },
   {
-   "t": 9.15,
+   "t": 9.38,
    "name": "a: seen"
   },
   {
-   "t": 9.88,
+   "t": 10.17,
    "name": "a: turn",
    "to": 1
   },
   {
-   "t": 13.47,
+   "t": 13.77,
    "name": "a: turned",
    "to": 1
   },
   {
-   "t": 17.21,
+   "t": 17.54,
    "name": "a2: turn",
    "to": 0
   },
   {
-   "t": 20.28,
+   "t": 20.63,
    "name": "a2: turned",
    "to": 0
   },
   {
-   "t": 23.35,
+   "t": 23.77,
    "name": "a: picture"
   },
   {
-   "t": 30.64,
+   "t": 31.06,
    "name": "1n: run"
   },
   {
-   "t": 37.02,
+   "t": 37.41,
    "name": "1: typing"
   },
   {
-   "t": 52.66,
+   "t": 53.23,
    "name": "saved",
    "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n<title>Tara Sen</title>\n<h1>Tara Sen</h1>\n<p>I repair old radios and write small programs.</p>"
   },
   {
-   "t": 52.66,
+   "t": 53.23,
    "name": "1: typed"
   },
   {
-   "t": 56.77,
+   "t": 57.38,
    "name": "1: open"
   },
   {
-   "t": 62.48,
+   "t": 63.25,
    "name": "1: seen"
   },
   {
-   "t": 68.53,
+   "t": 69.29,
    "name": "1b: typing"
   },
   {
-   "t": 77.79,
+   "t": 78.68,
    "name": "saved",
    "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n<title>Tara Sen</title>\n<h1>Tara Sen</h1>\n<p>I repair very old radios and write small programs.</p>"
   },
   {
-   "t": 77.79,
+   "t": 78.68,
    "name": "1b: typed"
   },
   {
-   "t": 79.43,
+   "t": 80.29,
    "name": "1b: reload"
   },
   {
-   "t": 81.87,
+   "t": 82.73,
    "name": "1b: seen"
   },
   {
-   "t": 86.89,
+   "t": 87.77,
    "name": "1c: typing"
   },
   {
-   "t": 96.01,
+   "t": 96.97,
    "name": "saved",
    "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n<title>Tara Sen</title>\n<h1>Tara Sen</h1>\n<p>I repair old radios and write small programs.</p>"
   },
   {
-   "t": 96.01,
+   "t": 96.97,
    "name": "1c: typed"
   },
   {
-   "t": 98.17,
+   "t": 99.13,
    "name": "2: typing"
   },
   {
-   "t": 119.43,
+   "t": 120.88,
    "name": "saved",
    "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n<title>Tara Sen</title>\n<h1>Tara Sen</h1>\n<p>I repair old radios and write small programs.</p>\n\n<section id=\"me\">\n  <h2>Seven radios play again</h2>\n  <p>My grandfather left me eleven broken ones.</p>\n</section>\n\n<section id=\"rain\">\n  <h2>Rain log</h2>\n  <p>A tin can, a ruler, and Python draws the chart.</p>\n</section>"
   },
   {
-   "t": 119.43,
+   "t": 120.88,
    "name": "2: typed"
   },
   {
-   "t": 121.03,
+   "t": 122.48,
    "name": "2: reload"
   },
   {
-   "t": 123.47,
+   "t": 124.92,
    "name": "2: seen"
   },
   {
-   "t": 129.48,
+   "t": 130.97,
    "name": "3: typing"
   },
   {
-   "t": 138.0,
+   "t": 139.56,
    "name": "saved",
    "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n<title>Tara Sen</title>\n<link rel=\"stylesheet\" href=\"radio.css\">\n<h1>Tara Sen</h1>\n<p>I repair old radios and write small programs.</p>\n\n<section id=\"me\">\n  <h2>Seven radios play again</h2>\n  <p>My grandfather left me eleven broken ones.</p>\n</section>\n\n<section id=\"rain\">\n  <h2>Rain log</h2>\n  <p>A tin can, a ruler, and Python draws the chart.</p>\n</section>"
   },
   {
-   "t": 138.0,
+   "t": 139.56,
    "name": "3: typed"
   },
   {
-   "t": 139.61,
+   "t": 141.19,
    "name": "3: reload"
   },
   {
-   "t": 142.05,
+   "t": 143.63,
    "name": "3: seen"
   },
   {
-   "t": 149.09,
+   "t": 150.71,
    "name": "4: typing"
   },
   {
-   "t": 157.16,
+   "t": 158.93,
    "name": "saved",
    "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n<title>Tara Sen</title>\n<link rel=\"stylesheet\" href=\"radio.css\">\n<h1>Tara Sen</h1>\n<p>I repair old radios and write small programs.</p>\n\n<section id=\"me\">\n  <h2>Seven radios play again</h2>\n  <p>My grandfather left me eleven broken ones.</p>\n</section>\n\n<section id=\"rain\">\n  <h2>Rain log</h2>\n  <p>A tin can, a ruler, and Python draws the chart.</p>\n</section>\n\n<script src=\"dial.js\"></script>"
   },
   {
-   "t": 157.16,
+   "t": 158.93,
    "name": "4: typed"
   },
   {
-   "t": 158.78,
+   "t": 160.54,
    "name": "4: reload"
   },
   {
-   "t": 161.22,
+   "t": 162.98,
    "name": "4: seen"
   },
   {
-   "t": 164.96,
+   "t": 166.72,
    "name": "4: turn",
    "to": 0.5
   },
   {
-   "t": 167.51,
+   "t": 169.3,
    "name": "4: turned",
    "to": 0.5
   },
   {
-   "t": 169.11,
+   "t": 170.91,
    "name": "4: between"
   },
   {
-   "t": 172.31,
+   "t": 174.16,
    "name": "4b: turn",
    "to": 1
   },
   {
-   "t": 174.35,
+   "t": 176.22,
    "name": "4b: turned",
    "to": 1
   },
   {
-   "t": 178.6,
+   "t": 180.51,
    "name": "4c: turn",
    "to": 0
   },
   {
-   "t": 180.63,
+   "t": 182.56,
    "name": "4c: turned",
    "to": 0
   },
   {
-   "t": 183.17,
+   "t": 185.1,
    "name": "5: typing"
   },
   {
-   "t": 192.02,
+   "t": 194.36,
    "name": "saved",
    "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n<title>Tara Sen</title>\n<link rel=\"stylesheet\" href=\"radio.css\">\n<h1>Tara Sen</h1>\n<p>I repair old radios and write small programs.</p>\n\n<section id=\"me\">\n  <h2>Seven radios play again</h2>\n  <p>My grandfather left me eleven broken ones.</p>\n  <img src=\"radio.jpg\" alt=\"An old green radio\">\n</section>\n\n<section id=\"rain\">\n  <h2>Rain log</h2>\n  <p>A tin can, a ruler, and Python draws the chart.</p>\n</section>\n\n<script src=\"dial.js\"></script>"
   },
   {
-   "t": 192.02,
+   "t": 194.36,
    "name": "5: typed"
   },
   {
-   "t": 193.68,
+   "t": 196.0,
    "name": "5: reload"
   },
   {
-   "t": 196.13,
+   "t": 198.45,
    "name": "5: seen"
   },
   {
-   "t": 197.21,
+   "t": 199.58,
    "name": "5: picture"
   },
   {
-   "t": 206.05,
+   "t": 208.48,
    "name": "s: run"
   },
   {
-   "t": 212.9,
+   "t": 215.49,
    "name": "s: page"
   },
   {
-   "t": 215.18,
+   "t": 217.83,
    "name": "s: gone"
   },
   {
-   "t": 224.22,
+   "t": 226.86,
    "name": "6: typing"
   },
   {
-   "t": 232.98,
+   "t": 235.83,
    "name": "saved",
    "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n<title>Tara Sen</title>\n<link rel=\"stylesheet\" href=\"radio.css\">\n<h1>Tara Sen</h1>\n<p>I repair old radios and write small programs.</p>\n\n<section id=\"me\">\n  <h2>Seven radios play again</h2>\n  <p>My grandfather left me eleven broken ones.</p>\n  <img src=\"Radio.JPG\" alt=\"An old green radio\">\n</section>\n\n<section id=\"rain\">\n  <h2>Rain log</h2>\n  <p>A tin can, a ruler, and Python draws the chart.</p>\n</section>\n\n<script src=\"dial.js\"></script>"
   },
   {
-   "t": 232.98,
+   "t": 235.83,
    "name": "6: typed"
   },
   {
-   "t": 234.61,
+   "t": 237.46,
    "name": "6: reload"
   },
   {
-   "t": 237.06,
+   "t": 240.01,
    "name": "6: seen"
   },
   {
-   "t": 238.16,
+   "t": 241.19,
    "name": "6: back"
   },
   {
-   "t": 248.76,
+   "t": 253.04,
    "name": "c: run"
   },
   {
-   "t": 252.15,
+   "t": 256.43,
    "name": "c: result"
   },
   {
-   "t": 271.04,
+   "t": 277.54,
    "name": "g: page"
   },
   {
-   "t": 280.12,
+   "t": 286.61,
    "name": "g: files"
   },
   {
-   "t": 282.18,
+   "t": 288.69,
    "name": "the end"
   }
  ],
