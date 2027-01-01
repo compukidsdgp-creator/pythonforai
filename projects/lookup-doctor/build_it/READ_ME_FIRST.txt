@@ -8,6 +8,7 @@ YOU NEED
   Excel 2016 and 2019 have no XLOOKUP. Everything else of the lesson works there.
   For the Python part: VS Code and Python 3.9 or newer.
   The video shows LibreOffice. shop.xlsx is a normal Excel file.
+  LibreOffice needs one setting, once: Tools, Options, LibreOffice Calc, Formula, Formula syntax: "Excel A1". Without it the formulas show #NAME?.
 
 DO IT
   1. Unzip this folder. Double-click start_here.bat (Mac, Linux: sh start_here.sh). It installs one package, openpyxl.
@@ -22,9 +23,9 @@ DO IT
 
 THE FIVE USUAL PROBLEMS
   1. The program does not take the formula
-     Some computers want ; in the place of the comma. LibreOffice: Tools, Options, LibreOffice Calc, Formula, and choose "Excel A1" as formula syntax.
+     Some computers want ; in the place of the comma.
   2. #NAME?
-     A spelling mistake, or your Excel has no XLOOKUP.
+     LibreOffice: the setting "Excel A1" above is missing. Excel: a spelling mistake, or your Excel has no XLOOKUP.
   3. #N/A
      The code is not in the list. Often there is a space behind it: =TRIM(A2) takes it away.
   4. PermissionError, or the check does not see your work
@@ -33,8 +34,10 @@ THE FIVE USUAL PROBLEMS
      Open the folder build_it in VS Code, not the folder above it.
 
 GOOD TO KNOW
+  Step 1 without FALSE: your program can show another wrong price than 480. Wrong is wrong.
   my_doctor.py only reads. It changes nothing in your files.
   Your own files: put copies into the folder office. Old .xls files: save them as .xlsx first.
   VLOOKUP with TRUE is right for steps in order, such as a discount or a grade. The doctor warns there, too: look at it yourself.
+  A 0 at the end means FALSE, too. The doctor of the video warns there as well; those formulas are fine.
   Fresh files: python make_files.py makes shop.xlsx and the office files again, and your formulas are gone.
   The shop, the prices and the files are invented.

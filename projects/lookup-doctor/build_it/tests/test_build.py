@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 from openpyxl import load_workbook
+from openpyxl.chart import BarChart, Reference
 
 HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
@@ -85,3 +86,34 @@ def test_numbers_of_the_video(kit):
 
 def test_lines():
     assert sum(1 for x in WARN.splitlines() if x.strip()) == 13 and max(map(len, WARN.splitlines())) <= 63
+
+
+@pytest.mark.parametrize("v", ["=VLOOKUP(TRIM(A{r}),Prices!A:E,5,FALSE)", '=IFERROR(VLOOKUP(A{r},Prices!A:E,5,FALSE),"?")', "=+VLOOKUP(A{r},Prices!A:E,5,0)", "=VLOOKUP(A{r},Prices!A:E,COLUMN(Prices!E:E),FALSE)"])
+def test_more_right_ways(kit, v):
+    assert fill(kit, v=v)[0] == "1"
+
+
+@pytest.mark.parametrize("v", ["=VLOOKUP(A{r},Prices!A:E,2,FALSE)", "=VLOOKUP(A2,Prices!A:E,5,FALSE)", "=VLOOKUP(A{r},Bought!B:C,2,FALSE)"])
+def test_wrong_vlookup_after_the_new_column(kit, v):
+    assert fill(kit, v=v, new=True)[0] == "0"
+
+
+def test_the_unknown_code_must_go_back(kit):
+    b = load_workbook(kit / "shop.xlsx")
+    b["Bill"]["A6"] = "K199"
+    b.save(kit / "shop.xlsx")
+    assert fill(kit, new=True)[:4] == "0000" and "A6" in check_me.results(kit)[1][2]
+
+
+@pytest.mark.parametrize("f", ['=_xlfn.XLOOKUP("K107",B5:B7,C5:C7)', '=_xlfn.XLOOKUP("2 Feb",A:A,C:C,"",0,-1)', '=_xlfn.XLOOKUP("K107",Prices!A:A,Prices!D:D,"",0,-1)'])
+def test_challenge_cannot_be_guessed(kit, f):
+    assert fill(kit, last=f)[6] == "0"
+
+
+def test_chart_sheet(kit):
+    b = load_workbook(kit / "office/stock.xlsx")
+    c = BarChart()
+    c.add_data(Reference(b["Stock"], range_string="Stock!B2:B9"))
+    b.create_chartsheet("Chart").add_chart(c)
+    b.save(kit / "office/stock.xlsx")
+    assert fill(kit, new=True, doctor=WARN)[4:6] == "11"
