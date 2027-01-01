@@ -71,3 +71,9 @@ jobs:
           git commit -q -m "film: $VIDEO [skip ci]"
           for i in 1 2 3 4; do git pull -q --no-rebase -X ours origin main && git push -q && exit 0; git merge --abort 2>/dev/null || true; sleep 5; done
           echo 'The film could not be saved'; exit 1
+      - name: No good take, so show the pictures
+        if: ${{ failure() }}
+        env: {TOKEN: "${{ github.token }}"}
+        run: |
+          mkdir pics && cp studio/film/*/look_*.jpg pics/ && cd pics && git init -q -b pics && git config user.name bot && git config user.email bot@example.com
+          git add . && git commit -q -m "test pictures [skip ci]" && git push -q -f "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" HEAD:refs/heads/tmp-win

@@ -26,6 +26,7 @@ def find(words):
         u.GetWindowTextW(ctypes.c_void_p(h), b, 300)
         if u.IsWindowVisible(ctypes.c_void_p(h)) and words in b.value:
             out.append(h)
+            words or print(h, repr(b.value))
         return True
     u.EnumWindows(kind(one), 0)
     return out
@@ -119,6 +120,9 @@ def double_click(name, n=2):
         time.sleep(.5)
         if find("Edge"):
             break
+    else:
+        print("WINDOWS", find(""), flush=True); shot("problem")
+        raise SystemExit("no browser")
     time.sleep(2)
     place("Edge", SPLIT, 1920 - SPLIT)
     time.sleep(1)
