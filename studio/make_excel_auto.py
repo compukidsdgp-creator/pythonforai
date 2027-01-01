@@ -9,7 +9,7 @@ exec((Path(__file__).resolve().parent / "film_page.py").read_text(encoding="utf-
 KIT = HERE.parent / "projects/morning-excel-report/build_it"
 FINAL = (KIT / "steps/step5_send.py").read_text(encoding="utf-8").rstrip("\n").split("\n")
 assert sum(1 for x in FINAL if x.strip()) == 15
-CODE, TERM, XL, PHONE, ALL, RED2 = [0, 62, 1030], [0, 752, 1030], [1043, 130, 866], [1400, 48, 480], [0, 0, 1920], "#ff8f8f"
+CODE, TERM, XL, PHONE, ALL, RED2 = [0, 62, 1120], [0, 752, 1120], [1043, 130, 866], [1400, 48, 480], [0, 0, 1920], "#ff8f8f"
 
 left = lambda sid, keys, a="", more="", h=820: F.show(sid, 0, 0, 1240, h, keys, a, more)
 out = lambda sid, keys, a="": F.show(sid, 0, 0, 1240, 420, keys, a, "z-index:7;")                    # the terminal, large
@@ -42,11 +42,12 @@ FL = flow_.Flow(SAY, {"clock": (230, 250, "⏰", "Task Scheduler", "part of Wind
 # ---- the opening: nobody touches the keyboard
 ARR, WHEN = at("6: arrives"), next(e["at"] for e in F.log["events"] if e["name"] == "6: time")
 S.append(scene("hook", full("hook", piece("hook", 0, ARR - 1.2, ARR + 2.2, ALL, share=(0, .7)) + piece("hook", 1, at("6: clicked") - 7, at("6: clicked") + 2, ALL, share=(0, .4))) + f'<div class="band" style="bottom:110px;right:620px" {pop(0, "कीबोर्ड", 1)}>No hand on the keyboard</div>' + f'<div class="band" style="bottom:110px;right:620px" {pop(1, "पंद्रह", 2)}>You type it: <b>15 lines</b></div>' +
-    full("hook", hold(2, at("2c: run") - 2, [0, 60, 1900]), g(2, d=0)) + F.show("hook", 0, 0, 1920, 520, piece("hook", 2, at("2c: run"), at("2c: error") + 1, [0, 752, 1030]), g(2, d=0), "z-index:8;background:#181818;") + f'<div class="err" style="left:160px;width:1600px;top:560px;font-size:54px" {pop(2, "तेरहवें")}>ValueError: time data "13/02/2027" doesn\'t match format "%m/%d/%Y"</div>' + f'<div class="band" style="border-color:{RED};bottom:110px" {pop(2, "बारह")}>Silent for 12 days. <b style="color:{RED2}">Day 13: it stops</b></div>').replace(bar(0), '<div class="way"></div>'))
+    full("hook", piece("hook", 2, at("2c: run"), at("2c: error") + 1, [0, 60, 1120]), g(2, d=0), "background:#181818;") + f'<div class="err" style="left:160px;width:1600px;top:640px;font-size:54px" {pop(2, "तेरहवें")}>ValueError: time data "13/02/2027" doesn\'t match format "%m/%d/%Y"</div>' + f'<div class="band" style="border-color:{RED};bottom:110px" {pop(2, "बारह")}>Silent for 12 days. <b style="color:{RED2}">Day 13: it stops</b></div>').replace(bar(0), '<div class="way"></div>'))
 S.append(INTRO)
 
 need = lambda y, ic, t, p, a: f'<div class="need" style="top:{y}px;z-index:11" {a}><span>{ic}</span><div>{t}<small>{p}</small></div></div>'
-S.append(scene("ready", need(90, "🐍", "Python and VS Code", "free. Python setup: tick “Add python.exe to PATH”", pop(0, "पाइथन", 1)) + need(330, "📦", "The small ZIP", "link in the description, then Extract All", pop(0, "ज़िप", 1)) + need(570, "⚙️", "Double-click start_here.bat", "it installs pandas, openpyxl, requests. Mac, Linux: sh start_here.sh", pop(0, "स्टार्ट", 1)) +
+S.append(scene("ready", full("ready", piece("ready", 0, at("0: folder") - .5, at("0: folder") + 3, ALL, "ज़िप", share=(0, .2)) + piece("ready", 0, at("0: start"), at("0: ready") + 1, ALL, "स्टार्ट", share=(0, .3)), g(0, w="ज़िप", until=1)) + need(90, "🐍", "Python and VS Code", "free. Python setup: tick “Add python.exe to PATH”", g(0, w="पाइथन", until=1, fx="pop")) +
+    note(880, "ZIP: link in the description, then Extract All", g(0, w="ज़िप", until=1, fx="pop"), CYA, x=40, w=900, size=36) + note(880, "start_here.bat installs the packages. Mac, Linux: sh start_here.sh", g(0, w="स्टार्ट", until=1, fx="pop"), YEL, x=960, w=920, size=32) +
     need(90, "📂", "VS Code: File › Open Folder", "choose build_it", pop(1, "बिल्ड")) + need(330, "✨", "New File: my_report.py", "empty, you fill it", pop(1, "नई")) + need(570, "🔓", "No account, no key", "the report arrives on a practice phone", pop(1, "अकाउंट"))))
 
 # ---- step 1
@@ -57,11 +58,11 @@ S.append(scene("one", left("one", piece("one", 0, at("1: typing"), at("1: typing
 S.append(scene("flow", FL.map("flow", [(0, "सेल्स", ["list"], []), (0, "पाइथन", ["py"], ["r"]), (0, "एक्सेल", ["xls"], ["w"]), (1, "सेंड", ["send"], ["s"]), (1, "फ़ोन", ["phone"], ["p"]), (1, "टास्क", ["clock"], ["t"])]), 1))
 
 # ---- step 2 and the mistake
-S.append(scene("two", FL.here("list", "py") + left("two", piece("two", 0, at("2: typing"), at("2: typed"), CODE)) + left("two", piece("two", 1, at("2: run") - 1, at("2: seen") + 1, CODE, share=(0, .5)), g(1, d=0), h=1010) + n1(60, f"{mono('to_datetime')}<br>text becomes a date", 0, "असली", 1, CYA) + n1(260, f"{mono('max()')}: the newest day", 0, "मैक्स", 1) + n1(390, "only the rows of this day", 0, "उसी", 1, GRN) +
+S.append(scene("two", FL.here("list", "py") + left("two", piece("two", 0, at("2: typing"), at("2: typed"), CODE)) + left("two", piece("two", 1, at("2: run") - 1, at("2: seen") + 1, CODE, share=(0, .5)), g(1, d=0), h=1010) + n1(60, f"{mono('to_datetime')}<br>text becomes a date", 0, "असली", 1, CYA) + n1(260, f"{mono('max()')}: the newest day", 0, "मैक्स", 1) + n1(390, "only the rows of this day", 0, "उसी", 1, GRN) + n1(520, "the old print: new text", 0, "पुराना", 1, RED) +
     n1(60, "02 November?", 1, "दो नवंबर", None, RED, 74) + n1(240, "The list ends in February", 1, "फ़रवरी", None, YEL, 46) + listing("2_last_day", g(1, d=round(LEN["two", 1] - .3, 2))) + pause("Pause and type", "z-index:13"), 2))
 half = lambda x, c, who, big, t, a: f'<div class="half" style="left:{x}px;border-color:{c}" {a}><small>{who}</small><h3>{big}</h3><p>{t}</p></div>'
 S.append(scene("why", f'<div class="dates" {g(0, d=0, until=1)}><pre>11/02/2027</pre>' + half(110, GRN, "We write", "11 February", "day / month", pop(0, "ग्यारह, दो")) + half(1000, RED, "pandas guessed", "2 November", "month / day", pop(0, "पांडा")) + "</div>" +
-    left("why", piece("why", 1, at("2b: run") - 2.5, at("2b: added") + 1.5, [0, 62, 1030], "अब दो", share=(0, .5)) + piece("why", 2, at("2c: run") - .6, at("2c: error") + 1, CODE, share=(0, .3)), g(1, d=0), h=1010) + n1(60, "12 months: no error<br>until the 12th", 1, "बारह तारीख़", 2, YEL, 44) + n1(260, mono("type new_sales.csv >> sales.csv"), 1, "जोड़ते", 2, CYA, 29) + n1(370, "+ 12 and 13 February", 1, "तेरह", 2, GRN, 46) +
+    left("why", piece("why", 1, at("2b: run") - 2.5, at("2b: added") + 1.5, CODE, "अब दो", share=(0, .5)) + piece("why", 2, at("2c: run") - .6, at("2c: error") + 1, CODE, share=(0, .3)), g(1, d=0), h=1010) + n1(60, "12 months: no error<br>until the 12th", 1, "बारह तारीख़", 2, YEL, 44) + n1(260, mono("python add_sales.py"), 1, "जोड़ते", 2, CYA, 42) + n1(370, "+ 12 and 13 February", 1, "तेरह", 2, GRN, 46) +
     f'<div class="err" {pop(2, "रुक")}>ValueError: time data "13/02/2027" doesn\'t match format "%m/%d/%Y"</div>' + n1(330, "There is no month 13", 2, "तेरहवाँ", None, RED, 50) + n1(480, "By itself, at night: nobody sees it", 2, "अपने आप", None, YEL, 44), 2))
 
 # ---- step 3
@@ -69,12 +70,12 @@ S.append(scene("three", FL.here("py") + left("three", piece("three", 0, at("3: t
     n1(60, "13 February ✓", 1, "तेरह", None, GRN, 64) + n1(210, "₹11,810", 1, "ग्यारह", None, GRN, 84) + listing("3_repaired", g(1, d=round(LEN["three", 1] - .3, 2))) + pause("Pause and type", "z-index:13"), 3))
 
 # ---- step 4
-S.append(scene("four", FL.here("py", "xls") + left("four", piece("four", 0, at("4: typing") + 2, at("4: typed") - 5, CODE) + piece("four", 1, at("4: typed") - 5, at("4: typed"), CODE, share=(0, .8))) + F.show("four", 0, 0, 1240, 820, hold(2, at("6: clicked") + 3, [0, 130, 1225]), g(2, d=0), "z-index:7;") +
+S.append(scene("four", FL.here("py", "xls") + left("four", piece("four", 0, at("4: typing") + 2, at("4: typed") - 5, CODE) + piece("four", 1, at("4: typed") - 5, at("4: typed"), CODE, share=(0, .8))) + F.show("four", 0, 0, 1240, 820, hold(2, at("4: sheet") + 3, [0, 130, 1225]), g(2, d=0), "z-index:7;") +
     n1(60, f"{mono('groupby')}: one sum<br>for each name or day", 0, "ग्रुप", 1, CYA) + n1(260, f"{mono('tail(7)')}: the last 7 days", 0, "टेल", 1) + n1(60, f"{mono('look.py')}: by Claude", 1, "क्लॉड", 2, CYA) + n1(190, "line 2: import", 1, "इम्पोर्ट", 2) + n1(310, "last line: call it", 1, "बुलाइए", 2, GRN) +
     n1(60, "the total of the day", 2, "ऊपर", None, YEL, 46) + n1(190, "every product", 2, "हर चीज़", None, CYA, 46) + n1(320, "7 days", 2, "सात", None, GRN, 60) + office(pop(2, "यह रही")) + listing("4_report", g(2, d=round(LEN["four", 2] - .3, 2))) + pause("Pause and type", "z-index:13"), 4))
 
 # ---- step 5
-S.append(scene("five", FL.here("send", "phone") + left("five", piece("five", 0, at("5: typing"), at("5: typed"), CODE, share=(0, .8))) + full("five", piece("five", 1, at("5: run") - .8, at("5: phone") + 5, ALL, share=(0, .5)), g(1, d=0)) + n1(60, f"line 3: {mono('import send')}", 0, "इम्पोर्ट", 1, CYA) + n1(190, "last line: the file<br>and the text", 0, "फ़ाइल", 1, GRN) +
+S.append(scene("five", FL.here("send", "phone") + left("five", piece("five", 0, at("5: typing"), at("5: typed"), CODE, share=(0, .8))) + full("five", piece("five", 1, at("5: run") - .8, at("5: phone") + 5, ALL, share=(0, .5)), g(1, d=0)) + n1(60, f"line 3:<br>{mono('from send import send')}", 0, "इम्पोर्ट", 1, CYA) + n1(240, "last line: the file<br>and the text", 0, "फ़ाइल", 1, GRN) +
     note(860, "Practice phone: a window, no account. With a bot: real Telegram", pop(1, "प्रैक्टिस"), YEL, x=40, w=1290, size=40) + listing("5_send", g(1, d=round(LEN["five", 1] - .3, 2))) + pause("Pause and type", "z-index:13"), 5))
 
 # ---- step 6: the clock
@@ -83,18 +84,18 @@ S.append(scene("six", FL.here("clock", "py") + left("six", piece("six", 0, at("6
     f'<div class="band" style="bottom:110px;right:620px" {pop(1, "रोज़", 2)}>Windows: every day at this time</div><div class="band" style="bottom:110px;right:620px" {pop(2, "ऑटोमेशन")}>The same work. <b>Without you</b></div>', 6))
 
 bug = lambda i, err, fix, a: f'<div class="bug" style="top:{235 + i * 146}px" {a}><b>{i + 1}</b><code>{err}</code><p>{fix}</p></div>'
-S.append(scene("help", ch("IF IT DOES NOT WORK", "Five problems, five repairs") + bug(0, "ValueError: time data", '<u>format="%d/%m/%Y"</u> is missing', pop(0, d=.3)) + bug(1, "PermissionError", "report.xlsx is open. <u>Close it</u>, then start again", pop(0, d=.9)) + bug(2, "KeyError: 'Money'", "A name is written in another way. <u>Large and small</u> letters count", pop(0, d=1.5)) +
+S.append(scene("help", ch("IF IT DOES NOT WORK", "Five problems, five repairs") + bug(0, "ValueError: time data", '<u>format="%d/%m/%Y"</u> is missing', pop(0, d=.3)) + bug(1, "PermissionError", "report.xlsx is open in Excel. <u>Close it</u>, in the evening, too", pop(0, d=.9)) + bug(2, "KeyError: 'Money'", "A name is written in another way. <u>Large and small</u> letters count", pop(0, d=1.5)) +
     bug(3, "No such file: sales.csv", "Open the folder <u>build_it</u>, not one file", pop(0, d=2.1)) + bug(4, "Nothing came", "Computer <u>on</u>, and you <u>signed in</u>? Look into Task Scheduler", pop(0, d=2.7)) + pause("Pause, take a screenshot", "bottom:auto;right:60px;top:26px"), 6))
-S.append(scene("check", FL.here("py") + left("check", piece("check", 0, at("c: run") - 1, at("c: result") + .5, [0, 60, 1035]) + hold(1, at("c: result") + 3, None), h=1010) + n1(60, mono("python check_me.py"), 0, "चेक", None, YEL, 46) + n1(190, "a new list, 3 weeks long,<br>in a mixed order", 0, "नई", None, CYA, 42) +
+S.append(scene("check", FL.here("py") + left("check", piece("check", 0, at("c: run") - .2, at("c: result") + .5, [0, 50, 1120]) + hold(1, at("c: result") + 3, None), h=1010) + n1(60, mono("python check_me.py"), 0, "चेक", None, YEL, 46) + n1(190, "a new list, 3 weeks long,<br>in a mixed order", 0, "नई", None, CYA, 42) +
     n1(400, "6 of 7: it is right,<br>after the 13th, too", 1, "छह", None, GRN, 50) + n1(620, "7 = your challenge", 1, "सातवाँ", None, YEL, 46), 6))
 
 # ---- one morning, from the inside
 S.append(scene("run", FL.run("run", [(0, "शेड्यूलर", "t", "07:13", "awake"), (0, "लिस्ट", "r", "48 rows", "48 sales"), (1, "एक्सेल", "w", "13 February", "₹11,810"), (1, "सेंड", "s", "report.xlsx", "file + text"), (2, "फ़ोन", "p", "13 February: 11,810 rupees", "📗 report.xlsx")], head="One morning, from the inside"), 6))
 
 card = lambda i, ic, t, p, a: f'<div class="sc" style="top:{270 + i * 210}px" {a}><em>{ic}</em><div><h3>{t}</h3><p>→ {p}</p></div></div>'
-S.append(scene("own", ch("YOUR OWN LIST", "The same program, your numbers") + card(0, "🧾", "Date, Product, Units, Price", "new sales go to the end of the list", pop(0, "वही")) + card(1, "📊", "A Google Sheet", "publish it as CSV, and write its link into read_csv(...)", pop(0, "गूगल")) + card(2, "☁️", "Laptop off? GitHub Actions", "a second free version in the same project. No names of customers!", pop(1, "गिटहब")), 6))
+S.append(scene("own", ch("YOUR OWN LIST", "The same program, your numbers") + card(0, "🧾", "Date, Product, Units, Price", "new sales go to the end of the list", pop(0, "वही")) + card(1, "📊", "A Google Sheet", "publish it as CSV, and write its link into read_csv(...), dates day first", pop(0, "गूगल")) + card(2, "☁️", "Laptop off? GitHub Actions", "a second free version in the same project. No names of customers!", pop(1, "गिटहब")), 6))
 S.append(scene("challenge", f'<div class="csv"><small>the text now</small><pre>13 February: 11,810 rupees</pre></div><div class="csv" style="top:330px;border-color:{YEL}" {pop(0, "नाम")}><small>your text</small><pre>13 February: 11,810 rupees, <b>best: School bag</b></pre></div>' +
-    f'<div class="verdict" style="top:620px" {pop(0, "आई-डी")}><b>products.idxmax()</b> gives the name</div>' + pause("Your turn", "z-index:13;bottom:90px"), 6))
+    f'<div class="verdict" style="top:620px" {pop(0, "आई-डी")}><b>products.idxmax()</b>: the most money, not the most units</div>' + pause("Your turn", "z-index:13;bottom:90px"), 6))
 S.append(scene("outro", f'<div class="end1" {pop(0, u=1)}>Do not make reports<small>Read them, and think about them</small></div>' +
     f'<div class="road" {pop(1)}><div class="stn ok"><b>📗</b><h3>Your report</h3><p>every morning, by itself</p></div><svg width="150" height="60" viewBox="0 0 150 60"><path d="M6 30H132M108 8L134 30L108 52" stroke="{YEL}" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="stn"><b>🌧️</b><h3>Rain alert</h3><p>a message before it rains</p></div></div>', 6))
 
