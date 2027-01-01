@@ -1,77 +1,90 @@
 {
  "hook": [
-  "An idea in the evening. Your own website by night. And it's free!",
-  "It has three layers: structure, color, and movement. Claude wrote the code for all three. We only gave it the facts and the look.",
-  "Today you'll build one too, and put it on GitHub Pages. No server, and nothing to pay."
+  "This is an old radio, and it's also a complete website! Turn the dial. Every station tells a new story.",
+  "Today you build one like it yourself. Eighteen lines, one evening, and zero rupees.",
+  "And one picture in it shows up on your laptop, but disappears on the internet! Why? We'll find out together."
  ],
  "intro": [],
  "plan": [
-  "Meet Tara, our example. She repairs old radios, and writes small programs. Tara is made up, but her website is real.",
-  "Four steps. A website from Claude, a check, the upload to GitHub, and live.",
-  "Claude's free chat can do this, but it has a limit. GitHub Pages is free too. Just one thing: you can't run an online store there."
+  "A website has three parts. HTML, your words. CSS, the look. And JavaScript, the movement.",
+  "The words you write yourself today. The look and the movement were written by Claude, and you get those prompts too."
  ],
- "first": [
-  "Our first try. All we wrote was: make me a portfolio website.",
-  "We got a website, but whose? Where the name should be, it says your name. And for a project, project one.",
-  "That's not Claude's fault. We hadn't told it anything!"
+ "ready": [
+  "You need VS Code and Python. Take the ZIP from the description, extract it, and open the folder build it in VS Code.",
+  "Inside is a folder called my site. The look, the movement, a font and a picture are ready. Only one file is missing, index dot html. You'll make it."
  ],
- "facts": [
-  "Second try: facts first, design later. Who you are, what you've made, and what the reader should do at the end.",
-  "And one important line: don't make up anything that I didn't tell you.",
-  "Now it's Tara's website. It looks plain, but every word on it is hers."
+ "one": [
+  "Step one. A new file in my site, index dot html. The top five lines are for the browser. The language, the width of a phone, and the name on the tab.",
+  "Then h one, the largest heading, and p, a paragraph. Every tag opens, and closes with a slash.",
+  "Save, and double-click the file. Congratulations, your first web page is open!",
+  "Change a word, save, and press F five in the browser. You'll do just these three things, again and again."
+ ],
+ "flow": [
+  "Now see the whole journey. You write the index file. It calls the look, the movement and the picture, and the browser puts them together.",
+  "Then a check, and all files go to GitHub. There, GitHub Pages turns them into a website, and any phone in the world can open it."
+ ],
+ "two": [
+  "Step two, true things about you. One section for each. It gets a name, a heading, and a short sentence.",
+  "This is Tara, a student we invented. She repairs old radios. You write your own things, two or three.",
+  "No words? Tell Claude, ask me five questions, then write. And be sure to add this line. Do not invent anything I did not tell you."
+ ],
+ "three": [
+  "The page is right, but plain. Step three, just one line. Link, stylesheet, radio dot css.",
+  "Save, F five, and look! The same words, but now in the colours and the font of an old radio."
+ ],
+ "four": [
+  "Step four, movement. One line at the very bottom. Script, dial dot js. At the bottom, so that all the sections exist by then.",
+  "There's the dial! It counts your sections, and makes each one a station. Between two stations, it's all blurry, like on a radio.",
+  "Add a third section, and a third station appears by itself."
+ ],
+ "five": [
+  "Step five, a picture. I M G, its address, and in alt a few words for people who can't see the picture.",
+  "F five, and there's the picture. All good? Now let's see the same page the way GitHub will show it."
+ ],
+ "gone": [
+  "In the terminal, run python serve dot py. Then in the browser, localhost, eight thousand. And the picture is gone!",
+  "Wait, and look at both names carefully. What did you type, and what is the file called?",
+  "We typed small letters, radio dot jpg. The file has capital letters. Windows doesn't care. GitHub does."
+ ],
+ "six": [
+  "Step six, the repair. Write the name exactly as the file has it. F five, and the picture is back!",
+  "Here is the whole file. Eighteen lines, and three empty ones. Compare it with yours."
+ ],
+ "help": [
+  "It doesn't work? Look at these five things. The most common mistake, the file wasn't saved."
  ],
  "look": [
-  "Third try: the look. Don't just write modern and beautiful. That often gives you the same website as everyone else.",
-  "Pick something from your own work. We wrote: make it look like an old radio. A green case, warm light, a red needle.",
-  "And here it is! Turn the dial. Between two stations, everything is blurry. Find one, and it's clear."
- ],
- "files": [
-  "The code is just three files. HTML has the words, C S S the colors, and JavaScript the movement. Save all three in one folder.",
-  "Every station is one section. Add a new section, and the dial finds it by itself.",
-  "Even with fonts and icons, the whole website is only thirty-seven kilobytes. One photo from your phone is often many times bigger."
- ],
- "phone": [
-  "Now look at it on a phone, because many people will open it there. Say it clearly in your prompt: it must work on a small screen, with buttons big enough for a thumb."
+  "The radio belongs to Tara. Your look comes from your work. A tailor's tape, a kitchen shelf, or a cricket scoreboard.",
+  "Don't just tell Claude, make it beautiful and modern. Then everybody gets the same page. Name the thing, the colours, and the width of the phone.",
+  "Put the new CSS file in my site, and write its name in line six. The look changes, your words stay."
  ],
  "check": [
-  "Step two: one check before you publish. Our small Python program goes through the whole folder.",
-  "On the first website, it said right away: stop, it still says your name!",
-  "It also stops for phone numbers and birth dates. Remember, the whole world can read this website."
+  "Before it goes online, a check. Stop serve with control C, and run check me dot py.",
+  "It looks at every link the way GitHub does, and it searches for private things too. Like a phone number, a date of birth, or a key. Six of seven means ready!"
  ],
- "mistake": [
-  "Now for a mistake that you'll never see on your laptop. In the code, the photo's name is in small letters. The real file has capital letters.",
-  "On Windows, the photo shows up. On GitHub, it's gone! There, small P and capital P are different.",
-  "Our program catches this too. And always name your first file index dot HTML, all in small letters."
+ "online": [
+  "Now GitHub. It needs your own account, so you see this part on cards. First, a public repository. Its name is your username, dot github dot io.",
+  "Then upload. Drag in all the files from inside my site, not the folder. And press commit changes.",
+  "At the end, settings, pages, branch main, and save. It can take ten minutes. Then your address opens all over the world."
  ],
- "upload": [
-  "Step three: a free GitHub account, and a new public repository. Name it your username, then dot GitHub dot I O, all in small letters.",
-  "Then add file, and upload files. Drop in the files from the site folder, not the folder itself. And commit."
+ "run": [
+  "Watch one word travel. You changed a word in the file, ran check me, and uploaded that file again.",
+  "GitHub Pages picked up the new file, and built the website again. The look and the picture stayed the same.",
+  "A few minutes later, somebody opened the address on a phone. The phone asked for index, then the look, the movement and the picture. And your new word is on their screen!"
  ],
- "live": [
-  "Step four: open Pages in the repository's settings. For the source, choose deploy from a branch. Then pick the main branch, and save.",
-  "This can take up to ten minutes. Then open your address. Your website is live!"
+ "phone": [
+  "And how does it look on a phone? See it right now in your home Wi-Fi. After serve dot py, write phone. Then open the address it shows on your phone.",
+  "This is real Android. Turn the dial with your thumb, and every station opens. When you're done, close it with control C."
  ],
- "change": [
-  "Now the fun part. Tara has repaired another radio! Open the index file right on GitHub, tap the pencil, and change seven to eight.",
-  "Commit, and in a few minutes the website changes by itself. Every change is recorded, so going back is easy."
- ],
- "demo": [
-  "The whole evening, at a glance.",
-  "At the bottom, your true facts.",
-  "Above them, the look, and three files.",
-  "Then the Python check, and GitHub.",
-  "And on top, you, in front of the world."
- ],
- "repo": [
-  "All the code, the three prompts and thirty-seven tests are on GitHub. The link is in the description. Take the radio website and make it yours.",
-  "Download the code, and open a terminal in that folder. Then run this one line from the screen."
+ "limits": [
+  "Remember, everybody can see this repository, even the old files. And GitHub Pages isn't for online shops. A portfolio, a project or a club is perfect."
  ],
  "challenge": [
-  "Your challenge: pick one thing from your work or your hobby, and give your website that look. A camera, a book, or a spice box from your kitchen.",
-  "When it's live, post the address in the comments."
+  "Now it's your turn. The seventh box in check me is still empty. A second page, contact dot html. A link there from the first page, and a link back.",
+  "The hint is on the screen. Seven of seven means that you've learnt to make links too."
  ],
  "outro": [
-  "One small piece of advice. Don't wait for perfect. Put a small website online today, and make it a little better every week.",
-  "We're also thinking about a video on building a research agent. Subscribe, and see you in the next one."
+  "People say, I made this. You send an address, and show it. For a job, a college, or your first client.",
+  "Next, the stock in a shop. An alert before it runs out, with a QR code. Subscribe, and tell us in the comments, what stands in place of your radio?"
  ]
 }
