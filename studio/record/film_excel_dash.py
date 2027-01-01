@@ -139,7 +139,7 @@ def lesson():
     event("a: changed")
     shot("a_changed")
     time.sleep(2.5)
-    zoom(-4)
+    zoom(-6)
     key("ctrl+pgup", .3)
     event("a: moved")
     time.sleep(1)
