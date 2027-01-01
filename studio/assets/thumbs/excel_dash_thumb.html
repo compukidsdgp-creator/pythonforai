@@ -5,7 +5,7 @@ body{width:1280px;height:720px;overflow:hidden;background:#13213a;font-family:In
 .bg:after{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff10 1.2px,transparent 1.3px);background-size:28px 28px}
 .brand{position:absolute;left:62px;top:44px;display:flex;align-items:center;gap:16px;font:700 26px Inter}
 .brand img{width:50px;height:50px}.brand i{font-style:normal;color:#ffd43b}
-h1{position:absolute;left:58px;top:132px;font:900 98px/0.98 'Inter Display',Inter;letter-spacing:-4px;text-shadow:0 6px 0 #0a1424}
+h1{position:absolute;left:58px;top:132px;font:900 92px/0.98 'Inter Display',Inter;letter-spacing:-4px;text-shadow:0 6px 0 #0a1424}
 h1 span{color:#ffd43b;display:block}
 .pill{position:absolute;left:62px;top:440px;background:#3776ab;border-radius:14px;padding:12px 24px;font:800 34px Inter}
 .free{position:absolute;left:62px;top:530px;background:#58c17c;color:#0f2a17;border-radius:12px;padding:10px 20px;font:900 30px Inter;transform:rotate(-3deg)}
@@ -20,14 +20,16 @@ h1 span{color:#ffd43b;display:block}
 .ch i.y{background:#f2b441}
 .lb{display:flex;gap:26px;margin:8px 20px 0;padding:0 20px;font:600 16px Inter;color:#55665c}.lb span{flex:1;text-align:center}
 .fx{position:absolute;right:70px;top:620px;background:#0d1a2e;border-radius:14px;padding:14px 20px;font:700 24px 'JetBrains Mono',monospace;color:#c3e88d;box-shadow:0 20px 40px #0008, inset 0 0 0 2px #2c4570}
+.card{position:absolute;right:44px;top:84px;width:640px;border-radius:24px;overflow:hidden;background:#fff;color:#17231f;transform:rotate(1.5deg);box-shadow:0 40px 80px #000a}
+.card div{display:flex;justify-content:space-between;align-items:center;padding:0 34px;height:100px;background:#0f5c3f;color:#fff;font:700 38px Inter;border-bottom:2px solid #fff}.card b{color:#f2b544;font:900 50px Inter}
+.card div.z{height:190px}.card div.z b{font-size:190px;line-height:1;color:#ff6b5e;letter-spacing:-6px}
+.ch{display:flex;align-items:flex-end;gap:30px;height:210px;margin:26px 44px 0}.ch i{flex:1;border-radius:8px 8px 0 0;background:#0f5c3f}.lb{display:flex;gap:30px;margin:8px 44px 20px;font:700 22px Inter}.lb span{flex:1;text-align:center}
+.ring{position:absolute;right:58px;top:186px;width:240px;height:208px;border:12px solid #ffd43b;border-radius:50%;transform:rotate(-6deg)}
 </style></head><body><div class="bg"></div>
 <div class="brand"><img src="logo_v2.png">Python for <i>AI</i></div>
-<h1>EXCEL<span>DASHBOARD</span></h1>
-<div class="pill">Raw data → SUMIFS → Charts</div>
-<div class="free">FREE FILE</div>
-<div class="dash"><div class="t">Sales Dashboard</div>
-<div class="kp"><div>Total revenue<b>₹8.24 Cr</b></div><div>Units<b>4,134</b></div><div class="y">Top region<b>North</b></div></div>
-<div class="ch"><i class="y" style="height:100%"></i><i style="height:89%"></i><i style="height:69%"></i><i style="height:92%"></i></div>
-<div class="lb"><span>North</span><span>South</span><span>East</span><span>West</span></div></div>
-<div class="fx">=SUMIFS(Sales[Revenue], …)</div>
-</body></html>
+<h1>EXCEL<span>+ PYTHON</span></h1>
+<div class="pill" style="top:372px;background:#ff6b5e;color:#2a0804;font-size:44px">4,134 sold. Why 0?</div>
+<div class="free" style="top:490px;font-size:36px">30 LINES, FREE CODE</div>
+<div class="card"><div>Total sales<b>₹8,23,70,600</b></div><div class="z">Units sold<b>0</b></div>
+<div style="display:block;background:#fff;height:auto;padding:0;border:0;color:#17231f"><div class="ch" style="background:none;padding:0;border:0;align-items:flex-end;height:210px"><i style="height:100%"></i><i style="height:89%"></i><i style="height:69%"></i><i style="height:92%"></i></div><div class="lb" style="background:none;color:#17231f;padding:0;border:0;height:auto;font:700 24px Inter"><span>North</span><span>South</span><span>East</span><span>West</span></div></div></div>
+<div class="ring"></div></body></html>
