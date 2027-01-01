@@ -2,7 +2,7 @@ import hands
 from brain import think, report
 from proof import check
 
-question = "Octopuses are colour-blind. How do they match the colours around them?"
+question = "Why do we yawn?"
 talk = [question]
 
 for turn in range(15):

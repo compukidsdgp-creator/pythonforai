@@ -29,15 +29,17 @@ class Step:
 
 def ask(messages, tools=None):
     """One request to Ollama. The answer comes back as a dictionary."""
-    try:
-        r = requests.post(OLLAMA, timeout=900, json={"model": MODEL, "messages": messages, "tools": tools or [], "stream": False, "think": False, "keep_alive": "30m",
-                                                     "options": {"temperature": 0, "seed": 7, "num_ctx": 8192}})
-    except requests.ConnectionError:
-        raise SystemExit("The brain does not answer. DO THIS: start Ollama, then run the program again.")
-    if r.status_code == 404:
-        raise SystemExit(f"The model is missing. DO THIS: ollama pull {MODEL}")
-    r.raise_for_status()
-    return r.json()["message"]
+    for seed in (7, 8, 9):                                    # a small model sometimes writes nonsense: then once more, a little different
+        try:
+            r = requests.post(OLLAMA, timeout=900, json={"model": MODEL, "messages": messages, "tools": tools or [], "stream": False, "think": False, "keep_alive": "30m",
+                                                         "options": {"temperature": 0 if seed == 7 else 0.5, "seed": seed, "num_ctx": 8192}})
+        except requests.ConnectionError:
+            raise SystemExit("The brain does not answer. DO THIS: start Ollama, then run the program again.")
+        if r.status_code == 404:
+            raise SystemExit(f"The model is missing. DO THIS: ollama pull {MODEL}")
+        if r.ok:
+            return r.json()["message"]
+    raise SystemExit("The brain could not think: " + r.text[:200] + "\nDO THIS: close other programs, the memory may be full. Then run it again.")
 
 
 def messages(talk, rules):
