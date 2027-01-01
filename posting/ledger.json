@@ -63,7 +63,11 @@
       2,
       3
     ],
-    "pfa_xlookup": [],
+    "pfa_xlookup": [
+      1,
+      2,
+      3
+    ],
     "pfa_jarvis_control": [
       1,
       2,
