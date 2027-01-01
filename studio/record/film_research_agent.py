@@ -24,6 +24,7 @@ if os.path.basename(os.getcwd()) == "agent" and sys.stdout:
     class Copy:
         def __init__(self, a): self.a, self.b = a, open({str(SAID)!r}, "a", encoding="utf-8")
         def write(self, t): self.b.write(t); self.b.flush(); return self.a.write(t)
+        def fileno(self): raise OSError("so that input() writes its question here, too")
         def __getattr__(self, n): return getattr(self.a, n)
     sys.stdout = Copy(sys.stdout)
 """, encoding="utf-8")
