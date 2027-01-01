@@ -23,7 +23,7 @@ Rules for every slot
 | research_agent | yes, 20 tests, three questions with the real model | yes, one take, Windows, real Ollama and browser | yes | yes | yes, 1 Jan 10 AM, private Drive, reels cut | yes | 7 of 7, 6 must-fix and the should-fix points repaired. English and Bengali tracks in the private Drive. Waits for the owner |
 | free_website | kit + 40 tests | yes, one take, Windows; Android 14 emulator pictures | yes | yes | 1 Jan evening, private Drive | yes | independent reviewer: 5 must-fix and 6 should-fix points, repaired the same evening |
 | excel_dash | kit + 34 tests | yes, take 5, Windows, LibreOffice | yes | yes, voice check fine | render started 2 Jan 12:00 AM, private Drive, reels follow by themselves | yes | independent reviewer: 5 must-fix and the should-fix points repaired. 7 steps and 30 lines (standard says 4 to 6 and 10 to 25): tell the owner on Monday |
-| xlookup | | | | | | | |
+| xlookup | `projects/lookup-doctor/build_it`, 32 tests | take 1 good (2 Jan, 12:45 AM), not looked at yet | spec_xlookup.py written (Hindi), not checked | | | | |
 | excel_auto | | | | | | | |
 
 Usage (owner's picture, 1 Jan 9:03 AM): week 16% used on day 2, reset Wed 6 Jan 9:30 PM; double usage ends 3 Jan. Aim: at most about 80% by Mon 4 Jan 7 PM. Keep tool output short; heavy work (film, script, review) before 3 Jan ends.
@@ -41,4 +41,5 @@ Start the teacher's voice (myvoice.yml) first: it needs about 40 minutes.
 
 **App Pad is online since 1 Jan, 10:35 PM** (owner's yes, 10:28 PM): pythonforai.in/pad.
 
-**Open at 2 Jan, 12:20 AM:** five renders (jarvis, research_agent, upi_scams, free_website, excel_dash) and the English and Bengali track of excel_dash run on GitHub. Next slot first: all seven good? Then look at film frames of the 3D run in one of them, see in the admin data that all five show "Your approval", then xlookup.
+**Open at 2 Jan, 12:55 AM:** all five renders with the 3D run are finished and wait for the owner (he is approving already). xlookup next: getfilm.sh, look at the film, make_xlookup.py (copy the way of make_excel_dash.py; flow nodes bill, vlookup, index-match, xlookup, prices, total, doctor), README of lookup-doctor with the two commands, lang_xlookup.py, reels, guide, thumbnail, voices, reviewer, render. Titles in all files.
+**Thumbnails:** plan/thumbnails.md. Sample shown; waits for his yes.
