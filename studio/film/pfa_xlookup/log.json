@@ -1,0 +1,244 @@
+{
+ "when": "2027-01-01",
+ "events": [
+  {
+   "t": -1.0,
+   "name": "beep"
+  },
+  {
+   "t": 2.18,
+   "name": "a: open"
+  },
+  {
+   "t": 8.26,
+   "name": "a: seen"
+  },
+  {
+   "t": 13.81,
+   "name": "a: bills"
+  },
+  {
+   "t": 18.89,
+   "name": "a: prices"
+  },
+  {
+   "t": 21.94,
+   "name": "a: column"
+  },
+  {
+   "t": 24.94,
+   "name": "a: new"
+  },
+  {
+   "t": 31.16,
+   "name": "a: bills"
+  },
+  {
+   "t": 38.55,
+   "name": "1: open"
+  },
+  {
+   "t": 44.61,
+   "name": "1: seen"
+  },
+  {
+   "t": 48.76,
+   "name": "1: prices"
+  },
+  {
+   "t": 55.07,
+   "name": "1: typing"
+  },
+  {
+   "t": 57.07,
+   "name": "1: typed"
+  },
+  {
+   "t": 60.85,
+   "name": "1: result"
+  },
+  {
+   "t": 70.06,
+   "name": "1: tea"
+  },
+  {
+   "t": 75.98,
+   "name": "1: rice"
+  },
+  {
+   "t": 82.11,
+   "name": "2: typing"
+  },
+  {
+   "t": 84.68,
+   "name": "2: typed"
+  },
+  {
+   "t": 88.45,
+   "name": "2: result"
+  },
+  {
+   "t": 93.86,
+   "name": "2: marked"
+  },
+  {
+   "t": 95.34,
+   "name": "2: filled"
+  },
+  {
+   "t": 99.42,
+   "name": "2: bill"
+  },
+  {
+   "t": 104.86,
+   "name": "3: typing"
+  },
+  {
+   "t": 107.99,
+   "name": "3: typed"
+  },
+  {
+   "t": 111.77,
+   "name": "3: result"
+  },
+  {
+   "t": 117.22,
+   "name": "3: marked"
+  },
+  {
+   "t": 118.7,
+   "name": "3: filled"
+  },
+  {
+   "t": 123.01,
+   "name": "3: bill"
+  },
+  {
+   "t": 128.68,
+   "name": "4: typing"
+  },
+  {
+   "t": 132.03,
+   "name": "4: typed"
+  },
+  {
+   "t": 135.78,
+   "name": "4: result"
+  },
+  {
+   "t": 141.18,
+   "name": "4: marked"
+  },
+  {
+   "t": 142.66,
+   "name": "4: filled"
+  },
+  {
+   "t": 147.18,
+   "name": "4: bill"
+  },
+  {
+   "t": 152.87,
+   "name": "4: unknown"
+  },
+  {
+   "t": 154.02,
+   "name": "4: not found"
+  },
+  {
+   "t": 160.19,
+   "name": "4: back"
+  },
+  {
+   "t": 163.81,
+   "name": "5: prices"
+  },
+  {
+   "t": 166.88,
+   "name": "5: column"
+  },
+  {
+   "t": 169.9,
+   "name": "5: new"
+  },
+  {
+   "t": 176.17,
+   "name": "5: bills"
+  },
+  {
+   "t": 183.43,
+   "name": "5: old formula"
+  },
+  {
+   "t": 189.1,
+   "name": "5: new formula"
+  },
+  {
+   "t": 196.7,
+   "name": "5: saved"
+  },
+  {
+   "t": 201.83,
+   "name": "6n: run"
+  },
+  {
+   "t": 208.19,
+   "name": "6: typing"
+  },
+  {
+   "t": 230.93,
+   "name": "saved",
+   "code": "from pathlib import Path\nfrom openpyxl import load_workbook\n\nfor file in sorted(Path(\"office\").glob(\"*.xlsx\")):\n    book = load_workbook(file)\n    for sheet in book:\n        for row in sheet:\n            for cell in row:\n                formula = str(cell.value).upper()\n                if \"VLOOKUP(\" in formula:\n                    print(file.name, cell.coordinate)"
+  },
+  {
+   "t": 230.93,
+   "name": "6: typed"
+  },
+  {
+   "t": 235.47,
+   "name": "6: run"
+  },
+  {
+   "t": 238.86,
+   "name": "6: seen"
+  },
+  {
+   "t": 245.89,
+   "name": "7: typing"
+  },
+  {
+   "t": 261.07,
+   "name": "saved",
+   "code": "from pathlib import Path\nfrom openpyxl import load_workbook\n\nfor file in sorted(Path(\"office\").glob(\"*.xlsx\")):\n    book = load_workbook(file)\n    for sheet in book:\n        for row in sheet:\n            for cell in row:\n                formula = str(cell.value).upper()\n                if \"VLOOKUP(\" in formula:\n                    note = \"counts columns\"\n                    if \"FALSE\" not in formula:\n                        note = \"NO FALSE, can be WRONG!\"\n                    print(file.name, cell.coordinate, note)"
+  },
+  {
+   "t": 261.07,
+   "name": "7: typed"
+  },
+  {
+   "t": 266.43,
+   "name": "7: run"
+  },
+  {
+   "t": 269.82,
+   "name": "7: seen"
+  },
+  {
+   "t": 279.8,
+   "name": "c: run"
+  },
+  {
+   "t": 284.19,
+   "name": "c: result"
+  },
+  {
+   "t": 293.78,
+   "name": "the end"
+  }
+ ],
+ "size": [
+  1920,
+  1080
+ ],
+ "final_code": "from pathlib import Path\nfrom openpyxl import load_workbook\n\nfor file in sorted(Path(\"office\").glob(\"*.xlsx\")):\n    book = load_workbook(file)\n    for sheet in book:\n        for row in sheet:\n            for cell in row:\n                formula = str(cell.value).upper()\n                if \"VLOOKUP(\" in formula:\n                    note = \"counts columns\"\n                    if \"FALSE\" not in formula:\n                        note = \"NO FALSE, can be WRONG!\"\n                    print(file.name, cell.coordinate, note)"
+}
