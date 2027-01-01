@@ -17,7 +17,7 @@ dict(n=2,kind="mistake",title="40 + 25 = 25?! Why my Streamlit app forgets 😵 
  screen=["40 + 25 = 25 ?","First 40. Total 40","Then 25. The 40 is gone","Streamlit runs the whole file again","Line 6 empties the list","st.session_state remembers","65","Full video + free code"],
  shots=[["wrong"],["forty"],["wrong"],["line6"],["line6"],["bag"],["sixty"],["chart"]]),
 dict(n=3,kind="trick",title="One line of Python = balloons 🎈 #shorts",text="st.balloons() makes your app celebrate. Change three words, and an expense app becomes a sales app with a goal.",tags=["streamlit","python","pythontricks","shop","learntocode"],
- say=["पाइथन की एक लाइन, और यह जश्न!","ख़र्चे वाला ऐप लीजिए।","टाइटल बदलिए, शॉप सेल्स।","लिमिट को गोल बनाइए।","चेतावनी की जगह लिखिए, एस-टी डॉट बलून्स।","बिक्री गोल के ऊपर गई, और बलून्स उड़ गए।","आप किस चीज़ का गोल रखेंगे?",END],
+ say=["पाइथन की एक लाइन, और यह जश्न!","फ़ोन पर बना, पाइथन का यह ख़र्चे वाला ऐप लीजिए। तीन शब्द बदलेंगे।","टाइटल बदलिए, शॉप सेल्स।","लिमिट को गोल बनाइए।","चेतावनी की जगह लिखिए, एस-टी डॉट बलून्स।","सात सौ के समोसे, नौ सौ की चाय। बिक्री गोल के ऊपर गई, और बलून्स उड़ गए।","आप किस चीज़ का गोल रखेंगे?",END],
  screen=["One line: balloons","Take the expense app","Title: Shop sales","My limit → My goal","st.error → st.balloons()","Over the goal: party","What is your goal?","Full video + free code"],
  shots=[["party"],["over"],["m1"],["m2"],["m3"],["party"],["party"],["three"]])]
 for r in rs: assert len(r['say'])==len(r['screen'])==len(r['shots'])==8
