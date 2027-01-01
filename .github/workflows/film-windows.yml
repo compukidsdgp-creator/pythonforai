@@ -75,5 +75,4 @@ jobs:
         if: ${{ failure() }}
         env: {TOKEN: "${{ github.token }}"}
         run: |
-          mkdir -p /c/pics && cp studio/film/*/look_*.jpg /c/pics/ && cd /c/pics && git init -q -b pics && git config user.name bot && git config user.email bot@example.com
-          git add . && git commit -q -m "test pictures [skip ci]" && git push -q -f "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" HEAD:refs/heads/tmp-win
+          mkdir -p /c/pics && cp "$(dirname "$(ls -t studio/film/*/look_*.jpg | head -1)")"/look_*.jpg /c/pics/; git config --global user.name bot; git config --global user.email bot@example.com; cd /c/pics && git init -q -b pics && git add . && git commit -q -m "test pictures [skip ci]" && git push -q -f "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" HEAD:refs/heads/tmp-win

@@ -61,16 +61,22 @@ def reload(name, wait=2.2):
     shot(name)
 
 
-def glass():
+def glass(tries=10):
     """Where is the dial? The red needle and the amber glass are found by their colours."""
     im = ImageGrab.grab().convert("RGB")
     px = im.load()
     red = [(x, y) for x in range(SPLIT + 10, 1900, 1) for y in range(120, 1000, 3) if px[x, y][0] > 200 and px[x, y][1] < 60 and px[x, y][2] < 50]
     if len(red) < 15:
+        if tries:
+            time.sleep(.5)
+            return glass(tries - 1)
         shot("problem")
         raise SystemExit("no needle on the page")
     nx, low = sorted(x for x, _ in red)[len(red) // 2], max(y for _, y in red)
     amber = [x for x in range(SPLIT + 10, 1900) if px[x, low - 60][0] > 200 and px[x, low - 60][1] > 130 and px[x, low - 60][2] < 210]
+    if len(amber) < 300 and tries:
+        time.sleep(.5)
+        return glass(tries - 1)
     return nx, low + 34, min(amber), max(amber)
 
 
