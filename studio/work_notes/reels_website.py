@@ -19,7 +19,7 @@ dict(n=2,kind="mistake",title="Why did my picture disappear online? 😮 #shorts
  screen=["Laptop ✓  Online ✗","The same file, the same code","Look at every letter","radio.jpg ≠ Radio.JPG","Windows: same. GitHub: different","Write the name exactly","The picture is back","Full video + free code"],
  shots=[["two"],["win"],["names"],["diff"],["diff","gone"],["code"],["fixed"],["dial"]]),
 dict(n=3,kind="trick",title="Stop typing “make it modern” 🛑 #shorts",text="Name one thing from your work, its colours and the width of a phone. Then the AI gives you a page that nobody else has.",tags=["claudeai","prompt","webdesign","ai","learntocode"],
- say=["ए-आई सबको एक जैसी वेबसाइट देता है। क्यों?","क्योंकि सब लिखते हैं, सुंदर और मॉडर्न बनाओ।","अपने काम की एक चीज़ चुनिए। फ़ीता, शेल्फ़, या स्कोरबोर्ड।","अब प्रॉम्प्ट में वो चीज़, उसके रंग, और फ़ोन की चौड़ाई लिखिए।","यह सादा पेज था, हरे रेडियो वाले प्रॉम्प्ट से पहले।","और यह उसके बाद। शब्द वही, रूप नया!","आप रेडियो की जगह क्या रखेंगे?",END],
+ say=["सबकी वेबसाइट एक जैसी क्यों?","क्योंकि सब लिखते हैं, सुंदर और मॉडर्न बनाओ।","अपने काम की एक चीज़ चुनिए। फ़ीता, शेल्फ़, या स्कोरबोर्ड।","अब प्रॉम्प्ट में वो चीज़, उसके रंग, और फ़ोन की चौड़ाई लिखिए।","यह सादा पेज था, हरे रेडियो वाले प्रॉम्प्ट से पहले।","और यह उसके बाद। शब्द वही, रूप नया!","आप रेडियो की जगह क्या रखेंगे?",END],
  screen=["The same page for everybody?","“Modern and beautiful”","One thing from YOUR work","Thing + colours + 390 pixels","Before","After: the same words","What would you choose?","Full video + free code"],
  shots=[["bad"],["bad"],["idea"],["good"],["plain"],["look"],["radio"],["back"]])]
 for r in rs: assert len(r['say'])==len(r['screen'])==len(r['shots'])==8
