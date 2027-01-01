@@ -1,0 +1,26 @@
+name: "Study — thumbnails of the most watched videos of our niche"
+# The pictures belong to other channels. They are only looked at: encrypted for the workspace, never published, and the branch is deleted afterwards (film-store.yml, clean).
+on:
+  workflow_dispatch:
+    inputs:
+      cert: {description: "certificate of the workspace, base64", required: true}
+permissions: {contents: write}
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          CERT: ${{ inputs.cert }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+        run: |
+          python3 tools/yt/thumb_study.py /tmp/study
+          tar -C /tmp -cf /tmp/study.tar study; echo "$CERT" | base64 -d > /tmp/c.pem
+          openssl smime -encrypt -aes256 -binary -outform DER -in /tmp/study.tar -out /tmp/film.enc /tmp/c.pem
+      - env: {TOKEN: "${{ github.token }}"}
+        run: |
+          mkdir /tmp/b && cd /tmp/b && git init -q -b film && split -b 40m /tmp/film.enc film.enc. && git add .
+          git -c user.name=bot -c user.email=bot@example.com commit -q -m "encrypted study [skip ci]"
+          git push -q -f "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" HEAD:refs/heads/tmp-film
