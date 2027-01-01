@@ -1,138 +1,181 @@
 {
  "video": "pfa_excel_dash",
  "name": "Excel Sales Dashboard",
- "title": "Build a live Excel sales dashboard from raw data",
- "h1": "Add one sale, and the whole Excel dashboard updates",
- "dek": "Turn 144 rows of raw sales into a one-page dashboard with seven short formulas. Then let Python build the same file for you.",
- "description": "Build a live Excel sales dashboard from raw data with SUMIFS, XLOOKUP and an Excel table. Copy the formulas, download the workbook, or let Python build it.",
- "card": "Raw sales data to a one-page dashboard that updates itself.",
- "thumb_alt": "Excel Sales Dashboard thumbnail: three total cards above a bar chart of sales in four regions",
+ "title": "Build an Excel sales dashboard with Python",
+ "h1": "Change one sale, and the whole Excel dashboard moves",
+ "dek": "Type 30 lines of Python. They turn 144 raw sales into an Excel dashboard with living formulas, totals and a chart. On the way, one total says zero, and you find out why.",
+ "description": "Build an Excel sales dashboard with Python and openpyxl: 30 lines, SUMIFS, totals, a chart, and the repair for numbers that Excel reads as text.",
+ "card": "30 lines of Python, 144 raw sales, one living Excel dashboard.",
+ "thumb_alt": "Excel dashboard thumbnail: a green dashboard with a chart, and a total that says zero",
  "category": "Projects",
- "tech": "Excel",
+ "tech": "Excel and Python",
  "stack": [
-  "Excel",
-  "Python"
+  "Python",
+  "openpyxl",
+  "Excel"
  ],
- "level": "For anyone who uses Excel. The Python part is optional.",
- "project": "projects/excel-sales-dashboard",
+ "level": "For beginners. You type every line, the seven steps are explained.",
+ "project": "projects/excel-sales-dashboard/build_it",
  "files": [
-  "build_dashboard.py",
-  "tests/test_dashboard.py",
-  ".github/workflows/check.yml"
+  "steps/step1_raw_rows.py",
+  "steps/step2_revenue.py",
+  "steps/step3_regions.py",
+  "steps/step4_totals.py",
+  "steps/step5_repaired.py",
+  "steps/step6_chart.py",
+  "steps/step7_look.py",
+  "look.py",
+  "prompts.txt"
  ],
  "steps": [
   {
-   "file": "build_dashboard.py",
+   "file": "step1_raw_rows.py",
    "lines": [
-    "for i, r in enumerate(rows",
-    "cell(i, 6)"
+    "rows = csv",
+    "ws.append"
    ],
-   "title": "Write formulas, not answers",
-   "text": "For every sale, Python writes <code>=D2*E2</code> and lets Excel do the sum. The workbook stays live, exactly like the one you build by hand."
+   "title": "1. The raw rows",
+   "text": "Every line of the CSV file goes into the sheet Sales, one below the other."
   },
   {
-   "file": "build_dashboard.py",
+   "file": "step2_revenue.py",
    "lines": [
-    "t = Table(",
-    "ws.add_table"
+    "ws.append",
+    "ws[\"F1\"]"
    ],
-   "title": "Make it a real Excel table",
-   "text": "The table is called <code>Sales</code>. That name is what lets every formula read like a sentence, and grow when you add a row."
+   "title": "2. Write formulas, not answers",
+   "text": "<code>n</code> is the number of the row. So one line writes 144 formulas, from <code>=D2*E2</code> to <code>=D145*E145</code>."
   },
   {
-   "file": "build_dashboard.py",
+   "file": "step3_regions.py",
    "lines": [
-    "for i, reg in enumerate",
-    "number_format = INR"
+    "board = wb",
+    "board[f\"B{n}\"]"
    ],
-   "title": "One total per region",
-   "text": "The same SUMIFS formula you would type yourself, written once for each of the four regions."
+   "title": "3. One total for each region",
+   "text": "Add column F, but only the rows in which column B has the name that stands beside the formula."
   },
   {
-   "file": "build_dashboard.py",
+   "file": "step4_totals.py",
    "lines": [
-    "cards = [",
-    "Top region"
+    "board[\"A1\"]",
+    "board[\"B2\"]"
    ],
-   "title": "Three cards at the top",
-   "text": "Total revenue, total units and the top region. The small prefix before XLOOKUP is how newer functions are stored inside an Excel file."
+   "title": "4. Two totals, and one is zero",
+   "text": "The money is right, the units are 0. A CSV file holds only text. Excel multiplies text that looks like a number, but SUM leaves it out."
   },
   {
-   "file": "build_dashboard.py",
+   "file": "step5_repaired.py",
    "lines": [
-    "bar = BarChart()",
-    "line.set_categories"
+    "if n > 1",
+    "row[3:]"
    ],
-   "title": "Two charts that follow the data",
-   "text": "Both charts point at the Summary sheet, not at fixed numbers. When a total changes, the bar changes with it."
+   "title": "5. One line repairs it",
+   "text": "<code>int</code> turns units and price into numbers, in every row below the headings. Now they stand on the right side of the cell."
   },
   {
-   "file": "test_dashboard.py",
+   "file": "step6_chart.py",
    "lines": [
-    "def test_summary_matches_python",
-    "mon[m]"
+    "names =",
+    "board.add_chart"
    ],
-   "title": "Check every total",
-   "text": "LibreOffice recalculates the workbook, then Python adds up the raw data on its own. All 16 region and month totals must match."
+   "title": "6. The chart looks at the cells",
+   "text": "It gets the places of the names and the numbers, not the numbers themselves. So it follows every change."
   },
   {
-   "file": "check.yml",
+   "file": "step7_look.py",
    "lines": [
-    "- run: pytest",
-    "path: sales_dashboard"
+    "dress(wb)",
+    "dress(wb)"
    ],
-   "title": "Let GitHub do it",
-   "text": "On every change, GitHub runs the tests, builds the workbook and keeps the finished file ready to download."
+   "title": "7. The look, in one line",
+   "text": "<code>look.py</code> was written by Claude. It changes colours, sizes and the ₹ sign, and no formula."
   }
  ],
  "chapters": [
   [
    0,
-   "The result"
+   "One number changes"
   ],
   [
-   71,
-   "The raw sales data"
+   28,
+   "Why Python and Excel"
   ],
   [
-   96,
-   "Revenue column"
+   47,
+   "Get ready"
   ],
   [
-   118,
-   "Make it a table"
+   70,
+   "Step 1: the raw rows"
   ],
   [
-   141,
-   "SUMIFS by region"
+   100,
+   "The complete flow"
+  ],
+  [
+   120,
+   "Step 2: revenue"
+  ],
+  [
+   145,
+   "Step 3: the regions"
   ],
   [
    168,
-   "Revenue by month"
+   "Step 4: the totals"
   ],
   [
-   194,
-   "KPI cards and XLOOKUP"
+   183,
+   "Why is it zero?"
   ],
   [
-   228,
-   "The two charts"
+   209,
+   "Step 5: the repair"
   ],
   [
-   270,
-   "The range size mistake"
+   229,
+   "Step 6: the chart"
   ],
   [
-   339,
-   "Python builds the same file"
+   246,
+   "Step 7: the look"
+  ],
+  [
+   273,
+   "If it does not work"
+  ],
+  [
+   287,
+   "Is it really right?"
+  ],
+  [
+   306,
+   "One sale travels"
+  ],
+  [
+   329,
+   "Your own data"
+  ],
+  [
+   345,
+   "Good to know"
+  ],
+  [
+   358,
+   "Your turn"
+  ],
+  [
+   376,
+   "The next step"
   ]
  ],
- "run_lead": "This does what SUMIFS and XLOOKUP do, in plain Python, on eight sales from the file. Change a number, then run it. Nothing to install.",
- "setup": "<li><b>Just want the file?</b><a href=\"https://github.com/compukidsdgp-creator/pythonforai/raw/main/projects/excel-sales-dashboard/sales_dashboard.xlsx\">Download the finished workbook</a> and open it in Excel. Add a row to the Data sheet and watch the dashboard change.</li>\n<li><b>Use your own sales</b>Replace <code>data/sales.csv</code>. Keep the same columns: Date, Region, Product, Units and Price. The regions are listed at the top of <code>build_dashboard.py</code>, so change them there too.</li>\n<li><b>Build it with Python</b>Copy the project from GitHub, open a terminal in its folder and run these.<div class=\"cmd\"><span>pip install -r requirements.txt</span><button>Copy</button></div><div class=\"cmd\"><span>python build_dashboard.py</span><button>Copy</button></div></li>\n<li><b>Let GitHub build it</b>Copy the project into its own repo. After each change, open Actions, choose the latest run and download <code>sales_dashboard</code>.</li>",
- "know": "<div><h3>XLOOKUP needs a newer Excel</h3><p>Use Excel 2021, Microsoft 365 or the free Excel for the web. Older versions show #NAME? in the Top region card.</p></div><div><h3>One year at a time</h3><p>Months are matched by name, so January of two different years would be added together. Keep one year in the file.</p></div><div><h3>Keep real sales private</h3><p>This data is made up for teaching. Don’t put your customers’ data in a public GitHub repo.</p></div>",
- "github": "The workbook, the sample data, the Python script and its tests.",
- "turn": "Add a summary for each product, and a card that shows the best seller. Then share what you built.",
- "share": "Build a live Excel sales dashboard: ",
- "needs": "Excel 2021 or newer, or Excel for the web; Python 3 and openpyxl are optional",
- "seconds": 420
+ "run_lead": "The mistake from the video, in plain Python: the same column as text and as numbers. Run it, then change a sale. Nothing to install.",
+ "setup": "<li><b>Get the kit</b><a href=\"files/excel-sales-dashboard.zip\">Download the ZIP</a> (small, only this project) and extract it. You need VS Code, Python 3.9 or newer, and a program that opens Excel files: Microsoft Excel, Excel for the web, or the free LibreOffice.</li>\n<li><b>Install one package</b>Double-click <code>start_here.bat</code>. On Mac and Linux: <code>sh start_here.sh</code>. It installs openpyxl and tells you whether all is ready.</li>\n<li><b>Type a step</b>In VS Code: File, Open Folder, <code>build_it</code>. Make a new file <code>my_dashboard.py</code>, type the step and run it.<div class=\"cmd\"><span>python my_dashboard.py</span><button>Copy</button></div></li>\n<li><b>Open dashboard.xlsx</b>Double-click it in the folder. Close it before you run the program again, or you get a PermissionError.</li>\n<li><b>Check it</b>It adds two sales to a copy of the data, runs your program and counts every formula again. 6 of 7 means right, 7 of 7 means that you solved the challenge too.<div class=\"cmd\"><span>python check_me.py</span><button>Copy</button></div></li>",
+ "know": "<div><h3>Every run makes a new file</h3><p>The old dashboard.xlsx is replaced. New sales belong in <code>data/sales.csv</code>. Changed something by hand? Save it under another name first.</p></div><div><h3>The film shows LibreOffice</h3><p>We filmed on a Windows computer without Microsoft Excel, on 1 January 2027. The file is a normal .xlsx with formulas that Excel has, too.</p></div><div><h3>Keep real sales private</h3><p>This data is made up for teaching. Don’t put your customers’ data in a public GitHub repo or in an AI chat.</p></div>",
+ "github": "The kit, the file of every step, the sample data, the checker and its tests. The older workbook with months and cards is there, too.",
+ "turn": "Put your own list into sales.csv: a shop, a club, your expenses. Then share what your dashboard shows.",
+ "share": "I made an Excel dashboard with 30 lines of Python: ",
+ "needs": "VS Code, Python 3.9+, and Excel, Excel for the web or LibreOffice",
+ "seconds": 397
 }
