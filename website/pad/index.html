@@ -37,11 +37,11 @@ src.addEventListener("input",keep);
 const put=t=>{src.focus();if(!document.execCommand("insertText",false,t))src.setRangeText(t,src.selectionStart,src.selectionEnd,"end");keep()};
 // ---- Enter keeps the distance from the left, and adds 4 spaces after a colon
 // The browser puts the new line itself; at once, before the next letter, we add what belongs in front of it
-const enter=()=>{if(src.value[src.selectionStart-1]!=="\n"&&src.value[src.selectionStart]==="\n")src.setSelectionRange(src.selectionStart+1,src.selectionStart+1);      // a phone can tell us about the new line before it moves the cursor
-  const p=src.selectionStart,v=src.value,a=v.slice(0,p-1),b=a.lastIndexOf("\n")+1,l=a.slice(b),rest=v.slice(p).split("\n")[0];
+const enter=()=>{const p=src.selectionStart,v=src.value,a=v.slice(0,p-1),b=a.lastIndexOf("\n")+1,l=a.slice(b),rest=v.slice(p).split("\n")[0];
   if(l&&!l.trim()&&!rest.trim()){src.setRangeText("",b,b+l.length,"end");src.selectionStart=src.selectionEnd=p-l.length;keep();return}      // Enter on an empty line: back to the left
   const n=l.match(/^ */)[0]+(/:\s*(#.*)?$/.test(l)?"    ":"");if(n)put(n)};
-src.addEventListener("input",e=>{if(e.inputType==="insertLineBreak"||e.inputType==="insertText"&&e.data==="\n")enter()});
+// Android does not always say "insertLineBreak". So we look ourselves: one sign more than before, and it is a new line
+let long=src.value.length;src.addEventListener("input",e=>{const n=src.value.length,one=n===long+1;long=n;if(one&&/^insert(LineBreak|Text|Paragraph|CompositionText)$/.test(e.inputType||"")&&src.value[src.selectionStart-1]==="\n")enter();long=src.value.length});
 src.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();put("    ")}if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}});
 const less=()=>{const p=src.selectionStart,s=src.value.lastIndexOf("\n",p-1)+1,n=Math.min(4,src.value.slice(s).match(/^ */)[0].length);if(!n)return;src.setRangeText("",s,s+n,"end");src.selectionStart=src.selectionEnd=Math.max(s,p-n);keep()};
 for(const [t,f,n] of [["⇥",()=>put("    "),"4 spaces in"],["⇤",less,"4 spaces back"],...[..."()[]{}\"=.:_+,#"].map(c=>[c,()=>put(c),c])]){const b=document.createElement("button");b.textContent=t;b.setAttribute("aria-label",n);b.onpointerdown=e=>e.preventDefault();b.onclick=f;$("keys").append(b)}

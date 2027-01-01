@@ -11,7 +11,7 @@ f.js("""window.L=[];['beforeinput','input','keydown'].forEach(t=>document.getEle
 WANT = "if x:\n    y\n    if z:\n        w\n\nv"
 bad = 0
 for n in range(3):
-    f.press("Code", pause=1.2); f.js("localStorage.clear();var s=document.getElementById('src');s.value='';s.dispatchEvent(new Event('input'));1"); f.tap(640, 640, 1.5)
+    f.press("Code", pause=1.2); f.js("localStorage.clear();var s=document.getElementById('src');s.value='';s.dispatchEvent(new Event('input'));L.length=0;1"); f.tap(640, 640, 1.5)
     for part in ("if x:", "\n", "y", "\n", "if z:", "\n", "w", "\n", "\n", "v"):
         f.typ(part, .03 if n else .2)
     got = f.text(); bad += got != WANT; print("TEST", n, repr(got), got == WANT, flush=True)
