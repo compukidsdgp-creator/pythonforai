@@ -1,14 +1,14 @@
 {
  "id": "pfa_xlookup",
  "channel": "pythonforai",
- "title": "XLOOKUP vs VLOOKUP vs INDEX MATCH: Find Risky Formulas with Python",
+ "title": "XLOOKUP vs VLOOKUP vs INDEX MATCH in Excel + Python Check",
  "voice": "rohit",
  "seo": {
   "keyword": "xlookup vs vlookup in excel",
-  "title": "XLOOKUP vs VLOOKUP vs INDEX MATCH: Find Risky Formulas with Python (Hindi)",
+  "title": "XLOOKUP vs VLOOKUP vs INDEX MATCH in Excel + Python Check (Hindi)",
   "cost": "free",
   "lead": [
-   "XLOOKUP vs VLOOKUP vs INDEX MATCH on one real bill: you type all three, add one column, and VLOOKUP silently loses 242 rupees while the other two stay right.",
+   "XLOOKUP vs VLOOKUP vs INDEX MATCH in Excel, on one real bill: you type all three, add one column, and VLOOKUP silently loses 242 rupees while the other two stay right.",
    "Then 13 lines of Python (openpyxl) look through a whole folder of Excel files and warn about every VLOOKUP without FALSE. Filmed on a real Windows computer; the sheet is opened in the free LibreOffice, the file is a normal .xlsx file for Microsoft Excel. Free practice files and a check for your own work."
   ],
   "tags": [
