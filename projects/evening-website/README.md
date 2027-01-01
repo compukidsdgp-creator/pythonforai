@@ -1,5 +1,16 @@
 # A website in one evening
 
+**The lesson of the video is in [build_it](build_it): you type `index.html` yourself, 18 lines in six steps.**
+
+```
+python serve.py          # shows my_site the way GitHub answers: radio.jpg is not Radio.JPG
+python check_me.py       # 7 checks: links, private things, a second page as the challenge
+python serve.py phone    # also for the phone in your home Wi-Fi, stop it with Ctrl + C
+```
+
+The rest of this page is the longer version with three prompts for Claude.
+
+
 Three prompts for Claude, one check in Python, and a free home on GitHub Pages. The example is Tara Sen, who repairs old radios. **Tara is invented, the website is real:** take it and make it yours.
 
 | Folder | What it is |

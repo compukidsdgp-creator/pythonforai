@@ -1,469 +1,463 @@
 {
  "id": "pfa_free_website",
  "views": {
-  "turn": [
-   "hook+2",
+  "dial": [
+   "hook+1.9",
    [
-    280,
-    130,
-    1320,
-    740
-   ]
-  ],
-  "layers": [
-   "hook+9",
-   [
+    20,
     60,
-    200,
-    1800,
-    800
-   ]
-  ],
-  "duo": [
-   "hook+19.5",
-   [
-    400,
-    170,
-    1260,
-    730
-   ]
-  ],
-  "phone": [
-   "phone+8",
-   [
-    176,
-    226,
-    424,
-    824
-   ]
-  ],
-  "swatch": [
-   "look+15.5",
-   [
-    780,
-    260,
-    1010,
-    440
-   ]
-  ],
-  "radio": [
-   "look+23.3",
-   [
-    750,
-    250,
-    1100,
-    740
-   ],
-   1.5
-  ],
-  "noise": [
-   "look+20.8",
-   [
-    750,
-    250,
-    1100,
-    740
-   ]
-  ],
-  "mod": [
-   "look+7",
-   [
-    70,
-    250,
-    640,
-    230
-   ]
-  ],
-  "chat3": [
-   "look+23.2",
-   [
-    70,
-    520,
-    640,
-    500
-   ],
-   1.6
-  ],
-  "p1": [
-   "first+15.3",
-   [
-    70,
-    250,
-    800,
-    260
+    1200,
+    930
    ],
    1.8
   ],
-  "bad": [
-   "first+13",
+  "back": [
+   "hook+5.8",
    [
-    880,
-    240,
-    900,
-    430
-   ]
+    20,
+    60,
+    1200,
+    930
+   ],
+   1.8
   ],
-  "bad2": [
-   "first+13",
+  "radio": [
+   "hook+10.2",
    [
-    1010,
-    660,
-    760,
-    370
-   ]
+    20,
+    60,
+    1200,
+    900
+   ],
+   1.8
   ],
-  "nobody": [
-   "first+15.3",
+  "count": [
+   "hook+12.4",
    [
-    70,
-    550,
-    800,
-    180
+    1280,
+    50,
+    610,
+    920
+   ],
+   1.8
+  ],
+  "two": [
+   "hook+21.7",
+   [
+    90,
+    60,
+    1740,
+    900
+   ],
+   1.8
+  ],
+  "first": [
+   "one+17.7",
+   [
+    0,
+    0,
+    1240,
+    560
+   ],
+   1.8
+  ],
+  "open": [
+   "one+23.8",
+   [
+    0,
+    0,
+    1000,
+    520
    ],
    1.8
   ],
   "facts": [
-   "facts+13",
+   "two+13.9",
    [
-    70,
-    250,
-    900,
-    640
-   ]
-  ],
-  "plain": [
-   "facts+17.9",
-   [
-    1010,
-    250,
-    840,
-    620
-   ],
-   1.7
-  ],
-  "files": [
-   "files+24",
-   [
-    70,
-    250,
-    520,
-    490
+    0,
+    0,
+    1240,
+    940
    ],
    1.8
   ],
-  "kb": [
-   "files+24",
+  "ask": [
+   "two+23.9",
    [
-    70,
-    850,
-    430,
-    170
+    50,
+    80,
+    1150,
+    640
+   ],
+   1.8
+  ],
+  "plain": [
+   "three+6.0",
+   [
+    1260,
+    10,
+    650,
+    530
+   ],
+   1.8
+  ],
+  "line": [
+   "three+6.0",
+   [
+    1260,
+    540,
+    650,
+    200
+   ],
+   1.8
+  ],
+  "look": [
+   "three+12.3",
+   [
+    0,
+    100,
+    1220,
+    880
+   ],
+   1.8
+  ],
+  "blur": [
+   "four+17.4",
+   [
+    0,
+    60,
+    1220,
+    920
+   ],
+   1.8
+  ],
+  "rain": [
+   "four+21.6",
+   [
+    0,
+    60,
+    1220,
+    920
    ],
    1.8
   ],
   "win": [
-   "mistake+22.9",
+   "five+12.2",
    [
-    70,
-    430,
-    870,
-    350
+    0,
+    0,
+    1220,
+    1000
    ],
-   2
+   1.8
   ],
-  "ghb": [
-   "mistake+22.9",
+  "gone": [
+   "gone+6.2",
    [
-    980,
-    430,
-    870,
-    350
+    0,
+    150,
+    1230,
+    700
    ],
-   2
+   1.8
   ],
-  "both": [
-   "mistake+22.9",
+  "names": [
+   "gone+12.5",
    [
-    [
-     70,
-     430,
-     870,
-     350
-    ],
-    [
-     980,
-     430,
-     870,
-     350
-    ]
+    200,
+    40,
+    1520,
+    760
    ],
-   2
+   1.8
+  ],
+  "diff": [
+   "gone+21.4",
+   [
+    40,
+    40,
+    1840,
+    930
+   ],
+   1.8
+  ],
+  "fixed": [
+   "six+4.3",
+   [
+    0,
+    0,
+    1220,
+    920
+   ],
+   1.8
   ],
   "code": [
-   "mistake+8.6",
+   "six+10.0",
    [
-    [
-     70,
-     250,
-     870,
-     150
-    ],
-    [
-     980,
-     250,
-     870,
-     150
-    ]
-   ]
-  ],
-  "stop": [
-   "mistake+22.9",
-   [
-    70,
-    815,
-    1140,
-    205
+    0,
+    10,
+    1290,
+    960
    ],
-   2
+   1.8
   ],
-  "checks": [
-   "check+20.3",
+  "idea": [
+   "look+6.5",
    [
-    1140,
-    250,
-    710,
-    520
+    90,
+    90,
+    1740,
+    680
    ],
-   1.9
+   1.8
+  ],
+  "bad": [
+   "look+14.7",
+   [
+    140,
+    60,
+    1640,
+    250
+   ],
+   1.8
+  ],
+  "good": [
+   "look+16.8",
+   [
+    140,
+    300,
+    1640,
+    490
+   ],
+   1.8
+  ],
+  "swap": [
+   "look+26.3",
+   [
+    140,
+    110,
+    1640,
+    640
+   ],
+   1.8
+  ],
+  "phone": [
+   "phone+13.3",
+   [
+    170,
+    20,
+    470,
+    960
+   ],
+   1.8
+  ],
+  "phone2": [
+   "phone+16.6",
+   [
+    170,
+    20,
+    470,
+    960
+   ],
+   1.8
+  ],
+  "up": [
+   "online+18.2",
+   [
+    190,
+    100,
+    1540,
+    760
+   ],
+   1.8
   ],
   "live": [
-   "live+14",
+   "online+27.9",
    [
-    920,
-    250,
-    930,
-    632
-   ]
-  ],
-  "pages": [
-   "live+14",
-   [
-    70,
-    250,
-    800,
-    560
-   ]
-  ],
-  "mast": [
-   "demo+12.5",
-   [
-    90,
-    90,
-    1500,
-    870
+    190,
+    100,
+    1540,
+    760
    ],
-   1.4
+   1.8
   ]
  },
  "reels": [
   {
    "n": 1,
    "kind": "hook",
-   "title": "This website is an old radio 📻 #shorts",
-   "text": "Three prompts for Claude, three small files, and a free home on GitHub Pages. Tara is invented, the website is real.",
+   "title": "This radio is a website 📻 #shorts",
+   "text": "18 lines, one evening, and no money. Turn the dial, and every station opens a new story. Free code and every step in the full video.",
    "tags": [
-    "claudeai",
     "website",
-    "githubpages",
-    "webdesign",
-    "coding"
+    "html",
+    "github",
+    "ai",
+    "learntocode"
    ],
    "say": [
     "यह रेडियो नहीं, एक वेबसाइट है!",
-    "डायल घुमाइए, और हर स्टेशन पर कुछ नया मिलेगा।",
-    "इसका पूरा कोड हमने क्लॉड से लिखवाया।",
-    "पर पहली कोशिश में ऐसी वेबसाइट नहीं मिली थी।",
-    "फिर हमने पहले बातें बताईं, और उसके बाद रूप।",
-    "और पूरी वेबसाइट सिर्फ़ सैंतीस किलोबाइट की है।",
-    "पर पहले प्रॉम्प्ट में ऐसी क्या ग़लती थी?",
+    "डायल घुमाइए, हर स्टेशन पर नई कहानी।",
+    "बीच में रुकिए, तो रेडियो की तरह सब धुँधला।",
+    "और यह फ़ोन पर भी चलती है, अँगूठे से।",
+    "इसमें सिर्फ़ अठारह लाइनें आप लिखते हैं।",
+    "एक लाइन रूप लाती है, और एक लाइन यह डायल।",
+    "फिर गिटहब पेजेस इसे फ़्री में ऑनलाइन कर देता है।",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "Not a radio. A website!",
-    "Something new on every station",
-    "Claude wrote all the code",
-    "The first try was not like this",
-    "Facts first, then the look",
-    "Only 37 KB",
-    "What was wrong at first?",
+    "This is a website",
+    "Turn the dial",
+    "Between two stations: noise",
+    "It works under your thumb",
+    "You type 18 lines",
+    "1 line: look. 1 line: dial",
+    "Online, free",
     "Full video + free code"
    ],
    "shots": [
     [
-     "turn",
-     "duo"
+     "dial"
     ],
     [
-     "noise",
-     "radio"
+     "back"
     ],
     [
-     "layers",
-     "files"
+     "blur"
     ],
     [
-     "bad",
-     "nobody"
+     "phone"
     ],
     [
-     "facts",
-     "chat3"
+     "code"
     ],
     [
-     "kb",
-     "duo"
+     "look"
     ],
     [
-     "p1",
-     "bad"
-    ],
-    [
-     "mast",
      "live"
+    ],
+    [
+     "rain"
     ]
    ]
   },
   {
    "n": 2,
-   "kind": "value",
-   "title": "One line that makes AI websites better ✍️ #shorts",
-   "text": "Do not ask for modern and beautiful. Name one real thing from your work, and forbid invented facts.",
+   "kind": "mistake",
+   "title": "Why did my picture disappear online? 😮 #shorts",
+   "text": "It works on the laptop, and it is gone on GitHub. The reason: radio.jpg is not Radio.JPG.",
    "tags": [
-    "claudeai",
-    "prompts",
-    "webdesign",
-    "portfolio",
-    "coding"
+    "html",
+    "website",
+    "github",
+    "codingmistakes",
+    "learntocode"
    ],
    "say": [
-    "ए-आई से वेबसाइट? बस इतना मत लिखिए!",
-    "मॉडर्न और सुंदर वेबसाइट बना दो।",
-    "इससे पेज अक्सर आम-सा बनता है।",
-    "अपने काम की एक चीज़ का नाम लीजिए, जैसे पुराना रेडियो।",
-    "फिर उसके रंग लिखिए — हरा, पीला और लाल।",
-    "और लिखिए — जो मैंने नहीं बताया, वो मत जोड़ना।",
-    "अब इसे फ़्री में इंटरनेट पर कैसे डालें?",
+    "लैपटॉप पर तस्वीर है, ऑनलाइन ग़ायब!",
+    "फ़ाइल वही, कोड वही। फिर क्यों?",
+    "ये दो नाम देखिए। कुछ दिखा?",
+    "एक में छोटे अक्षर हैं, एक में बड़े।",
+    "विंडोज़ को फ़र्क़ नहीं पड़ता। गिटहब को पड़ता है।",
+    "नाम ठीक वैसे लिखिए, जैसा फ़ाइल का है।",
+    "और तस्वीर वापस आ गई!",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "AI website? Do not write this",
-    "“Modern and beautiful”",
-    "You often get a plain page",
-    "Name one thing from your work",
-    "Tell it the real colours",
-    "“Do not invent anything”",
-    "How to put it online, free?",
+    "Laptop ✓  Online ✗",
+    "The same file, the same code",
+    "Look at every letter",
+    "radio.jpg ≠ Radio.JPG",
+    "Windows: same. GitHub: different",
+    "Write the name exactly",
+    "The picture is back",
     "Full video + free code"
    ],
    "shots": [
     [
-     "p1",
-     "bad"
+     "two"
     ],
     [
-     "mod",
-     "bad"
+     "win"
     ],
     [
-     "bad",
-     "bad2"
+     "names"
     ],
     [
-     "radio",
-     "swatch"
+     "diff"
     ],
     [
-     "swatch",
-     "chat3"
+     "diff",
+     "gone"
     ],
     [
-     "facts",
-     "plain"
+     "code"
     ],
     [
-     "pages",
-     "live"
+     "fixed"
     ],
     [
-     "mast",
-     "live"
+     "dial"
     ]
    ]
   },
   {
    "n": 3,
-   "kind": "teaser",
-   "title": "Works on your laptop, breaks on GitHub 😬 #shorts",
-   "text": "Windows does not care about big and small letters in file names. GitHub does. A small Python check finds it before you publish.",
+   "kind": "trick",
+   "title": "Stop typing “make it modern” 🛑 #shorts",
+   "text": "Name one thing from your work, its colours and the width of a phone. Then the AI gives you a page that nobody else has.",
    "tags": [
-    "github",
-    "githubpages",
-    "python",
-    "webdev",
-    "coding"
+    "claudeai",
+    "prompt",
+    "webdesign",
+    "ai",
+    "learntocode"
    ],
    "say": [
-    "लैपटॉप पर सही, इंटरनेट पर ख़राब!",
-    "वेबसाइट में फ़ोटो है, पर लाइव होते ही ग़ायब।",
-    "कोड वही है, फ़ाइल भी वही है।",
-    "फ़र्क़ सिर्फ़ छोटे और बड़े अक्षरों का है।",
-    "विंडोज़ इसे माफ़ कर देता है, गिटहब नहीं।",
-    "हमारा पाइथन प्रोग्राम इसे पहले ही पकड़ लेता है।",
-    "वो और भी कई चीज़ें जाँचता है। क्या आप जानते हैं कौन-सी?",
+    "ए-आई सबको एक जैसी वेबसाइट देता है। क्यों?",
+    "क्योंकि सब लिखते हैं, सुंदर और मॉडर्न बनाओ।",
+    "अपने काम की एक चीज़ चुनिए। फ़ीता, शेल्फ़, या स्कोरबोर्ड।",
+    "अब प्रॉम्प्ट में वो चीज़, उसके रंग, और फ़ोन की चौड़ाई लिखिए।",
+    "यह सादा पेज था, हरे रेडियो वाले प्रॉम्प्ट से पहले।",
+    "और यह उसके बाद। शब्द वही, रूप नया!",
+    "आप रेडियो की जगह क्या रखेंगे?",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "Fine on a laptop, broken online",
-    "The photo is gone!",
-    "Same code, same file",
-    "Big and small letters",
-    "Windows forgives. GitHub does not",
-    "Python finds it first",
-    "It checks much more",
+    "The same page for everybody?",
+    "“Modern and beautiful”",
+    "One thing from YOUR work",
+    "Thing + colours + 390 pixels",
+    "Before",
+    "After: the same words",
+    "What would you choose?",
     "Full video + free code"
    ],
    "shots": [
     [
-     "both",
-     "ghb"
+     "bad"
     ],
     [
-     "win",
-     "ghb"
+     "bad"
     ],
     [
-     "code",
-     "both"
+     "idea"
     ],
     [
-     "code",
-     "stop"
+     "good"
     ],
     [
-     "win",
-     "ghb"
+     "plain"
     ],
     [
-     "stop",
-     "checks"
+     "look"
     ],
     [
-     "checks",
-     "phone"
+     "radio"
     ],
     [
-     "mast",
-     "live"
+     "back"
     ]
    ]
   }
