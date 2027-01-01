@@ -3,6 +3,7 @@ It runs your own my_agent.py with a pretend brain and a pretend Wikipedia, so it
 No page opens and no AI is needed."""
 import builtins
 import io
+import os
 import sys
 import traceback
 from contextlib import redirect_stdout
@@ -24,6 +25,8 @@ class Stop(BaseException):
 
 def run(file, never=False):
     """Runs the file. never=True: a brain that never says finish. Gives back what happened."""
+    file, here = Path(file).resolve(), os.getcwd()
+    os.chdir(HERE)                                            # my_notes.txt lies here
     for m in ("brain", "hands", "proof"):
         sys.modules.pop(m, None)
     sys.path.insert(0, str(HERE))
@@ -79,6 +82,7 @@ def run(file, never=False):
         saw["crash"] = traceback.format_exc(limit=-1).strip().splitlines()
     finally:
         builtins.input = old
+        os.chdir(here)
         sys.path.remove(str(HERE))
     return {**saw, "used": saw.get("used", False), "notes": len(hands.notes), "text": out.getvalue()}
 

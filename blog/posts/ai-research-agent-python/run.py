@@ -1,17 +1,16 @@
 # The red pen of the agent. No AI here, only Python.
-quotes = ["Skin cells called iridophores reflect light from the environment.",
-          "There is evidence that skin cells can detect light without the eyes."]
-report = ["Some skin cells reflect light from the environment [1]",
-          "The skin can detect light without the eyes [2]",
-          "Octopuses hide perfectly even in the dark [1]"]
+notes = ["One study states that yawning occurs when one's blood contains more carbon dioxide.",
+         "Often, if one person yawns, this may cause another person to yawn."]
+report = ["Yawning occurs when the blood contains more carbon dioxide [1]",
+          "One person yawns, and this may cause another person to yawn [2]",
+          "Students never yawn in class [1]"]
 
 def words(text):
     return {w.strip(".,").lower()[:5] for w in text.split() if len(w) > 3}
 
 for line in report:
     sentence, number = line[:-1].split(" [")
-    quote = quotes[int(number) - 1]
     have = words(sentence)
-    found = have & words(quote)
-    share = len(found) / len(have)
-    print("OK  " if share >= 0.5 else "OUT ", f"{share:.0%}", sentence)
+    found = have & words(notes[int(number) - 1])
+    print("OK      " if len(found) >= len(have) / 2 else "NO PROOF", sentence)
+# The first sentence is OK, but look: "One study states that" is gone.

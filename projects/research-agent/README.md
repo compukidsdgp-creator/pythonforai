@@ -9,6 +9,19 @@ Ask a question. The agent decides by itself what to search, what to read and wha
 | `check.py` | The red pen: Python looks for every sentence of the report in the quotes |
 | `tests/real_run.json` | Our three real runs, with every step |
 
+
+## Build it yourself (the lesson of the video)
+
+The folder [`build_it`](build_it) is the small version: you type 16 lines in an empty file `my_agent.py`, in six steps. Start with `READ_ME_FIRST.txt`.
+
+```
+.\start_here.bat
+python my_agent.py
+python check_me.py
+```
+
+On a Mac or Linux: `sh start_here.sh` and `python3`. The rest of this page is about the longer version, which also repairs its own report.
+
 ## You need
 - Python 3.10 or newer, and 8 GB RAM, better 16. The model took about 4 GB in our run
 - [Ollama](https://ollama.com/download) and the open model Qwen 3.5 with 4 billion parameters, a download of 3.3 GB
