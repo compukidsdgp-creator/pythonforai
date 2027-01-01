@@ -28,7 +28,7 @@
  ],
  "three": [
   "Step three, INDEX-MATCH. It's a team of two. MATCH says in which row the code is. INDEX brings the price from that row.",
-  "We didn't have to count columns here. We chose the price column itself. And the bill is the same, fifteen hundred and sixty-seven."
+  "No columns to count here. We chose the price column itself. The bill is the same, fifteen sixty-seven."
  ],
  "four": [
   "Step four, XLOOKUP. What to find, where to find it, and which column you want. No FALSE needed. And if the code isn't there, your own message, Not found.",
@@ -36,14 +36,14 @@
  ],
  "five": [
   "Step five, the real test. A new column in Prices, after the name. In an office this happens often.",
-  "And the VLOOKUP bill is thirteen hundred and twenty-five! The other two, fifteen hundred and sixty-seven.",
+  "The VLOOKUP bill, thirteen twenty-five! The other two, fifteen sixty-seven.",
   "See why. The table became larger, but the five stayed five. Now the fifth column is the buying price. The shop sells without a profit, and the sheet says nothing.",
   "Look at XLOOKUP, E became F by itself. It doesn't count the column, it holds on to it."
  ],
  "run": [
   "One code travels. K one hundred and four, that's tea. XLOOKUP looks for it in the code column, and brings the selling price, two hundred and sixty.",
   "The same code with VLOOKUP. The code is found, then it counts, one, two, three, four, five. And it gets the buying price, two hundred and fifteen.",
-  "The total is wrong by two hundred and forty-two rupees. And this is the warning that your Python will give now."
+  "The total is two forty-two too low. And now your Python will warn you."
  ],
  "six": [
   "Step six. How many VLOOKUPs are in your old files, who'll count them? Python! In VS Code, open the folder build it, and make a new file, my doctor dot py.",

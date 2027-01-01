@@ -15,7 +15,7 @@ dict(n=1,kind="hook",title="This VLOOKUP loses ₹242 without an error 😳 #sho
  screen=["One new column, wrong bill","Three formulas, one answer","A new column: Shelf","₹242 less. No error!","VLOOKUP counts columns","XLOOKUP holds the column","Check your own file","Full video + free code"],
  shots=[["bad"],["all3"],["col"],["bill"],["why"],["f"],["all3"],["found"]]),
 dict(n=2,kind="mistake",title="Tea for ₹480? The VLOOKUP mistake 🍵 #shorts",text="Without FALSE, VLOOKUP believes that your list is in order, and takes a code that is near. One word repairs it.",tags=["vlookup","excel","excelformula","exceltips","learnexcel"],
- say=["चाय चार सौ अस्सी रुपये? सच में?","एक्सेल ने कहा, वी-लुकअप से।","पर लिस्ट में चाय दो सौ साठ की है।","चार सौ अस्सी तो चावल का भाव है!","फ़ॉर्मूले में आख़िरी हिस्सा छूट गया था, फ़ॉल्स।","फ़ॉल्स लिखा, और चाय दो सौ साठ।","फ़ॉल्स मतलब, बिल्कुल वही कोड। याद रखिए।",END],
+ say=["चाय चार सौ अस्सी रुपये? सच में?","शीट ने यही भाव दिखाया, सीधे वी-लुकअप फ़ॉर्मूले से।","पर लिस्ट में चाय दो सौ साठ की है।","चार सौ अस्सी तो चावल का भाव है!","फ़ॉर्मूले में आख़िरी हिस्सा छूट गया था, फ़ॉल्स।","फ़ॉल्स लिखा, और चाय दो सौ साठ।","फ़ॉल्स मतलब, बिल्कुल वही कोड, पास वाला नहीं। याद रखिए।",END],
  screen=["Tea for ₹480?","VLOOKUP says so","The list says ₹260","₹480 is rice!","The 4th part is missing","FALSE → ₹260 ✓","FALSE = exactly this code","Full video + free code"],
  shots=[["wrong"],["type"],["tea"],["rice"],["wrong"],["ok"],["false"],["found"]]),
 dict(n=3,kind="trick",title="13 lines of Python check every Excel file 🩺 #shorts",text="Your own doctor for Excel: it looks through a whole folder and warns about every VLOOKUP without FALSE.",tags=["python","excel","automation","openpyxl","learntocode"],
