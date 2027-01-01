@@ -23,3 +23,4 @@ Test way: first send the code with ph.sh, then start film-android.yml with video
 - Exception to the kit rule: no ZIP, READ_ME_FIRST or one-click start. The App Pad takes their place, because the student has only a phone.
 - App Pad: the app runs in `website/pad/run.html`, a closed frame without our origin, so code from a link cannot read anything of this website. Linked code has its own place. Test with the real Python: `pad-test.yml` (first start 9 to 12 seconds, about 70 MB).
 - Before 12 February: publish `website/pad/` (index.html, run.html, check_me.py) after the owner's yes: entry in website/known.json, then site-publish.
+- 1 January, 8:36 AM: the owner approved the video in the admin and answered "okay" to the question about pythonforai.in/pad. Open: one run of the new App Pad on the Android system (film-android), then known.json and site-publish.
