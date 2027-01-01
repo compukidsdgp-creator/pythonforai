@@ -23,9 +23,11 @@ for n, region in enumerate(regions, start=5):
     board[f"A{n}"] = region
     board[f"B{n}"] = f"=SUMIFS(Sales!F:F, Sales!B:B, A{n})"
 
+names = Reference(range_string="Dashboard!A5:A8")
+numbers = Reference(range_string="Dashboard!B5:B8")
 chart = BarChart()
-chart.add_data(Reference(range_string="Dashboard!B5:B8"))
-chart.set_categories(Reference(range_string="Dashboard!A5:A8"))
+chart.add_data(numbers)
+chart.set_categories(names)
 board.add_chart(chart, "D1")
 dress(wb)
 wb.save("dashboard.xlsx")

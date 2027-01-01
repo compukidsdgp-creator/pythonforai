@@ -51,7 +51,21 @@ def sheet():
     time.sleep(.5)
 
 
-def close(hard=True):
+def zoom(n):
+    """Ctrl and the wheel of the mouse: the sheet gets larger."""
+    u.SetCursorPos(1700, 700)
+    time.sleep(.2)
+    win.send(vk=0x11)
+    for _ in range(n):
+        u.mouse_event(0x0800, 0, 0, 120, 0)
+        time.sleep(.12)
+    win.send(vk=0x11, flags=2)
+    time.sleep(.3)
+    u.SetCursorPos(1905, 1000)
+    time.sleep(.3)
+
+
+def close():
     """Closes the file without a question."""
     subprocess.run(["taskkill", "/F", "/T", "/IM", "soffice.bin"], capture_output=True)
     subprocess.run(["taskkill", "/F", "/T", "/IM", "soffice.exe"], capture_output=True)
@@ -60,7 +74,7 @@ def close(hard=True):
     time.sleep(.8)
 
 
-def open_file(name, sales=False):
+def open_file(name, sales=False, larger=0):
     """What a double click on dashboard.xlsx does."""
     event(f"{name}: open")
     subprocess.Popen([OFFICE, "--norestore", "--calc", str(win.WORK / "dashboard.xlsx")])
@@ -77,6 +91,7 @@ def open_file(name, sales=False):
     sheet()
     if sales:
         key("ctrl+pgdn", .8)
+    zoom(larger)
     event(f"{name}: seen")
     shot(name)
 
@@ -89,7 +104,7 @@ def step(n, name=None):
     time.sleep(1)
 
 
-def run(name, sales=False, wait=3):
+def run(name, sales=False, wait=3, larger=0):
     """Close the old file, start the program, open the new file."""
     close()
     old = (win.WORK / "dashboard.xlsx").stat().st_mtime if (win.WORK / "dashboard.xlsx").exists() else 0
@@ -99,7 +114,7 @@ def run(name, sales=False, wait=3):
     if not f.exists() or f.stat().st_mtime == old:
         shot("problem")
         raise SystemExit("no new dashboard.xlsx")
-    open_file(name, sales)
+    open_file(name, sales, larger)
 
 
 def lesson():
@@ -111,6 +126,7 @@ def lesson():
     open_file("a")
     time.sleep(4)
     key("ctrl+pgdn", 1)
+    zoom(4)
     key("ctrl+home", .5)
     for k in ("right", "right", "right"):
         key(k, .25)
@@ -140,11 +156,11 @@ def lesson():
     same(FILE, STEP["1"])
     event("1: typed")
     time.sleep(1.5)
-    run("1")
+    run("1", larger=6)
     time.sleep(6)
     # 2 revenue, 3 regions, 4 totals with the mistake
     step("2")
-    run("2")
+    run("2", larger=6)
     key("ctrl+home", .4)
     for _ in range(5):
         key("right", .2)
@@ -153,7 +169,7 @@ def lesson():
     shot("2_formula")
     time.sleep(5)
     step("3")
-    run("3")
+    run("3", larger=9)
     key("down", .2)
     key("ctrl+home", .3)
     for _ in range(4):
@@ -163,17 +179,19 @@ def lesson():
     shot("3_formula")
     time.sleep(5)
     step("4")
-    run("4")
+    run("4", larger=9)
     time.sleep(5)
     key("ctrl+pgdn", 1)
+    zoom(6)
     event("4: text")
     shot("4_text")
     time.sleep(6)
     # 5 the repair
     step("5")
-    run("5")
+    run("5", larger=9)
     time.sleep(4)
     key("ctrl+pgdn", 1)
+    zoom(6)
     event("5: numbers")
     shot("5_numbers")
     time.sleep(5)
@@ -206,7 +224,7 @@ if __name__ == "__main__":
     item = lambda path, name, value: f'<item oor:path="/org.openoffice.{path}"><prop oor:name="{name}" oor:op="fuse"><value>{value}</value></prop></item>'
     (user / "registrymodifications.xcu").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<oor:items xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' +
         item("Office.Common/Misc", "ShowTipOfTheDay", "false") + item("Office.Common/Misc", "FirstRun", "false") + item("Setup/Product", "ooSetupLastVersion", "99.9") + item("Setup/Product", "WhatsNew", "false") + item("Setup/Product", "WhatsNewDialog", "false") +
-        item("Office.Common/Misc", "ShowDonation", "false") + item("Office.Recovery/RecoveryInfo", "Enabled", "false") + item("Office.Recovery/AutoSave", "Enabled", "false") + "</oor:items>", encoding="utf-8")
+        item("Office.Calc/Formula/Syntax", "Grammar", "1") + item("Office.Common/Misc", "ShowDonation", "false") + item("Office.Recovery/RecoveryInfo", "Enabled", "false") + item("Office.Recovery/AutoSave", "Enabled", "false") + "</oor:items>", encoding="utf-8")
     win.WORK = Path("C:/dashboard")
     win.WORK.mkdir(exist_ok=True)
     (win.ROOT / "studio/film/pfa_excel_dash").mkdir(parents=True, exist_ok=True)

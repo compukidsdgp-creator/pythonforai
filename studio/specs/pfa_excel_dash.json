@@ -185,7 +185,7 @@
    "say": [
     "सातवाँ क़दम, सिर्फ़ दो लाइनें। लुक फ़ाइल हमने क्लॉड से लिखवाई है, प्रॉम्प्ट ज़िप में है। ऊपर इम्पोर्ट, और सेव से पहले ड्रेस।",
     "और यह रहा फ़र्क़! रंग, रुपये का निशान, बड़े नंबर। पर एक भी फ़ॉर्मूला नहीं बदला।",
-    "पूरी फ़ाइल यह रही, अट्ठाईस लाइनें और तीन ख़ाली। अपनी फ़ाइल से मिला लीजिए।"
+    "पूरी फ़ाइल यह रही, तीस लाइनें और तीन ख़ाली। अपनी फ़ाइल से मिला लीजिए।"
    ],
    "hold": 4,
    "sfx": [
@@ -278,7 +278,7 @@
   "keyword": "excel sales dashboard",
   "title": "Excel Sales Dashboard with Python: Raw Data to Chart (Hindi)",
   "lead": [
-   "Excel dashboard with Python: you type 28 lines with openpyxl, and 144 raw sales become an Excel sales dashboard with living formulas, SUMIFS, totals and a chart.",
+   "Excel dashboard with Python: you type 30 lines with openpyxl, and 144 raw sales become an Excel sales dashboard with living formulas, SUMIFS, totals and a chart.",
    "Seven steps, filmed on a real Windows computer. One total says zero although thousands of things were sold: find out why Excel reads numbers from a CSV file as text, and repair it with one line. Then a Python check calculates every formula again. The file is a normal .xlsx file for Microsoft Excel, in the video it is opened in the free LibreOffice."
   ],
   "tags": [
@@ -295,7 +295,7 @@
   "hi": {
    "title": "Python से Excel Sales Dashboard: कच्चे डेटा से चार्ट तक",
    "lead": [
-    "Python से Excel dashboard: openpyxl के साथ 28 लाइनें आप लिखेंगे, और 144 कच्ची बिक्री से बनेगा Excel sales dashboard, ज़िंदा फ़ॉर्मूले, SUMIFS, टोटल और चार्ट के साथ।",
+    "Python से Excel dashboard: openpyxl के साथ 30 लाइनें आप लिखेंगे, और 144 कच्ची बिक्री से बनेगा Excel sales dashboard, ज़िंदा फ़ॉर्मूले, SUMIFS, टोटल और चार्ट के साथ।",
     "सात क़दम, असली Windows स्क्रीन पर। हज़ारों चीज़ें बिकीं और टोटल कहता है ज़ीरो: CSV के नंबर Excel में टेक्स्ट क्यों बन जाते हैं, और एक लाइन का इलाज। फिर Python हर फ़ॉर्मूला दोबारा जाँचता है। फ़ाइल Microsoft Excel की सामान्य .xlsx फ़ाइल है, वीडियो में वो फ़्री LibreOffice में खुली है।"
    ]
   }

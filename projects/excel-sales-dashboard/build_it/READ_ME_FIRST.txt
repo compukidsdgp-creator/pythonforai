@@ -1,6 +1,6 @@
 YOUR EXCEL DASHBOARD, MADE BY PYTHON             Python for AI
 
-You type one file, 28 lines. It turns 144 raw sales into an Excel dashboard with living formulas: totals, regions, a chart.
+You type one file, 30 lines. It turns 144 raw sales into an Excel dashboard with living formulas: totals, regions, a chart.
 
 YOU NEED
   A computer with Windows, Mac or Linux, VS Code, and Python 3.9 or newer.

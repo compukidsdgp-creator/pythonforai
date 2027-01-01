@@ -72,4 +72,4 @@ def test_look_changes_no_formula(kit):
 
 
 def test_lines():
-    assert sum(1 for x in STEP["7"].splitlines() if x.strip()) == 28 and max(map(len, STEP["8"].splitlines())) <= 63
+    assert sum(1 for x in STEP["7"].splitlines() if x.strip()) == 30 and max(map(len, STEP["8"].splitlines())) <= 63

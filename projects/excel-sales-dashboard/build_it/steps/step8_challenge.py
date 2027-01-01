@@ -27,9 +27,11 @@ for n, product in enumerate(products, start=11):
     board[f"A{n}"] = product
     board[f"B{n}"] = f"=SUMIFS(Sales!F:F, Sales!C:C, A{n})"
 
+names = Reference(range_string="Dashboard!A5:A8")
+numbers = Reference(range_string="Dashboard!B5:B8")
 chart = BarChart()
-chart.add_data(Reference(range_string="Dashboard!B5:B8"))
-chart.set_categories(Reference(range_string="Dashboard!A5:A8"))
+chart.add_data(numbers)
+chart.set_categories(names)
 board.add_chart(chart, "D1")
 dress(wb)
 wb.save("dashboard.xlsx")
