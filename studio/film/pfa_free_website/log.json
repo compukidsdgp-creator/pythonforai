@@ -280,5 +280,6 @@
   1920,
   1080
  ],
- "final_code": "<!DOCTYPE html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n<title>Tara Sen</title>\n<link rel=\"stylesheet\" href=\"radio.css\">\n<h1>Tara Sen</h1>\n<p>I repair old radios and write small programs.</p>\n\n<section id=\"me\">\n  <h2>Seven radios play again</h2>\n  <p>My grandfather left me eleven broken ones.</p>\n  <img src=\"Radio.JPG\" alt=\"An old green radio\">\n</section>\n\n<section id=\"rain\">\n  <h2>Rain log</h2>\n  <p>A tin can, a ruler, and Python draws the chart.</p>\n</section>\n\n<script src=\"dial.js\"></script>"
+ "final_code": "<!DOCTYPE html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n<title>Tara Sen</title>\n<link rel=\"stylesheet\" href=\"radio.css\">\n<h1>Tara Sen</h1>\n<p>I repair old radios and write small programs.</p>\n\n<section id=\"me\">\n  <h2>Seven radios play again</h2>\n  <p>My grandfather left me eleven broken ones.</p>\n  <img src=\"Radio.JPG\" alt=\"An old green radio\">\n</section>\n\n<section id=\"rain\">\n  <h2>Rain log</h2>\n  <p>A tin can, a ruler, and Python draws the chart.</p>\n</section>\n\n<script src=\"dial.js\"></script>",
+ "zero": 5.18
 }
