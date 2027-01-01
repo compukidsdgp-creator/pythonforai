@@ -240,5 +240,6 @@
   1920,
   1080
  ],
- "final_code": "from pathlib import Path\nfrom openpyxl import load_workbook\n\nfor file in sorted(Path(\"office\").glob(\"*.xlsx\")):\n    book = load_workbook(file)\n    for sheet in book:\n        for row in sheet:\n            for cell in row:\n                formula = str(cell.value).upper()\n                if \"VLOOKUP(\" in formula:\n                    note = \"counts columns\"\n                    if \"FALSE\" not in formula:\n                        note = \"NO FALSE, can be WRONG!\"\n                    print(file.name, cell.coordinate, note)"
+ "final_code": "from pathlib import Path\nfrom openpyxl import load_workbook\n\nfor file in sorted(Path(\"office\").glob(\"*.xlsx\")):\n    book = load_workbook(file)\n    for sheet in book:\n        for row in sheet:\n            for cell in row:\n                formula = str(cell.value).upper()\n                if \"VLOOKUP(\" in formula:\n                    note = \"counts columns\"\n                    if \"FALSE\" not in formula:\n                        note = \"NO FALSE, can be WRONG!\"\n                    print(file.name, cell.coordinate, note)",
+ "zero": 4.86
 }

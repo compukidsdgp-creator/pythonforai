@@ -1,494 +1,382 @@
 {
  "id": "pfa_xlookup",
  "views": {
-  "open": [
-   "hook+0.2",
+  "all3": [
+   "hook+2.1",
    [
-    330,
-    100,
-    1240,
+    0,
+    0,
+    1900,
+    720
+   ],
+   1.8
+  ],
+  "bad": [
+   "hook+12.5",
+   [
+    440,
+    0,
+    1460,
+    720
+   ],
+   1.8
+  ],
+  "col": [
+   "five+5.2",
+   [
+    0,
+    0,
+    1500,
+    800
+   ],
+   1.8
+  ],
+  "why": [
+   "five+21.2",
+   [
+    0,
+    0,
+    1900,
     900
    ],
-   1.5
+   1.8
   ],
-  "ins": [
-   "hook+2.6",
+  "bill": [
+   "five+10.5",
    [
-    60,
-    60,
-    1240,
-    940
-   ]
+    440,
+    0,
+    1460,
+    720
+   ],
+   1.8
   ],
-  "zero": [
-   "hook+4.3",
+  "f": [
+   "five+28.1",
    [
-    1040,
-    60,
-    760,
+    0,
+    0,
+    1900,
     900
    ],
-   1.3
+   1.8
   ],
-  "run": [
-   "hook+9.6",
+  "wrong": [
+   "one+8.8",
    [
-    60,
-    60,
-    1240,
-    960
-   ]
-  ],
-  "noerr": [
-   "hook+8",
-   [
-    960,
-    60,
-    900,
-    960
+    0,
+    0,
+    1300,
+    700
    ],
-   0.6
+   1.8
   ],
-  "team": [
-   "hook+21",
+  "tea": [
+   "one+13.4",
    [
-    120,
-    60,
-    1240,
-    900
+    0,
+    0,
+    1900,
+    860
    ],
-   2
-  ],
-  "salt": [
-   "nofalse+7",
-   [
-    70,
-    380,
-    860,
-    300
-   ],
-   2
+   1.8
   ],
   "rice": [
-   "nofalse+8.6",
+   "one+16.9",
    [
-    990,
-    380,
-    860,
-    300
+    0,
+    0,
+    1900,
+    860
    ],
-   2
+   1.8
   ],
-  "strike": [
-   "nofalse+5",
+  "type": [
+   "one+5.7",
    [
-    1090,
-    250,
-    460,
-    100
+    0,
+    0,
+    1900,
+    900
    ],
-   3
+   1.8
   ],
-  "list": [
-   "nofalse+24",
+  "false": [
+   "two+3.0",
    [
-    960,
-    775,
-    890,
-    160
+    0,
+    0,
+    1900,
+    900
    ],
-   2
+   1.8
   ],
-  "parts": [
-   "vlook+8",
+  "ok": [
+   "two+4.0",
    [
-    1090,
-    250,
-    500,
-    220
+    0,
+    0,
+    1300,
+    900
    ],
-   2
+   1.8
   ],
-  "count": [
-   "vlook+18",
+  "im": [
+   "three+7.1",
    [
-    880,
-    510,
-    780,
-    510
+    300,
+    0,
+    1600,
+    860
    ],
-   2
+   1.8
   ],
-  "cols": [
-   "newcol+13",
+  "xl": [
+   "four+8.9",
    [
-    840,
-    262,
-    960,
-    420
+    300,
+    0,
+    1600,
+    860
    ],
-   2
-  ],
-  "bills": [
-   "newcol+16",
-   [
-    70,
-    840,
-    1150,
-    180
-   ],
-   2
-  ],
-  "nil": [
-   "newcol+19.4",
-   [
-    1250,
-    715,
-    600,
-    305
-   ],
-   1.5
-  ],
-  "fly": [
-   "xl+8",
-   [
-    70,
-    470,
-    1060,
-    310
-   ],
-   2
+   1.8
   ],
   "nf": [
-   "xl+15",
+   "four+19.0",
    [
-    70,
-    815,
-    860,
-    205
+    440,
+    0,
+    1460,
+    900
    ],
-   2
+   1.8
   ],
-  "exact": [
-   "xl+12",
+  "code": [
+   "six+14.9",
    [
-    1160,
-    470,
-    690,
-    310
-   ],
-   2
-  ],
-  "dcell": [
-   "space+9",
-   [
-    70,
-    250,
-    830,
-    300
-   ],
-   2
-  ],
-  "fail": [
-   "space+7",
-   [
-    70,
-    585,
-    1180,
-    190
-   ],
-   2
-  ],
-  "failx": [
-   "space+8",
-   [
-    1270,
-    585,
-    580,
-    190
-   ],
-   2
-  ],
-  "trim": [
-   "space+14.6",
-   [
-    180,
-    815,
-    980,
-    110
-   ],
-   1.5
-  ],
-  "back": [
-   "space+16.6",
-   [
-    1290,
-    815,
-    560,
-    205
-   ],
-   0.5
-  ],
-  "doc": [
-   "doctor+16",
-   [
-    70,
-    300,
-    900,
-    330
-   ],
-   2
-  ],
-  "cine1": [
-   "demo+4.4",
-   [
-    330,
-    60,
-    1300,
-    960
-   ],
-   1
-  ],
-  "cine2": [
-   "demo+8",
-   [
-    600,
-    60,
+    0,
+    0,
     1240,
-    960
+    800
    ],
-   0.8
+   1.8
   ],
-  "cine3": [
-   "demo+11",
+  "found": [
+   "seven+11.8",
    [
-    600,
-    60,
+    0,
+    0,
     1240,
-    960
+    900
    ],
-   0.8
+   1.8
   ],
-  "live": [
-   "demo+14",
+  "warn": [
+   "seven+5.1",
    [
-    330,
-    60,
-    1300,
-    960
+    0,
+    0,
+    1240,
+    800
    ],
-   0.8
+   1.8
   ],
-  "repo": [
-   "repo+8",
+  "three": [
+   "seven+11.8",
    [
-    70,
-    250,
-    1060,
-    440
+    1240,
+    30,
+    660,
+    420
    ],
-   2
+   1.8
+  ],
+  "check": [
+   "check+11.1",
+   [
+    0,
+    0,
+    1240,
+    860
+   ],
+   1.8
   ]
  },
  "reels": [
   {
    "n": 1,
    "kind": "hook",
-   "title": "One new Excel column, zero profit 😱 #shorts",
-   "text": "We added one column to a shop file. VLOOKUP started to read the buying price, with no error at all.",
+   "title": "This VLOOKUP loses ₹242 without an error 😳 #shorts",
+   "text": "Somebody adds one column, and VLOOKUP reads the buying price. XLOOKUP and INDEX-MATCH stay right. Free practice file in the full video.",
    "tags": [
-    "excel",
     "vlookup",
     "xlookup",
+    "excel",
     "exceltips",
-    "office"
+    "python"
    ],
    "say": [
-    "एक कॉलम जोड़ा, और मुनाफ़ा ज़ीरो!",
-    "दुकान का बिल था पंद्रह सौ सड़सठ रुपये।",
-    "भाव वाली शीट में एक नया कॉलम आया।",
-    "और बिल हो गया तेरह सौ पच्चीस। कोई एरर भी नहीं!",
-    "वी-लुकअप कॉलम गिनता है। लिखा था — पाँचवाँ कॉलम।",
-    "अब पाँचवें नंबर पर ख़रीद का भाव आ गया।",
-    "दो फ़ॉर्मूले फिर भी सही रहे। कौन-से?",
-    "पूरा वीडियो और फ़्री फ़ाइल हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+    "एक नया कॉलम, और बिल ग़लत!",
+    "तीन फ़ॉर्मूले, तीनों का जवाब एक, पंद्रह सौ सड़सठ।",
+    "अब भाव वाली शीट में एक कॉलम जोड़ा।",
+    "वी-लुकअप का बिल दो सौ बयालीस रुपये कम। कोई एरर नहीं!",
+    "क्योंकि वो कॉलम गिनता है, और पाँचवाँ अब ख़रीद का भाव है।",
+    "एक्स-लुकअप कॉलम को पकड़कर रखता है। वो सही रहा।",
+    "अपनी फ़ाइल में वी-लुकअप है? आज ही जाँच लीजिए।",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "One column. Zero profit",
-    "The bill: ₹1,567",
-    "A new column in the price sheet",
-    "Now ₹1,325. No error!",
-    "VLOOKUP counts: column 5",
-    "Column 5 is now the buying price",
-    "Two formulas stayed right",
-    "Full video + free file"
+    "One new column, wrong bill",
+    "Three formulas, one answer",
+    "A new column: Shelf",
+    "₹242 less. No error!",
+    "VLOOKUP counts columns",
+    "XLOOKUP holds the column",
+    "Check your own file",
+    "Full video + free code"
    ],
    "shots": [
     [
-     "open",
-     "zero"
+     "bad"
     ],
     [
-     "open",
-     "ins"
+     "all3"
     ],
     [
-     "ins",
-     "cols"
+     "col"
     ],
     [
-     "zero",
-     "bills"
+     "bill"
     ],
     [
-     "run",
-     "count"
+     "why"
     ],
     [
-     "cols",
-     "nil"
+     "f"
     ],
     [
-     "cine2",
-     "cine3"
+     "all3"
     ],
     [
-     "live",
-     "repo"
+     "found"
     ]
    ]
   },
   {
    "n": 2,
-   "kind": "value",
-   "title": "VLOOKUP: never forget this one word ⚠️ #shorts",
-   "text": "Without FALSE, VLOOKUP may take a nearby code. In our test salt got the price of rice.",
+   "kind": "mistake",
+   "title": "Tea for ₹480? The VLOOKUP mistake 🍵 #shorts",
+   "text": "Without FALSE, VLOOKUP believes that your list is in order, and takes a code that is near. One word repairs it.",
    "tags": [
-    "excel",
     "vlookup",
+    "excel",
     "excelformula",
     "exceltips",
-    "hindi"
+    "learnexcel"
    ],
    "say": [
-    "नमक का भाव चार सौ अस्सी रुपये?",
-    "असली भाव है अट्ठाईस रुपये।",
-    "वी-लुकअप ने चावल का भाव उठा लिया!",
-    "क्योंकि अंत में एक शब्द नहीं लिखा था।",
-    "वो शब्द है — फ़ॉल्स। यानी बिल्कुल वही कोड चाहिए।",
-    "फ़ॉल्स लिखते ही सही भाव आ गया, अट्ठाईस।",
-    "पर एक फ़ॉर्मूले में फ़ॉल्स लिखना ही नहीं पड़ता।",
-    "पूरा वीडियो और फ़्री फ़ाइल हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+    "चाय चार सौ अस्सी रुपये? सच में?",
+    "एक्सेल ने कहा, वी-लुकअप से।",
+    "पर लिस्ट में चाय दो सौ साठ की है।",
+    "चार सौ अस्सी तो चावल का भाव है!",
+    "फ़ॉर्मूले में आख़िरी हिस्सा छूट गया था, फ़ॉल्स।",
+    "फ़ॉल्स लिखा, और चाय दो सौ साठ।",
+    "फ़ॉल्स मतलब, बिल्कुल वही कोड। याद रखिए।",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "Salt for ₹480?",
-    "The real price: ₹28",
-    "VLOOKUP took the price of rice",
-    "One word was missing",
+    "Tea for ₹480?",
+    "VLOOKUP says so",
+    "The list says ₹260",
+    "₹480 is rice!",
+    "The 4th part is missing",
+    "FALSE → ₹260 ✓",
     "FALSE = exactly this code",
-    "With FALSE: ₹28",
-    "One formula does not need it",
-    "Full video + free file"
+    "Full video + free code"
    ],
    "shots": [
     [
-     "rice",
-     "salt"
+     "wrong"
     ],
     [
-     "salt",
-     "list"
+     "type"
     ],
     [
-     "rice",
-     "strike"
+     "tea"
     ],
     [
-     "strike",
-     "list"
+     "rice"
     ],
     [
-     "parts",
-     "strike"
+     "wrong"
     ],
     [
-     "salt",
-     "count"
+     "ok"
     ],
     [
-     "exact",
-     "fly"
+     "false"
     ],
     [
-     "live",
-     "repo"
+     "found"
     ]
    ]
   },
   {
    "n": 3,
-   "kind": "teaser",
-   "title": "The code is there, but Excel cannot find it 🤯 #shorts",
-   "text": "VLOOKUP, INDEX-MATCH and XLOOKUP all failed on the same cell. The reason is something you cannot see.",
+   "kind": "trick",
+   "title": "13 lines of Python check every Excel file 🩺 #shorts",
+   "text": "Your own doctor for Excel: it looks through a whole folder and warns about every VLOOKUP without FALSE.",
    "tags": [
+    "python",
     "excel",
-    "exceltips",
-    "vlookup",
-    "xlookup",
-    "trim"
+    "automation",
+    "openpyxl",
+    "learntocode"
    ],
    "say": [
-    "एक्सेल में कोड है, फिर भी नहीं मिला!",
-    "वी-लुकअप फ़ेल। इंडेक्स-मैच भी फ़ेल।",
-    "एक्स-लुकअप ने भी कहा — नॉट फ़ाउंड।",
-    "ग़लती आँख से दिखती ही नहीं।",
-    "इस कोड के ठीक बाद एक ख़ाली जगह छिपी है, यानी स्पेस।",
-    "एक छोटा फ़ंक्शन इसे हटा देता है — ट्रिम।",
-    "और आपके कौन-से वी-लुकअप ख़तरे में हैं? उसके लिए एक फ़्री टूल है।",
-    "पूरा वीडियो और फ़्री फ़ाइल हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
+    "तेईस फ़ॉर्मूले, तीन ख़तरनाक!",
+    "पुरानी एक्सेल फ़ाइलों में कौन ढूँढेगा? पाइथन।",
+    "तेरह लाइनें, हर फ़ाइल, हर शीट, हर सेल।",
+    "जहाँ वी-लुकअप है, उसका पता छाप दो।",
+    "और जहाँ फ़ॉल्स नहीं, वहाँ चेतावनी।",
+    "चार फ़ाइलें, एक सेकंड, तीन ख़तरे मिले।",
+    "आपकी फ़ाइलों में कितने निकलेंगे? कमेंट कीजिए।",
+    "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "The code is there. Not found!",
-    "VLOOKUP ✗  INDEX-MATCH ✗",
-    "XLOOKUP: Not found",
-    "You cannot see the mistake",
-    "A hidden space after the code",
-    "TRIM removes it",
-    "Which VLOOKUPs are at risk?",
-    "Full video + free file"
+    "23 formulas, 3 dangerous",
+    "Who checks old files?",
+    "13 lines of Python",
+    "Print the address",
+    "No FALSE? Warn!",
+    "3 dangers in one second",
+    "How many in yours?",
+    "Full video + free code"
    ],
    "shots": [
     [
-     "dcell",
-     "fail"
+     "found"
     ],
     [
-     "fail",
-     "failx"
+     "bill"
     ],
     [
-     "failx",
-     "nf"
+     "code"
     ],
     [
-     "fail",
-     "dcell"
+     "code"
     ],
     [
-     "dcell",
-     "failx"
+     "warn"
     ],
     [
-     "trim",
-     "back"
+     "found"
     ],
     [
-     "doc",
-     "cine1"
+     "check"
     ],
     [
-     "live",
-     "repo"
+     "all3"
     ]
    ]
   }

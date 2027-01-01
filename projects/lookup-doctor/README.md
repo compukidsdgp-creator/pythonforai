@@ -1,4 +1,15 @@
-# Lookup Doctor: XLOOKUP vs VLOOKUP vs INDEX-MATCH
+# XLOOKUP vs VLOOKUP vs INDEX-MATCH, and your own Lookup Doctor
+
+**The lesson of the video is in [build_it](build_it): you type the three formulas into `shop.xlsx`, break the file with one new column, and write `my_doctor.py`, 13 lines.**
+
+```
+python my_doctor.py    # looks through the folder office: 23 VLOOKUPs, 3 without FALSE
+python check_me.py     # 7 checks: it calculates your formulas itself and gives your doctor an unknown file
+```
+
+You need Excel 2021 or newer, Microsoft 365 or LibreOffice 24.8 or newer, and for the last part Python 3.9 or newer with `pip install -r build_it/requirements.txt`.
+
+## The larger tool and the practice file with all three ways
 
 A practice file with the same lookup done in three ways, and a small Python tool that finds risky VLOOKUPs in your own Excel files.
 

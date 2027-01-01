@@ -1,0 +1,79 @@
+{
+ "hook": [
+  "Three formulas, one bill. All three say, fifteen hundred and sixty-seven.",
+  "Now a new column goes into the price sheet, Shelf. And look! The bill with VLOOKUP is two hundred and forty-two rupees too low. No error!",
+  "Today you write all three yourself. And at the end, thirteen lines of Python that find such dangers in a whole folder."
+ ],
+ "intro": [],
+ "ready": [
+  "Take the ZIP from the description, extract it, and double-click start here. Then open shop dot xlsx.",
+  "You need a new Excel, twenty twenty-one or later. You don't have it? Then LibreOffice, it's free. We open that one in this video."
+ ],
+ "shop": [
+  "One sheet has twelve things, with code, name and prices. The other sheet is the bill, with only the code and the quantity. Your formula must bring the price."
+ ],
+ "one": [
+  "Step one, VLOOKUP. What to find, A two. In which sheet, Prices, from A to E. And which column, the fifth.",
+  "The price of tea is here, four hundred and eighty rupees!",
+  "Wait. Is tea that expensive? Let's look at the price sheet. Tea is two hundred and sixty. And four hundred and eighty? That's rice!",
+  "We left out the last part. Then Excel believes that the list is in order, and it takes a code that is near."
+ ],
+ "two": [
+  "Step two, the repair. Write FALSE at the end, it means exactly this code. And now, two hundred and sixty.",
+  "Mark all five rows, Control D, and the formula fills down. The bill is fifteen hundred and sixty-seven."
+ ],
+ "flow": [
+  "Now see the whole journey. A code leaves the bill. There are three ways, VLOOKUP, INDEX-MATCH and XLOOKUP. All three look for the same code in the sheet Prices.",
+  "The price comes back, and it makes your total. And your Python reads the formulas of all the files, and warns you."
+ ],
+ "three": [
+  "Step three, INDEX-MATCH. It's a team of two. MATCH says in which row the code is. INDEX brings the price from that row.",
+  "We didn't have to count columns here. We chose the price column itself. And the bill is the same, fifteen hundred and sixty-seven."
+ ],
+ "four": [
+  "Step four, XLOOKUP. What to find, where to find it, and which column you want. No FALSE needed. And if the code isn't there, your own message, Not found.",
+  "Let's test it, with a code that doesn't exist. The first two show an error, and XLOOKUP says clearly, Not found. But be careful, the total simply leaves that item out."
+ ],
+ "five": [
+  "Step five, the real test. A new column in Prices, after the name. In an office this happens every day.",
+  "And the VLOOKUP bill is thirteen hundred and twenty-five! The other two, fifteen hundred and sixty-seven.",
+  "See why. The table became larger, but the five stayed five. Now the fifth column is the buying price. The shop sells without a profit, and the sheet says nothing.",
+  "Look at XLOOKUP, E became F by itself. It doesn't count the column, it holds on to it."
+ ],
+ "run": [
+  "One code travels. K one hundred and four, that's tea. XLOOKUP looks for it in the code column, and brings the selling price, two hundred and sixty.",
+  "The same code with VLOOKUP. The code is found, then it counts, one, two, three, four, five. And it gets the buying price, two hundred and fifteen.",
+  "The total is wrong by two hundred and forty-two rupees. And this is the warning that your Python will give now."
+ ],
+ "six": [
+  "Step six. How many VLOOKUPs are in your old files, who'll count them? Python! In VS Code, a new file, my doctor dot py.",
+  "Every file in the folder office, every sheet, every row, every cell. If a formula has VLOOKUP in it, print its address.",
+  "Four files, twenty-three VLOOKUPs. In one second!"
+ ],
+ "seven": [
+  "Now the real danger. No FALSE in the formula? Then change the note. Three new lines, and the note in print.",
+  "Three of twenty-three. These three formulas can show a wrong price today, and nobody knows!"
+ ],
+ "help": [
+  "It doesn't work? Look at these five things. The most common is the comma. Some computers want a semicolon instead."
+ ],
+ "check": [
+  "Save the file, close it, and run check me dot py.",
+  "It calculates each of your formulas itself, and gives your doctor an unknown file. Six of seven means, all is right!"
+ ],
+ "choose": [
+  "So which one? A new Excel or Google Sheets, then XLOOKUP. If the file must open in an old Excel too, INDEX-MATCH.",
+  "And if you find a VLOOKUP, don't panic. Look for FALSE, and after a new column, check the column number."
+ ],
+ "own": [
+  "Now your own files. Put copies of them into the folder office, and run the doctor. It only reads, it changes nothing. And never put customer data into an AI chat."
+ ],
+ "challenge": [
+  "Now it's your turn. In the sheet Bought, lentils were bought three times. You want the newest price, so XLOOKUP, but from the bottom up.",
+  "Minus one in the sixth part. If check me says seven of seven, tell us in the comments."
+ ],
+ "outro": [
+  "A good formula isn't the one that's right today. It's the one that's still right tomorrow, when somebody else touches the file.",
+  "Next, an Excel report that's ready every morning, made by Python itself. Subscribe, and tell us, how many dangers did your doctor find?"
+ ]
+}
