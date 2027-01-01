@@ -35,4 +35,4 @@ Start the teacher's voice (myvoice.yml) first: it needs about 40 minutes.
 
 **App Pad, 1 Jan evening:** Enter after a colon was broken on Android (found by the real run), repaired; the whole lesson then ran through on Android 14 and in pad-test. NOT published: wait for a clear yes of the owner.
 
-**App Pad is online since 1 Jan, 10:50 PM** (owner's yes, 10:28 PM): pythonforai.in/pad.
+**App Pad is online since 1 Jan, 10:35 PM** (owner's yes, 10:28 PM): pythonforai.in/pad.

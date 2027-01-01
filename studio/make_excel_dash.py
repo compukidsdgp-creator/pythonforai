@@ -78,15 +78,15 @@ S.append(scene("three", FL.here("sales", "sums") + left("three", piece("three", 
 
 # ---- step 4 and the mistake
 S.append(scene("four", FL.here("sums") + left("four", piece("four", 0, at("4: typing"), at("4: typed"), CODE)) + n1(60, f"column F: the money<br>{mono('=SUM(Sales!F:F)')}", 0, "बिक्री", 1, YEL) + n1(240, f"column D: the units<br>{mono('=SUM(Sales!D:D)')}", 0, "चीज़ें", 1, CYA) +
-    xl("four", piece("four", 1, at("4: seen"), at("4: seen") + 4, [1043, 130, 620]), g(1, d=0)) + n1(80, "₹8,23,70,600 ✓", 1, "सही", None, GRN, 54) + n1(220, "Units sold: 0", 1, "ज़ीरो", None, RED, 66) + typing("four", "4_totals", 1, 8) + pause("Pause and type", "z-index:13"), 4))
+    xl("four", piece("four", 1, at("4: seen"), at("4: seen") + 4, XL), g(1, d=0)) + n1(80, "₹8,23,70,600 ✓", 1, "सही", None, GRN, 54) + n1(220, "Units sold: 0", 1, "ज़ीरो", None, RED, 66) + typing("four", "4_totals", 1, 8) + pause("Pause and type", "z-index:13"), 4))
 col = lambda side, c, t, rows: f'<div class="col {side}" style="border-color:{c}"><small>{t}</small>{"".join(f"<p>{r}</p>" for r in rows)}</div>'
-S.append(scene("zero", xl("zero", piece("zero", 0, at("4: text"), at("4: text") + 5, [1043, 130, 620]), g(0, d=0, until=1)) + n1(80, "Money ✓", 0, "पैसा", 1, GRN, 50) + n1(200, "Units 0", 0, "गिनती", 1, RED, 50) + n1(380, "Look at column D", 0, "कॉलम", 1, YEL, 56) +
+S.append(scene("zero", xl("zero", piece("zero", 0, at("4: text"), at("4: text") + 5, XL), g(0, d=0, until=1)) + n1(80, "Money ✓", 0, "पैसा", 1, GRN, 50) + n1(200, "Units 0", 0, "गिनती", 1, RED, 50) + n1(380, "Look at column D", 0, "कॉलम", 1, YEL, 56) +
     f'<div class="cols" {g(1, d=0, until=2)}>' + col("l", RED, "What we have", ["24", "12", "34"]) + col("r", GRN, "What a number looks like", ["24", "12", "34"]) + f'<div class="verdict" {pop(1, "शब्द")}>On the left side: <b>text</b>, not a number</div><div class="verdict" style="top:830px;border-color:{CYA}" {pop(1, "टेक्स्ट ही")}>A CSV file holds only text</div></div>' +
     f'<div class="two2" {g(2, d=0)}><div style="border-color:{GRN}" {pop(2, d=.1)}><pre>=D2*E2</pre><h3>2,35,200</h3><p>× takes text as a number</p></div><div style="border-color:{RED}" {pop(2, "सम")}><pre>=SUM(D2:D145)</pre><h3>0</h3><p>SUM leaves text cells out</p></div><b {pop(2, "एरर")}>No error message. Just a wrong answer</b></div>', 4))
 
 # ---- step 5
 S.append(scene("five", FL.here("py", "sales") + left("five", piece("five", 0, at("5: typing"), at("5: typed"), CODE, share=(0, .7))) + n1(60, f"{mono('if n > 1')}<br>not the headings", 0, "हेडिंग", 1, CYA) + n1(230, f"{mono('row[3:]')}<br>units and price", 0, "यूनिट्स", 1) + n1(400, f"{mono('int')} makes numbers", 0, "इन्ट", 1, GRN) +
-    xl("five", piece("five", 1, at("5: seen"), at("5: seen") + 3, [1043, 130, 620], share=(0, .45)) + piece("five", 1, at("5: numbers"), at("5: numbers") + 3, None, "दाईं", share=(0, .9)), g(1, d=0)) + n1(80, "4,134 ✓", 1, "चौंतीस", None, GRN, 70) + n1(250, "Numbers stand on the right", 1, "दाईं", None, YEL, 46) + typing("five", "5_repaired", 1) + pause("Pause and type", "z-index:13"), 5))
+    xl("five", piece("five", 1, at("5: seen"), at("5: seen") + 3, XL, share=(0, .45)) + piece("five", 1, at("5: numbers"), at("5: numbers") + 3, None, "दाईं", share=(0, .9)), g(1, d=0)) + n1(80, "4,134 ✓", 1, "चौंतीस", None, GRN, 70) + n1(250, "Numbers stand on the right", 1, "दाईं", None, YEL, 46) + typing("five", "5_repaired", 1) + pause("Pause and type", "z-index:13"), 5))
 
 # ---- step 6
 S.append(scene("six", FL.here("sums", "chart") + left("six", piece("six", 0, at("6: typing"), at("6: typed"), CODE)) + n1(60, "numbers: B5 to B8", 0, "नंबर", 1) + n1(180, "names: A5 to A8", 0, "नाम", 1, CYA) + n1(300, "place: D1", 0, "जगह", 1, GRN) +
