@@ -234,11 +234,14 @@ def lesson():
     terminal()
     key("ctrl+c", 1.5)
     # the checker
+    key("f10", 1)                                              # the terminal as high as the window
     command("python check_me.py", "c")
     time.sleep(3)
     event("c: result")
     shot("c")
     time.sleep(9)
+    terminal()
+    key("f10", 1)
     # our real files on GitHub, as everybody sees them
     go("github.com/compukidsdgp-creator/pythonforai/tree/main/projects/evening-website/build_it/my_site", "g")
     time.sleep(9)
