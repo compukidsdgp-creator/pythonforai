@@ -90,63 +90,63 @@
    "Nobody touches the keyboard"
   ],
   [
-   27,
+   26,
    "Get ready"
   ],
   [
-   43,
+   45,
    "Step 1: read the list"
   ],
   [
-   66,
+   67,
    "The complete flow"
   ],
   [
-   84,
+   86,
    "Step 2: only the last day"
   ],
   [
-   101,
+   105,
    "The mistake that waits"
   ],
   [
-   128,
+   134,
    "Step 3: the repair"
   ],
   [
-   145,
+   152,
    "Step 4: the Excel report"
   ],
   [
-   172,
+   179,
    "Step 5: send it"
   ],
   [
-   194,
+   201,
    "Step 6: every morning"
   ],
   [
-   221,
+   230,
    "If it does not work"
   ],
   [
-   239,
+   249,
    "Is it really right?"
   ],
   [
-   258,
+   268,
    "One morning from the inside"
   ],
   [
-   281,
+   292,
    "Your own list"
   ],
   [
-   300,
+   313,
    "Your turn"
   ],
   [
-   319,
+   332,
    "The next step"
   ]
  ],
@@ -157,5 +157,5 @@
  "turn": "Put your own list into sales.csv and choose your time. Then share at what time your report comes.",
  "share": "My Excel report now makes itself every morning, with 15 lines of Python: ",
  "needs": "VS Code, Python 3.9+, and Excel or LibreOffice",
- "seconds": 336
+ "seconds": 350
 }

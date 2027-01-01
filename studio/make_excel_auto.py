@@ -76,7 +76,7 @@ S.append(scene("four", FL.here("py", "xls") + left("four", piece("four", 0, at("
 
 # ---- step 5
 S.append(scene("five", FL.here("send", "phone") + left("five", piece("five", 0, at("5: typing"), at("5: typed"), CODE, share=(0, .8))) + full("five", piece("five", 1, at("5: run") - .8, at("5: phone") + 5, ALL, share=(0, .5)), g(1, d=0)) + n1(60, f"line 3:<br>{mono('from send import send')}", 0, "इम्पोर्ट", 1, CYA) + n1(240, "last line: the file<br>and the text", 0, "फ़ाइल", 1, GRN) +
-    note(860, "Practice phone. With a bot: real Telegram", pop(1, "प्रैक्टिस"), YEL, x=700, w=1000, size=40) + listing("5_send", g(1, d=round(LEN["five", 1] - .3, 2))) + pause("Pause and type", "z-index:13"), 5))
+    note(860, "With a bot: real Telegram", pop(1, "प्रैक्टिस"), YEL, x=450, w=700, size=40) + listing("5_send", g(1, d=round(LEN["five", 1] - .3, 2))) + pause("Pause and type", "z-index:13"), 5))
 
 # ---- step 6: the clock
 S.append(scene("six", FL.here("clock", "py") + left("six", piece("six", 0, at("6: run") - .4, at("6: run") + 4, CODE, share=(0, .5)) + piece("six", 0, at("6: done") - 1, at("6: done") + 4, CODE, share=(.5, 1)), h=1010) + full("six", piece("six", 1, at("6: desktop") + .5, at("6: desktop") + 3, ALL, share=(0, .5)) + piece("six", 1, at("6: desktop") + 3, ARR - 1.2, None, "अब हाथ", share=(0, .4), label=f"{round(ARR - at('6: desktop') - 4)} seconds") + piece("six", 2, ARR - 1, ARR + 5, None, share=(0, .7)), g(1, d=0)) +
@@ -90,7 +90,7 @@ S.append(scene("check", FL.here("py") + left("check", piece("check", 0, at("c: r
     n1(400, "6 of 7: it is right,<br>after the 13th, too", 1, "छह", None, GRN, 50) + n1(620, "7 = your challenge", 1, "सातवाँ", None, YEL, 46), 6))
 
 # ---- one morning, from the inside
-S.append(scene("run", FL.run("run", [(0, "शेड्यूलर", "t", "07:13", "awake"), (0, "लिस्ट", "r", "48 rows", "48 sales"), (1, "एक्सेल", "w", "13 February", "₹11,810"), (1, "सेंड", "s", "report.xlsx", "file + text"), (2, "फ़ोन", "p", "13 February: 11,810 rupees", "📗 report.xlsx")], head="One morning, from the inside"), 6))
+S.append(scene("run", FL.run("run", [(0, "शेड्यूलर", "t", "07:13", "awake"), (0, "लिस्ट", "r", "48 rows", "48 sales"), (1, "चार", "w", "13 February", "₹11,810"), (1, "सेंड", "s", "report.xlsx", "file + text"), (2, "फ़ोन", "p", "13 February: 11,810 rupees", "📗 report.xlsx")], head="One morning, from the inside"), 6))
 
 card = lambda i, ic, t, p, a: f'<div class="sc" style="top:{270 + i * 210}px" {a}><em>{ic}</em><div><h3>{t}</h3><p>→ {p}</p></div></div>'
 S.append(scene("own", ch("YOUR OWN LIST", "The same program, your numbers") + card(0, "🧾", "Date, Product, Units, Price", "new sales go to the end of the list", pop(0, "वही")) + card(1, "📊", "A Google Sheet", "publish it as CSV, and its link into read_csv(...), day first", pop(0, "गूगल")) + card(2, "☁️", "Laptop off? GitHub Actions", "free, in the same project. No names of customers!", pop(1, "गिटहब")), 6))

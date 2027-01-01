@@ -1,8 +1,8 @@
 {
  "hook": [
   "Nobody touches the keyboard. And look, the report is here!",
-  "Yesterday's sales, and an Excel file with a chart. Python made it, and the computer started it at the right time. Today you write that Python, only fifteen lines.",
-  "But be careful. There's a mistake on the way that is silent for twelve days, and stops everything on the thirteenth."
+  "Yesterday's sales, and an Excel file with a chart. Python made it, and the computer started it on time. That Python you write today, just fifteen lines.",
+  "But careful. One mistake is silent for twelve days. Then it stops everything."
  ],
  "intro": [],
  "ready": [
@@ -12,7 +12,7 @@
  "one": [
   "Step one. Pandas is a library that reads tables. It reads the whole list of sales in one line.",
   "Units times price, and every row has its money. Then the sum, and print.",
-  "Run it in the terminal. The sales of all days, one hundred thousand, three hundred and eighty rupees!"
+  "Run it. All days, one hundred thousand, three hundred and eighty rupees!"
  ],
  "flow": [
   "See the whole journey. The sales are written in sales dot CSV. Your Python reads it, and makes an Excel report.",
@@ -29,7 +29,7 @@
  ],
  "three": [
   "Step three, the repair. Tell it the format of the date. First the day, then the month, then the year.",
-  "The thirteenth of February, eleven thousand, eight hundred and ten rupees. Now the day and the money are right."
+  "Thirteenth of February, eleven thousand, eight hundred and ten rupees. Now it's right."
  ],
  "four": [
   "Step four, Excel. Group by gives the money of every product, and of every day. Tail seven means the last seven days.",
@@ -54,7 +54,7 @@
  ],
  "run": [
   "One morning, from the inside. It's time, and the scheduler wakes your Python. It asks for the list, and all the rows come.",
-  "The last day, the thirteenth of February. Four products, eleven thousand, eight hundred and ten rupees. The Excel file is made, and send gets it.",
+  "The last day has four products, eleven thousand, eight hundred and ten rupees. The Excel file is made, and send gets it.",
   "The phone rings, and you read it with your tea. Tomorrow the same again, without you."
  ],
  "own": [
