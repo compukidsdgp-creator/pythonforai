@@ -10,7 +10,7 @@ on:
     - cron: "41 1,7,13,19 * * *"
   push:
     branches: [main]
-    paths: ["admin/**", "posting/**", "promote/**", "seo/**", "learn/**", "blog/posts/**", "website/sitemap.xml", "tools/admin/**", "tools/drive/**", "tools/seo/**", "plan/language*", "tools/comments/**", ".github/workflows/admin.yml"]
+    paths: ["admin/**", "posting/**", "promote/**", "seo/**", "learn/**", "blog/posts/**", "website/sitemap.xml", "tools/admin/**", "tools/drive/**", "tools/seo/**", "plan/language*", "tools/comments/**", "studio/assets/**_thumb.jpg", ".github/workflows/admin.yml"]
 permissions:
   contents: write
   actions: read
@@ -73,6 +73,8 @@ jobs:
       - name: Collect the site
         run: |
           mkdir -p _site && cp -r admin _site/admin && cp /tmp/data/vault.json _site/admin/
+          mkdir -p _site/admin/thumbs          # the thumbnails, small, for the approval list
+          for f in studio/assets/*_thumb.jpg studio/assets/thumbs/pfa_*_thumb.jpg; do cp "$f" "_site/admin/thumbs/$(basename "$f" _thumb.jpg).jpg"; done
           python3 learn/release.py preview _site/admin/lessons     # the finished lessons, for a look before approval; hidden from Google
           echo '<!DOCTYPE html><meta http-equiv="refresh" content="0;url=https://pythonforai.in/"><title>Python for AI</title><a href="https://pythonforai.in/">pythonforai.in</a>' > _site/index.html
       - uses: actions/upload-pages-artifact@v3

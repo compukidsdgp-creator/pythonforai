@@ -1,0 +1,14 @@
+# New thumbnails with the owner's picture (asked for on 2 Jan 2027, 12:31 AM)
+"Please blend my image in the thumbnails ... after doing comparative analysis of most successful channel videos with higher views ... show me one sample. and in admin show the thumbnails against all review videos."
+
+**Study (2 Jan, `tools/yt/thumb_study.py`, official YouTube data):** 15 channels of our niche, the newest 200 uploads each, the 8 long videos with the most views against the usual view count of the same channel, and 4 weak ones. Looked at the 48 strongest and 60 weak ones.
+- 46 of the 48 strongest show the teacher's face, large, mostly on the right. But most weak ones do, too: a face is the habit of the niche and makes a channel known, it does not make views alone.
+- The strongest have one main word that can be read at once (Python, SQL, RAG, Claude AI), 2 to 5 words together, one of them in a box of another colour.
+- One object or sign, not five. Strong contrast: yellow and black, or dark with one bright colour. A light line around the person.
+- The weak ones have more small text, lists, several people, or a topic for few people.
+- The topic counts most: full courses for beginners are far ahead.
+
+**Our pattern:** dark side left with 2 to 4 very large words, one in a yellow box; one object; the owner right on yellow rays, face about 40% of the height; small brand top left; nothing important bottom right (there YouTube puts the length). Must be readable at 168 x 94. The words add something to the title and promise nothing that the video does not show.
+- **His picture:** only cut out, the face is never changed, no new expression, no other clothes. The silver play button in the background of his picture stays out (it is an award of YouTube). The cut-out is not in the repository (`studio/private/`, ignored); it is made again from his picture in the chat with rembg (isnet-general-use).
+- Sample: `studio/assets/thumbs/jarvis_v2_thumb.html`. **Waits for his yes. Then the same pattern for all videos**, and after the start "Test & compare" in YouTube Studio with the old one.
+- Ask once for 3 or 4 more photos (pointing left, smiling, surprised): the same picture on every video becomes boring.

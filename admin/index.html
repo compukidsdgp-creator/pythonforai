@@ -17,6 +17,7 @@ button{font:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;white-space:nowrap}
 .brand img{height:32px;width:auto}
+.thumb{display:block;padding:0;border:0;background:none;margin:0 auto 8px 0;width:240px;max-width:100%}.thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid #8884}
 .brand b{color:var(--yellow)}
 #login{min-height:100vh;display:grid;place-items:center;padding:20px}
 #login form{width:min(380px,100%);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px}
@@ -143,7 +144,10 @@ function actions(v){
   else if(v.stage==='Your approval') b=`${reels}<button data-do="${all?'approve_all':'approve'}" data-id="${esc(v.id)}">Approve${all?' video and reels':''}</button>`;
   else if(all) b=`${reels}<button data-do="approve_all" data-id="${esc(v.id)}">Approve reels</button>`;
   else if(v.stage==='Approved') b=`<button class="quiet" data-do="undo" data-id="${esc(v.id)}">Undo approval</button>`;
-  return `<span class="act">${view}${b}</span>`;
+  // the picture that YouTube will show: for every video that waits for a decision, and for the approved ones before they are posted
+  const shown=(v.stage==='Your approval'||v.stage==='Approved')&&v.steps&&v.steps[D.tracker.step_names.indexOf('Thumbnail')],pic=`thumbs/${encodeURIComponent(v.id)}.jpg?d=${encodeURIComponent(D.built||v.finished||'')}`;
+  const thumb=shown?`<a class="thumb" href="${pic}" target="_blank" rel="noopener"><img src="${pic}" alt="Thumbnail of ${esc(v.title)}" width="240" height="135" loading="lazy"></a>`:'';
+  return `${thumb}<span class="act">${view}${b}</span>`;
 }
 function say(t){const e=$('#say');e.textContent=t;e.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>e.hidden=true,9000)}
 async function decide(id,decision){

@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}body{width:1280px;height:720px;overflow:hidden;background:#0a1020;font-family:Inter,sans-serif;color:#fff;position:relative}
+.l{position:absolute;inset:0;background:radial-gradient(700px 520px at 30% 45%,#1d3f86 0%,transparent 70%),#0a1020}
+.y{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 74% 56%,#ffdc4d 0 6deg,#ffc91f 6deg 12deg);clip-path:polygon(61% 0,100% 0,100% 100%,49% 100%)}
+.edge{position:absolute;inset:0;background:#fff;clip-path:polygon(60.2% 0,61.2% 0,49.2% 100%,48.2% 100%)}
+.me{position:absolute;right:-74px;bottom:-62px;height:742px;filter:drop-shadow(0 0 24px #0009)}
+h1{position:absolute;left:44px;top:70px;font:900 176px/1 'Inter Display',Inter;letter-spacing:-8px;text-shadow:0 8px 0 #000a}
+h2{position:absolute;left:44px;top:272px;background:#ffd43b;color:#0a1020;font:900 92px/1 'Inter Display',Inter;letter-spacing:-3px;padding:16px 26px 20px;border-radius:16px;transform:rotate(-2deg);box-shadow:0 14px 34px #000a}
+.ring{position:absolute;left:70px;top:440px}.hi{position:absolute;left:336px;top:512px;font:900 62px/1.1 'Noto Sans Devanagari';color:#fff;text-shadow:0 5px 0 #000a}
+.brand{position:absolute;left:46px;top:22px;display:flex;align-items:center;gap:10px;font:800 24px Inter}.brand img{width:36px}.brand i{font-style:normal;color:#ffd43b;margin-left:-4px}
+</style></head><body><div class="l"></div><div class="y"></div><div class="edge"></div>
+<div class="brand"><img src="../brand/logo_v2.png">Python for <i>AI</i></div>
+<h1>JARVIS</h1><h2>NO INTERNET</h2><svg class="ring" width="260" height="260" viewBox="-130 -130 260 260"></svg>
+<div class="hi">हिंदी में</div><img class="me" src="../../private/owner_line.png">
+<script>const s=document.querySelector('.ring');let h='<circle r="78" fill="#0d2347" stroke="#4ade80" stroke-width="8"/>';for(let i=0;i<48;i++){const a=i*Math.PI/24,r=92+8+22*Math.abs(Math.sin(i*1.7)*Math.cos(i*.6));h+=`<line x1="${92*Math.cos(a)}" y1="${92*Math.sin(a)}" x2="${r*Math.cos(a)}" y2="${r*Math.sin(a)}" stroke="#4ade80" stroke-width="7" stroke-linecap="round"/>`}
+h+='<g fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"><path d="M-50 -10Q0 -54 50 -10M-28 14Q0 -10 28 14"/><circle cy="36" r="5" fill="#fff"/></g><path d="M-48 50L48 -50" stroke="#ff3b3b" stroke-width="17" stroke-linecap="round"/>';s.innerHTML=h</script></body></html>
