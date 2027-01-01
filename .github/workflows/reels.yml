@@ -32,6 +32,13 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - run: python3 tools/posting/reels.py check "$VIDEO_ID"
+      - name: The raw screen film comes from the private Drive folder
+        if: ${{ hashFiles(format('studio/film/{0}/log.json', inputs.video)) != '' && hashFiles(format('studio/film/{0}/film.mp4', inputs.video)) == '' }}
+        env:
+          DRIVE_CLIENT_ID: ${{ secrets.DRIVE_CLIENT_ID }}
+          DRIVE_CLIENT_SECRET: ${{ secrets.DRIVE_CLIENT_SECRET }}
+          DRIVE_REFRESH_TOKEN: ${{ secrets.DRIVE_REFRESH_TOKEN }}
+        run: python3 tools/drive/drive.py download "film_$VIDEO_ID.mp4" "studio/film/$VIDEO_ID/film.mp4"
       - run: python3 studio/cut_reels.py "$VIDEO_ID" "$RUNNER_TEMP/reels"
       - run: python3 tools/posting/reels.py save "$VIDEO_ID" "$RUNNER_TEMP/reels"
       - name: Refresh the admin and tell the owner

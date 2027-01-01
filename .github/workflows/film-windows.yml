@@ -50,13 +50,23 @@ jobs:
           (New-Object -ComObject Shell.Application).MinimizeAll()
       - run: for i in 1 2 3; do python "studio/record/film_$VIDEO.py" && exit 0; echo "take $i was not good"; done; exit 1
         env: {HF_TOKEN: "${{ secrets.HF_TOKEN }}"}
+      - name: The film goes to the private Drive folder, only the log and the pictures go to the repository
+        env:
+          DRIVE_CLIENT_ID: ${{ secrets.DRIVE_CLIENT_ID }}
+          DRIVE_CLIENT_SECRET: ${{ secrets.DRIVE_CLIENT_SECRET }}
+          DRIVE_REFRESH_TOKEN: ${{ secrets.DRIVE_REFRESH_TOKEN }}
+        run: |
+          for f in studio/film/*/film.mp4; do
+            id=$(basename "$(dirname "$f")"); git diff --quiet HEAD -- "$f" && git ls-files --error-unmatch "$f" >/dev/null 2>&1 && continue
+            python tools/drive/drive.py upload "$f" "film_$id.mp4"
+          done
       - if: ${{ success() }}
         env: {TOKEN: "${{ github.token }}"}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git remote set-url origin "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY"
-          git add -f studio/film
+          git add -f studio/film ':!studio/film/*/film.mp4'
           git diff --cached --quiet && exit 0
           git commit -q -m "film: $VIDEO [skip ci]"
           for i in 1 2 3 4; do git pull -q --no-rebase -X ours origin main && git push -q && exit 0; git merge --abort 2>/dev/null || true; sleep 5; done

@@ -1,6 +1,7 @@
 """Private Google Drive storage for finished videos. Standard library only; errors never print tokens.
 
     python3 tools/drive/drive.py upload <file> <name>     create the file, or replace the one with that name
+    python3 tools/drive/drive.py download <name> <file>   get a file, for example the raw screen film of a video (film_<video id>.mp4)
     python3 tools/drive/drive.py list                     count the files
 
 Needs env DRIVE_CLIENT_ID, DRIVE_CLIENT_SECRET, DRIVE_REFRESH_TOKEN. Files stay private to the Drive owner:
@@ -86,12 +87,29 @@ def upload(path, name, tok, req=request):
     return bool(old)
 
 
+def download(name, path, tok, req=request, opener=urllib.request.urlopen):
+    f = folder(tok, req=req)
+    got = [x for x in find(tok, f"'{f}' in parents and trashed=false", req) if x["name"] == name] if f else []
+    if not got:
+        raise DriveError(f"{name} is not in the private folder")
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with opener(urllib.request.Request(f"{API}/{got[0]['id']}?alt=media", headers={"Authorization": "Bearer " + tok}), timeout=600) as r:
+            path.write_bytes(r.read())
+    except (urllib.error.URLError, TimeoutError):
+        raise DriveError("the file could not be downloaded") from None
+
+
 if __name__ == "__main__":
     if not configured():
         sys.exit("Drive is not set up: add " + ", ".join(KEYS))
     try:
         if sys.argv[1] == "upload":
             print("Replaced in Drive" if upload(sys.argv[2], sys.argv[3], token()) else "Saved to Drive")
+        elif sys.argv[1] == "download":
+            download(sys.argv[2], sys.argv[3], token())
+            print("Downloaded")
         else:
             print(len(listing(token())), "file(s) in the private folder")
     except DriveError as e:
