@@ -2,10 +2,11 @@ import json
 from pathlib import Path
 R=Path(__file__).resolve().parents[2]
 t={s['id']:s for s in json.load(open(R/'studio/build/pfa_phone_python/timeline.json'))['scenes']}
-at=lambda s,i,f: round(t[s]['steps'][i]+t[s]['lens'][i]*f-t[s]['start'],1)
+at=lambda s,i,f,d=1.9: round(t[s]['steps'][i]+min(t[s]['lens'][i]*f,max(0,t[s]['lens'][i]-d))-t[s]['start'],1)      # a shot runs on for 1.8 seconds: it must stay inside its line
+END_OF={"forty","sixty","friend","three"}; RUNS_ON={"party"}      # the last moment of a line, then the picture stands; the balloons go on into the next line
 AP=[135,0,810,1000]; CO=[0,0,1080,1000]
-V={"add":["hook",0,.95,AP],"chart":["hook",1,.95,AP],"code":["five",2,.6,[0,10,1150,900]],"pad":["ready",0,.95,CO],"one":["one",0,.97,[0,0,1080,620]],"start":["one",2,.8,[135,0,810,560]],"forty":["two",2,.97,[135,0,810,820]],"wrong":["two",3,.8,[135,0,810,820]],"line6":["why",1,.6,CO],"bag":["three",0,.95,CO],"sixty":["three",1,.97,[135,0,810,820]],"party":["yours",1,.97,AP],"m1":["yours",0,.35,CO],"m2":["yours",0,.65,CO],"m3":["yours",0,.97,CO],"friend":["six",1,.97,AP],"over":["five",1,.97,AP],"check":["proof",1,.6,CO],"three":["four",2,.98,AP]}
-views={k:[f"{v[0]}+{at(*v[:3])}",v[3],1.8] for k,v in V.items()}
+V={"add":["hook",0,.95,AP],"chart":["hook",1,.95,AP],"code":["five",2,.6,[0,10,1150,900]],"pad":["ready",0,.95,CO],"one":["one",0,.97,[0,0,1080,620]],"start":["one",2,.8,[135,0,810,560]],"forty":["two",2,.97,[135,0,810,820]],"wrong":["two",3,.8,[135,0,810,820]],"line6":["why",1,.6,CO],"bag":["three",0,.95,CO],"sixty":["three",1,.97,[135,0,810,820]],"party":["yours",1,.97,AP],"m1":["yours",2,.45,[1100,40,790,390]],"m2":["yours",2,.5,[1100,40,790,390]],"m3":["yours",2,.55,[1100,40,790,390]],"friend":["six",1,.97,AP],"over":["five",1,.97,AP],"check":["proof",1,.6,CO],"three":["four",2,.98,AP]}
+views={k:[f"{v[0]}+{at(*v[:3],.5 if k in END_OF else -9 if k in RUNS_ON else 1.9)}",v[3],.4 if k in END_OF else 1.8] for k,v in V.items()}
 END="पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
 rs=[
 dict(n=1,kind="hook",title="I wrote this Python app on my phone 📱🐍 #shorts",text="16 lines of Python, no laptop, nothing to install. It has a chart and lives inside a link. Free code, step by step in Hindi.",tags=["python","streamlit","mobilecoding","learntocode","pythonproject"],
