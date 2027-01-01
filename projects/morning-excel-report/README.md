@@ -4,6 +4,7 @@
 
 ```
 python my_report.py                 # reads the sales, makes report.xlsx, sends it to a practice phone (or your Telegram bot)
+python add_sales.py                 # two new days for the list, step 3 of the video
 python every_morning.py 07:13       # from now on every day at 7:13; "off" in the place of the time stops it
 python check_me.py                  # 7 checks with a list of sales that your program has never seen
 ```

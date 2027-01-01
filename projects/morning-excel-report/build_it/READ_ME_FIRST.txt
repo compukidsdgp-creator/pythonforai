@@ -15,7 +15,7 @@ BUILD
   4. Every morning by itself:       python every_morning.py 07:13
      No more:                        python every_morning.py off
 
-  Step 3 needs two new days of sales:  type new_sales.csv >> sales.csv     (Mac, Linux: cat new_sales.csv >> sales.csv)
+  Before step 3, two new days of sales:   python add_sales.py
 
   Is it right?   python check_me.py     (7 of 7 means that you solved the challenge, too)
   Mac, Linux: python3 in the place of python.
@@ -31,6 +31,7 @@ THE FIVE USUAL PROBLEMS
   4. FileNotFoundError: sales.csv
      Open the folder build_it in VS Code, not the folder above it.
   5. Nothing came in the morning
+     Was report.xlsx still open in Excel? Then the new one cannot be written. Close it.
      Was the computer on, and were you signed in? Search Windows for "Task Scheduler", look for "My morning report", right click, Run.
 
 REAL TELEGRAM, IF YOU WANT
@@ -42,6 +43,7 @@ REAL TELEGRAM, IF YOU WANT
 YOUR OWN LIST
   Save your list as CSV with the columns Date, Product, Units, Price, and put it here as sales.csv. New sales go to the end of the list.
   A Google Sheet: File, Share, Publish to web, choose the sheet and CSV, and copy the link. Write it in the place of "sales.csv".
+  Dates must be day first: in the sheet File, Settings, Locale, India. A change can need a few minutes until it is in the published list.
   Everybody who has this link can read the sheet.
   The laptop can stay off? Then GitHub must do the work: the folder above this one has a version with GitHub Actions, and its README tells you how.
 

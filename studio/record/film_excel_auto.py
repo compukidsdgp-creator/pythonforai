@@ -13,6 +13,7 @@ from win import VK, command, edit_to, editor, event, key, same, shot, u, write  
 KIT, FILE = "morning-excel-report/build_it", "my_report.py"
 STEP = {p.stem[4]: p.read_text(encoding="utf-8") for p in (win.ROOT / "projects" / KIT / "steps").glob("step*.py")}
 VK.update(d=0x44, win=0x5B)
+WIDE = 1130                                                    # the longest line of the program fits
 
 
 def see(name, wait=0):
@@ -49,7 +50,7 @@ def report(name):
     else:
         shot("problem")
         raise SystemExit("no sheet")
-    office.place("LibreOffice Calc", office.SPLIT, 1920 - office.SPLIT)
+    office.place("LibreOffice Calc", 0, 1920)
     time.sleep(1.5)
     office.sheet()
     see(f"{name}: sheet", 7)
@@ -67,18 +68,40 @@ def step(n, wait=5, want=""):
     see(f"{n}: seen", 4)
 
 
+def start_here():
+    """The folder in the Explorer, and a double click on start_here.bat."""
+    env = {k: v for k, v in win.os.environ.items() if k != "CI"}          # the window waits at the end, as at home
+    subprocess.Popen(["explorer", str(win.WORK)])
+    time.sleep(5)
+    office.place("report", 300, 1300)
+    see("0: folder", 3)
+    subprocess.Popen(["cmd", "/c", "start", "Get ready", "cmd", "/c", "start_here.bat"], cwd=win.WORK, env=env)
+    time.sleep(2)
+    event("0: start")
+    time.sleep(18)
+    see("0: ready", 5)
+    key("enter", 1.5)
+    subprocess.run(["taskkill", "/F", "/FI", "WINDOWTITLE eq Get ready*"], capture_output=True)
+    for h in office.find("File Explorer"):
+        u.PostMessageW(h, 0x10, 0, 0)
+    time.sleep(1.5)
+
+
 def lesson():
-    office.place("Visual Studio Code", 0, office.SPLIT)
+    start_here()
+    office.place("Visual Studio Code", 0, WIDE)
     command("code my_report.py", "1n")
     time.sleep(5)
     step("1", 6)
     step("2")
-    command("type new_sales.csv >> sales.csv", "2b")
-    time.sleep(2)
+    command("python add_sales.py", "2b")
+    time.sleep(3)
     see("2b: added", 2)
+    key("f10", 1)                                              # the whole window for the red lines
     command("python my_report.py", "2c")
     time.sleep(5)
     see("2c: error", 7)
+    key("f10", 1)
     step("3")
     step("4", 6)
     report("4")
@@ -113,7 +136,7 @@ def lesson():
     put_away()
     office.close()
     key("win+d", 2)
-    office.place("Visual Studio Code", 0, office.SPLIT)
+    office.place("Visual Studio Code", 0, WIDE)
     command("python every_morning.py off", "7")
     time.sleep(11)
     see("7: off", 3)

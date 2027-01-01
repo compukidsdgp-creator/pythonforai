@@ -19,7 +19,7 @@
   "Then send brings it to the phone. And all this is started every morning by the Windows Task Scheduler."
  ],
  "two": [
-  "Step two, only the last day. Turn the text into real dates, max gives the newest day, and take only its rows.",
+  "Step two, only the last day. Turn the text into real dates, max gives the newest day, and take only its rows. The old print changes, too.",
   "Run it. The second of November? But the list has only February!"
  ],
  "why": [
@@ -58,11 +58,11 @@
   "The phone rings, and you read it with your tea. Tomorrow the same again, without you."
  ],
  "own": [
-  "Now your own list. Keep the same four columns, and add new sales at the bottom. A Google Sheet works too, only the first line changes.",
+  "Now your own list. Keep the same four columns, and add new sales at the bottom. A Google Sheet works too, only the line with read CSV changes.",
   "The laptop should stay off? Then GitHub can do the work. That version is free too, in the same project. Just keep names of customers out of the sheet."
  ],
  "challenge": [
-  "Now it's your turn. The message should also name the product that sold best. Idx max gives you the name.",
+  "Now it's your turn. The message should also name the product that brought the most money. Idx max gives you the name.",
   "If check me says seven of seven, tell us in the comments, at what time does your report come?"
  ],
  "outro": [

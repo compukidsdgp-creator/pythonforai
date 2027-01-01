@@ -4,6 +4,7 @@
 Windows: a task in the Windows Task Scheduler, with the name "My morning report". The computer must be on. Was it off at 7:13? Then the report comes soon after you switch it on.
 Mac and Linux: it shows you the line for crontab."""
 import re
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -29,7 +30,7 @@ def main(word):
         return "my_report.py is not in this folder yet."
     time = "" if off else f"{int(m[1]):02d}:{m[2]}"
     if sys.platform != "win32":
-        print(f"Open your plan with   crontab -e   and " + ("delete the line with my_report.py" if off else f"add this line:\n{int(m[2])} {int(m[1])} * * * cd '{HERE}' && '{sys.executable}' my_report.py"))
+        print(f"Open your plan with   crontab -e   and " + ("delete the line with my_report.py" if off else f"add this line:\n{int(m[2])} {int(m[1])} * * * cd {shlex.quote(str(HERE))} && {shlex.quote(sys.executable)} my_report.py\nWithout a screen the practice phone cannot open: use this with your own Telegram bot (bot.txt)."))
         return 0
     do = f"Unregister-ScheduledTask -TaskName '{NAME}' -Confirm:$false" if off else plan(time)
     r = subprocess.run(["powershell", "-NoProfile", "-Command", "$ErrorActionPreference = 'Stop'; " + do], capture_output=True, text=True)

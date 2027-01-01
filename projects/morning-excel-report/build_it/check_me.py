@@ -22,8 +22,14 @@ def new_list(r):
     end = date(2027, r.choice([3, 5, 8, 10]), r.randint(14, 25))
     while True:
         rows = [(end - timedelta(days=d), p, r.randint(1, 30), THINGS[p]) for d in range(21) if d in (0, 1) or r.random() < .8 for p in r.sample(list(THINGS), r.randint(3, 5))]
-        last = [u * m for d, _, u, m in rows if d == end]
-        if len(set(last)) == len(last) and len({d for d, *_ in rows}) > 8:
+        twice = next(x for x in rows if x[0] == end)
+        rows.append((end, twice[1], r.randint(1, 30), twice[3]))             # one product is sold two times on the last day
+        money, units = {}, {}
+        for d, p, u, m in rows:
+            if d == end:
+                money[p], units[p] = money.get(p, 0) + u * m, units.get(p, 0) + u
+        best = max(money, key=money.get)
+        if len(set(money.values())) == len(money) and units[best] < max(units.values()) and len({d for d, *_ in rows}) > 8:      # most money is not most units
             r.shuffle(rows)
             first = next(x for x in rows if x[0].day < 13)                   # pandas guesses from the first date, and this one can be read in two ways
             rows = [first] + [x for x in rows if x is not first]
@@ -51,6 +57,12 @@ def says(text, money):
     return any(int(x) == money for x in re.findall(r"\d+", re.sub(r"(?<=\d),(?=\d)", "", re.sub(r"\.0+\b", "", text))))
 
 
+def best_is_first(text, today):
+    """The best product is in the text, and no other name stands before it."""
+    places = {p: text.lower().find(p.lower()) for p in THINGS if p.lower() in text.lower()}
+    return bool(places) and len(places) < 3 and min(places, key=places.get) == max(today, key=today.get)
+
+
 def results(here=HERE, seed=None):
     """[(what, right?, hint)]"""
     here = Path(here)
@@ -61,7 +73,10 @@ def results(here=HERE, seed=None):
     if why:
         why += '. Is format="%d/%m/%Y" in the line with pd.to_datetime?' if "time data" in why or "day" in why.lower() else ""
         return [(n, False, why if i == 0 else "First repair the line above") for i, n in enumerate(NAMES)]
-    today = {p: u * m for d, p, u, m in rows if d == end}
+    today = {}
+    for d, p, u, m in rows:
+        if d == end:
+            today[p] = today.get(p, 0) + u * m
     each = {}
     for d, _, u, m in rows:
         each[d] = each.get(d, 0) + u * m
@@ -80,7 +95,7 @@ def results(here=HERE, seed=None):
             (NAMES[3], shown == today, 'make_excel(days, products, "report.xlsx"), and products comes from today, not from sales'),
             (NAMES[4], days == week, 'days = sales.groupby("Date")["Money"].sum().tail(7)'),
             (NAMES[5], good, 'send("report.xlsx", text) is the last line, after make_excel'),
-            (NAMES[6], good and max(today, key=today.get).lower() in sent[1].lower() and sum(p.lower() in sent[1].lower() for p in THINGS) == 1, "products.idxmax() gives the name of the best product. Put it into text")]
+            (NAMES[6], good and best_is_first(sent[1], today), "products.idxmax() gives the name of the product with the most money. Put it into text")]
 
 
 def main(here=HERE):
