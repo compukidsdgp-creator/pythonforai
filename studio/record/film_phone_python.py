@@ -155,8 +155,14 @@ def field(k, v):
 
 
 def total():
-    t = (js("document.querySelector('[data-testid=stMetricValue]')?.innerText") or "?").strip()
-    return t
+    """The number under the word Total, read from the screen: the app lives in a closed frame, the page cannot look into it."""
+    seen = [str(x[0]).strip() for x in names(False)]
+    for i, x in enumerate(seen):
+        if x.startswith("Total"):
+            for y in [x[5:]] + seen[i + 1:i + 5]:
+                if re.fullmatch(r"[\d,.]+", y.strip()):
+                    return y.strip()
+    return "?"
 
 
 def add(v, what=None, want=None):
