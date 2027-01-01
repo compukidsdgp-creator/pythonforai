@@ -16,7 +16,7 @@ Rules for every slot
 | upi_scams | yes, 20 tests | yes, one take | yes | yes, voice check fine | yes, 1 Jan 2 AM, private Drive, reels cut | yes | 7 of 7, 4 must-fix and 7 should-fix points repaired. Waits for the owner |
 | phone_python (new) | yes, 16 tests, App Pad with its own test | yes, one take, Android 14 | yes | yes, voice check fine | yes, 1 Jan 5:30 AM, private Drive, reels cut | yes | 7 of 7, 7 must-fix points repaired. Waits for the owner. App Pad must go online before 12 Feb |
 | research_agent | yes, 20 tests, three questions with the real model | yes, one take, Windows, real Ollama and browser | yes | yes | yes, 1 Jan 10 AM, private Drive, reels cut | yes | 7 of 7, 6 must-fix and the should-fix points repaired. English and Bengali tracks in the private Drive. Waits for the owner |
-| free_website | | | | | | | |
+| free_website | plan written (plan/free_website_remake.md) | | | | | | |
 | excel_dash | | | | | | | |
 | xlookup | | | | | | | |
 | excel_auto | | | | | | | |
