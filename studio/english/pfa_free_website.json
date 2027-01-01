@@ -15,7 +15,7 @@
  ],
  "one": [
   "Step one. A new file in my site, index dot html. The top five lines are for the browser. The language, the width of a phone, and the name on the tab.",
-  "Then h one, the largest heading, and p, a paragraph. Every tag opens, and closes with a slash.",
+  "Then h one, the largest heading, and p, a paragraph. Tags like these open, and close with a slash.",
   "Save, and double-click the file. Congratulations, your first web page is open!",
   "Change a word, save, and press F five in the browser. You'll do just these three things, again and again."
  ],

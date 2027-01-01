@@ -29,6 +29,10 @@ def look(site, address):
     return (here, "") if here.is_file() else (None, "")
 
 
+class Server(ThreadingHTTPServer):
+    allow_reuse_address = os.name != "nt"                      # on Windows a second serve.py would start without a word
+
+
 class Like_GitHub(SimpleHTTPRequestHandler):
     def do_GET(self):
         file, hint = look(SITE, self.path)
@@ -65,12 +69,13 @@ def address():
 if __name__ == "__main__":
     phone = sys.argv[1:] == ["phone"]
     try:
-        server = ThreadingHTTPServer(("" if phone else "127.0.0.1", PORT), Like_GitHub)
+        server = Server(("" if phone else "127.0.0.1", PORT), Like_GitHub)
     except OSError:
         sys.exit("  STOP: serve.py is already running in another terminal. Close it there with Ctrl + C.")
     print(f"\n  This computer:  http://localhost:{PORT}")
     if phone:
         print(f"  Your phone:     http://{address() or 'no-wifi-found'}:{PORT}    (the same Wi-Fi, only at home)")
+        print("  Windows asks?   Allow it, for private networks")
     print("  Stop:           Ctrl + C\n", flush=True)
     try:
         server.serve_forever()

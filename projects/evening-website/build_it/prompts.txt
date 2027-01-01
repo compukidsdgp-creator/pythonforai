@@ -7,13 +7,15 @@ The free chat on claude.ai is enough. Another AI chat works, too. Your answer wi
    Then write a heading and one short sentence for each of three things I made.
    Do not invent anything that I did not tell you.
 
-2  YOUR LOOK (radio.css is an answer to this)
-   Write one file radio.css for the page below. It must look like an old radio:
+2  YOUR LOOK (radio.css is an answer to a prompt like this)
+   Write one file my_look.css for the page below. It must look like an old radio:
    green cabinet, lit amber glass, red needle. Use the font file jost.woff2.
    It must work on a phone that is 390 pixels wide. No other files.
-   (paste your index.html here)
+   dial.js builds the dial: style .dial, .glass, .marks i, .marks b, .needle, the range input and the nav buttons, too.
+   Use radio.css as the example for the sizes.
+   (paste index.html, dial.js and radio.css here. Then change line 6 to href="my_look.css")
 
-3  THE DIAL (dial.js is an answer to this)
+3  THE DIAL (dial.js is an answer to a prompt like this)
    Write one file dial.js, no library. Every <section> with an id becomes one station on a radio dial.
    The visitor turns the dial or presses a button, and only that section is shown.
    Between two stations the text gets blurry. It must work with the keyboard and with a thumb.

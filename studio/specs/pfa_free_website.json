@@ -9,7 +9,7 @@
   "cost": "free",
   "lead": [
    "Free website kaise banaye: you type 18 lines of HTML, Claude AI writes the look and the movement, and GitHub Pages puts your website online, free, in one evening.",
-   "Six steps, filmed on a real Windows computer: the first page, your facts, one line that changes the whole look, a radio dial that turns, a picture that disappears online, and its repair. Then a Python check, the upload to GitHub and a look on a real Android screen. Not for online shops: GitHub Pages does not allow them."
+   "Six steps, filmed on a real Windows computer: the first page, your facts, one line that changes the whole look, a radio dial that turns, a picture that disappears online, and its repair. Then a Python check, the upload to GitHub and a look on Android. Not for online shops: GitHub Pages does not allow them."
   ],
   "tags": [
    "free website kaise banaye",
@@ -29,7 +29,7 @@
    "title": "Free Website कैसे बनाएँ? HTML + Claude AI + GitHub Pages, एक शाम में",
    "lead": [
     "Free website कैसे बनाएँ: HTML की 18 लाइनें आप लिखेंगे, रूप और हरकत Claude AI से, और GitHub Pages पर आपकी वेबसाइट एक शाम में ऑनलाइन, बिना पैसे।",
-    "छह क़दम, असली Windows स्क्रीन पर: पहला पेज, आपकी सच्ची बातें, एक लाइन जो पूरा रूप बदल दे, घूमता हुआ डायल, ऑनलाइन ग़ायब होने वाली तस्वीर, और उसका इलाज। फिर Python से जाँच, GitHub पर अपलोड, और असली Android स्क्रीन पर नज़र।"
+    "छह क़दम, असली Windows स्क्रीन पर: पहला पेज, आपकी सच्ची बातें, एक लाइन जो पूरा रूप बदल दे, घूमता हुआ डायल, ऑनलाइन ग़ायब होने वाली तस्वीर, और उसका इलाज। फिर Python से जाँच, GitHub पर अपलोड, और Android पर नज़र।"
    ]
   }
  },
@@ -90,7 +90,7 @@
    "label": "Step 1: the first page",
    "say": [
     "पहला क़दम। माय साइट में नई फ़ाइल, इंडेक्स डॉट एच-टी-एम-एल। ऊपर की पाँच लाइनें ब्राउज़र के लिए हैं, भाषा, मोबाइल की चौड़ाई, और टैब का नाम।",
-    "फिर एच-वन, यानी सबसे बड़ी हेडिंग, और पी, यानी एक पैराग्राफ़। हर टैग खुलता है, और स्लैश के साथ बंद होता है।",
+    "फिर एच-वन, यानी सबसे बड़ी हेडिंग, और पी, यानी एक पैराग्राफ़। ऐसे टैग खुलते हैं, और स्लैश के साथ बंद होते हैं।",
     "सेव कीजिए, और फ़ाइल पर डबल क्लिक। बधाई हो, आपका पहला वेब पेज खुल गया!",
     "एक शब्द बदलिए, सेव कीजिए, और ब्राउज़र में एफ़-फ़ाइव दबाइए। बस यही तीन काम आप बार-बार करेंगे।"
    ],
@@ -124,7 +124,7 @@
     "यहाँ तारा है, हमारी एक काल्पनिक स्टूडेंट। वो पुराने रेडियो ठीक करती है। आप अपनी बातें लिखिए, दो या तीन।",
     "शब्द नहीं सूझ रहे? क्लॉड से कहिए, मुझसे पाँच सवाल पूछो, फिर लिखो। और यह लाइन ज़रूर जोड़िए, जो मैंने नहीं बताया, उसे मत गढ़ो।"
    ],
-   "hold": 3,
+   "hold": 4,
    "sfx": [
     [
      0,
@@ -139,7 +139,7 @@
     "पेज सही है, पर सादा है। तीसरा क़दम, सिर्फ़ एक लाइन। लिंक, स्टाइलशीट, रेडियो डॉट सी-एस-एस।",
     "सेव, एफ़-फ़ाइव, और देखिए! वही शब्द, पर अब पुराने रेडियो का रंग और फ़ॉन्ट।"
    ],
-   "hold": 2,
+   "hold": 4,
    "sfx": [
     [
      0,
@@ -155,7 +155,7 @@
     "डायल आ गया! यह आपके सेक्शन गिनता है, और हर एक को स्टेशन बना देता है। दो स्टेशनों के बीच, रेडियो की तरह सब धुँधला।",
     "तीसरा सेक्शन जोड़िए, तो तीसरा स्टेशन अपने आप आएगा।"
    ],
-   "hold": 2,
+   "hold": 4.5,
    "sfx": [
     [
      0,
@@ -170,7 +170,7 @@
     "पाँचवाँ क़दम, एक तस्वीर। आई-एम-जी, उसका पता, और ऑल्ट में दो शब्द, उनके लिए जो तस्वीर देख नहीं सकते।",
     "एफ़-फ़ाइव, और तस्वीर आ गई। सब ठीक? अब वही पेज ऐसे देखते हैं, जैसे गिटहब उसे दिखाएगा।"
    ],
-   "hold": 2,
+   "hold": 4,
    "sfx": [
     [
      0,
@@ -443,7 +443,7 @@
     "check"
    ]
   },
-  "screens": "none: a full film of a real Windows screen, studio/film/pfa_free_website, and real pictures of an Android system",
+  "screens": "none: a full film of a real Windows screen, studio/film/pfa_free_website, and pictures of an Android 14 emulator",
   "your_own": "A page for your own work, shop window or club: one thing from your work in the place of the radio, three true facts, and a second page with a way to reach you."
  }
 }

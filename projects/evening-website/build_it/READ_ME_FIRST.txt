@@ -9,7 +9,7 @@ YOU NEED
 BUILD
   1. Unzip this folder. In VS Code: File, Open Folder, build_it.
   2. In the folder my_site make an empty file with the name index.html, and follow the video.
-  3. Double-click index.html. It opens in the browser. After every change: save, then press F5 in the browser.
+  3. In VS Code right-click index.html, "Reveal in File Explorer". There double-click it: it opens in the browser. After every change: save, then press F5 in the browser.
 
   See it as GitHub shows it:     python serve.py          then open http://localhost:8000
   See it on your phone, at home: python serve.py phone

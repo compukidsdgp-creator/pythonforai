@@ -50,7 +50,7 @@ def test_the_hint_names_the_real_file(site):
     assert "The file is called Radio.JPG" in check_me.results(site)[4][2]
 
 
-@pytest.mark.parametrize("bad", ["Call me: 98765 43210", "[Your Name]", "Born on 3 May", "ghp_" + "a1" * 12, '<a href="tel:123">x</a>'])
+@pytest.mark.parametrize("bad", ["Call me: 98765 43210", "[Your Name]", "Born on 3 May", "Born 12 May 2008", "987 654 3210", "+91-987-654-3210", "९८७६५ ४३२१०", "<!-- 9876543210 -->", "ghp_" + "a1" * 12, '<a href="tel:123">x</a>'])
 def test_private(site, bad):
     put(site, "6")
     f = site / "index.html"
@@ -63,6 +63,38 @@ def test_wrong_links(site, link):
     put(site, "6")
     f = site / "index.html"
     f.write_text(f.read_text(encoding="utf-8").replace("Radio.JPG", link), encoding="utf-8")
+    assert not right(site)[4]
+
+
+@pytest.mark.parametrize("fine", ["A birthday reminder in Python", "My project 1", "In 2026 we had 1234 visitors", '<a href="https://github.com/">GitHub</a>'])
+def test_no_false_alarm(site, fine):
+    put(site, "6")
+    f = site / "index.html"
+    f.write_text(f.read_text(encoding="utf-8").replace("My grandfather left", f"{fine} My grandfather left"), encoding="utf-8")
+    assert all(right(site)[:6])
+
+
+@pytest.mark.parametrize("old,new", [("</section>", ""), ("</script>", ""), ("</h1>", ""), ("</h2>", ""), ('src="dial.js"', 'src="radio.css"'), ('href="radio.css"', 'href="dial.js"'), ("Radio.JPG", "http://[x")])
+def test_usual_mistakes_are_never_ready(site, old, new):
+    put(site, "7")
+    f = site / "index.html"
+    f.write_text(f.read_text(encoding="utf-8").replace(old, new, 1), encoding="utf-8")
+    assert check_me.main(site) == 1
+
+
+def test_private_number_is_never_ready_even_with_two_pages(site, capsys):
+    put(site, "7")
+    (site / "contact.html").write_text((site / "contact.html").read_text(encoding="utf-8").replace("Which radio", "98765 43210 Which radio"), encoding="utf-8")
+    (site / "folder.html").mkdir()
+    assert check_me.main(site) == 1 and "Ready" not in capsys.readouterr().out
+
+
+def test_links_in_css_and_dot_slash(site):
+    put(site, "7")
+    for n in ("index.html", "contact.html"):
+        (site / n).write_text((site / n).read_text(encoding="utf-8").replace('href="contact', 'href="./contact').replace('href="index', 'href="./index'), encoding="utf-8")
+    assert all(right(site))
+    (site / "radio.css").write_text((site / "radio.css").read_text(encoding="utf-8").replace("jost.woff2", "Jost.woff2"), encoding="utf-8")
     assert not right(site)[4]
 
 

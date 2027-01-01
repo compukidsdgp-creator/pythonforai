@@ -31,7 +31,7 @@ github="The kit, the file of every step, the two helpers and their tests, under 
 turn="Pick one thing from your work or hobby, a tape, a book, a spice box, and give your website that look. Then share its address.",share="I made my own website in one evening, free: ",
 needs="VS Code, a browser, Python 3.9+ for the two helpers, a GitHub account for the last part",seconds=round(tl['scenes'][-1]['end']))
 k=d['know']
-for a,b in ((" Ours is 37 KB."," Ours is smaller than 120 KB."),("The website, the check and its tests on Windows and Linux. The GitHub steps come from GitHub’s documentation.","We typed the whole page on a Windows computer and opened it on an Android 14 system on 1 January 2027. The GitHub steps come from GitHub’s documentation."),("We made ours with Claude.","We made our look and our dial with Claude.")):
+for a,b in ((" Ours is 37 KB."," Ours is smaller than 120 KB."),("The website, the check and its tests on Windows and Linux. The GitHub steps come from GitHub’s documentation.","We typed the whole page on a Windows computer and opened it on an Android 14 emulator on 1 January 2027. The GitHub steps come from GitHub’s documentation."),("We made ours with Claude.","We made our look and our dial with Claude.")):
     if a in k: k=k.replace(a,b)
 d['know']=k
 json.dump(d,open(P,'w'),ensure_ascii=False,indent=1)

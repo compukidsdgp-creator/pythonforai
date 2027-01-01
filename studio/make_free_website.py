@@ -9,9 +9,10 @@ exec((Path(__file__).resolve().parent / "film_page.py").read_text(encoding="utf-
 KIT = HERE.parent / "projects/evening-website/build_it"
 FINAL = (KIT / "steps/step6_repaired.html").read_text(encoding="utf-8").rstrip("\n").split("\n")
 assert sum(1 for x in FINAL if x.strip()) == 18 and len(FINAL) == 21
-CODE, TERM, WEB, LOW, ADR = [0, 62, 900], [0, 752, 640], [1045, 82, 856], [1045, 330, 856], [1045, 0, 856]
+CODE, BIG, TERM, WEB, LOW, ADR = [0, 62, 1030], [0, 60, 1030], [0, 752, 640], [1045, 82, 856], [1045, 330, 856], [1045, 0, 856]
 
-left = lambda sid, keys, a="", more="": F.show(sid, 0, 0, 1240, 1010, sorted(keys, key=lambda k: k[0]), a, more)
+left = lambda sid, keys, a="", more="", h=820: F.show(sid, 0, 0, 1240, h, sorted(keys, key=lambda k: k[0]), a, more)                    # the code; the small map has its place below
+tall = lambda sid, keys: left(sid, keys, h=1010)
 web = lambda sid, keys, a="", more="": F.show(sid, 0, 0, 1240, 1010, keys, a, "z-index:7;" + more)                    # the browser, large
 mini = lambda sid, keys, a="": F.show(sid, 1272, 24, 616, 500, keys, a, "border:5px solid #2c4570;box-sizing:border-box;border-radius:20px;")      # the browser beside the code
 both = lambda sid, keys, a="": F.show(sid, 0, 0, 1920, 1010, keys, a, "z-index:9;background:#0b0f18!important")
@@ -26,12 +27,21 @@ def colour(x):
     return re_.sub(r"(&lt;[/!]?)(\w+)", r'\1<i class="hT">\2</i>', x)
 
 
-whole = lambda s, w: f'<div class="whole htm" {g(s, w=w)}><div class="ln">{"".join(f"{i + 1}<br>" for i in range(len(FINAL)))}</div><div>{"".join(f"<div>{colour(x) or '&nbsp;'}</div>" for x in FINAL)}</div></div>'
+
+
+def listing(name, a):
+    lines = (KIT / f"steps/step{name}.html").read_text(encoding="utf-8").rstrip("\n").split("\n")
+    return f'<div class="whole htm" {a}><div class="ln">{"".join(f"{i + 1}<br>" for i in range(len(lines)))}</div><div>{"".join(f"<div>{colour(x) or '&nbsp;'}</div>" for x in lines)}</div></div>'
+
+
+# while the viewer types, the code of the step is on the screen
+typing = lambda sid, name, line: listing(name, g(line, d=round(LEN[sid, line] - .3, 2))).replace('style="', 'style="z-index:11;')
+whole = lambda s, w: listing("6_repaired", g(s, w=w))
 
 # ---- the complete flow
 FL = flow_.Flow(SAY, {"you": (200, 300, "✍️", "You", "your facts", "#7d93b5"), "index": (640, 300, "📄", "index.html", "18 lines", YEL), "look": (420, 790, "🎨", "radio.css", "the look", "#c9a0ff"), "dial": (790, 790, "🎛️", "dial.js", "the movement", "#ffb35c"), "pic": (1150, 790, "🖼️", "Radio.JPG", "a picture", "#7ee7ff"),
     "check": (1060, 300, "🔎", "check_me.py", "private? missing?", RED), "git": (1420, 300, "🐙", "GitHub", "your files", GRN), "pages": (1420, 545, "🌍", "GitHub Pages", "builds the site", GRN), "phone": (1755, 545, "📱", "Any phone", "your address", YEL)},
-    {"w": ("you", "index", 0), "l": ("index", "look", 0), "d": ("index", "dial", 0), "p": ("index", "pic", -30), "c": ("index", "check", 0), "u": ("check", "git", 0), "b": ("git", "pages", 0), "ask": ("phone", "pages", -46), "give": ("pages", "phone", -46)}, size=(290, 180))
+    {"w": ("you", "index", 0), "l": ("index", "look", 0), "d": ("index", "dial", 0), "p": ("index", "pic", -30), "c": ("index", "check", 0), "u": ("index", "git", -300), "b": ("git", "pages", 0), "ask": ("phone", "pages", -46), "give": ("pages", "phone", -46)}, size=(290, 180))
 
 # ---- the opening: the finished page
 S.append(scene("hook", F.show("hook", 0, 0, 1240, 1010, piece("hook", 0, at("a: turn") - .5, at("a: turned") + 1.3, WEB, share=(0, .5)) + piece("hook", 0, at("a: turned") + 1.3, at("a2: turned") + 1, None, share=(.5, 1)) + piece("hook", 1, at("a: picture") - .8, at("a: picture") + 3, LOW)) +
@@ -47,7 +57,7 @@ S.append(scene("plan", ch("WHAT IS A WEBSITE?", "Three files, three jobs") + lay
 # ---- get ready
 need = lambda y, ic, t, p, w: f'<div class="need" style="top:{y}px;z-index:11" {pop(0, w, 1)}><span>{ic}</span><div>{t}<small>{p}</small></div></div>'
 fil = lambda y, ic, t, p, a, c="#2c4570": f'<div class="fil" style="top:{y}px;border-color:{c}" {a}><span>{ic}</span><b>{t}</b><small>{p}</small></div>'
-S.append(scene("ready", need(110, "📝", "VS Code and Python", "code.visualstudio.com and python.org, free", "वी-एस") + need(330, "📦", "The small ZIP", "link in the description, then Extract All", "ज़िप") + need(550, "📂", "VS Code: File › Open Folder", "choose build_it", "बिल्ड इट") +
+S.append(scene("ready", need(110, "📝", "VS Code and Python", "free. Python setup: tick “Add python.exe to PATH”", "वी-एस") + need(330, "📦", "The small ZIP", "link in the description, then Extract All", "ज़िप") + need(550, "📂", "VS Code: File › Open Folder", "choose build_it", "बिल्ड इट") +
     f'<div class="fold" {pop(1, d=.1)}><h3>📂 my_site</h3></div>' + fil(290, "🎨", "radio.css", "the look", pop(1, "रूप")) + fil(400, "🎛️", "dial.js", "the movement", pop(1, "हरकत")) + fil(510, "🔤", "jost.woff2", "a free font", pop(1, "फ़ॉन्ट")) + fil(620, "🖼️", "Radio.JPG", "a picture, drawn by our program", pop(1, "तस्वीर")) + fil(750, "❓", "index.html", "missing: you make it", pop(1, "बस एक"), YEL)))
 
 # ---- step 1
@@ -55,7 +65,7 @@ S.append(scene("one", left("one", piece("one", 0, at("1: typing") - .3, at("1: t
     web("one", hold(2, at("1: seen") + 1, ADR), g(2, w="डबल", until=3)) + mini("one", hold(3, at("1b: typing"), [1045, 82, 620]) + piece("one", 3, at("1b: reload"), at("1b: seen") + 2, None, share=(.6, .9)), g(3, d=0)) +
     n1(60, "Right-click my_site › New File<br><b>index.html</b>", 0, None, 1, CYA, 38, .2) + n1(240, "line 2: the language", 0, "भाषा", 1) + n1(350, "line 4: fits the width of a phone", 0, "मोबाइल", 1) + n1(510, "line 5: the name on the tab", 0, "टैब", 1) +
     n1(60, f"{mono('<h1>')} the largest heading", 1, "एच-वन", 2) + n1(220, f"{mono('<p>')} a paragraph", 1, "और पी", 2) + n1(340, f"Open {mono('<p>')} and close {mono('</p>')}", 1, "हर टैग", 2, GRN) + n1(500, "VS Code can write the end for you. Then do not type it twice", 1, "बंद", 2, CYA, 34) +
-    n1(80, "Ctrl + S saves", 2, None, 3, CYA, 44, .1) + n1(200, f"Double-click {mono('index.html')}", 2, "डबल", 3, YEL, 44) + n1(360, "Your first web page!", 2, "बधाई", 3, GRN, 56) +
+    n1(80, "Ctrl + S saves", 2, None, 3, CYA, 44, .1) + n1(190, f"Right-click {mono('index.html')} › Reveal in File Explorer", 2, "सेव", 3, YEL, 38) + n1(350, "There: double-click it", 2, "डबल", 3, YEL, 42) + n1(480, "Your first web page!", 2, "बधाई", 3, GRN, 56) +
     n1(560, "1 &nbsp;change", 3, None, None, YEL, 50, .1) + n1(680, "2 &nbsp;Ctrl + S", 3, "सेव", None, YEL, 50) + n1(800, "3 &nbsp;F5", 3, "एफ़", None, YEL, 50) + pause("Pause and type", "left:60px;right:auto"), 1))
 
 S.append(scene("flow", FL.map("flow", [(0, "आप", ["you"], []), (0, "इंडेक्स", ["index"], ["w"]), (0, "रूप", ["look"], ["l"]), (0, "हरकत", ["dial"], ["d"]), (0, "तस्वीर", ["pic"], ["p"]), (1, "जाँच", ["check"], ["c"]), (1, "गिटहब", ["git"], ["u"]), (1, "पेजेस", ["pages"], ["b"]), (1, "फ़ोन", ["phone"], ["ask", "give"])]), 1))
@@ -63,26 +73,26 @@ S.append(scene("flow", FL.map("flow", [(0, "आप", ["you"], []), (0, "इं�
 # ---- step 2
 S.append(scene("two", FL.here("you", "index") + left("two", piece("two", 0, at("2: typing"), at("2: typing") + 11, CODE) + piece("two", 1, at("2: typing") + 11, at("2: typed"), CODE) + hold(2, at("2: typed"), CODE)) + mini("two", hold(0, at("1: seen") + 1, [1045, 82, 700]) + hold(2, at("2: seen") + 1, None)) +
     n1(560, f"{mono('<section id="me">')}", 0, "सेक्शन", 1, YEL, 36) + n1(680, f"{mono('id')} = its short name", 0, "नाम", 1, CYA) + n1(800, f"{mono('<h2>')} and {mono('<p>')}", 0, "हेडिंग", 1) + n1(560, "Tara is invented.<br>Her page is real", 1, None, 2, CYA, 42, .1) + n1(720, "You: two or three true things", 1, "दो या", 2, YEL, 42) +
-    f'<div class="chat" {pop(2, "क्लॉड")}><p>Ask me five short questions about my work or hobby, one after the other. Then write a heading and one short sentence for each of three things I made.</p><b {pop(2, "जो मैंने")}>Do not invent anything that I did not tell you.</b></div>' + pause("Pause and type", "z-index:13"), 2))
+    f'<div class="chat" {pop(2, "क्लॉड")}><p>Ask me five short questions about my work or hobby, one after the other. Then write a heading and one short sentence for each of three things I made.</p><b {pop(2, "जो मैंने")}>Do not invent anything that I did not tell you.</b></div>' + typing("two", "2_my_facts", 2) + pause("Pause and type", "z-index:13"), 2))
 
 # ---- step 3
 S.append(scene("three", FL.here("index", "look") + left("three", piece("three", 0, at("3: typing"), at("3: typed"), CODE)) + mini("three", hold(0, at("3: typing"), [1045, 82, 700]), g(0, d=0, until=1)) +
     n1(560, f"line 6, new:<br>{mono('<link rel="stylesheet"')}<br>{mono(' href="radio.css">')}", 0, "लिंक", 1, YEL, 34) + web("three", piece("three", 1, at("3: reload") - .6, at("3: seen") + 2, ADR, share=(0, .6)), g(1, d=0)) +
-    n1(80, "The same words", 1, "वही", None, CYA, 50) + n1(210, "New colours, a new font", 1, "रंग", None, YEL, 46) + n1(400, "And it came from<br>one single line", 1, "फ़ॉन्ट", None, GRN, 50) + pause("Pause, type, F5"), 3))
+    n1(80, "The same words", 1, "वही", None, CYA, 50) + n1(210, "New colours, a new font", 1, "रंग", None, YEL, 46) + n1(400, "And it came from<br>one single line", 1, "फ़ॉन्ट", None, GRN, 50) + typing("three", "3_the_look", 1) + pause("Pause, type, F5", "z-index:13"), 3))
 
 # ---- step 4
 S.append(scene("four", FL.here("index", "dial") + left("four", piece("four", 0, at("4: typing"), at("4: typed"), CODE)) + mini("four", hold(0, at("4: typing"), WEB), g(0, d=0, until=1)) +
     n1(560, f"last line:<br>{mono('<script src="dial.js">')}<br>{mono('</script>')}", 0, "स्क्रिप्ट", 1, YEL, 34) + n1(780, "Below all sections", 0, "इसलिए", 1, CYA, 42) +
     web("four", piece("four", 1, at("4: seen") - .6, at("4: turn") + .2, WEB, share=(0, .35)) + piece("four", 1, at("4: turn") + .2, at("4: between") + 1, None, share=(.35, .97)) + piece("four", 2, at("4b: turn"), at("4b: turned") + 1, None), g(1, d=0)) +
-    n1(80, "1 section = 1 station", 1, "स्टेशन", None, YEL, 46) + n1(210, "Between two stations: noise", 1, "धुँधला", None, CYA, 46) + n1(400, "A third section?<br>A third station, by itself", 2, None, None, GRN, 46, .2) + pause("Pause, type, F5"), 4))
+    n1(80, "1 section = 1 station", 1, "स्टेशन", None, YEL, 46) + n1(210, "Between two stations: noise", 1, "धुँधला", None, CYA, 46) + n1(400, "A third section?<br>A third station, by itself", 2, None, None, GRN, 46, .2) + typing("four", "4_it_moves", 2) + pause("Pause, type, F5", "z-index:13"), 4))
 
 # ---- step 5 and the mistake
 S.append(scene("five", FL.here("index", "pic") + left("five", piece("five", 0, at("5: typing"), at("5: typed"), CODE)) + mini("five", hold(0, at("5: typing"), WEB), g(0, d=0, until=1)) +
     n1(560, f"{mono('src="radio.jpg"')}<br>the address of the picture", 0, "पता", 1, YEL, 36) + n1(730, f"{mono('alt="An old green radio"')}<br>for people who cannot see it", 0, "ऑल्ट", 1, CYA, 34) +
-    web("five", piece("five", 1, at("5: seen"), at("5: picture") + 3, LOW, share=(0, .6)), g(1, d=0)) + n1(80, "Works on Windows ✓", 1, "आ गई", None, GRN, 50) + n1(220, "And on GitHub?", 1, "गिटहब", None, YEL, 56) + pause("Pause, type, F5"), 5))
+    web("five", piece("five", 1, at("5: seen"), at("5: picture") + 3, LOW, share=(0, .6)), g(1, d=0)) + n1(80, "Works on Windows ✓", 1, "आ गई", None, GRN, 50) + n1(220, "And on GitHub?", 1, "गिटहब", None, YEL, 56) + typing("five", "5_a_photo", 1) + pause("Pause, type, F5", "z-index:13"), 5))
 names_ = lambda a, b, c: "".join(f'<i style="color:{c if x != y else "#dbe6f5"}">{x}</i>' for x, y in zip(a, b))
-S.append(scene("gone", left("gone", piece("gone", 0, at("s: run") - 1, at("s: page") - .5, TERM, share=(0, .45))) + web("gone", piece("gone", 0, at("s: page"), at("s: page") + 1.2, ADR, share=(.45, .7)) + hold(0, at("s: gone") + 2, LOW, "और तस्वीर"), g(0, w="ब्राउज़र")) +
-    n1(80, mono("python serve.py"), 0, "पाइथन", 1, YEL, 46) + n1(200, "It answers like GitHub", 0, "सर्व", 1, CYA, 40) + n1(320, mono("http://localhost:8000"), 0, "लोकलहोस्ट", 1, YEL, 38) + n1(470, "No picture!", 0, "ग़ायब", 1, RED, 74) +
+S.append(scene("gone", tall("gone", piece("gone", 0, at("s: run") - 1, at("s: page") - 3.6, TERM, share=(0, .45))) + web("gone", piece("gone", 0, at("s: page"), at("s: page") + 1.2, ADR, share=(.45, .7)) + hold(0, at("s: gone") + 2, LOW, "और तस्वीर"), g(0, w="ब्राउज़र")) +
+    n1(40, "Terminal › New Terminal", 0, "टर्मिनल", 1, CYA, 40) + n1(140, mono("python serve.py"), 0, "पाइथन", 1, YEL, 46) + n1(250, "It answers like GitHub", 0, "सर्व", 1, CYA, 40) + n1(350, mono("http://localhost:8000"), 0, "लोकलहोस्ट", 1, YEL, 38) + n1(470, "No picture!", 0, "ग़ायब", 1, RED, 74) +
     f'<div class="names" {g(1, d=0)}><div><small>You typed</small><p>radio.jpg</p></div><div><small>The file is called</small><p>Radio.JPG</p></div><div class="says" {pop(1, "दोनों", 2)}>Look at every letter …</div></div>' +
     f'<div class="names" {g(2, d=0)}><div><small>You typed</small><p>{names_("radio.jpg", "Radio.JPG", RED)}</p></div><div><small>The file is called</small><p>{names_("Radio.JPG", "radio.jpg", GRN)}</p></div><div class="says" style="left:60px" {pop(2, "विंडोज़")}>🪟 Windows: the same</div><div class="says" style="left:990px;border-color:{RED}" {pop(2, "गिटहब")}>🐙 GitHub: two different names</div></div>', 5))
 
@@ -98,33 +108,33 @@ S.append(scene("help", ch("IF IT DOES NOT WORK", "Five problems, five repairs") 
 # ---- a look of your own
 idea = lambda x, ic, t, a: f'<div class="idea" style="left:{x}px" {a}><em>{ic}</em>{t}</div>'
 S.append(scene("look", f'<div style="position:absolute;inset:0" {g(0, d=0, until=1)}>' + ch("A LOOK OF YOUR OWN", "One thing from your work") + idea(110, "📏", "The tape of a tailor", pop(0, "दर्ज़ी")) + idea(700, "🫙", "A kitchen shelf", pop(0, "रसोई")) + idea(1290, "🏏", "A cricket scoreboard", pop(0, "क्रिकेट")) + "</div>" +
-    f'<div class="bad" {pop(1, "सुंदर", 2)}><small>Everybody types this</small>“Make it modern and beautiful”</div><div class="good" {pop(1, "चीज़", 2)}><small>Prompt 2 in prompts.txt</small>Write one file <b>radio.css</b> for the page below. It must look like an <b>old radio</b>: green cabinet, lit amber glass, red needle. It must work on a phone that is <b>390 pixels</b> wide. No other files.</div>' +
+    f'<div class="bad" {pop(1, "सुंदर", 2)}><small>Everybody types this</small>“Make it modern and beautiful”</div><div class="good" {pop(1, "चीज़", 2)}><small>Prompt 2 in prompts.txt</small>Write one file <b>my_look.css</b>. It must look like an <b>old radio</b>: green cabinet, lit amber glass, red needle. It must work on a phone that is <b>390 pixels</b> wide.<small style="margin:26px 0 0">Paste with it: index.html, dial.js, radio.css</small></div>' +
     f'<div class="swap" style="position:absolute;inset:0" {g(2, d=0)}><p>line 6</p><pre {pop(2, d=.1)}>&lt;link rel="stylesheet" href="<s>radio.css</s>"&gt;</pre><pre style="border-color:{GRN}" {pop(2, "छठी")}>&lt;link rel="stylesheet" href="<b>my_look.css</b>"&gt;</pre><h3 {pop(2, "आपकी बातें")}>Your words stay. Only the look changes</h3></div>', 6))
 
 # ---- the check
-S.append(scene("check", FL.here("check") + left("check", piece("check", 0, at("c: run") - 1, at("c: result") + .5, [0, 60, 1040]) + hold(1, at("c: result") + 3, None)) + n1(60, "Ctrl + C stops serve.py", 0, "रोकिए", None, CYA, 40) + n1(180, mono("python check_me.py"), 0, "चेक", None, YEL, 46) +
+S.append(scene("check", FL.here("check") + tall("check", piece("check", 0, at("c: run") - 1, at("c: result") + .5, [0, 60, 1040]) + hold(1, at("c: result") + 3, None)) + n1(60, "Ctrl + C stops serve.py", 0, "रोकिए", None, CYA, 40) + n1(180, mono("python check_me.py"), 0, "चेक", None, YEL, 46) +
     n1(310, "🔗 every link, as GitHub sees it", 1, "हर लिंक", None, CYA, 40) + n1(480, "📵 a phone number, a date of birth, a key", 1, "फ़ोन", None, RED, 40) + n1(680, "6 of 7: ready", 1, "छह", None, GRN, 64), 7))
 
 # ---- online: cards, because this part needs an account
 gh = lambda n, t, rows, a: f'<div class="gh" {a}><h3><b>{n}</b>{t}</h3>{rows}</div>'
-S.append(scene("online", '<div class="tagc">Drawn by us: this part needs your own account</div>' + gh(1, "New repository", f'<p>Repository name</p><div class="inp" {pop(0, "यूज़रनेम", 1)}>your-username.github.io</div><p class="opt" {pop(0, "पब्लिक", 1)}>◉ <b>Public</b></p><div class="ghb">Create repository</div><small>Small letters, and your own username</small>', g(0, w="कार्ड", until=1)) +
-    gh(2, "Upload", f'<div class="drop" {pop(1, d=.3)}><i>📄 index.html</i><i>🎨 radio.css</i><i>🎛️ dial.js</i><i>🖼️ Radio.JPG</i><i>🔤 jost.woff2</i><i>📜 jost-LICENSE.txt</i></div><p {pop(1, "फ़ोल्डर नहीं")}>The files from <b>inside</b> my_site, <b style="color:#ff8f8f">not the folder</b></p><div class="ghb" {pop(1, "कमिट")}>Commit changes</div>', g(1, d=0, until=2)) +
+S.append(scene("online", '<div class="tagc">Drawn by us: this part needs your own account</div>' + gh(1, "New repository", f'<p>github.com: <b>+</b> › <b>New repository</b></p><div class="inp" {pop(0, "यूज़रनेम", 1)}>your-username.github.io</div><p class="opt" {pop(0, "पब्लिक", 1)}>◉ <b>Public</b></p><div class="ghb">Create repository</div><small>Small letters, and your own username</small>', g(0, w="कार्ड", until=1)) +
+    gh(2, "Upload", f'<p>Press “<b>uploading an existing file</b>”</p><div class="drop" {pop(1, d=.3)}><i>📄 index.html</i><i>🎨 radio.css</i><i>🎛️ dial.js</i><i>🖼️ Radio.JPG</i><i>🔤 jost.woff2</i><i>📜 jost-LICENSE.txt</i></div><p {pop(1, "फ़ोल्डर नहीं")}>The files from <b>inside</b> my_site, <b style="color:#ff8f8f">not the folder</b></p><div class="ghb" {pop(1, "कमिट")}>Commit changes</div>', g(1, d=0, until=2)) +
     gh(3, "Settings › Pages", f'<p>Source: <b>Deploy from a branch</b></p><p {pop(2, "ब्रांच")}>Branch: <b>main</b> &nbsp; <b>/ (root)</b></p><div class="ghb" {pop(2, "सेव")}>Save</div><div class="inp" style="border-color:#58c17c" {pop(2, "आपका पता")}>https://your-username.github.io</div><small {pop(2, "दस")}>It can take up to 10 minutes</small>', g(2, d=0)) + pause("Pause, take a screenshot", "z-index:13"), 7))
 
 # ---- one word travels
-S.append(scene("run", FL.run("run", [(0, "शब्द बदला", "w", "✏️ one new word", "Nine radios now"), (0, "चेक", "c", "index.html", "nothing private ✓"), (0, "अपलोड", "u", "upload again", "index.html, new"), (1, "नई", "b", "the new file", "builds again"),
-    (2, "पता खोला", "ask", "index.html?", "", "your address"), (2, "इंडेक्स", "give", "index.html", ""), (2, "रूप", "ask", "radio.css? dial.js?", ""), (2, "तस्वीर", "give", "look, dial, picture", "“Nine radios …”")], head="One changed word travels"), 7))
+S.append(scene("run", FL.run("run", [(0, "शब्द बदला", "w", "✏️ one new word", "very old radios"), (0, "चेक", "c", "index.html", "nothing private ✓"), (0, "अपलोड", "u", "upload again", "index.html, new"), (1, "नई", "b", "the new file", "builds again"),
+    (2, "पता खोला", "ask", "index.html?", "", "your address"), (2, "इंडेक्स", "give", "index.html", ""), (2, "रूप", "ask", "radio.css? dial.js?", ""), (2, "तस्वीर", "give", "look, dial, picture", "“… very old radios”")], head="One changed word travels"), 7))
 
 # ---- on a phone
 PH = [f"../../film/{VID}/phone/{n}.jpg" for n in ["01_site"] + [f"{i + 1:02d}_turn{i}" for i in range(1, 9)]]
 S.append(scene("phone", f'<div class="tel"><img src="{PH[0]}">' + "".join(f'<img src="{x}" {g(1, d=round(1.6 + i * .32, 2))}>' for i, x in enumerate(PH[1:])) + f'<img src="../../film/{VID}/phone/10_picture.jpg" {g(1, w="देख लिया")}></div>' +
-    "".join(f'<div class="note" style="left:760px;top:{y}px;width:1080px;box-sizing:border-box;border-color:{c};font-size:{z}px" {a}>{t}</div>' for y, t, c, z, a in [(110, mono("python serve.py phone"), YEL, 54, pop(0, "सर्व")), (250, f"It shows an address such as<br>{mono('http://192.168.1.7:8000')}", CYA, 46, pop(0, "पता")), (430, "The same Wi-Fi, only at home", GRN, 46, pop(0, "वो फ़ोन में")),
-        (560, "A real Android 14 system, pictures of 1 January 2027.<br>Our test computer has the address 10.0.2.2", "#7d93b5", 34, pop(1, "असली")), (710, "Ctrl + C: closed again", RED, 46, pop(1, "कंट्रोल"))]), 7))
+    "".join(f'<div class="note" style="left:760px;top:{y}px;width:1080px;box-sizing:border-box;border-color:{c};font-size:{z}px" {a}>{t}</div>' for y, t, c, z, a in [(110, mono("python serve.py phone"), YEL, 54, pop(0, "सर्व")), (250, f"It shows an address such as<br>{mono('http://192.168.1.7:8000')}", CYA, 46, pop(0, "पता")), (430, "The same Wi-Fi, only at home. Windows asks? Allow", GRN, 46, pop(0, "वो फ़ोन में")),
+        (560, "Android 14 in an emulator, pictures of 1 January 2027.<br>There our computer has the address 10.0.2.2", "#7d93b5", 34, pop(1, "असली")), (710, "Ctrl + C: closed again", RED, 46, pop(1, "कंट्रोल"))]), 7))
 
 card = lambda i, ic, t, p, a: f'<div class="sc" style="top:{260 + i * 170}px" {a}><em>{ic}</em><div><h3>{t}</h3><p>→ {p}</p></div></div>'
 S.append(scene("limits", ch("GOOD TO KNOW", "Before the world reads it") + card(0, "👀", "Everybody can read it, the old versions too", "no phone number, no address, no key", pop(0, "सबको")) + card(1, "🛒", "Not for an online shop or business", "GitHub Pages does not allow it", pop(0, "दुकान")) + card(2, "✅", "A portfolio, a project, a club", "exactly right", pop(0, "पोर्टफ़ोलियो")) + card(3, "📦", "Up to 1 GB, about 100 GB of visits a month", "much more than you need", pop(0, "एकदम")), 7))
 
-S.append(scene("challenge", left("challenge", hold(0, at("c: result") + 3, [0, 60, 1040])) + n1(80, "7 &nbsp;contact.html", 0, "दूसरा", 1, YEL, 54) + n1(220, "index.html → contact.html", 0, "लिंक", 1, CYA, 42) + n1(340, "contact.html → index.html", 0, "वापस", 1, CYA, 42) +
+S.append(scene("challenge", tall("challenge", hold(0, at("c: result") + 3, [0, 60, 1040])) + n1(80, "7 &nbsp;contact.html", 0, "दूसरा", 1, YEL, 54) + n1(220, "index.html → contact.html", 0, "लिंक", 1, CYA, 42) + n1(340, "contact.html → index.html", 0, "वापस", 1, CYA, 42) +
     f'<div class="code7" {pop(1, d=.1)}><small>In index.html, above the script:</small><pre>&lt;p&gt;&lt;a href="<i>?</i>"&gt;\n  Write to me&lt;/a&gt;&lt;/p&gt;</pre><small>In contact.html: the first 8 lines again, your words, and a link to {mono("index.html")}</small><b>7 of 7?</b></div>' + pause("Your turn", "z-index:13;bottom:90px"), 7))
 
 S.append(scene("outro", f'<div class="end1" {pop(0, u=1)}>Do not say “I made this”.<br>Send the address.<small>A job, a college, a first client</small></div>' +
