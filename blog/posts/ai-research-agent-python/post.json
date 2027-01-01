@@ -99,67 +99,67 @@
    "Ask an agent"
   ],
   [
-   30,
+   31,
    "Chatbot or agent?"
   ],
   [
-   48,
+   49,
    "Get ready"
   ],
   [
-   77,
+   81,
    "Step 1: only the brain"
   ],
   [
-   99,
+   103,
    "Step 2: show it the tools"
   ],
   [
-   129,
+   135,
    "Step 3: Python does it"
   ],
   [
-   155,
+   161,
    "If it does not work"
   ],
   [
-   168,
+   176,
    "Step 4: again and again"
   ],
   [
-   189,
+   198,
    "Why is it stuck?"
   ],
   [
-   206,
+   215,
    "Step 5: a memory"
   ],
   [
-   245,
+   255,
    "Step 6: report and red pen"
   ],
   [
-   274,
+   286,
    "Test the red pen"
   ],
   [
-   288,
+   300,
    "OK is not the truth"
   ],
   [
-   328,
+   342,
    "Ask anything"
   ],
   [
-   349,
+   365,
    "What it cannot do"
   ],
   [
-   360,
+   378,
    "Prove it to yourself"
   ],
   [
-   382,
+   400,
    "The next step"
   ]
  ],
@@ -170,5 +170,5 @@
  "turn": "Ask your agent something strange. Then open one proof yourself and tell us: did it pass or fail?",
  "share": "I built my first AI agent in Python, and it shows its proof: ",
  "needs": "Python 3.12, VS Code, Ollama, 16 GB RAM (8 GB is tight), about 8 GB of free space",
- "seconds": 401
+ "seconds": 419
 }
