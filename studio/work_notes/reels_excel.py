@@ -3,7 +3,7 @@ from pathlib import Path
 R=Path(__file__).resolve().parents[2]
 t={s['id']:s for s in json.load(open(R/'studio/build/pfa_excel_dash/timeline.json'))['scenes']}
 at=lambda s,i,f,d=1.9: round(t[s]['steps'][i]+min(t[s]['lens'][i]*f,max(0,t[s]['lens'][i]-d))-t[s]['start'],1)      # a shot runs on for 1.8 seconds: it must stay inside its line
-V={"move":["hook",0,.42,[0,0,1900,960]],"moved":["hook",0,.8,[700,0,1200,800]],"total":["hook",0,.8,[0,0,900,760]],"calm":["hook",1,.2,[0,0,1900,960]],"zero":["hook",2,.7,[0,0,1000,820]],
+V={"move":["hook",0,.42,[0,0,1900,960]],"moved":["hook",0,.8,[700,0,1200,800]],"total":["hook",0,.8,[0,0,900,760]],"calm":["hook",1,.2,[0,0,1900,960]],"zero":["hook",2,.7,[0,0,1180,900]],
 "jobs":["plan",0,.45,[90,230,880,520]],"learn":["plan",0,.97,[1000,230,840,520]],"duo":["plan",1,.97,[100,50,1720,840]],"code1":["one",0,.95,[0,0,1240,640]],"rows":["one",2,.95,[0,0,1240,940]],
 "n":["two",0,.97,[1250,40,660,580]],"formula":["two",1,.5,[0,0,1240,940]],"read":["three",1,.97,[60,120,1800,660]],"north":["three",2,.5,[0,0,1240,900]],"money":["four",1,.45,[0,0,1240,900]],"why":["zero",0,.6,[0,0,1240,940]],
 "cols":["zero",1,.97,[120,30,1680,920]],"sum":["zero",2,.97,[90,70,1740,800]],"int":["five",0,.9,[0,0,1240,700]],"fixed":["five",1,.35,[0,0,1240,900]],"right":["five",1,.95,[0,0,1240,940]],"chart":["six",1,.6,[0,0,1240,900]],"look":["seven",1,.7,[0,0,1240,800]],"all":["seven",2,.9,[0,0,1260,1000]],"check":["check",1,.95,[0,40,1240,860]]}

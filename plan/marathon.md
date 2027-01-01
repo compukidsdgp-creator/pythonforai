@@ -3,6 +3,10 @@ From 31 Dec 7:35 PM to Mon 4 Jan 7 PM (extended by the owner, 31 Dec 19:29; then
 
 Order: phone_app, upi_scams, **phone_python (new, owner 31 Dec 11 PM: a Python version with Streamlit and GitHub)**, research_agent, free_website, excel_dash, xlookup, excel_auto (ai_faceoff only when the real answers are here). Then the "build it with me" parts of the business videos.
 
+**Owner, 2 Jan, 12:02 AM: away until Mon 4 Jan evening. Full responsibility here: quality control first, then pace and use of the weekly credit. No questions to him until then; finished videos wait in the admin. A slot does not stop after one video: go on with the next while the work is good. Independent review before every render. Full report Mon 7 PM.**
+
+**Owner, 1 Jan, 11:51 PM: the run through the map has the 3D camera effect of the Person Detection video, in every video (`flow.run`). Rendered again with it: jarvis, research_agent, upi_scams, free_website, excel_dash. Remakes of older videos keep this effect.**
+
 Rules for every slot
 1. Pull main. Read this file, `STYLE_GUIDE.md` (version 2, LOCKED) and the notes of the running video (`plan/<video>_remake.md`).
 2. One video at a time. Go on from the first open box. Quality before speed: a video that does not pass stays open.
