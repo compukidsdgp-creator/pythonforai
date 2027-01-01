@@ -6,196 +6,208 @@
    "name": "beep"
   },
   {
-   "t": 5.61,
+   "t": 8.5,
+   "name": "0: folder"
+  },
+  {
+   "t": 13.59,
+   "name": "0: start"
+  },
+  {
+   "t": 31.59,
+   "name": "0: ready"
+  },
+  {
+   "t": 43.54,
    "name": "1n: run"
   },
   {
-   "t": 11.99,
+   "t": 49.94,
    "name": "1: typing"
   },
   {
-   "t": 25.6,
+   "t": 63.61,
    "name": "saved",
    "code": "import pandas as pd\n\nsales = pd.read_csv(\"sales.csv\")\nsales[\"Money\"] = sales[\"Units\"] * sales[\"Price\"]\ntotal = sales[\"Money\"].sum()\n\nprint(f\"All days: {total:,} rupees\")"
   },
   {
-   "t": 25.6,
+   "t": 63.61,
    "name": "1: typed"
   },
   {
-   "t": 29.96,
+   "t": 67.92,
    "name": "1: run"
   },
   {
-   "t": 36.35,
+   "t": 74.31,
    "name": "1: seen"
   },
   {
-   "t": 41.4,
+   "t": 79.38,
    "name": "2: typing"
   },
   {
-   "t": 63.94,
+   "t": 102.12,
    "name": "saved",
    "code": "import pandas as pd\n\nsales = pd.read_csv(\"sales.csv\")\nsales[\"Date\"] = pd.to_datetime(sales[\"Date\"])\nsales[\"Money\"] = sales[\"Units\"] * sales[\"Price\"]\n\nlast = sales[\"Date\"].max()\ntoday = sales[sales[\"Date\"] == last]\ntotal = today[\"Money\"].sum()\n\ntext = f\"{last:%d %B}: {total:,} rupees\"\nprint(text)"
   },
   {
-   "t": 65.97,
+   "t": 104.15,
    "name": "saved",
    "code": "import pandas as pd\n\nsales = pd.read_csv(\"sales.csv\")\nsales[\"Date\"] = pd.to_datetime(sales[\"Date\"])\nsales[\"Money\"] = sales[\"Units\"] * sales[\"Price\"]\n\nlast = sales[\"Date\"].max()\ntoday = sales[sales[\"Date\"] == last]\ntotal = today[\"Money\"].sum()\n\ntext = f\"{last:%d %B}: {total:,} rupees\"\nprint(text)"
   },
   {
-   "t": 65.97,
+   "t": 104.15,
    "name": "2: typed"
   },
   {
-   "t": 70.17,
+   "t": 108.36,
    "name": "2: run"
   },
   {
-   "t": 75.56,
+   "t": 113.75,
    "name": "2: seen"
   },
   {
-   "t": 83.42,
+   "t": 120.85,
    "name": "2b: run"
   },
   {
-   "t": 85.81,
+   "t": 124.24,
    "name": "2b: added"
   },
   {
-   "t": 90.93,
+   "t": 130.43,
    "name": "2c: run"
   },
   {
-   "t": 96.33,
+   "t": 135.83,
    "name": "2c: error"
   },
   {
-   "t": 104.34,
+   "t": 144.9,
    "name": "3: typing"
   },
   {
-   "t": 114.13,
+   "t": 154.76,
    "name": "saved",
    "code": "import pandas as pd\n\nsales = pd.read_csv(\"sales.csv\")\nsales[\"Date\"] = pd.to_datetime(sales[\"Date\"], format=\"%d/%m/%Y\")\nsales[\"Money\"] = sales[\"Units\"] * sales[\"Price\"]\n\nlast = sales[\"Date\"].max()\ntoday = sales[sales[\"Date\"] == last]\ntotal = today[\"Money\"].sum()\n\ntext = f\"{last:%d %B}: {total:,} rupees\"\nprint(text)"
   },
   {
-   "t": 116.23,
+   "t": 156.78,
    "name": "saved",
    "code": "import pandas as pd\n\nsales = pd.read_csv(\"sales.csv\")\nsales[\"Date\"] = pd.to_datetime(sales[\"Date\"], format=\"%d/%m/%Y\")\nsales[\"Money\"] = sales[\"Units\"] * sales[\"Price\"]\n\nlast = sales[\"Date\"].max()\ntoday = sales[sales[\"Date\"] == last]\ntotal = today[\"Money\"].sum()\n\ntext = f\"{last:%d %B}: {total:,} rupees\"\nprint(text)"
   },
   {
-   "t": 116.23,
+   "t": 156.78,
    "name": "3: typed"
   },
   {
-   "t": 120.49,
+   "t": 161.01,
    "name": "3: run"
   },
   {
-   "t": 125.88,
+   "t": 166.4,
    "name": "3: seen"
   },
   {
-   "t": 130.93,
+   "t": 171.46,
    "name": "4: typing"
   },
   {
-   "t": 151.09,
+   "t": 191.81,
    "name": "saved",
    "code": "import pandas as pd\nfrom look import make_excel\n\nsales = pd.read_csv(\"sales.csv\")\nsales[\"Date\"] = pd.to_datetime(sales[\"Date\"], format=\"%d/%m/%Y\")\nsales[\"Money\"] = sales[\"Units\"] * sales[\"Price\"]\n\nlast = sales[\"Date\"].max()\ntoday = sales[sales[\"Date\"] == last]\ntotal = today[\"Money\"].sum()\nproducts = today.groupby(\"Product\")[\"Money\"].sum()\ndays = sales.groupby(\"Date\")[\"Money\"].sum().tail(7)\n\ntext = f\"{last:%d %B}: {total:,} rupees\"\nprint(text)\nmake_excel(days, products, \"report.xlsx\")"
   },
   {
-   "t": 153.11,
+   "t": 193.84,
    "name": "saved",
    "code": "import pandas as pd\nfrom look import make_excel\n\nsales = pd.read_csv(\"sales.csv\")\nsales[\"Date\"] = pd.to_datetime(sales[\"Date\"], format=\"%d/%m/%Y\")\nsales[\"Money\"] = sales[\"Units\"] * sales[\"Price\"]\n\nlast = sales[\"Date\"].max()\ntoday = sales[sales[\"Date\"] == last]\ntotal = today[\"Money\"].sum()\nproducts = today.groupby(\"Product\")[\"Money\"].sum()\ndays = sales.groupby(\"Date\")[\"Money\"].sum().tail(7)\n\ntext = f\"{last:%d %B}: {total:,} rupees\"\nprint(text)\nmake_excel(days, products, \"report.xlsx\")"
   },
   {
-   "t": 153.11,
+   "t": 193.84,
    "name": "4: typed"
   },
   {
-   "t": 157.31,
+   "t": 198.06,
    "name": "4: run"
   },
   {
-   "t": 163.77,
+   "t": 204.45,
    "name": "4: seen"
   },
   {
-   "t": 167.87,
+   "t": 208.51,
    "name": "4: open"
   },
   {
-   "t": 171.73,
+   "t": 212.46,
    "name": "4: sheet"
   },
   {
-   "t": 180.71,
+   "t": 221.5,
    "name": "5: typing"
   },
   {
-   "t": 191.65,
+   "t": 232.49,
    "name": "saved",
    "code": "import pandas as pd\nfrom look import make_excel\nfrom send import send\n\nsales = pd.read_csv(\"sales.csv\")\nsales[\"Date\"] = pd.to_datetime(sales[\"Date\"], format=\"%d/%m/%Y\")\nsales[\"Money\"] = sales[\"Units\"] * sales[\"Price\"]\n\nlast = sales[\"Date\"].max()\ntoday = sales[sales[\"Date\"] == last]\ntotal = today[\"Money\"].sum()\nproducts = today.groupby(\"Product\")[\"Money\"].sum()\ndays = sales.groupby(\"Date\")[\"Money\"].sum().tail(7)\n\ntext = f\"{last:%d %B}: {total:,} rupees\"\nprint(text)\nmake_excel(days, products, \"report.xlsx\")\nsend(\"report.xlsx\", text)"
   },
   {
-   "t": 191.65,
+   "t": 232.49,
    "name": "5: typed"
   },
   {
-   "t": 195.84,
+   "t": 236.73,
    "name": "5: run"
   },
   {
-   "t": 196.6,
+   "t": 237.71,
    "name": "5: phone"
   },
   {
-   "t": 209.33,
+   "t": 250.44,
    "name": "6: run"
   },
   {
-   "t": 209.72,
+   "t": 250.83,
    "name": "6: time",
-   "at": "03:25"
+   "at": "04:09"
   },
   {
-   "t": 215.72,
+   "t": 264.83,
    "name": "6: done"
   },
   {
-   "t": 220.88,
+   "t": 271.98,
    "name": "6: desktop"
   },
   {
-   "t": 327.97,
+   "t": 391.65,
    "name": "6: arrives"
   },
   {
-   "t": 344.59,
+   "t": 408.22,
    "name": "6: clicked"
   },
   {
-   "t": 358.05,
+   "t": 421.76,
    "name": "7: run"
   },
   {
-   "t": 363.44,
+   "t": 433.15,
    "name": "7: off"
   },
   {
-   "t": 369.59,
+   "t": 440.34,
    "name": "c: run"
   },
   {
-   "t": 376.98,
+   "t": 447.74,
    "name": "c: result"
   },
   {
-   "t": 387.06,
+   "t": 457.93,
    "name": "the end"
   }
  ],
@@ -203,6 +215,5 @@
   1920,
   1080
  ],
- "final_code": "import pandas as pd\nfrom look import make_excel\nfrom send import send\n\nsales = pd.read_csv(\"sales.csv\")\nsales[\"Date\"] = pd.to_datetime(sales[\"Date\"], format=\"%d/%m/%Y\")\nsales[\"Money\"] = sales[\"Units\"] * sales[\"Price\"]\n\nlast = sales[\"Date\"].max()\ntoday = sales[sales[\"Date\"] == last]\ntotal = today[\"Money\"].sum()\nproducts = today.groupby(\"Product\")[\"Money\"].sum()\ndays = sales.groupby(\"Date\")[\"Money\"].sum().tail(7)\n\ntext = f\"{last:%d %B}: {total:,} rupees\"\nprint(text)\nmake_excel(days, products, \"report.xlsx\")\nsend(\"report.xlsx\", text)",
- "zero": 5.2
+ "final_code": "import pandas as pd\nfrom look import make_excel\nfrom send import send\n\nsales = pd.read_csv(\"sales.csv\")\nsales[\"Date\"] = pd.to_datetime(sales[\"Date\"], format=\"%d/%m/%Y\")\nsales[\"Money\"] = sales[\"Units\"] * sales[\"Price\"]\n\nlast = sales[\"Date\"].max()\ntoday = sales[sales[\"Date\"] == last]\ntotal = today[\"Money\"].sum()\nproducts = today.groupby(\"Product\")[\"Money\"].sum()\ndays = sales.groupby(\"Date\")[\"Money\"].sum().tail(7)\n\ntext = f\"{last:%d %B}: {total:,} rupees\"\nprint(text)\nmake_excel(days, products, \"report.xlsx\")\nsend(\"report.xlsx\", text)"
 }
