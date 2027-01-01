@@ -3,7 +3,8 @@
     "pfa_excel_auto": "2026-12-27",
     "pfa_xlookup": "2026-12-29",
     "pfa_phone_app": "2026-12-31",
-    "pfa_phone_python": "2027-01-01"
+    "pfa_phone_python": "2027-01-01",
+    "pfa_excel_dash": "2027-01-02"
   },
   "reels_built": {
     "pfa_excel_dash": [
@@ -121,7 +122,8 @@
     "pfa_excel_auto": "2026-12-27",
     "pfa_xlookup": "2026-12-29",
     "pfa_phone_app": "2026-12-31",
-    "pfa_phone_python": "2027-01-01"
+    "pfa_phone_python": "2027-01-01",
+    "pfa_excel_dash": "2027-01-02"
   },
   "paused": false,
   "posts": []
