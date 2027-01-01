@@ -36,7 +36,7 @@ FL = flow_.Flow(SAY, {"you": (200, 300, "✍️", "You", "your facts", "#7d93b5"
 # ---- the opening: the finished page
 S.append(scene("hook", F.show("hook", 0, 0, 1240, 1010, piece("hook", 0, at("a: turn") - .5, at("a: turned") + 1.3, WEB, share=(0, .5)) + piece("hook", 0, at("a: turned") + 1.3, at("a2: turned") + 1, None, share=(.5, 1)) + piece("hook", 1, at("a: picture") - .8, at("a: picture") + 3, LOW)) +
     f'<div class="trio"><div {pop(1, "अठारह", 2)}><b>18</b>lines, typed by you</div><div {pop(1, "एक शाम", 2)}><b>1</b>evening</div><div {pop(1, "शून्य", 2)}><b>₹0</b>GitHub Pages</div></div>' +
-    f'<div class="twop" {pop(2, d=.1)}><div><img src="../../film/{VID}/look_5_picture.jpg"><p>Your laptop <b style="color:{GRN}">✓</b></p></div><div {g(2, w="ग़ायब")}><img src="../../film/{VID}/look_s_gone.jpg"><p>Online <b style="color:{RED}">✗</b></p></div></div>').replace(bar(0), '<div class="way"></div>'))
+    f'<div class="twop" {pop(2, d=.1)}><div><img src="../../film/{VID}/look_5_picture.jpg"><p>Your laptop <b style="color:{GRN}">✓</b></p></div><div {g(2, w="ग़ायब")}><img src="../../film/{VID}/look_s_gone.jpg"><p>As GitHub answers <b style="color:{RED}">✗</b></p></div></div>').replace(bar(0), '<div class="way"></div>'))
 S.append(INTRO)
 
 # ---- three files

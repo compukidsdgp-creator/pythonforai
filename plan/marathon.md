@@ -17,7 +17,7 @@ Rules for every slot
 | **complete flow (check 8)** | owner yes 1 Jan, 1:02 PM | research_agent, upi_scams, jarvis | studio/flow.py | yes | rendered 1 Jan afternoon | | all three wait for the owner. Every next video needs it, also the remakes of the business videos |
 | phone_python (new) | yes, 16 tests, App Pad with its own test | yes, one take, Android 14 | yes | yes, voice check fine | yes, 1 Jan 5:30 AM, private Drive, reels cut | yes | 7 of 7, 7 must-fix points repaired. Waits for the owner. App Pad must go online before 12 Feb |
 | research_agent | yes, 20 tests, three questions with the real model | yes, one take, Windows, real Ollama and browser | yes | yes | yes, 1 Jan 10 AM, private Drive, reels cut | yes | 7 of 7, 6 must-fix and the should-fix points repaired. English and Bengali tracks in the private Drive. Waits for the owner |
-| free_website | kit + 22 tests ✓, film on Windows ✓, pictures on Android ✓, Hindi script ✓, voices started 1 Jan evening. Next: page (studio/make_free_website.py), reels, guide, review | | | | | | |
+| free_website | kit + 22 tests, film, phone pictures, script, page with flow: done 1 Jan evening. Left: fetch the voices (voice.yml once more for the changed line in scene run), check timing, practical check, reels, guide, thumbnail, English and Bengali, independent reviewer, render | | | | | | |
 | excel_dash | | | | | | | |
 | xlookup | | | | | | | |
 | excel_auto | | | | | | | |
@@ -32,3 +32,5 @@ After the order above: phone_distraction, weather_alert, person_alert, claude_cr
 
 Faster from now on (1 Jan): `studio/record/win.py` (tools for every Windows film: edit_to() types only what differs from the next step file), `studio/film_page.py` (shared page parts, see make_upi.py), `studio/work_notes/*_upi.py` (spec, guide, reels as patterns). Two pictures per line: /tmp/pv2.sh with VID= and MK=.
 Start the teacher's voice (myvoice.yml) first: it needs about 40 minutes.
+
+**App Pad, 1 Jan evening:** Enter after a colon was broken on Android (found by the real run), repaired; the whole lesson then ran through on Android 14 and in pad-test. NOT published: wait for a clear yes of the owner.
