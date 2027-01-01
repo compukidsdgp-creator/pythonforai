@@ -2,6 +2,7 @@
   flow = Flow(say, nodes, edges)
   flow.map(scene, shows)        the map is drawn part by part:   shows = [(line, word or None, [node ids], [edge names]), ...]
   flow.run(scene, trips)        one real run travels through it: trips = [(line, word or None, edge name, what travels, what the next part shows[, what the sender shows]), ...]
+                                fresh = the edge at which a new round starts: the old results go away
   flow.here(*node ids)          small map at the start of a step: here we are building now
 nodes = {id: (x, y, icon, title, text, colour[, rows])}   centre in a field of 1920 x 1010; rows = so many things stay visible in this part (a list, a diary)
 edges = {name: (from, to, bend)}                          bend: how far the line is curved, in points"""
@@ -25,17 +26,17 @@ const paths=el=>el.__p||(el.__p=Object.fromEntries([...el.querySelectorAll('path
 window.LIVE.flowmap=function(el,t,s){const D=el.__d||(el.__d=JSON.parse(el.dataset.k)),P=paths(el);
  for(const k of D){const a=when(k,s);k.n.forEach((id,i)=>{const u=cl((t-a-i*.25)/.45),q=1-Math.pow(1-u,3),n=el.querySelector(`[data-n="${id}"]`);n.style.opacity=u;n.style.transform=`scale(${.7+.3*q+.05*Math.sin(Math.PI*u)})`});
   k.e.forEach((e,i)=>{const u=io((t-a-.2-i*.3)/.7),{p,b,n}=P[e];for(const x of[p,b]){x.style.strokeDasharray=n;x.style.strokeDashoffset=n*(1-u);x.style.opacity=u>0?1:0}p.style.opacity=u>0&&u<1?1:Math.max(0,1-(t-a-.2-i*.3-.7)/.8)*(u>0)})}};
-window.LIVE.flowrun=function(el,t,s){const D=el.__d||(el.__d=JSON.parse(el.dataset.k)),C=el.__c||(el.__c=JSON.parse(el.dataset.c)),P=paths(el),K=D.map(k=>({...k,a:when(k,s)})),L=1.15;let pos=null,near=C[K[0].from];
+window.LIVE.flowrun=function(el,t,s){const D=el.__d||(el.__d=JSON.parse(el.dataset.k)),C=el.__c||(el.__c=JSON.parse(el.dataset.c)),P=paths(el),K=D.map(k=>({...k,a:when(k,s)}));K.forEach((k,i)=>{k.L=Math.max(.45,Math.min(1.15,(K[i+1]?K[i+1].a:1e9)-k.a-.12))});let pos=null,near=C[K[0].from];
  for(const e in P)P[e].p.style.opacity=0;const pk=el.querySelector('.pk');pk.style.opacity=0;el.querySelectorAll('.fnode').forEach(n=>{n.style.transform='';n.style.boxShadow='';const g=n.querySelector('.got');if(g)g.style.opacity=0;n.querySelectorAll('div[data-r]').forEach(r=>{r.textContent=''})});
  const rows={};let cam=[near[0],near[1]];
- K.forEach((k,i)=>{if(t<k.a)return;const u=io((t-k.a)/L),{p,n}=P[k.e],to=el.querySelector(`[data-n="${k.to}"]`),d=t-k.a-L;p.style.strokeDasharray=n;p.style.strokeDashoffset=n*(1-u);p.style.opacity=Math.max(.35,1-Math.max(0,d)/3);
+ K.forEach((k,i)=>{if(t<k.a)return;if(k.c)el.querySelectorAll('.got').forEach(g=>{g.style.opacity=0});const u=io((t-k.a)/k.L),{p,n}=P[k.e],to=el.querySelector(`[data-n="${k.to}"]`),d=t-k.a-k.L;p.style.strokeDasharray=n;p.style.strokeDashoffset=n*(1-u);p.style.opacity=Math.max(.35,1-Math.max(0,d)/3);
   const q=p.getPointAtLength(n*u);if(u<1){pk.textContent=k.t;pk.style.opacity=cl((t-k.a)/.15)*cl(-d/.12+.2);pos=q;pk.style.transform=`translate(${q.x}px,${q.y}px) translate(-50%,-50%)`}
   if(k.h){const g=el.querySelector(`[data-n="${k.from}"] .got`);g.textContent=k.h;g.style.opacity=1}
   if(d>=0){const b=Math.max(0,1-d/.7);to.style.transform=`scale(${1+.09*Math.sin(Math.PI*cl(d/.5))})`;to.style.boxShadow=`0 0 0 ${8+10*b}px rgba(255,212,59,${.25+.45*b}),0 20px 50px #0008`;if(K[i+1]&&t>K[i+1].a+.5)to.style.boxShadow='';
    if(k.g){if(to.dataset.rows)(rows[k.to]=rows[k.to]||[]).push(k.g);else{const g=to.querySelector('.got');g.textContent=k.g;g.style.opacity=cl(d/.25)}}}
   const f=C[k.from],g=C[k.to],m=[f[0]+(g[0]-f[0])*u,f[1]+(g[1]-f[1])*u],w=io((t-k.a)/.5);cam=[cam[0]+(m[0]-cam[0])*w,cam[1]+(m[1]-cam[1])*w]});
  for(const id in rows){const n=el.querySelector(`[data-n="${id}"]`),r=[...n.querySelectorAll('div[data-r]')],x=rows[id].slice(-r.length);x.forEach((v,i)=>r[i].textContent=v)}
- const first=K[0].a,last=K[K.length-1].a+L+.9,z=1+(+el.dataset.z-1)*io((t-first+.6)/1)*(1-io((t-last)/1)),hw=960/z,hh=505/z,x=Math.max(hw,Math.min(1920-hw,cam[0])),y=Math.max(hh,Math.min(1010-hh,cam[1]));
+ const first=K[0].a,last=K[K.length-1].a+1.15+.9,z=1+(+el.dataset.z-1)*io((t-first+.6)/1)*(1-io((t-last)/1)),hw=960/z,hh=505/z,x=Math.max(hw,Math.min(1920-hw,cam[0])),y=Math.max(hh,Math.min(1010-hh,cam[1]));
  el.querySelector('.stage').style.transform=`scale(${z}) translate(${hw-x}px,${hh-y}px)`};
 window.LIVE.flowhere=function(el,t,s){const u=cl((t-.15)/.35)*(1-cl((t-(+el.dataset.t))/.4));el.style.opacity=u;el.style.transform=`translateY(${(1-u)*30}px)`};})();"""
 esc = html.escape
@@ -90,8 +91,8 @@ class Flow:
         assert {x for c in k for x in c["n"]} == set(self.nodes) and {x for c in k for x in c["e"]} == set(self.edges), "every part and every line must be shown"
         return f'<div class="fhead">{head}</div><div class="flow" data-live="flowmap" data-k=\'{esc(json.dumps(k, ensure_ascii=False))}\'><div class="stage">{self.body()}</div></div>'
 
-    def run(self, scene, trips, zoom=1.35, head="One real run, from the inside"):
-        k = [dict(self.cue(scene, s, w), e=e, t=t, g=g, **{"from": self.edges[e][0], "to": self.edges[e][1]}, h=(h or [""])[0]) for s, w, e, t, g, *h in trips]
+    def run(self, scene, trips, zoom=1.35, head="One real run, from the inside", fresh=""):
+        k = [dict(self.cue(scene, s, w), e=e, t=t, g=g, **{"from": self.edges[e][0], "to": self.edges[e][1]}, h=(h or [""])[0], c=int(e == fresh)) for s, w, e, t, g, *h in trips]
         c = {i: n[:2] for i, n in self.nodes.items()}
         return f'<div class="fhead">{head}</div><div class="flow" data-live="flowrun" data-z="{zoom}" data-c=\'{json.dumps(c)}\' data-k=\'{esc(json.dumps(k, ensure_ascii=False))}\'><div class="stage">{self.body()}<div class="pk"></div></div></div>'
 

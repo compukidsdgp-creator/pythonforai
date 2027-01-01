@@ -69,11 +69,13 @@
    ],
    "workflow": [
     "one",
+    "flow",
     "two",
     "three",
     "four",
     "five",
-    "six"
+    "six",
+    "run"
    ],
    "mistake": [
     "fooled",
@@ -140,7 +142,17 @@
    "why",
    "How does a thief fool this program?"
   ],
-  "recap": "six",
+  "recap": "run",
+  "flow": {
+   "map": "flow",
+   "run": "run",
+   "here": [
+    "two",
+    "three",
+    "five",
+    "six"
+   ]
+  },
   "screens": "none: a full film of a real Windows screen, studio/film/pfa_upi_scams",
   "your_own": "Write the words on the light in Hindi, put your own UPI ID into MY_ID and check the code on your counter every morning, or check screenshots of codes that the family receives."
  },
@@ -208,6 +220,20 @@
     "वीडियो रोकिए, और ये तीन लाइनें लिखिए।"
    ],
    "hold": 4,
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "id": "flow",
+   "label": "The complete flow",
+   "say": [
+    "पूरा रास्ता ऐसा होगा। आप एक फ़ोटो चुनते हैं। फ़ोटो फ़ाइल उसका क्यूआर पढ़कर एक लाइन टेक्स्ट देती है। फिर पहला सवाल, क्या यह यूपीआई लिंक है?",
+    "है, तो उसके टुकड़े कीजिए, किसे और कितना। दूसरा सवाल, क्या यह मेरी दुकान का है? और जवाब, एक बत्ती। फ़ैसला आपका, फिर अगली फ़ोटो।"
+   ],
    "sfx": [
     [
      0,
@@ -370,6 +396,21 @@
      3,
      -0.1,
      "swish"
+    ]
+   ]
+  },
+  {
+   "id": "run",
+   "label": "Three photos, one way",
+   "say": [
+    "अब यही सफ़र अंदर से। बिजली वाले पोस्टर में किसी वेबसाइट का पता निकला। यूपीआई नहीं है, तो सीधे पीली बत्ती।",
+    "अगली फ़ोटो, वो स्टिकर। यूपीआई लिंक है, तो टुकड़े हुए। आईडी निकली किसी और की। लाल बत्ती।",
+    "और दुकान का असली कोड। वही रास्ता, पर इस बार आईडी मेरी है। हरी बत्ती। हर फ़ोटो को इन्हीं सवालों से गुज़रना है।"
+   ],
+   "sfx": [
+    [
+     0,
+     "whoosh"
     ]
    ]
   },
