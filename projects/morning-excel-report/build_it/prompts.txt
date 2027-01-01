@@ -1,0 +1,16 @@
+THE PROMPTS                                      Python for AI
+
+The free chat on claude.ai is enough. Another AI chat works, too. Your answer will look different from ours.
+
+1  THE LOOK (look.py is an answer to a prompt like this)
+   Write one file look.py with one function make_excel(days, products, file). Use openpyxl.
+   days is a pandas Series: date and money. products is a pandas Series: name and money.
+   Top: the last date and the sum of products, large. Below: a table of the products, then a table of the days, and a bar chart of the days on the right.
+   Dark blue, white and gold. Indian rupees with lakh commas. Write finished numbers, no formulas, so that a phone can show them.
+
+2  WHEN YOU ARE STUCK
+   I am a beginner. Here is my program and the red message. Explain the mistake in two short sentences.
+   Show me only the line that I must change, not a new program.
+   (paste my_report.py and the last line of the message here)
+
+Never paste bot.txt or a list with real customers into an AI chat.

@@ -21,7 +21,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt pytest
-      - run: pytest -q
+      - run: pytest -q --ignore=build_it
+      - run: pip install -q -r build_it/requirements.txt && cd build_it && xvfb-run -a python -m pytest -q
       - name: Make the sample report (sends nothing)
         run: python main.py --dry-run
       - name: Read a real public Google Sheet, and a private one
