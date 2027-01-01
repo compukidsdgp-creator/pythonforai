@@ -1,0 +1,535 @@
+{
+ "when": "2027-01-01",
+ "events": [
+  {
+   "t": -1.0,
+   "name": "beep"
+  },
+  {
+   "t": 4.93,
+   "name": "a: run"
+  },
+  {
+   "t": 5.82,
+   "name": "a: done"
+  },
+  {
+   "t": 8.6,
+   "name": "a: asked"
+  },
+  {
+   "t": 20.34,
+   "name": "a: line",
+   "text": "Your question: search: why do we yawn"
+  },
+  {
+   "t": 24.97,
+   "name": "a: line",
+   "text": "read: reason for yawning | Yawn"
+  },
+  {
+   "t": 33.71,
+   "name": "a: line",
+   "text": "note: 11, 20, 48 | Yawn"
+  },
+  {
+   "t": 37.38,
+   "name": "a: line",
+   "text": "search: yawning theories"
+  },
+  {
+   "t": 42.17,
+   "name": "a: line",
+   "text": "read: yawning theories | Expectancy violations theory"
+  },
+  {
+   "t": 50.01,
+   "name": "a: line",
+   "text": "note: 1, 7, 8 | Expectancy violations theory"
+  },
+  {
+   "t": 52.84,
+   "name": "a: line",
+   "text": "finish: "
+  },
+  {
+   "t": 62.21,
+   "name": "a: line",
+   "text": "OK During a yawn, muscles around the airway are fully stretched, including chewing and swallowing muscles [1]."
+  },
+  {
+   "t": 62.21,
+   "name": "a: line",
+   "text": "OK Yawning occurs when one's blood contains increased amounts of carbon dioxide and therefore becomes in need of the influx of oxygen or expulsion of carbon dioxide that a yawn can provide [2]."
+  },
+  {
+   "t": 62.21,
+   "name": "a: line",
+   "text": "OK Often, if one person yawns, this may cause another person to \"empathetically\" yawn [3]."
+  },
+  {
+   "t": 62.21,
+   "name": "a: done"
+  },
+  {
+   "t": 68.42,
+   "name": "a: number"
+  },
+  {
+   "t": 75.81,
+   "name": "a: page"
+  },
+  {
+   "t": 84.89,
+   "name": "a: page end"
+  },
+  {
+   "t": 92.07,
+   "name": "0: run"
+  },
+  {
+   "t": 114.46,
+   "name": "0: ready"
+  },
+  {
+   "t": 121.87,
+   "name": "1n: run"
+  },
+  {
+   "t": 128.23,
+   "name": "1: typing"
+  },
+  {
+   "t": 135.6,
+   "name": "saved",
+   "code": "from brain import think\n\nquestion = \"Why do we yawn?\"\nprint(think([question]))"
+  },
+  {
+   "t": 135.6,
+   "name": "1: typed"
+  },
+  {
+   "t": 138.59,
+   "name": "1: run"
+  },
+  {
+   "t": 144.39,
+   "name": "1: line",
+   "text": "Yawning can help cool down the brain. It might also increase alertness when you are tired. Some people yawn when they are bored."
+  },
+  {
+   "t": 177.06,
+   "name": "1: done"
+  },
+  {
+   "t": 186.59,
+   "name": "2: typing"
+  },
+  {
+   "t": 199.15,
+   "name": "saved",
+   "code": "import hands\nfrom brain import think\n\nquestion = \"Why do we yawn?\"\ntalk = [question]\n\nstep = think(talk, hands.TOOLS)\nprint(step)"
+  },
+  {
+   "t": 199.15,
+   "name": "2: typed"
+  },
+  {
+   "t": 203.52,
+   "name": "2: run"
+  },
+  {
+   "t": 209.48,
+   "name": "2: line",
+   "text": "search: why do we yawn"
+  },
+  {
+   "t": 234.69,
+   "name": "2: done"
+  },
+  {
+   "t": 244.24,
+   "name": "3: typing"
+  },
+  {
+   "t": 252.81,
+   "name": "saved",
+   "code": "import hands\nfrom brain import think\n\nquestion = \"Why do we yawn?\"\ntalk = [question]\n\nstep = think(talk, hands.TOOLS)\nprint(step)\nresult = hands.use(step)\nprint(result)"
+  },
+  {
+   "t": 252.81,
+   "name": "3: typed"
+  },
+  {
+   "t": 257.34,
+   "name": "3: run"
+  },
+  {
+   "t": 260.79,
+   "name": "3: line",
+   "text": "search: why do we yawn"
+  },
+  {
+   "t": 286.05,
+   "name": "3: done"
+  },
+  {
+   "t": 295.63,
+   "name": "4: typing"
+  },
+  {
+   "t": 309.43,
+   "name": "saved",
+   "code": "import hands\nfrom brain import think\n\nquestion = \"Why do we yawn?\"\ntalk = [question]\n\nfor turn in range(4):\n    step = think(talk, hands.TOOLS)\n    print(step)\n    result = hands.use(step)\n    print(result)"
+  },
+  {
+   "t": 309.43,
+   "name": "4: typed"
+  },
+  {
+   "t": 313.94,
+   "name": "4: run"
+  },
+  {
+   "t": 317.64,
+   "name": "4: line",
+   "text": "search: why do we yawn"
+  },
+  {
+   "t": 346.65,
+   "name": "4: done"
+  },
+  {
+   "t": 356.22,
+   "name": "5: typing"
+  },
+  {
+   "t": 369.15,
+   "name": "saved",
+   "code": "import hands\nfrom brain import think\n\nquestion = \"Why do we yawn?\"\ntalk = [question]\n\nfor turn in range(15):\n    step = think(talk, hands.TOOLS)\n    print(step)\n    result = hands.use(step)\n    talk += [step, result]\n    if result == \"finished\":\n        break"
+  },
+  {
+   "t": 369.15,
+   "name": "5: typed"
+  },
+  {
+   "t": 373.61,
+   "name": "5: run"
+  },
+  {
+   "t": 377.06,
+   "name": "5: line",
+   "text": "search: why do we yawn"
+  },
+  {
+   "t": 420.61,
+   "name": "5: done"
+  },
+  {
+   "t": 430.21,
+   "name": "6: typing"
+  },
+  {
+   "t": 452.4,
+   "name": "saved",
+   "code": "import hands\nfrom brain import think, report\nfrom proof import check\n\nquestion = \"Why do we yawn?\"\ntalk = [question]\n\nfor turn in range(15):\n    step = think(talk, hands.TOOLS)\n    print(step)\n    result = hands.use(step)\n    talk += [step, result]\n    if result == \"finished\":\n        break\n\ntext = report(question, hands.notes)\nfor ok, sentence in check(text, hands.notes):\n    print(\"OK\" if ok else \"NO PROOF\", sentence)\nhands.show(input(\"Open proof number: \"))"
+  },
+  {
+   "t": 452.4,
+   "name": "6: typed"
+  },
+  {
+   "t": 457.03,
+   "name": "6: run"
+  },
+  {
+   "t": 460.7,
+   "name": "6: line",
+   "text": "search: why do we yawn"
+  },
+  {
+   "t": 465.54,
+   "name": "6: line",
+   "text": "read: why we yawn | Yawn"
+  },
+  {
+   "t": 474.5,
+   "name": "6: line",
+   "text": "note: 19,20,49,60 | Yawn"
+  },
+  {
+   "t": 478.37,
+   "name": "6: line",
+   "text": "search: yawn contagion social bonding"
+  },
+  {
+   "t": 482.98,
+   "name": "6: line",
+   "text": "read: yawn contagion social bonding | Emotional contagion"
+  },
+  {
+   "t": 491.2,
+   "name": "6: line",
+   "text": "note: 22,24,46 | Emotional contagion"
+  },
+  {
+   "t": 494.21,
+   "name": "6: line",
+   "text": "finish: "
+  },
+  {
+   "t": 505.08,
+   "name": "6: line",
+   "text": "OK There are a number of theories that attempt to explain why humans and other animals yawn [1]."
+  },
+  {
+   "t": 505.08,
+   "name": "6: line",
+   "text": "OK Yawning occurs when one's blood contains increased amounts of carbon dioxide and therefore becomes in need of the influx of oxygen or expulsion of carbon dioxide that a yawn can provide [2]."
+  },
+  {
+   "t": 505.08,
+   "name": "6: line",
+   "text": "OK Observing another person's yawning face, reading or thinking about yawning, or looking at a yawning picture can cause a person to yawn [3]."
+  },
+  {
+   "t": 505.08,
+   "name": "6: line",
+   "text": "OK Emotional contagion is less conscious and more automatic [6]."
+  },
+  {
+   "t": 505.08,
+   "name": "6: done"
+  },
+  {
+   "t": 514.32,
+   "name": "6: number"
+  },
+  {
+   "t": 521.85,
+   "name": "6: page"
+  },
+  {
+   "t": 535.94,
+   "name": "6: page end"
+  },
+  {
+   "t": 541.7,
+   "name": "7: typing"
+  },
+  {
+   "t": 550.56,
+   "name": "saved",
+   "code": "import hands\nfrom brain import think, report\nfrom proof import check\n\nquestion = \"Why do we yawn?\"\ntalk = [question]\n\nfor turn in range(15):\n    step = think(talk, hands.TOOLS)\n    print(step)\n    result = hands.use(step)\n    talk += [step, result]\n    if result == \"finished\":\n        break\n\ntext = report(question, hands.notes)\ntext += \" Students never yawn in class [1].\"\nfor ok, sentence in check(text, hands.notes):\n    print(\"OK\" if ok else \"NO PROOF\", sentence)\nhands.show(input(\"Open proof number: \"))"
+  },
+  {
+   "t": 550.56,
+   "name": "7: typed"
+  },
+  {
+   "t": 554.91,
+   "name": "7: run"
+  },
+  {
+   "t": 560.72,
+   "name": "7: line",
+   "text": "search: why do we yawn"
+  },
+  {
+   "t": 565.7,
+   "name": "7: line",
+   "text": "read: reason for yawning | Yawn"
+  },
+  {
+   "t": 574.76,
+   "name": "7: line",
+   "text": "note: 11, 20, 48 | Yawn"
+  },
+  {
+   "t": 578.36,
+   "name": "7: line",
+   "text": "search: yawning theories"
+  },
+  {
+   "t": 583.16,
+   "name": "7: line",
+   "text": "read: expectancy violations theory | Expectancy violations theory"
+  },
+  {
+   "t": 591.15,
+   "name": "7: line",
+   "text": "note: 1, 7, 8 | Expectancy violations theory"
+  },
+  {
+   "t": 594.17,
+   "name": "7: line",
+   "text": "finish: "
+  },
+  {
+   "t": 603.71,
+   "name": "7: line",
+   "text": "OK During a yawn, muscles around the airway are fully stretched, including chewing and swallowing muscles [1]."
+  },
+  {
+   "t": 603.71,
+   "name": "7: line",
+   "text": "OK Yawning occurs when one's blood contains increased amounts of carbon dioxide and therefore becomes in need of the influx of oxygen or expulsion of carbon dioxide that a yawn can provide [2]."
+  },
+  {
+   "t": 603.71,
+   "name": "7: line",
+   "text": "OK Often, if one person yawns, this may cause another person to \"empathetically\" yawn [3]."
+  },
+  {
+   "t": 603.71,
+   "name": "7: line",
+   "text": "NO PROOF Students never yawn in class [1]."
+  },
+  {
+   "t": 603.71,
+   "name": "7: done"
+  },
+  {
+   "t": 622.3,
+   "name": "7b: typing"
+  },
+  {
+   "t": 628.3,
+   "name": "saved",
+   "code": "import hands\nfrom brain import think, report\nfrom proof import check\n\nquestion = \"Why do we yawn?\"\ntalk = [question]\n\nfor turn in range(15):\n    step = think(talk, hands.TOOLS)\n    print(step)\n    result = hands.use(step)\n    talk += [step, result]\n    if result == \"finished\":\n        break\n\ntext = report(question, hands.notes)\nfor ok, sentence in check(text, hands.notes):\n    print(\"OK\" if ok else \"NO PROOF\", sentence)\nhands.show(input(\"Open proof number: \"))"
+  },
+  {
+   "t": 628.3,
+   "name": "7b: typed"
+  },
+  {
+   "t": 634.91,
+   "name": "c: run"
+  },
+  {
+   "t": 639.3,
+   "name": "c: result"
+  },
+  {
+   "t": 651.52,
+   "name": "8: typing"
+  },
+  {
+   "t": 659.61,
+   "name": "saved",
+   "code": "import hands\nfrom brain import think, report\nfrom proof import check\n\nquestion = input(\"Your question: \")\ntalk = [question]\n\nfor turn in range(15):\n    step = think(talk, hands.TOOLS)\n    print(step)\n    result = hands.use(step)\n    talk += [step, result]\n    if result == \"finished\":\n        break\n\ntext = report(question, hands.notes)\nfor ok, sentence in check(text, hands.notes):\n    print(\"OK\" if ok else \"NO PROOF\", sentence)\nhands.show(input(\"Open proof number: \"))"
+  },
+  {
+   "t": 659.61,
+   "name": "8: typed"
+  },
+  {
+   "t": 664.0,
+   "name": "8: run"
+  },
+  {
+   "t": 664.39,
+   "name": "8: done"
+  },
+  {
+   "t": 669.22,
+   "name": "8: asked"
+  },
+  {
+   "t": 674.54,
+   "name": "8: line",
+   "text": "Your question: search: QR code damage repair"
+  },
+  {
+   "t": 679.33,
+   "name": "8: line",
+   "text": "read: QR code damage | QR code"
+  },
+  {
+   "t": 687.63,
+   "name": "8: line",
+   "text": "note: 136,141,142 | QR code"
+  },
+  {
+   "t": 691.63,
+   "name": "8: line",
+   "text": "search: QR code error correction"
+  },
+  {
+   "t": 696.89,
+   "name": "8: line",
+   "text": "read: Reed–Solomon error correction | Reed–Solomon error correction"
+  },
+  {
+   "t": 706.85,
+   "name": "8: line",
+   "text": "note: 4,6,118 | Reed–Solomon error correction"
+  },
+  {
+   "t": 709.73,
+   "name": "8: line",
+   "text": "finish: "
+  },
+  {
+   "t": 722.47,
+   "name": "8: line",
+   "text": "OK QR codes use Reed–Solomon error correction so the code stays readable even if it is partially damaged [1]."
+  },
+  {
+   "t": 722.47,
+   "name": "8: line",
+   "text": "OK Higher levels add more backup data so the code can survive heavier physical damage [2]."
+  },
+  {
+   "t": 722.47,
+   "name": "8: line",
+   "text": "OK Reed–Solomon codes can detect and correct multiple symbol errors [4]."
+  },
+  {
+   "t": 722.47,
+   "name": "8: line",
+   "text": "OK As an erasure code, it can correct up to t erasures at known locations [5]."
+  },
+  {
+   "t": 722.47,
+   "name": "8: line",
+   "text": "OK If the error locations are unknown, a Reed–Solomon code can correct up to (n−k)/2 erroneous symbols [6]."
+  },
+  {
+   "t": 722.47,
+   "name": "8: done"
+  },
+  {
+   "t": 729.68,
+   "name": "8: number"
+  },
+  {
+   "t": 737.12,
+   "name": "8: page"
+  },
+  {
+   "t": 746.2,
+   "name": "8: page end"
+  },
+  {
+   "t": 748.89,
+   "name": "the end"
+  }
+ ],
+ "size": [
+  1920,
+  1080
+ ],
+ "said": {
+  "a": "Your question: search: why do we yawn\nread: reason for yawning | Yawn\nnote: 11, 20, 48 | Yawn\nsearch: yawning theories\nread: yawning theories | Expectancy violations theory\nnote: 1, 7, 8 | Expectancy violations theory\nfinish: \nOK During a yawn, muscles around the airway are fully stretched, including chewing and swallowing muscles [1].\nOK Yawning occurs when one's blood contains increased amounts of carbon dioxide and therefore becomes in need of the influx of oxygen or expulsion of carbon dioxide that a yawn can provide [2].\nOK Often, if one person yawns, this may cause another person to \"empathetically\" yawn [3].\nOpen proof number: ",
+  "1": "Yawning can help cool down the brain. It might also increase alertness when you are tired. Some people yawn when they are bored.\n",
+  "2": "search: why do we yawn\n",
+  "3": "search: why do we yawn\nPages: Yawn, Bill Ryder-Jones, Joey Lawrence, Thunderbolts*, Kick (2023 film). Read one of them.\n",
+  "4": "search: why do we yawn\nPages: Yawn, Bill Ryder-Jones, Joey Lawrence, Thunderbolts*, Kick (2023 film). Read one of them.\nsearch: why do we yawn\nYou did this already. Do something else.\nsearch: why do we yawn\nYou did this already. Do something else.\nsearch: why do we yawn\nYou did this already. Do something else.\n",
+  "5": "search: why do we yawn\nread: reason for yawning | Yawn\nnote: 11, 20, 48 | Yawn\nsearch: yawning theories\nread: theories of yawning | Expectancy violations theory\nnote: 1, 7, 8 | Expectancy violations theory\nfinish: \n",
+  "6": "search: why do we yawn\nread: why we yawn | Yawn\nnote: 19,20,49,60 | Yawn\nsearch: yawn contagion social bonding\nread: yawn contagion social bonding | Emotional contagion\nnote: 22,24,46 | Emotional contagion\nfinish: \nOK There are a number of theories that attempt to explain why humans and other animals yawn [1].\nOK Yawning occurs when one's blood contains increased amounts of carbon dioxide and therefore becomes in need of the influx of oxygen or expulsion of carbon dioxide that a yawn can provide [2].\nOK Observing another person's yawning face, reading or thinking about yawning, or looking at a yawning picture can cause a person to yawn [3].\nOK Emotional contagion is less conscious and more automatic [6].\nOpen proof number: ",
+  "7": "search: why do we yawn\nread: reason for yawning | Yawn\nnote: 11, 20, 48 | Yawn\nsearch: yawning theories\nread: expectancy violations theory | Expectancy violations theory\nnote: 1, 7, 8 | Expectancy violations theory\nfinish: \nOK During a yawn, muscles around the airway are fully stretched, including chewing and swallowing muscles [1].\nOK Yawning occurs when one's blood contains increased amounts of carbon dioxide and therefore becomes in need of the influx of oxygen or expulsion of carbon dioxide that a yawn can provide [2].\nOK Often, if one person yawns, this may cause another person to \"empathetically\" yawn [3].\nNO PROOF Students never yawn in class [1].\nOpen proof number: ",
+  "8": "Your question: search: QR code damage repair\nread: QR code damage | QR code\nnote: 136,141,142 | QR code\nsearch: QR code error correction\nread: Reed–Solomon error correction | Reed–Solomon error correction\nnote: 4,6,118 | Reed–Solomon error correction\nfinish: \nOK QR codes use Reed–Solomon error correction so the code stays readable even if it is partially damaged [1].\nOK Higher levels add more backup data so the code can survive heavier physical damage [2].\nOK Reed–Solomon codes can detect and correct multiple symbol errors [4].\nOK As an erasure code, it can correct up to t erasures at known locations [5].\nOK If the error locations are unknown, a Reed–Solomon code can correct up to (n−k)/2 erroneous symbols [6].\nOpen proof number: "
+ },
+ "final_code": "import hands\nfrom brain import think, report\nfrom proof import check\n\nquestion = input(\"Your question: \")\ntalk = [question]\n\nfor turn in range(15):\n    step = think(talk, hands.TOOLS)\n    print(step)\n    result = hands.use(step)\n    talk += [step, result]\n    if result == \"finished\":\n        break\n\ntext = report(question, hands.notes)\nfor ok, sentence in check(text, hands.notes):\n    print(\"OK\" if ok else \"NO PROOF\", sentence)\nhands.show(input(\"Open proof number: \"))"
+}
