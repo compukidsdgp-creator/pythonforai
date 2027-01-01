@@ -107,8 +107,8 @@ S.append(scene("check", FL.here("check") + tall("check", piece("check", 0, at("c
     n1(210, "+ 2 new sales in the data", 1, "दो नई", None, CYA, 44) + n1(330, "every formula counted again", 1, "दोबारा", None, CYA, 44) + n1(500, "6 of 7: it is right", 1, "छह", None, GRN, 56), 7))
 
 # ---- one sale travels: the real numbers of the film
-S.append(scene("run", FL.run("run", [(0, "सी-एस-वी", "r", "24 printers", ""), (0, "पाइथन", "w", "writes the sheet", "D2 = 24"), (0, "चौबीस सौ", "e", "24 → 2400", "D2 = 2400"), (1, "नया", "s", "₹2,35,20,000", "East ₹3,94,90,500"), (2, "टोटल", "c", "East is new", "the bar grows"), (2, "आगे", "z", "the new chart", "East is first")], head="The run from the film", zoom=1) +
-    F.show("run", 1375, 655, 510, 345, piece("run", 0, at("a: cell"), at("a: changed") + 1, [1043, 140, 866], share=(.6, 1)) + piece("run", 1, at("a: changed") + 1, at("a: changed") + 2, None) + piece("run", 2, at("a: moved") - .8, at("a: moved") + 3, [1043, 140, 866]), "", "z-index:9;border:5px solid #58c17c;box-sizing:border-box;border-radius:22px;"), 7))
+S.append(scene("run", FL.run("run", [(0, "सी-एस-वी", "r", "24 printers", ""), (0, "पाइथन", "w", "writes the sheet", "D2 = 24"), (0, "चौबीस सौ", "e", "24 → 2400", "D2 = 2400"), (1, "नया", "s", "₹2,35,20,000", "East ₹3,94,90,500"), (2, "टोटल", "c", "East is new", "the bar grows"), (2, "आगे", "z", "the new chart", "East is first")], head="The run from the film") +
+    F.show("run", 1375, 560, 510, 345, piece("run", 0, at("a: cell"), at("a: changed") + 1, [1043, 140, 866], share=(.6, 1)) + piece("run", 1, at("a: changed") + 1, at("a: changed") + 2, None) + piece("run", 2, at("a: moved") - .8, at("a: moved") + 3, [1043, 140, 866]), "", "z-index:9;border:5px solid #58c17c;box-sizing:border-box;border-radius:22px;"), 7))
 
 # ---- your own data
 S.append(scene("own", f'<div class="csv"><small>data/sales.csv, your list</small><pre>Date,Region,Product,Units,Price\n<b {g(0, w="अपनी")}>2026-12-01,Counter 1,Rice 5 kg,3,410\n2026-12-01,Counter 2,Oil 1 l,6,165</b></pre></div>' +

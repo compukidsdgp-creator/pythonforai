@@ -42,8 +42,8 @@ def flow_spec(**f):
 
 def test_flow():
     from check import flow
-    page = "".join(f'<section class="scene" data-scene="{i}"><i data-live="{k}"></i></section>' for i, k in (("flow", "flowmap"), ("run", "flowrun"), ("two", "flowhere"), ("three", "flowhere"), ("four", "flowhere")))
+    page = "".join(f'<section class="scene" data-scene="{i}"><i data-live="{k}"></i></section>' for i, k in (("flow", "flowmap"), ("run", "flow3d"), ("two", "flowhere"), ("three", "flowhere"), ("four", "flowhere")))
     assert flow(flow_spec(), page) == []
     assert flow(flow_spec(here=["two"]), page) and flow({**flow_spec(), "practical": {}}, page)
     assert "second half" in flow(flow_spec(run="one"), page)[0]
-    assert flow(flow_spec(), page.replace("flowrun", "other")) == ["flow: the scene run has no flowrun"]
+    assert flow(flow_spec(), page.replace("flow3d", "other")) == ["flow: the scene run has no flow3d"]

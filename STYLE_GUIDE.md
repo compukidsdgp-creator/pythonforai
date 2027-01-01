@@ -145,7 +145,7 @@ The reference video is the new `pfa_jarvis` (31 Dec 2026, 9.8 min, 24 lines, six
 12. **The complete flow (check number 8, owner's yes on 1 Jan 2027, 13:02).** The student must see how everything works together, not only single steps. Made with `studio/flow.py`:
     - **The map:** the whole system, drawn part by part while it is spoken, 15 to 25 seconds, right after the first step has worked (within 2:30).
     - **We are here:** a small map at the start of at least three steps lights up the parts that are being built.
-    - **The run:** in the second half one real run travels through the whole map, with the camera, and with the real data of the film. 20 to 30 seconds.
+    - **The run:** in the second half one real run travels through the whole map, with the camera, and with the real data of the film. 20 to 30 seconds. **In 3D, the camera effect of the Person Detection video** (owner, 1 Jan 2027, 11:51 PM: "i need the same effect with latest 8 checks"): the camera glides from part to part behind a glowing packet, black bars, numbered line below. `flow.run` does it for every video; a small film in the corner stays above the numbered line.
     - Every part and every arrow is true: who really sends what to whom. Free of this rule: phone_app and phone_python (small systems, approved before).
     - Length: this may bring a video a little over 10 minutes, at most 10:30.
 

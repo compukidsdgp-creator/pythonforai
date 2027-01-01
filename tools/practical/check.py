@@ -104,7 +104,7 @@ def flow(spec, page=""):
     if at[f["run"]] < t * FLOW_RUN:
         out.append("flow: the run through the map belongs into the second half, when everything is built")
     parts = dict(re.findall(r'data-scene="(\w+)">(.*?)</section>', page, re.S))
-    for scene, kind in [(f["map"], "flowmap"), (f["run"], "flowrun"), *((h, "flowhere") for h in f["here"])]:
+    for scene, kind in [(f["map"], "flowmap"), (f["run"], "flow3d"), *((h, "flowhere") for h in f["here"])]:
         if page and f'data-live="{kind}"' not in parts.get(scene, ""):
             out.append(f"flow: the scene {scene} has no {kind}")
     return out
