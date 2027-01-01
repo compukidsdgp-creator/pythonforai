@@ -6,238 +6,238 @@
    "name": "beep"
   },
   {
-   "t": 3.1,
+   "t": 2.99,
    "name": "a: open"
   },
   {
-   "t": 8.22,
+   "t": 8.1,
    "name": "a: seen"
   },
   {
-   "t": 16.1,
+   "t": 15.98,
    "name": "a: cell"
   },
   {
-   "t": 20.73,
+   "t": 20.59,
    "name": "a: changed"
   },
   {
-   "t": 23.67,
+   "t": 24.81,
    "name": "a: moved"
   },
   {
-   "t": 33.91,
+   "t": 34.98,
    "name": "1n: run"
   },
   {
-   "t": 40.26,
+   "t": 41.47,
    "name": "1: typing"
   },
   {
-   "t": 57.69,
+   "t": 58.79,
    "name": "saved",
    "code": "import csv\nfrom openpyxl import Workbook\n\nwb = Workbook()\nws = wb.active\nws.title = \"Sales\"\nrows = csv.reader(open(\"data/sales.csv\"))\nfor n, row in enumerate(rows, start=1):\n    ws.append(row)\n\nwb.save(\"dashboard.xlsx\")"
   },
   {
-   "t": 57.69,
+   "t": 58.79,
    "name": "1: typed"
   },
   {
-   "t": 63.18,
+   "t": 64.24,
    "name": "1: run"
   },
   {
-   "t": 66.57,
+   "t": 67.63,
    "name": "1: open"
   },
   {
-   "t": 71.9,
+   "t": 72.96,
    "name": "1: seen"
   },
   {
-   "t": 78.95,
+   "t": 80.0,
    "name": "2: typing"
   },
   {
-   "t": 88.36,
+   "t": 89.36,
    "name": "saved",
    "code": "import csv\nfrom openpyxl import Workbook\n\nwb = Workbook()\nws = wb.active\nws.title = \"Sales\"\nrows = csv.reader(open(\"data/sales.csv\"))\nfor n, row in enumerate(rows, start=1):\n    ws.append(row + [f\"=D{n}*E{n}\"])\nws[\"F1\"] = \"Revenue\"\n\nwb.save(\"dashboard.xlsx\")"
   },
   {
-   "t": 88.36,
+   "t": 89.36,
    "name": "2: typed"
   },
   {
-   "t": 93.57,
+   "t": 94.49,
    "name": "2: run"
   },
   {
-   "t": 96.96,
+   "t": 97.89,
    "name": "2: open"
   },
   {
-   "t": 102.36,
+   "t": 103.22,
    "name": "2: seen"
   },
   {
-   "t": 104.59,
+   "t": 105.41,
    "name": "2: formula"
   },
   {
-   "t": 110.63,
+   "t": 111.42,
    "name": "3: typing"
   },
   {
-   "t": 130.88,
+   "t": 131.58,
    "name": "saved",
    "code": "import csv\nfrom openpyxl import Workbook\n\nwb = Workbook()\nws = wb.active\nws.title = \"Sales\"\nrows = csv.reader(open(\"data/sales.csv\"))\nfor n, row in enumerate(rows, start=1):\n    ws.append(row + [f\"=D{n}*E{n}\"])\nws[\"F1\"] = \"Revenue\"\n\nboard = wb.create_sheet(\"Dashboard\", 0)\nregions = [\"North\", \"South\", \"East\", \"West\"]\nfor n, region in enumerate(regions, start=5):\n    board[f\"A{n}\"] = region\n    board[f\"B{n}\"] = f\"=SUMIFS(Sales!F:F, Sales!B:B, A{n})\"\n\nwb.save(\"dashboard.xlsx\")"
   },
   {
-   "t": 130.88,
+   "t": 131.58,
    "name": "3: typed"
   },
   {
-   "t": 136.12,
+   "t": 136.8,
    "name": "3: run"
   },
   {
-   "t": 139.52,
+   "t": 140.19,
    "name": "3: open"
   },
   {
-   "t": 145.21,
+   "t": 145.88,
    "name": "3: seen"
   },
   {
-   "t": 147.32,
+   "t": 147.97,
    "name": "3: formula"
   },
   {
-   "t": 153.33,
+   "t": 154.02,
    "name": "4: typing"
   },
   {
-   "t": 166.87,
+   "t": 167.61,
    "name": "saved",
    "code": "import csv\nfrom openpyxl import Workbook\n\nwb = Workbook()\nws = wb.active\nws.title = \"Sales\"\nrows = csv.reader(open(\"data/sales.csv\"))\nfor n, row in enumerate(rows, start=1):\n    ws.append(row + [f\"=D{n}*E{n}\"])\nws[\"F1\"] = \"Revenue\"\n\nboard = wb.create_sheet(\"Dashboard\", 0)\nboard[\"A1\"] = \"Total sales\"\nboard[\"B1\"] = \"=SUM(Sales!F:F)\"\nboard[\"A2\"] = \"Units sold\"\nboard[\"B2\"] = \"=SUM(Sales!D:D)\"\nregions = [\"North\", \"South\", \"East\", \"West\"]\nfor n, region in enumerate(regions, start=5):\n    board[f\"A{n}\"] = region\n    board[f\"B{n}\"] = f\"=SUMIFS(Sales!F:F, Sales!B:B, A{n})\"\n\nwb.save(\"dashboard.xlsx\")"
   },
   {
-   "t": 166.87,
+   "t": 167.61,
    "name": "4: typed"
   },
   {
-   "t": 171.99,
+   "t": 172.72,
    "name": "4: run"
   },
   {
-   "t": 175.38,
+   "t": 176.17,
    "name": "4: open"
   },
   {
-   "t": 180.72,
+   "t": 181.5,
    "name": "4: seen"
   },
   {
-   "t": 186.88,
+   "t": 187.65,
    "name": "4: text"
   },
   {
-   "t": 193.91,
+   "t": 194.69,
    "name": "5: typing"
   },
   {
-   "t": 202.6,
+   "t": 203.39,
    "name": "saved",
    "code": "import csv\nfrom openpyxl import Workbook\n\nwb = Workbook()\nws = wb.active\nws.title = \"Sales\"\nrows = csv.reader(open(\"data/sales.csv\"))\nfor n, row in enumerate(rows, start=1):\n    if n > 1:\n        row[3:] = map(int, row[3:])\n    ws.append(row + [f\"=D{n}*E{n}\"])\nws[\"F1\"] = \"Revenue\"\n\nboard = wb.create_sheet(\"Dashboard\", 0)\nboard[\"A1\"] = \"Total sales\"\nboard[\"B1\"] = \"=SUM(Sales!F:F)\"\nboard[\"A2\"] = \"Units sold\"\nboard[\"B2\"] = \"=SUM(Sales!D:D)\"\nregions = [\"North\", \"South\", \"East\", \"West\"]\nfor n, region in enumerate(regions, start=5):\n    board[f\"A{n}\"] = region\n    board[f\"B{n}\"] = f\"=SUMIFS(Sales!F:F, Sales!B:B, A{n})\"\n\nwb.save(\"dashboard.xlsx\")"
   },
   {
-   "t": 202.6,
+   "t": 203.39,
    "name": "5: typed"
   },
   {
-   "t": 207.82,
+   "t": 208.58,
    "name": "5: run"
   },
   {
-   "t": 211.21,
+   "t": 211.97,
    "name": "5: open"
   },
   {
-   "t": 216.55,
+   "t": 217.31,
    "name": "5: seen"
   },
   {
-   "t": 221.7,
+   "t": 222.54,
    "name": "5: numbers"
   },
   {
-   "t": 227.74,
+   "t": 228.58,
    "name": "6: typing"
   },
   {
-   "t": 252.94,
+   "t": 253.33,
    "name": "saved",
    "code": "import csv\nfrom openpyxl import Workbook\nfrom openpyxl.chart import BarChart, Reference\n\nwb = Workbook()\nws = wb.active\nws.title = \"Sales\"\nrows = csv.reader(open(\"data/sales.csv\"))\nfor n, row in enumerate(rows, start=1):\n    if n > 1:\n        row[3:] = map(int, row[3:])\n    ws.append(row + [f\"=D{n}*E{n}\"])\nws[\"F1\"] = \"Revenue\"\n\nboard = wb.create_sheet(\"Dashboard\", 0)\nboard[\"A1\"] = \"Total sales\"\nboard[\"B1\"] = \"=SUM(Sales!F:F)\"\nboard[\"A2\"] = \"Units sold\"\nboard[\"B2\"] = \"=SUM(Sales!D:D)\"\nregions = [\"North\", \"South\", \"East\", \"West\"]\nfor n, region in enumerate(regions, start=5):\n    board[f\"A{n}\"] = region\n    board[f\"B{n}\"] = f\"=SUMIFS(Sales!F:F, Sales!B:B, A{n})\"\n\nnames = Reference(range_string=\"Dashboard!A5:A8\")\nnumbers = Reference(range_string=\"Dashboard!B5:B8\")\nchart = BarChart()\nchart.add_data(numbers)\nchart.set_categories(names)\nboard.add_chart(chart, \"D1\")\n\nwb.save(\"dashboard.xlsx\")"
   },
   {
-   "t": 252.94,
+   "t": 253.33,
    "name": "6: typed"
   },
   {
-   "t": 258.21,
+   "t": 258.58,
    "name": "6: run"
   },
   {
-   "t": 261.6,
+   "t": 261.98,
    "name": "6: open"
   },
   {
-   "t": 266.71,
+   "t": 266.59,
    "name": "6: seen"
   },
   {
-   "t": 272.78,
+   "t": 272.63,
    "name": "7: typing"
   },
   {
-   "t": 282.74,
+   "t": 282.48,
    "name": "saved",
    "code": "import csv\nfrom openpyxl import Workbook\nfrom openpyxl.chart import BarChart, Reference\nfrom look import dress\n\nwb = Workbook()\nws = wb.active\nws.title = \"Sales\"\nrows = csv.reader(open(\"data/sales.csv\"))\nfor n, row in enumerate(rows, start=1):\n    if n > 1:\n        row[3:] = map(int, row[3:])\n    ws.append(row + [f\"=D{n}*E{n}\"])\nws[\"F1\"] = \"Revenue\"\n\nboard = wb.create_sheet(\"Dashboard\", 0)\nboard[\"A1\"] = \"Total sales\"\nboard[\"B1\"] = \"=SUM(Sales!F:F)\"\nboard[\"A2\"] = \"Units sold\"\nboard[\"B2\"] = \"=SUM(Sales!D:D)\"\nregions = [\"North\", \"South\", \"East\", \"West\"]\nfor n, region in enumerate(regions, start=5):\n    board[f\"A{n}\"] = region\n    board[f\"B{n}\"] = f\"=SUMIFS(Sales!F:F, Sales!B:B, A{n})\"\n\nnames = Reference(range_string=\"Dashboard!A5:A8\")\nnumbers = Reference(range_string=\"Dashboard!B5:B8\")\nchart = BarChart()\nchart.add_data(numbers)\nchart.set_categories(names)\nboard.add_chart(chart, \"D1\")\ndress(wb)\nwb.save(\"dashboard.xlsx\")"
   },
   {
-   "t": 282.74,
+   "t": 282.48,
    "name": "7: typed"
   },
   {
-   "t": 288.05,
+   "t": 287.65,
    "name": "7: run"
   },
   {
-   "t": 291.44,
+   "t": 291.04,
    "name": "7: open"
   },
   {
-   "t": 296.57,
+   "t": 295.65,
    "name": "7: seen"
   },
   {
-   "t": 307.9,
+   "t": 306.94,
    "name": "e: run"
   },
   {
-   "t": 311.3,
+   "t": 310.33,
    "name": "e: seen"
   },
   {
-   "t": 321.33,
+   "t": 320.33,
    "name": "c: run"
   },
   {
-   "t": 325.72,
+   "t": 324.72,
    "name": "c: result"
   },
   {
-   "t": 334.79,
+   "t": 333.78,
    "name": "the end"
   }
  ],
@@ -245,6 +245,5 @@
   1920,
   1080
  ],
- "final_code": "import csv\nfrom openpyxl import Workbook\nfrom openpyxl.chart import BarChart, Reference\nfrom look import dress\n\nwb = Workbook()\nws = wb.active\nws.title = \"Sales\"\nrows = csv.reader(open(\"data/sales.csv\"))\nfor n, row in enumerate(rows, start=1):\n    if n > 1:\n        row[3:] = map(int, row[3:])\n    ws.append(row + [f\"=D{n}*E{n}\"])\nws[\"F1\"] = \"Revenue\"\n\nboard = wb.create_sheet(\"Dashboard\", 0)\nboard[\"A1\"] = \"Total sales\"\nboard[\"B1\"] = \"=SUM(Sales!F:F)\"\nboard[\"A2\"] = \"Units sold\"\nboard[\"B2\"] = \"=SUM(Sales!D:D)\"\nregions = [\"North\", \"South\", \"East\", \"West\"]\nfor n, region in enumerate(regions, start=5):\n    board[f\"A{n}\"] = region\n    board[f\"B{n}\"] = f\"=SUMIFS(Sales!F:F, Sales!B:B, A{n})\"\n\nnames = Reference(range_string=\"Dashboard!A5:A8\")\nnumbers = Reference(range_string=\"Dashboard!B5:B8\")\nchart = BarChart()\nchart.add_data(numbers)\nchart.set_categories(names)\nboard.add_chart(chart, \"D1\")\ndress(wb)\nwb.save(\"dashboard.xlsx\")",
- "zero": 4.74
+ "final_code": "import csv\nfrom openpyxl import Workbook\nfrom openpyxl.chart import BarChart, Reference\nfrom look import dress\n\nwb = Workbook()\nws = wb.active\nws.title = \"Sales\"\nrows = csv.reader(open(\"data/sales.csv\"))\nfor n, row in enumerate(rows, start=1):\n    if n > 1:\n        row[3:] = map(int, row[3:])\n    ws.append(row + [f\"=D{n}*E{n}\"])\nws[\"F1\"] = \"Revenue\"\n\nboard = wb.create_sheet(\"Dashboard\", 0)\nboard[\"A1\"] = \"Total sales\"\nboard[\"B1\"] = \"=SUM(Sales!F:F)\"\nboard[\"A2\"] = \"Units sold\"\nboard[\"B2\"] = \"=SUM(Sales!D:D)\"\nregions = [\"North\", \"South\", \"East\", \"West\"]\nfor n, region in enumerate(regions, start=5):\n    board[f\"A{n}\"] = region\n    board[f\"B{n}\"] = f\"=SUMIFS(Sales!F:F, Sales!B:B, A{n})\"\n\nnames = Reference(range_string=\"Dashboard!A5:A8\")\nnumbers = Reference(range_string=\"Dashboard!B5:B8\")\nchart = BarChart()\nchart.add_data(numbers)\nchart.set_categories(names)\nboard.add_chart(chart, \"D1\")\ndress(wb)\nwb.save(\"dashboard.xlsx\")"
 }
