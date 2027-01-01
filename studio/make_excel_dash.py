@@ -1,288 +1,142 @@
 #!/usr/bin/env python3
-"""Builds templates/pfa_excel_dash.html — the Excel Sales Dashboard video in the locked Python for AI standard.
-Reuses the shared look/helpers from make_tpl.py and the brand intro from scenes_v2.py, and the spreadsheet
-scenes from excel/build_excel.py (scoped and framed inside the channel layout)."""
-import json
-import re
-import runpy
+"""Builds templates/pfa_excel_dash.html, "Excel Sales Dashboard with Python", version 2: one real film of a Windows screen (studio/film/pfa_excel_dash), VS Code on the left, LibreOffice with the real .xlsx on the right.
+Look of its own: the green ledger, two columns of numbers side by side (left = text, right = number), and the formula that is read aloud piece by piece."""
+import re as re_
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-src = (HERE / "make_tpl.py").read_text(encoding="utf-8")
-NS = {"__file__": str(HERE / "make_tpl.py"), "__name__": "shared"}
-exec(src[:src.index("S = []")], NS)                       # CSS, TG, room, ch, hi, editor, g, typed, HERE
-exec((HERE / "scenes_v2.py").read_text(encoding="utf-8"), NS)   # INTRO, V2CSS, LIVEJS, icon()
-CSS, TG, ch, g, typed, editor, icon = (NS[k] for k in ("CSS", "TG", "ch", "g", "typed", "editor", "icon"))
-INTRO, V2CSS, LIVEJS = NS["INTRO"], NS["V2CSS"], NS["LIVEJS"]
+VID, NAMES = "pfa_excel_dash", ["Rows", "Revenue", "Regions", "Totals", "Repair", "Chart", "Look"]
+exec((Path(__file__).resolve().parent / "film_page.py").read_text(encoding="utf-8"))
+KIT = HERE.parent / "projects/excel-sales-dashboard/build_it"
+FINAL = (KIT / "steps/step7_look.py").read_text(encoding="utf-8").rstrip("\n").split("\n")
+assert sum(1 for x in FINAL if x.strip()) == 30 and len(FINAL) == 33
+CODE, TERM, XL, RED2 = [0, 62, 1030], [0, 752, 1030], [1043, 130, 866], "#ff8f8f"
 
-X = runpy.run_path(str(HERE / "excel" / "build_excel.py"))
-XS, XCSS, D, inr = X["S"], X["CSS"], X["D"], X["inr"]
-REG = ["North", "South", "East", "West"]
-NEW = {"date": "2026-12-31", "region": "North", "product": "Laptop", "units": 2, "price": 52000}
-NEW_REV = NEW["units"] * NEW["price"]
-TOTAL0, TOTAL1 = D["total"], D["total"] + NEW_REV
-UNITS0, UNITS1 = D["units"], D["units"] + NEW["units"]
-NORTH0, NORTH1 = D["region"]["North"], D["region"]["North"] + NEW_REV
-assert TOTAL0 == 82370600 and NORTH0 == 23498200
+left = lambda sid, keys, a="", more="", h=820: F.show(sid, 0, 0, 1240, h, sorted(keys, key=lambda k: k[0]), a, more)                    # the code; the small map has its place below
+tall = lambda sid, keys, a="", more="": left(sid, keys, a, more, h=1010)
+xl = lambda sid, keys, a="", more="": F.show(sid, 0, 0, 1240, 1010, keys, a, "z-index:7;" + more)                    # the sheet, large
+mini = lambda sid, keys, a="": F.show(sid, 1272, 24, 616, 500, keys, a, "border:5px solid #2c4570;box-sizing:border-box;border-radius:20px;")      # the sheet beside the code
+n1 = lambda y, t, s, w=None, u=None, c=YEL, size=38, d=None: note(y, t, pop(s, w, u, d), c, x=1272, w=616, size=size)
+office = lambda a: f'<div class="office" {a}>LibreOffice, free. The same .xlsx opens in Excel</div>'
 
 
-def prog(on=None, done=()):
-    names = ["1 Data + table", "2 SUMIFS", "3 KPI cards", "4 Charts", "5 Python + GitHub"]
-    return '<div class="prog">' + "".join(
-        f'<span class="{"on" if i + 1 == on else "done" if i + 1 in done else ""}">{n}</span>' for i, n in enumerate(names)) + "</div>"
-
-
-def scope(css, pre=".xl"):
-    """Prefix every selector of the spreadsheet CSS so it cannot clash with the channel CSS."""
+def colour(x):
+    """One line of Python in the colours of VS Code."""
     out = []
-    for rule in css.split("}"):
-        if "{" not in rule:
-            continue
-        sel, body = rule.split("{", 1)
-        sels = []
-        for s_ in sel.split(","):
-            s_ = s_.strip()
-            if not s_ or s_.startswith("@"):
-                continue
-            if s_ in ("body", "html"):
-                sels.append(pre)
-            elif s_ == "*":
-                sels.append(f"{pre} *")
-            elif s_ == ".scene":
-                continue
-            else:
-                sels.append(f"{pre} {s_}")
-        if sels:
-            out.append(",".join(sels) + "{" + body + "}")
-    return "\n".join(out)
+    for t in re_.findall(r'f?"[^"]*"|\w+|\s+|.', x):
+        c = "pS" if t.endswith('"') and len(t) > 1 else "pK" if t in ("import", "from", "for", "in", "if") else "pN" if t.isdigit() else ""
+        out.append(f'<i class="{c}">{html.escape(t, quote=False)}</i>' if c else html.escape(t, quote=False))
+    return "".join(out)
 
 
-XL = "<style>" + scope(XCSS) + """
-.xlf{position:absolute;left:240px;top:236px;width:1440px;height:810px;border-radius:22px;overflow:hidden;
-  box-shadow:0 0 0 3px #4f8dff55,0 40px 90px #000a}
-.xl{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scale(.75);transform-origin:0 0;background:#e9eeeb;
-  font-family:Carlito,'Liberation Sans',sans-serif;color:#1d2b24;overflow:hidden}
-.xcard{position:absolute;background:#fff;color:#1d2b24;border-radius:22px;overflow:hidden;box-shadow:0 0 0 3px #4f8dff55,0 60px 120px #000c;font-family:Inter}
-.xcard .hd{height:64px;background:#1e6e48;color:#fff;display:flex;align-items:center;padding:0 26px;font:700 26px Inter;gap:14px}
-.kp{display:flex;gap:18px;padding:22px 26px}
-.kp div{flex:1;background:#123c2a;color:#fff;border-radius:14px;padding:14px 18px}
-.kp div.gold{background:#f2b544;color:#13281e}
-.kp span{display:block;font:600 18px Inter;opacity:.8}.kp b{display:block;font:800 34px 'Inter Display',Inter;margin-top:4px}
-.tbl{padding:14px 22px;font:500 21px JB}
-.tbl .r{display:grid;grid-template-columns:150px 110px 120px 80px 120px 150px;padding:7px 10px;border-bottom:1px solid #e1e6e3}
-.tbl .r.h{font-weight:800;background:#e3f3ea;color:#14523a}
-.tbl .r.new{background:#fff7d6;box-shadow:inset 0 0 0 3px #f2b544}
-.fx2{font:700 38px JB;color:#14523a;padding:34px 30px}
-.fx2 .fn{color:#1e7b4f}.fx2 .rg{color:#c2410c}
-.errc{display:inline-block;background:#fee2e2;color:#b91c1c;font:800 34px JB;padding:8px 18px;border-radius:10px}
-.okc{display:inline-block;background:#dcfce7;color:#166534;font:800 34px JB;padding:8px 18px;border-radius:10px}
-</style>"""
-
-S = []
-
-# ---------------- 1. 3D cold open ----------------
-rows_tail = D_rows = X["ROWS"][-7:]
+def listing(name, a, first=0, last=99, more=""):
+    """The code of a step, lines first to last, with their real numbers."""
+    lines = list(enumerate((KIT / f"steps/step{name}.py").read_text(encoding="utf-8").rstrip("\n").split("\n"), 1))[max(0, first - 1):last]
+    return f'<div class="whole py{" small" if len(lines) > 22 else ""}" style="z-index:11;{more}" {a}><div class="ln">{"".join(f"{i}<br>" for i, _ in lines)}</div><div>{"".join(f"<div>{colour(x) or '&nbsp;'}</div>" for _, x in lines)}</div></div>'
 
 
-def drow(r, cls=""):
-    return (f'<div class="r {cls}"><span>{X["dmy"](r["date"])}</span><span>{r["region"]}</span><span>{r["product"]}</span>'
-            f'<span>{r["units"]}</span><span>{inr(r["price"])}</span><span>{inr(r["units"] * r["price"])}</span></div>')
+typing = lambda sid, name, line, first=0, last=99: listing(name, g(line, d=round(LEN[sid, line] - .3, 2)), first, last)       # while the viewer types, the code of the step is on the screen
 
+# ---- the complete flow
+FL = flow_.Flow(SAY, {"csv": (190, 300, "🧾", "sales.csv", "144 sales", "#7ee7ff"), "py": (190, 680, "🐍", "Your Python", "30 lines", YEL), "sales": (680, 300, "📋", "Sheet Sales", "D × E", GRN), "sums": (1150, 300, "🧮", "Totals", "SUM, SUMIFS", GRN), "chart": (1150, 680, "📊", "Chart", "looks at cells", "#ffb35c"),
+    "you": (1690, 490, "👀", "You", "one look", "#7d93b5"), "check": (680, 680, "🔎", "check_me.py", "counts again", RED)},
+    {"r": ("csv", "py", 0), "w": ("py", "sales", 0), "s": ("sales", "sums", 0), "c": ("sums", "chart", 0), "y": ("sums", "you", 0), "z": ("chart", "you", 0), "k": ("py", "check", 0), "e": ("you", "sales", -330)}, size=(300, 180))
 
-mx = max(D["region"].values()) * 1.08
-bars = "".join(f'<rect class="bar-{r}" x="{60 + i * 150}" y="{330 - D["region"][r] / mx * 260:.0f}" width="100" height="{D["region"][r] / mx * 260:.0f}" rx="8" fill="{"#f2b544" if r == "North" else "#2f9e6a"}"/>'
-               f'<text x="{110 + i * 150}" y="365" text-anchor="middle" font-family="Inter" font-size="22" fill="#4b5a52">{r}</text>' for i, r in enumerate(REG))
-DASH = f'''<div class="hd">📊 Sales Dashboard</div>
-<div class="kp"><div><span>Total revenue</span><b class="k-rev">₹{inr(TOTAL0)}</b></div><div><span>Units sold</span><b class="k-units">{inr(UNITS0)}</b></div><div class="gold"><span>Top region</span><b>North</b></div></div>
-<svg viewBox="0 0 680 380" style="position:absolute;left:30px;top:190px;width:680px;height:380px"><line x1="40" y1="330" x2="660" y2="330" stroke="#c9d3cf" stroke-width="2"/>{bars}</svg>
-<div style="position:absolute;left:740px;top:220px;width:330px;font:600 22px Inter;color:#4b5a52">North<br><b class="k-north" style="font:800 36px 'Inter Display';color:#13281e">₹{inr(NORTH0)}</b></div>'''
-TABLE = f'''<div class="hd">🗂 Sales table</div><div class="tbl"><div class="r h"><span>Date</span><span>Region</span><span>Product</span><span>Units</span><span>Price</span><span>Revenue</span></div>
-{"".join(drow(r) for r in rows_tail)}{drow(NEW, "new nr")}</div>'''
-FORM = '<div class="hd">fx  Summary!B2</div><div class="fx2"><span class="ftype">=<span class="fn">SUMIFS</span>(Sales[Revenue], Sales[Region], <span class="rg">A2</span>)</span></div>'
-
-XHOOK = f'''<section class="scene" data-scene="hook">{V2CSS}{NS["HOOK_CSS"]}{XL}
-<div class="hk" data-live="xhook"><div class="st3"><div class="w3">
-<div class="floor" style="transform:translate3d(0,420px,-300px) rotateX(90deg);left:-3200px;top:-1600px"></div>
-<div class="xcard xdash" style="left:-550px;top:-310px;width:1100px;height:620px">{DASH}</div>
-<div class="xcard xtab" style="left:-460px;top:-300px;width:920px;height:600px;transform:translate3d(-1600px,0,-420px) rotateY(20deg)">{TABLE}</div>
-<div class="xcard xform" style="left:-470px;top:-110px;width:940px;height:220px;transform:translate3d(1550px,-20px,-380px) rotateY(-20deg)">{FORM}</div>
-</div></div><div class="vig"></div>
-<div class="hcap"><b>01</b><span>A live sales dashboard</span></div>
-<div class="hchips"><div class="chip"><span class="ic">🗂</span>Excel table</div><div class="chip y"><span class="ic">ƒx</span>SUMIFS + XLOOKUP</div><div class="chip"><span class="ic">📊</span>KPI cards + charts</div></div>
-</div></section>'''
-S.append(XHOOK)
+# ---- the opening: one number is changed in the finished dashboard
+S.append(scene("hook", F.show("hook", 0, 0, 1920, 1010, piece("hook", 0, at("a: cell") + 1, at("a: changed") + .8, [1043, 140, 560], share=(0, .42)) + piece("hook", 0, at("a: moved") - .9, at("a: moved") + 2, [1043, 165, 866], share=(.42, .95)) + hold(1, at("a: seen") + 2, [1043, 165, 866]), g(0, d=0, until=2)) +
+    f'<div class="band" {pop(1, "पाइथन", 2)}>Made by Python. <b>You type the 30 lines</b></div>' +
+    F.show("hook", 0, 0, 1920, 1010, hold(2, at("4: seen") + 3, [1043, 165, 480]), g(2, d=0)) + f'<div class="band" style="border-color:{RED}" {pop(2, "ज़ीरो")}>4,134 things were sold. <b style="color:{RED2}">The sheet says 0</b></div>').replace(bar(0), '<div class="way"></div>'))
 S.append(INTRO)
 
-# ---------------- 3. plan ----------------
-cards = [("Data + table", "Revenue and Month columns, then Ctrl + T", "टेबल"), ("SUMIFS summaries", "Revenue by region and by month", "सम-इफ़्स"),
-         ("KPI cards", "SUM and XLOOKUP with MAX", "केपीआई"), ("Charts + dashboard", "Column and line charts on one sheet", "चार्ट"),
-         ("Python + GitHub", "The same file, built and tested automatically", "पाइथन")]
-S.append(f'''<section class="scene" data-scene="plan">{prog()}{ch("THE PLAN", "What we will build")}
-<div class="chip" style="left:120px;top:330px" {g(0, fx="pop")}><span class="ic">🌐</span>Free: Excel for the web</div>
-<div class="chip y" style="left:120px;top:450px" {g(0, w="गिटहब", fx="pop")}><span class="ic">⌥</span>Ready file free on GitHub</div>
-<div class="lbl" style="left:130px;top:570px;font:600 24px JB" {g(0, w="डिस्क्रिप्शन")}>link in the description ↓</div>
-''' + "".join(f'''<div class="card" style="left:{760 + (i % 3) * 370 + (185 if i > 2 else 0)}px;top:{290 + (i // 3) * 330}px;width:345px;height:290px" {g(1, w=w, fx="pop")}>
-<span class="num">{i + 1}</span><h3>{t}</h3><p>{p}</p></div>''' for i, (t, p, w) in enumerate(cards)) + "</section>")
+# ---- why Python
+job = lambda y, ic, t, a: f'<div class="job" style="top:{y}px" {a}><span>{ic}</span>{t}</div>'
+S.append(scene("plan", ch("EVERY MONTH", "The same work again?") + job(260, "📥", "paste the data", pop(0, "डेटा")) + job(420, "↕️", "drag the formula", pop(0, "फ़ॉर्मूला")) + job(580, "📊", "draw the chart", pop(0, "चार्ट")) + f'<div class="learn" {pop(0, "एक बार")}><em>🐍</em>Python learns it once</div>' +
+    f'<div class="duo" {g(1, d=0)}><div {pop(1, d=.1)}><em>🐍</em><h3>Python</h3><p>writes the formulas</p><code>=D2*E2</code></div><div style="border-color:{GRN}" {pop(1, "फ़ॉर्मूले")}><em>📗</em><h3>Excel</h3><p>does the sums</p><code>2,35,200</code></div><b {pop(1, "ज़िंदा")}>So the file stays alive</b></div>'))
 
-# ---------------- 4. how it works ----------------
-fl = [("🗂", "Sales table", "raw data, 144 rows", 1, "कच्चा डेटा"), ("ƒx", "Summary", "SUMIFS by region / month", 1, "सारांश शीट"),
-      ("🎯", "KPI cards", "SUM · XLOOKUP", 2, "केपीआई"), ("📊", "Charts", "column · line", 2, "चार्ट"), ("🖥", "Dashboard", "one clean sheet", 2, "डैशबोर्ड")]
-S.append(f'''<section class="scene" data-scene="flow">{prog()}{ch("HOW IT WORKS", "One chain of formulas")}
-''' + "".join(f'<div class="bx{" y" if i == 4 else ""}" style="left:{70 + i * 370}px;top:430px;width:300px;height:200px" {g(s, w=w, fx="pop")}><span class="e">{e}</span>{t}<small>{sub}</small></div>' for i, (e, t, sub, s, w) in enumerate(fl)) + f'''
-<svg class="arr"><defs><marker id="axh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd43b"/></marker></defs>
-{"".join(f'<path d="M{372 + i * 370} 530H{436 + i * 370}" stroke="#ffd43b" stroke-width="5" fill="none" marker-end="url(#axh)" stroke-dasharray="64" data-len="64" {g(1 if i == 0 else 2, fx="draw")}/>' for i in range(4))}</svg>
-<div class="card" style="left:470px;top:720px;width:980px;padding:22px 30px" {g(3, fx="pop")}><h3>🔗 Every link is a formula</h3><p>Change the data → the whole chain updates by itself</p></div>
-</section>''')
+# ---- get ready
+need = lambda y, ic, t, p, a: f'<div class="need" style="top:{y}px;z-index:11" {a}><span>{ic}</span><div>{t}<small>{p}</small></div></div>'
+S.append(scene("ready", need(90, "📝", "VS Code and Python", "free. Python setup: tick “Add python.exe to PATH”", pop(0, "वी-एस", 1)) + need(330, "📗", "Microsoft Excel, or Excel for the web", "what you already have is fine", pop(0, "एक्सेल", 1)) + need(570, "📄", "No Excel? LibreOffice, free", "libreoffice.org. We use it in this film, the file is a normal .xlsx", pop(0, "लिब्रे", 1)) +
+    need(60, "📦", "The small ZIP", "link in the description, then Extract All", pop(1, "ज़िप")) + need(280, "⚙️", "Double-click start_here.bat", "it installs openpyxl. Mac, Linux: sh start_here.sh", pop(1, "स्टार्ट")) + need(500, "📂", "VS Code: File › Open Folder", "choose build_it", pop(1, "बिल्ड इट")) + need(720, "✨", "New File: my_dashboard.py", "empty, you fill it", pop(1, "नई फ़ाइल"))))
 
-# ---------------- 5. spreadsheet scenes, framed ----------------
-PART = {"data": (1, ()), "revenue": (1, ()), "table": (1, ()), "sumifs": (2, (1,)), "month": (2, (1,)), "kpi": (3, (1, 2)),
-        "charts": (4, (1, 2, 3)), "dashboard": (4, (1, 2, 3))}
-LABEL = {sc["id"]: sc["label"] for sc in json.loads((HERE / "excel" / "old_spec.json").read_text())["scenes"]}
-for block in XS:
-    m = re.match(r'<div class="scene" data-scene="([a-z]+)">(.*)</div>\s*$', block, re.S)
-    sid, body = m.group(1), m.group(2)
-    if sid not in PART:
-        continue
-    on, done = PART[sid]
-    S.append(f'<section class="scene" data-scene="{sid}">{prog(on, done)}{ch(f"PART {on}", LABEL[sid])}<div class="xlf" data-live="kb"><div class="xl">{body}</div></div></section>')
+# ---- step 1
+S.append(scene("one", left("one", piece("one", 0, at("1: typing") - .3, at("1: typing") + 9, CODE) + piece("one", 1, at("1: typing") + 9, at("1: typed"), CODE)) + tall("one", piece("one", 2, at("1: run") - 1.5, at("1: run") + .6, TERM, share=(0, .2)), g(2, d=0, until=3), "z-index:6;") +
+    xl("one", piece("one", 2, at("1: seen") - 1, at("1: seen") + 4, XL, share=(.3, .95)), g(2, w="डैशबोर्ड", until=3)) +
+    n1(60, "a new Excel file", 0, "वर्कबुक", 1, CYA) + n1(190, f"one sheet, its name: {mono('Sales')}", 0, "शीट", 1) + n1(60, f"{mono('csv.reader')} reads every line", 1, "रीडर", 2, CYA) + n1(220, f"{mono('ws.append')} puts it below the last row", 1, "अपेंड", 2) + n1(390, f"{mono('wb.save')} makes the file", 1, "सेव", 2, GRN) +
+    n1(60, "Terminal › New Terminal", 2, None, 3, CYA, 40, .1) + n1(170, mono("python my_dashboard.py"), 2, "चलाइए", 3, YEL, 40) + n1(290, "Then double-click<br>dashboard.xlsx", 2, "डबल", 3, YEL, 44) + n1(480, "144 sales in Excel!", 2, "चवालीस", 3, GRN, 52) + office(pop(2, "पल", 3)) +
+    f'<div class="shut" {pop(3, d=.1)}><b>1</b>Close dashboard.xlsx<br><b>2</b>Start the program<br><b>3</b>Open it again</div>' + typing("one", "1_raw_rows", 3) + pause("Pause and type", "z-index:13"), 1))
 
-# ---------------- 6. common mistake ----------------
-S.append(f'''<section class="scene" data-scene="mistake">{prog(2, (1,))}{ch("COMMON MISTAKE", "SUMIFS ranges of different sizes")}{XL}
-<div class="xcard" style="left:120px;top:300px;width:1680px;height:250px" {g(0, fx="pop")}><div class="hd" style="background:#7f1d1d">✗ Different sizes</div>
-<div class="fx2"><span class="cl" {typed(1, n=44)}>=<span class="fn">SUMIFS</span>(F2:F145, <span class="rg">B2:B140</span>, A2)</span></div></div>
-<div class="errc" style="position:absolute;left:1500px;top:440px" {g(1, w="वैल्यू एरर", fx="pop")}>#VALUE!</div>
-<div class="lbl" style="left:140px;top:570px" {g(1, w="बी-टू")}>144 rows to add up, but only 139 rows to check — Excel refuses.</div>
-<div class="xcard" style="left:120px;top:660px;width:1680px;height:250px" {g(2, fx="pop")}><div class="hd">✓ Table columns</div>
-<div class="fx2"><span class="cl" {typed(2, w="कॉलम नाम", n=46)}>=<span class="fn">SUMIFS</span>(Sales[Revenue], Sales[Region], A2)</span></div></div>
-<div class="okc" style="position:absolute;left:1440px;top:800px" {g(2, w="बराबर साइज़", fx="pop")}>₹{inr(NORTH0)}</div>
-</section>''')
+S.append(scene("flow", FL.map("flow", [(0, "सी-एस-वी", ["csv"], []), (0, "पाइथन", ["py"], ["r"]), (0, "दो शीट", ["sales"], ["w"]), (1, "फ़ॉर्मूले", ["sums"], ["s"]), (1, "चार्ट", ["chart"], ["c"]), (1, "स्क्रीन", ["you"], ["y", "z"]), (1, "आता", ["check"], ["k", "e"])]), 1))
 
-# ---------------- 7. cinematic: a new row travels through the chain ----------------
-XN = {"tab": (0, 0, 0), "sum": (1000, -40, -620), "kpi": (2000, 0, 0), "xl": (3000, -100, -650), "chart": (4000, 0, 0)}
-NS["NODES"] = XN
+# ---- step 2
+S.append(scene("two", FL.here("py", "sales") + left("two", piece("two", 0, at("2: typing"), at("2: typed"), CODE, share=(0, .6))) +
+    f'<div class="nn" {pop(0, "डी-टू", 1)}><p><u>n = 2</u>=D<b>2</b>*E<b>2</b></p><p {pop(0, "डी-थ्री", 1)}><u>n = 3</u>=D<b>3</b>*E<b>3</b></p><p {pop(0, "आगे", 1)}><u>n = 145</u>=D<b>145</b>*E<b>145</b></p></div>' + n1(60, f"{mono('n')} is the number of the row", 0, "नंबर", 1, CYA) +
+    xl("two", piece("two", 1, at("2: seen") - .5, at("2: formula") + 2, XL, share=(0, .5)), g(1, d=0)) + n1(80, "Above: the formula<br>" + mono("=D2*E2"), 1, "ऊपर", None, YEL, 46) + n1(270, "In the cell: its result", 1, "नंबर", None, CYA, 46) + n1(420, "144 formulas<br>from one line", 1, "चवालीस", None, GRN, 54) + typing("two", "2_revenue", 1) + pause("Pause and type", "z-index:13"), 2))
 
+# ---- step 3: the formula, read aloud
+S.append(scene("three", FL.here("sales", "sums") + left("three", piece("three", 0, at("3: typing"), at("3: typed"), CODE)) + n1(60, f"new sheet: {mono('Dashboard')}", 0, "शीट", 1, CYA) + n1(190, "four regions", 0, "चार", 1) + n1(300, f"{mono('SUMIFS')} beside each", 0, "सम-इफ़्स", 1, GRN) +
+    f'<div class="read" {g(1, d=0, until=2)}><pre>=SUMIFS(<b {g(1, w="पैसा")}>Sales!F:F</b>, <i {g(1, w="लाइनों")}>Sales!B:B</i>, <u {g(1, w="बग़ल")}>A5</u>)</pre><div style="left:90px;border-color:{YEL}" {pop(1, "पैसा")}>add the money<small>column F, Revenue</small></div><div style="left:680px;border-color:{CYA}" {pop(1, "लाइनों")}>where the region<small>column B</small></div><div style="left:1270px;border-color:{GRN}" {pop(1, "बग़ल")}>is the name beside it<small>A5, North</small></div></div>' +
+    xl("three", piece("three", 2, at("3: seen"), at("3: formula") + 2, XL, share=(0, .8)), g(2, d=0)) + n1(80, "North: ₹2,34,98,200", 2, "नॉर्थ", None, GRN, 48) + n1(200, "No commas yet.<br>The look comes at the end", 2, "करोड़", None, CYA, 42) + typing("three", "3_regions", 2) + pause("Pause and type", "z-index:13"), 3))
 
-def xnode(key, w, h, inner, title):
-    x, y, z = XN[key]
-    return (f'<div class="node" data-node="{key}" style="left:{-w // 2}px;top:{-h // 2}px;width:{w}px;height:{h}px;'
-            f'transform:translate3d({x}px,{y}px,{z}px)"><div class="nt">{title}</div>{inner}</div>')
+# ---- step 4 and the mistake
+S.append(scene("four", FL.here("sums") + left("four", piece("four", 0, at("4: typing"), at("4: typed"), CODE)) + n1(60, f"column F: the money<br>{mono('=SUM(Sales!F:F)')}", 0, "बिक्री", 1, YEL) + n1(240, f"column D: the units<br>{mono('=SUM(Sales!D:D)')}", 0, "चीज़ें", 1, CYA) +
+    xl("four", piece("four", 1, at("4: seen"), at("4: seen") + 4, [1043, 130, 620]), g(1, d=0)) + n1(80, "₹8,23,70,600 ✓", 1, "सही", None, GRN, 54) + n1(220, "Units sold: 0", 1, "ज़ीरो", None, RED, 66) + typing("four", "4_totals", 1, 8) + pause("Pause and type", "z-index:13"), 4))
+col = lambda side, c, t, rows: f'<div class="col {side}" style="border-color:{c}"><small>{t}</small>{"".join(f"<p>{r}</p>" for r in rows)}</div>'
+S.append(scene("zero", xl("zero", piece("zero", 0, at("4: text"), at("4: text") + 5, [1043, 130, 620]), g(0, d=0, until=1)) + n1(80, "Money ✓", 0, "पैसा", 1, GRN, 50) + n1(200, "Units 0", 0, "गिनती", 1, RED, 50) + n1(380, "Look at column D", 0, "कॉलम", 1, YEL, 56) +
+    f'<div class="cols" {g(1, d=0, until=2)}>' + col("l", RED, "What we have", ["24", "12", "34"]) + col("r", GRN, "What a number looks like", ["24", "12", "34"]) + f'<div class="verdict" {pop(1, "शब्द")}>On the left side: <b>text</b>, not a number</div><div class="verdict" style="top:830px;border-color:{CYA}" {pop(1, "टेक्स्ट ही")}>A CSV file holds only text</div></div>' +
+    f'<div class="two2" {g(2, d=0)}><div style="border-color:{GRN}" {pop(2, d=.1)}><pre>=D2*E2</pre><h3>2,35,200</h3><p>× takes text as a number</p></div><div style="border-color:{RED}" {pop(2, "सम")}><pre>=SUM(D2:D145)</pre><h3>0</h3><p>SUM leaves text cells out</p></div><b {pop(2, "एरर")}>No error message. Just a wrong answer</b></div>', 4))
 
+# ---- step 5
+S.append(scene("five", FL.here("py", "sales") + left("five", piece("five", 0, at("5: typing"), at("5: typed"), CODE, share=(0, .7))) + n1(60, f"{mono('if n > 1')}<br>not the headings", 0, "हेडिंग", 1, CYA) + n1(230, f"{mono('row[3:]')}<br>units and price", 0, "यूनिट्स", 1) + n1(400, f"{mono('int')} makes numbers", 0, "इन्ट", 1, GRN) +
+    xl("five", piece("five", 1, at("5: seen"), at("5: seen") + 3, [1043, 130, 620], share=(0, .45)) + piece("five", 1, at("5: numbers"), at("5: numbers") + 3, None, "दाईं", share=(0, .9)), g(1, d=0)) + n1(80, "4,134 ✓", 1, "चौंतीस", None, GRN, 70) + n1(250, "Numbers stand on the right", 1, "दाईं", None, YEL, 46) + typing("five", "5_repaired", 1) + pause("Pause and type", "z-index:13"), 5))
 
-fl_pts = " ".join(f"{x + 1200},{z + 1600}" for x, y, z in XN.values())
-row_new = f'<div style="position:absolute;left:24px;right:24px;top:80px" class="tbl">{drow(rows_tail[-2])}{drow(rows_tail[-1])}{drow(NEW, "new")}</div>'
-xbar = "".join(f'<rect class="cb-{r}" x="{30 + i * 110}" y="{300 - D["region"][r] / mx * 240:.0f}" width="80" height="{D["region"][r] / mx * 240:.0f}" rx="6" fill="{"#f2b544" if r == "North" else "#2f9e6a"}"/><text x="{70 + i * 110}" y="330" text-anchor="middle" font-family="Inter" font-size="20" fill="#cfe0f5">{r}</text>' for i, r in enumerate(REG))
-WORLD = f'''<div class="cine" data-live="xcine"><div class="st3"><div class="w3">
-<div class="floor"><svg viewBox="0 0 6400 3200"><polyline points="{fl_pts}" fill="none" stroke="#3d7dff55" stroke-width="10" stroke-dasharray="30 26"/>
-<polyline class="prog" points="{fl_pts}" fill="none" stroke="#ffd43b" stroke-width="12" stroke-linecap="round" stroke-dasharray="6000" stroke-dashoffset="6000"/></svg></div>
-{xnode("tab", 1000, 420, row_new, "<b>01</b>SALES TABLE")}
-{xnode("sum", 560, 380, '<div style="position:absolute;left:30px;top:90px;font:700 30px JB;color:#5dffb0">=SUMIFS(…North…)</div><div style="position:absolute;left:30px;top:170px;font:600 26px Inter;color:#9fc3ff">North</div><b class="v-north" style="position:absolute;left:30px;top:210px;font:800 54px Inter Display">₹' + inr(NORTH0) + '</b>', "<b>02</b>SUMMARY")}
-{xnode("kpi", 640, 380, '<div style="position:absolute;left:30px;top:90px;font:600 26px Inter;color:#9fc3ff">Total revenue</div><b class="v-total" style="position:absolute;left:30px;top:130px;font:800 58px Inter Display">₹' + inr(TOTAL0) + '</b><div style="position:absolute;left:30px;top:230px;font:600 26px Inter;color:#9fc3ff">Units sold</div><b class="v-units" style="position:absolute;left:30px;top:268px;font:800 46px Inter Display">' + inr(UNITS0) + '</b>', "<b>03</b>KPI CARDS")}
-{xnode("xl", 560, 380, '<div style="position:absolute;left:30px;top:90px;font:700 26px JB;color:#5dffb0">=XLOOKUP(MAX(…), …)</div><div style="position:absolute;left:30px;top:170px;font:600 26px Inter;color:#9fc3ff">Top region</div><b class="v-top" style="position:absolute;left:30px;top:210px;font:800 64px Inter Display;color:#ffd43b">North ✓</b>', "<b>04</b>XLOOKUP")}
-{xnode("chart", 560, 420, '<svg viewBox="0 0 470 350" style="position:absolute;left:40px;top:60px;width:480px;height:350px">' + xbar + '</svg>', "<b>05</b>CHART")}
-<div class="orb"></div>{"".join('<div class="ghost"></div>' for _ in range(7))}
-</div></div><div class="vig"></div>
-<div class="bars"><i class="bt" style="top:0"></i><i class="bb" style="bottom:0"></i></div>
-<div class="capt"><b>01</b><span>A new sale is typed into the table</span></div></div>'''
-S.append(f'''<section class="scene" data-scene="cine">{V2CSS}{XL}{prog(None, (1, 2, 3, 4))}{ch("INSIDE THE WORKBOOK", "One new row, start to finish")}
-<div class="xcard" style="left:360px;top:330px;width:1200px;height:520px" {g(0, until=1, fx="pop")}>{TABLE}</div>
-{WORLD}</section>''')
+# ---- step 6
+S.append(scene("six", FL.here("sums", "chart") + left("six", piece("six", 0, at("6: typing"), at("6: typed"), CODE)) + n1(60, "numbers: B5 to B8", 0, "नंबर", 1) + n1(180, "names: A5 to A8", 0, "नाम", 1, CYA) + n1(300, "place: D1", 0, "जगह", 1, GRN) +
+    xl("six", piece("six", 1, at("6: seen") - .5, at("6: seen") + 5, XL), g(1, d=0)) + n1(80, "Your chart!", 1, "आ गया", None, GRN, 62) + n1(230, "It holds no numbers.<br>It looks at the cells", 1, "सेल", None, YEL, 46) + typing("six", "6_chart", 1, 14) + pause("Pause and type", "z-index:13"), 6))
 
-# ---------------- 8. Python + GitHub ----------------
-code = [("from openpyxl import Workbook", typed(1, w="ओपन-पाई-एक्सेल", n=30)),
-        ("from openpyxl.worksheet.table import Table", typed(1, w="लाइब्रेरी", n=42)), ("", g(1)),
-        ('ws.append([date, region, product, units, price,', typed(1, w="डेटा पढ़ती", n=47)),
-        ('           f"=D{i}*E{i}", f\'=TEXT(A{i},"mmm")\'])', typed(1, w="टेबल बनाती", n=44)),
-        ('ws.add_table(Table(displayName="Sales", ref=...))', typed(1, w="टेबल बनाती", n=49)),
-        ('sm["B2"] = "=SUMIFS(Sales[Revenue],Sales[Region],A2)"', typed(1, w="फ़ॉर्मूले", n=53)),
-        ('db["H5"] = "=XLOOKUP(MAX(...), ...)"', typed(1, w="हाथ से", n=36))]
-S.append(f'''<section class="scene" data-scene="python">{prog(5, (1, 2, 3, 4))}{ch("PART 5", "Python builds the same file")}
-<div class="hl" style="left:120px;top:420px;font-size:58px" {g(0, until=1, fx="pop")}>Same workbook.<br><em>Zero clicks.</em></div>
-{editor(70, 270, 1160, 470, "build_dashboard.py", code)}
-<div class="win term" style="left:70px;top:770px;width:1160px;height:280px" {g(2, fx="pop")}><div class="bar"><i></i><i></i><i></i><span class="nm">Terminal</span></div>
-<div class="body" style="font-size:25px;line-height:1.5"><span class="cl" {typed(2, w="टेस्ट", n=10)}><span class="ps">$</span> pytest -q</span><span class="cl" {g(2, w="लिब्रे-ऑफ़िस")}><span class="mut">recalculate with LibreOffice → compare every total</span></span><span class="cl ok" {g(2, w="जाँचता")}>4 passed</span></div></div>
-<div class="gh" style="left:1270px;top:270px;width:580px;height:250px" {g(3, fx="pop")}><div class="hd">{icon("githubactions", 30)} Actions</div>
-<div class="row" style="font-family:Inter"><span><span style="color:#3fb950">✓</span> Build and test the dashboard</span><span>main</span></div><div class="row" style="font-family:Inter"><span>📦 sales_dashboard.xlsx</span><span>artifact</span></div></div>
-<div class="gh" style="left:1270px;top:560px;width:580px;height:380px" {g(4, fx="pop")}><div class="hd">{icon("github", 30, "e6edf3")} pythonforai / projects / excel-sales-dashboard</div>
-''' + "".join(f'<div class="row"><span>{n}</span><span>{d}</span></div>' for n, d in [("data/sales.csv", "your data here"), ("build_dashboard.py", "builds the file"), ("tests/", "checks every total"), ("sales_dashboard.xlsx", "ready to download"), ("README.md", "how to use")]) + f'''</div>
-<div class="tag g" style="left:1270px;top:970px;font-size:24px" {g(4, w="एक कमांड", fx="pop")}>python build_dashboard.py</div>
-</section>''')
+# ---- step 7
+S.append(scene("seven", FL.here("py") + left("seven", piece("seven", 0, at("7: typing"), at("7: typed"), CODE)) + mini("seven", hold(0, at("6: seen") + 2, XL), g(0, d=0, until=1)) + n1(560, f"line 4<br>{mono('from look import dress')}", 0, "इम्पोर्ट", 1) + n1(740, f"before the save<br>{mono('dress(wb)')}", 0, "सेव", 1, CYA) +
+    xl("seven", piece("seven", 1, at("7: seen") - .8, at("7: seen") + 5, XL), g(1, d=0, until=2)) + n1(80, "Colours, ₹, large numbers", 1, "रंग", 2, YEL, 46) + n1(260, "Not one formula changed", 1, "फ़ॉर्मूला", 2, GRN, 46) + office(pop(1, "निशान", 2)) +
+    listing("7_look", g(2, d=0)) + note(60, "30 lines,<br>3 empty ones", pop(2, "तीस"), YEL, x=1330, w=550, size=50) + pause("Pause and compare", "z-index:13"), 7))
 
-# ---------------- 9. challenge + outro ----------------
-S.append(f'''<section class="scene" data-scene="challenge">{prog(None, (1, 2, 3, 4, 5))}{ch("YOUR TURN", "The challenge")}
-<div class="card" style="left:130px;top:330px;width:780px;height:300px" {g(0, w="प्रोडक्ट की कुल", fx="pop")}><span class="num">1</span><h3>Revenue by product</h3><p>Add a third summary with SUMIFS on the Product column.</p></div>
-<div class="card" style="left:1000px;top:330px;width:780px;height:300px" {g(0, w="सबसे ज़्यादा बिकने", fx="pop")}><span class="num">2</span><h3>Best-selling product card</h3><p>One more KPI card, using XLOOKUP with MAX.</p></div>
-<div class="card" style="left:130px;top:700px;width:1650px;padding:24px 30px" {g(1, w="कमेंट", fx="pop")}><p style="margin:0;font:600 26px Inter;color:#9fb3cf">💬 Comment</p><h3 style="font:600 30px JB;margin-top:10px">Here's my dashboard → screenshot or GitHub link</h3></div>
-</section>''')
-S.append(f'''<section class="scene" data-scene="outro">{ch("TEACHER'S TIP", "&nbsp;")}
-<div class="quote" style="left:130px;top:300px;width:1660px" {g(0)}>“Don't memorise formulas.</div>
-<div class="quote" style="left:130px;top:430px;width:1660px;color:#ffd43b" {g(0, w="खुद लिखकर")}>Write each one yourself, on your own data —</div>
-<div class="quote" style="left:130px;top:560px;width:1660px" {g(0, w="असली समझ")}>that is where real understanding starts.”</div>
-<div class="card" style="left:130px;top:770px;width:1000px;padding:22px 30px" {g(1, w="स्लाइसर", fx="pop")}><p style="margin:0">Coming up</p><h3>Interactive dashboards with slicers</h3></div>
-<div class="sbtn" style="left:1250px;top:800px" {g(1, w="सब्सक्राइब", fx="pulse")}>▶ Subscribe</div>
-</section>''')
+# ---- when it does not work
+bug = lambda i, err, fix, a: f'<div class="bug" style="top:{235 + i * 146}px" {a}><b>{i + 1}</b><code>{err}</code><p>{fix}</p></div>'
+S.append(scene("help", ch("IF IT DOES NOT WORK", "Five problems, five repairs") + bug(0, "PermissionError", "dashboard.xlsx is still open. <u>Close it</u>, then start again", pop(0, d=.3)) + bug(1, "No such file: data/sales.csv", "Open the folder <u>build_it</u>, not one file", pop(0, d=.9)) + bug(2, "IndentationError", "<u>4 spaces</u> inside for, <u>8</u> inside if", pop(0, d=1.5)) +
+    bug(3, "No module named openpyxl", "Double-click <u>start_here.bat</u> again", pop(0, d=2.1)) + bug(4, "#####", "The column is too narrow. Make it <u>wider</u>", pop(0, d=2.7)) + pause("Pause, take a screenshot", "bottom:auto;right:60px;top:26px"), 7))
 
-XLIVE = """
-(function(){
-const cl=(x)=>Math.max(0,Math.min(1,x)),sm=(a,b,x)=>cl((x-a)/(b-a)),io=(x)=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},eo=(x)=>1-Math.pow(1-cl(x),3);
-const back=(x)=>{x=cl(x);const c1=1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
-const inr=(n)=>{n=Math.round(n);const s=String(n);if(s.length<=3)return s;let h=s.slice(0,-3),t=s.slice(-3),p=[];while(h.length>2){p.unshift(h.slice(-2));h=h.slice(0,-2)}if(h)p.unshift(h);return p.join(',')+','+t};
-const T0=""" + f"{TOTAL0},T1={TOTAL1},U0={UNITS0},U1={UNITS1},N0={NORTH0},N1={NORTH1},MX={mx}" + """;
-const cam=(K,t)=>{let c=K[0][1];for(let i=0;i<K.length-1;i++){if(t>=K[i][0]&&t<K[i+1][0]){const u=io((t-K[i][0])/(K[i+1][0]-K[i][0])),A=K[i][1],B=K[i+1][1];c={};for(const k in A)c[k]=A[k]+(B[k]-A[k])*u;break;}} if(t>=K[K.length-1][0])c=K[K.length-1][1]; return c;};
-const place=(w,c,t)=>{const sw=Math.sin(t*0.8)*0.8; w.style.transform=`translateZ(${-c.d}px) rotateX(${c.pitch+sw*0.3}deg) rotateY(${c.yaw+sw}deg) translate3d(${-c.x}px,${-c.y}px,${-c.z}px)`;};
-window.LIVE.kb=function(el,t,s){const u=Math.min(1,t/Math.max(1,s.dur)); el.style.transformOrigin="50% 100%"; el.style.transform=`scale(${(1+0.03*u).toFixed(4)}) translateX(${(-8*u).toFixed(2)}px)`;};
-window.LIVE.xhook=function(el,t,s){
- const st=s.steps,L=s.lens,s1=st[1],tA=2.2,tB=st[0]+L[0]+0.2,tC=s1+2.4,tD=s1+4.4;
- const DSH={x:0,y:0,z:0},TB={x:-1600,y:0,z:-420},FM={x:1550,y:-20,z:-380};
- const K=[[0,{x:60,y:-10,z:0,d:1350,yaw:12,pitch:-7}],[tA-0.2,{x:20,y:0,z:0,d:950,yaw:4,pitch:-4}],
-  [tA+0.8,{x:TB.x,y:TB.y+60,z:TB.z,d:760,yaw:16,pitch:-4}],[tB-0.6,{x:TB.x,y:TB.y+150,z:TB.z,d:560,yaw:12,pitch:-3}],
-  [tB+0.4,{x:0,y:0,z:0,d:900,yaw:-2,pitch:-4}],[tC,{x:-60,y:20,z:0,d:760,yaw:-4,pitch:-3}],
-  [tC+0.9,{x:FM.x,y:FM.y,z:FM.z,d:780,yaw:-16,pitch:-4}],[tD,{x:FM.x,y:FM.y,z:FM.z,d:720,yaw:-12,pitch:-3}],
-  [tD+1.4,{x:0,y:-20,z:-200,d:2700,yaw:0,pitch:-9}],[s.dur+1,{x:0,y:-20,z:-200,d:2900,yaw:0,pitch:-9}]];
- const c=cam(K,t); place(el.querySelector('.w3'),c,t);
- const fast=Math.max(Math.max(0,1-Math.abs(t-(tA+0.3))/0.5),Math.max(0,1-Math.abs(t-(tB-0.1))/0.5),Math.max(0,1-Math.abs(t-(tC+0.45))/0.45),Math.max(0,1-Math.abs(t-(tD+0.7))/0.7)*0.6);
- el.querySelector('.st3').style.filter=`blur(${(fast*5).toFixed(2)}px)`;
- el.querySelector('.xtab').style.opacity=sm(tA-0.6,tA,t).toFixed(2); el.querySelector('.xform').style.opacity=sm(tC-0.3,tC+0.3,t).toFixed(2);
- const nr=el.querySelector('.nr'); const ap=sm(tA+1.0,tA+1.8,t); nr.style.opacity=ap; nr.style.clipPath=`inset(0 ${(1-ap)*100}% 0 0)`;
- const up=eo(sm(tB+0.5,tB+1.8,t));
- el.querySelector('.k-rev').textContent='₹'+inr(T0+(T1-T0)*up); el.querySelector('.k-units').textContent=inr(U0+(U1-U0)*up); el.querySelector('.k-north').textContent='₹'+inr(N0+(N1-N0)*up);
- const nb=el.querySelector('.bar-North'); const h=(N0+(N1-N0)*up)/MX*260; nb.setAttribute('height',h.toFixed(1)); nb.setAttribute('y',(330-h).toFixed(1));
- ['.k-rev','.k-units','.k-north'].forEach(q=>{const e=el.querySelector(q); e.style.textShadow=up>0&&up<1?'0 0 18px #ffd43b':'none';});
- const ty=sm(tC+0.6,tC+2.0,t); el.querySelector('.ftype').style.clipPath=`inset(0 ${(1-ty)*100}% 0 0)`;
- const caps=[['01','A live sales dashboard'],['02','Add one new sale to the table'],['03','Every number updates by itself'],['04','Only formulas — no copy-paste']];
- const ci=t<tA?0:t<tB?1:t<tC+0.6?2:3; const starts=[0.3,tA,tB,tC+0.6];
- const cap=el.querySelector('.hcap'); cap.querySelector('b').textContent=caps[ci][0]; cap.querySelector('span').textContent=caps[ci][1];
- const since=t-starts[ci]; cap.style.opacity=(cl(since/0.35)*(1-sm(tD+0.6,tD+1.0,t))).toFixed(2); cap.style.transform=`translateX(${(1-eo(since/0.5))*-30}px)`;
- el.querySelectorAll('.hchips .chip').forEach((chp,i)=>{const at=Math.max(tD+1.2+i*0.35,s1+L[1]*[0.4,0.6,0.8][i]); const p=back(sm(at,at+0.45,t)); chp.style.opacity=cl(sm(at,at+0.2,t)); chp.style.transform=`translateY(${(1-p)*40}px)`;});
-};
-window.LIVE.xcine=function(el,t,s){
- const N=""" + json.dumps(XN) + """, st=s.steps,L=s.lens,a=st[1];
- const on=sm(a-0.3,a+0.5,t); el.style.opacity=on;
- el.querySelectorAll('.bars i').forEach(b=>b.style.height=(118*io(sm(a-0.2,a+0.8,t)))+'px');
- const P=(k,d,yaw,pitch)=>({x:N[k][0],y:N[k][1],z:N[k][2],d,yaw,pitch});
- const K=[[a-0.4,P('tab',1250,22,-6)],[a+0.8,P('tab',640,10,-4)],[st[2]-0.3,P('tab',700,6,-4)],[st[2]+0.6,P('sum',520,-10,-6)],
-   [st[3]-0.2,P('sum',560,-6,-5)],[st[3]+0.7,P('kpi',600,8,-4)],[st[3]+L[3]*0.6,P('xl',560,-12,-6)],[st[4]+0.2,P('chart',600,10,-4)],[st[4]+L[4]+0.4,P('chart',420,0,-2)]];
- const c=cam(K,t); place(el.querySelector('.w3'),c,t);
- el.querySelectorAll('.node').forEach(n=>{const p=N[n.dataset.node];const dist=Math.hypot(p[0]-c.x,p[2]-c.z);n.style.filter=`blur(${Math.min(7,Math.max(0,dist-300)/180).toFixed(2)}px)`;});
- const seg=(A,B,u)=>{const p=N[A],q=N[B];return [p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u-Math.sin(Math.PI*u)*180,p[2]+(q[2]-p[2])*u+90];};
- const legs=[['tab','sum',st[2]-0.1,st[2]+0.8],['sum','kpi',st[3]-0.1,st[3]+0.8],['kpi','xl',st[3]+L[3]*0.35,st[3]+L[3]*0.65],['xl','chart',st[4]-0.1,st[4]+0.8]];
- const pos=(tt)=>{for(const [A,B,t0,t1] of legs){if(tt>=t0&&tt<=t1)return seg(A,B,io(sm(t0,t1,tt)));}return null;};
- const orb=el.querySelector('.orb'); const o=pos(t); if(o){orb.style.opacity=1;orb.style.transform=`translate3d(${o[0]}px,${o[1]}px,${o[2]}px)`}else orb.style.opacity=0;
- el.querySelectorAll('.ghost').forEach((g,i)=>{const q=pos(t-(i+1)*0.045); if(q){g.style.opacity=(0.6-i*0.08).toFixed(2);g.style.transform=`translate3d(${q[0]}px,${q[1]}px,${q[2]}px)`}else g.style.opacity=0;});
- let pr=0; legs.forEach(([A,B,t0,t1],i)=>{pr+=0.25*io(sm(t0,t1,t));}); el.querySelector('.floor .prog').style.strokeDashoffset=(6000*(1-pr)).toFixed(0);
- const u1=eo(sm(st[2]+0.8,st[2]+1.8,t)), u2=eo(sm(st[3]+0.8,st[3]+1.8,t)), u4=eo(sm(st[4]+0.8,st[4]+1.8,t));
- el.querySelector('.v-north').textContent='₹'+inr(N0+(N1-N0)*u1); el.querySelector('.v-total').textContent='₹'+inr(T0+(T1-T0)*u2); el.querySelector('.v-units').textContent=inr(U0+(U1-U0)*u2);
- const nb=el.querySelector('.cb-North'); const h=(N0+(N1-N0)*u4)/MX*240; nb.setAttribute('height',h.toFixed(1)); nb.setAttribute('y',(300-h).toFixed(1));
- el.querySelector('.v-top').style.opacity=0.4+0.6*sm(st[3]+L[3]*0.65,st[3]+L[3]*0.65+0.4,t);
- const nr=el.querySelector('[data-node=tab] .new'); const ap=sm(a+0.8,a+L[1]*0.45,t); nr.style.opacity=ap; nr.style.clipPath=`inset(0 ${(1-ap)*100}% 0 0)`;
- const caps=[['01','A new sale is typed into the table'],['02','SUMIFS adds it to North'],['03','The KPI cards update'],['04','XLOOKUP re-checks the top region'],['05','The North column grows']];
- const sts=[a,st[2],st[3],st[3]+L[3]*0.35,st[4]]; let ci=0; sts.forEach((x,i)=>{if(t>=x)ci=i;}); const cap=el.querySelector('.capt');
- cap.querySelector('b').textContent=caps[ci][0]; cap.querySelector('span').textContent=caps[ci][1]; const since=t-sts[ci]; cap.style.opacity=on*cl(since/0.4); cap.style.transform=`translateX(${(1-eo(since/0.5))*-30}px)`;
-};
-})();
-"""
+# ---- the check
+S.append(scene("check", FL.here("check") + tall("check", piece("check", 0, at("c: run") - 1, at("c: result") + .5, [0, 60, 1040]) + hold(1, at("c: result") + 3, None)) + n1(80, mono("python check_me.py"), 0, "चेक", None, YEL, 46) +
+    n1(210, "+ 2 new sales in the data", 1, "दो नई", None, CYA, 44) + n1(330, "every formula counted again", 1, "दोबारा", None, CYA, 44) + n1(500, "6 of 7: it is right", 1, "छह", None, GRN, 56), 7))
 
-page = f'''<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="bgfx"></div>
-<div class="brand"><img src="../../assets/brand/logo_v2.png" style="height:56px">Python for <i>AI</i></div>
-{"".join(S)}<script>{LIVEJS}{XLIVE}</script></body></html>'''
-(HERE / "templates" / "pfa_excel_dash.html").write_text(page, encoding="utf-8")
-print("ok", len(page), "scenes", len(S))
+# ---- one sale travels: the real numbers of the film
+S.append(scene("run", FL.run("run", [(0, "चौबीस सौ", "e", "24 → 2400", "D2 = 2400"), (1, "नया", "s", "₹2,35,20,000", "East ₹3,94,90,500"), (2, "टोटल", "c", "East is new", "the bar grows"), (2, "आगे", "z", "the new chart", "East is first")], head="The run from the film") +
+    F.show("run", 30, 540, 620, 430, piece("run", 0, at("a: cell"), at("a: changed") + 1, [1043, 140, 560]) + piece("run", 1, at("a: changed") + 1, at("a: changed") + 2, None) + piece("run", 2, at("a: moved") - .8, at("a: moved") + 3, [1043, 165, 866]), "", "z-index:9;border:5px solid #58c17c;box-sizing:border-box;border-radius:22px;"), 7))
+
+# ---- your own data
+S.append(scene("own", f'<div class="csv"><small>data/sales.csv, your list</small><pre>Date,Region,Product,Units,Price\n<b {g(0, w="अपनी")}>2026-12-01,Counter 1,Rice 5 kg,3,410\n2026-12-01,Counter 2,Oil 1 l,6,165</b></pre></div>' +
+    f'<div class="csv" style="top:520px;border-color:{YEL}" {pop(1, d=.1)}><small>my_dashboard.py</small><pre>regions = ["<b {g(1, w="अपने")}>Counter 1</b>", "<b>Counter 2</b>", "<b>Counter 3</b>"]</pre></div><div class="verdict" style="top:800px" {pop(1, "काउंटर")}>3 names? Then the chart needs A5:A7 and B5:B7</div>', 7))
+
+card = lambda i, ic, t, p, a: f'<div class="sc" style="top:{270 + i * 210}px" {a}><em>{ic}</em><div><h3>{t}</h3><p>→ {p}</p></div></div>'
+S.append(scene("limits", ch("GOOD TO KNOW", "Three small rules") + card(0, "♻️", "Every start writes a new dashboard.xlsx", "the old one is gone. New sales belong in sales.csv", pop(0, "ऊपर")) + card(1, "💾", "Changed something by hand?", "save it under another name", pop(0, "दूसरे")) + card(2, "🔒", "Real customer data", "never into an AI chat", pop(0, "ग्राहकों")), 7))
+
+S.append(scene("challenge", tall("challenge", hold(0, at("c: result") + 3, [0, 60, 1040])) + n1(60, "Sales of every product", 0, "प्रोडक्ट", 1, YEL, 46) + n1(220, "Laptop, Printer, Tablet", 0, "लैपटॉप", 1, CYA, 44) + n1(340, "Product: column C", 0, "सी कॉलम", 1, GRN, 44) +
+    f'<div class="code7" {pop(1, d=.1)}><small>Before the chart, from row 11:</small><pre>products = [<i>?</i>]\nfor n, product in <i>?</i>\n    board[<i>?</i>] = product\n    board[<i>?</i>] = <i>?</i></pre><b>7 of 7?</b></div>' + pause("Your turn", "z-index:13;bottom:90px"), 7))
+
+S.append(scene("outro", f'<div class="end1" {pop(0, u=1)}>Excel <b style="color:{GRN}">+</b> Python<small>The person everybody in the office looks for</small></div>' +
+    f'<div class="road" {pop(1)}><div class="stn ok"><b>📊</b><h3>Your dashboard</h3><p>30 lines, alive</p></div><svg width="150" height="60" viewBox="0 0 150 60"><path d="M6 30H132M108 8L134 30L108 52" stroke="{YEL}" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="stn"><b>🎧</b><h3>Support desk</h3><p>AI drafts, you approve</p></div></div>', 7))
+
+finish(f"""
+.office{{position:absolute;left:40px;bottom:96px;z-index:12;background:#10203af5;border:4px solid {GRN};border-radius:99px;padding:12px 34px;font:700 36px Inter}}
+.band{{position:absolute;left:160px;right:160px;bottom:70px;z-index:12;background:#10203af8;border:6px solid {YEL};border-radius:30px;padding:24px;text-align:center;font:700 54px/1.3 Inter}}.band b{{color:{YEL}}}
+.job{{position:absolute;left:120px;width:800px;height:130px;box-sizing:border-box;border:5px solid #2c4570;border-radius:28px;background:#142746;display:flex;align-items:center;gap:34px;padding:0 40px;font:800 54px Inter}}.job span{{font-size:70px}}
+.learn{{position:absolute;left:1040px;top:260px;width:760px;height:450px;box-sizing:border-box;border:7px solid {YEL};border-radius:36px;background:#142746;text-align:center;font:800 60px Inter;padding-top:40px}}.learn em{{display:block;font:normal 210px Inter;line-height:1.15}}
+.duo{{position:absolute;inset:0 0 70px 0;background:#0b1424;z-index:10}}.duo>div{{position:absolute;top:80px;width:760px;height:620px;box-sizing:border-box;border:7px solid {YEL};border-radius:40px;background:#142746;text-align:center;padding-top:20px;left:140px}}.duo>div+div{{left:1020px}}.duo em{{font:normal 150px Inter;line-height:1.2}}.duo h3{{font:800 72px Inter}}.duo p{{font:600 50px Inter;color:#dbe6f5;margin:10px 0 24px}}.duo code{{font:700 64px JB;color:{YEL};font-variant-ligatures:none}}.duo>b{{position:absolute;left:0;right:0;top:760px;text-align:center;font:800 72px Inter;color:{GRN}}}
+.whole.py{{width:1262px!important;font-size:33px!important;line-height:43px!important;padding:36px 50px!important}}.whole.py.small{{font-size:27px!important;line-height:29px!important;padding:22px 50px!important}}.whole.py i{{font-style:normal}}.pS{{color:#ce9178}}.pK{{color:#c586c0}}.pN{{color:#b5cea8}}
+.shut{{position:absolute;left:200px;top:180px;width:1520px;box-sizing:border-box;background:#142746;border:6px solid {YEL};border-radius:36px;padding:40px 70px;font:800 74px/1.9 Inter;z-index:10}}.shut b{{display:inline-grid;place-items:center;width:100px;height:100px;border-radius:50%;background:{YEL};color:{INK};margin-right:40px;line-height:1}}
+.nn{{position:absolute;left:1272px;top:190px;width:616px;box-sizing:border-box;background:#0d1a2e;border:5px solid {YEL};border-radius:26px;padding:16px 30px;z-index:8}}.nn p{{font:700 46px/2 JB;font-variant-ligatures:none;white-space:nowrap}}.nn u{{text-decoration:none;color:#b7c7de;font:600 36px Inter;display:inline-block;width:180px}}.nn b{{color:{YEL}}}
+.read{{position:absolute;inset:0 0 70px 0;background:#0b1424;z-index:10}}.read pre{{position:absolute;left:90px;right:90px;top:150px;text-align:center;background:#181818;border-radius:30px;padding:50px 0;font:700 72px JB;font-variant-ligatures:none}}.read pre b{{color:{YEL}}}.read pre i{{color:{CYA};font-style:normal}}.read pre u{{color:{GRN};text-decoration:none}}.read div{{position:absolute;top:470px;width:560px;height:280px;box-sizing:border-box;border:6px solid;border-radius:32px;background:#142746;text-align:center;font:800 56px/1.2 Inter;padding:50px 20px}}.read small{{display:block;font:600 42px Inter;color:#dbe6f5;margin-top:20px}}
+.cols{{position:absolute;inset:0 0 70px 0;background:#0b1424;z-index:10}}.col{{position:absolute;top:50px;width:760px;height:560px;left:140px;box-sizing:border-box;border:7px solid;border-radius:30px;background:#fff;color:#17231f;overflow:hidden}}.col.r{{left:1020px;text-align:right}}.col small{{display:block;text-align:center;background:#142746;color:#fff;font:700 46px Inter;padding:18px}}.col p{{font:600 110px/1.35 Calibri,Carlito,Inter;border-bottom:3px solid #cfd6d1;padding:0 24px}}
+.verdict{{position:absolute;left:260px;right:260px;top:680px;border:5px solid {YEL};border-radius:28px;background:#142746;text-align:center;font:700 54px Inter;padding:22px;z-index:11}}.verdict b{{color:{YEL}}}
+.two2{{position:absolute;inset:0 0 70px 0;background:#0b1424;z-index:10}}.two2>div{{position:absolute;left:110px;top:90px;width:810px;height:600px;box-sizing:border-box;border:7px solid;border-radius:36px;background:#142746;text-align:center;padding-top:50px}}.two2>div+div{{left:1000px}}.two2 pre{{font:700 52px JB;color:#ce9178;font-variant-ligatures:none}}.two2 h3{{font:900 160px/1.6 'Inter Display',Inter}}.two2 p{{font:700 50px Inter;color:#dbe6f5}}.two2>b{{position:absolute;left:0;right:0;top:770px;text-align:center;font:800 64px Inter;color:{YEL}}}
+.csv{{position:absolute;left:120px;right:120px;top:70px;background:#0d1a2e;border:5px solid #2c4570;border-radius:30px;padding:30px 50px}}.csv small{{font:700 42px Inter;color:#b7c7de}}.csv pre{{font:600 52px/1.5 JB;margin-top:14px;font-variant-ligatures:none}}.csv b{{color:{YEL}}}
+.code7{{position:absolute;left:1272px;top:60px;width:616px;box-sizing:border-box;background:#0d1a2e;border:5px solid {YEL};border-radius:26px;padding:24px 30px;z-index:7}}.code7 small{{display:block;font:700 36px/1.4 Inter;color:#dbe6f5}}.code7 pre{{font:600 32px/1.7 JB;margin:16px 0;font-variant-ligatures:none}}.code7 i{{color:{YEL};font-style:normal}}.code7 b{{display:block;font:900 70px Inter;color:{YEL};margin-top:20px}}
+.sc{{position:absolute;left:120px;width:1680px;height:180px;box-sizing:border-box;background:#142746;border:4px solid #2c4570;border-radius:26px;display:flex;align-items:center;gap:36px;padding:0 40px}}.sc em{{font:normal 84px Inter}}.sc h3{{font:800 52px Inter}}.sc p{{font:600 44px Inter;color:#b7c7de}}
+.note{{z-index:8}}""")
