@@ -1,6 +1,5 @@
 """Films the lesson 'Free website in one evening' on a real Windows computer (film-windows.yml): an empty index.html, every line typed, VS Code on the left, the real browser on the right."""
 import ctypes
-import os
 import subprocess
 import sys
 import time
@@ -15,6 +14,7 @@ from win import click, command, edit_to, editor, event, key, same, shot, termina
 
 KIT, FILE = "evening-website/build_it", "my_site/index.html"
 STEP = {p.stem[4]: p.read_text(encoding="utf-8") for p in (win.ROOT / "projects" / KIT / "steps").glob("step?_[!c]*.html")}
+EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 SPLIT = 1040                                                  # VS Code from 0 to here, the browser from here to 1920
 
 
@@ -115,7 +115,7 @@ def step(n, name=None, target=None):
 def double_click(name, n=2):
     """What a double click on index.html does."""
     event(f"{name}: open")
-    os.startfile(win.WORK / FILE)
+    subprocess.Popen([EDGE, (win.WORK / FILE).as_uri()])        # this rented computer has no program chosen for .html
     for _ in range(40):
         time.sleep(.5)
         if find("Edge"):
