@@ -15,7 +15,7 @@ dict(n=1,kind="hook",title="This radio is a website 📻 #shorts",text="18 lines
  screen=["This is a website","Turn the dial","Between two stations: noise","It works under your thumb","You type 18 lines","1 line: look. 1 line: dial","Online, free","Full video + free code"],
  shots=[["dial"],["back"],["blur"],["phone"],["code"],["look"],["live"],["rain"]]),
 dict(n=2,kind="mistake",title="Why did my picture disappear online? 😮 #shorts",text="It works on the laptop, and it is gone on GitHub. The reason: radio.jpg is not Radio.JPG.",tags=["html","website","github","codingmistakes","learntocode"],
- say=["लैपटॉप पर तस्वीर है, ऑनलाइन ग़ायब!","फ़ाइल वही, कोड वही। फिर क्यों?","ये दो नाम देखिए। कुछ दिखा?","एक में छोटे अक्षर हैं, एक में बड़े।","विंडोज़ को फ़र्क़ नहीं पड़ता। गिटहब को पड़ता है।","नाम ठीक वैसे लिखिए, जैसा फ़ाइल का है।","और तस्वीर वापस आ गई!",END],
+ say=["लैपटॉप पर तस्वीर है, ऑनलाइन ग़ायब!","फ़ाइल वही, कोड वही। फिर गिटहब पर क्या हो गया?","ये दो नाम देखिए। कुछ दिखा?","एक में छोटे अक्षर हैं, एक में बड़े।","विंडोज़ को फ़र्क़ नहीं पड़ता। गिटहब को पड़ता है।","इलाज आसान है। नाम ठीक वैसे लिखिए, जैसा फ़ाइल का है।","और तस्वीर वापस आ गई!",END],
  screen=["Laptop ✓  Online ✗","The same file, the same code","Look at every letter","radio.jpg ≠ Radio.JPG","Windows: same. GitHub: different","Write the name exactly","The picture is back","Full video + free code"],
  shots=[["two"],["win"],["names"],["diff"],["diff","gone"],["code"],["fixed"],["dial"]]),
 dict(n=3,kind="trick",title="Stop typing “make it modern” 🛑 #shorts",text="Name one thing from your work, its colours and the width of a phone. Then the AI gives you a page that nobody else has.",tags=["claudeai","prompt","webdesign","ai","learntocode"],
