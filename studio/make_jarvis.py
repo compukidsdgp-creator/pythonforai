@@ -6,6 +6,7 @@ import json
 import re
 from pathlib import Path
 
+import flow as flow_
 from film import FILMCSS, FILMJS, Film
 
 HERE = Path(__file__).resolve().parent
@@ -69,6 +70,10 @@ ring = lambda x, y, w, h, a: f'<div class="ring" style="left:{x}px;top:{y}px;wid
 row = lambda n, z=CODE, top=1: (86 + (n - top) * 40.5 - 19.5 - z[1]) * 1920 / z[2]
 
 # ---- the opening: the finished Jarvis answers
+# ---- the complete flow: the map after the first step, the small map at the steps, two real questions through the map
+FL = flow_.Flow(SAY, {"you": (190, 510, "🧍", "You", "speak Hindi", "#7d93b5"), "ears": (560, 215, "👂", "Ears", "voice to text", CYA), "py": (1080, 215, "🐍", "Python", "do I know this?", YEL), "clock": (700, 510, "🕒", "Clock", "the exact time", GRN), "web": (1100, 510, "🌐", "Browser", "opens YouTube", GRN), "ai": (1500, 510, "🧠", "AI", "Gemma, on this PC", RED), "mouth": (1100, 810, "🔊", "Mouth", "text to voice", CYA)},
+    {"talk": ("you", "ears", 0), "text": ("ears", "py", 0), "time": ("py", "clock", 0), "open": ("py", "web", 0), "think": ("py", "ai", 0), "a1": ("clock", "mouth", 0), "a2": ("web", "mouth", 0), "a3": ("ai", "mouth", 0), "say": ("mouth", "you", 50)}, size=(300, 186))
+
 S.append(scene("hook", full("hook", ask(0, "y", ALL) + answer(1, "y") + [(2, None, 0, at("y: page") - .6, at("y: page") + 1.5, 1, [0, 18, 1000]), (2, "तो मैंने", -.2, at("off: offline") + .3, at("off: offline") + 5, 1.6, BIG), (2, "क्या यह", -.1, at("6: question") + .3, at("6: question") + 3.6, 1, FACE)] + hold(3, at("5: saved") - 1, [0, 28, 1500])) +
     note(60, 830, "My own Jarvis, in Hindi", g(0, d=.15, fx="pop", until=2), YEL, size=52) +
     f'<div class="off" {g(2, w="इंटरनेट ही", fx="pop", until=3)}>🔌 INTERNET OFF</div>' + note(60, 130, "Will he still answer?", g(2, w="क्या यह", fx="pop", until=3), YEL, 520, 54) +
@@ -106,7 +111,8 @@ S.append(scene("one", full("one", hold(0, at("1: typing") - .5, CODE) + piece(1,
 
 # ---- step 2
 T2 = at("2: typing")
-S.append(scene("two", full("two", piece(0, T2 + .4, T2 + 3.3, 5.2, CODE) + piece(1, T2 + 3.3, T2 + 6.4, 4.6) + piece(2, T2 + 6.4, at("2: saved"), 4.8) + ask(3, "2") + answer(4, "2") + hold(5, at("2: Jarvis has spoken") + .8) + hold(6, at("2: saved"), [0, 28, 1100])) +
+S.append(scene("flow", FL.map("flow", [(0, "आप बोलते", ["you"], []), (0, "कान", ["ears"], ["talk"]), (0, "पाइथन", ["py"], ["text"]), (1, "घड़ी", ["clock"], ["time"]), (1, "ब्राउज़र", ["web"], ["open"]), (1, "एआई", ["ai"], ["think"]), (1, "मुँह", ["mouth"], ["a1", "a2", "a3"]), (1, "फिर", [], ["say"])]), 1))
+S.append(scene("two", FL.here("you", "ears") + full("two", piece(0, T2 + .4, T2 + 3.3, 5.2, CODE) + piece(1, T2 + 3.3, T2 + 6.4, 4.6) + piece(2, T2 + 6.4, at("2: saved"), 4.8) + ask(3, "2") + answer(4, "2") + hold(5, at("2: Jarvis has spoken") + .8) + hold(6, at("2: saved"), [0, 28, 1100])) +
     ring(120, row(5), 480, 58, g(1, w="चुप", fx="pop", until=2)) + note(1050, 330, "🎧 waits until you stop talking", g(1, w="चुप", fx="pop", until=2), CYA, size=42) + note(1050, 450, "→ your words as Hindi text", g(1, w="हिंदी में", fx="pop", until=2), GRN, size=42) + note(1050, 570, f'→ kept in the name {mono("text", YEL)}', g(1, w="इस लिखी", fx="pop", until=2), YEL, size=42) +
     note(60, 130, "First check: what did it hear?", g(5, w="सबसे पहले", fx="pop", until=6), YEL, size=50) + note(960, 130, "🎧 Hindi ears by ARTPARK at IISc, Bengaluru", g(6, w="बेंगलुरु", fx="pop"), CYA, 900, 42) + note(960, 290, "7 of 7 questions understood", g(6, w="सातों", fx="pop"), GRN, 900, 46) + pause("Pause and try your own words"), 2))
 
@@ -119,7 +125,7 @@ S.append(scene("help", ch("IF IT DOES NOT WORK", "Five problems, five repairs") 
 
 # ---- step 3
 T3 = at("3: typing")
-S.append(scene("three", full("three", piece(0, T3 + .3, T3 + 4.0, 8.5, CODE) + piece(1, T3 + 4.0, T3 + 11.2, 11) + piece(2, T3 + 11.2, at("3: saved") - .1, 7, LOW) + ask(3, "3") + answer(4, "3") + hold(5, at("3: saved"), LOW)) +
+S.append(scene("three", FL.here("py", "clock") + full("three", piece(0, T3 + .3, T3 + 4.0, 8.5, CODE) + piece(1, T3 + 4.0, T3 + 11.2, 11) + piece(2, T3 + 11.2, at("3: saved") - .1, 7, LOW) + ask(3, "3") + answer(4, "3") + hold(5, at("3: saved"), LOW)) +
     note(1050, 130, "🤖 An AI model has no clock", g(0, w="घड़ी नहीं", fx="pop", until=1), RED, size=44) + note(1050, 250, f'🐍 Python has: {mono("datetime.now()", YEL)}', g(0, w="पाइथन", fx="pop", until=1), GRN, size=40) +
     note(980, 360, "✂️ first, the old line goes away", g(1, w="पुरानी", fx="pop", until=2), RED, size=42) + note(980, 120, f'Is "समय" in the text?', g(1, w="समय", fx="pop", until=2), YEL, size=46) + note(980, 240, "Yes → read the clock", g(1, w="घड़ी", fx="pop", until=2), GRN, size=46) + note(980, 720, f'{mono(chr(102) + chr(34) + "..." + chr(34), YEL)} puts the real hour and<br>minute into the {mono("{ }", YEL)}', g(1, w="एफ़ है", fx="pop", until=2), CYA, size=42) + note(1000, 690, 'No → "यह मुझे नहीं आता।"', g(2, w="नहीं आता", fx="pop", until=3), RED, size=42) +
     note(1130, 640, "4 spaces inside the if", g(5, w="चार स्पेस", fx="pop"), YEL, size=46) + pause(), 3))
@@ -140,7 +146,7 @@ S.append(scene("four", full("four", piece(0, T4 + .6, T4 + 3.9, 6, CODE) + piece
 
 # ---- step 5: it does something
 TY = at("y: typing")
-S.append(scene("act", full("act", piece(0, TY + .4, TY + 9.0, 11, CODE) + piece(1, TY + 9.2, at("y: saved") - .1, 10, LOW) + ask(2, "y", ALL) + answer(3, "y") + piece(4, at("y: page") - .6, at("y: page") + 1.5, 2.1, [0, 18, 1000]) + hold(4, at("y: saved"), CODE, "एक लिस्ट", -.5)) +
+S.append(scene("act", FL.here("py", "web", style="left:auto;right:30px;bottom:auto;top:46px") + full("act", piece(0, TY + .4, TY + 9.0, 11, CODE) + piece(1, TY + 9.2, at("y: saved") - .1, 10, LOW) + ask(2, "y", ALL) + answer(3, "y") + piece(4, at("y: page") - .6, at("y: page") + 1.5, 2.1, [0, 18, 1000]) + hold(4, at("y: saved"), CODE, "एक लिस्ट", -.5)) +
     note(1090, 250, f'{mono("webbrowser", YEL)}<br>Python can open any page', g(0, w="वेब-ब्राउज़र", fx="pop", until=1), CYA, 720, 44) + note(1090, 460, "A second list: OPEN", g(0, w="नई लिस्ट", fx="pop", until=1), YEL, 720, 48) +
     note(1180, 60, f'{mono("elif", YEL)} = or else, if ...', g(1, w="एलिफ़", fx="pop", until=2), YEL, size=48) + note(1180, 180, "Heard it? Open the page", g(1, w="ओपन", fx="pop", until=2), GRN, size=48) +
     "".join(note(1080, 60 + i * 118, t, g(4, w=w, fx="pop"), c, 760, 46) for i, (t, w, c) in enumerate((("1. one list", "एक लिस्ट", YEL), ("2. one elif", "एक एलिफ़", CYA), ("3. one new job", "एक नया", GRN), ("Any website, music, dates", "बहुत कुछ", "#9db3d8")))) + pause(), 5))
@@ -148,7 +154,7 @@ S.append(scene("act", full("act", piece(0, TY + .4, TY + 9.0, 11, CODE) + piece(
 # ---- step 6
 T5, LOOP = at("5: typing"), at("5: loop")
 END5 = [0, 28, 1560]
-S.append(scene("five", full("five", piece(0, T5 + .4, T5 + 3.0, 7.5, CODE) + piece(1, T5 + 3.6, T5 + 9.5, 6.5) + piece(2, T5 + 10.4, T5 + 22.2, 15, END5) + hold(3, T5 + 22.2, [0, 330, 1000]) + piece(4, LOOP + .2, at("5: saved") - .5, 7, CODE) + hold(5, at("5: saved"))) +
+S.append(scene("five", FL.here("py", "ai", style="left:auto;right:30px;bottom:auto;top:46px") + full("five", piece(0, T5 + .4, T5 + 3.0, 7.5, CODE) + piece(1, T5 + 3.6, T5 + 9.5, 6.5) + piece(2, T5 + 10.4, T5 + 22.2, 15, END5) + hold(3, T5 + 22.2, [0, 330, 1000]) + piece(4, LOOP + .2, at("5: saved") - .5, 7, CODE) + hold(5, at("5: saved"))) +
     note(1080, 360, "What we do not know, we ask the AI", g(0, w="एआई से", fx="pop", until=1), CYA, 700, 48) + note(1040, 470, "RULE: who are you, and how much do you say?", g(1, w="वो कौन", fx="pop", until=2), YEL, 760, 46) +
     note(1040, 110, f'{mono("system", CYA)} = the rule', g(2, w="सिस्टम", fx="pop", until=3), CYA, size=46) + note(1040, 225, f'{mono("user", GRN)} = the question', g(2, w="यूज़र", fx="pop", until=3), GRN, size=46) + note(1040, 340, "Gemma 4 answers, on this computer", g(2, w="जेम्मा", fx="pop", until=3), YEL, size=44) +
     note(1100, 60, f'{mono("think=False", YEL)}<br>no long thinking, a faster answer', g(3, fx="pop", until=4), YEL, 700, 44) + note(1100, 700, f'{mono(chr(91) + chr(34) + "message" + chr(34) + chr(93) + chr(91) + chr(34) + "content" + chr(34) + chr(93), YEL)}<br>here is the answer itself', g(3, w="मैसेज", fx="pop", until=4), GRN, 700, 44) + note(1010, 150, "Select the lines, press Tab", g(4, w="टैब", fx="pop", until=5), YEL, size=48) + note(1010, 270, "🔁 answer, then listen again", g(4, w="फिर सुनेगा", fx="pop", until=5), GRN, size=48) + note(1010, 390, "✖️ close the window to stop", g(4, w="विंडो", fx="pop", until=5), CYA, size=48) +
@@ -159,6 +165,8 @@ S.append(scene("talk", full("talk", ask(0, "5") + answer(1, "5") + ask(2, "7") +
     note(60, 130, "🐍 must be exact → Python", g(4, w="पाइथन दे", d=-.9, fx="pop"), GRN, size=54) + note(60, 260, "🤖 needs explaining → AI", g(4, w="समझानी", fx="pop"), CYA, size=54), 6))
 
 # ---- the internet goes off
+S.append(scene("run", FL.run("run", [(0, "चाँद", "talk", "चाँद क्यों चमकता है?", "चाँद क्यों चमकता है"), (0, "पाइथन", "text", "text", "No, not this one"), (0, "सवाल", "think", "RULE + question", "सूर्य का प्रकाश …"), (0, "जवाब", "a3", "answer", "speaks"), (0, "बोला", "say", "“… जिससे वह चमकता है”", ""),
+    (1, "टाइम", "talk", "टाइम बताओ", "टाइम बताओ"), (1, "शब्द", "text", "text", "Yes! टाइम"), (1, "सीधे", "time", "what time is it?", "4:07"), (1, "आया", "a1", "answer", "speaks"), (1, "पूछा", "say", "“अभी 4 बजकर 7 मिनट …”", "")], zoom=1.25, head="Two questions, two ways", fresh="talk"), 6))
 S.append(scene("offline", full("offline", piece(0, at("off: online") - 1.5, at("off: cut") - .1, 5, BIG) + hold(0, at("off: cut") - .1, None, "अब मैंने", 0) + piece(1, at("off: offline") - 1.5, at("off: offline") + 3.5, 4.5, BIG) + piece(1, at("off: run") + .2, at("6: question") - .2, 2.4, ALL, "अब जार्विस", 0) + ask(2, "6") + answer(3, "6") + hold(4, at("6: Jarvis has spoken") + .7)) +
     note(1010, 560, "✓ Google answers: internet on", g(0, w="गूगल", fx="pop", until=1), GRN, 850, 46) + note(1010, 690, "Now I switch the network off", g(0, w="अब मैंने", fx="pop", until=1), RED, 850, 46) +
     note(40, 560, f'{mono("Could not resolve host")}<br>nothing gets out any more', g(1, w="कोई जवाब", fx="pop", until=2), RED, 850, 44) + f'<div class="off" {g(1, w="बंद है", fx="pop")}>🔌 INTERNET OFF</div>' +
@@ -185,7 +193,7 @@ S.append(scene("outro", f'<div class="end1" {g(0, fx="pop", until=1)}>You wrote 
     f'<div class="road" {g(1, fx="pop")}><div class="stn ok"><b>✓</b><h3>1 · Build Jarvis</h3><p>it hears, acts, thinks, speaks</p></div><svg width="150" height="60" viewBox="0 0 150 60"><path d="M6 30H132M108 8L134 30L108 52" stroke="{YEL}" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="stn"><b>🖐️</b><h3>2 · Jarvis gets hands</h3><p>opens apps, files and songs</p></div></div>' +
     note(560, 760, "Keep your my_jarvis.py ready", g(1, w="तैयार रखिए", fx="pop"), YEL, size=52), 7))
 
-JS = FILMJS + r"""(function(){const cl=x=>Math.max(0,Math.min(1,x));
+JS = FILMJS + flow_.JS + r"""(function(){const cl=x=>Math.max(0,Math.min(1,x));
 window.LIVE.pause=function(el,t,s){const n=s.steps.length-1,a=s.steps[n]+s.lens[n]-.25,b=s.dur-.15,u=cl((t-a)/.35),e=1-Math.pow(1-u,3);el.style.opacity=e;el.style.transform=`translateY(${(1-e)*40}px)`;el.querySelector('.arc').style.strokeDashoffset=314*cl((t-a)/(b-a));};})();"""
 CSS2 = f"""{FILMCSS}<style>.film .fast{{top:auto;bottom:40px;right:auto;left:50%;transform:translateX(-50%);font-size:46px;padding:14px 34px}}
 .way{{position:absolute;left:0;right:0;bottom:0;height:70px;background:#0b1a2d;border-top:2px solid #243a5e;display:flex;align-items:center;gap:12px;padding-left:36px;z-index:20}}.way span{{display:flex;align-items:center;gap:10px;font:700 25px Inter;color:#8fa3c0;padding:8px 20px 8px 10px;border-radius:99px;background:#16263f}}.way b{{width:34px;height:34px;border-radius:50%;background:#2c4268;color:#dbe6f5;display:grid;place-items:center;font-size:20px}}.way .on{{background:#ffd43b;color:#13213a}}.way .on b{{background:#13213a;color:#ffd43b}}.way .done{{color:#58c17c}}.way .done b{{background:#58c17c;color:#0c2a17}}
@@ -215,7 +223,7 @@ for part_ in S:                                                # every cue word 
         s, w = re.search(r'data-s="(\d+)"', t)[1], re.search(r'data-w="([^"]+)"', t)
         if k != "intro" and (int(s) >= len(SAY[k]) or (w and w[1] not in SAY[k][int(s)])):
             raise SystemExit(f"{k} line {s}: '{w and w[1]}' is not spoken")
-page = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style>{CSS2}</head><body><div class="bgfx"></div>
+page = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style>{flow_.CSS}{CSS2}</head><body><div class="bgfx"></div>
 <div class="brand"><img src="../../assets/brand/logo_v2.png" style="height:50px">Python for <i>AI</i></div>
 {"".join(S)}<script>{LIVEJS}{JS}</script></body></html>"""
 (HERE / "templates" / f"{VID}.html").write_text(page, encoding="utf-8")

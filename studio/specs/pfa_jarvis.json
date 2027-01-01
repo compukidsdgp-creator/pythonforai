@@ -69,12 +69,14 @@
    ],
    "workflow": [
     "one",
+    "flow",
     "two",
     "three",
     "four",
     "act",
     "five",
-    "talk"
+    "talk",
+    "run"
    ],
    "mistake": [
     "stuck",
@@ -153,7 +155,17 @@
   ],
   "recap": "challenge",
   "screens": "none: a full film of the real screen, studio/film/pfa_jarvis",
-  "your_own": "Change RULE (who Jarvis is), mouth.VOICE (how he sounds) the word lists (what your family really says), and one new elif for a new job."
+  "your_own": "Change RULE (who Jarvis is), mouth.VOICE (how he sounds) the word lists (what your family really says), and one new elif for a new job.",
+  "flow": {
+   "map": "flow",
+   "run": "run",
+   "here": [
+    "two",
+    "three",
+    "act",
+    "five"
+   ]
+  }
  },
  "scenes": [
   {
@@ -223,6 +235,20 @@
     "अब आपकी बारी। वीडियो रोकिए, ये दो लाइनें लिखिए, और जार्विस से अपना नाम बुलवाइए। हिंदी टाइप करना मुश्किल लगे, तो हिंदी शब्द स्टेप्स फ़ोल्डर से कॉपी कर लीजिए।"
    ],
    "hold": 4,
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "id": "flow",
+   "label": "The complete flow",
+   "say": [
+    "पूरा रास्ता यह है। आप बोलते हैं, कान उसे लिख देते हैं, और पाइथन देखता है, क्या यह काम मुझे आता है?",
+    "समय पूछा, तो घड़ी। यूट्यूब कहा, तो ब्राउज़र। और कुछ नया हो, तो एआई का दिमाग़। जवाब मुँह बोलता है, और जार्विस फिर सुनता है।"
+   ],
    "sfx": [
     [
      0,
@@ -406,6 +432,20 @@
     {
      "me": "ग़ौर कीजिए, समय अब भी घड़ी से आया, एआई से नहीं। यही असली डिज़ाइन है। जो जवाब पक्का चाहिए, वो पाइथन दे। जो बात समझानी हो, वो एआई।"
     }
+   ]
+  },
+  {
+   "id": "run",
+   "label": "Inside two questions",
+   "say": [
+    "यही सफ़र अब अंदर से। चाँद क्यों चमकता है? कानों ने लिखा। पाइथन को यह नहीं आता, तो सवाल एआई के पास गया, और जवाब मुँह ने बोला।",
+    "टाइम बताओ? यह शब्द पाइथन पहचानता है। जवाब सीधे घड़ी से आया, एआई से पूछा ही नहीं।"
+   ],
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
    ]
   },
   {
