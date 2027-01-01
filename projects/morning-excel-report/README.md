@@ -1,4 +1,16 @@
-# Morning Excel Report: Google Sheet → Python → Excel → Telegram
+# Excel report, every morning, by itself
+
+**The lesson of the video is in [build_it](build_it): you type `my_report.py`, 15 lines, and Windows starts it every day.**
+
+```
+python my_report.py                 # reads the sales, makes report.xlsx, sends it to a practice phone (or your Telegram bot)
+python every_morning.py 07:13       # from now on every day at 7:13; "off" in the place of the time stops it
+python check_me.py                  # 7 checks with a list of sales that your program has never seen
+```
+
+You need Python 3.9 or newer, `pip install -r build_it/requirements.txt`, and Excel or LibreOffice. No account and no key.
+
+## The second version: the laptop stays off, GitHub does the work
 
 Every morning GitHub reads your sales list, makes an Excel report about yesterday and sends the file to your Telegram.
 Your laptop can stay off. Free tools only: Python, pandas, openpyxl, GitHub Actions, Google Sheets and your own Telegram bot.

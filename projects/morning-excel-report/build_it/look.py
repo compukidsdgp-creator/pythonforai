@@ -36,7 +36,7 @@ def make_excel(days, products, file="report.xlsx"):
     for r in (3, first - 1):
         for c in s[f"A{r}:B{r}"][0]:
             c.fill = PatternFill()
-    s.column_dimensions["A"].width, s.column_dimensions["B"].width, s.column_dimensions["C"].width = 30, 20, 3
+    s.column_dimensions["A"].width, s.column_dimensions["B"].width, s.column_dimensions["C"].width = 36, 20, 3
     chart = BarChart()
     chart.title, chart.legend, chart.gapWidth = f"The last {len(days)} days", None, 50
     chart.add_data(Reference(s, min_col=2, min_row=first + 1, max_row=end))

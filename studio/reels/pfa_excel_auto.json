@@ -1,452 +1,362 @@
 {
  "id": "pfa_excel_auto",
  "views": {
-  "msg": [
-   "hook+1.9",
+  "comes": [
+   "hook+1.4",
    [
-    655,
-    163,
-    600,
-    533
-   ]
+    760,
+    0,
+    1160,
+    960
+   ],
+   1.8
   ],
-  "msg2": [
-   "hook+3.6",
+  "phone": [
+   "hook+2.7",
    [
-    695,
-    199,
+    1380,
+    20,
     520,
-    462
-   ]
+    900
+   ],
+   1.8
   ],
-  "rep": [
-   "hook+7.6",
+  "open": [
+   "hook+10.2",
    [
-    530,
-    190,
-    800,
-    711
-   ]
+    0,
+    60,
+    1400,
+    800
+   ],
+   1.8
   ],
-  "srv": [
-   "hook+12",
+  "desk": [
+   "six+11.7",
    [
-    670,
-    236,
-    640,
-    569
-   ]
+    0,
+    0,
+    1900,
+    960
+   ],
+   1.8
   ],
-  "gh": [
-   "demo+4.8",
+  "wait": [
+   "six+14.1",
    [
-    620,
-    244,
-    620,
-    551
-   ]
+    0,
+    0,
+    1900,
+    960
+   ],
+   1.8
   ],
-  "sh3": [
-   "demo+11",
+  "came": [
+   "six+20.5",
    [
-    600,
-    250,
-    720,
+    760,
+    0,
+    1160,
+    960
+   ],
+   1.8
+  ],
+  "cmd": [
+   "six+7.5",
+   [
+    0,
+    60,
+    1240,
+    930
+   ],
+   1.8
+  ],
+  "code1": [
+   "one+10.6",
+   [
+    0,
+    0,
+    1240,
     640
-   ]
+   ],
+   1.8
   ],
-  "rep3": [
-   "demo+16",
+  "sum": [
+   "one+16.0",
    [
-    560,
-    190,
-    800,
-    711
-   ]
-  ],
-  "note": [
-   "demo+24",
-   [
-    675,
-    253,
-    600,
-    533
-   ]
-  ],
-  "sheet": [
-   "sheet+3.5",
-   [
-    70,
-    260,
-    850,
-    335
-   ]
-  ],
-  "xl2": [
-   "excel+15",
-   [
-    960,
-    260,
-    900,
-    558
-   ]
-  ],
-  "xl3": [
-   "excel+15",
-   [
-    1265,
-    440,
-    595,
-    380
-   ]
-  ],
-  "empty": [
-   "excel+27",
-   [
-    60,
-    850,
-    620,
-    180
-   ]
-  ],
-  "code": [
-   "excel+17",
-   [
-    60,
-    260,
-    800,
-    500
-   ]
-  ],
-  "insheet": [
-   "mistake+6",
-   [
-    725,
-    300,
-    470,
-    180
-   ]
-  ],
-  "cards": [
-   "mistake+13",
-   [
-    [
-     120,
-     270,
-     470,
-     250
-    ],
-    [
-     1330,
-     270,
-     470,
-     250
-    ]
-   ]
+    0,
+    0,
+    1240,
+    1000
+   ],
+   1.8
   ],
   "nov": [
-   "mistake+13",
+   "two+9.6",
    [
-    1330,
-    270,
-    470,
-    250
-   ]
+    0,
+    0,
+    1900,
+    960
+   ],
+   1.8
   ],
-  "feb": [
-   "mistake+13",
+  "dates": [
+   "why+6.7",
    [
-    120,
-    270,
-    470,
-    250
-   ]
+    80,
+    40,
+    1760,
+    800
+   ],
+   1.8
   ],
-  "none": [
-   "mistake+22",
+  "err": [
+   "why+21.9",
    [
-    1320,
-    560,
-    490,
-    200
-   ]
+    0,
+    0,
+    1900,
+    960
+   ],
+   1.8
   ],
   "fix": [
-   "mistake+29",
+   "three+3.9",
    [
-    120,
-    580,
-    700,
-    250
-   ]
+    0,
+    0,
+    1240,
+    720
+   ],
+   1.8
   ],
-  "fmt": [
-   "mistake+29",
+  "feb": [
+   "three+9.1",
    [
-    110,
-    845,
-    580,
-    80
-   ]
+    1250,
+    40,
+    660,
+    420
+   ],
+   1.8
   ],
-  "cron": [
-   "schedule+8",
+  "sheet": [
+   "four+19.1",
    [
-    60,
-    250,
-    700,
-    340
-   ]
+    0,
+    0,
+    1240,
+    810
+   ],
+   1.8
   ],
-  "tz": [
-   "schedule+18",
+  "final": [
+   "five+5.1",
    [
-    60,
-    250,
-    700,
-    340
-   ]
+    0,
+    0,
+    1240,
+    820
+   ],
+   1.8
   ],
-  "noon": [
-   "schedule+20",
+  "send": [
+   "five+12.0",
    [
-    1110,
-    425,
-    355,
-    170
-   ]
+    0,
+    0,
+    1900,
+    960
+   ],
+   1.8
   ],
-  "both": [
-   "schedule+22",
+  "check": [
+   "check+13.6",
    [
-    [
-     1110,
-     425,
-     355,
-     170
-    ],
-    [
-     1495,
-     425,
-     355,
-     170
-    ]
-   ]
-  ],
-  "ist": [
-   "schedule+22",
-   [
-    1495,
-    425,
-    355,
-    170
-   ]
-  ],
-  "file": [
-   "schedule+40",
-   [
-    1110,
-    868,
-    740,
-    180
-   ]
+    0,
+    0,
+    1240,
+    900
+   ],
+   1.8
   ]
  },
  "reels": [
   {
    "n": 1,
    "kind": "hook",
-   "title": "This Excel report makes itself every morning 📊 #shorts",
-   "text": "Python reads the sales sheet, makes the Excel file with a chart, and a Telegram bot sends it every morning. Your laptop can stay off.",
+   "title": "My Excel report comes by itself every morning 📗 #shorts",
+   "text": "15 lines of Python make the report, and Windows starts them every day. Free code and every step in the full video.",
    "tags": [
     "python",
     "excel",
     "automation",
-    "telegrambot",
-    "pythonprojects"
+    "pandas",
+    "learntocode"
    ],
    "say": [
-    "यह एक्सेल रिपोर्ट किसी ने नहीं बनाई!",
-    "रोज़ वही कॉपी, वही पेस्ट, वही चार्ट — और हर सुबह फिर से।",
-    "अब यह काम पाइथन करेगा।",
-    "आप दिन भर गूगल शीट में सेल्स लिखिए।",
-    "सुबह पाइथन वो शीट पढ़ता है, और चार्ट वाली एक्सेल फ़ाइल बनाता है।",
-    "फिर टेलीग्राम बॉट फ़ाइल सीधे आपके फ़ोन पर भेज देता है।",
-    "और यह सब तब भी होता है, जब आपका लैपटॉप बंद हो। कैसे?",
+    "किसी ने कुछ नहीं दबाया, रिपोर्ट आ गई!",
+    "कल की बिक्री, और एक्सेल फ़ाइल, चार्ट के साथ।",
+    "पाइथन लिस्ट पढ़ता है, और पैसा जोड़ता है।",
+    "फिर सुंदर एक्सेल रिपोर्ट बनाता है, और भेज देता है।",
+    "और एक कमांड, जो विंडोज़ से कहता है, रोज़ चलाओ।",
+    "अब हाथ हटाइए, समय होते ही वो ख़ुद आती है।",
+    "आपकी रिपोर्ट कितने बजे आए? कमेंट में लिखिए।",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "Nobody made this Excel report",
-    "Copy, paste, chart. Every day?",
-    "Let Python do it",
-    "You only fill the sheet",
-    "Python makes the Excel file",
-    "It lands on your phone",
-    "Even with your laptop off",
+    "Nobody pressed a key",
+    "The numbers, with a chart",
+    "15 lines of Python",
+    "Report made, and sent",
+    "One command: every day",
+    "It comes by itself",
+    "At what time is yours?",
     "Full video + free code"
    ],
    "shots": [
     [
-     "rep",
-     "xl3"
+     "comes"
     ],
     [
-     "sheet",
-     "code"
+     "open"
     ],
     [
-     "gh",
-     "srv"
+     "code1"
     ],
     [
-     "sheet",
-     "sh3"
+     "sheet"
     ],
     [
-     "sh3",
-     "rep3"
+     "cmd"
     ],
     [
-     "msg",
-     "note"
+     "came"
     ],
     [
-     "srv",
-     "gh"
+     "phone"
     ],
     [
-     "rep",
-     "msg2"
+     "final"
     ]
    ]
   },
   {
    "n": 2,
-   "kind": "value",
-   "title": "11 February became 2 November 😱 pandas date mistake #shorts",
-   "text": "pandas can read 11/02/2027 as 2 November, with no error. Give the format yourself: day first, then month, then year.",
+   "kind": "mistake",
+   "title": "This Python mistake waits until the 13th 😳 #shorts",
+   "text": "11/02 is 11 February for us, and 2 November for pandas. No error, until day 13. One word repairs it: format.",
    "tags": [
     "python",
     "pandas",
-    "excel",
-    "codingmistakes",
-    "pythontips"
+    "datetime",
+    "pythonmistakes",
+    "learnpython"
    ],
    "say": [
-    "ग्यारह फ़रवरी की सेल, नवंबर में!",
-    "कोड में कोई एरर नहीं, फिर भी रिपोर्ट कहती है — कल कोई सेल नहीं।",
-    "वजह — पांडा ऐसी तारीख़ में महीना पहले पढ़ता है।",
-    "इलाज सिर्फ़ एक चीज़ है — फ़ॉर्मेट ख़ुद बताइए।",
-    "पहले दिन, फिर महीना, फिर साल।",
-    "अब ग्यारह, दो का मतलब ग्यारह फ़रवरी ही रहेगा।",
-    "और पाइथन से लिखे एक्सेल फ़ॉर्मूले फ़ोन पर ख़ाली क्यों दिख सकते हैं?",
+    "यह ग़लती तेरह तारीख़ तक छुपी रहती है!",
+    "रिपोर्ट कहती है, दो नवंबर। लिस्ट में तो फ़रवरी है।",
+    "ग्यारह, दो। हम पढ़ते हैं ग्यारह फ़रवरी, पांडा दो नवंबर।",
+    "बारह तारीख़ तक कोई एरर नहीं, बारह महीने होते हैं।",
+    "तेरह को प्रोग्राम बंद! तेरहवाँ महीना नहीं होता।",
+    "इलाज, फ़ॉर्मेट ख़ुद लिखिए। दिन, महीना, साल।",
+    "अब तारीख़ सही है, हर दिन।",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "11 February became November!",
-    "No error. Wrong report",
-    "pandas reads the month first",
-    "Give the format yourself",
-    "Day, month, year",
-    "11/02 is 11 February again",
-    "Python's formula. Why empty?",
+    "Hidden until the 13th",
+    "2 November?",
+    "11/02: who is right?",
+    "12 months, no error",
+    "Day 13: it stops",
+    "format = day, month, year",
+    "Right, every day",
     "Full video + free code"
    ],
    "shots": [
     [
-     "cards"
+     "err"
     ],
     [
-     "none",
-     "insheet"
+     "nov"
     ],
     [
-     "nov",
-     "insheet"
+     "dates"
+    ],
+    [
+     "dates"
+    ],
+    [
+     "err"
     ],
     [
      "fix"
     ],
     [
-     "fmt",
-     "fix"
+     "feb"
     ],
     [
-     "feb",
-     "fix"
-    ],
-    [
-     "empty",
-     "code"
-    ],
-    [
-     "xl2",
-     "msg2"
+     "sheet"
     ]
    ]
   },
   {
    "n": 3,
-   "kind": "teaser",
-   "title": "GitHub cron in Indian time: one new line #shorts",
-   "text": "GitHub's schedule uses UTC. Add timezone: Asia/Kolkata under the cron line and 13 7 means 7:13 AM in India.",
+   "kind": "trick",
+   "title": "Make Windows run your Python every day ⏰ #shorts",
+   "text": "The Task Scheduler is already on your computer. It starts your program every day, also when you forget it.",
    "tags": [
-    "githubactions",
     "python",
-    "cron",
+    "windows",
     "automation",
-    "pythonprojects"
+    "taskscheduler",
+    "pythontips"
    ],
    "say": [
-    "सुबह सात का काम, साढ़े बारह बजे चला!",
-    "गिटहब पर कोड का समय रखा सात, और वो चला दोपहर में।",
-    "क्योंकि गिटहब का क्रॉन यूटीसी में चलता है।",
-    "इलाज अब बस एक लाइन है।",
-    "क्रॉन के नीचे लिखिए — टाइमज़ोन, एशिया स्लैश कोलकाता।",
-    "अब सात बजकर तेरह मिनट का मतलब, भारत का सात बजकर तेरह मिनट।",
-    "इसी से हमने बनाई वो एक्सेल रिपोर्ट, जो हर सुबह खुद फ़ोन पर आती है।",
+    "पाइथन प्रोग्राम रोज़ ख़ुद चले? ऐसे।",
+    "विंडोज़ में टास्क शेड्यूलर पहले से है, और फ़्री है।",
+    "एक कमांड, और उसके बाद समय।",
+    "हमने तीन मिनट बाद का समय लिखा, और हाथ हटा लिए।",
+    "और रिपोर्ट आ गई, बिना किसी क्लिक के।",
+    "कंप्यूटर बंद था? तो चालू करने के बाद आ जाती है।",
+    "आप सबसे पहले क्या ऑटोमेट करेंगे?",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "Set for 7 AM. Ran at 12:30",
-    "Why did it run at noon?",
-    "GitHub cron uses UTC",
-    "The fix is one line",
-    "timezone: Asia/Kolkata",
-    "7:13 is now Indian time",
-    "We built a daily Excel report",
+    "Python, every day, by itself",
+    "Windows can do it, free",
+    "One command + the time",
+    "Hands off. Wait",
+    "It came, without a click",
+    "Was it off? It comes later",
+    "What will you automate?",
     "Full video + free code"
    ],
    "shots": [
     [
-     "noon"
+     "came"
     ],
     [
-     "cron",
-     "noon"
+     "desk"
     ],
     [
-     "cron",
-     "gh"
+     "cmd"
     ],
     [
-     "tz"
+     "wait"
     ],
     [
-     "tz",
-     "both"
+     "came"
     ],
     [
-     "ist",
-     "both"
+     "send"
     ],
     [
-     "rep",
-     "rep3"
+     "sheet"
     ],
     [
-     "file",
-     "msg2"
+     "open"
     ]
    ]
   }

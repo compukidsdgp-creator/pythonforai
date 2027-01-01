@@ -203,5 +203,6 @@
   1920,
   1080
  ],
- "final_code": "import pandas as pd\nfrom look import make_excel\nfrom send import send\n\nsales = pd.read_csv(\"sales.csv\")\nsales[\"Date\"] = pd.to_datetime(sales[\"Date\"], format=\"%d/%m/%Y\")\nsales[\"Money\"] = sales[\"Units\"] * sales[\"Price\"]\n\nlast = sales[\"Date\"].max()\ntoday = sales[sales[\"Date\"] == last]\ntotal = today[\"Money\"].sum()\nproducts = today.groupby(\"Product\")[\"Money\"].sum()\ndays = sales.groupby(\"Date\")[\"Money\"].sum().tail(7)\n\ntext = f\"{last:%d %B}: {total:,} rupees\"\nprint(text)\nmake_excel(days, products, \"report.xlsx\")\nsend(\"report.xlsx\", text)"
+ "final_code": "import pandas as pd\nfrom look import make_excel\nfrom send import send\n\nsales = pd.read_csv(\"sales.csv\")\nsales[\"Date\"] = pd.to_datetime(sales[\"Date\"], format=\"%d/%m/%Y\")\nsales[\"Money\"] = sales[\"Units\"] * sales[\"Price\"]\n\nlast = sales[\"Date\"].max()\ntoday = sales[sales[\"Date\"] == last]\ntotal = today[\"Money\"].sum()\nproducts = today.groupby(\"Product\")[\"Money\"].sum()\ndays = sales.groupby(\"Date\")[\"Money\"].sum().tail(7)\n\ntext = f\"{last:%d %B}: {total:,} rupees\"\nprint(text)\nmake_excel(days, products, \"report.xlsx\")\nsend(\"report.xlsx\", text)",
+ "zero": 5.2
 }
