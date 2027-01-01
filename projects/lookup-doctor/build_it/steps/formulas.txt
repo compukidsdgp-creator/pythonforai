@@ -1,0 +1,13 @@
+THE FORMULAS OF THE VIDEO, sheet Bill. Type them in row 2, then fill down to row 6.
+
+1  C2   =VLOOKUP(A2,Prices!A:E,5)                    the mistake: tea costs 480
+2  C2   =VLOOKUP(A2,Prices!A:E,5,FALSE)              right: 260
+3  D2   =INDEX(Prices!E:E,MATCH(A2,Prices!A:A,0))
+4  E2   =XLOOKUP(A2,Prices!A:A,Prices!E:E,"Not found")
+5  Sheet Prices: a new column between Item and Pack. Look at the three bills.
+6  my_doctor.py, step6a and step6b in this folder
+
+CHALLENGE, sheet Bought, any empty cell: the LAST price of K107. Answer: 128
+   =XLOOKUP("K107",B:B,C:C,"Not found",0,-1)         look only when you have tried it
+
+Not every program uses a comma. If Excel does not take the formula, write ; in the place of every comma.

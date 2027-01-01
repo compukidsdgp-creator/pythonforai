@@ -1,0 +1,11 @@
+from pathlib import Path
+from openpyxl import load_workbook
+
+for file in sorted(Path("office").glob("*.xlsx")):
+    book = load_workbook(file)
+    for sheet in book:
+        for row in sheet:
+            for cell in row:
+                formula = str(cell.value).upper()
+                if "VLOOKUP(" in formula:
+                    print(file.name, cell.coordinate)

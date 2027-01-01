@@ -19,7 +19,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q -r requirements.txt
-      - run: pytest -q
+      - run: pytest -q --ignore=build_it
+      - run: cd build_it && python -m pytest -q
   calc:
     name: Real run in LibreOffice Calc
     runs-on: ubuntu-24.04

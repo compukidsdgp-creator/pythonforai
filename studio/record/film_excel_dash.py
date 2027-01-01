@@ -217,13 +217,18 @@ def lesson():
     time.sleep(9)
 
 
-if __name__ == "__main__":
+def settings():
+    """LibreOffice without tips and questions, with the formulas of Excel."""
     user = Path(os.environ["APPDATA"]) / "LibreOffice/4/user"
     user.mkdir(parents=True, exist_ok=True)
     item = lambda path, name, value: f'<item oor:path="/org.openoffice.{path}"><prop oor:name="{name}" oor:op="fuse"><value>{value}</value></prop></item>'
     (user / "registrymodifications.xcu").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<oor:items xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' +
         item("Office.Common/Misc", "ShowTipOfTheDay", "false") + item("Office.Common/Misc", "FirstRun", "false") + item("Setup/Product", "ooSetupLastVersion", "99.9") + item("Setup/Product", "WhatsNew", "false") + item("Setup/Product", "WhatsNewDialog", "false") +
-        item("Office.Calc/Formula/Syntax", "Grammar", "1") + item("Office.Common/Misc", "ShowDonation", "false") + item("Office.Recovery/RecoveryInfo", "Enabled", "false") + item("Office.Recovery/AutoSave", "Enabled", "false") + "</oor:items>", encoding="utf-8")
+        item("Office.Calc/Formula/Syntax", "Grammar", "1") + item("Office.Common/Misc", "ShowDonation", "false") + item("Office.Common/Save/Document", "WarnAlienFormat", "false") + item("Office.Recovery/RecoveryInfo", "Enabled", "false") + item("Office.Recovery/AutoSave", "Enabled", "false") + "</oor:items>", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    settings()
     win.WORK = Path("C:/dashboard")
     win.WORK.mkdir(exist_ok=True)
     (win.ROOT / "studio/film/pfa_excel_dash").mkdir(parents=True, exist_ok=True)
