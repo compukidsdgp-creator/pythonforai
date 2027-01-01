@@ -7,7 +7,8 @@
     "pfa_phone_app": "2026-12-31",
     "pfa_phone_python": "2027-01-01",
     "pfa_jarvis": "2027-01-01",
-    "pfa_upi_scams": "2027-01-01"
+    "pfa_upi_scams": "2027-01-01",
+    "pfa_research_agent": "2027-01-01"
   },
   "reels_built": {
     "pfa_excel_dash": [
@@ -129,7 +130,8 @@
     "pfa_phone_app": "2026-12-31",
     "pfa_phone_python": "2027-01-01",
     "pfa_jarvis": "2027-01-01",
-    "pfa_upi_scams": "2027-01-01"
+    "pfa_upi_scams": "2027-01-01",
+    "pfa_research_agent": "2027-01-01"
   },
   "paused": false,
   "posts": []
