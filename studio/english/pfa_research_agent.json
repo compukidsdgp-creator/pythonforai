@@ -11,7 +11,7 @@
  ],
  "ready": [
   "Install Python, VS Code and Ollama. Ollama runs the AI model on your own computer.",
-  "Get the ZIP from the description, and open the folder build it in VS Code. In the terminal, run start here. The model is about seven gigabytes, and it comes only once.",
+  "Get the ZIP from the description, and open the folder build it in VS Code. In the terminal, run start here. The model is about seven gigabytes, just once.",
   "Three files are ready. Brain. Hands. And proof, the red pen. Turning them into an agent is our job."
  ],
  "one": [
