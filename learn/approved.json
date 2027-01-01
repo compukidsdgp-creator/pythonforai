@@ -31,6 +31,10 @@
   "day": "2026-12-28",
   "mark": "5c7e3e7f0bc1acf6"
  },
+ "find-count-and-replace": {
+  "day": "2027-01-01",
+  "mark": "6f677c1773afaacc"
+ },
  "floor-division-remainder-and-power": {
   "day": "2026-12-29",
   "mark": "cb3cc695317abe2a"
@@ -95,6 +99,10 @@
   "day": "2026-12-28",
   "mark": "b64ab6d1c3caa90c"
  },
+ "split-and-join": {
+  "day": "2027-01-01",
+  "mark": "d8e0685ffaeb09c0"
+ },
  "string-basics-and-quotes": {
   "day": "2026-12-31",
   "mark": "f7b52d324c3ec3c8"
@@ -107,6 +115,10 @@
   "day": "2026-12-31",
   "mark": "506f9e2a42ea371c"
  },
+ "strings-cannot-be-changed": {
+  "day": "2027-01-01",
+  "mark": "ca162af4fe6c1c17"
+ },
  "the-math-module": {
   "day": "2026-12-31",
   "mark": "34c761397a4c285a"
@@ -118,6 +130,10 @@
  "type-conversion": {
   "day": "2026-12-28",
   "mark": "4cba0049a980b60d"
+ },
+ "upper-lower-title-and-strip": {
+  "day": "2027-01-01",
+  "mark": "f444a36da622c8b5"
  },
  "variables": {
   "day": "2026-12-27",
