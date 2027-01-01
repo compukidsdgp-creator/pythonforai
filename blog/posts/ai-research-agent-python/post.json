@@ -87,7 +87,7 @@
    "file": "proof.py",
    "lines": [
     "def fits",
-    "return all"
+    "return bool"
    ],
    "title": "What OK really means",
    "text": "Half of the important words, every number and every “not” stand in the note. It compares words. It does not understand them."

@@ -16,3 +16,6 @@ Also show: the same page on the phone over the home Wi-Fi with `serve.py` (only 
 **To check before the script:** the steps on GitHub Pages and the limits on docs.github.com; free limits of the Claude chat (do not promise a number); no shop on GitHub Pages.
 **Same way as research_agent:** kit and tests, `film_free_website.py` with `win.py`, `make_free_website.py` with `film_page.py`, review, render. English voice exists for the old script only: write it again.
 **Learnt on 1 January:** start myvoice.yml first; wait until voice.yml has really finished before voice-fetch; every shot of a reel must be nearly square, or the text is too small; a new title must also be changed in plan/pipeline.json, project_pool_additions.json and new_ideas.
+
+**Check number 8 (complete flow):** map after step 1: you > index.html > style.css > browser; check_me.py; GitHub repository > GitHub Pages > the phone of a visitor. Run: one changed word travels from the file to the phone. Put the film in the private Drive, not in the repository (see below).
+**Before the next film:** new films go to the private Drive and render.yml fetches them from there (told to the owner on 1 January, 12:58 PM). Then move the five old films and try one render before anything is removed from the repository.
