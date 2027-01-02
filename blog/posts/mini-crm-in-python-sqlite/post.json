@@ -6,7 +6,7 @@
  "dek": "Type a small customer diary in Python. It shows only who must hear from you today, and it finds the order that was saved and stood on no list. Every tool is free, no account, no AI.",
  "description": "Mini CRM in Python for beginners: Streamlit and SQLite, 25 lines. Why an empty date hides a customer from every list, and how to repair it. With a kit.",
  "card": "A customer diary in 25 lines: nobody is forgotten, not even without a date.",
- "thumb_alt": "Thumbnail: a customer diary in Python that forgets nobody",
+ "thumb_alt": "Thumbnail: a customer diary in Python shows whom to call today",
  "category": "Projects",
  "tech": "SQLite",
  "stack": [
@@ -83,67 +83,83 @@
  "chapters": [
   [
    0,
-   "A forgotten order"
+   "The order that nobody sees"
   ],
   [
-   30,
-   "See it work"
+   23,
+   "See it working"
+  ],
+  [
+   46,
+   "Get ready"
   ],
   [
    64,
-   "Four habits of a CRM"
+   "Step 1: a page"
   ],
   [
-   97,
-   "Set it up"
+   88,
+   "Reload, and he is gone"
   ],
   [
-   140,
-   "No open order without a next step"
+   96,
+   "The complete flow"
   ],
   [
-   180,
-   "Three cards, one person"
+   112,
+   "Step 2: the database"
   ],
   [
-   214,
-   "Can we trust the AI?"
+   146,
+   "Step 3: today's list"
   ],
   [
-   251,
-   "A new client"
+   183,
+   "Neha falls through"
   ],
   [
-   286,
-   "A demo in five minutes"
+   211,
+   "Step 4: no order without a day"
+  ],
+  [
+   243,
+   "Step 5: one click, and he comes back"
+  ],
+  [
+   274,
+   "The morning message"
+  ],
+  [
+   296,
+   "Is it really right?"
   ],
   [
    315,
-   "Agree on this in writing"
+   "If it does not work"
   ],
   [
-   355,
-   "One day on the railway"
+   330,
+   "One customer from the inside"
   ],
   [
-   369,
-   "What you can do now"
+   353,
+   "Another shop"
   ],
   [
-   389,
-   "Take the code"
+   378,
+   "Your turn"
   ],
   [
-   411,
-   "Your challenge"
+   402,
+   "The next step"
   ]
  ],
  "run_lead": "One rule in the database: no open deal without a next step and a day. Change the rows and run it here. Nothing to install.",
- "setup": "<li><b>Get the kit</b><a href=\"files/mini-crm-in-python-sqlite.zip\">Download the ZIP</a> (small, only this project) and extract it. You need VS Code and Python 3.10 or newer, both free.</li>\n<li><b>Get ready</b>Double-click <code>start_here.bat</code>. On Mac and Linux: <code>sh start_here.sh</code>. It says what is missing, and what to do.</li>\n<li><b>Type a step</b>In VS Code: File, Open Folder, <code>build_it</code>. Make the file <code>my_diary.py</code>, type step 1 and run it. After a change: save, then F5 in the browser.<div class=\"cmd\"><span>streamlit run my_diary.py</span><button>Copy</button></div></li>\n<li><b>Practice data</b>Eight invented customers, with days counted from today (from step 3).<div class=\"cmd\"><span>python practice.py</span><button>Copy</button></div></li>\n<li><b>The morning message</b>Today’s list on the practice phone. <code>READ_ME_FIRST.txt</code> says how it goes to Telegram, and how Windows starts it every day.<div class=\"cmd\"><span>python morning.py</span><button>Copy</button></div></li>\n<li><b>Check it</b>6 of 7 means right, 7 of 7 means that you solved the challenge too.<div class=\"cmd\"><span>python check_me.py</span><button>Copy</button></div></li>",
+ "setup": "<li><b>Get the kit</b><a href=\"files/mini-crm-in-python-sqlite.zip\">Download the ZIP</a> (small, only this project) and extract it. You need VS Code and Python 3.10 or newer, both free.</li>\n<li><b>Get ready</b>Double-click <code>start_here.bat</code>. On Mac and Linux: <code>sh start_here.sh</code>. It says what is missing, and what to do.</li>\n<li><b>Type a step</b>In VS Code: File, Open Folder, <code>build_it</code>. Make the file <code>my_diary.py</code>, type step 1 and run it. After a change: save, then F5 in the browser.<div class=\"cmd\"><span>streamlit run my_diary.py</span><button>Copy</button></div></li>\n<li><b>Practice data</b>Invented customers, with days counted from today (from step 3).<div class=\"cmd\"><span>python practice.py</span><button>Copy</button></div></li>\n<li><b>The morning message</b>Today’s list on the practice phone. <code>READ_ME_FIRST.txt</code> says how it goes to Telegram, and how Windows starts it every day.<div class=\"cmd\"><span>python morning.py</span><button>Copy</button></div></li>\n<li><b>Check it</b>6 of 7 means right, 7 of 7 means that you solved the challenge too.<div class=\"cmd\"><span>python check_me.py</span><button>Copy</button></div></li>",
  "know": "<div><h3>Why not Excel?</h3><p>Excel is fine for a list. Here the page asks for the next step, and the same question is answered every morning by itself.</p></div><div><h3>Why does an empty date disappear?</h3><p>In a database an empty field is NULL, and every comparison with NULL has no answer. Only <code>IS NULL</code> finds it.</p></div><div><h3>What does a real shop still need?</h3><p>This is for one computer and one person. There is no login, and the backup is yours: copy <code>diary.db</code> every evening.</p></div><div><h3>What does it cost?</h3><p>Nothing. Python, Streamlit and SQLite are free.</p></div>",
  "github": "The kit, the file of every step, the checker and its tests. The bigger CRM with cards, stages and a history is there, too.",
  "turn": "A button “Sold”: the customer leaves today’s list for ever, and stays in the diary.",
  "share": "25 lines of Python, and no customer is forgotten: ",
  "needs": "VS Code and Python 3.10+ (both free)",
- "seconds": 448
+ "seconds": 420
 }

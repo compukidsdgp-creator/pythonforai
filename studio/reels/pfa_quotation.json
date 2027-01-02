@@ -1,466 +1,184 @@
 {
  "id": "pfa_quotation",
- "views": {
-  "yes": [
-   "hook+0.9",
-   [
-    620,
-    180,
-    900,
-    660
-   ],
-   1.6
-  ],
-  "read": [
-   "hook+8.6",
-   [
-    300,
-    250,
-    1000,
-    700
-   ],
-   1.6
-  ],
-  "price": [
-   "hook+11.1",
-   [
-    640,
-    150,
-    1000,
-    700
-   ],
-   1.6
-  ],
-  "joya": [
-   "live+6.3",
-   [
-    65,
-    220,
-    1250,
-    810
-   ],
-   1.6
-  ],
-  "table": [
-   "live+9.8",
-   [
-    65,
-    220,
-    1250,
-    810
-   ],
-   1.6
-  ],
-  "pdf": [
-   "live+19.7",
-   [
-    65,
-    220,
-    1250,
-    810
-   ],
-   1.6
-  ],
-  "click": [
-   "live+27.5",
-   [
-    640,
-    290,
-    680,
-    470
-   ],
-   1.4
-  ],
-  "orders": [
-   "live+29.6",
-   [
-    70,
-    300,
-    700,
-    480
-   ],
-   1.6
-  ],
-  "csv": [
-   "prices+10.0",
-   [
-    65,
-    235,
-    870,
-    390
-   ],
-   1.6
-  ],
-  "mach": [
-   "prices+10.0",
-   [
-    65,
-    735,
-    870,
-    300
-   ],
-   1.6
-  ],
-  "both": [
-   "prices+26.3",
-   [
-    985,
-    235,
-    870,
-    520
-   ],
-   1.4
-  ],
-  "much": [
-   "prices+20.7",
-   [
-    985,
-    235,
-    870,
-    800
-   ],
-   1.6
-  ],
-  "msg": [
-   "test+11.5",
-   [
-    65,
-    235,
-    570,
-    570
-   ],
-   1.6
-  ],
-  "t200": [
-   "test+17.4",
-   [
-    655,
-    235,
-    610,
-    570
-   ],
-   1.6
-  ],
-  "t150": [
-   "test+25.8",
-   [
-    1285,
-    235,
-    570,
-    570
-   ],
-   1.6
-  ],
-  "field": [
-   "test+29.9",
-   [
-    1285,
-    235,
-    570,
-    570
-   ],
-   1.6
-  ],
-  "card35": [
-   "check+21.3",
-   [
-    1295,
-    415,
-    560,
-    610
-   ],
-   1.6
-  ],
-  "code": [
-   "check+11.4",
-   [
-    65,
-    415,
-    1250,
-    600
-   ],
-   1.6
-  ],
-  "warn": [
-   "check+16.6",
-   [
-    65,
-    415,
-    820,
-    610
-   ],
-   1.6
-  ],
-  "old": [
-   "lock+14.6",
-   [
-    65,
-    495,
-    1200,
-    540
-   ],
-   1.6
-  ],
-  "glass": [
-   "lock+14.6",
-   [
-    1295,
-    495,
-    560,
-    290
-   ],
-   1.6
-  ],
-  "hand": [
-   "clicks+4.5",
-   [
-    65,
-    235,
-    710,
-    570
-   ],
-   1.6
-  ],
-  "five": [
-   "clicks+6.4",
-   [
-    815,
-    235,
-    1040,
-    410
-   ],
-   1.6
-  ],
-  "uniq": [
-   "clicks+12.9",
-   [
-    815,
-    655,
-    1040,
-    170
-   ],
-   1.6
-  ],
-  "me": [
-   "recap+10.7",
-   [
-    1025,
-    235,
-    830,
-    640
-   ],
-   1.6
-  ],
-  "repo": [
-   "repo+3.5",
-   [
-    65,
-    245,
-    1070,
-    570
-   ],
-   1.5
-  ]
- },
+ "views": {},
  "reels": [
   {
    "n": 1,
-   "kind": "hook",
-   "title": "The AI turned 100 T-shirts into 200 😳 #shorts",
-   "text": "Our honest test with a made-up shop: how the AI counted the total twice, and what fixed it.",
+   "gap": 0.2,
+   "kind": "mistake",
+   "title": "100 T-shirts became 150 😱 #shorts",
+   "text": "The AI read one number wrong, and the quotation was 10,000 rupees too high. The table looked perfect.",
    "tags": [
     "python",
     "ai",
-    "aimistakes",
-    "smallbusiness",
-    "coding"
+    "ollama",
+    "pythonmistakes",
+    "smallbusiness"
    ],
    "say": [
-    "ए-आई ने सौ की जगह दो सौ लिख दिया!",
-    "ग्राहक ने लिखा, एक सौ टी-शर्ट। पचास एम, पचास एल।",
-    "ए-आई ने तीनों नंबर जोड़ दिए। दोगुना दाम!",
-    "हमने समझाया, तो उसने डेढ़ सौ बना दिए।",
-    "फिर हमने टेबल में साइज़ का अलग ख़ाना दिया।",
-    "अब सही आया। पर अगले मैसेज में वो फिर चूका।",
-    "तो पाइथन उसे हर बार कैसे पकड़ता है?",
+    "सौ टी-शर्ट, और कोटेशन डेढ़ सौ का!",
+    "ग्राहक ने लिखा, सौ, पचास एम, पचास एल।",
+    "ए-आई ने पढ़ा, सौ एम, और पचास एल।",
+    "दस हज़ार रुपये ज़्यादा, और कोई एरर नहीं।",
+    "इलाज, हर नंबर मैसेज से मिलाइए।",
+    "एक पचास टेबल में नहीं है। पकड़ा गया!",
+    "अब टेबल ठीक, और कोटेशन बीस हज़ार का।",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "100 T-shirts became 200!",
-    "“100: 50 M, 50 L”",
-    "100 + 50 + 50 = 200",
-    "Second test: 150",
-    "The size gets its own field",
-    "Right! And the next message?",
-    "How does Python catch it?",
+    "100 became 150",
+    "“Need 100, 50 M, 50 L”",
+    "The AI: 100 M, 50 L",
+    "10,000 too much. No error",
+    "Compare every number",
+    "“50 is not in the table”",
+    "₹20,000 ✓",
     "Full video + free code"
    ],
    "shots": [
     [
-     "t200",
-     "msg"
+     "wrong"
     ],
     [
-     "msg",
-     "t200"
+     "text"
     ],
     [
-     "t200",
-     "msg"
+     "table"
     ],
     [
-     "t150",
-     "t200"
+     "total"
     ],
     [
-     "field",
-     "t150"
+     "code"
     ],
     [
-     "field",
-     "card35"
+     "red"
     ],
     [
-     "code",
-     "warn"
+     "right"
     ],
     [
-     "me",
-     "repo"
+     "live"
     ]
    ]
   },
   {
    "n": 2,
-   "kind": "value",
-   "title": "Same 60 kurtas. ₹1,800 too much. 🧾 #shorts",
-   "text": "A price step must count all sizes together. A small rule for every quotation program. Prices are invented.",
+   "gap": 0.2,
+   "kind": "trick",
+   "title": "60 kurtas, two prices 🧮 #shorts",
+   "text": "Price every size alone, and the customer pays 1,800 rupees too much. One line of Python repairs it.",
    "tags": [
     "python",
-    "quotation",
-    "smallbusiness",
-    "automation",
-    "freelancing"
+    "learnpython",
+    "coding",
+    "business",
+    "pythontips"
    ],
    "say": [
-    "एक छोटी ग़लती, और अठारह सौ रुपये ज़्यादा!",
-    "जोया को साठ कुर्ते चाहिए, तीन साइज़ में।",
-    "पचास या ज़्यादा लो, तो दाम चार सौ बीस है।",
-    "पर हर साइज़ अलग गिनो, तो साढ़े चार सौ लगता है।",
-    "इसलिए पहले सारे साइज़ जोड़ो, फिर दाम देखो।",
-    "और दाम आपकी लिस्ट से आए, ए-आई से नहीं।",
-    "भेजने के बाद लिस्ट बदल जाए, तब क्या होगा?",
+    "एक ही ऑर्डर के दो दाम निकले!",
+    "बीस कुर्ते एम, और चालीस एल।",
+    "अलग-अलग गिनो, तो सत्ताईस हज़ार।",
+    "साथ में गिनो, तो पच्चीस हज़ार दो सौ।",
+    "क्योंकि पचास से ऊपर दाम घटता है।",
+    "टुगेदर, एक ही चीज़ के सारे पीस जोड़ता है।",
+    "एक लाइन, और अठारह सौ का फ़र्क़!",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "One mistake: ₹1,800",
-    "60 kurtas: 20 M, 25 L, 15 XL",
-    "50 or more: ₹420 each",
-    "Each size alone: ₹450 each",
-    "First add, then look up the price",
-    "Your list decides, not the AI",
-    "And if the list changes later?",
+    "One order, two prices",
+    "20 M + 40 L",
+    "Each alone: 27,000",
+    "Together: 25,200",
+    "From 50: a better price",
+    "together = sum(…)",
+    "One line: 1,800 rupees",
     "Full video + free code"
    ],
    "shots": [
     [
-     "much",
-     "price"
+     "r27"
     ],
     [
-     "joya",
-     "table"
+     "items"
     ],
     [
-     "csv",
-     "mach"
+     "r27b"
     ],
     [
-     "both",
-     "csv"
+     "r25"
     ],
     [
-     "both",
-     "much"
+     "list"
     ],
     [
-     "price",
-     "csv"
+     "tog"
     ],
     [
-     "glass",
-     "old"
+     "both"
     ],
     [
-     "me",
-     "repo"
+     "live"
     ]
    ]
   },
   {
    "n": 3,
-   "kind": "teaser",
-   "title": "5 clicks on YES. How many orders? 👆 #shorts",
-   "text": "From a customer's message to a PDF quotation and an order, in Python with a free AI. Made-up shop and people.",
+   "gap": 0.2,
+   "kind": "hook",
+   "title": "Message to order in one click 🧾 #shorts",
+   "text": "A free AI reads the message, Python counts, and a yes becomes an order. The AI never sees a price.",
    "tags": [
     "python",
-    "ai",
     "automation",
-    "smallbusiness",
-    "freelancer"
+    "ollama",
+    "streamlit",
+    "freelancing"
    ],
    "say": [
-    "हाँ का बटन पाँच बार दबा। ऑर्डर कितने?",
-    "पहले, ए-आई ने जोया का मैसेज पढ़ा।",
-    "पाइथन ने लिस्ट से दाम लगाया, चार सौ बीस रुपये का एक।",
-    "फिर पी-डी-एफ़ बनी, और भेजते ही दाम लॉक हो गया।",
-    "जोया ने हाँ कहा, और एक क्लिक में ऑर्डर।",
-    "फिर हमारे टेस्ट में पाँच क्लिक एक ही पल में हुए।",
-    "ऑर्डर एक ही बना! पर कैसे?",
+    "मैसेज से ऑर्डर तक, सिर्फ़ एक क्लिक!",
+    "ज़ोया ने लिखा, साठ कुर्ते चाहिए।",
+    "फ़्री ए-आई ने पढ़ा, और टेबल बन गई।",
+    "दाम पाइथन ने सूची से लगाया।",
+    "ए-आई को दाम दिखता ही नहीं।",
+    "एक बटन, और पी-डी-एफ़ तैयार।",
+    "ग्राहक ने हाँ कहा, और ऑर्डर बन गया!",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "5 clicks. How many orders?",
-    "The AI reads the message",
-    "Python takes the price from the list",
-    "PDF sent, price locked",
-    "Yes: one click, one order",
-    "Our test: 5 clicks at once",
-    "Only one order. How?",
+    "Message → order",
+    "“60 kurte chahiye”",
+    "The AI fills the table",
+    "Python counts",
+    "The AI sees no price",
+    "A PDF with one button",
+    "The order is there ✓",
     "Full video + free code"
    ],
    "shots": [
     [
-     "hand",
-     "yes"
+     "live"
     ],
     [
-     "read",
-     "joya"
+     "ask"
     ],
     [
-     "price",
-     "table"
+     "fill"
     ],
     [
-     "pdf",
-     "glass"
+     "sum"
     ],
     [
-     "click",
-     "orders"
+     "flow"
     ],
     [
-     "hand",
-     "five"
+     "paper"
     ],
     [
-     "five",
-     "uniq"
+     "order"
     ],
     [
-     "me",
-     "repo"
+     "live"
     ]
    ]
   }
