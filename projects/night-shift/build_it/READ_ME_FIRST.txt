@@ -23,7 +23,12 @@ BUILD
 YOUR OWN WEBSITES
   Open sites.csv in VS Code, not in Excel. One line is one website: a name in English letters, the address, and words that are ONLY on this page.
   Take words that stand in the page itself. Some pages are built later by JavaScript: then your program does not see these words, and says PROBLEM.
+  Words in Hindi or Bengali?  Put this line below the request:   page.encoding = "utf-8"
   No comma in the words. Look only at websites that are yours or that you take care of, and once a day is enough.
+
+A MESSAGE IS A REASON TO LOOK, NOT A PROOF
+  Open the page yourself first. Sometimes the way to it was cut for a moment, and some hosting firms refuse a computer of GitHub for a while: it happened to us in our first run, and a minute later all was fine.
+  The opposite is possible, too: no message when the bell did not ring. So look at the page Actions from time to time.
 
 THE FIVE USUAL PROBLEMS
   1. Every website has a PROBLEM

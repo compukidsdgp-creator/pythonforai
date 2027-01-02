@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import film_free_website as web  # noqa: E402
 import win  # noqa: E402
-from win import command, edit_to, editor, event, key, same, shot, u, window, write  # noqa: E402
+from win import command, edit_to, editor, event, key, same, shot, terminal, u, window, write  # noqa: E402
 
 KIT, FILE = "night-shift/build_it", "my_watch.py"
 STEP = {p.stem[4]: p.read_text(encoding="utf-8") for p in (win.ROOT / "projects" / KIT / "steps").glob("step*.py")}
@@ -124,7 +124,9 @@ def lesson():
     window("Practice internet", 30)
     time.sleep(1.5)
     see("0w: seen", 3)
-    key("f12", 3)
+    terminal()                                                 # the keyboard was in the window of the practice internet
+    key("f12", 4)
+    shot("0w_second")
     # the finished watch: the opening of the video
     code.write_text(STEP["5"], encoding="utf-8")
     press("shop", "For sale")
@@ -194,6 +196,12 @@ def lesson():
     see("6: page", 28)
     key("f5", 5)
     see("6: green", 8)
+    import urllib.request
+    with urllib.request.urlopen(urllib.request.Request(f"https://api.github.com/repos/{REPO}/actions/workflows/night-kit.yml/runs?per_page=1", headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"]}), timeout=30) as r:
+        last = json.load(r)["workflow_runs"][0]
+    event("github", created=last["created_at"], started=last["run_started_at"], ended=last["updated_at"], result=last["conclusion"])
+    if last["conclusion"] != "success":
+        raise SystemExit("the run on GitHub is " + str(last["conclusion"]))
     web.close()
 
 
