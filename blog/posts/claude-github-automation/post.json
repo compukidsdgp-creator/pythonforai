@@ -121,15 +121,15 @@
    "One dead website"
   ],
   [
-   176,
+   177,
    "Step 4: do not give up"
   ],
   [
-   196,
+   197,
    "Step 5: only what is new"
   ],
   [
-   234,
+   235,
    "Is it really right?"
   ],
   [
@@ -137,31 +137,31 @@
    "Ask Claude the night question"
   ],
   [
-   270,
+   272,
    "Step 6: the bell"
   ],
   [
-   312,
+   327,
    "The clock: cron-job.org"
   ],
   [
-   342,
+   364,
    "If it does not work"
   ],
   [
-   366,
+   388,
    "One night from the inside"
   ],
   [
-   392,
+   414,
    "What else can work at night?"
   ],
   [
-   409,
+   431,
    "Your turn"
   ],
   [
-   430,
+   452,
    "The next step"
   ]
  ],
@@ -172,5 +172,5 @@
  "turn": "Let the night watch bring good news, too: this website is fine again.",
  "share": "20 lines of Python watch my websites while I sleep: ",
  "needs": "VS Code and Python 3.9+. Later free accounts at GitHub and cron-job.org",
- "seconds": 446
+ "seconds": 468
 }

@@ -28,6 +28,7 @@ Rules for every slot
 | phone_distraction | `projects/phone-distraction/build_it`, 23 tests | take 1 (2 Jan, 6 AM), Windows; a sample video in the place of the webcam, the video says so | yes | yes, voice check fine | 2 Jan, 7:45 AM, private Drive | yes | independent reviewer: 5 must-fix and 10 should-fix points, repaired. English and Bengali tracks. Waits for the owner |
 | weather_alert | `projects/rain-alert/build_it`, 23 tests and the real service | take 5 (2 Jan, 8:36 AM), Windows, real forecast, Jakarta; real GitHub runs (`rain-kit.yml`) | yes | yes, voice check fine | 2 Jan, 10 AM, private Drive | yes | independent reviewer: 6 must-fix and 10 should-fix points, repaired, film taken again. English and Bengali tracks. Playlist moved from 8 Streamlit to 24 Everyday life automation. Waits for the owner |
 | person_alert | `projects/person-alert/build_it`, 27 tests | take 1 (2 Jan, 10:58 AM), Windows: a real flood of 78 messages, and a real first photo with only a foot | yes | yes, voice check fine | 2 Jan, private Drive | yes | independent reviewer: 5 must-fix and 8 should-fix points, repaired. English and Bengali tracks. Thumbnail changed after the cold viewer test ("Who is" promised too much). IP Webcam not tried on a real phone: the practice camera plays it. Waits for the owner |
+| claude_cronjob | `projects/night-shift/build_it`, 29 tests | take 4 (2 Jan, 4:20 PM), Windows: a real traceback, and GitHub awake 5 seconds after our bell | yes | yes, voice check fine | 2 Jan, private Drive | yes | independent reviewer: 5 must-fix and 10 should-fix points, repaired. English and Bengali tracks. Old film replaced. cron-job.org not run by us (needs an account): said so in the video and in READ_ME_FIRST. Waits for the owner |
 
 Usage (owner's picture, 1 Jan 9:03 AM): week 16% used on day 2, reset Wed 6 Jan 9:30 PM; double usage ends 3 Jan. Aim: at most about 80% by Mon 4 Jan 7 PM. Keep tool output short; heavy work (film, script, review) before 3 Jan ends.
 
@@ -44,6 +45,6 @@ Start the teacher's voice (myvoice.yml) first: it needs about 40 minutes.
 
 **App Pad is online since 1 Jan, 10:35 PM** (owner's yes, 10:28 PM): pythonforai.in/pad.
 
-**Open at 2 Jan, 2 PM:** person_alert is complete (render, reels, tracks, admin). Next: claude_cronjob, jarvis_control, business remakes. Wish for the owner: try person_alert once with his own old Android phone (app IP Webcam: is the menu called Local broadcasting, does the address end with /video?).
+**Open at 2 Jan, 7 PM:** claude_cronjob is in the render. Next: jarvis_control (goes on with my_jarvis.py, the outro of claude_cronjob promises it), business remakes. Wishes for the owner: try person_alert once with an old Android phone; try the cron-job.org steps once with a free account.
 **Credit (owner, 2 Jan, 5:56 AM): 24%.** Pace: about 55% by Sunday night, 75 to 80% by Monday 7 PM, 95% by Wednesday 9:30 PM. More than one video in a slot.
 **Thumbnails:** with his picture in all finished videos (`studio/owner_thumbs.py`). Every new video: one line there, and the cold viewer test (plan/thumbnails.md).
