@@ -1,0 +1,224 @@
+{
+ "when": "2027-01-02",
+ "events": [
+  {
+   "t": -1.0,
+   "name": "beep"
+  },
+  {
+   "t": 6.89,
+   "name": "0: folder"
+  },
+  {
+   "t": 11.96,
+   "name": "0: start"
+  },
+  {
+   "t": 31.96,
+   "name": "0: ready"
+  },
+  {
+   "t": 43.24,
+   "name": "a: run"
+  },
+  {
+   "t": 46.38,
+   "name": "a: window"
+  },
+  {
+   "t": 59.54,
+   "name": "a: phone"
+  },
+  {
+   "t": 70.38,
+   "name": "a: seen"
+  },
+  {
+   "t": 72.94,
+   "name": "a: closed"
+  },
+  {
+   "t": 79.09,
+   "name": "1n: run"
+  },
+  {
+   "t": 85.46,
+   "name": "1: typing"
+  },
+  {
+   "t": 104.06,
+   "name": "saved",
+   "code": "from ultralytics import YOLO\n\nfrom camera import Camera, show\n\nmodel = YOLO(\"yolo26s.pt\")\ncamera = Camera(\"sample.mp4\")\n\nwhile True:\n    picture = camera.read()\n    result = model(picture, verbose=False)[0]\n    if not show(result.plot()):\n        break"
+  },
+  {
+   "t": 104.06,
+   "name": "1: typed"
+  },
+  {
+   "t": 107.0,
+   "name": "1: run"
+  },
+  {
+   "t": 110.1,
+   "name": "1: window"
+  },
+  {
+   "t": 126.1,
+   "name": "1: seen"
+  },
+  {
+   "t": 128.65,
+   "name": "1: closed"
+  },
+  {
+   "t": 130.61,
+   "name": "2: typing"
+  },
+  {
+   "t": 150.3,
+   "name": "saved",
+   "code": "from ultralytics import YOLO\n\nfrom camera import Camera, show\n\nmodel = YOLO(\"yolo26s.pt\")\ncamera = Camera(\"sample.mp4\")\n\nwhile True:\n    picture = camera.read()\n    result = model(picture, classes=[0, 67], verbose=False)[0]\n    names = [model.names[int(n)] for n in result.boxes.cls]\n    phone = \"cell phone\" in names\n    if not show(result.plot(), \"PHONE!\" if phone else \"No phone\"):\n        break"
+  },
+  {
+   "t": 150.3,
+   "name": "2: typed"
+  },
+  {
+   "t": 154.37,
+   "name": "2: run"
+  },
+  {
+   "t": 157.47,
+   "name": "2: window"
+  },
+  {
+   "t": 173.47,
+   "name": "2: seen"
+  },
+  {
+   "t": 176.06,
+   "name": "2: closed"
+  },
+  {
+   "t": 178.03,
+   "name": "3: typing"
+  },
+  {
+   "t": 200.28,
+   "name": "saved",
+   "code": "import time\n\nfrom ultralytics import YOLO\n\nfrom camera import Camera, show\n\nmodel = YOLO(\"yolo26s.pt\")\ncamera = Camera(\"sample.mp4\")\nstart = None\n\nwhile True:\n    picture = camera.read()\n    result = model(picture, classes=[0, 67], verbose=False)[0]\n    names = [model.names[int(n)] for n in result.boxes.cls]\n    phone = \"cell phone\" in names\n    now = time.time()\n    if phone:\n        start = start or now\n    else:\n        start = None\n    seconds = now - start if start else 0\n    if not show(result.plot(), f\"{seconds:.0f} seconds\"):\n        break"
+  },
+  {
+   "t": 200.28,
+   "name": "3: typed"
+  },
+  {
+   "t": 204.35,
+   "name": "3: run"
+  },
+  {
+   "t": 207.46,
+   "name": "3: window"
+  },
+  {
+   "t": 234.46,
+   "name": "3: seen"
+  },
+  {
+   "t": 237.04,
+   "name": "3: closed"
+  },
+  {
+   "t": 239.0,
+   "name": "4: typing"
+  },
+  {
+   "t": 252.18,
+   "name": "saved",
+   "code": "import time\n\nfrom ultralytics import YOLO\n\nfrom camera import Camera, show\n\nmodel = YOLO(\"yolo26s.pt\")\ncamera = Camera(\"sample.mp4\")\nstart, last = None, 0\n\nwhile True:\n    picture = camera.read()\n    result = model(picture, classes=[0, 67], verbose=False)[0]\n    names = [model.names[int(n)] for n in result.boxes.cls]\n    phone = \"cell phone\" in names\n    now = time.time()\n    if phone:\n        start, last = start or now, now\n    elif now - last > 2:\n        start = None\n    seconds = now - start if start else 0\n    if not show(result.plot(), f\"{seconds:.0f} seconds\"):\n        break"
+  },
+  {
+   "t": 252.18,
+   "name": "4: typed"
+  },
+  {
+   "t": 256.31,
+   "name": "4: run"
+  },
+  {
+   "t": 259.42,
+   "name": "4: window"
+  },
+  {
+   "t": 279.42,
+   "name": "4: seen"
+  },
+  {
+   "t": 282.0,
+   "name": "4: closed"
+  },
+  {
+   "t": 283.94,
+   "name": "5: typing"
+  },
+  {
+   "t": 306.31,
+   "name": "saved",
+   "code": "import time\n\nfrom ultralytics import YOLO\n\nfrom camera import Camera, show\nfrom send import send\n\nmodel = YOLO(\"yolo26s.pt\")\ncamera = Camera(\"sample.mp4\")\nstart, last, told = None, 0, False\n\nwhile True:\n    picture = camera.read()\n    result = model(picture, classes=[0, 67], verbose=False)[0]\n    names = [model.names[int(n)] for n in result.boxes.cls]\n    phone = \"cell phone\" in names\n    now = time.time()\n    if phone:\n        start, last = start or now, now\n    elif now - last > 2:\n        start, told = None, False\n    seconds = now - start if start else 0\n    if seconds > 5 and not told:\n        send(\"Put me down! Back to study.\")\n        told = True\n    if not show(result.plot(), f\"{seconds:.0f} seconds\"):\n        break"
+  },
+  {
+   "t": 306.31,
+   "name": "5: typed"
+  },
+  {
+   "t": 310.53,
+   "name": "5: run"
+  },
+  {
+   "t": 314.42,
+   "name": "5: window"
+  },
+  {
+   "t": 327.02,
+   "name": "5: phone"
+  },
+  {
+   "t": 338.42,
+   "name": "5: seen"
+  },
+  {
+   "t": 340.99,
+   "name": "5: closed"
+  },
+  {
+   "t": 346.82,
+   "name": "c: run"
+  },
+  {
+   "t": 355.22,
+   "name": "c: result"
+  },
+  {
+   "t": 366.57,
+   "name": "6: typing"
+  },
+  {
+   "t": 373.59,
+   "name": "saved",
+   "code": "import time\n\nfrom ultralytics import YOLO\n\nfrom camera import Camera, show\nfrom send import send\n\nmodel = YOLO(\"yolo26s.pt\")\ncamera = Camera(0)\nstart, last, told = None, 0, False\n\nwhile True:\n    picture = camera.read()\n    result = model(picture, classes=[0, 67], verbose=False)[0]\n    names = [model.names[int(n)] for n in result.boxes.cls]\n    phone = \"cell phone\" in names\n    now = time.time()\n    if phone:\n        start, last = start or now, now\n    elif now - last > 2:\n        start, told = None, False\n    seconds = now - start if start else 0\n    if seconds > 5 and not told:\n        send(\"Put me down! Back to study.\")\n        told = True\n    if not show(result.plot(), f\"{seconds:.0f} seconds\"):\n        break"
+  },
+  {
+   "t": 373.59,
+   "name": "6: typed"
+  },
+  {
+   "t": 377.66,
+   "name": "the end"
+  }
+ ],
+ "size": [
+  1920,
+  1080
+ ],
+ "final_code": "import time\n\nfrom ultralytics import YOLO\n\nfrom camera import Camera, show\nfrom send import send\n\nmodel = YOLO(\"yolo26s.pt\")\ncamera = Camera(0)\nstart, last, told = None, 0, False\n\nwhile True:\n    picture = camera.read()\n    result = model(picture, classes=[0, 67], verbose=False)[0]\n    names = [model.names[int(n)] for n in result.boxes.cls]\n    phone = \"cell phone\" in names\n    now = time.time()\n    if phone:\n        start, last = start or now, now\n    elif now - last > 2:\n        start, told = None, False\n    seconds = now - start if start else 0\n    if seconds > 5 and not told:\n        send(\"Put me down! Back to study.\")\n        told = True\n    if not show(result.plot(), f\"{seconds:.0f} seconds\"):\n        break"
+}
