@@ -6,7 +6,7 @@
  "dek": "Type 15 lines of Python. They read your list of sales, make an Excel report with a chart and send it. Then Windows starts them every morning.",
  "description": "Python Excel automation for beginners: 15 lines with pandas make a daily Excel report and send it, and the Windows Task Scheduler starts them every morning.",
  "card": "15 lines of Python make the report. Windows starts them every morning.",
- "thumb_alt": "Auto Excel thumbnail: a sales report with seven bars, and a message at 7:13 that says Report is here",
+ "thumb_alt": "Thumbnail: Excel by itself, every morning at 7:13, with the teacher of Python for AI",
  "category": "Projects",
  "tech": "Python and Excel",
  "stack": [
