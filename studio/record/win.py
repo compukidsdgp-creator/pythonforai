@@ -249,6 +249,8 @@ def film(video, kit, work, lesson, final_file):
     OUT, WORK = ROOT / "studio/film" / video, Path(work)
     OUT.mkdir(parents=True, exist_ok=True)
     LOG["events"].clear()
+    for k in ("CI", "GITHUB_ACTIONS"):                         # in the film this is a computer at home: send.py asks for that
+        os.environ.pop(k, None)
     subprocess.run(["taskkill", "/F", "/T", "/IM", "Code.exe"], capture_output=True)     # a take before this one
     time.sleep(3)
     shutil.rmtree(WORK, ignore_errors=True)
