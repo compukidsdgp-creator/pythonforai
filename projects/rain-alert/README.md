@@ -20,7 +20,7 @@ Free tools only: Python, the Open-Meteo weather API (no key), GitHub Actions and
 4. Change `CITY` in `.github/workflows/rain.yml`.
 5. **Actions → Morning rain check → Run workflow** to test it. You get a message even if no rain is likely. If not, check the log.
 
-GitHub can start a scheduled run late, and it pauses schedules in a public repo after 60 days without activity.
+GitHub can start a scheduled run hours late (for an exact time see [night-shift](../night-shift)), and it pauses schedules in a public repo after 60 days without activity.
 
 ## Run the dashboard
 `pip install -r requirements.txt`, then `streamlit run app.py`. It needs no secrets, so you can also deploy it on Streamlit Community Cloud.

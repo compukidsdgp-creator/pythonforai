@@ -38,7 +38,8 @@ THE ALERT EVERY MORNING, WITH THE LAPTOP OFF
   4. Settings, Secrets and variables, Actions, New repository secret: BOT_TOKEN with the token, CHAT_ID with the number.
   5. Actions, Rain alert, Run workflow. A green tick: the program ran. A red cross: click on it, then on rain. The reason stands above the last line.
   On a dry day green does not test your bot. So once write a city where it rains today, press Run workflow, and look at your phone. Then your own city again.
-  GitHub can start a planned run late. In a public repository it pauses the plan after 60 days without a change.
+  GitHub can start a planned run late, also by hours: five daily jobs of ours came 4 to 9 hours late, every day. So look at the time of the first alerts.
+  If that is too late, ring the button from outside with the free clock cron-job.org: our video "Automate GitHub with Claude and cron-job.org" shows it, and its folder night-shift/build_it has the bell. Use  ring.py you/your-repo rain.yml In a public repository it pauses the plan after 60 days without a change.
   Who has the token can use your bot. It belongs into the Secrets, never into a file that you upload. On your own computer you can use bot.txt: the token in line 1, the number in line 2.
 
 THE NUMBERS

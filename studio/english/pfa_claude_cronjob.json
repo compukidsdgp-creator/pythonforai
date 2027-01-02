@@ -1,89 +1,87 @@
 {
  "hook": [
-  "Go to sleep. By the time you wake up, your daily work is already done.",
-  "At a set time, a bell rings. GitHub wakes up and opens every one of your websites. If something broke, and only then, it sends you a message.",
-  "Claude wrote the code, GitHub is the machine, and cron job dot org is the clock."
+  "The alarm was set for ten fifty three in the morning, and it rang at seven twenty in the evening!",
+  "That's our real record. GitHub's own clock was hours late, every single day. Today we build a bell that wakes GitHub in seconds.",
+  "And what will it do then? It's a night watch that looks at your websites while you sleep. Just twenty lines, and you write them."
  ],
  "intro": [],
- "plan": [
-  "Say you look after five websites. Every morning you open each one, just to see if it's fine. From now on, a machine does that for you.",
-  "This video has three parts. Code from Claude, a machine on GitHub, and a clock from outside.",
-  "It costs nothing. Claude's free chat, a free GitHub account, and cron job dot org is free too. The full code is in the description."
+ "live": [
+  "First see what the night watch does. The website of the shop breaks, the program runs, and the phone says, problem, shop."
  ],
- "late": [
-  "But wait. GitHub has its own clock. So why bring another one? The answer is in our own records.",
-  "One daily job had a fixed time. On December twenty-seventh, it ran six and a half hours late. And the next day? Nine hours, seventeen minutes!",
-  "GitHub says so itself. At busy times, runs can be delayed, and some can be dropped. Yours may be faster, but you can't count on it."
+ "ready": [
+  "You need Python and VS Code. Get the ZIP from the description, extract it, and double click start here.",
+  "In VS Code open the folder build it. In the terminal, start practice web. These are three small websites on your own computer, and you can break them with a button. Then open a second terminal with the plus, and make a new file, my watch dot P Y."
+ ],
+ "one": [
+  "Step one, knock on the door of one website. Requests get asks for the page, and waits twenty seconds at most. Then print the number of the answer.",
+  "Run it. Two hundred. In the language of the internet that means, all is fine."
  ],
  "flow": [
-  "Here's the whole system. Claude works only once. It writes the code for you.",
-  "Then every morning, cron job dot org rings the bell. GitHub starts a computer, and runs our program.",
-  "The program checks your websites, saves a report, and if something changed, sends you a Telegram message."
+  "See the whole journey. Every morning cron job dot org rings the bell, and GitHub wakes up a computer.",
+  "There your Python runs, visits every website, and remembers what was wrong yesterday. Only when something new breaks, the phone rings."
  ],
- "prompt": [
-  "Part one, Claude. The free chat is enough. Write this: read my list, open every website, and make a report.",
-  "The most useful line in this prompt is: send a message only when something changed. Otherwise you get one every day, and soon you stop reading them.",
-  "Once you have the code, ask one more question. What can go wrong with this at night, when nobody is looking?"
+ "two": [
+  "Step two, the whole list. In sites dot C S V every website has one line, a name, an address, and some words. Import C S V, and the loop goes through every line.",
+  "Run it. Two hundred, two hundred, two hundred. All three are fine."
  ],
- "code": [
-  "Now, the code. If a page doesn't open, it waits five seconds and tries again. One failed try can be nothing more than slow internet.",
-  "And opening isn't enough. The page must also have the words that you wrote in your list."
+ "sale": [
+  "Now we break the shop. Nobody renewed the address, and now the page says, this address is for sale.",
+  "And what does your program say? Two hundred. All fine! The shop is gone, and the night watch is happy.",
+  "Two hundred only means that some page came. It doesn't say if it was the right page."
  ],
- "mistake": [
-  "This check already helped us. In our first test, one page opened without any error. But our words were not on it!",
-  "That's the common mistake. You see two hundred OK, and you're happy. But a wrong page can answer two hundred as well.",
-  "So for every site, write down words that appear only on that page."
+ "three": [
+  "Step three, read the page. Fine is only true when the answer is okay, and your words are on the page. For the shop that's, fresh mangoes.",
+  "Run it. Shop, problem. Got it!"
  ],
- "quiet": [
-  "Now look at three mornings. On the first, all is fine. No message. On the second, a page is gone. You get a message at once.",
-  "On the third morning the page is still gone, but you don't get the same message twice. The day it comes back, you hear about it."
+ "dead": [
+  "Now the website of the school is silent, no answer at all. Run it. And the program itself falls over!",
+  "Look, nobody checked the blog. One closed door, and the night watch went home."
  ],
- "workflow": [
-  "Part two, the GitHub Actions file. The most important line here is workflow dispatch. That's our bell.",
-  "Two safety lines too. The job stops by itself after ten minutes. And if two rings come together, one job runs at a time.",
-  "Your Telegram keys live in GitHub Secrets, and never in the code."
+ "four": [
+  "Step four, don't give up. Inside try, you try it. And in except, when no answer comes, fine is false. Both lines move one step to the right.",
+  "Run it. The school is a problem too, and now it gets as far as the blog."
  ],
- "token": [
-  "Part three, the clock. To ring the bell, you need a key, called a token. On GitHub, make a fine-grained token.",
-  "Remember three things. Only one repository, the Actions permission with read and write, and an end date.",
-  "This key will be stored on another website, so give it as few rights as you can. If you lose it, delete it on GitHub right away, because somebody could use it to start or stop your workflows."
+ "five": [
+  "Step five, a memory and a message. Four new things at the top. Path and send, then memory, that's the file yesterday. Before holds yesterday's problems, and bad holds today's.",
+  "In the loop, whatever isn't fine goes into bad. At the end, only a name that wasn't there yesterday gets a message. Then write down today's list for tomorrow.",
+  "Run it. Two new problems, two messages. Now imagine it's the next morning. Run it again. The problems are the same, and the phone stays silent."
+ ],
+ "check": [
+  "Now the test. Check me invents six mornings. Sometimes a page is sold, sometimes a site is silent, sometimes there's an error.",
+  "Six of seven means, your night watch is right! The seventh is your challenge."
+ ],
+ "claude": [
+  "Now the file for GitHub. Claude wrote it for us. The free chat is enough, and the whole prompt is in the ZIP.",
+  "Always ask one more question. This program runs at night, when nobody is looking. What can go wrong? And never run an answer that you haven't read."
+ ],
+ "six": [
+  "Step six, the bell. Write your own real websites into sites dot C S V. Then make a new repository on GitHub, and put your three files into it.",
+  "Night dot Y M L goes into the workflows folder. Its most important word is workflow dispatch. That's the button of the bell.",
+  "The bell needs a small key, a token. Only for this repository, only for Actions, and with an end date.",
+  "Ring the bell with ring dot P Y. Five seconds, and GitHub is awake! This is our real repository, and the green tick says, the night watch has done its job."
  ],
  "clock": [
-  "Now make a free account on cron job dot org, and create a new cron job. Look for a button called import from curl.",
-  "Our program prints one line for you. Paste it in, and the address, the token and the time are all filled in. Just check your time zone.",
-  "Before you save, do a test run. And don't pick exactly six. Pick seven minutes past, because the start of every hour is the busiest time."
+  "So who rings this bell every day? Make a free account at cron job dot org. Ring dot P Y prints one line. Paste it into, import from curl, and write your token into it there.",
+  "Set the time to seven minutes past six, and the time zone to Asia, Kolkata. Press test run, then save. We didn't film this part here, every step is in read me first."
  ],
- "speed": [
-  "So how fast is the bell? We sent the same request five times. Every time, a GitHub computer was at work after four to seven seconds.",
-  "That's the time for our own request. We did not measure how late cron job dot org is, and it doesn't promise the exact second either."
+ "help": [
+  "The bell doesn't ring? Look at the number. Four oh one, four oh three, four oh four, four twenty two, the repair for each is here. And remember, a message is no proof. Open the page yourself first. Sometimes only the way to it is closed for a moment."
  ],
- "errors": [
-  "If the bell doesn't ring, look at the number. Four oh one: the token is wrong or expired. Four oh three: Actions has no write permission. Four oh four: a wrong name, or no access to this repository.",
-  "Four twenty-two: a wrong branch name, or the file has no workflow dispatch.",
-  "After many failures, the cron job is switched off. So keep the failure email turned on."
+ "run": [
+  "One morning, from the inside. It's seven past six. The bell rings, and a computer at GitHub wakes up. Your laptop is off.",
+  "Python goes from door to door. The page of the shop comes, but the words are missing. Yesterday the shop was fine, so this is news.",
+  "Send sends one message, and the memory is saved on GitHub. The computer goes back to sleep, and you're still sleeping, too."
  ],
- "safe": [
-  "One important thing. Check only your own websites, or ones you take care of. Once a day is plenty. Not every minute.",
-  "And never run Claude's code without reading it. Read it, run the tests, and then give it the night shift."
- ],
- "demo": [
-  "Now let's watch the whole job in one go.",
-  "Six oh seven. The bell rings.",
-  "A few seconds later, a GitHub computer is awake.",
-  "One by one, every website opens, and every page has the right words.",
-  "The report is saved, and the computer is off. And you? You're still asleep."
- ],
- "repo": [
-  "The code, the prompt and twenty-four tests are all on GitHub. Write your websites in the list, and put the workflow file in its folder.",
-  "To test your token, there's ring dot P Y. Ring the bell once and see.",
-  "And how late is GitHub's own clock for you? Measure it yourself, with how late dot P Y."
+ "own": [
+  "This bell can wake any Python program. Our rain alert, the daily Excel report, or a backup of a file.",
+  "One thing. Only look at your own websites, or those that you take care of. Once a day is enough."
  ],
  "challenge": [
-  "Your challenge: give the night shift one more job. A list of broken links, for example, or a backup of an important file.",
-  "When it works, post your GitHub link in the comments."
+  "Now it's your turn. When the shop is fine again, the night watch should bring the good news, too. Think about it, which name is in before, but not in bad?",
+  "If check me says seven of seven, tell us in the comments which website your night watch looks after."
  ],
  "outro": [
-  "One small piece of advice. If the work is the same every day, give it to a machine. If it's new every time, keep it for yourself.",
-  "I'm also thinking about a video on building a free website with Claude. Subscribe, and see you in the next one."
+  "Work that is the same every day, give it to the machine. Work that is new every time, keep it for yourself.",
+  "Next comes Jarvis, who opens the apps on your computer when you speak. Subscribe, and see you in the next project."
  ]
 }
