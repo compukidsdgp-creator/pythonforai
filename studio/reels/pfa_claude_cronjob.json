@@ -1,542 +1,412 @@
 {
  "id": "pfa_claude_cronjob",
  "views": {
-  "sleep": [
-   "hook+2",
+  "clock": [
+   "hook+1.3",
    [
-    330,
-    60,
-    1100,
-    900
-   ]
-  ],
-  "bell": [
-   "hook+7",
-   [
-    420,
-    30,
-    1080,
-    960
-   ]
-  ],
-  "sites": [
-   "hook+10.6",
-   [
-    300,
-    150,
-    1320,
-    800
-   ]
-  ],
-  "phone": [
-   "hook+14.6",
-   [
-    560,
-    30,
-    900,
-    1020
-   ]
-  ],
-  "wide": [
-   "hook+19.6",
-   [
-    [
-     60,
-     380,
-     900,
-     470
-    ],
-    [
-     960,
-     380,
-     900,
-     470
-    ]
-   ]
-  ],
-  "row": [
-   "plan+8.4",
-   [
-    [
-     100,
-     250,
-     1030,
-     210
-    ],
-    [
-     1130,
-     250,
-     690,
-     210
-    ]
-   ]
-  ],
-  "claude": [
-   "flow+4.6",
-   [
-    60,
-    290,
-    400,
-    500
-   ]
-  ],
-  "cron": [
-   "flow+10",
-   [
-    530,
-    290,
-    400,
-    500
-   ]
-  ],
-  "gh": [
-   "flow+14.4",
-   [
-    1000,
-    290,
-    400,
-    500
-   ]
-  ],
-  "msg": [
-   "flow+21.4",
-   [
-    970,
-    820,
-    740,
-    200
-   ]
+    100,
+    80,
+    1620,
+    860
+   ],
+   1.8
   ],
   "late": [
-   "late+17",
+   "hook+4.0",
    [
-    [
-     660,
-     345,
-     910,
-     160
-    ],
-    [
-     660,
-     515,
-     910,
-     160
-    ]
-   ]
+    100,
+    80,
+    1620,
+    860
+   ],
+   1.8
   ],
-  "b1": [
-   "late+12",
-   [
-    [
-     70,
-     350,
-     360,
-     140
-    ],
-    [
-     640,
-     350,
-     780,
-     150
-    ]
-   ]
-  ],
-  "b2": [
-   "late+17",
-   [
-    [
-     70,
-     520,
-     360,
-     140
-    ],
-    [
-     780,
-     520,
-     780,
-     150
-    ]
-   ]
-  ],
-  "docs": [
-   "late+24.5",
-   [
-    70,
-    790,
-    1150,
-    240
-   ]
-  ],
-  "pages": [
-   "mistake+15.6",
-   [
-    [
-     70,
-     250,
-     870,
-     500
-    ],
-    [
-     980,
-     250,
-     870,
-     500
-    ]
-   ]
-  ],
-  "wrong": [
-   "mistake+15.6",
-   [
-    980,
-    250,
-    870,
-    500
-   ]
-  ],
-  "right": [
-   "mistake+15.6",
-   [
-    70,
-    250,
-    870,
-    500
-   ]
-  ],
-  "says": [
-   "mistake+15.8",
-   [
-    70,
-    790,
-    870,
-    230
-   ]
-  ],
-  "fix": [
-   "mistake+22.3",
-   [
-    980,
-    790,
-    870,
-    230
-   ]
-  ],
-  "words": [
-   "code+16",
-   [
-    1130,
-    745,
-    620,
-    275
-   ]
-  ],
-  "editor": [
-   "code+16",
-   [
-    70,
-    250,
-    1080,
-    420
-   ]
-  ],
-  "card2": [
-   "code+16",
-   [
-    1190,
-    475,
-    660,
-    195
-   ]
-  ],
-  "fast": [
-   "speed+9.2",
-   [
-    1320,
-    250,
-    530,
-    560
-   ]
-  ],
-  "m2": [
-   "quiet+7.4",
-   [
-    680,
-    250,
-    560,
-    710
-   ]
-  ],
-  "three": [
-   "quiet+15.6",
+  "bars": [
+   "hook+12.6",
    [
     60,
-    240,
-    1800,
+    40,
+    1500,
     760
-   ]
+   ],
+   1.8
   ],
-  "quiet1": [
-   "quiet+7.4",
+  "bars7": [
+   "hook+14.9",
    [
-    70,
-    250,
-    560,
-    710
-   ]
-  ],
-  "dbell": [
-   "demo+4.2",
-   [
-    480,
-    100,
-    1080,
+    60,
+    40,
+    1500,
     860
-   ]
+   ],
+   1.8
   ],
-  "dsites": [
-   "demo+11.6",
+  "live": [
+   "live+7.1",
    [
-    330,
-    100,
-    1180,
-    860
-   ]
+    1280,
+    20,
+    620,
+    980
+   ],
+   1.8
   ],
-  "report": [
-   "demo+15.7",
+  "break": [
+   "live+2.2",
    [
-    380,
-    100,
-    1180,
-    860
-   ]
+    1280,
+    20,
+    620,
+    450
+   ],
+   1.8
   ],
-  "prompt": [
-   "prompt+16.4",
+  "list": [
+   "two+13.5",
    [
-    70,
-    250,
-    1130,
-    770
-   ]
+    0,
+    360,
+    760,
+    400
+   ],
+   1.8
   ],
-  "dgh": [
-   "demo+7",
+  "num": [
+   "sale+11.6",
    [
-    400,
-    100,
-    1180,
-    860
-   ]
+    0,
+    360,
+    760,
+    400
+   ],
+   1.8
+  ],
+  "sold": [
+   "sale+4.5",
+   [
+    60,
+    60,
+    1160,
+    560
+   ],
+   1.8
+  ],
+  "happy": [
+   "sale+11.6",
+   [
+    1260,
+    40,
+    640,
+    760
+   ],
+   1.8
+  ],
+  "why": [
+   "sale+18.9",
+   [
+    1260,
+    40,
+    640,
+    940
+   ],
+   1.8
+  ],
+  "code3": [
+   "three+7.0",
+   [
+    20,
+    0,
+    960,
+    420
+   ],
+   1.8
+  ],
+  "note3": [
+   "three+7.0",
+   [
+    1260,
+    40,
+    640,
+    520
+   ],
+   1.8
+  ],
+  "found": [
+   "three+9.9",
+   [
+    0,
+    360,
+    760,
+    400
+   ],
+   1.8
+  ],
+  "webbad": [
+   "dead+4.2",
+   [
+    1260,
+    40,
+    640,
+    820
+   ],
+   1.8
+  ],
+  "crash": [
+   "dead+4.2",
+   [
+    0,
+    360,
+    1240,
+    400
+   ],
+   1.8
+  ],
+  "try": [
+   "four+8.3",
+   [
+    1260,
+    40,
+    640,
+    620
+   ],
+   1.8
+  ],
+  "phone": [
+   "five+25.2",
+   [
+    1260,
+    500,
+    640,
+    480
+   ],
+   1.8
+  ],
+  "silent": [
+   "five+29.2",
+   [
+    1260,
+    540,
+    640,
+    300
+   ],
+   1.8
   ],
   "ring": [
-   "demo+18.6",
+   "six+31.7",
    [
-    330,
+    0,
+    60,
+    1500,
+    330
+   ],
+   1.8
+  ],
+  "green": [
+   "six+36.9",
+   [
+    0,
+    60,
+    1500,
+    700
+   ],
+   1.8
+  ],
+  "flow": [
+   "flow+15.4",
+   [
+    0,
+    180,
+    1660,
+    760
+   ],
+   1.8
+  ],
+  "cron": [
+   "clock+23.9",
+   [
     90,
-    1260,
-    870
-   ]
+    120,
+    1740,
+    790
+   ],
+   1.8
   ]
  },
  "reels": [
   {
    "n": 1,
    "kind": "hook",
-   "title": "Get your websites checked while you sleep 😴 #shorts",
-   "text": "Claude writes the code once. cron-job.org rings every morning, and GitHub Actions checks every website. A message comes only when something changed.",
+   "title": "GitHub's alarm came 8 hours late ⏰ #shorts",
+   "text": "We planned a daily job for 10:53 AM. It started at 7:20 PM. The repair is a bell from outside, and it is free.",
    "tags": [
-    "claudeai",
-    "githubactions",
+    "github",
     "python",
     "automation",
-    "cronjob"
+    "cronjob",
+    "githubactions"
    ],
    "say": [
-    "आप सो रहे हैं, और काम हो रहा है!",
-    "रोज़ सुबह हर वेबसाइट खोलकर देखना बोरिंग काम है।",
-    "क्लॉड ने इसका कोड एक बार लिखकर दे दिया।",
-    "अब सुबह छह बजकर सात मिनट पर घंटी बजती है।",
-    "गिटहब का कंप्यूटर हर वेबसाइट खोलता है।",
-    "कुछ बिगड़ा हो, तभी मैसेज आता है।",
-    "पर घंटी गिटहब की अपनी घड़ी क्यों नहीं बजाती?",
+    "अलार्म आठ घंटे लेट!",
+    "लगाया सुबह दस तिरपन पर, बजा शाम सात बीस पर।",
+    "और यह एक दिन नहीं, हमारे यहाँ रोज़ हुआ।",
+    "गिटहब की अपनी घड़ी पर भरोसा मत कीजिए।",
+    "इलाज, बाहर की एक फ़्री घंटी, क्रॉन-जॉब डॉट ऑर्ग।",
+    "घंटी बजी, और गिटहब पाँच सेकंड में जाग गया।",
+    "अब आपका पाइथन समय पर चलता है, लैपटॉप बंद हो, तब भी।",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "You sleep. The work gets done",
-    "Open every site, every day?",
-    "Claude wrote the code once",
-    "One bell every morning",
-    "GitHub opens every site",
-    "A message only if it breaks",
-    "Why not GitHub’s own clock?",
+    "Alarm: 8 hours late!",
+    "10:53 AM → 7:20 PM",
+    "Every single day",
+    "GitHub's own clock",
+    "A free bell from outside",
+    "Awake after 5 seconds",
+    "On time, laptop off",
     "Full video + free code"
    ],
    "shots": [
     [
-     "sleep",
-     "dbell"
+     "late"
     ],
     [
-     "row",
-     "sites"
+     "clock"
     ],
     [
-     "claude",
-     "prompt"
+     "bars"
     ],
     [
-     "bell",
+     "bars7"
+    ],
+    [
      "cron"
     ],
     [
-     "dgh",
-     "sites"
+     "ring"
     ],
     [
-     "m2",
-     "phone"
+     "flow"
     ],
     [
-     "late",
-     "b2"
-    ],
-    [
-     "wide",
-     "report"
+     "green"
     ]
    ]
   },
   {
    "n": 2,
-   "kind": "value",
-   "title": "“200 OK” does not mean your site is fine 👀 #shorts",
-   "text": "A wrong page can answer 200 too. Look for words that are only on the right page.",
+   "kind": "mistake",
+   "title": "200 OK, but the shop is gone 😱 #shorts",
+   "text": "Your program says 200, all fine. But the page is a For sale sign. Read the page, not only the number.",
    "tags": [
     "python",
-    "webdev",
-    "websitemonitoring",
-    "githubactions",
-    "coding"
+    "webdevelopment",
+    "requests",
+    "coding",
+    "pythonmistakes"
    ],
    "say": [
-    "दो सौ ओके — फिर भी पेज ग़लत!",
-    "कई जाँचें सिर्फ़ एक नंबर देखती हैं।",
-    "दो सौ, यानी पेज खुल गया।",
-    "पर कौन-सा पेज खुला, सही या ग़लत, यह नंबर नहीं बताता।",
-    "हल आसान है — पेज पर अपने शब्द ढूँढिए।",
-    "शब्द नहीं मिले, तो कुछ गड़बड़ है।",
-    "पर यह जाँच रोज़ सुबह अपने-आप कैसे चले, बिना लैपटॉप खोले?",
+    "दो सौ ओके, और दुकान ग़ायब!",
+    "किसी ने वेबसाइट का पता रिन्यू नहीं किया।",
+    "अब वहाँ लिखा है, यह पता बिकाऊ है।",
+    "पर पाइथन कहता है, दो सौ, सब ठीक।",
+    "दो सौ का मतलब है, कोई पेज मिला। सही पेज नहीं।",
+    "इलाज, पेज पर अपने शब्द ढूँढिए, जैसे फ़्रेश मैंगोज़।",
+    "शब्द नहीं मिले? तो प्रॉब्लम, पकड़ी गई।",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "200 OK. But the wrong page!",
-    "Many checks read one number",
-    "200 = a page opened",
-    "But which page?",
-    "Look for your own words",
-    "No words? Something is wrong",
-    "How to run it every day?",
+    "200 OK, shop gone!",
+    "Nobody renewed it",
+    "“For sale”",
+    "Python: 200, fine?!",
+    "200 = some page came",
+    "Look for your words",
+    "Shop PROBLEM ✓",
     "Full video + free code"
    ],
    "shots": [
     [
-     "pages",
-     "wrong"
+     "num"
     ],
     [
-     "right",
-     "says"
+     "break"
     ],
     [
-     "says",
-     "right"
+     "sold"
     ],
     [
-     "wrong",
-     "pages"
+     "happy"
     ],
     [
-     "fix",
-     "words"
+     "why"
     ],
     [
-     "wrong",
-     "card2"
+     "code3"
     ],
     [
-     "bell",
-     "dsites"
+     "found"
     ],
     [
-     "wide",
-     "report"
+     "live"
     ]
    ]
   },
   {
    "n": 3,
-   "kind": "teaser",
-   "title": "GitHub ran our job 9 hours late 😳 #shorts",
-   "text": "Our own daily job on GitHub's schedule was 6 h 33 min late one day and 9 h 17 min late the next. We also measured how fast a job starts when we send the request ourselves.",
+   "kind": "trick",
+   "title": "A night watch for your website 🌙 #shorts",
+   "text": "Twenty lines of Python look at your websites every morning, and say only what is new.",
    "tags": [
-    "githubactions",
-    "cronjob",
     "python",
-    "devops",
-    "automation"
+    "automation",
+    "telegrambot",
+    "github",
+    "learnpython"
    ],
    "say": [
-    "गिटहब ने काम नौ घंटे देर से किया!",
-    "हमारा एक काम रोज़ एक तय समय पर होना था।",
-    "एक दिन वो छह घंटे देर से हुआ।",
-    "अगले दिन — नौ घंटे सत्रह मिनट।",
-    "गिटहब ख़ुद कहता है, भीड़ के समय काम देर से हो सकता है।",
-    "फिर हमने बाहर से घंटी बजाई।",
-    "कितने सेकंड में काम शुरू हुआ? अंदाज़ा लगाइए।",
+    "आप सोइए, पाइथन पहरा देगा!",
+    "यह हर सुबह आपकी वेबसाइटें खोलकर देखता है।",
+    "कोई वेबसाइट चुप है? यह रुकता नहीं, आगे जाता है।",
+    "यही ट्राय और एक्सेप्ट का काम है।",
+    "नई दिक़्क़त मिली, तो फ़ोन पर मैसेज।",
+    "कल वाली दिक़्क़त दोबारा नहीं बताता।",
+    "सिर्फ़ बीस लाइनें, आप ख़ुद लिख सकते हैं।",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "GitHub was 9 hours late!",
-    "A daily job, a fixed time",
-    "Day 1: 6 h 33 min late",
-    "Day 2: 9 h 17 min late",
-    "GitHub says: delays happen",
-    "Then we rang from outside",
-    "How many seconds? Guess!",
+    "Sleep, Python watches",
+    "Every website, every morning",
+    "One is silent? Go on",
+    "try … except",
+    "New problem: a message",
+    "Old problem: silence",
+    "Only 20 lines",
     "Full video + free code"
    ],
    "shots": [
     [
-     "b2",
-     "late"
+     "live"
     ],
     [
-     "dbell",
-     "b1"
+     "flow"
     ],
     [
-     "b1",
-     "late"
+     "webbad"
     ],
     [
-     "b2",
-     "late"
+     "try"
     ],
     [
-     "docs",
-     "late"
+     "phone"
     ],
     [
-     "bell",
-     "cron"
+     "silent"
     ],
     [
-     "dgh",
-     "sleep"
+     "code3"
     ],
     [
-     "wide",
-     "report"
+     "green"
     ]
    ]
   }

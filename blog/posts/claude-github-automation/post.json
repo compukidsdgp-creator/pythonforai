@@ -1,12 +1,12 @@
 {
  "video": "pfa_claude_cronjob",
  "name": "Claude + GitHub automation",
- "title": "Claude GitHub automation with a free cron job",
- "h1": "A daily job that runs while you sleep",
- "dek": "Claude writes the code once. cron-job.org rings every morning. GitHub opens your websites, saves a report, and sends a message only when something changed.",
- "description": "Claude GitHub automation, free: a prompt for Claude, a small Python website checker, GitHub Actions, and cron-job.org as the clock. With real delay numbers.",
- "card": "Let GitHub check your websites every morning, with code from Claude.",
- "thumb_alt": "You sleep, it works: a bell tower at night, a sleeping person and a green sign, work done",
+ "title": "Claude GitHub automation: a Python night watch on time",
+ "h1": "A night watch for your websites, and a bell that is on time",
+ "dek": "Type 20 lines of Python. They look at your websites every morning and say only what is new. Claude writes the file for GitHub, and cron-job.org rings on time. Every tool is free.",
+ "description": "Claude GitHub automation for beginners, free: 20 lines of Python watch your websites, GitHub runs them, and cron-job.org rings on time. With real delay numbers.",
+ "card": "20 lines of Python watch your websites while you sleep, and say only what is new.",
+ "thumb_alt": "Thumbnail: Python checks your website while you sleep. Free: Claude and GitHub",
  "category": "Projects",
  "tech": "AI automation",
  "stack": [
@@ -15,150 +15,162 @@
   "GitHub Actions",
   "cron-job.org"
  ],
- "level": "You need basic Python and a GitHub account.",
- "project": "projects/night-shift",
+ "level": "For beginners. You type every line, the steps are explained. No account at the beginning: three practice websites are in the kit.",
+ "project": "projects/night-shift/build_it",
  "files": [
-  "check_sites.py",
-  "night-shift.yml",
+  "steps/step1_one.py",
+  "steps/step2_list.py",
+  "steps/step3_words.py",
+  "steps/step4_no_answer.py",
+  "steps/step5_news.py",
+  "night.yml",
   "ring.py",
-  "how_late.py"
+  "prompts.txt"
  ],
  "steps": [
   {
-   "file": "check_sites.py",
+   "file": "step1_one.py",
    "lines": [
-    "def check(site",
-    "time.sleep(wait)"
+    "page =",
+    "print"
    ],
-   "title": "Try twice, then read the words",
-   "text": "One failed try can be a slow moment. And an answer is not enough: the page must have the words from your list."
+   "title": "1. Ask for one website",
+   "text": "<code>requests.get</code> asks for the page and waits at most 20 seconds. The number 200 means: a page came."
   },
   {
-   "file": "check_sites.py",
+   "file": "step2_list.py",
    "lines": [
-    "def news",
-    "return out"
+    "for site",
+    "print"
    ],
-   "title": "Only news",
-   "text": "Yesterday is in <code>history.csv</code>. We compare, and only a change becomes a message."
+   "title": "2. The whole list",
+   "text": "Every line of <code>sites.csv</code> is one website: a name, the address, and words that are only on this page."
   },
   {
-   "file": "check_sites.py",
+   "file": "step3_words.py",
    "lines": [
-    "sent = telegram",
-    "sys.exit"
+    "fine =",
+    "print"
    ],
-   "title": "A message must not get lost",
-   "text": "If Telegram does not answer, nothing is saved. The next check sends the news again, and GitHub shows a red run."
+   "title": "3. Read the page, not only the number",
+   "text": "Our practice shop was for sale, and the number still said 200. So we look for the words, too."
   },
   {
-   "file": "night-shift.yml",
+   "file": "step4_no_answer.py",
    "lines": [
-    "workflow_dispatch",
-    "group: night-shift"
+    "try:",
+    "fine = False"
    ],
-   "title": "The bell",
-   "text": "<code>workflow_dispatch</code> lets a request from outside start the job. <code>concurrency</code> keeps two rings apart."
+   "title": "4. Go on when one is silent",
+   "text": "A website without any answer stops the program, and the next ones are never looked at. <code>try</code> and <code>except</code> repair that."
   },
   {
-   "file": "ring.py",
+   "file": "step5_news.py",
    "lines": [
-    "def request",
-    "User-Agent"
+    "for name in bad",
+    "memory.write_text"
    ],
-   "title": "One request",
-   "text": "This is all that cron-job.org sends: the address of the workflow, your token, and the branch."
+   "title": "5. Say only what is new",
+   "text": "<code>before</code> holds the problems of yesterday. Only a new name becomes a message. Then today becomes yesterday."
   },
   {
-   "file": "how_late.py",
+   "file": "night.yml",
    "lines": [
-    "def late",
-    "return out"
+    "workflow_dispatch:",
+    "timeout-minutes"
    ],
-   "title": "Measure GitHub’s own clock",
-   "text": "For every day it finds the first run after the planned time, and counts the minutes."
+   "title": "6. The bell on GitHub",
+   "text": "Claude wrote this file, the prompt is in the kit. <code>workflow_dispatch</code> is the button. <code>ring.py</code> and cron-job.org press it from outside."
   }
  ],
  "chapters": [
   [
    0,
-   "Work done while you sleep"
+   "The alarm that came eight hours late"
   ],
   [
-   25,
+   30,
    "See it working"
   ],
   [
-   46,
-   "What we build"
+   41,
+   "Get ready"
   ],
   [
-   71,
-   "Why not GitHub's own clock?"
+   66,
+   "Step 1: knock on one door"
   ],
   [
-   102,
-   "How it works"
+   84,
+   "The complete flow"
   ],
   [
-   124,
-   "Part 1: The prompt for Claude"
+   103,
+   "Step 2: the whole list"
   ],
   [
-   150,
-   "The Python program"
+   123,
+   "200, but the shop is gone"
   ],
   [
-   168,
-   "The common mistake: 200 is not enough"
+   146,
+   "Step 3: read the page"
   ],
   [
-   191,
-   "A message only when something changes"
+   163,
+   "One dead website"
   ],
   [
-   209,
-   "Part 2: The GitHub Actions file"
+   176,
+   "Step 4: do not give up"
   ],
   [
-   232,
-   "Part 3: A small key"
+   196,
+   "Step 5: only what is new"
   ],
   [
-   264,
-   "cron-job.org: one line"
+   234,
+   "Is it really right?"
   ],
   [
-   294,
-   "How fast is the bell?"
+   250,
+   "Ask Claude the night question"
   ],
   [
-   315,
-   "If the bell does not ring"
+   270,
+   "Step 6: the bell"
   ],
   [
-   344,
-   "Use it responsibly"
+   312,
+   "The clock: cron-job.org"
   ],
   [
-   361,
-   "One morning, start to finish"
+   342,
+   "If it does not work"
   ],
   [
-   380,
-   "Put it on GitHub"
+   366,
+   "One night from the inside"
   ],
   [
-   402,
-   "Your challenge"
+   392,
+   "What else can work at night?"
+  ],
+  [
+   409,
+   "Your turn"
+  ],
+  [
+   430,
+   "The next step"
   ]
  ],
- "run_lead": "A pretend internet with four pages. Change a page, then see if you would get a message. Nothing to install.",
- "setup": "<li><b>Ask Claude, or take our code</b>The prompt is in <code>PROMPT.md</code>. The free chat is enough. Read the code before you use it.</li>\n<li><b>Make your own repository</b>Copy <code>check_sites.py</code> and <code>sites.csv</code> into it, and <code>night-shift.yml</code> to <code>.github/workflows/night-shift.yml</code>. The default branch must be <code>main</code>.</li>\n<li><b>Write your websites</b>In <code>sites.csv</code>: a name, the address, and words that are only on that page. Then try it.<div class=\"cmd\"><span>python check_sites.py</span><button>Copy</button></div></li>\n<li><b>Make a small key</b>GitHub, Settings, Developer settings, Fine-grained tokens. Only this repository, <b>Actions: Read and write</b>, and an end date.</li>\n<li><b>Test the key</b>Put it in the environment variable <code>GH_TOKEN</code>, never in a file.<div class=\"cmd\"><span>python ring.py you/your-repo night-shift.yml</span><button>Copy</button></div></li>\n<li><b>Set the clock</b>On cron-job.org open “Create cronjob”, press “Import from cURL” and paste this line. It holds your key, so show it to nobody. Check the time zone, do a test run, and save.<div class=\"cmd\"><span>python ring.py you/your-repo night-shift.yml --line</span><button>Copy</button></div></li>",
- "know": "<div><h3>What does it cost?</h3><p>Nothing for this project. GitHub Actions is free for public repositories, and private ones get a number of free minutes each month. Claude’s free chat has a usage limit. cron-job.org is free.</p></div><div><h3>Does Claude work every night?</h3><p>No. Claude writes the code once. After that only GitHub and the clock work.</p></div><div><h3>401, 403, 404 or 422?</h3><p>401: the token is wrong or old. 403: it has no “Actions: Read and write”. 404: a wrong name, or no access. 422: a wrong branch, or no <code>workflow_dispatch</code> in the file.</p></div><div><h3>Is the key safe there?</h3><p>It is stored on another website, so give it few rights. It can start or stop workflows in this one repository, but not edit files. If it is lost, delete it on GitHub at once.</p></div><div><h3>Is cron-job.org always on time?</h3><p>It gives no guarantee, and we did not measure it. We measured our own request: the job started after 4 to 7 seconds. Pick a minute like 06:07, not 06:00.</p></div><div><h3>Can I do it on a phone?</h3><p>You can change the files on GitHub in a browser. Testing the key with <code>ring.py</code> needs Python, so a laptop is easier.</p></div><div><h3>Which websites may I check?</h3><p>Your own, or ones you look after. Once a day is enough.</p></div><div><h3>What did you test?</h3><p>The program, its tests and the request to GitHub are tested for real. The steps on cron-job.org come from its documentation and its open source code, so a button may look a little different.</p></div>",
- "github": "Code, the prompt, 24 tests and the README, under the MIT licence.",
- "turn": "Add one more job to the night shift: a list of broken links, or a daily copy of an important file. Then share what you built.",
- "share": "A daily job that runs while you sleep, with Claude, GitHub and cron-job.org: ",
- "needs": "Python 3.10+, a GitHub account",
- "seconds": 433
+ "run_lead": "Three websites and four mornings. Change what happens, then see on which morning the phone rings. Nothing to install.",
+ "setup": "<li><b>Get the kit</b><a href=\"files/claude-github-automation.zip\">Download the ZIP</a> (small, only this project) and extract it. You need VS Code and Python 3.9 or newer.</li>\n<li><b>Get ready</b>Double-click <code>start_here.bat</code>. On Mac and Linux: <code>sh start_here.sh</code>.</li>\n<li><b>Start the practice internet</b>In VS Code: File, Open Folder, <code>build_it</code>. Then open a second terminal with the plus sign.<div class=\"cmd\"><span>python practice_web.py</span><button>Copy</button></div></li>\n<li><b>Type a step</b>Make a new file <code>my_watch.py</code>, type the step, and run it in the second terminal. Break a website with the buttons.<div class=\"cmd\"><span>python my_watch.py</span><button>Copy</button></div></li>\n<li><b>Check it</b>Six invented mornings. 6 of 7 means right, 7 of 7 means that you solved the challenge too.<div class=\"cmd\"><span>python check_me.py</span><button>Copy</button></div></li>\n<li><b>GitHub and the bell</b>Every click is in <code>READ_ME_FIRST.txt</code>: the repository, the file <code>night.yml</code>, the small token, and cron-job.org.<div class=\"cmd\"><span>python ring.py you/your-repo</span><button>Copy</button></div></li>",
+ "know": "<div><h3>What does it cost?</h3><p>Nothing for this project. GitHub Actions is free for public repositories, and private ones get a number of free minutes each month. Claude’s free chat has a usage limit. cron-job.org is free.</p></div><div><h3>Why not GitHub’s own clock?</h3><p>Five daily jobs of ours, 26 December to 2 January: every run was 4 to 9 hours late. Yours can be faster.</p></div><div><h3>401, 403, 404 or 422?</h3><p>401: the token is wrong or old. 403: it has no “Actions: Read and write”. 404: a wrong name, or no access. 422: no <code>workflow_dispatch</code>, or a branch that is not main.</p></div><div><h3>A message is no proof</h3><p>Open the page yourself first. Some hosting firms refuse a computer of GitHub for a while. It happened to us in the first run.</p></div><div><h3>Is the token safe there?</h3><p>It lies at another website. So it may do only one thing in one repository, and it has an end date. Lost? Delete it on GitHub at once.</p></div>",
+ "github": "The kit, the file of every step, the practice internet, the checker and its tests. The larger version with certificates and a report is there, too.",
+ "turn": "Let the night watch bring good news, too: this website is fine again.",
+ "share": "20 lines of Python watch my websites while I sleep: ",
+ "needs": "VS Code and Python 3.9+. Later free accounts at GitHub and cron-job.org",
+ "seconds": 446
 }

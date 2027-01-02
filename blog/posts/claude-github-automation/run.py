@@ -1,18 +1,14 @@
-# Pretend internet: the page that each address gives back. Break something, then run it again.
-pages = {
-    "home": (200, "Python for AI: learn step by step"),
-    "blog": (200, "Tips for Learners"),
-    "shop": (200, "Just a moment..."),      # 200, but not the page we want!
-    "old":  (404, ""),
-}
-must_have = {"home": "Python for AI", "blog": "Tips", "shop": "Our prices", "old": "Welcome"}
-last_time = {"home": True, "blog": True, "shop": True, "old": False}      # yesterday
+# What the phone says on four mornings. fine, sale, silent: change them
+mornings = [
+    {"Shop": "fine", "School": "fine", "Blog": "fine"},
+    {"Shop": "sale", "School": "fine", "Blog": "fine"},
+    {"Shop": "sale", "School": "silent", "Blog": "fine"},
+    {"Shop": "fine", "School": "silent", "Blog": "fine"},
+]
 
-news = []
-for name, (status, text) in pages.items():
-    fine = status == 200 and must_have[name] in text
-    print("OK " if fine else "BAD", name, status)
-    if fine != last_time[name]:
-        news.append(name + (" is back" if fine else " has a problem"))
-
-print("Message:", ", ".join(news) if news else "none, because nothing changed")
+before = []
+for day, sites in enumerate(mornings, 1):
+    bad = [name for name, state in sites.items() if state != "fine"]
+    news = [name for name in bad if name not in before]
+    print("Morning", day, "-", "message: " + ", ".join(news) if news else "the phone is silent")
+    before = bad
