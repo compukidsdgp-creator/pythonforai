@@ -2,6 +2,18 @@
 
 Part 3 of the series "Business automation for freelancers". A customer writes to the invented clothing shop on WhatsApp. An AI on your own computer picks one of the answers that the owner wrote, or calls a person. It never writes to a customer itself.
 
+## Build it with the video
+
+The folder `build_it` is the small version that you type yourself: my_bot.py. You need Python 3.12, VS Code and Ollama (model `gemma4:e2b`). Start with `start_here.bat` (Windows) or `sh start_here.sh`; the file of every step is in `build_it/steps`.
+
+```
+python practice_chat.py        # talk to your bot, no Meta account
+python check_me.py             # 7 checks, the last one is the challenge
+python whatsapp.py             # the official door, needs a Meta account (see READ_ME_FIRST.txt)
+```
+
+The rest of this page is about the bigger version in this folder.
+
 ## Try it without Meta, free
 
 You need Python 3.11 or newer and [Ollama](https://ollama.com) with `ollama pull qwen3.5:4b` (3.3 GB).

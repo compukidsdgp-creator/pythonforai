@@ -5,6 +5,18 @@ Say "जार्विस, मेरा रिज़्यूमे खोल�
 
 **One rule:** it only opens things. It has no code that deletes, sends, buys or switches off. It can hear a word wrongly, and somebody on TV can say its name too.
 
+## Build it with the video
+
+The folder `build_it` is the small version that you type yourself: my_hands.py and three lines in my_jarvis.py. You need Python 3.12, VS Code and a microphone. Start with `start_here.bat` (Windows) or `sh start_here.sh`; the file of every step is in `build_it/steps`.
+
+```
+python my_hands.py             # try it with the keyboard
+python my_jarvis.py            # Jarvis with ears, voice and hands
+python check_me.py             # checks your code, the last one is the challenge
+```
+
+The rest of this page is about the bigger version in this folder.
+
 ## Try it without a microphone
 
 You need Python 3.10 to 3.13.

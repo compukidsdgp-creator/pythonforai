@@ -10,10 +10,10 @@ views={}
 if f.exists() and V:
     t={s['id']:s for s in json.load(open(f))['scenes']}
     at=lambda s,i,q,d=1.9: round(t[s]['steps'][i]+min(t[s]['lens'][i]*q,max(0,t[s]['lens'][i]-d))-t[s]['start'],1)
-    views={k:[f"{v[0]}+{at(*v[:3])}",v[3],1.8] for k,v in V.items()}
+    if all(v[0] in t for v in V.values()): views={k:[f"{v[0]}+{at(*v[:3])}",v[3],1.8] for k,v in V.items()}
 END="पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
 rs=[
-dict(n=1,kind="mistake",title="One line in the wrong place ⏳ #shorts",text="The customer waits for an AI that he does not need. Move one line, and the answer comes at once.",tags=["python","streamlit","ai","pythonmistakes","webdevelopment"],
+dict(n=1,gap=0.26,kind="mistake",title="One line in the wrong place ⏳ #shorts",text="The customer waits for an AI that he does not need. Move one line, and the answer comes at once.",tags=["python","streamlit","ai","pythonmistakes","webdevelopment"],
  say=["सेंड दबाया, और ग्राहक इंतज़ार करता रहा!","कोड में कोई एरर नहीं। हर लाइन सही है।","पर जवाब से पहले ए-आई सोच रहा है।","और ग्राहक को ए-आई से कुछ चाहिए ही नहीं।","इलाज, जवाब वाली लाइन ऊपर ले जाइए।","सेव, जवाब, और तब सोचना।","अब जवाब उसी पल आता है।",END],
  screen=["Send… and silence","No error at all","The AI thinks first","Who waits for whom?","Move one line up","Save, answer, think","Answer at once ✓","Full video + free code"],
  shots=[["wait"],["code3"],["code3b"],["map"],["code4"],["rule"],["fast"],["phone"]]),

@@ -6,6 +6,19 @@ Part 1 of the series "Business automation for freelancers". An invented clothing
 form.py  ->  1 save  ->  2 instant reply  ->  3 AI sorts in the background  ->  board.py and remind.py
 ```
 
+## Build it with the video
+
+The folder `build_it` is the small version that you type yourself: my_form.py and my_board.py. You need Python 3.12, VS Code and Ollama (model `gemma4:e2b`). Start with `start_here.bat` (Windows) or `sh start_here.sh`; the file of every step is in `build_it/steps`.
+
+```
+streamlit run my_form.py      # your form, steps 1 to 4
+python practice.py             # invented enquiries
+streamlit run my_board.py     # your board, steps 5 and 6, in a second terminal
+python check_me.py             # 7 checks, the last one is the challenge
+```
+
+The rest of this page is about the bigger version in this folder.
+
 ## Try it (no email account needed)
 
 You need Python 3.11 or newer and [Ollama](https://ollama.com). The AI model is a download of 3.3 GB.

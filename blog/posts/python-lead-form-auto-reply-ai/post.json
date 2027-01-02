@@ -87,71 +87,71 @@
    "Send, and then silence"
   ],
   [
-   21,
+   22,
    "See it working"
   ],
   [
-   41,
+   45,
    "Get ready"
   ],
   [
-   62,
+   67,
    "Step 1: the form"
   ],
   [
-   88,
+   94,
    "The complete flow"
   ],
   [
-   105,
+   112,
    "Step 2: save it"
   ],
   [
-   132,
+   140,
    "Step 3: the AI reads"
   ],
   [
-   159,
+   168,
    "Who waits for whom?"
   ],
   [
-   176,
+   186,
    "Step 4: answer first"
   ],
   [
-   206,
+   219,
    "Step 5: the board"
   ],
   [
-   237,
+   251,
    "The AI calls a wrong number hot"
   ],
   [
-   256,
+   273,
    "Step 6: you decide"
   ],
   [
-   280,
+   299,
    "Is it really right?"
   ],
   [
-   295,
+   315,
    "If it does not work"
   ],
   [
-   312,
+   333,
    "One enquiry from the inside"
   ],
   [
-   332,
+   356,
    "Another shop"
   ],
   [
-   357,
+   382,
    "Your turn"
   ],
   [
-   378,
+   403,
    "The next step"
   ]
  ],
@@ -162,5 +162,5 @@
  "turn": "Somebody presses Send without a word. Do not save an empty message.",
  "share": "A form that answers the customer first, and lets a free AI sort: ",
  "needs": "VS Code, Python 3.12, Ollama (all free)",
- "seconds": 394
+ "seconds": 420
 }

@@ -2,6 +2,19 @@
 
 Part 2 of the series "Business automation for freelancers". The invented clothing shop gets a diary of its customers: one card for each person with the whole story, one next step with a day for each open deal, and a list for today. New customers come from the lead form, or you add them by hand. Free, on your own computer.
 
+## Build it with the video
+
+The folder `build_it` is the small version that you type yourself: my_diary.py. You need Python 3.10 or newer and VS Code. No AI and no account. Start with `start_here.bat` (Windows) or `sh start_here.sh`; the file of every step is in `build_it/steps`.
+
+```
+streamlit run my_diary.py     # your diary
+python practice.py             # eight invented customers
+python morning.py              # today's list on the practice phone
+python check_me.py             # 7 checks, the last one is the challenge
+```
+
+The rest of this page is about the bigger version in this folder.
+
 ## Try it
 
 You need Python 3.11 or newer.
