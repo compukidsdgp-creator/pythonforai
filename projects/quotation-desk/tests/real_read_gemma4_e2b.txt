@@ -1,0 +1,30 @@
+gemma4:e2b OK    [['kurta', 'M', 20], ['kurta', 'L', 40]] | 60 kurte chahiye school ke liye, 20 M aur 40 L | [] 7.3
+gemma4:e2b OK    [['t-shirt', 'M', 50], ['t-shirt', 'L', 50]] | 100 T-shirts chahiye, 50 M aur 50 L | [] 3.0
+gemma4:e2b MISSED [['t-shirt', 'M', 100], ['t-shirt', 'L', 50]] | Need 100 T-shirts, 50 M, 50 L, before Friday | [] 3.3
+gemma4:e2b OK    [['t-shirt', 'S', 30], ['t-shirt', 'M', 40], ['t-shirt', 'L', 30]] | college fest: 100 tshirt, 30 S, 40 M, 30 L | [] 4.0
+gemma4:e2b OK    [['dupatta', 'red', 12]] | 12 dupatta red | [] 2.3
+gemma4:e2b OK    [['kurta', 'L', 5], ['dupatta', '', 5]] | 5 kurta L aur 5 dupatta | [] 3.1
+gemma4:e2b OK    [['school shirt', '32', 30], ['school shirt', '34', 50]] | 80 school shirts, size 32: 30, size 34: 50 | [] 3.1
+gemma4:e2b OK    [['t-shirt', 'M', 25], ['t-shirt', 'XL', 15]] | mujhe 25 t-shirt M aur 15 t-shirt XL chahiye 10 March tak | [] 3.0
+gemma4:e2b OK    [['kurta', 'M', 3]] | 3 kurte M | [] 2.1
+gemma4:e2b OK    [['kurta', 'M', 45], ['kurta', 'L', 30], ['kurta', 'XL', 15]] | total 90 kurte, 45 M, 30 L, 15 XL | ['45: is it the total? Then it is counted twice'] 3.9
+gemma4:e2b FOUND [['kurta', '10 M', 1], ['kurta', '10 L', 1], ['kurta', '10 XL', 1]] | kurta 10 M 10 L 10 XL | ['1 is not in the message', '1 is not in the message', '1 is not in the message'] 3.9
+gemma4:e2b OK    [['t-shirt', 'safed', 50], ['t-shirt', 'kaali', 50]] | 50 t-shirt safed aur 50 kaali | [] 3.1
+gemma4:e2b OK    [['kurta', 'L', 20]] | Hello, 20 kurtas size L for our staff, deliver by 12 January | [] 2.3
+gemma4:e2b FOUND [['dupatta', 'darjan', 1]] | do darjan dupatta | ['1 is not in the message'] 2.3
+gemma4:e2b OK    [['t-shirt', 'short', 24]] | 2 dozen t-shirts | ['24 is not in the message'] 2.1
+gemma4:e2b MISSED [['kurta', 'aadhe M aadhe L', 60]] | 60 kurte, aadhe M aadhe L | [] 2.3
+gemma4:e2b FOUND [['school shirt', '28', 15], ['t-shirt', '30', 10], ['t-shirt', '32', 5]] | 15 school shirt size 28, 10 size 30, 5 size 32 | ['15: is it the total? Then it is counted twice'] 5.7
+gemma4:e2b OK    [['t-shirt', 'M', 80], ['t-shirt', 'L', 80], ['t-shirt', 'XL', 40]] | 200 T-shirts for a run. 80 M, 80 L, 40 XL | [] 4.0
+gemma4:e2b OK    [['kurta', 'XL', 1]] | ek kurta XL | ['1 is not in the message'] 2.0
+gemma4:e2b OK    [['kurta', 'M', 20], ['kurta', 'L', 20], ['dupatta', '', 10]] | 40 kurta: 20 M + 20 L, aur 10 dupatta | [] 4.1
+gemma4:e2b OK    [['t-shirt', 'M', 30]] | 10 caps aur 30 t-shirt M | [] 2.3
+gemma4:e2b OK    [['t-shirt', 'medium', 60], ['t-shirt', 'large', 60]] | hume 120 t-shirt chahiye, 60 medium 60 large | [] 3.0
+gemma4:e2b OK    [['kurta', 'M', 35], ['kurta', 'L', 15]] | 35 kurta M, 15 kurta L | [] 3.4
+gemma4:e2b OK    [['school shirt', 'size 30', 75], ['school shirt', 'size 32', 75]] | school ke liye 150 shirt, 75 size 30 aur 75 size 32 | [] 3.5
+gemma4:e2b FOUND [['dupatta', '8 laal', 1], ['dupatta', '7 neela', 1]] | dupatta 8 laal 7 neela | ['1 is not in the message', '1 is not in the message'] 3.2
+gemma4:e2b OK    [['kurta', '9', 9]] | 6 kurta. nahi, 9 kurta | [] 2.2
+gemma4:e2b FOUND [['t-shirt', 'L', 1]] | rate kya lagega 55 t-shirt L ka | ['1 is not in the message'] 2.2
+gemma4:e2b FOUND [['kurta', '18 M', 1], ['kurta', '22 L', 1]] | Bhaiya 18 M aur 22 L kurta | ['1 is not in the message', '1 is not in the message'] 3.1
+gemma4:e2b OK    [['t-shirt', 'short', 30]] | 30 t-shirt chahiye 499 se kam mein | [] 2.2
+gemma4:e2b OK    [['kurta', 'M', 25], ['kurta', 'L', 25], ['dupatta', '', 50]] | 50 kurte, 25 M, 25 L. Aur 50 dupatta | ['50: is it the total? Then it is counted twice'] 4.1

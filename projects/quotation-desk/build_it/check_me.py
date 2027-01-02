@@ -6,7 +6,7 @@ import types
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-NAMES = ["The price follows the number of pieces", "Every line has its amount, and the total is right", "20 M and 40 L are 60 pieces: one price for both", "Two products are not mixed", "A number that the customer never wrote is found", "A total that was counted, too, is found", "CHALLENGE: below 1,500 rupees the delivery costs 40"]
+NAMES = ["The price follows the number of pieces", "Every line has its amount, and the total is right", "20 M and 40 L are 60 pieces: one price for both", "Two products are not mixed", "A number that the customer never wrote is found", "A number that the AI left out is found", "CHALLENGE: below 1,500 rupees the delivery costs 40"]
 PRICES = {"kurta": {1: 500, 5: 450, 50: 400}, "scarf": {1: 1600, 10: 1500}}
 
 
@@ -69,9 +69,10 @@ def results(here=HERE):
         add(total == 3 * 500 + 9 * 1600, "Kurtas and scarves are counted together. The if p == product is missing")
         if not callable(getattr(m, "doubts", None)):
             return rest("There is no def doubts(items, message): in it yet")
-        fine = [m.doubts([("kurta", "M", 20), ("kurta", "L", 40)], "60 kurte, 20 M aur 40 L"), m.doubts([("kurta", "", 7)], "7 kurte")]
-        add(m.doubts([("kurta", "M", 20), ("kurta", "L", 400)], "20 M aur 40 L") and not any(fine), "A right message gives a warning, too" if any(fine) else "for n in read if n not in said")
-        add(m.doubts([("kurta", "", 100), ("kurta", "M", 50), ("kurta", "L", 50)], "100 kurte, 50 M aur 50 L") and not any(fine), "if the biggest number is as big as all the others together: max(read) * 2 == sum(read)")
+        fine = [m.doubts([("kurta", "M", 20), ("kurta", "L", 40)], "60 kurte, 20 M aur 40 L"), m.doubts([("kurta", "size 32", 7)], "7 kurte size 32")]
+        add(m.doubts([("kurta", "M", 20), ("kurta", "L", 400)], "20 M aur 40 L") and not any(fine), "A right message gives a warning, too. Is the total allowed: and n != total ?" if any(fine) else "for n in read if n not in said")
+        lost = m.doubts([("t-shirt", "M", 100), ("t-shirt", "L", 50)], "100 T-shirts, 50 M, 50 L")
+        add(lost and len(lost) == 1 and not any(fine), "The customer wrote 50 twice, the table has it once: said.count(n) > read.count(n)" if not lost else "One warning for one number: for n in set(said)")
         small, big = m.quote([("kurta", "M", 2)]), m.quote([("kurta", "M", 3)])
         add(small[1] == 1040 and big[1] == 1500 and len(small[0]) == 2, 'Is the sum below 1500? Then one more row: ["delivery", "", 1, 40, 40]. Exactly 1500 is free')
     except Exception:

@@ -22,9 +22,9 @@ def quote(items):
 
 
 def doubts(items, message):
-    said = [int(n) for n in re.findall(r"\d+", message)]
-    read = [pieces for product, size, pieces in items]
+    said = re.findall(r"\d+", message)
+    read = re.findall(r"\d+", str(items))
+    total = str(sum(pieces for product, size, pieces in items))
     wrong = [f"{n} is not in the message" for n in read if n not in said]
-    if len(read) > 2 and max(read) * 2 == sum(read):
-        wrong.append(f"{max(read)}: is it the total? Then it is counted twice")
+    wrong += [f"{n} is not in the table" for n in set(said) if said.count(n) > read.count(n) and n != total]
     return wrong

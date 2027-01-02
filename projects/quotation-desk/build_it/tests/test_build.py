@@ -79,7 +79,7 @@ def test_the_page(tmp_path, monkeypatch):
     sys.path.insert(0, str(tmp_path))
     try:
         import ai as mine
-        mine.read = lambda text: [["kurta", "", 100], ["kurta", "M", 50], ["kurta", "L", 50]] if "100" in text else [["kurta", "M", 20], ["kurta", "L", 40]]
+        mine.read = lambda text: [["t-shirt", "M", 100], ["t-shirt", "L", 50]] if "100" in text else [["kurta", "M", 20], ["kurta", "L", 40]]
         t = AppTest.from_file(str(tmp_path / "page.py"), default_timeout=60).run()
         assert not t.exception
         t.text_input[0].input("Zoya")
@@ -88,9 +88,9 @@ def test_the_page(tmp_path, monkeypatch):
         assert not t.exception and not t.error and t.header[0].value == "Total ₹25,200"
         next(b for b in t.button if "yes" in b.label).click().run()
         assert not t.exception and "Zoya" in t.markdown[-1].value and "₹25,200" in t.markdown[-1].value and not t.header
-        t.text_area[0].input("100 kurte, 50 M aur 50 L")
+        t.text_area[0].input("Need 100 T-shirts, 50 M, 50 L, before Friday")
         t.button[0].click().run()
-        assert "counted twice" in t.error[0].value
+        assert t.error[0].value == "50 is not in the table" and t.header[0].value == "Total ₹30,000"
     finally:
         sys.path.remove(str(tmp_path))
         for m in ("ai", "my_quote", "orders", "paper", "prices"):
