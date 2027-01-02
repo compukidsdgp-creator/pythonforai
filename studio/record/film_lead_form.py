@@ -63,6 +63,8 @@ def browser(port=8501):
     time.sleep(1)
     web.place("Edge", X, 1920 - X)
     time.sleep(1)
+    web.page()
+    key("ctrl+0", .5)
     web.zoom(3)
     time.sleep(1.5)
     event(f"page {port}", rect=js("[screenX,screenY,outerWidth,outerHeight,innerWidth,innerHeight,devicePixelRatio]"))
@@ -105,11 +107,23 @@ def messages():
     return [json.loads(x)[1] for x in boxes[-1].read_text(encoding="utf-8").splitlines()] if boxes else []
 
 
+def what_hangs():
+    """Where does the page stand still?"""
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "py-spy"])
+    import psutil
+    for p in psutil.process_iter(["name", "cmdline"]):
+        line = " ".join(p.info["cmdline"] or [])
+        if "streamlit" in line or "practice_phone" in line:
+            print(p.pid, line, subprocess.run(["py-spy", "dump", "--pid", str(p.pid)], capture_output=True, text=True).stdout[-3500:], flush=True)
+    print(subprocess.run(["ollama", "ps"], capture_output=True, text=True, encoding="utf-8", errors="replace").stdout, [str(x) for x in Path(tempfile.gettempdir()).glob("tmp*/inbox.txt")], tempfile.gettempdir(), flush=True)
+
+
 def phone(name, count, wait=4):
     begin = time.time()
     while len(messages()) < count:
         if time.time() - begin > 150:
             shot("problem")
+            what_hangs()
             raise SystemExit("no message came")
         time.sleep(.05)
     event(f"{name}: sent")
