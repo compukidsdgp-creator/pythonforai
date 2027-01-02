@@ -2,7 +2,7 @@ import os
 import my_files
 
 APPS = {"नोटपैड": "notepad.exe", "कैलकुलेटर": "calc.exe", "पेंट": "mspaint.exe"}
-OPEN = ["खोलो", "दिखाओ", "चलाओ"]
+OPEN = ["खोलो", "खुलो", "दिखाओ", "चलाओ"]
 NO = ["मत", "नहीं"]
 
 

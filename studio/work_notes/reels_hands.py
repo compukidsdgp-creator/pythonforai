@@ -21,8 +21,8 @@ dict(n=2,kind="trick",title="Hindi word, English file name 🤯 #shorts",text="T
  say=["फ़ाइल वहीं है, पर पाइथन को मिलती नहीं!","मैंने हिंदी में कहा, मेरा रिज़्यूमे खोलो।","फ़ाइल का नाम अंग्रेज़ी में है।","पाइथन के लिए एक भी अक्षर एक जैसा नहीं।","पर बोलिए, तो दोनों की आवाज़ एक है।","तो अक्षर नहीं, आवाज़ मिलाइए।","मिल गई! और गाना भी ऐसे ही मिलता है।",END],
  screen=["The file is there. Python?","“मेरा रिज़्यूमे खोलो”","Name: Resume.pdf","Not one letter is the same","But the same sound","Compare the sound","Found! Songs, too","Full video + free code"],
  shots=[["miss"],["ask"],["two"],["two2"],["same"],["code"],["files"],["song"]]),
-dict(n=3,kind="hook",title="My voice opens my apps 🎙️ #shorts",text="Twenty-one lines of Python: apps, files and songs open when you say so. Free, on your own computer.",tags=["python","jarvis","automation","learnpython","voicecontrol"],
- say=["बोलिए, और लैपटॉप ख़ुद खोल देगा!","कैलकुलेटर खोलो। और खुल गया।","मेरा रिज़्यूमे खोलो। वो भी मिल गया।","बारिश वाला गाना चलाओ। और गाना बज गया।","एक सूची, एक फ़ंक्शन, और आपकी आवाज़।","और यह कुछ भी डिलीट नहीं कर सकता।","सिर्फ़ इक्कीस लाइनें, आप ख़ुद लिख सकते हैं।",END],
- screen=["Say it, and it opens","“Open the calculator”","“Open my resume”","“Play the rain song”","One list, one function","It can never delete","Only 21 lines","Full video + free code"],
+dict(n=3,kind="hook",title="My voice opens my apps 🎙️ #shorts",text="Twenty-two lines of Python: apps, files and songs open when you say so. Free, on your own computer.",tags=["python","jarvis","automation","learnpython","voicecontrol"],
+ say=["बोलिए, और लैपटॉप ख़ुद खोल देगा!","कैलकुलेटर खोलो। और खुल गया।","मेरा रिज़्यूमे खोलो। वो भी मिल गया।","बारिश वाला गाना चलाओ। और गाना बज गया।","एक सूची, एक फ़ंक्शन, और आपकी आवाज़।","और यह कुछ भी डिलीट नहीं कर सकता।","सिर्फ़ बाईस लाइनें, आप ख़ुद लिख सकते हैं।",END],
+ screen=["Say it, and it opens","“Open the calculator”","“Open my resume”","“Play the rain song”","One list, one function","It can never delete","Only 22 lines","Full video + free code"],
  shots=[["calc"],["calc2"],["files"],["song"],["list"],["safe"],["code21"],["files2"]])]
 json.dump(dict(id="pfa_jarvis_control",views=views,reels=rs),open(R/'studio/reels/pfa_jarvis_control.json','w'),ensure_ascii=False,indent=1)

@@ -8,7 +8,7 @@ VID, NAMES = "pfa_jarvis_control", ["One app", "A list", "Your voice", "Say no",
 exec((Path(__file__).resolve().parent / "film_page.py").read_text(encoding="utf-8"))
 KIT = HERE.parent / "projects/jarvis-control/build_it"
 FINAL = (KIT / "steps/step6_sound.py").read_text(encoding="utf-8").rstrip("\n").split("\n")
-assert sum(1 for x in FINAL if x.strip()) + 2 == 21 and F.log["final_code"].strip() == "\n".join(FINAL).strip()
+assert sum(1 for x in FINAL if x.strip()) + 3 == 22 and F.log["final_code"].strip() == "\n".join(FINAL).strip()
 ALL, CODE, FACE, TERM = [0, 0, 1920], [0, 62, 1160], [1100, 370, 820], [0, 486, 900]
 LEAD = 1.2                                                     # cut_hands.py puts this silence before every answer
 
@@ -55,7 +55,7 @@ FL = flow_.Flow(SAY, {"you": (200, 300, "🗣️", "You", "one sentence", YEL), 
 S.append(scene("hook", full("hook", talk("hook", 0, "3b") + piece("hook", 2, at("3b: answered"), at("3b: answered") + 5, ALL, share=(0, .3)) + piece("hook", 2, at("a3: question ends"), at("a3: answered"), ALL, "ऐप", share=(0, .4)), g(0, d=0)) +
     f'<div class="order" {g(0, d=.1, until=2)}>“Do <b>NOT</b> open Notepad”</div><div class="stamp" {pop(1, d=LEAD)}>He opened it!</div>' + f'<div class="order" {pop(2, "हाथ")}>Today: hands for Jarvis, and <b>a stop</b></div>'))
 S.append(INTRO)
-S.append(scene("live", full("live", talk("live", 0, "a1") + hold(2, at("a1: answered") + 2, ALL), g(0, d=0)) + f'<div class="pair" {pop(2, "अंग्रेज़ी")}><span>the file<b>Resume.pdf</b></span><i>?</i><span>he heard<b>{[x["text"] for e in F.log["events"] if e["name"] == "a1: answered" for x in e["said"] if x["who"] == "You"][0]}</b></span></div>' + f'<div class="order" style="top:auto;bottom:100px" {pop(2, "इक्कीस")}>You type it: <b>21 lines</b></div>'))
+S.append(scene("live", full("live", talk("live", 0, "a1") + hold(2, at("a1: answered") + 2, ALL), g(0, d=0)) + f'<div class="pair" {pop(2, "अंग्रेज़ी")}><span>the file<b>Resume.pdf</b></span><i>?</i><span>he heard<b>{[x["text"] for e in F.log["events"] if e["name"] == "a1: answered" for x in e["said"] if x["who"] == "You"][0]}</b></span></div>' + f'<div class="order" style="top:auto;bottom:100px" {pop(2, "बाईस")}>You type it: <b>22 lines</b></div>'))
 
 need = lambda y, ic, t, p, a: f'<div class="need" style="top:{y}px;z-index:11" {a}><span>{ic}</span><div>{t}<small>{p}</small></div></div>'
 S.append(scene("ready", full("ready", piece("ready", 0, at("0: folder") - .5, at("0: folder") + 3, ALL, "ज़िप", share=(0, .2)) + piece("ready", 0, at("0: start"), at("0: ready") + 1, ALL, "स्टार्ट", share=(0, .5)), g(0, w="ज़िप", until=1)) + need(90, "🐍", "Python 3.12 and VS Code", "free. In the Python setup tick “Add python.exe to PATH”", g(0, w="पाइथन", until=1, fx="pop")) +
@@ -76,7 +76,7 @@ S.append(scene("two", FL.here("hands", "apps") + left("two", piece("two", 0, T2,
 
 # ---- step 3
 S.append(scene("three", FL.here("ears", "jar", "hands") + left("three", piece("three", 0, at("3: typing"), at("3: typed"), CODE, share=(0, .4)) + piece("three", 0, at("3j: typing"), at("3j: typing") + (at("3j: typed") - at("3j: typing")) * .4, CODE, "ऊपर", share=(0, .28)) + piece("three", 1, at("3j: typing") + (at("3j: typed") - at("3j: typing")) * .4, at("3j: typed"), CODE, share=(0, .7))) +
-    full("three", piece("three", 2, at("3: run") - 1, at("3: listens"), ALL) + talk("three", 3, "3a") + hold(5, at("3a: answered") + 1.5, ALL), g(2, d=0)) + n1(60, f"delete the line<br>{mono('print(do(...))')}", 0, "हटाइए", 1, RED) + n1(240, f"{mono('code my_jarvis.py')}<br>opens the other file", 0, "खोलिए", 1, YEL) + n1(420, mono("import my_hands"), 0, "इम्पोर्ट", 1, GRN, 44) + n1(60, f"{mono('my_hands.do(text)')}<br>first ask the hands", 1, "हाथों", 2, GRN) + n1(240, f"{mono('or')}<br>nothing came back? Then this", 1, "ऑर", 2, YEL) +
+    full("three", piece("three", 2, at("3: run") - 1, at("3: listens"), ALL) + talk("three", 3, "3a") + hold(5, at("3a: answered") + 1.5, ALL), g(2, d=0)) + n1(60, f"delete the line<br>{mono('print(do(...))')}", 0, "हटाइए", 1, RED) + n1(240, f"{mono('code my_jarvis.py')}<br>opens the other file", 0, "खोलिए", 1, YEL) + n1(420, mono("import my_hands"), 0, "इम्पोर्ट", 1, GRN, 44) + n1(60, f"{mono('my_hands.do(text)')}<br>first ask the hands", 1, "हाथों", 2, GRN) + n1(240, f"{mono('or')}<br>nothing came back? Then this", 1, "ऑर", 2, YEL) + n1(420, f"{mono('ears.HINT')}<br>what you will often say.<br>Without it: नोटपेट", 1, "हिंट", 2, CYA) +
     note(60, mono("python my_jarvis.py"), pop(2, d=.2, u=3), YEL, x=1130, w=740, size=42) + note(60, "By your own voice ✓", pop(5, d=.1), GRN, x=1130, w=740, size=52) + listing("steps/my_jarvis_with_hands.py", g(5, d=round(LEN["three", 5] - .3, 2)), "my_jarvis.py", more="width:1920px!important") + PT, 3))
 
 # ---- he does the opposite: why?

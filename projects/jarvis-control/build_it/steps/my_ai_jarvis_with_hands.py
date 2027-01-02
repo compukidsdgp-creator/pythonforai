@@ -1,4 +1,4 @@
-"""The Jarvis of the first video, with the AI, and now with hands. New: import my_hands, and the two lines below else."""
+"""The Jarvis of the first video, with the AI, and now with hands. New: import my_hands, ears.HINT, and the two lines below else."""
 import mouth
 import my_hands
 import ears
@@ -11,6 +11,8 @@ TIME = ["समय", "टाइम"]
 OPEN = ["यूट्यूब", "यूटयूब", "youtube"]
 DATE = ["तारीख", "तारीख़", "डेट"]
 RULE = "तुम्हारा नाम जार्विस है। आसान हिंदी में, दो छोटे वाक्यों में जवाब दो।"
+
+ears.HINT = "जार्विस, नोटपैड खोलो। रिज़्यूमे खोलो।"
 
 while True:
     text = ears.listen()

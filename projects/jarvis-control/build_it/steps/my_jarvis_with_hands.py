@@ -5,6 +5,8 @@ import my_hands
 import webbrowser
 from datetime import datetime
 
+ears.HINT = "जार्विस, नोटपैड खोलो। रिज़्यूमे खोलो।"
+
 while True:
     text = ears.listen()
     face.show("You", text)
