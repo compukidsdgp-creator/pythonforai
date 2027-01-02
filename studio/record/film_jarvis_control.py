@@ -168,6 +168,7 @@ def open_file(file, name):
 
 def start_here():
     env = {k: v for k, v in os.environ.items() if k not in ("CI",)}
+    before = windows()                                         # never close what was there before: one of them is the rented computer's own window
     subprocess.Popen(["explorer", str(win.WORK)])
     time.sleep(5)
     see("0: folder", 3)
@@ -184,7 +185,7 @@ def start_here():
     see("0: ready", 5)
     subprocess.run(["taskkill", "/F", "/FI", "WINDOWTITLE eq Get ready*"], capture_output=True)
     subprocess.run(["taskkill", "/F", "/T", "/FI", "WINDOWTITLE eq My Jarvis"], capture_output=True)
-    put_away({})
+    put_away(before)
     time.sleep(2)
 
 
