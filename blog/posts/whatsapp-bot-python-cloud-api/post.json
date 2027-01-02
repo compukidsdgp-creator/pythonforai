@@ -8,13 +8,13 @@
  "card": "It answers in the owner’s words, and calls a person for a complaint.",
  "thumb_alt": "Thumbnail: a WhatsApp bot in Python that knows when to call a person",
  "category": "Projects",
- "tech": "FastAPI",
+ "tech": "Ollama",
  "stack": [
   "Python",
   "Ollama",
   "WhatsApp Cloud API"
  ],
- "level": "For beginners. You type every line. No Meta account at the beginning: our own practice chat is in the kit.",
+ "level": "For beginners. You type every line of the bot. The AI, the phone and the door to WhatsApp are ready files, and so is our own practice chat.",
  "project": "projects/whatsapp-desk/build_it",
  "files": [
   "steps/step1_hello.py",
@@ -99,68 +99,68 @@
    "Step 1: one answer"
   ],
   [
-   87,
+   92,
    "The complete flow"
   ],
   [
-   105,
+   110,
    "Step 2: your answers"
   ],
   [
-   142,
+   149,
    "Step 3: the AI picks"
   ],
   [
-   175,
+   182,
    "The torn kurta"
   ],
   [
-   201,
+   211,
    "Step 4: a person, first"
   ],
   [
-   236,
+   248,
    "Step 5: stop means stop"
   ],
   [
-   270,
+   282,
    "Is it really right?"
   ],
   [
-   287,
+   299,
    "Step 6: the official door"
   ],
   [
-   332,
+   344,
    "What does it cost?"
   ],
   [
-   358,
+   369,
    "If it does not work"
   ],
   [
-   372,
+   384,
    "Two messages from the inside"
   ],
   [
-   392,
+   404,
    "Another shop"
   ],
   [
-   419,
+   440,
    "Your turn"
   ],
   [
-   444,
+   465,
    "The next step"
   ]
  ],
  "run_lead": "Two checks at the official door: is it really from Meta, and did we have it already? Change a message and run it here.",
  "setup": "<li><b>Get the kit</b><a href=\"files/whatsapp-bot-python-cloud-api.zip\">Download the ZIP</a> (small, only this project) and extract it. You need VS Code, Python 3.12 and <a href=\"https://ollama.com\">Ollama</a>, all free. The AI model is several GB, only once.</li>\n<li><b>Get ready</b>Double-click <code>start_here.bat</code>. On Mac and Linux: <code>sh start_here.sh</code>. It says what is missing, and what to do.</li>\n<li><b>Type a step</b>In VS Code: File, Open Folder, <code>build_it</code>. Make the file <code>my_bot.py</code>, type step 1, and talk to it. After a change: close the chat, save, start it again.<div class=\"cmd\"><span>python practice_chat.py</span><button>Copy</button></div></li>\n<li><b>Check it</b>6 of 7 means right, 7 of 7 means that you solved the challenge too.<div class=\"cmd\"><span>python check_me.py</span><button>Copy</button></div></li>\n<li><b>The real WhatsApp</b>Needs an account at developers.facebook.com. Every step is in <code>READ_ME_FIRST.txt</code>. We tested this door with messages in Meta’s published format, not with a real business number.<div class=\"cmd\"><span>python whatsapp.py</span><button>Copy</button></div></li>",
- "know": "<div><h3>What does Meta charge?</h3><p>India, seen on 29 December 2026, before tax: a customer writes for free, your first 1,000 answers a month within 24 hours are free, then about 12 paise each. Look at <a href=\"https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing\">Meta’s page</a> before you plan.</p></div><div><h3>Why not a tool that scans a QR code?</h3><p>That is an unofficial door. WhatsApp’s terms do not allow it, and the number of the shop can be banned.</p></div><div><h3>How often does the AI pick right?</h3><p>45 invented messages on 2 January 2027: 38 right. 4 of the 7 wrong ones were complaints. Because of them the words of trouble come first now.</p></div><div><h3>What does a real shop still need?</h3><p>A computer that is always on, and a database for the customers who said STOP: the set is forgotten when the program ends. The code and the AI are free.</p></div>",
+ "know": "<div><h3>What does Meta charge?</h3><p>India, seen on 29 December 2026, before tax: a customer writes for free, your first 1,000 answers a month within 24 hours are free, then about 12 paise each. Look at <a href=\"https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing\">Meta’s page</a> before you plan.</p></div><div><h3>Why not a tool that scans a QR code?</h3><p>That is an unofficial door. WhatsApp’s terms do not allow it, and the number of the shop can be banned.</p></div><div><h3>How often does the AI pick right?</h3><p>45 invented messages on 2 January 2027: 38 right. 4 of the 7 wrong ones were complaints. Because of them the words of trouble come first now. A complaint with other words can still be missed: add the words of your customers.</p></div><div><h3>What does a real shop still need?</h3><p>A computer that is always on, and a database for the customers who said STOP: the set is forgotten when the program ends. Photos and voice notes only ring your phone. The code and the AI are free.</p></div>",
  "github": "The kit, the file of every step, the official door, the checker and its tests. The bigger desk with a database and a page for the shopkeeper is there, too.",
  "turn": "START brings a silent customer back. Where must the new lines stand?",
  "share": "A shop bot that answers in the owner’s words and calls a person for a complaint: ",
  "needs": "VS Code, Python 3.12, Ollama (all free)",
- "seconds": 463
+ "seconds": 483
 }

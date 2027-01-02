@@ -211,6 +211,8 @@ def lesson():
 
 
 if __name__ == "__main__":
+    import ctypes.wintypes  # noqa: F401
+    web.settings()
     os.environ.update(STREAMLIT_SERVER_HEADLESS="true", STREAMLIT_BROWSER_GATHER_USAGE_STATS="false", STREAMLIT_CLIENT_TOOLBAR_MODE="viewer")
     print(subprocess.run([sys.executable, "ai.py"], cwd=win.ROOT / "projects" / KIT, capture_output=True, text=True))        # the first answer of a model takes longer
     threading.Thread(target=win.helpers_first, daemon=True).start()
