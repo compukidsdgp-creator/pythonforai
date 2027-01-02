@@ -16,7 +16,7 @@ dict(n=2,kind="mistake",title="My Python robot sent 78 messages 😱 #shorts",te
  screen=["1 person, 78 messages!","It does not stop","Many pictures a second","Every picture: send","Remember the last one","20 seconds of quiet","One visit, one message","Full video + free code"],
  shots=[["floodphone"],["count"],["same"],["flood"],["pause"],["pausecard"],["quiet"],["whole"]]),
 dict(n=3,kind="trick",title="My AI camera only caught a foot 🦶 #shorts",text="The AI is right, and the photo is useless. Count how many pictures in a row show the person, then take the photo.",tags=["python","ai","yolo","computervision","learnpython"],
- say=["ए-आई ने भेजा, सिर्फ़ एक पैर!","बताइए, दरवाज़े पर कौन था? पता ही नहीं चलता।","किनारे पर पैर दिखा, और ए-आई बोला, इंसान।","पहचान सही थी, पर फ़ोटो किसी काम की नहीं।","तो पाइथन गिनता है, कितनी तस्वीरों में वो लगातार दिखा।","दस से ज़्यादा, तभी फ़ोटो।","अब पूरा इंसान!",END],
+ say=["ए-आई ने भेजा, सिर्फ़ एक पैर!","बताइए, दरवाज़े पर कौन था? पता ही नहीं चलता।","किनारे पर पैर दिखा, और ए-आई बोला, इंसान।","पहचान तो सही थी, पर ऐसी फ़ोटो किसी काम की नहीं।","तो पाइथन गिनता है, कितनी तस्वीरों में वो लगातार दिखा।","दस से ज़्यादा हो गईं, तभी फ़ोटो भेजता है।","अब पूरा इंसान!",END],
  screen=["AI sent me a foot","Who is this?","First picture: a foot","Right, but useless","Count the pictures","More than 10? Now!","The whole person","Full video + free code"],
  shots=[["footclose"],["foot"],["edge"],["why"],["waitcode"],["wait"],["whole"],["both"]])]
 json.dump(dict(id="pfa_person_alert",views=views,reels=rs),open(R/'studio/reels/pfa_person_alert.json','w'),ensure_ascii=False,indent=1)
