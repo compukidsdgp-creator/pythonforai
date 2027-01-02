@@ -7,9 +7,9 @@ people = list(csv.reader(open("enquiries.csv", encoding="utf-8")))
 
 for heat in ["hot", "warm", "cold"]:
     st.header(heat)
-    for name, need in people:
+    for i, (name, need) in enumerate(people):
         if ai.sort(need) == heat:
             st.write(f"**{name}**: {need}")
-            if heat != "hot" and st.button("This is hot", key=need):
+            if heat != "hot" and st.button("This is hot", key=i):
                 ai.decide(need, "hot")
                 st.rerun()

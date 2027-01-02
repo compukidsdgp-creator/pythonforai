@@ -1,7 +1,7 @@
 """send(text): a message goes to your phone.
 No bot: it arrives on the PRACTICE PHONE, a window on this computer. No account is needed, and nothing leaves the computer.
 With your own Telegram bot: make the file bot.txt here, line 1 its token, line 2 your chat id. Then it arrives in Telegram. READ_ME_FIRST.txt says how.
-Ready to use, you only import it.
+Ready to use, you only import it."""
 import json
 import os
 import subprocess
