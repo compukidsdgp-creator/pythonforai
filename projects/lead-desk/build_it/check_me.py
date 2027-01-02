@@ -102,7 +102,7 @@ def results(here=HERE):
         good = min(spot) >= 0 and spot[0] < min(spot[1:3]) and max(spot[1:3]) < spot[3] and all(t.count(x) == 1 for x in ("Meera", "Tara", "Ravi", "Kabir"))
     moved = r.get("moved", {})
     mt = "\n".join(moved.get("text", []))
-    person = bool(moved) and not moved["bad"] and any(x[0] == "decide" and x[2] == "hot" for x in moved["log"]) and "warm" in mt and -1 < mt.find("Tara") < mt.find("warm")
+    person = bool(moved) and not moved["bad"] and any(x[0] == "decide" and x[2] == "cold" for x in moved["log"]) and mt.rfind("cold") < mt.find("Tara")
     no_board = "The file my_board.py is not in this folder. It comes in step 5"
     return [
         (NAMES[0], True, ""),
@@ -110,7 +110,7 @@ def results(here=HERE):
         (NAMES[2], saved and early, "ai.sort(need) is missing: step 3" if not asked else "Save, answer, and only then think: st.success(...) stands above ai.sort(need)"),
         (NAMES[3], len(phone) == 1 and "hot" in phone[0] and "Pooja" in phone[0], 'The last line: send(f"{heat}: {name}, {need}")'),
         (NAMES[4], good, no_board if not board else board["bad"] or 'for heat in ["hot", "warm", "cold"]: and inside it the loop over people with if ai.sort(need) == heat'),
-        (NAMES[5], good and person, no_board if not board else moved.get("bad") or 'if heat != "hot" and st.button("This is hot", key=i): then ai.decide(need, "hot") and st.rerun()'),
+        (NAMES[5], good and person, no_board if not board else moved.get("bad") or 'if heat != "cold" and st.button("Not a buyer", key=i): then ai.decide(need, "cold") and st.rerun()'),
         (NAMES[6], saved and not any(x[0] == "Nobody" for x in r["empty"]["rows"]), "Somebody presses Send without a word. What else must be true in the if?"),
     ]
 

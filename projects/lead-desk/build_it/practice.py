@@ -4,7 +4,7 @@ import csv
 from pathlib import Path
 
 FILE = Path(__file__).resolve().parent / "enquiries.csv"
-PEOPLE = [("Ravi", "Cotton saree ka price kya hai?"), ("Meera", "Need 40 T-shirts with print for our college fest next Friday"), ("Kabir", "Nice collection!"), ("Nisha", "Is this dress available in XL?"),
+PEOPLE = [("Ravi", "Cotton saree ka price kya hai?"), ("Meera", "Need 40 T-shirts with print for our college fest next Friday"), ("Kabir", "Wrong number sorry"), ("Nisha", "Is this dress available in XL?"),
           ("Farhan", "Mujhe sales ka job chahiye, 2 saal experience"), ("Tara", "Lehenga ki range batao"), ("Imran", "Papa ke liye 2 shirt, size 42. Kal shop aa raha hoon"), ("Leela", "We make websites at low cost. Interested?"),
           ("Joseph", "Kya aap Asansol mein delivery karte ho?"), ("Asha", "3 school uniforms, size 30, before Monday")]
 

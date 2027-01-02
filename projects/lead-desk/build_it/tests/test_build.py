@@ -42,7 +42,7 @@ def test_the_hint_names_the_mistake(tmp_path, a, b, words):
     assert not all(right(r)[:6]) and any(words in h for _, ok, h in r if not ok), r
 
 
-@pytest.mark.parametrize("a, b, words", [('["hot", "warm", "cold"]', '["cold", "warm", "hot"]', "the loop over people"), (", key=i", "", "key=i"), ('ai.decide(need, "hot")', "pass", "ai.decide")])
+@pytest.mark.parametrize("a, b, words", [('["hot", "warm", "cold"]', '["cold", "warm", "hot"]', "the loop over people"), (", key=i", "", "key=i"), ('ai.decide(need, "cold")', "pass", "ai.decide")])
 def test_the_hints_of_the_board(tmp_path, a, b, words):
     r = box(tmp_path, STEP["4"], STEP["6"].replace(a, b))
     assert not all(right(r)[:6]) and words in first(r), r

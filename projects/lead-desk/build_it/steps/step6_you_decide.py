@@ -10,6 +10,6 @@ for heat in ["hot", "warm", "cold"]:
     for i, (name, need) in enumerate(people):
         if ai.sort(need) == heat:
             st.write(f"**{name}**: {need}")
-            if heat != "hot" and st.button("This is hot", key=i):
-                ai.decide(need, "hot")
+            if heat != "cold" and st.button("Not a buyer", key=i):
+                ai.decide(need, "cold")
                 st.rerun()
