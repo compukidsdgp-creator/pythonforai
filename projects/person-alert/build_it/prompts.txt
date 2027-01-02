@@ -1,0 +1,22 @@
+THE PROMPTS                                      Python for AI
+
+The free chat on claude.ai is enough. Another AI chat works, too. Your answer will look different from ours.
+
+1  THE CAMERA (camera.py is an answer to a prompt like this)
+   Write one file camera.py with OpenCV, for beginners.
+   A class Camera(source): a number is a webcam, a text with :// is the video address of a phone in my Wi-Fi, another text is a video file that runs by the clock and starts again at its end.
+   read() gives the newest picture, at most 10 in a second. For the phone, a thread always keeps only the newest picture.
+   A function show(picture, text): one window, the text in large yellow letters above the picture. It gives False when I close the window or press Q.
+   When the camera does not open, say in one sentence what I must do.
+
+2  THE MESSAGE WITH A PHOTO (send.py is an answer to a prompt like this)
+   Write one file send.py with a function send(text, photo). It sends a photo file with a text to my Telegram bot.
+   The token and my chat id are in bot.txt, line 1 and line 2. Never print the token, also not in an error message.
+   The camera must not wait for the internet.
+
+3  WHEN YOU ARE STUCK
+   I am a beginner. Here is my program and the red message. Explain the mistake in two short sentences.
+   Show me only the line that I must change, not a new program.
+   (paste my_guard.py and the last line of the message here. First take the password of your phone out.)
+
+Never paste bot.txt into an AI chat.

@@ -40,7 +40,7 @@ def send(vk=0, scan=0, flags=0):
     u.SendInput(1, ctypes.byref(i), ctypes.sizeof(IN))
 
 
-VK = {"ctrl": 0x11, "shift": 0x10, "alt": 0x12, "enter": 0x0D, "tab": 0x09, "home": 0x24, "end": 0x23, "up": 0x26, "down": 0x28, "esc": 0x1B, "back": 0x08, "del": 0x2E, "f7": 0x76, "f8": 0x77, "f9": 0x78, "f10": 0x79}
+VK = {"ctrl": 0x11, "shift": 0x10, "alt": 0x12, "enter": 0x0D, "tab": 0x09, "home": 0x24, "end": 0x23, "up": 0x26, "down": 0x28, "esc": 0x1B, "back": 0x08, "del": 0x2E, "f7": 0x76, "f8": 0x77, "f9": 0x78, "f10": 0x79, "f12": 0x7B}
 
 
 def key(combo, pause=.35):
@@ -207,10 +207,10 @@ def vs_code_settings():
         "html.autoClosingTags": False, "editor.autoSurround": "never", "html.autoCreateQuotes": False, "editor.linkedEditing": False, "editor.autoClosingBrackets": "never", "editor.autoClosingQuotes": "never", "editor.autoIndent": "none", "editor.quickSuggestions": {"other": "off", "comments": "off", "strings": "off"}, "editor.suggestOnTriggerCharacters": False, "editor.wordBasedSuggestions": "off",
         "editor.parameterHints.enabled": False, "extensions.ignoreRecommendations": True, "workbench.activityBar.location": "hidden", "workbench.statusBar.visible": False, "window.commandCenter": False, "workbench.layoutControl.enabled": False, "chat.commandCenter.enabled": False, "chat.disableAIFeatures": True,
         "workbench.secondarySideBar.defaultVisibility": "hidden", "editor.scrollBeyondLastLine": False, "editor.renderLineHighlight": "all", "editor.unicodeHighlight.ambiguousCharacters": False, "editor.unicodeHighlight.nonBasicASCII": False, "editor.stickyScroll.enabled": False, "window.menuBarVisibility": "compact",
-        "terminal.integrated.stickyScroll.enabled": False, "terminal.integrated.shellIntegration.enabled": False, "terminal.integrated.enableMultiLinePasteWarning": "never", "terminal.integrated.defaultProfile.windows": "Command Prompt", "terminal.integrated.env.windows": {"PYTHONUTF8": "1"}, "workbench.editor.showTabs": "single", "workbench.sideBar.location": "left", "git.enabled": False, "terminal.integrated.commandsToSkipShell": ["workbench.action.closeSidebar", "workbench.action.focusActiveEditorGroup", "workbench.action.terminal.focus", "workbench.action.toggleMaximizedPanel"]}), encoding="utf-8")
+        "terminal.integrated.stickyScroll.enabled": False, "terminal.integrated.shellIntegration.enabled": False, "terminal.integrated.enableMultiLinePasteWarning": "never", "terminal.integrated.defaultProfile.windows": "Command Prompt", "terminal.integrated.env.windows": {"PYTHONUTF8": "1"}, "workbench.editor.showTabs": "single", "workbench.sideBar.location": "left", "git.enabled": False, "terminal.integrated.commandsToSkipShell": ["workbench.action.closeSidebar", "workbench.action.focusActiveEditorGroup", "workbench.action.terminal.focus", "workbench.action.toggleMaximizedPanel", "workbench.action.terminal.new"]}), encoding="utf-8")
 
 
-    (cfg / "keybindings.json").write_text(json.dumps([{"key": "f7", "command": "workbench.action.focusActiveEditorGroup"}, {"key": "f8", "command": "workbench.action.terminal.focus"}, {"key": "f9", "command": "workbench.action.closeSidebar"}, {"key": "f10", "command": "workbench.action.toggleMaximizedPanel"}]), encoding="utf-8")
+    (cfg / "keybindings.json").write_text(json.dumps([{"key": "f7", "command": "workbench.action.focusActiveEditorGroup"}, {"key": "f8", "command": "workbench.action.terminal.focus"}, {"key": "f9", "command": "workbench.action.closeSidebar"}, {"key": "f10", "command": "workbench.action.toggleMaximizedPanel"}, {"key": "f12", "command": "workbench.action.terminal.new"}]), encoding="utf-8")
 
 
 def close_strangers():
