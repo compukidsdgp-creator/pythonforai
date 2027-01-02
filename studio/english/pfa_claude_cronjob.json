@@ -42,7 +42,7 @@
   "Run it. The school is a problem too, and now it gets as far as the blog."
  ],
  "five": [
-  "Step five, a memory and a message. Four new things at the top. Path and send, then memory, that's the file yesterday. Before holds yesterday's problems, and bad holds today's.",
+  "Step five, a memory and a message. Five new lines at the top. Import path and send. Then memory, that's the file yesterday. Before holds yesterday's problems, and bad holds today's.",
   "In the loop, whatever isn't fine goes into bad. At the end, only a name that wasn't there yesterday gets a message. Then write down today's list for tomorrow.",
   "Run it. Two new problems, two messages. Now imagine it's the next morning. Run it again. The problems are the same, and the phone stays silent."
  ],
@@ -56,13 +56,13 @@
  ],
  "six": [
   "Step six, the bell. Write your own real websites into sites dot C S V. Then make a new repository on GitHub, and add your three files.",
-  "Night dot Y M L goes into the workflows folder. Its most important word is workflow dispatch. That's the button of the bell.",
+  "Night dot Y M L goes into the workflows folder. Its most important word is workflow dispatch. That's the button of the bell. And for messages on your real phone, you need a free Telegram bot. Its two keys go into the Secrets on GitHub.",
   "The bell needs a small key, a token. Only for this repository, only for Actions, and with an end date.",
-  "Ring the bell with ring dot P Y. Five seconds, and GitHub is awake! This is our real repository, and the green tick says, the night watch has done its job."
+  "Ring the bell with ring dot P Y. Five seconds, and GitHub is awake! This is our real repository, and the green tick says, the night watch has done its job. The red one is our first try, when the pages didn't come for a moment."
  ],
  "clock": [
-  "So who rings this bell every day? Make a free account at cron job dot org. Ring dot P Y prints one line. Paste it into, import from curl, and write your token into it there.",
-  "Set the time to seven minutes past six, and the time zone to Asia, Kolkata. Press test run, then save. We didn't film this part here, every step is in read me first."
+  "So who rings this bell every day? Make a free account at cron job dot org. Ring dot P Y prints one line. Paste it into, import from curl, and write your token into it there. If a token ever gets lost, delete it on GitHub at once.",
+  "Set the time to seven minutes past six, and the time zone to Asia, Kolkata. Press test run, then save. We haven't run this part ourselves, so the buttons may look a little different. Every step is in read me first."
  ],
  "help": [
   "The bell doesn't ring? Look at the number. Four oh one, four oh three, four oh four, four twenty two, the repair for each is here. And remember, a message is no proof. Open the page yourself first. Sometimes only the way to it is closed for a moment."

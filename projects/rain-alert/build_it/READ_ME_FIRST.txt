@@ -33,7 +33,7 @@ THE FIVE USUAL PROBLEMS
 THE ALERT EVERY MORNING, WITH THE LAPTOP OFF
   1. Your Telegram bot: in Telegram open @BotFather (with the blue tick), send /newbot, and copy the token. Send any message to your new bot.
      Open https://api.telegram.org/bot<TOKEN>/getUpdates in the browser and copy the number after "chat":{"id":
-  2. Write your own city into my_rain.py again. On github.com: New repository. Add file, Upload files: my_rain.py, places.py, send.py.
+  2. Write your own city into my_rain.py again. On github.com: New repository, tick "Add README", Create repository. Then Add file, Upload files: my_rain.py, places.py, send.py. Commit changes.
   3. Add file, Create new file. Its name:  .github/workflows/rain.yml      Copy the text of rain.yml from this folder into it. Commit.
   4. Settings, Secrets and variables, Actions, New repository secret: BOT_TOKEN with the token, CHAT_ID with the number.
   5. Actions, Rain alert, Run workflow. A green tick: the program ran. A red cross: click on it, then on rain. The reason stands above the last line.

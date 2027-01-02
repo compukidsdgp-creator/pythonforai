@@ -40,12 +40,14 @@ THE FIVE USUAL PROBLEMS
   4. The program stops at a dead website
      try and except requests.RequestException are missing.
   5. The bell does not ring
-     Run ring.py and read the number. 401: the token is wrong or too old. 403: Actions: Read and write is missing. 404: a wrong name, or the token is not for this repository. 422: no workflow_dispatch in the file, or a branch that is not main.
+     Run ring.py and read the number. 401: the token is wrong or too old. 403 or 404: Actions: Read and write is missing, the token is not for this repository, or the name is wrong. 422: no workflow_dispatch in the file, or a branch that is not main.
 
 ON GITHUB, WITH THE LAPTOP OFF
   1. Your Telegram bot: in Telegram open @BotFather (with the blue tick), send /newbot, and copy the token. Send any message to your new bot.
      Open https://api.telegram.org/bot<TOKEN>/getUpdates in the browser and copy the number after "chat":{"id":
-  2. Write your own websites into sites.csv. On github.com: New repository. Add file, Upload files: my_watch.py, send.py, sites.csv. A public repository shows your list to everybody; a private one works, too.
+     The page is empty? Write one more message to your bot, and open it again.
+  2. Write your own websites into sites.csv. On github.com: the plus sign, New repository. Give it a name, choose Private, tick "Add README", Create repository.
+     Then Add file, Upload files: my_watch.py, send.py, sites.csv. Commit changes. (In a public repository everybody can read your list.)
   3. Add file, Create new file. Its name:  .github/workflows/night.yml      Copy the text of night.yml from this folder into it. Commit.
   4. Settings, Secrets and variables, Actions, New repository secret: BOT_TOKEN with the token of your bot, CHAT_ID with the number.
   5. Actions, Night watch, Run workflow. A green tick: the program ran. A red cross: click on it and read the last lines.
@@ -55,9 +57,12 @@ THE BELL
   1. The token for the bell (this is not the token of your bot). On GitHub: your picture, Settings, Developer settings, Personal access tokens, Fine-grained tokens, Generate new token.
      Only select repositories: this one. Permissions, Actions: Read and write. Nothing else. An end date. Copy it, GitHub shows it only once.
   2. Try it:   python ring.py you/your-repo       (your name and the name of your repository)
+     It asks for the token. Paste it and press Enter. You see nothing while you paste: that is right.
   3. Make a free account at cron-job.org. Print your line:   python ring.py you/your-repo --line
      There: Create cronjob, Import from cURL, paste the line, and write your token in the place of YOUR_TOKEN.
-  4. Every day at 6:07, and look at the time zone: Asia/Kolkata. Press Test run, then save. Switch on the message for failures.
+     No Import from cURL? By hand: the address is the last part of the line, the method is POST, the three parts after -H are headers, and the body is {"ref":"main"}
+  4. Every day at 6:07, and look at the time zone: Asia/Kolkata. Press Test run: a number that begins with 2 is good, and on GitHub, Actions, there is a new run. Then save. Switch on the message for failures.
+     We have not run the part at cron-job.org ourselves: these steps come from its documentation, and the buttons can look a little different. The request itself is the one that ring.py sends, and that one we have filmed.
      Not 6:00: at the full hour everybody rings.
   The token now lies at another website. So it may do only one thing in one repository. Lost? Delete it on GitHub at once. Write its end date into your calendar: then make a new one.
 
