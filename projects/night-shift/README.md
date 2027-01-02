@@ -8,6 +8,17 @@ Every morning GitHub opens all your websites, saves a report, and sends a Telegr
 
 Cost: free. GitHub Actions is free for public repositories, and private ones get a monthly number of free minutes. Claude's free chat has a usage limit.
 
+
+## Build it yourself: the kit of the video
+The folder [`build_it`](build_it) is for beginners: you type one file, 20 lines, step by step. No account at the beginning.
+```
+python practice_web.py           # three practice websites, and buttons to break them
+python my_watch.py               # your program: looks, remembers, sends only news
+python check_me.py               # is it right? Six invented mornings
+python ring.py you/your-repo     # the bell: wakes your program on GitHub
+```
+Start with `build_it/READ_ME_FIRST.txt`. Below is the larger version with certificates, times and a report.
+
 ## Why another clock?
 GitHub has its own schedule, but it can be late. Our own daily job, planned for 05:23 UTC, ran **6 h 33 min late** on 27 December 2026 and **9 h 17 min late** the next day. GitHub's documentation says that runs can be delayed at busy times, and some can be dropped. Measure yours:
 ```
