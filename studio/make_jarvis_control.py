@@ -41,7 +41,7 @@ def listing(file, a, old=None, first=0, last=99, more=""):
     lines = list(enumerate((KIT / file).read_text(encoding="utf-8").rstrip("\n").split("\n"), 1))[max(0, first - 1):last]
     was = (KIT / old).read_text(encoding="utf-8").split("\n") if old else None
     new = lambda x: ' class="nw"' if was is not None and x.strip() and x not in was else ""
-    return f'<div class="whole py" style="z-index:11;{more}" {a}><div class="ln">{"".join(f"{i}<br>" for i, _ in lines)}</div><div>{"".join(f"<div{new(x)}>{colour(x) or "&nbsp;"}</div>" for _, x in lines)}</div></div>'
+    return f'<div class="whole py{" small" if len(lines) > 22 else ""}" style="z-index:11;{more}" {a}><div class="ln">{"".join(f"{i}<br>" for i, _ in lines)}</div><div>{"".join(f"<div{new(x)}>{colour(x) or "&nbsp;"}</div>" for _, x in lines)}</div></div>'
 
 
 typing = lambda sid, line, file, old=None, **k: listing(file, g(line, d=round(LEN[sid, line] - .3, 2)), old, more="width:1920px!important", **k)
@@ -116,6 +116,7 @@ S.append(scene("outro", f'<div class="end1" {pop(0, u=1)}>Giving hands is easy.<
     f'<div class="road" {pop(1)}><div class="stn ok"><b>✋</b><h3>Jarvis with hands</h3><p>apps, files, songs, and a stop</p></div><svg width="150" height="60" viewBox="0 0 150 60"><path d="M6 30H132M108 8L134 30L108 52" stroke="{YEL}" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="stn"><b>🏪</b><h3>A real shop</h3><p>Python sorts every enquiry</p></div></div>', 6))
 
 finish(f"""
+.note{{z-index:9}}.whole.py.small{{font-size:30px!important;line-height:34px!important;padding:18px 50px!important}}
 .order{{position:absolute;left:60px;top:900px;z-index:12;background:#10203af8;border:6px solid {YEL};border-radius:28px;padding:16px 40px;font:800 50px Inter}}.order b{{color:{YEL}}}
 .stamp{{position:absolute;left:1180px;top:110px;z-index:12;background:{RED};color:#2a0c0c;font:900 84px 'Inter Display',Inter;border-radius:24px;padding:20px 50px;rotate:-4deg;box-shadow:0 24px 70px #000b}}
 .pair{{position:absolute;left:1120px;top:50px;width:760px;z-index:12;display:flex;align-items:center;gap:20px;background:#10203af8;border:5px solid {CYA};border-radius:28px;padding:22px 26px;box-sizing:border-box}}.pair span{{flex:1;font:600 32px Inter;color:#b7c7de}}.pair b{{display:block;font:800 40px/1.25 Inter,'Noto Sans Devanagari';color:#fff;margin-top:8px}}.pair i{{font:900 90px Inter;color:{YEL}}}
@@ -127,5 +128,5 @@ finish(f"""
 .shops{{position:absolute;left:120px;right:120px;top:640px;display:flex;gap:40px}}.shops span{{flex:1;background:#142746;border:5px solid #2c4570;border-radius:28px;padding:36px;text-align:center;font:800 56px Inter}}
 .aij{{position:absolute;inset:0 0 70px 0;background:#0b1424;z-index:10;padding:110px 160px}}.aij h3{{font:800 64px Inter}}.aij pre{{background:#181818;border-radius:28px;padding:50px;margin-top:50px;font:700 54px/1.7 JB;font-variant-ligatures:none}}.aij b{{color:{GRN}}}.aij pre small{{color:#7d93b5;font-size:40px}}.aij p{{font:700 48px JB;color:{YEL};margin-top:50px}}
 .chx{{position:absolute;left:60px;top:110px;width:1000px;box-sizing:border-box;z-index:12;background:#10203af8;border:6px solid {YEL};border-radius:34px;padding:40px 50px}}.chx h3{{font:900 66px Inter;color:{YEL}}}.chx p{{font:700 48px/1.4 Inter,'Noto Sans Devanagari';margin-top:26px;color:#dbe6f5}}.chx .ok{{color:{GRN}}}.chx small{{display:block;font:700 42px Inter;margin-top:30px;color:{CYA}}}
-.whole.py{{font-size:33px!important;line-height:39px!important;padding:26px 50px!important}}.whole.py i{{font-style:normal}}.pS{{color:#ce9178}}.pK{{color:#c586c0}}.pN{{color:#b5cea8}}.whole.py .nw{{background:#58c17c2e;box-shadow:-14px 0 0 #58c17c,14px 0 0 #58c17c2e}}
+.whole.py:not(.small){{font-size:33px!important;line-height:39px!important;padding:26px 50px!important}}.whole.py i{{font-style:normal}}.pS{{color:#ce9178}}.pK{{color:#c586c0}}.pN{{color:#b5cea8}}.whole.py .nw{{background:#58c17c2e;box-shadow:-14px 0 0 #58c17c,14px 0 0 #58c17c2e}}
 """)
