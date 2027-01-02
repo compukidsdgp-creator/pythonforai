@@ -13,4 +13,4 @@ for hindi, english in pairs:
     a, b = skeleton(hindi), skeleton(english).replace("ll", "l")
     print(hindi, "=", a, "|", english, "=", b, "|", "same" if a == b else "different")
 
-print("Our mistake: कार्ड =", skeleton("कार्ड"), "and खरीदो =", skeleton("खरीदो"))
+print("Careful:     कार्ड =", skeleton("कार्ड"), "and खरीदो =", skeleton("खरीदो"))

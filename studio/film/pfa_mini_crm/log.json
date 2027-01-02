@@ -1,0 +1,337 @@
+{
+ "when": "2027-01-02",
+ "events": [
+  {
+   "t": -1.0,
+   "name": "beep"
+  },
+  {
+   "t": 6.87,
+   "name": "0: folder"
+  },
+  {
+   "t": 11.94,
+   "name": "0: start"
+  },
+  {
+   "t": 24.94,
+   "name": "0: ready"
+  },
+  {
+   "t": 53.02,
+   "name": "1n: run"
+  },
+  {
+   "t": 58.37,
+   "name": "1: typing"
+  },
+  {
+   "t": 72.33,
+   "name": "saved",
+   "code": "import streamlit as st\n\nst.title(\"My customers\")\nname = st.text_input(\"Name\")\nwhat = st.text_input(\"What do they want?\")\nif st.button(\"Save\"):\n    st.write(f\"**{name}**: {what}\")"
+  },
+  {
+   "t": 72.33,
+   "name": "1: typed"
+  },
+  {
+   "t": 75.74,
+   "name": "1: run"
+  },
+  {
+   "t": 91.36,
+   "name": "page 8501",
+   "rect": [
+    1193,
+    0,
+    734,
+    1047,
+    473,
+    637,
+    1.5
+   ]
+  },
+  {
+   "t": 92.01,
+   "name": "1: fill",
+   "person": "Ravi",
+   "step": null,
+   "day": "None"
+  },
+  {
+   "t": 96.41,
+   "name": "1: save"
+  },
+  {
+   "t": 98.82,
+   "name": "1: saved",
+   "text": "My customers\n\nName\n\nWhat do they want?\n\nSave\n\nRavi: 3 cotton sarees"
+  },
+  {
+   "t": 101.89,
+   "name": "1: reload"
+  },
+  {
+   "t": 105.97,
+   "name": "1: gone",
+   "text": "My customers\n\nName\n\nWhat do they want?\n\nSave"
+  },
+  {
+   "t": 110.99,
+   "name": "2: typing"
+  },
+  {
+   "t": 137.86,
+   "name": "saved",
+   "code": "import sqlite3\nimport streamlit as st\n\ndb = sqlite3.connect(\"diary.db\")\ndb.execute(\"CREATE TABLE IF NOT EXISTS orders (name, what, step, day)\")\n\nst.title(\"My customers\")\nname = st.text_input(\"Name\")\nwhat = st.text_input(\"What do they want?\")\nif st.button(\"Save\"):\n    db.execute(\"INSERT INTO orders (name, what) VALUES (?, ?)\", (name, what))\n    db.commit()\n\nfor name, what in db.execute(\"SELECT name, what FROM orders\"):\n    st.write(f\"**{name}**: {what}\")"
+  },
+  {
+   "t": 137.87,
+   "name": "2: typed"
+  },
+  {
+   "t": 143.74,
+   "name": "2: fill",
+   "person": "Ravi",
+   "step": null,
+   "day": "None"
+  },
+  {
+   "t": 148.11,
+   "name": "2: save"
+  },
+  {
+   "t": 150.53,
+   "name": "2: saved",
+   "text": "My customers\n\nName\n\nWhat do they want?\n\nSave\n\nRavi: 3 cotton sarees"
+  },
+  {
+   "t": 153.58,
+   "name": "2: reload"
+  },
+  {
+   "t": 157.69,
+   "name": "2: still",
+   "text": "My customers\n\nName\n\nWhat do they want?\n\nSave\n\nRavi: 3 cotton sarees"
+  },
+  {
+   "t": 162.73,
+   "name": "3: typing"
+  },
+  {
+   "t": 196.4,
+   "name": "saved",
+   "code": "import sqlite3\nimport streamlit as st\n\ndb = sqlite3.connect(\"diary.db\")\ndb.execute(\"CREATE TABLE IF NOT EXISTS orders (name, what, step, day)\")\n\nst.title(\"My customers\")\nname = st.text_input(\"Name\")\nwhat = st.text_input(\"What do they want?\")\nstep = st.text_input(\"Next step\")\nday = st.date_input(\"On which day?\", value=None)\nif st.button(\"Save\"):\n    db.execute(\"INSERT INTO orders VALUES (?, ?, ?, ?)\", (name, what, step, day and str(day)))\n    db.commit()\n\nst.header(\"Today\")\nTODAY = \"day <= date('now', 'localtime')\"\nrows = db.execute(\"SELECT name, what, step FROM orders WHERE \" + TODAY)\nfor name, what, step in rows:\n    st.write(f\"**{name}**, {what} → {step}\")"
+  },
+  {
+   "t": 196.4,
+   "name": "3: typed"
+  },
+  {
+   "t": 205.52,
+   "name": "3p: run"
+  },
+  {
+   "t": 212.62,
+   "name": "3: fill",
+   "person": "Asha",
+   "step": "ask the size",
+   "day": "2027-01-02"
+  },
+  {
+   "t": 220.52,
+   "name": "3: save"
+  },
+  {
+   "t": 222.95,
+   "name": "3: saved",
+   "text": "My customers\n\nName\n\nWhat do they want?\n\nNext step\n\nOn which day?\n\n2027\n/\n01\n/\n02\n\nSave\n\nToday\n\nMeera, 40 T-shirts → tell the price\n\nKabir, one jacket → say that it is here\n\nAsha, 3 school uniforms → ask the size"
+  },
+  {
+   "t": 230.71,
+   "name": "3b: fill",
+   "person": "Neha",
+   "step": "",
+   "day": "None"
+  },
+  {
+   "t": 236.08,
+   "name": "3b: save"
+  },
+  {
+   "t": 238.5,
+   "name": "3b: saved",
+   "text": "My customers\n\nName\n\nWhat do they want?\n\nNext step\n\nOn which day?\n\nyyyy\n/\nmm\n/\ndd\n\nSave\n\nToday\n\nMeera, 40 T-shirts → tell the price\n\nKabir, one jacket → say that it is here\n\nAsha, 3 school uniforms → ask the size"
+  },
+  {
+   "t": 241.56,
+   "name": "3b: seen",
+   "text": "My customers\n\nName\n\nWhat do they want?\n\nNext step\n\nOn which day?\n\nyyyy\n/\nmm\n/\ndd\n\nSave\n\nToday\n\nMeera, 40 T-shirts → tell the price\n\nKabir, one jacket → say that it is here\n\nAsha, 3 school uniforms → ask the size"
+  },
+  {
+   "t": 248.58,
+   "name": "4: typing"
+  },
+  {
+   "t": 271.63,
+   "name": "saved",
+   "code": "import sqlite3\nimport streamlit as st\n\ndb = sqlite3.connect(\"diary.db\")\ndb.execute(\"CREATE TABLE IF NOT EXISTS orders (name, what, step, day)\")\n\nst.title(\"My customers\")\nname = st.text_input(\"Name\")\nwhat = st.text_input(\"What do they want?\")\nstep = st.text_input(\"Next step\")\nday = st.date_input(\"On which day?\", value=None)\nif st.button(\"Save\"):\n    if step and day:\n        db.execute(\"INSERT INTO orders VALUES (?, ?, ?, ?)\", (name, what, step, str(day)))\n        db.commit()\n    else:\n        st.error(\"What is the next step, and on which day?\")\n\nst.header(\"Today\")\nTODAY = \"day IS NULL OR day <= date('now', 'localtime')\"\nrows = db.execute(\"SELECT name, what, step FROM orders WHERE \" + TODAY)\nfor name, what, step in rows:\n    st.write(f\"**{name}**, {what} → {step}\")"
+  },
+  {
+   "t": 271.63,
+   "name": "4: typed"
+  },
+  {
+   "t": 276.71,
+   "name": "4: back",
+   "text": "My customers\n\nName\n\nWhat do they want?\n\nNext step\n\nOn which day?\n\nyyyy\n/\nmm\n/\ndd\n\nSave\n\nToday\n\nRavi, 3 cotton sarees → None\n\nMeera, 40 T-shirts → tell the price\n\nKabir, one jacket → say that it is here\n\nAsha, 3 school uniforms → ask the size\n\nNeha, sherwani, 14,500 →"
+  },
+  {
+   "t": 283.4,
+   "name": "4: fill",
+   "person": "Farhan",
+   "step": "",
+   "day": "None"
+  },
+  {
+   "t": 288.76,
+   "name": "4: save"
+  },
+  {
+   "t": 291.17,
+   "name": "4: saved",
+   "text": "My customers\n\nName\n\nWhat do they want?\n\nNext step\n\nOn which day?\n\nyyyy\n/\nmm\n/\ndd\n\nSave\n\nWhat is the next step, and on which day?\n\nToday\n\nRavi, 3 cotton sarees → None\n\nMeera, 40 T-shirts → tell the price\n\nKabir, one jacket → say that it is here\n\nAsha, 3 school uniforms → ask the size\n\nNeha, sherwani, 14,500 →"
+  },
+  {
+   "t": 294.24,
+   "name": "4: refused",
+   "text": "My customers\n\nName\n\nWhat do they want?\n\nNext step\n\nOn which day?\n\nyyyy\n/\nmm\n/\ndd\n\nSave\n\nWhat is the next step, and on which day?\n\nToday\n\nRavi, 3 cotton sarees → None\n\nMeera, 40 T-shirts → tell the price\n\nKabir, one jacket → say that it is here\n\nAsha, 3 school uniforms → ask the size\n\nNeha, sherwani, 14,500 →"
+  },
+  {
+   "t": 304.36,
+   "name": "5: typing"
+  },
+  {
+   "t": 331.07,
+   "name": "saved",
+   "code": "import sqlite3\nimport streamlit as st\n\ndb = sqlite3.connect(\"diary.db\")\ndb.execute(\"CREATE TABLE IF NOT EXISTS orders (name, what, step, day)\")\n\nst.title(\"My customers\")\nname = st.text_input(\"Name\")\nwhat = st.text_input(\"What do they want?\")\nstep = st.text_input(\"Next step\")\nday = st.date_input(\"On which day?\", value=None)\nif st.button(\"Save\"):\n    if step and day:\n        db.execute(\"INSERT INTO orders VALUES (?, ?, ?, ?)\", (name, what, step, str(day)))\n        db.commit()\n    else:\n        st.error(\"What is the next step, and on which day?\")\n\nst.header(\"Today\")\nTODAY = \"day IS NULL OR day <= date('now', 'localtime')\"\nrows = db.execute(\"SELECT rowid, name, what, step FROM orders WHERE \" + TODAY)\nfor rowid, name, what, step in rows:\n    st.write(f\"**{name}**, {what} → {step}\")\n    if st.button(\"Again in 2 days\", key=rowid):\n        db.execute(\"UPDATE orders SET day = date('now', 'localtime', '+2 days') \"\n                   \"WHERE rowid = ?\", (rowid,))\n        db.commit()\n        st.rerun()"
+  },
+  {
+   "t": 331.07,
+   "name": "5: typed"
+  },
+  {
+   "t": 336.15,
+   "name": "5: buttons"
+  },
+  {
+   "t": 340.21,
+   "name": "5: press"
+  },
+  {
+   "t": 342.65,
+   "name": "5: moved",
+   "text": "My customers\n\nName\n\nWhat do they want?\n\nNext step\n\nOn which day?\n\nyyyy\n/\nmm\n/\ndd\n\nSave\n\nToday\n\nRavi, 3 cotton sarees → None\n\nAgain in 2 days\n\nMeera, 40 T-shirts → tell the price\n\nAgain in 2 days\n\nKabir, one jacket → say that it is here\n\nAgain in 2 days\n\nAsha, 3 school uniforms → ask the size\n\nAgain in 2 days"
+  },
+  {
+   "t": 350.58,
+   "name": "6: run"
+  },
+  {
+   "t": 350.97,
+   "name": "6: sent"
+  },
+  {
+   "t": 352.37,
+   "name": "6: phone",
+   "messages": [
+    "4 today: Ravi (no step!), Meera (tell the price), Kabir (say that it is here), Asha (ask the size)"
+   ]
+  },
+  {
+   "t": 367.13,
+   "name": "c: run"
+  },
+  {
+   "t": 389.52,
+   "name": "c: result"
+  },
+  {
+   "t": 400.9,
+   "name": "database",
+   "rows": [
+    [
+     "Ravi",
+     "3 cotton sarees",
+     null,
+     null
+    ],
+    [
+     "Meera",
+     "40 T-shirts",
+     "tell the price",
+     "2027-01-02"
+    ],
+    [
+     "Kabir",
+     "one jacket",
+     "say that it is here",
+     "2027-01-02"
+    ],
+    [
+     "Asha",
+     "3 school uniforms",
+     "ask the size",
+     "2027-01-02"
+    ],
+    [
+     "Nisha",
+     "a dress in XL",
+     "ask the tailor",
+     "2027-01-03"
+    ],
+    [
+     "Tara",
+     "lehenga",
+     "book a visit",
+     "2027-01-04"
+    ],
+    [
+     "Neha",
+     "sherwani, 14,500",
+     "",
+     "2027-01-04"
+    ],
+    [
+     "Imran",
+     "2 shirts",
+     "take the advance",
+     "2027-01-05"
+    ],
+    [
+     "Leela",
+     "curtains",
+     "measure the window",
+     "2027-01-07"
+    ],
+    [
+     "Joseph",
+     "20 aprons",
+     "send the bill",
+     "2027-01-09"
+    ]
+   ],
+   "today": "2027-01-02",
+   "soon": "2027-01-04"
+  },
+  {
+   "t": 400.9,
+   "name": "the end"
+  }
+ ],
+ "size": [
+  1920,
+  1080
+ ],
+ "final_code": "import sqlite3\nimport streamlit as st\n\ndb = sqlite3.connect(\"diary.db\")\ndb.execute(\"CREATE TABLE IF NOT EXISTS orders (name, what, step, day)\")\n\nst.title(\"My customers\")\nname = st.text_input(\"Name\")\nwhat = st.text_input(\"What do they want?\")\nstep = st.text_input(\"Next step\")\nday = st.date_input(\"On which day?\", value=None)\nif st.button(\"Save\"):\n    if step and day:\n        db.execute(\"INSERT INTO orders VALUES (?, ?, ?, ?)\", (name, what, step, str(day)))\n        db.commit()\n    else:\n        st.error(\"What is the next step, and on which day?\")\n\nst.header(\"Today\")\nTODAY = \"day IS NULL OR day <= date('now', 'localtime')\"\nrows = db.execute(\"SELECT rowid, name, what, step FROM orders WHERE \" + TODAY)\nfor rowid, name, what, step in rows:\n    st.write(f\"**{name}**, {what} → {step}\")\n    if st.button(\"Again in 2 days\", key=rowid):\n        db.execute(\"UPDATE orders SET day = date('now', 'localtime', '+2 days') \"\n                   \"WHERE rowid = ?\", (rowid,))\n        db.commit()\n        st.rerun()"
+}

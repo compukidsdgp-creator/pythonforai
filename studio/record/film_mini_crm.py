@@ -41,8 +41,10 @@ def fill(name, person, what, step=None, day=None):
     if step is not None:
         field("Next step", step)
     if day:
-        field("On which day", day.strftime("%Y/%m/%d"))
-        key("enter", .5)
+        click(*spot("[data-testid=stDateInput] [role=spinbutton]"))      # year, month and day are three little fields, the next one opens by itself
+        time.sleep(.3)
+        write(day.strftime("%Y%m%d"), .6)
+        time.sleep(.5)
     key("tab", 1.2)
     x, y = spot("button p", "Save")
     u.SetCursorPos(x + 90, y + 30)
@@ -50,7 +52,16 @@ def fill(name, person, what, step=None, day=None):
     event(f"{name}: save")
     click(x, y)
     time.sleep(2)
+    if step is not None and not name.startswith("4"):
+        event(f"{name}: scroll")
+        today_list()
     see(f"{name}: saved", 3, text=js(PAGE))
+
+
+def today_list():
+    """Scrolls down, so that the list of today can be seen."""
+    js("[...document.querySelectorAll('h2')].at(-1).scrollIntoView({block:'start',behavior:'smooth'});1")
+    time.sleep(1.6)
 
 
 def clear():
@@ -99,6 +110,9 @@ def lesson():
     command("streamlit run my_diary.py", "1")
     time.sleep(6)
     browser()
+    terminal()                                                 # a second terminal: the first one runs the page
+    key("f12", 4)
+    write("cls\n", 3)
     fill("1", "Ravi", "3 cotton sarees")
     need("Ravi")
     event("1: reload")
@@ -115,8 +129,6 @@ def lesson():
     need("3 cotton")
     # 3 the next step and the day
     step("3")
-    terminal()
-    key("f12", 4)
     command("python practice.py", "3p")
     time.sleep(2)
     reload()
@@ -130,6 +142,8 @@ def lesson():
     # 4 the rule, and who was lost comes back
     step("4")
     reload()
+    event("4: scroll")
+    today_list()
     see("4: back", 6, text=js(PAGE))
     need("Neha")
     fill("4", "Farhan", "a black kurta", "")
@@ -139,6 +153,7 @@ def lesson():
     # 5 one click: in two days again
     step("5")
     reload()
+    today_list()
     see("5: buttons", 3)
     bx, by = until("(()=>{const a=[...document.querySelectorAll('[data-testid=stMarkdownContainer] p')],i=a.findIndex(e=>e.innerText.startsWith('Neha')),b=a.slice(i).find(e=>e.innerText.startsWith('Again'));if(!b)return null;b.scrollIntoView({block:'center'});const r=b.getBoundingClientRect(),q=devicePixelRatio;return [(screenX+(outerWidth-innerWidth*q)/2)+(r.x+r.width/2)*q,(screenY+outerHeight-innerHeight*q-Math.max(0,(outerWidth-innerWidth*q)/2))+(r.y+r.height/2)*q]})()", what="the button of Neha")
     u.SetCursorPos(round(bx) + 60, round(by) + 30)
