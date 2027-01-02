@@ -23,7 +23,7 @@ jobs:
       - uses: LABSN/sound-ci-helpers@v1          # a virtual sound card: this computer has no microphone and no speaker
       - run: |
           [[ "$VIDEO" =~ ^[a-z_]+$ && "$PROJECT" =~ ^[a-z/_-]+$ ]]
-          pip install -q -r "projects/$PROJECT/requirements.txt" sounddevice soundfile pillow
+          pip install -q -r "projects/$PROJECT/requirements.txt" sounddevice soundfile pillow websocket-client
           choco install vscode ffmpeg -y --no-progress | tail -4
           python -c "import sounddevice as sd; print(sd.query_devices()); print(sd.default.device)"
       - name: Hindi ears, as the student downloads them
@@ -32,7 +32,7 @@ jobs:
           python -m venv conv && conv/Scripts/python -m pip install -q transformers ctranslate2 torch --extra-index-url https://download.pytorch.org/whl/cpu
           conv/Scripts/python tools/hindi_ears.py hindi-ears
       - name: Ollama and its model
-        if: ${{ inputs.video == 'jarvis' || startsWith(inputs.video, 'research') }}
+        if: ${{ inputs.video == 'jarvis' || startsWith(inputs.video, 'research') || inputs.video == 'lead_form' || inputs.video == 'whatsapp_bot' }}
         shell: pwsh
         timeout-minutes: 12
         run: |

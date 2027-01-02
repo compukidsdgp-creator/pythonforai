@@ -5,7 +5,9 @@ The Hindi words of this lesson, to copy (the file my_hands.py is made by you):
 पेंट
  खोल रहा हूँ।
 पेंट खोलो
+जार्विस, नोटपैड खोलो। रिज़्यूमे खोलो।
 खोलो
+खुलो
 दिखाओ
 चलाओ
 मत

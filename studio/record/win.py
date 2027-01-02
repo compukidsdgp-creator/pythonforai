@@ -219,6 +219,30 @@ def close_strangers():
     subprocess.run(["taskkill", "/F", "/IM", "SystemPropertiesPerformance.exe"], capture_output=True)
 
 
+def helpers_first():
+    """The recording costs time that a student does not lose: the AI goes before the camera. Also says which program is busy. Start it in a thread."""
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "psutil"], check=True)
+    import psutil
+    seen, last = {}, time.time()
+    while True:
+        busy = []
+        for p in psutil.process_iter(["name"]):
+            try:
+                n = (p.info["name"] or "").lower()
+                if p.pid not in seen:
+                    seen[p.pid] = p
+                    p.cpu_percent()
+                    if p.pid != os.getpid() and ("ollama" in n or "llama" in n):
+                        p.nice(psutil.HIGH_PRIORITY_CLASS)
+                busy.append((seen[p.pid].cpu_percent(), n))
+            except psutil.Error:
+                pass
+        if time.time() - last > 15:
+            print("   busy", now(), [f"{n} {c:.0f}" for c, n in sorted(busy, reverse=True) if "idle" not in n][:5], flush=True)
+            last = time.time()
+        time.sleep(1.5)
+
+
 def film(video, kit, work, lesson, final_file):
     """Copies the kit, opens VS Code as large as the screen, films the lesson and saves film.mp4 and log.json."""
     global OUT, WORK, T0

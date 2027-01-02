@@ -9,7 +9,7 @@
   "cost": "free",
   "lead": [
    "Jarvis voice control in Python: say it in Hindi, and your laptop opens the app, the file or the song. Free, on your own computer, and no line of it can delete anything.",
-   "Six steps for beginners, filmed on a real Windows computer, 21 lines that you type: open one app, make a list and a function, join it to your voice, stop when you say no, and find a file with an English name from a Hindi word. With the mistake that made Jarvis do the opposite, and a check at the end."
+   "Six steps for beginners, filmed on a real Windows computer, 22 lines that you type: open one app, make a list and a function, join it to your voice, stop when you say no, and find a file with an English name from a Hindi word. With the mistake that made Jarvis do the opposite, and a check at the end."
   ],
   "tags": [
    "jarvis voice control",
@@ -29,7 +29,7 @@
    "title": "Jarvis को हाथ दो: आवाज़ से App, File और गाने | Python Hindi",
    "lead": [
     "Jarvis voice control in Python: हिंदी में बोलिए, और laptop ख़ुद app, file या गाना खोल देगा। Free, आपके अपने computer पर, और इसकी कोई भी लाइन कुछ delete नहीं कर सकती।",
-    "छह क़दम, असली Windows स्क्रीन पर, 21 लाइनें जो आप ख़ुद लिखेंगे: एक app, फिर सूची और function, फिर आपकी आवाज़, मना करने पर रुकना, और हिंदी शब्द से अंग्रेज़ी नाम वाली file ढूँढना। साथ में वो ग़लती, जिससे Jarvis ने उल्टा काम किया।"
+    "छह क़दम, असली Windows स्क्रीन पर, 22 लाइनें जो आप ख़ुद लिखेंगे: एक app, फिर सूची और function, फिर आपकी आवाज़, मना करने पर रुकना, और हिंदी शब्द से अंग्रेज़ी नाम वाली file ढूँढना। साथ में वो ग़लती, जिससे Jarvis ने उल्टा काम किया।"
    ]
   }
  },
@@ -77,7 +77,7 @@
     {
      "film": "मिल गया, खोल रहा हूँ।"
     },
-    "फ़ाइल का नाम अंग्रेज़ी में है, और मैंने हिंदी में बोला। फिर भी मिल गई। कैसे? यह आगे देखेंगे। सिर्फ़ इक्कीस लाइनें, और सब आप ख़ुद लिखेंगे।"
+    "फ़ाइल का नाम अंग्रेज़ी में है, और मैंने हिंदी में बोला। फिर भी मिल गई। कैसे? यह आगे देखेंगे। सिर्फ़ बाईस लाइनें, और सब आप ख़ुद लिखेंगे।"
    ],
    "sfx": [
     [
@@ -145,7 +145,7 @@
    "label": "Step 3: your voice",
    "say": [
     "तीसरा क़दम, आवाज़। जाँच वाली प्रिंट लाइन हटाइए। अब माय जार्विस खोलिए। ऊपर जोड़िए, इम्पोर्ट माय हैंड्स।",
-    "और एल्स के नीचे, जवाब अब हाथों से आएगा। ऑर का मतलब है, हाथ ख़ाली लौटे, तो कहो, यह मुझे नहीं आता।",
+    "और एल्स के नीचे, जवाब अब हाथों से आएगा। ऑर का मतलब है, हाथ ख़ाली लौटे, तो कहो, यह मुझे नहीं आता। एक लाइन कानों के लिए, हिंट। इसमें वो वाक्य लिखिए, जो आप अक्सर बोलेंगे। इसके बिना हमारे जार्विस ने नोटपैड को नोटपेट सुना था।",
     "अब माय जार्विस चलाइए।",
     {
      "me": "जार्विस, नोटपैड खोलो।"
@@ -153,7 +153,7 @@
     {
      "film": "नोटपैड खोल रहा हूँ।"
     },
-    "यह आपकी आवाज़ से हुआ! वीडियो रोकिए, और ये दोनों लाइनें जोड़िए।"
+    "यह आपकी आवाज़ से हुआ! वीडियो रोकिए, और ये तीनों लाइनें जोड़िए।"
    ],
    "hold": 3,
    "sfx": [
@@ -254,7 +254,7 @@
      "me": "जार्विस, बारिश वाला गाना चलाओ।"
     },
     {
-     "film": "मिल गया, खोल रहा हूँ।"
+     "film": "मिल गया, खोल रहा हूँ। ♪"
     },
     "वही चार लाइनें, और गाना भी! क्योंकि गाना भी एक फ़ाइल है। वीडियो रोकिए, और अपनी फ़ाइल से मिलाइए।"
    ],
@@ -373,7 +373,7 @@
    ],
    [
     "Join it to Jarvis",
-    "two lines, and the old skills stay"
+    "three lines, and the old skills stay"
    ],
    [
     "Look for 'no' first",

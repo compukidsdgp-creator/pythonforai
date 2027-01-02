@@ -129,8 +129,8 @@ def test_files_are_complete():
     for t in re.findall(r'"([^"]*[\u0900-\u097F][^"]*)"', STEPS["6"].read_text(encoding="utf-8")):
         assert t in words, t
     lines = lambda f: [x for x in Path(f).read_text(encoding="utf-8").splitlines() if x.strip()]
-    assert len(lines(STEPS["6"])) + 2 <= 25
-    assert len(set(lines(HERE / "steps/my_jarvis_with_hands.py")) - set(lines(HERE / "my_jarvis.py"))) == 2
+    assert len(lines(STEPS["6"])) + 3 <= 25
+    assert len(set(lines(HERE / "steps/my_jarvis_with_hands.py")) - set(lines(HERE / "my_jarvis.py"))) == 3
 
 
 def test_practice_files_open(tmp_path):

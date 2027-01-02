@@ -16,6 +16,7 @@ HAVE YOU BUILT JARVIS IN THE FIRST VIDEO?
       answer = my_hands.do(text)
       if not answer:
           (your three lines with talk, reply and answer, one step further in)
+  And above while True:  ears.HINT = "जार्विस, नोटपैड खोलो। रिज़्यूमे खोलो।"
   The whole file is in steps/my_ai_jarvis_with_hands.py. He needs Ollama, as in the first video, and: python -m pip install ollama
   If not: the small my_jarvis.py in this folder is ready. He knows the time and YouTube, without an AI.
 
@@ -30,6 +31,7 @@ BUILD
 THE USUAL PROBLEMS
   1. Jarvis says "यह मुझे अभी नहीं आता"
      Look into his window: what did he hear? Is that word in your list? Say खोलो, दिखाओ or चलाओ.
+     He wrote it wrongly? Put the word into ears.HINT in my_jarvis.py. In our test the ears wrote नोटपेट and रिजू में, and with the hint नोटपैड and रिज़्यूमे.
   2. ModuleNotFoundError: No module named 'my_hands'
      The file is not saved, has another name, or is in another folder.
   3. FileNotFoundError after an app
@@ -43,6 +45,7 @@ GOOD TO KNOW
   He only opens. No line can delete, send or switch off anything, and programs (.exe) are never searched, only the apps in your list.
   He looks in Desktop, Documents, Downloads, Music and in the folder practice. Change that in my_files.py, the line FOLDERS.
   Words for the clock come first: a file called Timetable is not found while "टाइम" in my_jarvis.py means the clock.
+  While a song with words is playing, he hears the singer, too. Headphones help.
   The microphone listens only while the window of Jarvis is open.
 
 MAC AND LINUX

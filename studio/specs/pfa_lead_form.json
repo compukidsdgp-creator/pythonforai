@@ -5,11 +5,11 @@
  "voice": "rohit",
  "seo": {
   "keyword": "lead form python",
-  "title": "Lead Form in Python: Auto Reply, AI Lead Scoring, Reminders (Hindi)",
+  "title": "Lead Form in Python: Auto Reply, AI Lead Scoring (Hindi)",
   "cost": "free",
   "lead": [
-   "Lead form in Python with auto reply, AI lead scoring and follow-up reminders: watch the real program save an enquiry, answer it, sort it into hot, warm or cold, and remind the owner.",
-   "In Hindi, step by step for freelancers and students: full setup, why each step comes in this order, a test link for a phone, one file to change for a new client, how to demo it in 5 minutes, and what a real shop still needs. Part 1 of a series on business automation. Free code."
+   "Lead form in Python with auto reply and free AI lead scoring: build an enquiry desk for a small shop, line by line, in Hindi. The AI runs on your own computer, no key and no bill.",
+   "Six steps for beginners, filmed on a real Windows computer: a Streamlit form, every enquiry saved, a message on the owner's phone, and a board that shows who comes first. With the one line in the wrong place that made the customer wait, and the day the AI called a wrong number hot."
   ],
   "tags": [
    "lead form python",
@@ -26,33 +26,41 @@
    "sqlite python project"
   ],
   "hi": {
-   "title": "Lead Form Python में: ग्राहक को तुरंत जवाब, AI से छँटाई, सुबह की लिस्ट",
+   "title": "दुकान का AI Enquiry Desk: Python में Lead Form | Free, Hindi",
    "lead": [
-    "Lead form Python में, असली स्क्रीन पर: पूछताछ सेव, तुरंत जवाब, AI से hot, warm, cold की छँटाई, और सुबह मालिक को लिस्ट।",
-    "आसान हिंदी में, फ़्रीलांसर और छात्रों के लिए: पूरा सेटअप, हर क़दम की वजह, फ़ोन के लिए टेस्ट लिंक, नए क्लाइंट के लिए बस एक फ़ाइल, और पाँच मिनट का डेमो। कोड फ़्री।"
+    "Lead form Python में, auto reply और free AI lead scoring के साथ: छोटी दुकान का enquiry desk, एक-एक लाइन, हिंदी में। AI आपके अपने computer पर चलता है, न key, न bill।",
+    "छह क़दम, असली Windows स्क्रीन पर: Streamlit form, हर पूछताछ save, दुकानदार के phone पर message, और board जो बताता है कि पहले किसे call करें। साथ में वो एक लाइन, जिसकी वजह से ग्राहक इंतज़ार करता रहा।"
    ]
   }
  },
  "practical": {
   "project": "lead-desk",
-  "problem": "A small shop gets questions on Instagram, WhatsApp and at the counter. Nobody writes them down, and some customers never get an answer.",
-  "learn": "The student can run a lead desk, explain the order save, reply, sort, remind, and prepare it for another shop.",
+  "problem": "A small shop gets questions all day. Nobody writes them down, the customer waits, and the one who wants to buy today stands between ten others.",
+  "learn": "The student can build a web form, save every enquiry, answer before anything slow starts, let a free AI on his own computer sort the customers, and keep the last word for a person.",
   "workflow": [
+   [
+    "A form",
+    "the smallest thing that works"
+   ],
    [
     "Save",
     "first, so that no enquiry is lost, whatever fails later"
    ],
    [
-    "Reply",
-    "at once, because the customer is waiting right now"
+    "The AI reads and the phone rings",
+    "the owner hears at once who wants to buy"
    ],
    [
-    "Sort",
-    "after the reply, because the AI needs seconds and may be off"
+    "Answer before the AI",
+    "the customer waited for seconds although he needs nothing from the AI"
    ],
    [
-    "Remind",
-    "every morning, because a list that nobody reads helps nobody"
+    "A board",
+    "hot customers stand on top"
+   ],
+   [
+    "A person decides",
+    "the AI called a wrong number hot"
    ]
   ],
   "roles": {
@@ -60,105 +68,121 @@
     "live"
    ],
    "setup": [
-    "install",
-    "start"
+    "ready",
+    "help"
    ],
    "workflow": [
-    "way",
-    "sort",
-    "morning"
+    "one",
+    "flow",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "check",
+    "run"
    ],
    "mistake": [
+    "hook",
+    "why",
     "wrong"
    ],
    "limits": [
-    "agree"
+    "wrong",
+    "own"
    ],
    "your_own": [
-    "link",
-    "client",
-    "show"
+    "own",
+    "challenge"
    ]
   },
   "setup": [
-   "pip install -r requirements.txt",
-   "ollama pull qwen3.5:4b",
+   "streamlit run my_form.py",
    "python practice.py",
-   "streamlit run board.py --server.port 8502 --server.address localhost",
-   "streamlit run form.py",
-   "cloudflared tunnel --url http://localhost:8501",
-   "python remind.py"
+   "streamlit run my_board.py",
+   "python check_me.py"
   ],
   "wins": [
    [
     "live",
-    "an enquiry is saved, answered and sorted, on real screens"
+    "an answer at once, and the phone of the shop rings"
    ],
    [
-    "way",
-    "the student can explain the order of the four steps"
+    "one",
+    "his first web form answers Ravi"
    ],
    [
-    "start",
-    "the board and the form run on the student's own computer"
+    "two",
+    "Meera stands in the file"
    ],
    [
-    "sort",
-    "30 enquiries are sorted and all 10 buyers are found"
+    "three",
+    "the AI sorts a real message"
+   ],
+   [
+    "why",
+    "he finds out who waits for whom"
+   ],
+   [
+    "four",
+    "one line moved, and nobody waits"
+   ],
+   [
+    "five",
+    "the board shows who comes first"
    ],
    [
     "wrong",
-    "one click repairs the mistake of the AI"
+    "he sees a real mistake of the AI"
    ],
    [
-    "link",
-    "the form opens on any phone"
+    "six",
+    "his own click is stronger than the AI"
    ],
    [
-    "client",
-    "the same program carries the name of another shop"
+    "check",
+    "6 of 7 checks are done"
    ],
    [
-    "recap",
-    "the student hears what he can build and show now"
+    "run",
+    "he follows one enquiry through the whole desk"
+   ],
+   [
+    "challenge",
+    "an empty message is not saved"
    ]
   ],
   "loop": [
-   "live",
-   "wrong",
-   "Is the AI always right about who will buy?"
+   "hook",
+   "four",
+   "Which line makes the customer wait?"
   ],
-  "recap": "recap",
-  "screens": "pfa_lead_form",
-  "your_own": "Change the shop's name, what it sells, the example and the reply in client.toml, then test with ten questions of your own."
+  "recap": "run",
+  "flow": {
+   "map": "flow",
+   "run": "run",
+   "here": [
+    "two",
+    "three",
+    "four",
+    "five",
+    "six"
+   ]
+  },
+  "screens": "none: a full film of a real Windows screen with VS Code, the real pages in the browser, a real AI model on that computer and the practice phone, studio/film/pfa_lead_form. The seconds are measured in the page",
+  "your_own": "The word SHOP in ai.py, the name in the form, ten questions of his own, and a check that refuses an empty message."
  },
  "scenes": [
   {
    "id": "hook",
-   "label": "A light that never sleeps",
+   "label": "Send, and then silence",
    "say": [
-    "रात के ग्यारह बजे दुकान बंद थी। पर ग्राहक को तुरंत जवाब मिल गया!",
-    "फ़ॉर्म भरते ही मेल निकल गया। हमारे टेस्ट में सिर्फ़ ज़ीरो पॉइंट वन सेकंड में।",
-    "ए-आई ने बताया कि कौन ख़रीदने को तैयार है। आज यही सिस्टम असली स्क्रीन पर चलाएँगे, और फिर उसे एक नए क्लाइंट के लिए बदलेंगे।"
+    "ग्राहक ने सेंड दबाया। और पेज चुप है। एक, दो, तीन... आठ सेकंड तक कोई जवाब नहीं!",
+    "यह हमारा अपना प्रोग्राम है। ग़लती सिर्फ़ एक लाइन की जगह में है। आज दुकान का पूछताछ डेस्क ख़ुद बनाएँगे, और वो लाइन भी ढूँढेंगे।"
    ],
    "sfx": [
     [
      0,
-     "riser"
-    ],
-    [
-     0,
-     2.8,
-     "whoosh"
-    ],
-    [
-     1,
-     0.2,
-     "ding"
-    ],
-    [
-     2,
-     -0.2,
      "whoosh"
     ]
    ]
@@ -185,201 +209,236 @@
   },
   {
    "id": "live",
-   "label": "See it work",
+   "label": "See it working",
    "say": [
-    "पहले इसे चलते हुए देखिए। यह ग्राहक के फ़ोन वाला फ़ॉर्म है। पूजा लिखती है, बहन की शादी है, दस मार्च से पहले आठ लहँगे चाहिए।",
-    "सेंड दबाया, और पूछताछ सेव हो गई। पूजा ने ईमेल लिखा था, तो जवाब का मेल भी तुरंत बन गया। सिर्फ़ नंबर दिया होता, तो दुकानदार ख़ुद फ़ोन करता।",
-    "यह दुकानदार का बोर्ड है। कुछ सेकंड बाद ए-आई ने पूजा के आगे लिखा, हॉट। यानी, इनसे आज ही बात कीजिए। पर क्या ए-आई हर बार सही होता है? यह भी देखेंगे।"
+    "पहले देखिए, बनेगा क्या। पूजा लिखती है, बहन की शादी है, आठ लहँगे चाहिए। सेंड, और जवाब उसी पल।",
+    "और दुकानदार के फ़ोन पर मैसेज, हॉट, पूजा। हॉट यानी, यह ग्राहक आज ख़रीदेगा, इसे सबसे पहले फ़ोन कीजिए। यह छँटाई ए-आई ने की, इसी कंप्यूटर पर, बिल्कुल फ़्री।"
    ],
    "sfx": [
     [
-     1,
-     0.3,
-     "ding"
-    ],
-    [
-     2,
-     3.0,
-     "ding"
+     0,
+     "whoosh"
     ]
    ]
   },
   {
-   "id": "way",
-   "label": "Four steps, and why this order",
+   "id": "ready",
+   "label": "Get ready",
    "say": [
-    "छोटी दुकान में सवाल इंस्टाग्राम, वॉट्सऐप और काउंटर पर आते हैं। कोई लिखता नहीं, और कुछ ग्राहक छूट जाते हैं। इलाज है, हर जगह एक ही फ़ॉर्म का लिंक, और उसके पीछे चार क़दम।",
-    "पहला, सेव। आगे कुछ भी बिगड़े, पूछताछ बची रहेगी। दूसरा, जवाब। ग्राहक अभी इंतज़ार कर रहा है।",
-    "तीसरा, ए-आई की छँटाई। वो सोचने में समय लेता है, और कभी बंद भी हो सकता है। हमने उसे जवाब से पहले रखकर देखा, तो ग्राहक साढ़े तीन सेकंड रुका रहा।",
-    "और चौथा, सुबह की याद। जिस लिस्ट को कोई खोले ही नहीं, वो किस काम की?"
+    "पाइथन, वी-एस कोड, और ओलामा चाहिए, जो ए-आई को आपके कंप्यूटर पर चलाता है। जार्विस बनाया था? तो मॉडल शायद पहले से है। डिस्क्रिप्शन से ज़िप लीजिए, खोलिए, और स्टार्ट हियर पर डबल क्लिक।",
+    "वी-एस कोड में बिल्ड इट फ़ोल्डर खोलिए, और नई फ़ाइल बनाइए, माय फ़ॉर्म डॉट पी-वाय।"
    ]
   },
   {
-   "id": "install",
-   "label": "Set it up: two commands",
+   "id": "one",
+   "label": "Step 1: the form",
    "say": [
-    "बस पाँच कमांड, और यही बोर्ड आपके कंप्यूटर पर होगा। दो चीज़ें चाहिए, पाइथन, तीन पॉइंट ग्यारह या नया, और ओलामा, जो ए-आई को आपके ही कंप्यूटर पर चलाता है। दोनों फ़्री हैं।",
-    "गिटहब से कोड डाउनलोड कीजिए। उसी फ़ोल्डर में टर्मिनल खोलिए, यानी वो विंडो, जहाँ कमांड लिखते हैं।",
-    "पहली कमांड लाइब्रेरी लाती है, यानी दूसरों का लिखा हुआ तैयार कोड। दूसरी ए-आई का मॉडल लाती है, यानी उसका दिमाग़। यह तीन जीबी से थोड़ा बड़ा है।"
+    "पहला क़दम, फ़ॉर्म। स्ट्रीमलिट पाइथन की लाइनों से वेब पेज बनाता है। एक टाइटल, नाम का खाना, और पूछताछ का बड़ा खाना।",
+    "फिर बटन। इफ़ का मतलब है, जब सेंड दबे, तब धन्यवाद दिखाओ।",
+    "टर्मिनल में चलाइए, स्ट्रीमलिट रन माय फ़ॉर्म। रवि ने दाम पूछा, और जवाब आ गया। आपका पहला फ़ॉर्म!"
+   ],
+   "hold": 4,
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
    ]
   },
   {
-   "id": "start",
-   "label": "Start the board and the form",
+   "id": "flow",
+   "label": "The complete flow",
    "say": [
-    "तीसरी कमांड तीस बनाई हुई पूछताछ भर देती है, ताकि आप ख़ाली पेज न देखें। चौथी कमांड से दुकानदार का बोर्ड खुलता है।",
-    "अब एक दूसरा टर्मिनल खोलिए, क्योंकि पहला बोर्ड चला रहा है। पाँचवीं कमांड, और ग्राहक का फ़ॉर्म भी खुल गया।",
-    "ईमेल खाता अभी नहीं चाहिए। हर मेल आउटबॉक्स नाम के फ़ोल्डर में लिखा जाता है। पहले वहीं पढ़कर देखिए। असली खाता जोड़ने का तरीक़ा रीडमी में है, यानी कोड के साथ वाली गाइड।"
+    "पूरा रास्ता देखिए। ग्राहक फ़ॉर्म भरता है। पूछताछ एक फ़ाइल में सेव होती है, और ग्राहक को जवाब मिलता है।",
+    "फिर ए-आई पढ़ता है, कितना गरम है यह ग्राहक। फ़ोन दुकानदार को बताता है। और बोर्ड पर सब क्रम से दिखते हैं।"
+   ],
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
    ]
   },
   {
-   "id": "sort",
-   "label": "The AI sorts the list",
+   "id": "two",
+   "label": "Step 2: save it",
    "say": [
-    "बोर्ड खुलते ही ए-आई एक-एक पूछताछ पढ़ता है। ऊपर देखिए, हॉट की गिनती दो, फिर आठ, फिर दस। असल में इसमें चार-पाँच मिनट लगते हैं, यहाँ हमने तेज़ किया है।",
-    "तारीख़ और गिनती लिखी है, तो हॉट। सिर्फ़ दाम या साइज़ पूछा है, तो वॉर्म। और ख़रीदना ही नहीं है, तो कोल्ड। दसों हॉट ग्राहक उसने सही पकड़े।",
-    "क्यों छाँटें? क्योंकि दुकानदार के पास समय कम है। जो आज ख़रीदेगा, उसे पहला फ़ोन जाना चाहिए।"
+    "पर रवि की बात गई कहाँ? कहीं नहीं, सेव ही नहीं हुई! दूसरा क़दम, सेव। इम्पोर्ट सी-एस-वी। फ़ाइल को ए से खोलिए, यानी ऐड, पुराना रहे और नया नीचे जुड़े। फिर एक लाइन लिखिए, नाम और पूछताछ।",
+    "फ़ाइल सेव कीजिए, पेज ताज़ा कीजिए, और मीरा की पूछताछ भेजिए। अब एन्क्वायरीज़ फ़ाइल खोलिए। मीरा यहाँ है।"
+   ],
+   "hold": 4,
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "id": "three",
+   "label": "Step 3: the AI reads",
+   "say": [
+    "तीसरा क़दम, ए-आई। दो तैयार फ़ाइलें इम्पोर्ट कीजिए, ए-आई और सेंड। ए-आई डॉट सॉर्ट पूछताछ पढ़ता है, और एक शब्द देता है, हॉट, वॉर्म या कोल्ड। सेंड उसे दुकानदार के फ़ोन पर भेजता है।",
+    "अब आशा बनकर सेंड दबाइए, और घड़ी देखिए।",
+    "आठ सेकंड! असली दुकान में ग्राहक इतने में पेज बंद कर देता है।"
+   ],
+   "hold": 3,
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "id": "why",
+   "label": "Who waits for whom?",
+   "say": [
+    {
+     "me": "कोड में कोई ग़लती नहीं है। हर लाइन सही है, बस क्रम ग़लत है। ग्राहक ए-आई का इंतज़ार कर रहा है, जबकि उसे ए-आई से कुछ चाहिए ही नहीं।"
+    },
+    "वीडियो रोकिए। कौन सी लाइन ऊपर जानी चाहिए?"
+   ],
+   "hold": 2
+  },
+  {
+   "id": "four",
+   "label": "Step 4: answer first",
+   "say": [
+    "चौथा क़दम, एक लाइन की जगह बदलिए। सक्सेस वाली लाइन ऊपर, ए-आई से पहले। सेव, जवाब, और तब सोचना।",
+    "इमरान भेजता है, और जवाब उसी पल! ए-आई पीछे सोचता रहा, और मैसेज कुछ सेकंड बाद आया। ग्राहक को पता भी नहीं चला।",
+    {
+     "me": "और एक फ़ायदा। ए-आई बंद भी हो, तो भी पूछताछ सेव है, और ग्राहक को जवाब मिल चुका है। जो टूट सकता है, उसे सबसे आख़िर में रखिए।"
+    }
+   ],
+   "hold": 4,
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "id": "five",
+   "label": "Step 5: the board",
+   "say": [
+    "पाँचवाँ क़दम, दुकानदार का बोर्ड, एक नई फ़ाइल में। पहले प्रैक्टिस फ़ाइल चलाइए, वो कुछ बनाई हुई पूछताछ जोड़ती है।",
+    "बोर्ड सारी लाइनें पढ़ता है। बाहर का लूप तीन बार चलता है, हॉट, वॉर्म, कोल्ड। अंदर का लूप हर ग्राहक को देखता है, और उसे अपनी जगह दिखाता है।",
+    "दूसरे टर्मिनल में चलाइए। ए-आई एक-एक को पढ़ता है, और सबसे ऊपर वो, जो आज ख़रीदेंगे।"
+   ],
+   "hold": 4,
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
    ]
   },
   {
    "id": "wrong",
-   "label": "The AI can be wrong",
+   "label": "The AI calls a wrong number hot",
    "say": [
-    "पर ए-आई ग़लत भी होता है। तीस में से पाँच बार उसका जवाब हमारे जवाब से अलग था। किसी ने लिखा, लहँगे की रेंज बताओ, और उसने इसे कोल्ड कह दिया।",
-    "अगर हम उसकी बात मान लेते, तो यह ग्राहक सात दिन तक इंतज़ार करता। इसलिए बोर्ड पर एक क्लिक किया, और यह वॉर्म हो गया।",
-    "और आपका फ़ैसला ए-आई दोबारा नहीं बदल सकता। काम का नियम यही है, मशीन सुझाव दे, और फ़ैसला इंसान का रहे।"
+    "पर ध्यान से देखिए। कबीर ने लिखा था, रॉन्ग नंबर, सॉरी। और ए-आई ने उसे हॉट कह दिया!",
+    {
+     "me": "हमने इकतालीस पूछताछ पर जाँचा। तैंतीस बार उसका जवाब हमारे जैसा था, आठ बार नहीं। अच्छी बात, कोई असली ख़रीदार नहीं छूटा। पर मशीन की बात आख़िरी बात नहीं हो सकती।"
+    }
    ],
    "sfx": [
     [
      0,
-     6.0,
-     "impact"
-    ],
-    [
-     1,
-     4.4,
-     "ding"
-    ]
-   ]
-  },
-  {
-   "id": "morning",
-   "label": "The morning list",
-   "say": [
-    "अब चौथा क़दम। नए टर्मिनल में यह कमांड दुकानदार के लिए आज की लिस्ट बनाती है। हॉट आज, वॉर्म दो दिन में, और कोल्ड सात दिन में।",
-    "इसे रोज़ हाथ से मत चलाइए। विंडोज़ में टास्क शेड्यूलर है, यानी वो घड़ी, जो तय समय पर प्रोग्राम चला दे। पूरी लाइन रीडमी में है। बस, उस समय कंप्यूटर चालू हो।"
-   ]
-  },
-  {
-   "id": "link",
-   "label": "A test link for a phone",
-   "say": [
-    "अब वो हिस्सा, जिससे क्लाइंट इसे अपने फ़ोन पर चलाकर देखेगा। एक फ़्री टूल इंस्टॉल कीजिए, क्लाउड-फ़्लेयर-डी। फिर तीसरे टर्मिनल में यह कमांड, और इंटरनेट का लिंक मिल गया।",
-    "लिंक के अंत में जो स्क्रीन पर है, वो जोड़िए। इंस्टाग्राम के लिए अलग, और वॉट्सऐप के लिए अलग। तब बोर्ड बताता है कि ग्राहक कहाँ से आ रहे हैं।",
-    "दो बातें याद रखिए। यह लिंक सिर्फ़ टेस्ट के लिए है, विंडो बंद, तो लिंक बंद। और लिंक फ़ॉर्म का भेजिए, बोर्ड का कभी नहीं। उसमें ग्राहकों का डेटा है।"
-   ]
-  },
-  {
-   "id": "client",
-   "label": "A new client is one file",
-   "say": [
-    "अब नया क्लाइंट आया, एक मिठाई की दुकान। पहले गिटहब वाला साफ़ फ़ोल्डर दोबारा कॉपी कीजिए, ताकि दो दुकानों का डेटा कभी न मिले। फिर बस एक फ़ाइल बदलिए, क्लाइंट डॉट टॉमल।",
-    "दुकान का नाम, वो क्या बेचती है, फ़ॉर्म में दिखने वाला उदाहरण, और जवाब का मैसेज। जवाब दुकानदार को एक बार पढ़वा लीजिए।",
-    "प्रोग्राम दोबारा चलाया, और यह रहा मिठाई की दुकान का फ़ॉर्म। कबीर ने पचास डिब्बे काजू कतली माँगी, और वो इसी दुकान के बोर्ड पर आ गया।"
-   ],
-   "sfx": [
-    [
-     2,
-     1.6,
-     "ding"
-    ]
-   ]
-  },
-  {
-   "id": "show",
-   "label": "A demo in five minutes",
-   "say": [
-    "क्लाइंट को पाँच मिनट में कैसे दिखाएँ? लिंक उनके फ़ोन पर खोलिए, और उनसे वो सवाल लिखवाइए, जो ग्राहक रोज़ पूछते हैं। नाम और ईमेल बनावटी रखिए, किसी असली ग्राहक के नहीं। फिर अपने लैपटॉप पर बोर्ड दिखाइए।",
-    "अब तीन सवाल पूछिए। पूछताछ कहाँ-कहाँ से आती है? जवाब कौन देता है? और हफ़्ते में कितनी छूट जाती हैं? यही गिनती बाद में दिखाएगी कि फ़र्क़ पड़ा या नहीं।"
-   ]
-  },
-  {
-   "id": "agree",
-   "label": "Agree on this in writing",
-   "say": [
-    "और सबसे ज़रूरी बात, यह अभी एक नमूना है। असली दुकान के लिए पक्का लिंक चाहिए, हर समय चालू कंप्यूटर, फ़ॉर्म पर रोबोट रोकने वाली जाँच, और बोर्ड पर लॉगिन।",
-    "तो पहले लिखकर तय कीजिए। हर महीने का ख़र्च कौन देगा? मेल किसके खाते से जाएगा? ग्राहकों का डेटा कौन देखेगा, और कब मिटेगा? और कुछ बंद हो जाए, तो ठीक कौन करेगा?"
-   ]
-  },
-  {
-   "id": "demo",
-   "label": "One night at the harbour",
-   "say": [
-    "रात को एक ग्राहक ने पूछा।",
-    "लाइट-हाउस ने उसी पल जवाब दिया।",
-    "फिर ए-आई ने तीन रंग दिए।",
-    "कोई भी पीछे नहीं छूटा।",
-    "और सुबह, सबसे पहले हॉट।"
-   ],
-   "sfx": [
-    [
-     0,
-     0,
-     "riser"
-    ],
-    [
-     1,
-     -0.2,
      "whoosh"
     ],
     [
      2,
-     -0.2,
-     "swish"
-    ],
-    [
-     3,
-     -0.2,
-     "whoosh"
-    ],
-    [
-     4,
-     0.6,
      "impact"
     ]
    ]
   },
   {
-   "id": "recap",
-   "label": "What you can do now",
+   "id": "six",
+   "label": "Step 6: you decide",
    "say": [
-    "तो आज आपने क्या बनाया? एक फ़ॉर्म, जो पूछताछ खोने नहीं देता। एक ए-आई, जो ख़रीदने वाले पहचानता है। और एक बोर्ड, जहाँ आख़िरी फ़ैसला इंसान का है।",
-    "अब आप यही काम किसी कोचिंग, सलून या मिठाई की दुकान के लिए दिखा सकते हैं। और यह भी समझा सकते हैं कि हर क़दम क्यों है।"
+    "छठा क़दम, फ़ैसला आपका। एन्यूमरेट हर लाइन को एक नंबर देता है, ताकि हर बटन अलग रहे। बटन दबे, तो ए-आई डॉट डिसाइड, कोल्ड। और री-रन से पेज फिर से बनता है।",
+    "नॉट अ बायर दबाइए। कबीर नीचे चला गया, और ए-आई उसे अब कभी नहीं बदल सकता।"
+   ],
+   "hold": 5,
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
    ]
   },
   {
-   "id": "repo",
-   "label": "Take the code",
+   "id": "check",
+   "label": "Is it really right?",
    "say": [
-    "पूरा कोड, नमूना पूछताछ और सारे टेस्ट गिटहब पर फ़्री हैं। लिंक डिस्क्रिप्शन में है। ईमेल का पासवर्ड एक अलग फ़ाइल में रखिए, और उसे गिटहब पर कभी मत डालिए।"
+    "अब जाँच। चेक मी आपका फ़ॉर्म ख़ुद भरता है, और यह भी देखता है कि जवाब ए-आई से पहले आया या नहीं।",
+    "सात में से छह, यानी आपका डेस्क सही है! सातवाँ आपका चैलेंज है।"
+   ],
+   "hold": 2,
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "id": "help",
+   "label": "If it does not work",
+   "say": [
+    "नहीं चला? ये पाँच जगहें देखिए। पेज पुराना दिखे, तो फ़ाइल सेव कीजिए और पेज ताज़ा कीजिए। ओलामा बंद हो, तो उसे खोलिए। इस सूची का फ़ोटो ले लीजिए।"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "run",
+   "label": "One enquiry from the inside",
+   "say": [
+    "एक पूछताछ, अंदर से। पूजा ने सेंड दबाया, और उसकी बात पहले फ़ाइल में गई। अब वो खो नहीं सकती।",
+    "उसी पल जवाब गया, धन्यवाद पूजा। उसके लिए काम पूरा।",
+    "पीछे ए-आई ने पढ़ा, शादी, तारीख़, आठ लहँगे। हॉट। दुकानदार का फ़ोन बजा, और बोर्ड पर पूजा सबसे ऊपर।"
+   ],
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "id": "own",
+   "label": "Another shop",
+   "say": [
+    "दूसरी दुकान? ए-आई फ़ाइल में एक शब्द बदलिए, क्लोदिंग शॉप की जगह स्वीट शॉप या कोचिंग सेंटर, और फ़ॉर्म में नाम। फिर दस सवाल ख़ुद पूछकर देखिए।",
+    "असली दुकान में और भी चाहिए। फ़ोन नंबर का खाना, ग्राहक की इजाज़त, इंटरनेट पर पक्का पता, बोर्ड पर लॉगिन, और रोज़ का बैकअप। और बोर्ड का पता किसी को मत दीजिए, उसमें लोगों की बातें हैं।"
+   ],
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
    ]
   },
   {
    "id": "challenge",
-   "label": "Your challenge",
+   "label": "Your turn",
    "say": [
-    "आपका चैलेंज, आस-पास की एक दुकान चुनिए, और क्लाइंट डॉट टॉमल में उसका नाम और जवाब लिखिए। यह सिर्फ़ अभ्यास है, इसलिए लिंक किसी को मत भेजिए। फिर दस सवाल ख़ुद पूछिए।",
-    "ए-आई ने कितने सही छाँटे, और आपने कौन-सी दुकान चुनी? कमेंट में लिखिए।"
-   ]
+    "आपका चैलेंज। कोई बिना कुछ लिखे सेंड दबा दे, तो ख़ाली पूछताछ सेव नहीं होनी चाहिए। इशारा, इफ़ वाली लाइन में दो शब्द और।",
+    "सात में से सात आए, तो कमेंट में लिखिए, यह डेस्क आप किस दुकान के लिए बनाएँगे।"
+   ],
+   "hold": 4
   },
   {
    "id": "outro",
-   "label": "Teacher's tip",
+   "label": "The next step",
    "say": [
     {
-     "me": "एक छोटी-सी सलाह — ग्राहक को पहले जवाब दीजिए। बाक़ी सब सोचना, बाद में भी हो सकता है।"
+     "me": "ग्राहक को पहले जवाब दीजिए। सोचना बाद में भी हो सकता है। यह नियम कोड में भी सही है, और दुकान में भी।"
     },
-    "आगे इसी दुकान के लिए ग्राहकों की डायरी, यानी सी-आर-एम लाने की सोच रहे हैं। चैनल सब्सक्राइब कीजिए, मिलते हैं अगले वीडियो में।"
+    "अगला क़दम, इसी दुकान की ग्राहक डायरी, जो किसी को भूलने नहीं देती। सब्सक्राइब कीजिए, मिलते हैं वहीं।"
    ]
   }
  ]

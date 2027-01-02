@@ -1,446 +1,181 @@
 {
  "id": "pfa_mini_crm",
- "views": {
-  "late": [
-   "hook+3",
-   [
-    380,
-    120,
-    1100,
-    760
-   ],
-   1.8
-  ],
-  "sign": [
-   "hook+5",
-   [
-    1050,
-    200,
-    800,
-    680
-   ],
-   1
-  ],
-  "days": [
-   "hook+2.2",
-   [
-    300,
-    0,
-    1620,
-    820
-   ],
-   2.4
-  ],
-  "three": [
-   "hook+10",
-   [
-    60,
-    330,
-    1800,
-    420
-   ],
-   2
-  ],
-  "neha": [
-   "live+6.8",
-   [
-    70,
-    278,
-    740,
-    655
-   ],
-   1.8
-  ],
-  "story": [
-   "live+16.7",
-   [
-    70,
-    278,
-    740,
-    655
-   ],
-   2
-  ],
-  "list": [
-   "live+2.4",
-   [
-    70,
-    278,
-    740,
-    655
-   ],
-   1.8
-  ],
-  "habit": [
-   "way+19.4",
-   [
-    520,
-    430,
-    440,
-    580
-   ],
-   1.4
-  ],
-  "todayh": [
-   "way+26.1",
-   [
-    970,
-    430,
-    440,
-    580
-   ],
-   1.4
-  ],
-  "typing": [
-   "rule+2.3",
-   [
-    65,
-    230,
-    1180,
-    710
-   ],
-   1.8
-  ],
-  "refuse": [
-   "rule+7.6",
-   [
-    65,
-    230,
-    1180,
-    710
-   ],
-   1.4
-  ],
-  "refuse2": [
-   "rule+11.2",
-   [
-    65,
-    230,
-    1180,
-    710
-   ],
-   1.6
-  ],
-  "code": [
-   "rule+29.6",
-   [
-    1285,
-    700,
-    570,
-    240
-   ],
-   2
-  ],
-  "nsave": [
-   "rule+8.1",
-   [
-    1285,
-    230,
-    570,
-    220
-   ],
-   1.0
-  ],
-  "ysave": [
-   "rule+21.9",
-   [
-    1285,
-    465,
-    570,
-    220
-   ],
-   1.6
-  ],
-  "same": [
-   "people+5.1",
-   [
-    65,
-    230,
-    1180,
-    710
-   ],
-   2
-  ],
-  "plan": [
-   "brief+5.4",
-   [
-    65,
-    235,
-    870,
-    220
-   ],
-   1.8
-  ],
-  "ai": [
-   "brief+8.3",
-   [
-    985,
-    235,
-    870,
-    220
-   ],
-   1.8
-  ],
-  "opp": [
-   "brief+12.2",
-   [
-    540,
-    470,
-    700,
-    160
-   ],
-   0.6
-  ],
-  "notes": [
-   "brief+20.1",
-   [
-    70,
-    278,
-    740,
-    655
-   ],
-   1.8
-  ],
-  "own": [
-   "brief+20.8",
-   [
-    1285,
-    230,
-    570,
-    230
-   ],
-   1.4
-  ],
-  "marks": [
-   "brief+23.7",
-   [
-    70,
-    278,
-    740,
-    655
-   ],
-   1.8
-  ],
-  "repo": [
-   "repo+4.6",
-   [
-    65,
-    245,
-    1080,
-    420
-   ],
-   1.5
-  ],
-  "recap": [
-   "recap+7.6",
-   [
-    65,
-    230,
-    880,
-    570
-   ],
-   1.8
-  ]
- },
+ "views": {},
  "reels": [
   {
    "n": 1,
-   "kind": "hook",
-   "title": "A ₹14,500 order that everybody forgot 🚂 #shorts",
-   "text": "A small Python CRM gives every open order a next step and a day. Each morning it shows who is waiting. Sample shop, invented numbers.",
+   "kind": "mistake",
+   "title": "Saved, but on no list 😱 #shorts",
+   "text": "The order is in the database, and no list shows it. An empty date is never smaller than today.",
    "tags": [
     "python",
+    "sqlite",
+    "sql",
     "crm",
-    "smallbusiness",
-    "freelancer",
-    "automation"
+    "pythonmistakes"
    ],
    "say": [
-    "चौदह हज़ार का ऑर्डर, और दुकान भूल गई!",
-    "ग्राहक ने दाम पूछा, और दुकान ने बता दिया।",
-    "फिर किसी ने अगली तारीख़ नहीं लिखी। पाँच दिन निकल गए।",
-    "यह पाइथन का एक छोटा-सा सी-आर-एम है।",
-    "यहाँ हर खुले ऑर्डर का अगला क़दम और तारीख़ रहती है।",
-    "और लिस्ट बताती है, आज किससे बात करनी है।",
-    "पर एक ही ग्राहक के तीन कार्ड बन जाएँ, तो?",
+    "ऑर्डर सेव है, पर दिखता कहीं नहीं!",
+    "नेहा, शेरवानी, चौदह हज़ार पाँच सौ।",
+    "दुकानदार तारीख़ लिखना भूल गया।",
+    "ख़ाली तारीख़ आज से न छोटी है, न बड़ी।",
+    "हर शर्त उसे चुपचाप छोड़ देती है।",
+    "इलाज, शर्त में जोड़िए, डे इज़ नल।",
+    "और नेहा वापस आ गई!",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "A big order. Forgotten!",
-    "The price was given",
-    "No day written. 5 days gone",
-    "A small CRM in Python",
-    "Every open order: next step + day",
-    "Who is waiting today?",
-    "And three cards for one person?",
+    "Saved. But where?",
+    "Neha, 14,500",
+    "No date written",
+    "Empty is not ≤ today",
+    "Every list skips her",
+    "day IS NULL OR …",
+    "Neha is back ✓",
     "Full video + free code"
    ],
    "shots": [
     [
-     "late",
-     "sign"
+     "nolist"
     ],
     [
-     "neha",
-     "story"
+     "neha"
     ],
     [
-     "days",
-     "habit"
+     "nodate"
     ],
     [
-     "list",
-     "typing"
+     "sql"
     ],
     [
-     "habit",
-     "ysave"
+     "skip"
     ],
     [
-     "list",
-     "todayh"
+     "fix"
     ],
     [
-     "three",
-     "same"
+     "back"
     ],
     [
-     "recap",
-     "repo"
+     "phone"
     ]
    ]
   },
   {
    "n": 2,
-   "kind": "value",
-   "title": "The database said NO. And that is good 🛡️ #shorts",
-   "text": "One CHECK in SQLite: an open order without a next step and a day cannot be saved, even if your code has a bug.",
+   "kind": "hook",
+   "title": "Your page forgets everything 🫥 #shorts",
+   "text": "Save, reload, gone. A page only shows. A database remembers, and it comes with Python.",
    "tags": [
     "python",
+    "streamlit",
     "sqlite",
     "database",
-    "codingtips",
-    "sql"
+    "learnpython"
    ],
    "say": [
-    "डेटाबेस ने मना किया, और यही चाहिए था!",
-    "ऑर्डर खुला है, पर अगली तारीख़ नहीं लिखी।",
-    "ऐसा ऑर्डर आज की लिस्ट में आएगा ही नहीं।",
-    "इलाज, टेबल के अंदर एक नियम लिखिए। नाम है चेक।",
-    "ऑर्डर खुला है, तो अगला क़दम और तारीख़ ज़रूरी है।",
-    "कोड में ग़लती हो जाए, तब भी यह सेव नहीं होगा।",
-    "और जब ए-आई ने उल्टी बात लिख दी, तब क्या हुआ?",
+    "सेव दबाया, और ग्राहक ग़ायब!",
+    "रवि, तीन साड़ियाँ। पेज पर दिख गया।",
+    "पेज ताज़ा किया, और रवि नहीं रहा।",
+    "पेज सिर्फ़ दिखाता है, याद नहीं रखता।",
+    "याद रखता है डेटाबेस, जो पाइथन में ही है।",
+    "इंसर्ट से जोड़िए, और कमिट मत भूलिए।",
+    "अब ताज़ा कीजिए। रवि यहीं है।",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "The database said NO",
-    "Open order, but no next day",
-    "Then no list will show it",
-    "Put a CHECK in the table",
-    "Open? Then step + day",
-    "Bug in the code? Still NO",
-    "And when the AI wrote the opposite?",
+    "Save… and gone!",
+    "Ravi, 3 sarees",
+    "Reload: nobody",
+    "A page only shows",
+    "SQLite remembers",
+    "INSERT, then commit",
+    "Ravi stays ✓",
     "Full video + free code"
    ],
    "shots": [
     [
-     "refuse",
-     "nsave"
+     "gone"
     ],
     [
-     "typing",
-     "refuse"
+     "ravi"
     ],
     [
-     "list",
-     "todayh"
+     "gone2"
     ],
     [
-     "code",
-     "refuse2"
+     "page"
     ],
     [
-     "code",
-     "ysave"
+     "db"
     ],
     [
-     "refuse2",
-     "code"
+     "insert"
     ],
     [
-     "ai",
-     "plan"
+     "stays"
     ],
     [
-     "recap",
-     "repo"
+     "phone"
     ]
    ]
   },
   {
    "n": 3,
-   "kind": "teaser",
-   "title": "The AI wrote the exact opposite 😮 #shorts",
-   "text": "Every number was in the story, but some meanings were wrong. So now the AI only points at notes, and the words stay yours.",
+   "kind": "trick",
+   "title": "Who must I call today? 📞 #shorts",
+   "text": "One question to the database every morning, and the answer comes to the phone of the shop.",
    "tags": [
     "python",
-    "ai",
-    "ollama",
+    "smallbusiness",
     "automation",
-    "aitips"
+    "crm",
+    "freelancing"
    ],
    "say": [
-    "ए-आई ने तो बिल्कुल उल्टी बात लिखी!",
-    "हमें एक ग्राहक को फ़ोटो भेजनी थी।",
-    "ए-आई ने लिखा, उस दिन के बाद तक मत भेजिए!",
-    "हैरानी की बात, नंबर की जाँच में वो पास हो गया।",
-    "अब ए-आई लिखता नहीं। वो सिर्फ़ नोट चुनता है।",
-    "आपके अपने लिखे हुए शब्द ही सामने आते हैं।",
-    "सोलह ज़रूरी नोट में से उसने कितने पकड़े?",
+    "आज किस ग्राहक को फ़ोन करना है?",
+    "हर खुले ऑर्डर को एक अगला क़दम दीजिए।",
+    "और एक तारीख़। बिना तारीख़ सेव ही मत होने दीजिए।",
+    "सुबह एक सवाल, आज किसकी बारी है?",
+    "जवाब दुकानदार के फ़ोन पर।",
+    "बात हो गई? एक क्लिक, दो दिन बाद फिर।",
+    "पच्चीस लाइनों का सी-आर-एम, आप ख़ुद लिखेंगे।",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "AI wrote the opposite!",
-    "Our plan: send photos",
-    "AI: “Do not send … until after”",
-    "But it passed our number check",
-    "Now the AI only picks notes",
-    "The words stay yours",
-    "How many of 16 did it find?",
+    "Who today?",
+    "One next step",
+    "No day? Not saved",
+    "One question",
+    "On the phone",
+    "One click: +2 days",
+    "A CRM in 25 lines",
     "Full video + free code"
    ],
    "shots": [
     [
-     "ai",
-     "opp"
+     "today"
     ],
     [
-     "plan",
-     "story"
+     "step"
     ],
     [
-     "ai",
-     "plan"
+     "refuse"
     ],
     [
-     "plan",
-     "ai"
+     "sql"
     ],
     [
-     "notes",
-     "own"
+     "phone"
     ],
     [
-     "own",
-     "notes"
+     "again"
     ],
     [
-     "marks",
-     "story"
+     "code"
     ],
     [
-     "recap",
-     "repo"
+     "flow"
     ]
    ]
   }
