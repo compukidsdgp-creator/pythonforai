@@ -4,6 +4,7 @@
 The folder [`build_it`](build_it) is for beginners: you type one file, 23 lines, step by step. No account, no key, and no camera at the beginning.
 ```
 python my_focus.py      # your program: the camera, the phone, the seconds, the message
+python camera.py        # which cameras does this computer have?
 python check_me.py      # is it right? Two minutes of invented study in a few seconds
 ```
 Start with `build_it/READ_ME_FIRST.txt`. Below is the larger version with a dashboard and a focus score.
