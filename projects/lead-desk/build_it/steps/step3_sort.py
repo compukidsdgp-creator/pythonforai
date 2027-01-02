@@ -3,7 +3,7 @@ import streamlit as st
 import ai
 from send import send
 
-st.title("Meera Fashion")
+st.title("Demo Kapda Ghar")
 name = st.text_input("Your name")
 need = st.text_area("What do you need?")
 

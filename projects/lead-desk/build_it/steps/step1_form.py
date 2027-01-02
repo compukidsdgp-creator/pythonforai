@@ -1,6 +1,6 @@
 import streamlit as st
 
-st.title("Meera Fashion")
+st.title("Demo Kapda Ghar")
 name = st.text_input("Your name")
 need = st.text_area("What do you need?")
 

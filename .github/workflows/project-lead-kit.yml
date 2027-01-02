@@ -1,8 +1,8 @@
-name: "Project — Enquiry desk kit: test"
+name: "Project — Shop kits (enquiry desk, customer diary): test"
 on:
   push:
     branches: [main]
-    paths: ["projects/lead-desk/build_it/**", ".github/workflows/project-lead-kit.yml"]
+    paths: ["projects/lead-desk/build_it/**", "projects/mini-crm/build_it/**", ".github/workflows/project-lead-kit.yml"]
   workflow_dispatch:
     inputs:
       models: {description: "sort with these real models", default: ""}
@@ -12,15 +12,15 @@ jobs:
   kit:
     if: ${{ !inputs.models }}
     strategy:
-      matrix: {os: [ubuntu-latest, windows-latest]}
+      matrix: {os: [ubuntu-latest, windows-latest], kit: [lead-desk, mini-crm]}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q pytest -r projects/lead-desk/build_it/requirements.txt
+      - run: pip install -q pytest -r projects/${{ matrix.kit }}/build_it/requirements.txt
       - run: python -m pytest -q
-        working-directory: projects/lead-desk/build_it
+        working-directory: projects/${{ matrix.kit }}/build_it
         env: {PYTHONUTF8: "1"}
   real:
     if: ${{ inputs.models }}
