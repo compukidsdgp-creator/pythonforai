@@ -89,63 +89,63 @@
    "Put me down!"
   ],
   [
-   25,
+   27,
    "Get ready"
   ],
   [
-   49,
+   51,
    "Step 1: the AI sees"
   ],
   [
-   74,
+   78,
    "The complete flow"
   ],
   [
-   90,
+   96,
    "Step 2: only the phone"
   ],
   [
-   111,
+   117,
    "Step 3: count the seconds"
   ],
   [
-   128,
+   136,
    "Why does it start again?"
   ],
   [
-   148,
+   157,
    "Step 4: patience"
   ],
   [
-   166,
+   176,
    "Step 5: the message"
   ],
   [
-   190,
+   200,
    "Is it really right?"
   ],
   [
-   209,
+   220,
    "Step 6: your own camera"
   ],
   [
-   227,
+   240,
    "If it does not work"
   ],
   [
-   244,
+   258,
    "One catch from the inside"
   ],
   [
-   268,
+   281,
    "Not only the phone"
   ],
   [
-   288,
+   302,
    "Your turn"
   ],
   [
-   310,
+   326,
    "The next step"
   ]
  ],
@@ -156,5 +156,5 @@
  "turn": "Count your pickups, then share how often you took the phone in one hour.",
  "share": "AI now catches me when I take my phone while studying, with 23 lines of Python: ",
  "needs": "VS Code and Python 3.9+. A webcam later, if you want",
- "seconds": 326
+ "seconds": 343
 }

@@ -232,3 +232,6 @@ Hindi is on every video. English is added only where the USA and Canada search t
 
 - Titles, descriptions and subtitles in these languages go up by themselves (`seo.hi`, `seo.bn`, complete scripts). The voice cannot: YouTube has no API for it (checked 28 Dec 2026). Never use a robot in YouTube Studio.
 - Early May 2027: compare watch time by audio language. 15% or more: grow. 5 to 15%: improve. Under 5%: stop new tracks. No fourth language before that.
+
+## New lines are marked (2 Jan 2027, from the review of the phone distraction video)
+The code that stands still while the viewer types shows in green every line that is new or changed since the step before (`listing()` in `studio/make_phone_distraction.py`, class `nw`). Every new video uses it. Imports at the top and a changed `else` are also named in a note, because a beginner does not see them.
