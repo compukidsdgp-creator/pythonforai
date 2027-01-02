@@ -13,7 +13,7 @@ if f.exists() and V:
     if all(v[0] in t for v in V.values()): views={k:[f"{v[0]}+{at(*v[:3])}",v[3],1.8] for k,v in V.items()}
 END="पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
 rs=[
-dict(n=1,kind="mistake",title="Saved, but on no list 😱 #shorts",text="The order is in the database, and no list shows it. An empty date is never smaller than today.",tags=["python","sqlite","sql","crm","pythonmistakes"],
+dict(n=1,gap=.26,kind="mistake",title="Saved, but on no list 😱 #shorts",text="The order is in the database, and no list shows it. An empty date is never smaller than today.",tags=["python","sqlite","sql","crm","pythonmistakes"],
  say=["ऑर्डर सेव है, पर दिखता कहीं नहीं!","नेहा, शेरवानी, चौदह हज़ार पाँच सौ।","दुकानदार तारीख़ लिखना भूल गया।","ख़ाली तारीख़ आज से न छोटी है, न बड़ी।","हर शर्त उसे चुपचाप छोड़ देती है।","इलाज, शर्त में एक बात जोड़िए, डे इज़ नल।","और नेहा आज की लिस्ट में वापस आ गई!",END],
  screen=["Saved. But where?","Neha, 14,500","No date written","Empty is not ≤ today","Every list skips her","day IS NULL OR …","Neha is back ✓","Full video + free code"],
  shots=[["nolist"],["neha"],["nodate"],["sql"],["skip"],["fix"],["back"],["phone"]]),

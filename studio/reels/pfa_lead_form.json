@@ -195,7 +195,7 @@
  "reels": [
   {
    "n": 1,
-   "gap": 0.36,
+   "gap": 0.3,
    "kind": "mistake",
    "title": "One line in the wrong place ⏳ #shorts",
    "text": "The customer waits for an AI that he does not need. Move one line, and the answer comes at once.",
@@ -314,6 +314,7 @@
   },
   {
    "n": 3,
+   "gap": 0.24,
    "kind": "trick",
    "title": "Which customer first? 📋 #shorts",
    "text": "A form, a file, a free AI on your own computer, and the phone of the shop rings for the right customer.",
@@ -325,7 +326,7 @@
     "streamlit"
    ],
    "say": [
-    "दस ग्राहक, और एक दुकानदार। पहले किसे फ़ोन करे?",
+    "दस ग्राहक! पहले किसे फ़ोन करे?",
     "यह फ़ॉर्म हर पूछताछ सेव करता है।",
     "ग्राहक को जवाब उसी पल मिलता है।",
     "फिर फ़्री ए-आई पढ़ता है, हॉट, वॉर्म या कोल्ड।",
