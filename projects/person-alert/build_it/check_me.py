@@ -137,7 +137,7 @@ def results(here=HERE, seed=None):
             (NAMES[3], len(one) == 1 and len(two) < 2, ("now - last > 20, and last = now below send(...)" if there else none)),
             (NAMES[4], there and good[0], "seen > 10 in the if, not people" if there else none),
             (NAMES[5], bool(one) and bool(two), "last = now only when a message was sent, and a pause below 10 minutes" if there else none),
-            (NAMES[6], hours[:2] == [0, 0] and min(hours[2:]) > 0, 'hour = time.localtime().tm_hour,  night = hour >= 22 or hour < 6,  and "if night and seen > 10 and ..."')]
+            (NAMES[6], hours[:2] == [0, 0] and min(hours[2:]) > 0, 'hour = time.localtime().tm_hour. Then night = ..., and "if night and seen > 10 and ...". Between the two hours: and, or or?')]
 
 
 def main(here=HERE):

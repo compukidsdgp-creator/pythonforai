@@ -1,451 +1,392 @@
 {
  "id": "pfa_person_alert",
  "views": {
-  "walk": [
-   "hook+1.4",
+  "both": [
+   "hook+2.4",
    [
-    450,
-    110,
-    900,
-    800
-   ]
-  ],
-  "scan": [
-   "hook+2.7",
-   [
-    450,
-    89,
-    880,
-    782
-   ]
-  ],
-  "box": [
-   "hook+4.0",
-   [
-    420,
-    62,
-    940,
-    836
-   ],
-   1.2
-  ],
-  "alert": [
-   "hook+6.6",
-   [
-    662,
-    223,
-    600,
-    533
-   ],
-   1.2
-  ],
-  "dash": [
-   "hook+8.9",
-   [
-    510,
-    136,
-    820,
-    729
-   ],
-   0.8
-  ],
-  "cam": [
-   "demo+12.4",
-   [
-    540,
-    229,
-    700,
-    622
-   ]
-  ],
-  "wifi": [
-   "demo+14.3",
-   [
-    580,
-    162,
-    760,
-    676
-   ]
-  ],
-  "det": [
-   "demo+21.0",
-   [
-    580,
-    191,
-    740,
-    658
-   ]
-  ],
-  "box2": [
-   "demo+23.8",
-   [
-    580,
-    209,
-    700,
-    622
-   ]
-  ],
-  "tg": [
-   "demo+29.6",
-   [
-    610,
-    189,
-    700,
-    622
-   ]
-  ],
-  "alert2": [
-   "demo+35.4",
-   [
-    645,
-    313,
-    600,
-    533
-   ]
-  ],
-  "spam": [
-   "mistake+13.9",
-   [
+    40,
     30,
-    549,
-    520,
-    462
-   ]
+    1860,
+    900
+   ],
+   1.8
   ],
-  "spam2": [
-   "mistake+17.0",
+  "msg": [
+   "hook+6.5",
    [
-    0,
-    433,
-    600,
-    533
-   ]
+    1390,
+    20,
+    500,
+    500
+   ],
+   1.8
   ],
-  "spamtag": [
-   "mistake+15.5",
+  "door": [
+   "hook+9.0",
    [
-    90,
-    230,
-    870,
-    790
-   ]
+    40,
+    30,
+    1290,
+    880
+   ],
+   1.8
   ],
-  "b429": [
-   "mistake+20.6",
+  "flood": [
+   "hook+14.9",
    [
-    585,
-    330,
-    560,
-    110
-   ]
+    1390,
+    20,
+    500,
+    930
+   ],
+   1.8
   ],
-  "cool": [
-   "mistake+26.4",
+  "count": [
+   "flood+5.0",
    [
-    590,
-    470,
-    840,
-    560
-   ]
+    240,
+    160,
+    760,
+    640
+   ],
+   1.8
   ],
-  "cool2": [
-   "mistake+27.5",
+  "floodphone": [
+   "flood+6.2",
    [
-    590,
-    470,
-    840,
-    560
-   ]
-  ],
-  "quiet": [
-   "mistake+30.0",
-   [
-    1470,
-    262,
-    420,
-    90
-   ]
-  ],
-  "ipw": [
-   "camera+2.5",
-   [
-    55,
-    231,
-    560,
-    498
-   ]
-  ],
-  "server": [
-   "camera+8.6",
-   [
-    75,
-    589,
-    520,
-    462
-   ]
-  ],
-  "live": [
-   "camera+12.0",
-   [
-    5,
-    267,
-    660,
-    587
-   ]
-  ],
-  "url": [
-   "camera+14.6",
-   [
-    690,
-    430,
-    860,
-    170
-   ]
-  ],
-  "url2": [
-   "camera+17.0",
-   [
-    690,
-    430,
-    860,
-    170
-   ]
+    1390,
+    20,
+    500,
+    930
+   ],
+   1.8
   ],
   "same": [
-   "camera+24.2",
+   "flood+15.3",
    [
-    690,
-    430,
-    1000,
-    500
-   ]
-  ],
-  "appd": [
-   "app+26.6",
-   [
-    1200,
-    338,
-    680,
-    604
-   ]
-  ],
-  "code": [
-   "send+19",
-   [
-    60,
-    255,
     1240,
-    740
-   ]
+    30,
+    680,
+    560
+   ],
+   1.8
   ],
-  "res": [
-   "detect+42",
+  "foot": [
+   "foot+1.9",
    [
-    60,
-    755,
-    1010,
-    300
-   ]
+    0,
+    0,
+    1920,
+    1000
+   ],
+   1.8
+  ],
+  "footclose": [
+   "foot+1.9",
+   [
+    40,
+    480,
+    700,
+    520
+   ],
+   1.8
+  ],
+  "edge": [
+   "foot+10.3",
+   [
+    0,
+    0,
+    1240,
+    830
+   ],
+   1.8
+  ],
+  "why": [
+   "foot+12.5",
+   [
+    1240,
+    30,
+    680,
+    640
+   ],
+   1.8
+  ],
+  "one": [
+   "one+17.2",
+   [
+    0,
+    0,
+    1240,
+    640
+   ],
+   1.8
+  ],
+  "ask": [
+   "one+17.2",
+   [
+    1240,
+    30,
+    680,
+    560
+   ],
+   1.8
+  ],
+  "pause": [
+   "four+9.0",
+   [
+    0,
+    0,
+    1240,
+    820
+   ],
+   1.8
+  ],
+  "pausecard": [
+   "four+9.0",
+   [
+    1240,
+    30,
+    680,
+    720
+   ],
+   1.8
+  ],
+  "quiet": [
+   "four+13.3",
+   [
+    1390,
+    20,
+    500,
+    500
+   ],
+   1.8
+  ],
+  "wait": [
+   "five+11.2",
+   [
+    1240,
+    30,
+    680,
+    780
+   ],
+   1.8
+  ],
+  "waitcode": [
+   "five+11.2",
+   [
+    0,
+    0,
+    1240,
+    820
+   ],
+   1.8
+  ],
+  "whole": [
+   "five+17.7",
+   [
+    0,
+    0,
+    1920,
+    1000
+   ],
+   1.8
+  ],
+  "phonecam": [
+   "six+9.1",
+   [
+    150,
+    110,
+    1680,
+    760
+   ],
+   1.8
+  ],
+  "addr": [
+   "six+16.9",
+   [
+    100,
+    720,
+    1720,
+    240
+   ],
+   1.8
   ]
  },
  "reels": [
   {
    "n": 1,
    "kind": "hook",
-   "title": "Old phone + Python = photo alert on Telegram #shorts",
-   "text": "The phone camera sees a person, YOLO draws the box, and the photo reaches your Telegram. Use it only in your own space, and tell the people there.",
+   "title": "AI tells me who is at my door 🚪 #shorts",
+   "text": "24 lines of Python: YOLO finds the person, and one clear photo arrives on the phone. Free code and every step in the full video.",
    "tags": [
     "python",
     "yolo",
-    "telegrambot",
-    "computervision",
-    "pythonprojects"
+    "ai",
+    "homeautomation",
+    "learnpython"
    ],
    "say": [
-    "पुराना फ़ोन, अब अलर्ट भेजने वाला कैमरा!",
-    "कैमरा तो सब कुछ देखता है, पर आप हर समय स्क्रीन नहीं देख सकते।",
-    "तो क्यों न फ़ोन खुद बता दे कि कोई आया है?",
-    "कोई फ़्रेम में आया, और योलो ने उसे पहचान लिया।",
-    "पाइथन ने फ़ोटो पर बॉक्स बनाया, और टेलीग्राम को भेज दिया।",
-    "कुछ ही पल में, फ़ोटो के साथ अलर्ट आपके फ़ोन पर।",
-    "पर एक ग़लती हुई, तो यही सिस्टम सैकड़ों अलर्ट भेज देगा।",
+    "दरवाज़े पर कौन? फ़ोटो फ़ोन पर!",
+    "कैमरा दरवाज़े को देखता है, आप कुछ भी कर रहे हों।",
+    "योलो, एक फ़्री ए-आई मॉडल, उसमें इंसान ढूँढता है।",
+    "पाइथन एक साफ़ फ़ोटो का इंतज़ार करता है।",
+    "फिर एक मैसेज, सिर्फ़ एक।",
+    "कैमरा? पुराना एंड्रॉयड फ़ोन भी चलेगा।",
+    "आप किस दरवाज़े पर लगाएँगे?",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "This old phone sends alerts",
-    "You can't watch a camera all day",
-    "So let the phone tell you",
-    "YOLO finds the person",
-    "Python sends the photo to Telegram",
-    "Photo alert on your phone",
-    "One mistake = hundreds of alerts",
+    "Who is at the door?",
+    "The camera watches",
+    "AI finds the person",
+    "It waits for a good photo",
+    "One message",
+    "An old phone is enough",
+    "Where would you use it?",
     "Full video + free code"
    ],
    "shots": [
     [
-     "alert",
-     "box"
+     "both"
     ],
     [
-     "walk",
-     "scan"
+     "door"
     ],
     [
-     "cam",
-     "wifi"
+     "one"
     ],
     [
-     "det",
-     "box2"
+     "waitcode"
     ],
     [
-     "box2",
-     "tg"
+     "msg"
     ],
     [
-     "alert2",
-     "alert"
+     "phonecam"
     ],
     [
-     "spam",
-     "spam2"
+     "both"
     ],
     [
-     "alert",
-     "dash"
+     "whole"
     ]
    ]
   },
   {
    "n": 2,
-   "kind": "value",
-   "title": "One missing class = hundreds of alerts #shorts",
-   "text": "Without a cooldown, one person in front of the camera sends an alert on every frame. A small cooldown class sends one, then stays quiet for 60 seconds.",
+   "kind": "mistake",
+   "title": "My Python robot sent 78 messages 😱 #shorts",
+   "text": "One person at the door, 78 messages on the phone. The reason is one line, and so is the repair.",
    "tags": [
     "python",
-    "telegrambot",
-    "codingmistakes",
+    "pythonmistakes",
+    "automation",
     "yolo",
-    "pythonprojects"
+    "coding"
    ],
    "say": [
-    "एक इंसान, और फ़ोन पर दर्जनों अलर्ट!",
-    "कैमरा हर फ़्रेम अलग देखता है, इसलिए हर फ़्रेम पर नया अलर्ट।",
-    "और ज़्यादा मैसेज हुए, तो टेलीग्राम आपके बॉट को कुछ देर रोक देता है।",
-    "इसका इलाज है एक छोटी-सी क्लास — कूलडाउन।",
-    "पिछला अलर्ट कब गया, यह याद रखती है, और साठ सेकंड तक चुप रहती है।",
-    "अब एक अलर्ट, फिर साठ सेकंड शांति।",
-    "यह तो एक छोटा हिस्सा था। पूरा सिस्टम इससे भी मज़ेदार है।",
+    "एक इंसान, और अठहत्तर मैसेज!",
+    "फ़ोन रुकने का नाम ही नहीं ले रहा।",
+    "वजह देखिए। कैमरा हर सेकंड कई तस्वीरें देता है।",
+    "हर तस्वीर में वही इंसान, और हर बार एक मैसेज।",
+    "इलाज, याद रखो, पिछला मैसेज कब गया था।",
+    "बीस सेकंड से ज़्यादा हुए, तभी अगला।",
+    "अब एक मुलाक़ात, एक मैसेज।",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "One person. Dozens of alerts!",
-    "Every frame sends a new alert",
-    "Telegram can block your bot",
-    "The fix: a Cooldown class",
-    "It remembers the last alert",
-    "1 alert, then 60 s quiet",
-    "This is just one part of it",
+    "1 person, 78 messages!",
+    "It does not stop",
+    "Many pictures a second",
+    "Every picture: send",
+    "Remember the last one",
+    "20 seconds of quiet",
+    "One visit, one message",
     "Full video + free code"
    ],
    "shots": [
     [
-     "spam",
-     "spam2"
+     "floodphone"
     ],
     [
-     "box",
-     "spamtag"
+     "count"
     ],
     [
-     "b429",
-     "spam2"
+     "same"
     ],
     [
-     "cool"
+     "flood"
     ],
     [
-     "cool",
-     "cool2"
+     "pause"
     ],
     [
-     "quiet",
-     "alert2"
+     "pausecard"
     ],
     [
-     "box2",
-     "appd"
+     "quiet"
     ],
     [
-     "box",
-     "alert"
+     "whole"
     ]
    ]
   },
   {
    "n": 3,
-   "kind": "teaser",
-   "title": "Turn an old Android phone into a Python camera #shorts",
-   "text": "Install the IP Webcam app, tap Start server, and add /video to the address. Python can now read the camera over your own Wi-Fi.",
+   "kind": "trick",
+   "title": "My AI camera only caught a foot 🦶 #shorts",
+   "text": "The AI is right, and the photo is useless. Count how many pictures in a row show the person, then take the photo.",
    "tags": [
     "python",
-    "opencv",
-    "android",
-    "pythonprojects",
-    "techtips"
+    "ai",
+    "yolo",
+    "computervision",
+    "learnpython"
    ],
    "say": [
-    "पुराना फ़ोन फेंकिए मत, यह कैमरा है!",
-    "पाइथन से कैमरा चलाना है, पर अलग वेबकैम नहीं है?",
-    "दराज़ में पड़ा पुराना एंड्रॉयड फ़ोन काफ़ी है।",
-    "आईपी वेबकैम ऐप खोलिए, और स्टार्ट सर्वर दबाइए।",
-    "स्क्रीन पर एक पता आएगा। उसके आख़िर में स्लैश वीडियो जोड़िए।",
-    "बस, अब पाइथन इस फ़ोन से लाइव वीडियो पढ़ सकता है।",
-    "पर असली मज़ा तब है, जब यही कैमरा इंसान को पहचानकर फ़ोटो भेजे।",
+    "ए-आई ने भेजा, सिर्फ़ एक पैर!",
+    "बताइए, दरवाज़े पर कौन था? पता ही नहीं चलता।",
+    "किनारे पर पैर दिखा, और ए-आई बोला, इंसान।",
+    "पहचान सही थी, पर फ़ोटो किसी काम की नहीं।",
+    "तो पाइथन गिनता है, कितनी तस्वीरों में वो लगातार दिखा।",
+    "दस से ज़्यादा, तभी फ़ोटो।",
+    "अब पूरा इंसान!",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "Don't throw away your old phone",
-    "No webcam for your project?",
-    "An old Android phone is enough",
-    "IP Webcam app: Start server",
-    "Add /video to the address",
-    "Python can now read it live",
-    "Now make it spot people",
+    "AI sent me a foot",
+    "Who is this?",
+    "First picture: a foot",
+    "Right, but useless",
+    "Count the pictures",
+    "More than 10? Now!",
+    "The whole person",
     "Full video + free code"
    ],
    "shots": [
     [
-     "ipw",
-     "live"
+     "footclose"
     ],
     [
-     "walk",
-     "scan"
+     "foot"
     ],
     [
-     "live",
-     "ipw"
+     "edge"
     ],
     [
-     "ipw",
-     "server"
+     "why"
     ],
     [
-     "url",
-     "url2"
+     "waitcode"
     ],
     [
-     "live",
-     "same"
+     "wait"
     ],
     [
-     "box",
-     "alert2"
+     "whole"
     ],
     [
-     "alert2",
-     "box"
+     "both"
     ]
    ]
   }
