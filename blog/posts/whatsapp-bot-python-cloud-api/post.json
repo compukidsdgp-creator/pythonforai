@@ -1,166 +1,166 @@
 {
  "video": "pfa_whatsapp_bot",
  "name": "WhatsApp bot",
- "title": "WhatsApp bot in Python with the official Cloud API and a free AI",
- "h1": "The bot picks. The owner's words go out.",
- "dek": "A WhatsApp bot for a small shop on Meta's official Cloud API. A free AI picks one of your own answers, and every hard message goes to a person. See it work on real screens, learn why each step is there, and prepare it for your own client. Part 3 of our series for freelancers.",
- "description": "Build a WhatsApp bot in Python with Meta's Cloud API and a free local AI: your own answers, a person for hard cases, prices for India. Tested code.",
- "card": "The AI only picks a number. Your own words go out, and a bell calls a person for everything else.",
- "thumb_alt": "A friendly robot in a blue hotel uniform stands behind a reception desk with a golden bell. A guest asks at 11 pm if the shop is open on Sunday",
+ "title": "WhatsApp bot in Python: a free AI, the official way",
+ "h1": "A bot that knows when to call a person",
+ "dek": "Type a bot for the messages of a shop. It answers only with the owner’s words, a free AI on your computer picks the right one, and a complaint goes to a person first. Every tool is free, and Meta’s price is explained.",
+ "description": "WhatsApp bot in Python for beginners: answers in the owner’s words, a free AI on your computer, complaints to a person, and Meta’s official Cloud API.",
+ "card": "It answers in the owner’s words, and calls a person for a complaint.",
+ "thumb_alt": "Thumbnail: a WhatsApp bot in Python that knows when to call a person",
  "category": "Projects",
  "tech": "FastAPI",
  "stack": [
   "Python",
-  "WhatsApp Cloud API",
-  "FastAPI",
-  "Ollama"
+  "Ollama",
+  "WhatsApp Cloud API"
  ],
- "level": "You can install a Python package and run a command.",
- "project": "projects/whatsapp-desk",
+ "level": "For beginners. You type every line. No Meta account at the beginning: our own practice chat is in the kit.",
+ "project": "projects/whatsapp-desk/build_it",
  "files": [
-  "bot.py",
-  "server.py"
+  "steps/step1_hello.py",
+  "steps/step2_words.py",
+  "steps/step3_ai.py",
+  "steps/step4_person.py",
+  "steps/step5_stop.py",
+  "ai.py",
+  "whatsapp.py"
  ],
  "steps": [
   {
-   "file": "bot.py",
+   "file": "step1_hello.py",
    "lines": [
-    "def genuine(",
-    "    return bool(secret)"
+    "def reply",
+    "return"
    ],
-   "title": "Is it really from Meta?",
-   "text": "Meta signs every message with your app secret. No right signature, no entry."
+   "title": "1. One function",
+   "text": "Who wrote, and what, goes in. The answer comes out. Every door can use it: the practice chat and WhatsApp."
   },
   {
-   "file": "bot.py",
+   "file": "step2_words.py",
    "lines": [
-    "def save(con, meta_id",
-    "            return None"
+    "for word in",
+    "return \"A person"
    ],
-   "title": "Save first",
-   "text": "Meta sends a message again when it gets no quick answer. The id of the message is saved, so the second one is ignored."
+   "title": "2. Your answers, found by words",
+   "text": "“delivery hai?” works. “Sunday ko khula hai?” does not, because our word was “time”. People ask one thing in a hundred ways."
   },
   {
-   "file": "bot.py",
+   "file": "step3_ai.py",
    "lines": [
-    "def pick(text, all_):",
-    "    return n if type(n)"
+    "title = ",
+    "return ANSWERS"
    ],
-   "title": "The AI gives back one number",
-   "text": "It never writes a word to a customer. 0 means: a person."
+   "title": "3. The AI picks",
+   "text": "It gives back one title or nothing. It never writes a word to the customer, so it cannot invent a price."
   },
   {
-   "file": "bot.py",
+   "file": "step4_person.py",
    "lines": [
-    "def trouble(text):",
-    "    return any("
+    "if any(word",
+    "return \"I am sorry"
    ],
-   "title": "Some words skip the AI",
-   "text": "Torn, broken, refund, in English and in Hindi: these go straight to a person. Add the words of your own customers."
+   "title": "4. A complaint goes to a person",
+   "text": "Before this step the bot sent the exchange rules to a customer with a torn kurta. Now this question stands above the AI."
   },
   {
-   "file": "bot.py",
+   "file": "step5_stop.py",
    "lines": [
-    "    if chat[\"mode\"] != \"bot\"",
-    "        return \"person\", CALLED"
+    "if text.strip()",
+    "return None"
    ],
-   "title": "One voice at a time",
-   "text": "When a person has taken over, or the customer wrote STOP, the bot stays quiet."
+   "title": "5. STOP means silence",
+   "text": "The name goes into a set. Who is in it gets no answer at all."
   },
   {
-   "file": "bot.py",
+   "file": "whatsapp.py",
    "lines": [
-    "def left(chat, now=None):",
-    "    return max("
+    "def genuine",
+    "return hmac"
    ],
-   "title": "The 24 hours of Meta",
-   "text": "Free text is possible only for 24 hours after the customer's last message."
+   "title": "6. The official door",
+   "text": "Meta signs every message. Without the right seal nobody comes in. Then it asks your <code>reply</code>, the same as the practice chat."
   }
  ],
  "chapters": [
   [
    0,
-   "A question at eleven at night"
+   "The wrong answer, very polite"
   ],
   [
-   28,
-   "See it work"
+   25,
+   "See it working"
   ],
   [
-   66,
-   "Four steps, and why this order"
+   43,
+   "Get ready"
   ],
   [
-   92,
-   "Set it up"
+   62,
+   "Step 1: one answer"
   ],
   [
-   125,
-   "The owner writes, the AI picks"
+   83,
+   "The complete flow"
   ],
   [
-   152,
-   "Forty messages, two mistakes"
+   101,
+   "Step 2: your answers"
   ],
   [
-   181,
-   "Some words always call a person"
+   134,
+   "Step 3: the AI picks"
   ],
   [
-   206,
-   "When a person takes over"
+   167,
+   "The torn kurta"
   ],
   [
-   232,
-   "Two doors to WhatsApp"
+   191,
+   "Step 4: a person, first"
   ],
   [
-   258,
-   "What Meta charges"
+   223,
+   "Step 5: stop means stop"
   ],
   [
-   278,
-   "Three rules of Meta"
+   256,
+   "Is it really right?"
   ],
   [
-   295,
-   "The server, safe and calm"
+   271,
+   "Step 6: the official door"
   ],
   [
-   327,
-   "Connect the real test number"
+   314,
+   "What does it cost?"
   ],
   [
-   360,
-   "A new client is two files"
+   338,
+   "If it does not work"
   ],
   [
-   388,
-   "A demo in five minutes"
+   352,
+   "Two messages from the inside"
   ],
   [
-   408,
-   "Agree on this in writing"
+   372,
+   "Another shop"
   ],
   [
-   422,
-   "What you can do now"
+   397,
+   "Your turn"
   ],
   [
-   438,
-   "Take the code"
-  ],
-  [
-   445,
-   "Your challenge"
+   420,
+   "The next step"
   ]
  ],
- "run_lead": "A wrong signature, a real message and the same message again. Change the secret of the stranger and look at what happens.",
- "setup": "<li><b>Get the project</b>On GitHub press Code, then Download ZIP. Unzip it and open a terminal in projects/whatsapp-desk.<div class=\"cmd\"><span>pip install -r requirements.txt</span><button>Copy</button></div></li>\n<li><b>Get the free AI</b>Install Ollama and get the model, a download of 3.3 GB.<div class=\"cmd\"><span>ollama pull qwen3.5:4b</span><button>Copy</button></div></li>\n<li><b>Write to the bot yourself</b>No Meta account needed. You are the customer, in the terminal.<div class=\"cmd\"><span>python practice.py</span><button>Copy</button></div></li>\n<li><b>Put in your own answers</b>Open answers.md. A line with ## is the title, the text below it is sent word for word.</li>\n<li><b>Open the desk</b>A second terminal in the same folder. The first line lets it show your practice chats. PowerShell: <code>$env:SHOP_DB=\"practice.db\"</code>, Mac and Linux: <code>export SHOP_DB=practice.db</code>. Click once on the page, or the browser keeps the bell silent.<div class=\"cmd\"><span>set SHOP_DB=practice.db</span><button>Copy</button></div><div class=\"cmd\"><span>streamlit run desk.py --server.address localhost</span><button>Copy</button></div></li>\n<li><b>Make it your own</b>Take a clean copy of the folder for each client. Change <code>client.toml</code> and <code>answers.md</code>, and check the list of trouble words in bot.py. Then ask twenty questions together with the owner.</li>\n<li><b>Later: Meta's test number</b>The README shows the whole way: the app, the four secrets and the https address. The test number can write to up to 5 numbers that you add.</li>",
- "know": "<div><h3>What does it cost in India?</h3><p>On 29 December 2026: messages from customers are free, and so are the first 1,000 replies a month for each number. After that a reply costs 0.115 rupees, before tax. Look at <a href=\"https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing\" rel=\"noopener\">Meta's price page</a> before you start.</p></div><div><h3>Were replies not free?</h3><p>Until 30 September 2026, yes. Many older videos and articles still say so.</p></div><div><h3>Can I use a QR code tool instead?</h3><p>We do not. Such tools drive a normal WhatsApp from behind. That is against WhatsApp's terms, and the number can be banned.</p></div><div><h3>Is an AI bot allowed?</h3><p>A bot that answers about your own shop is allowed. Since 15 January 2026 Meta does not allow a general AI assistant that chats about everything.</p></div><div><h3>How good is the AI?</h3><p>In our test of 40 messages it picked right 37 times. Two answers were wrong, and one message went to a person without need. After that test we added the word rule.</p></div><div><h3>Can the bot invent a price?</h3><p>No. It can only send a text that you wrote. It can still pick the wrong text, so read the chats of the first weeks.</p></div><div><h3>What if two bots write to each other?</h3><p>After 12 bot answers in one chat in one day a person is called. And the bot stops at 900 replies a month.</p></div><div><h3>How do I show it to a client?</h3><p>Write seven answers together, in his own words. Give him your laptop and let him ask twenty questions as a customer. Count the right ones together. Then ask who answers the messages at night today.</p></div><div><h3>What should we agree on first?</h3><p>Who keeps the computer on? On whose name is the bill of Meta? Who changes old answers? Who may read the chats, and when are they deleted? This version has no delete button.</p></div><div><h3>Did you test it with a real business number?</h3><p>No. We tested the whole way with messages in Meta's format. Start with Meta's test number before you give it to a client.</p></div><div><h3>Is it ready for a real shop?</h3><p>The computer must be on all the time, and you need your own business number and a lasting token. The desk has no login, so keep it on your own computer.</p></div>",
- "github": "The bot, the desk, the practice chat, 76 tests and the AI test with 40 messages, under the MIT licence.",
- "turn": "Write seven answers for a shop that you know. Ask the bot twenty questions. How many were right?",
- "share": "A WhatsApp bot in Python that only sends the owner's own words, free: ",
- "needs": "Python 3.11 or newer",
- "seconds": 476
+ "run_lead": "Two checks at the official door: is it really from Meta, and did we have it already? Change a message and run it here.",
+ "setup": "<li><b>Get the kit</b><a href=\"files/whatsapp-bot-python-cloud-api.zip\">Download the ZIP</a> (small, only this project) and extract it. You need VS Code, Python 3.12 and <a href=\"https://ollama.com\">Ollama</a>, all free. The AI model is several GB, only once.</li>\n<li><b>Get ready</b>Double-click <code>start_here.bat</code>. On Mac and Linux: <code>sh start_here.sh</code>. It says what is missing, and what to do.</li>\n<li><b>Type a step</b>In VS Code: File, Open Folder, <code>build_it</code>. Make the file <code>my_bot.py</code>, type step 1, and talk to it. After a change: close the chat, save, start it again.<div class=\"cmd\"><span>python practice_chat.py</span><button>Copy</button></div></li>\n<li><b>Check it</b>6 of 7 means right, 7 of 7 means that you solved the challenge too.<div class=\"cmd\"><span>python check_me.py</span><button>Copy</button></div></li>\n<li><b>The real WhatsApp</b>Needs an account at developers.facebook.com. Every step is in <code>READ_ME_FIRST.txt</code>. We tested this door with messages in Meta’s published format, not with a real business number.<div class=\"cmd\"><span>python whatsapp.py</span><button>Copy</button></div></li>",
+ "know": "<div><h3>What does Meta charge?</h3><p>India, seen on 29 December 2026, before tax: a customer writes for free, your first 1,000 answers a month within 24 hours are free, then about 12 paise each. Look at <a href=\"https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing\">Meta’s page</a> before you plan.</p></div><div><h3>Why not a tool that scans a QR code?</h3><p>That is an unofficial door. WhatsApp’s terms do not allow it, and the number of the shop can be banned.</p></div><div><h3>How often does the AI pick right?</h3><p>45 invented messages on 2 January 2027: 38 right. 4 of the 7 wrong ones were complaints. Because of them the words of trouble come first now.</p></div><div><h3>What does a real shop still need?</h3><p>A computer that is always on, and a database for the customers who said STOP: the set is forgotten when the program ends. The code and the AI are free.</p></div>",
+ "github": "The kit, the file of every step, the official door, the checker and its tests. The bigger desk with a database and a page for the shopkeeper is there, too.",
+ "turn": "START brings a silent customer back. Where must the new lines stand?",
+ "share": "A shop bot that answers in the owner’s words and calls a person for a complaint: ",
+ "needs": "VS Code, Python 3.12, Ollama (all free)",
+ "seconds": 437
 }

@@ -74,6 +74,9 @@ for v in sys.argv[1:] or P:
     t=R/f'studio/build/{v}/timeline.json'
     if t.exists():
         tl=json.load(open(t)); spec={s['id']:s for s in json.load(open(R/f'studio/specs/{v}.json'))['scenes']}
+        if {x['id'] for x in tl['scenes']}!=set(spec): print(v,'old timeline, chapters stay'); tl=None
+    else: tl=None
+    if tl:
         d["chapters"]=[[0,spec['hook']['label']]]+[[round(s['start']),spec[s['id']]['label']] for s in tl['scenes'] if s['id'] not in('hook','intro')]; d["seconds"]=round(tl['scenes'][-1]['end'])
     assert len(d["description"])<=160,(v,len(d["description"]))
     for s in d["steps"]:                                           # the lines must really be in the file
