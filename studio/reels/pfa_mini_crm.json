@@ -4,6 +4,7 @@
  "reels": [
   {
    "n": 1,
+   "gap": 0.26,
    "kind": "mistake",
    "title": "Saved, but on no list 😱 #shorts",
    "text": "The order is in the database, and no list shows it. An empty date is never smaller than today.",
@@ -63,7 +64,7 @@
   },
   {
    "n": 2,
-   "gap": 0.26,
+   "gap": 0.36,
    "kind": "hook",
    "title": "Your page forgets everything 🫥 #shorts",
    "text": "Save, reload, gone. A page only shows. A database remembers, and it comes with Python.",
