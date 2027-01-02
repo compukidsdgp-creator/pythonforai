@@ -1,0 +1,406 @@
+{
+ "when": "2027-01-02",
+ "events": [
+  {
+   "t": -1.0,
+   "name": "beep"
+  },
+  {
+   "t": 6.91,
+   "name": "0: folder"
+  },
+  {
+   "t": 11.99,
+   "name": "0: start"
+  },
+  {
+   "t": 27.99,
+   "name": "0: ready"
+  },
+  {
+   "t": 68.66,
+   "name": "a: run"
+  },
+  {
+   "t": 85.23,
+   "name": "page 8501",
+   "rect": [
+    1193,
+    0,
+    734,
+    1047,
+    473,
+    637,
+    1.5
+   ]
+  },
+  {
+   "t": 85.92,
+   "name": "a: fill",
+   "person": "Pooja",
+   "need": "Behen ki shaadi hai, 10 March se pehle 8 lehenga chahiye"
+  },
+  {
+   "t": 92.07,
+   "name": "a: send"
+  },
+  {
+   "t": 92.52,
+   "name": "a: answer",
+   "seconds": 0.02
+  },
+  {
+   "t": 96.67,
+   "name": "a: sent"
+  },
+  {
+   "t": 98.6,
+   "name": "a: phone",
+   "messages": [
+    "hot: Pooja, Behen ki shaadi hai, 10 March se pehle 8 lehenga chahiye"
+   ]
+  },
+  {
+   "t": 113.49,
+   "name": "1n: run"
+  },
+  {
+   "t": 118.87,
+   "name": "1: typing"
+  },
+  {
+   "t": 134.78,
+   "name": "saved",
+   "code": "import streamlit as st\n\nst.title(\"Demo Kapda Ghar\")\nname = st.text_input(\"Your name\")\nneed = st.text_area(\"What do you need?\")\n\nif st.button(\"Send\"):\n    st.success(f\"Thank you, {name}! We call you today.\")"
+  },
+  {
+   "t": 134.78,
+   "name": "1: typed"
+  },
+  {
+   "t": 138.16,
+   "name": "1: run"
+  },
+  {
+   "t": 153.53,
+   "name": "page 8501",
+   "rect": [
+    1193,
+    0,
+    734,
+    1047,
+    479,
+    639,
+    1.5
+   ]
+  },
+  {
+   "t": 154.21,
+   "name": "1: fill",
+   "person": "Ravi",
+   "need": "Cotton saree ka price kya hai?"
+  },
+  {
+   "t": 159.21,
+   "name": "1: send"
+  },
+  {
+   "t": 159.67,
+   "name": "1: answer",
+   "seconds": 0.04
+  },
+  {
+   "t": 159.77,
+   "name": "1: seen"
+  },
+  {
+   "t": 165.79,
+   "name": "2: typing"
+  },
+  {
+   "t": 180.92,
+   "name": "saved",
+   "code": "import csv\nimport streamlit as st\n\nst.title(\"Demo Kapda Ghar\")\nname = st.text_input(\"Your name\")\nneed = st.text_area(\"What do you need?\")\n\nif st.button(\"Send\"):\n    with open(\"enquiries.csv\", \"a\", newline=\"\", encoding=\"utf-8\") as f:\n        csv.writer(f).writerow([name, need])\n    st.success(f\"Thank you, {name}! We call you today.\")"
+  },
+  {
+   "t": 180.92,
+   "name": "2: typed"
+  },
+  {
+   "t": 186.61,
+   "name": "2: fill",
+   "person": "Meera",
+   "need": "Need 40 T-shirts with print for our college fest next Friday"
+  },
+  {
+   "t": 192.87,
+   "name": "2: send"
+  },
+  {
+   "t": 193.32,
+   "name": "2: answer",
+   "seconds": 0.04
+  },
+  {
+   "t": 202.56,
+   "name": "2c: run"
+  },
+  {
+   "t": 207.03,
+   "name": "2: file"
+  },
+  {
+   "t": 215.86,
+   "name": "3o: run"
+  },
+  {
+   "t": 220.3,
+   "name": "3: typing"
+  },
+  {
+   "t": 233.8,
+   "name": "saved",
+   "code": "import csv\nimport streamlit as st\nimport ai\nfrom send import send\n\nst.title(\"Demo Kapda Ghar\")\nname = st.text_input(\"Your name\")\nneed = st.text_area(\"What do you need?\")\n\nif st.button(\"Send\"):\n    with open(\"enquiries.csv\", \"a\", newline=\"\", encoding=\"utf-8\") as f:\n        csv.writer(f).writerow([name, need])\n    heat = ai.sort(need)\n    send(f\"{heat}: {name}, {need}\")\n    st.success(f\"Thank you, {name}! We call you today.\")"
+  },
+  {
+   "t": 233.8,
+   "name": "3: typed"
+  },
+  {
+   "t": 239.57,
+   "name": "3: fill",
+   "person": "Asha",
+   "need": "3 school uniforms, size 30, before Monday"
+  },
+  {
+   "t": 245.01,
+   "name": "3: send"
+  },
+  {
+   "t": 249.6,
+   "name": "3: answer",
+   "seconds": 4.33
+  },
+  {
+   "t": 249.68,
+   "name": "3: sent"
+  },
+  {
+   "t": 250.99,
+   "name": "3: phone",
+   "messages": [
+    "hot: Asha, 3 school uniforms, size 30, before Monday"
+   ]
+  },
+  {
+   "t": 259.14,
+   "name": "4: typing"
+  },
+  {
+   "t": 270.53,
+   "name": "saved",
+   "code": "import csv\nimport streamlit as st\nimport ai\nfrom send import send\n\nst.title(\"Demo Kapda Ghar\")\nname = st.text_input(\"Your name\")\nneed = st.text_area(\"What do you need?\")\n\nif st.button(\"Send\"):\n    with open(\"enquiries.csv\", \"a\", newline=\"\", encoding=\"utf-8\") as f:\n        csv.writer(f).writerow([name, need])\n    st.success(f\"Thank you, {name}! We call you today.\")\n    heat = ai.sort(need)\n    send(f\"{heat}: {name}, {need}\")\n"
+  },
+  {
+   "t": 270.53,
+   "name": "4: typed"
+  },
+  {
+   "t": 276.26,
+   "name": "4: fill",
+   "person": "Imran",
+   "need": "Papa ke liye 2 shirt, size 42. Kal shop aa raha hoon"
+  },
+  {
+   "t": 282.22,
+   "name": "4: send"
+  },
+  {
+   "t": 282.67,
+   "name": "4: answer",
+   "seconds": 0.02
+  },
+  {
+   "t": 286.78,
+   "name": "4: sent"
+  },
+  {
+   "t": 288.19,
+   "name": "4: phone",
+   "messages": [
+    "hot: Imran, Papa ke liye 2 shirt, size 42. Kal shop aa raha hoon"
+   ]
+  },
+  {
+   "t": 294.98,
+   "name": "5x: fill",
+   "person": "Kabir",
+   "need": "Wrong number sorry"
+  },
+  {
+   "t": 299.63,
+   "name": "5x: send"
+  },
+  {
+   "t": 300.03,
+   "name": "5x: answer",
+   "seconds": 0.01
+  },
+  {
+   "t": 304.12,
+   "name": "5x: sent"
+  },
+  {
+   "t": 305.55,
+   "name": "5x: phone",
+   "messages": [
+    "hot: Kabir, Wrong number sorry"
+   ]
+  },
+  {
+   "t": 318.4,
+   "name": "5p: run"
+  },
+  {
+   "t": 320.79,
+   "name": "5: practice"
+  },
+  {
+   "t": 325.8,
+   "name": "5n: run"
+  },
+  {
+   "t": 331.18,
+   "name": "5: typing"
+  },
+  {
+   "t": 352.93,
+   "name": "saved",
+   "code": "import csv\nimport streamlit as st\nimport ai\n\nst.title(\"Who comes first?\")\npeople = list(csv.reader(open(\"enquiries.csv\", encoding=\"utf-8\")))\n\nfor heat in [\"hot\", \"warm\", \"cold\"]:\n    st.header(heat)\n    for name, need in people:\n        if ai.sort(need) == heat:\n            st.write(f\"**{name}**: {need}\")"
+  },
+  {
+   "t": 352.93,
+   "name": "5: typed"
+  },
+  {
+   "t": 356.19,
+   "name": "5: run"
+  },
+  {
+   "t": 371.72,
+   "name": "page 8502",
+   "rect": [
+    1193,
+    0,
+    734,
+    1047,
+    479,
+    639,
+    1.5
+   ]
+  },
+  {
+   "t": 371.95,
+   "name": "5: sorting"
+  },
+  {
+   "t": 396.42,
+   "name": "5: board",
+   "text": "Who comes first?\nhot\n\nMeera: Need 40 T-shirts with print for our college fest next Friday\n\nAsha: 3 school uniforms, size 30, before Monday\n\nImran: Papa ke liye 2 shirt, size 42. Kal shop aa raha hoon\n\nKabir: Wrong number sorry\n\nwarm\n\nRavi: Cotton saree ka price kya hai?\n\nNisha: Is this dress available in XL?\n\nTara: Lehenga ki range batao\n\nLeela: We make websites at low cost. Interested?\n\nJoseph: Kya aap Asansol mein delivery karte ho?\n\ncold\n\nFarhan: Mujhe sales ka job chahiye, 2 saal experience"
+  },
+  {
+   "t": 405.47,
+   "name": "6: typing"
+  },
+  {
+   "t": 422.64,
+   "name": "saved",
+   "code": "import csv\nimport streamlit as st\nimport ai\n\nst.title(\"Who comes first?\")\npeople = list(csv.reader(open(\"enquiries.csv\", encoding=\"utf-8\")))\n\nfor heat in [\"hot\", \"warm\", \"cold\"]:\n    st.header(heat)\n    for i, (name, need) in enumerate(people):\n        if ai.sort(need) == heat:\n            st.write(f\"**{name}**: {need}\")\n            if heat != \"cold\" and st.button(\"Not a buyer\", key=i):\n                ai.decide(need, \"cold\")\n                st.rerun()"
+  },
+  {
+   "t": 422.64,
+   "name": "6: typed"
+  },
+  {
+   "t": 427.79,
+   "name": "6: buttons"
+  },
+  {
+   "t": 432.41,
+   "name": "6: press"
+  },
+  {
+   "t": 436.89,
+   "name": "6: moved",
+   "text": "Who comes first?\nhot\n\nMeera: Need 40 T-shirts with print for our college fest next Friday\n\nNot a buyer\n\nAsha: 3 school uniforms, size 30, before Monday\n\nNot a buyer\n\nImran: Papa ke liye 2 shirt, size 42. Kal shop aa raha hoon\n\nNot a buyer\n\nwarm\n\nRavi: Cotton saree ka price kya hai?\n\nNot a buyer\n\nNisha: Is this dress available in XL?\n\nNot a buyer\n\nTara: Lehenga ki range batao\n\nNot a buyer\n\nLeela: We make websites at low cost. Interested?\n\nNot a buyer\n\nJoseph: Kya aap Asansol mein delivery karte ho?\n\nNot a buyer\n\ncold\n\nKabir: Wrong number sorry\n\nFarhan: Mujhe sales ka job chahiye, 2 saal experience"
+  },
+  {
+   "t": 452.25,
+   "name": "c: run"
+  },
+  {
+   "t": 474.64,
+   "name": "c: result"
+  },
+  {
+   "t": 486.7,
+   "name": "sorted",
+   "memory": {
+    "Behen ki shaadi hai, 10 March se pehle 8 lehenga chahiye": [
+     "hot",
+     "AI"
+    ],
+    "3 school uniforms, size 30, before Monday": [
+     "hot",
+     "AI"
+    ],
+    "Papa ke liye 2 shirt, size 42. Kal shop aa raha hoon": [
+     "hot",
+     "AI"
+    ],
+    "Wrong number sorry": [
+     "cold",
+     "person"
+    ],
+    "Need 40 T-shirts with print for our college fest next Friday": [
+     "hot",
+     "AI"
+    ],
+    "Cotton saree ka price kya hai?": [
+     "warm",
+     "AI"
+    ],
+    "Is this dress available in XL?": [
+     "warm",
+     "AI"
+    ],
+    "Mujhe sales ka job chahiye, 2 saal experience": [
+     "cold",
+     "AI"
+    ],
+    "Lehenga ki range batao": [
+     "warm",
+     "AI"
+    ],
+    "We make websites at low cost. Interested?": [
+     "warm",
+     "AI"
+    ],
+    "Kya aap Asansol mein delivery karte ho?": [
+     "warm",
+     "AI"
+    ]
+   },
+   "rows": "Meera,Need 40 T-shirts with print for our college fest next Friday\nAsha,\"3 school uniforms, size 30, before Monday\"\nImran,\"Papa ke liye 2 shirt, size 42. Kal shop aa raha hoon\"\nKabir,Wrong number sorry\nRavi,Cotton saree ka price kya hai?\nNisha,Is this dress available in XL?\nFarhan,\"Mujhe sales ka job chahiye, 2 saal experience\"\nTara,Lehenga ki range batao\nLeela,We make websites at low cost. Interested?\nJoseph,Kya aap Asansol mein delivery karte ho?\n"
+  },
+  {
+   "t": 486.7,
+   "name": "the end"
+  }
+ ],
+ "size": [
+  1920,
+  1080
+ ],
+ "final_code": "import csv\nimport streamlit as st\nimport ai\nfrom send import send\n\nst.title(\"Demo Kapda Ghar\")\nname = st.text_input(\"Your name\")\nneed = st.text_area(\"What do you need?\")\n\nif st.button(\"Send\"):\n    with open(\"enquiries.csv\", \"a\", newline=\"\", encoding=\"utf-8\") as f:\n        csv.writer(f).writerow([name, need])\n    st.success(f\"Thank you, {name}! We call you today.\")\n    heat = ai.sort(need)\n    send(f\"{heat}: {name}, {need}\")\n"
+}

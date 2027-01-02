@@ -41,8 +41,10 @@ def fill(name, person, what, step=None, day=None):
     if step is not None:
         field("Next step", step)
     if day:
-        field("On which day", day.strftime("%Y/%m/%d"))
-        key("enter", .5)
+        click(*spot("[data-testid=stDateInput] [role=spinbutton]"))      # year, month and day are three little fields, the next one opens by itself
+        time.sleep(.3)
+        write(day.strftime("%Y%m%d"), .6)
+        time.sleep(.5)
     key("tab", 1.2)
     x, y = spot("button p", "Save")
     u.SetCursorPos(x + 90, y + 30)
