@@ -1,24 +1,14 @@
-class Cooldown:
-    """Allow one alert, then stay quiet for `seconds`."""
+# One letter is one picture, 5 pictures are one second. P = a person, . = nobody
+pictures = "....P....." + "P" * 40 + "." * 30 + "P" * 25
+WAIT = 10       # try 0: the first photo comes too early
+PAUSE = 20      # seconds. Try 0: the flood of messages
 
-    def __init__(self, seconds):
-        self.seconds, self.last = seconds, -seconds
-
-    def ready(self, now):
-        if now - self.last >= self.seconds:
-            self.last = now
-            return True
-        return False
-
-
-# When a person is in view, in seconds from the start
-visits = [(5, 95), (150, 155)]
-cool = Cooldown(60)      # try 10, then run it again
-
-sent = 0
-for now in range(0, 180):
-    in_view = any(a <= now < b for a, b in visits)
-    if in_view and cool.ready(now):
+seen, last, sent = 0, -99, 0
+for n, letter in enumerate(pictures):
+    now = n / 5
+    seen = seen + 1 if letter == "P" else 0
+    if seen > WAIT and now - last > PAUSE:
         sent += 1
-        print(f"{now // 60}:{now % 60:02d}  photo sent")
-print(sent, "photos in 3 minutes")
+        last = now
+        print(f"{now:5.1f} s  photo sent, seen in {seen} pictures in a row")
+print("Messages:", sent)

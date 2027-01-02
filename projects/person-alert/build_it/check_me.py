@@ -132,6 +132,8 @@ def results(here=HERE, seed=None):
         hours.append(len(s or []))
     there = bool(sent)
     none = "No message came at all. Is send(...) inside the if?"
+    if "night" in (here / "my_guard.py").read_text(encoding="utf-8"):
+        none = "No message came at 23:30. Is night True then? Can an hour be 22 or more, and below 6, at the same time?"
     return [(NAMES[0], True, ""), (NAMES[1], there and nobody, "classes=[0]: only people count, no dog. And when nobody is there: seen = 0" if there else none),
             (NAMES[2], there and all(ok for _, ok in sent), "first result.save(name), then send(text, name), with the same name" if there else none),
             (NAMES[3], len(one) == 1 and len(two) < 2, ("now - last > 20, and last = now below send(...)" if there else none)),

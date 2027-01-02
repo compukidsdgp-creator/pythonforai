@@ -1,5 +1,14 @@
 # Person Alert — phone camera → YOLO → Telegram photo
 
+## Build it yourself: the kit of the video
+The folder [`build_it`](build_it) is for beginners: you type one file, 24 lines, step by step. No account, no key, and no camera at the beginning.
+```
+python my_guard.py          # your program: the camera, the person, the photo, the message
+python practice_camera.py   # plays an old phone that sends its picture through the network
+python check_me.py          # is it right? An invented door with two visits and a dog
+```
+Start with `build_it/READ_ME_FIRST.txt`. Below is the larger version with a dashboard.
+
 Turn an old Android phone into a camera that sends a photo to your Telegram the moment a person is seen.
 Free tools only: Python, Ultralytics YOLO (`yolo26n`), OpenCV, Streamlit, and your own Telegram bot.
 

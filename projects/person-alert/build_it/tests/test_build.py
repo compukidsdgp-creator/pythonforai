@@ -59,6 +59,7 @@ def test_another_night(kit):
     s = STEP["6"].replace("import time\n", "import time\nfrom datetime import datetime\n").replace("time.localtime().tm_hour", "datetime.now().hour")
     assert bits(kit, s) == "1111111"
     assert bits(kit, STEP["6"].replace(" or ", " and "))[6] == "0"
+    assert "23:30" in check_me.results(kit)[1][2]
 
 
 def test_clear_messages(kit):
