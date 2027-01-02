@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import film_free_website as web  # noqa: E402
 import film_lead_form as desk  # noqa: E402
 import win  # noqa: E402
-from film_lead_form import browser, js, phone, put_away, reload, see, spot, until  # noqa: E402
+from film_lead_form import browser, front, js, phone, put_away, reload, see, spot, until  # noqa: E402
 from win import click, command, edit_to, editor, event, key, same, shot, terminal, u, write  # noqa: E402
 
 KIT, FILE = "mini-crm/build_it", "my_diary.py"
@@ -34,6 +34,7 @@ def spot_label(label):
 
 
 def fill(name, person, what, step=None, day=None):
+    front()
     event(f"{name}: fill", person=person, step=step, day=str(day))
     field("Name", person)
     field("What do", what)

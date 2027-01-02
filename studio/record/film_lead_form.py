@@ -57,6 +57,17 @@ def spot(css, text=""):
     return round(x), round(y)
 
 
+def front():
+    """The browser in front of the editor."""
+    for h in web.find("Edge"):
+        h = win.ctypes.c_void_p(h)
+        u.keybd_event(0x12, 0, 0, 0)                            # Windows allows it only after a key
+        u.SetForegroundWindow(h)
+        u.keybd_event(0x12, 0, 2, 0)
+        u.BringWindowToTop(h)
+    time.sleep(.6)
+
+
 def browser(port=8501):
     subprocess.Popen([web.EDGE, f"--remote-debugging-port={PORT}", "--remote-allow-origins=*", r"--user-data-dir=C:\edge_film", "--no-first-run", "--disable-features=SpellcheckService,msSpellcheck", "--new-window", f"http://localhost:{port}"])
     until("document.querySelector('h1')&&1", 90, "the page")
@@ -73,6 +84,7 @@ def browser(port=8501):
 
 def reload():
     """The file was saved: R runs the page again."""
+    front()
     click(1900, 560)
     key("f5", 1)
     until("document.querySelector('h1')&&1", 40)
@@ -81,6 +93,7 @@ def reload():
 
 def fill(name, person, need):
     """Writes the enquiry, presses Send, and measures how long the customer waits."""
+    front()
     event(f"{name}: fill", person=person, need=need)
     for css, text in (("input[type=text]", person), ("textarea", need)):
         x, y = spot(css)

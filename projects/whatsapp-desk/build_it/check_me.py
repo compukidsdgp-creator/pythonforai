@@ -74,7 +74,7 @@ def results(here=HERE):
         (NAMES[0], bool(hello[0]), "reply(who, text) must give something back: return ..."),
         (NAMES[1], own, "The dictionary ANSWERS, and return ANSWERS[...]: the customer reads only what you wrote"),
         (NAMES[2], ai, "title = ai.pick(text, ANSWERS), and when title is None: a person will answer" if not hello[1] else "When the AI finds nothing, the last line of reply tells the customer that a person will answer"),
-        (NAMES[3], person, "The AI was asked first. The question about TROUBLE stands above ai.pick" if ai and any(x[1] for x in sad) else "if any(word in text.lower() for word in TROUBLE): and .lower(), because people write FATA, too"),
+        (NAMES[3], person, "The AI was asked. TROUBLE stands above ai.pick, and the question has .lower(), because people write FATA, too" if ai and any(x[1] for x in sad) else "if any(word in text.lower() for word in TROUBLE): and .lower(), because people write FATA, too"),
         (NAMES[4], rings, 'send(f"Call {who} now: {text}") in the part of TROUBLE, and only there'),
         (NAMES[5], quiet, "He said stop, and only he: QUIET.add(who), and after it: if who in QUIET: return None. Both stand above everything else"),
         (NAMES[6], quiet and bool(back[0][0]) and back[1][0] in mine.values(), "The same pattern as stop. Where must the new lines stand, so that a quiet customer is heard?"),

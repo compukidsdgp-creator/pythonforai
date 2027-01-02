@@ -49,7 +49,7 @@ def test_wrong_order_is_seen(tmp_path):
     code = STEP["5"]
     t = code[code.index("    if any(word"):code.index("    title = ai.pick")]
     p = code[code.index("    title = ai.pick"):code.index('    return "A person from the shop will answer')]
-    assert "asked first" in first(box(tmp_path, code.replace(t, "").replace(p, p + t)))
+    assert "The AI was asked" in first(box(tmp_path, code.replace(t, "").replace(p, p + t)))
 
 
 def test_pick_gives_a_title_or_none(monkeypatch):

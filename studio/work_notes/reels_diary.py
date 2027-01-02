@@ -22,7 +22,7 @@ dict(n=2,kind="hook",title="Your page forgets everything 🫥 #shorts",text="Sav
  screen=["Save… and gone!","Ravi, 3 sarees","Reload: nobody","A page only shows","SQLite remembers","INSERT, then commit","Ravi stays ✓","Full video + free code"],
  shots=[["gone"],["ravi"],["gone2"],["page"],["db"],["insert"],["stays"],["phone"]]),
 dict(n=3,kind="trick",title="Who must I call today? 📞 #shorts",text="One question to the database every morning, and the answer comes to the phone of the shop.",tags=["python","smallbusiness","automation","crm","freelancing"],
- say=["आज किस ग्राहक को फ़ोन करना है?","हर खुले ऑर्डर को एक अगला क़दम दीजिए।","और एक तारीख़। बिना तारीख़ सेव ही मत होने दीजिए।","सुबह एक सवाल, आज किसकी बारी है?","जवाब दुकानदार के फ़ोन पर।","बात हो गई? एक क्लिक, दो दिन बाद फिर।","तेईस लाइनों का सी-आर-एम, आप ख़ुद लिखेंगे।",END],
- screen=["Who today?","One next step","No day? Not saved","One question","On the phone","One click: +2 days","A CRM in 23 lines","Full video + free code"],
+ say=["आज किस ग्राहक को फ़ोन करना है?","हर खुले ऑर्डर को एक अगला क़दम दीजिए।","और एक तारीख़। बिना तारीख़ सेव ही मत होने दीजिए।","सुबह एक सवाल, आज किसकी बारी है?","जवाब दुकानदार के फ़ोन पर।","बात हो गई? एक क्लिक, दो दिन बाद फिर।","पच्चीस लाइनों का सी-आर-एम, आप ख़ुद लिखेंगे।",END],
+ screen=["Who today?","One next step","No day? Not saved","One question","On the phone","One click: +2 days","A CRM in 25 lines","Full video + free code"],
  shots=[["today"],["step"],["refuse"],["sql"],["phone"],["again"],["code"],["flow"]])]
 json.dump(dict(id="pfa_mini_crm",views=views,reels=rs),open(R/'studio/reels/pfa_mini_crm.json','w'),ensure_ascii=False,indent=1)
