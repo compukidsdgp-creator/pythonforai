@@ -1,0 +1,200 @@
+{
+ "when": "2027-01-02",
+ "events": [
+  {
+   "t": -1.0,
+   "name": "beep"
+  },
+  {
+   "t": 2.74,
+   "name": "city",
+   "city": "Singapore",
+   "wet": [
+    "14:00",
+    "15:00",
+    "16:00",
+    "17:00",
+    "18:00"
+   ]
+  },
+  {
+   "t": 7.75,
+   "name": "0: folder"
+  },
+  {
+   "t": 12.81,
+   "name": "0: start"
+  },
+  {
+   "t": 25.81,
+   "name": "0: ready"
+  },
+  {
+   "t": 36.99,
+   "name": "a: run"
+  },
+  {
+   "t": 40.08,
+   "name": "a: phone"
+  },
+  {
+   "t": 52.06,
+   "name": "1n: run"
+  },
+  {
+   "t": 58.52,
+   "name": "1: typing"
+  },
+  {
+   "t": 75.98,
+   "name": "saved",
+   "code": "import requests\n\nfrom places import find\n\ncity = \"Kolkata\"\nquestion = find(city)\nquestion[\"current\"] = \"temperature_2m\"\ndata = requests.get(\"https://api.open-meteo.com/v1/forecast\", question).json()\n\nprint(data[\"current\"])"
+  },
+  {
+   "t": 75.98,
+   "name": "1: typed"
+  },
+  {
+   "t": 78.91,
+   "name": "1: run"
+  },
+  {
+   "t": 98.05,
+   "name": "1: seen"
+  },
+  {
+   "t": 106.1,
+   "name": "2: typing"
+  },
+  {
+   "t": 117.86,
+   "name": "saved",
+   "code": "import requests\n\nfrom places import find\n\ncity = \"Kolkata\"\nquestion = find(city)\nquestion[\"current\"] = \"temperature_2m\"\ndata = requests.get(\"https://api.open-meteo.com/v1/forecast\", question).json()\n\nnow = data[\"current\"][\"time\"]\nprint(city, now, data[\"current\"][\"temperature_2m\"], \"degrees\")"
+  },
+  {
+   "t": 117.86,
+   "name": "2: typed"
+  },
+  {
+   "t": 121.89,
+   "name": "2: run"
+  },
+  {
+   "t": 126.03,
+   "name": "2: seen"
+  },
+  {
+   "t": 137.04,
+   "name": "3: typing"
+  },
+  {
+   "t": 144.94,
+   "name": "saved",
+   "code": "import requests\n\nfrom places import find\n\ncity = \"Kolkata\"\nquestion = find(city)\nquestion[\"current\"] = \"temperature_2m\"\nquestion[\"timezone\"] = \"auto\"\ndata = requests.get(\"https://api.open-meteo.com/v1/forecast\", question).json()\n\nnow = data[\"current\"][\"time\"]\nprint(city, now, data[\"current\"][\"temperature_2m\"], \"degrees\")"
+  },
+  {
+   "t": 144.94,
+   "name": "3: typed"
+  },
+  {
+   "t": 149.01,
+   "name": "3: run"
+  },
+  {
+   "t": 167.85,
+   "name": "3: seen"
+  },
+  {
+   "t": 175.85,
+   "name": "4: typing"
+  },
+  {
+   "t": 201.63,
+   "name": "saved",
+   "code": "import requests\n\nfrom places import find\n\ncity = \"Kolkata\"\nquestion = find(city)\nquestion[\"current\"] = \"temperature_2m\"\nquestion[\"timezone\"] = \"auto\"\nquestion[\"hourly\"] = \"precipitation_probability\"\ndata = requests.get(\"https://api.open-meteo.com/v1/forecast\", question).json()\n\nnow = data[\"current\"][\"time\"]\nprint(city, now, data[\"current\"][\"temperature_2m\"], \"degrees\")\n\ntoday = now[:10]\nwet = []\nfor hour, chance in zip(data[\"hourly\"][\"time\"], data[\"hourly\"][\"precipitation_probability\"]):\n    if hour > now and hour.startswith(today) and chance >= 60:\n        wet.append(hour[11:])\n\nprint(\"Rain:\", wet)"
+  },
+  {
+   "t": 201.63,
+   "name": "4: typed"
+  },
+  {
+   "t": 205.7,
+   "name": "4: run"
+  },
+  {
+   "t": 209.84,
+   "name": "4: seen"
+  },
+  {
+   "t": 217.85,
+   "name": "5: typing"
+  },
+  {
+   "t": 233.28,
+   "name": "saved",
+   "code": "import requests\n\nfrom places import find\nfrom send import send\n\ncity = \"Kolkata\"\nquestion = find(city)\nquestion[\"current\"] = \"temperature_2m\"\nquestion[\"timezone\"] = \"auto\"\nquestion[\"hourly\"] = \"precipitation_probability\"\ndata = requests.get(\"https://api.open-meteo.com/v1/forecast\", question).json()\n\nnow = data[\"current\"][\"time\"]\nprint(city, now, data[\"current\"][\"temperature_2m\"], \"degrees\")\n\ntoday = now[:10]\nwet = []\nfor hour, chance in zip(data[\"hourly\"][\"time\"], data[\"hourly\"][\"precipitation_probability\"]):\n    if hour > now and hour.startswith(today) and chance >= 60:\n        wet.append(hour[11:])\n\nif wet:\n    send(f\"Take an umbrella! Rain in {city} at {wet[0]}\")\nelse:\n    print(\"No rain today\")"
+  },
+  {
+   "t": 233.28,
+   "name": "5: typed"
+  },
+  {
+   "t": 237.26,
+   "name": "5: run"
+  },
+  {
+   "t": 256.62,
+   "name": "5: seen"
+  },
+  {
+   "t": 264.63,
+   "name": "5b: typing"
+  },
+  {
+   "t": 271.77,
+   "name": "saved",
+   "code": "import requests\n\nfrom places import find\nfrom send import send\n\ncity = \"Singapore\"\nquestion = find(city)\nquestion[\"current\"] = \"temperature_2m\"\nquestion[\"timezone\"] = \"auto\"\nquestion[\"hourly\"] = \"precipitation_probability\"\ndata = requests.get(\"https://api.open-meteo.com/v1/forecast\", question).json()\n\nnow = data[\"current\"][\"time\"]\nprint(city, now, data[\"current\"][\"temperature_2m\"], \"degrees\")\n\ntoday = now[:10]\nwet = []\nfor hour, chance in zip(data[\"hourly\"][\"time\"], data[\"hourly\"][\"precipitation_probability\"]):\n    if hour > now and hour.startswith(today) and chance >= 60:\n        wet.append(hour[11:])\n\nif wet:\n    send(f\"Take an umbrella! Rain in {city} at {wet[0]}\")\nelse:\n    print(\"No rain today\")"
+  },
+  {
+   "t": 271.77,
+   "name": "5b: typed"
+  },
+  {
+   "t": 274.69,
+   "name": "5b: run"
+  },
+  {
+   "t": 277.13,
+   "name": "5b: phone"
+  },
+  {
+   "t": 289.32,
+   "name": "c: run"
+  },
+  {
+   "t": 297.71,
+   "name": "c: result"
+  },
+  {
+   "t": 311.16,
+   "name": "6: run"
+  },
+  {
+   "t": 316.58,
+   "name": "6: file"
+  },
+  {
+   "t": 338.22,
+   "name": "6: page"
+  },
+  {
+   "t": 349.91,
+   "name": "the end"
+  }
+ ],
+ "size": [
+  1920,
+  1080
+ ],
+ "final_code": "import requests\n\nfrom places import find\nfrom send import send\n\ncity = \"Singapore\"\nquestion = find(city)\nquestion[\"current\"] = \"temperature_2m\"\nquestion[\"timezone\"] = \"auto\"\nquestion[\"hourly\"] = \"precipitation_probability\"\ndata = requests.get(\"https://api.open-meteo.com/v1/forecast\", question).json()\n\nnow = data[\"current\"][\"time\"]\nprint(city, now, data[\"current\"][\"temperature_2m\"], \"degrees\")\n\ntoday = now[:10]\nwet = []\nfor hour, chance in zip(data[\"hourly\"][\"time\"], data[\"hourly\"][\"precipitation_probability\"]):\n    if hour > now and hour.startswith(today) and chance >= 60:\n        wet.append(hour[11:])\n\nif wet:\n    send(f\"Take an umbrella! Rain in {city} at {wet[0]}\")\nelse:\n    print(\"No rain today\")"
+}
