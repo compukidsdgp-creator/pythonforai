@@ -15,5 +15,6 @@ if st.button("Save"):
 
 st.header("Today")
 TODAY = "day <= date('now', 'localtime')"
-for name, what, step in db.execute("SELECT name, what, step FROM orders WHERE " + TODAY):
+rows = db.execute("SELECT name, what, step FROM orders WHERE " + TODAY)
+for name, what, step in rows:
     st.write(f"**{name}**, {what} → {step}")

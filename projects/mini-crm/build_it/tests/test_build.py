@@ -31,7 +31,7 @@ def test_every_step_brings_more(tmp_path):
 
 @pytest.mark.parametrize("a, b, words", [
     ("import sqlite3\n", "", "name 'sqlite3' is not defined"), ("        db.commit()\n    else", "    else", "commit"), ("if step and day:", "if step:", "if step and day"), ("day IS NULL OR ", "", "IS NULL"),
-    (", key=rowid", "", "key=rowid"), ("day <= date", "day >= date", "date('now'"), (" WHERE rowid = ?\", (rowid,))", "\")", "WHERE rowid"), ('if st.button("Save"):', 'if st.button("Save")', "SyntaxError"), ("VALUES (?, ?, ?, ?)", "VALUES (?, ?, ?)", "columns")])
+    (", key=rowid", "", "key=rowid"), ("day <= date", "day >= date", "date('now'"), ("+2 days') \"\n                   \"WHERE rowid = ?\", (rowid,))", "+2 days')\")", "WHERE rowid"), ('if st.button("Save"):', 'if st.button("Save")', "SyntaxError"), ("VALUES (?, ?, ?, ?)", "VALUES (?, ?, ?)", "columns")])
 def test_the_hint_names_the_mistake(tmp_path, a, b, words):
     assert a in STEP["5"]
     r = box(tmp_path, STEP["5"].replace(a, b, 1))

@@ -10,12 +10,12 @@ sys.path.insert(0, str(Path(__file__).parent))
 import film_free_website as web  # noqa: E402
 import film_lead_form as desk  # noqa: E402
 import win  # noqa: E402
-from film_lead_form import browser, js, phone, put_away, reload, see, spot, until  # noqa: E402
+from film_lead_form import browser, front, js, phone, put_away, reload, see, spot, until  # noqa: E402
 from win import click, command, edit_to, editor, event, key, same, shot, terminal, u, write  # noqa: E402
 
 KIT, FILE = "mini-crm/build_it", "my_diary.py"
 STEP = {p.stem[4]: p.read_text(encoding="utf-8") for p in (win.ROOT / "projects" / KIT / "steps").glob("step*.py")}
-PAGE = "document.querySelector('section.stMain,section.main').innerText"
+PAGE = "(document.querySelector('[data-testid=stMain]')||document.body).innerText"
 
 
 def field(label, text):
@@ -34,6 +34,7 @@ def spot_label(label):
 
 
 def fill(name, person, what, step=None, day=None):
+    front()
     event(f"{name}: fill", person=person, step=step, day=str(day))
     field("Name", person)
     field("What do", what)
@@ -66,7 +67,7 @@ def step(n):
 
 
 def need(text, there=True):
-    got = js(PAGE)
+    got = js(PAGE) or ""
     if (text in got) != there:
         shot("problem")
         raise SystemExit(f"another story: {text} {there}\n{got}")

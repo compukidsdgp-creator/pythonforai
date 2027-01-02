@@ -18,9 +18,11 @@ if st.button("Save"):
 
 st.header("Today")
 TODAY = "day IS NULL OR day <= date('now', 'localtime')"
-for rowid, name, what, step in db.execute("SELECT rowid, name, what, step FROM orders WHERE " + TODAY):
+rows = db.execute("SELECT rowid, name, what, step FROM orders WHERE " + TODAY)
+for rowid, name, what, step in rows:
     st.write(f"**{name}**, {what} → {step}")
     if st.button("Again in 2 days", key=rowid):
-        db.execute("UPDATE orders SET day = date('now', 'localtime', '+2 days') WHERE rowid = ?", (rowid,))
+        db.execute("UPDATE orders SET day = date('now', 'localtime', '+2 days') "
+                   "WHERE rowid = ?", (rowid,))
         db.commit()
         st.rerun()
