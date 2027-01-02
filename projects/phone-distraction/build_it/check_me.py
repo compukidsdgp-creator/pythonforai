@@ -13,11 +13,13 @@ NAMES = ["Your program runs", "No phone, no message", "A short look is allowed",
 # what stands in the place of the real files while the check runs
 STAGE = r'''
 import json, runpy, sys, time, types
+import numpy as np
 SCENE, OUT = json.load(open(sys.argv[2])), dict(sent=[], ended=False)
 T = types.SimpleNamespace(now=1000000.0, n=-1)
 NAMES = {0: "person", 16: "dog", 65: "remote", 67: "cell phone"}
-class Numbers(list):
-    def tolist(self): return list(self)
+class Numbers(np.ndarray):
+    """A list of numbers that understands the same words as the real one."""
+    def __new__(cls, x): return np.asarray(list(x), dtype=float).view(cls)
     cpu = numpy = int = lambda self: self
 class Boxes:
     def __init__(self, ids): self.cls, self.conf = Numbers(float(i) for i in ids), Numbers(.9 for _ in ids)
@@ -30,8 +32,10 @@ class Result:
 class YOLO:
     names = NAMES
     def __init__(self, *a, **k): pass
-    def __call__(self, picture, classes=None, **k): return [Result([i for i in SCENE[min(T.n, len(SCENE) - 1)][1] if classes is None or i in classes])]
-    predict = __call__
+    def __call__(self, picture=None, classes=None, **k):
+        classes = [classes] if isinstance(classes, int) else classes
+        return [Result([i for i in SCENE[min(T.n, len(SCENE) - 1)][1] if classes is None or i in classes])]
+    predict = track = __call__
 class Camera:
     def __init__(self, *a): pass
     def read(self):
@@ -42,6 +46,7 @@ class Camera:
 def show(picture, text=""): return T.n < len(SCENE) - 1
 def send(text="", *a): OUT["sent"].append([round(T.now - 1000000.0, 2), str(text)])
 time.time = time.monotonic = time.perf_counter = lambda: T.now
+time.time_ns = time.monotonic_ns = lambda: int(T.now * 1e9)
 time.sleep = lambda s: None
 for name, parts in dict(ultralytics=dict(YOLO=YOLO), camera=dict(Camera=Camera, show=show), send=dict(send=send)).items():
     m = types.ModuleType(name); m.__dict__.update(parts); sys.modules[name] = m
@@ -107,13 +112,14 @@ def results(here=HERE, seed=None):
     quiet = len(sent) == sum(len(of(s)) for s in (short, one, two, three))
     alone = len(first) == 1 and 3.5 < limit < 19
     patient = alone and len(of(two)) == 1 and abs(of(two)[0] - two[0] - limit) < 1.3
-    number = re.findall(r"\d+", text.strip().splitlines()[-1]) if text.strip() else []
+    said = [x for x in text.strip().splitlines() if "pick" in x.lower()] or text.strip().splitlines()
+    number = re.findall(r"\d+", said[-1]) if said else []
     return [(NAMES[0], True, ""), (NAMES[1], bool(sent) and quiet, 'phone = "cell phone" in names. A person, a dog or a remote is no phone' if sent else "No message came at all. Is send(...) there?"),
             (NAMES[2], bool(sent) and not of(short), "if seconds > 5 and not told:"),
             (NAMES[3], alone, "told = True in the line after send(...)" if len(first) > 1 else "if seconds > 5 and not told: send(...)"),
             (NAMES[4], patient, "elif now - last > 2: only then start = None"),
             (NAMES[5], patient and len(of(three)) == 1, "start, told = None, False when the phone is away for 2 seconds"),
-            (NAMES[6], number[-1:] == ["4"], 'Before the loop: pickups = 0. When start is still None and a phone is there: + 1. At the end: print(f"Pickups: {pickups}")')]
+            (NAMES[6], number[-1:] == ["4"], 'pickups = 0 before the loop. In "if phone:", ABOVE the line with start, last: if start is None: pickups = pickups + 1. At the end: print("Pickups:", pickups)')]
 
 
 def main(here=HERE):

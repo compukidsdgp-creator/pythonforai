@@ -16,14 +16,14 @@
  ],
  "flow": [
   "See the whole journey. The camera gives a picture, and YOLO looks for a phone in it.",
-  "Your Python counts the seconds. More than five, and send sends the message, and your phone rings. The picture never leaves your computer."
+  "Your Python counts the seconds. More than five, and send sends the message to the practice phone. The picture never leaves your computer."
  ],
  "two": [
   "Step two, only what we need. Classes zero, a person, and sixty seven, a cell phone. Then look, is cell phone in the names or not.",
   "Run it. No phone, and as soon as it sees one, phone! And the dog is gone."
  ],
  "three": [
-  "Step three, the clock. A phone is there, so start remembers the time. No phone, and start is empty.",
+  "Step three, the clock. Import time at the top. A phone is there, so start remembers the time. No phone, and start is empty.",
   "The time now, minus the start. That's how long the phone is in your hand. Now run it."
  ],
  "why": [
@@ -56,11 +56,11 @@
   "Send sent the message, and told became true. Just one message on the phone, put me down."
  ],
  "own": [
-  "And not only the phone. A bottle is thirty nine, a cup forty one, a book seventy three. Change the number and the name, and the same program can remind you to drink water.",
+  "And not only the phone. A bottle is thirty nine, a cup forty one, a book seventy three. Change the number and the name, and the same program counts how long the book was there.",
   "But use it on yourself, or ask the person in front of the camera. It's a study friend, not a tool to watch people."
  ],
  "challenge": [
-  "Now it's your turn. How often did you pick up the phone? When start is empty and a phone is there, add one to pickups, and print it at the end.",
+  "Now it's your turn. How often did you pick up the phone? A phone is there and start is still empty? Add one to pickups, above the line with start. And print it at the end.",
   "If check me says seven of seven, tell us in the comments, how often did you pick up your phone in one hour?"
  ],
  "outro": [

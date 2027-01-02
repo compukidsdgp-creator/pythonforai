@@ -29,15 +29,19 @@ def colour(x):
 def listing(name, a, first=0, last=99, more=""):
     """The code of a step, lines first to last, with their real numbers."""
     lines = list(enumerate((KIT / f"steps/step{name}.py").read_text(encoding="utf-8").rstrip("\n").split("\n"), 1))[max(0, first - 1):last]
-    return f'<div class="whole py{" small" if len(lines) > 24 else ""}" style="z-index:11;{more}" {a}><div class="ln">{"".join(f"{i}<br>" for i, _ in lines)}</div><div>{"".join(f"<div>{colour(x) or '&nbsp;'}</div>" for _, x in lines)}</div></div>'
+    now = sorted(p.stem for p in (KIT / "steps").glob("step*.py"))
+    i = now.index(f"step{name}")
+    old = (KIT / f"steps/{now[i - 1]}.py").read_text(encoding="utf-8").split("\n") if i else None
+    new = lambda x: ' class="nw"' if old and x.strip() and x not in old else ""                        # what is new in this step
+    return f'<div class="whole py{" small" if len(lines) > 24 else ""}" style="z-index:11;{more}" {a}><div class="ln">{"".join(f"{i}<br>" for i, _ in lines)}</div><div>{"".join(f"<div{new(x)}>{colour(x) or '&nbsp;'}</div>" for _, x in lines)}</div></div>'
 
 
 typing = lambda sid, name, line, first=0, last=99, more="": listing(name, g(line, d=round(LEN[sid, line] - .3, 2)), first, last, more)       # while the viewer types, the code of the step is on the screen
 
 # ---- the complete flow
-FL = flow_.Flow(SAY, {"cam": (210, 480, "📷", "Camera", "or sample.mp4", "#7ee7ff"), "yolo": (590, 480, "👁️", "YOLO", "finds the phone", "#ff9d6b"), "py": (950, 480, "🐍", "Your Python", "23 lines", YEL), "send": (1310, 480, "✉️", "send", "a ready file", "#b79bff"), "phone": (1690, 480, "📱", "Your phone", "it rings", "#8fb4ff")},
+FL = flow_.Flow(SAY, {"cam": (210, 480, "📷", "Camera", "or sample.mp4", "#7ee7ff"), "yolo": (590, 480, "👁️", "YOLO", "finds the phone", "#ff9d6b"), "py": (950, 480, "🐍", "Your Python", "23 lines", YEL), "send": (1310, 480, "✉️", "send", "a ready file", "#b79bff"), "phone": (1690, 480, "📱", "Message", "practice phone", "#8fb4ff")},
     {"p": ("cam", "yolo", 0), "n": ("yolo", "py", 0), "m": ("py", "send", 0), "f": ("send", "phone", 0)}, size=(290, 185))
-PC = '<div class="pc" %s>The pictures stay on your computer. Only the text goes out</div>'
+PC = '<div class="pc" %s>The pictures stay on your computer</div>'
 
 # ---- the opening
 S.append(scene("hook", full("hook", piece("hook", 0, at("a: phone") - 4.6, at("a: phone") + 1.2, ALL, share=(0, .95)) + piece("hook", 1, at("a: phone") + 2, at("a: seen") + .6, ALL, share=(0, .9))) + f'<div class="band" style="bottom:110px;right:640px" {pop(1, "तेईस", 2)}>You type it: <b>23 lines</b></div>' +
@@ -46,40 +50,40 @@ S.append(INTRO)
 
 need = lambda y, ic, t, p, a: f'<div class="need" style="top:{y}px;z-index:11" {a}><span>{ic}</span><div>{t}<small>{p}</small></div></div>'
 S.append(scene("ready", full("ready", piece("ready", 0, at("0: folder") - .5, at("0: folder") + 3, ALL, "ज़िप", share=(0, .2)) + piece("ready", 0, at("0: start"), at("0: ready") + 1, ALL, "स्टार्ट", share=(0, .55)), g(0, w="ज़िप", until=1)) + need(90, "🐍", "Python and VS Code", "free. Python setup: tick “Add python.exe to PATH”", g(0, w="पाइथन", until=1, fx="pop")) +
-    note(880, "ZIP: link in the description, then Extract All", g(0, w="ज़िप", until=1, fx="pop"), CYA, x=40, w=900, size=36) + note(880, "First time: 5 to 10 minutes. Mac, Linux: sh start_here.sh", g(0, w="पहली", until=1, fx="pop"), YEL, x=960, w=920, size=32) +
+    note(880, "ZIP: link in the description, then Extract All", g(0, w="ज़िप", until=1, fx="pop"), CYA, x=40, w=900, size=36) + note(880, "5 to 10 minutes at home, here it was loaded before. Mac, Linux: sh start_here.sh", g(0, w="पहली", until=1, fx="pop"), YEL, x=960, w=920, size=32) +
     need(90, "📂", "VS Code: File › Open Folder", "choose build_it", pop(1, "बिल्ड")) + need(330, "✨", "New File: my_focus.py", "empty, you fill it", pop(1, "नई")) + need(570, "🎞️", "No account, no camera yet", "sample.mp4: one photo that moves takes its place", pop(1, "कैमरा"))))
 
 # ---- step 1
-S.append(scene("one", left("one", piece("one", 0, at("1: typing"), at("1: typing") + 8.6, CODE) + piece("one", 1, at("1: typing") + 8.6, at("1: typed"), CODE)) + win("one", piece("one", 2, at("1: window") + .6, at("1: window") + 9.5, WIN, share=(0, .95)), g(2, d=0)) +
+S.append(scene("one", left("one", piece("one", 0, at("1: typing"), at("1: typing") + 8.6, CODE) + piece("one", 1, at("1: typing") + 8.6, at("1: typed"), CODE)) + win("one", piece("one", 2, at("1: window") + 6.7, at("1: window") + 9.2, WIN, share=(0, .35)) + piece("one", 2, at("1: window") + .6, at("1: window") + 3.8, WIN, "देखिए", share=(0, .5)), g(2, d=0)) +
     n1(60, f"{mono('YOLO')}: a model that<br>knows 80 things", 0, "योलो", 1, CYA) + n1(240, f"{mono('Camera(...)')}:<br>a ready file", 0, "और कैमरा", 1) + n1(60, "1. take a picture", 1, "तस्वीर", 2, CYA, 44) + n1(180, "2. the model looks", 1, "मॉडल", 2, YEL, 44) + n1(300, "3. show it", 1, "दिखाओ", 2, GRN, 44) + n1(420, "again and again", 1, "बार", 2, "#7d93b5", 44) +
     n1(60, "person ✓", 2, "इंसान", None, GRN, 64) + n1(210, "dog? 🐕 It is a hood", 2, "टोपी", None, RED, 46) + n1(340, "Stop: press Q", 2, "ग़लत", None, "#7d93b5", 42) + n1(520, "Terminal:<br>" + mono("python my_focus.py"), 2, "चलाइए", None, CYA, 42) + listing("1_see", g(2, d=round(LEN["one", 2] - .3, 2))) + pause("Pause and type", "z-index:13"), 1))
 
-S.append(scene("flow", FL.map("flow", [(0, "कैमरा", ["cam"], []), (0, "योलो", ["yolo"], ["p"]), (1, "पाइथन", ["py"], ["n"]), (1, "सेंड", ["send"], ["m"]), (1, "आपका फ़ोन", ["phone"], ["f"])]) + PC % pop(1, "तस्वीर"), 1))
+S.append(scene("flow", FL.map("flow", [(0, "कैमरा", ["cam"], []), (0, "योलो", ["yolo"], ["p"]), (1, "पाइथन", ["py"], ["n"]), (1, "सेंड", ["send"], ["m"]), (1, "प्रैक्टिस", ["phone"], ["f"])]) + PC % pop(1, "तस्वीर"), 1))
 
 # ---- step 2
 S.append(scene("two", FL.here("yolo", "py") + left("two", piece("two", 0, at("2: typing"), at("2: typed"), CODE)) + win("two", piece("two", 1, at("2: window") + 3.5, at("2: window") + 11.5, WIN), g(1, d=0)) + n1(60, "0 = person", 0, "शून्य", 1, CYA, 54) + n1(190, "67 = cell phone", 0, "सड़सठ", 1, YEL, 54) + n1(330, f"{mono('phone')}: True or False", 0, "नामों", 1, GRN) +
     n1(60, "No phone → PHONE!", 1, "जैसे", None, GRN, 50) + n1(190, "no dog any more", 1, "कुत्ता", None, CYA, 46) + listing("2_phone", g(1, d=round(LEN["two", 1] - .3, 2))) + pause("Pause and type", "z-index:13"), 2))
 
 # ---- step 3 and the mistake
-S.append(scene("three", FL.here("py") + left("three", piece("three", 0, at("3: typing"), at("3: typed") - 7, CODE) + piece("three", 1, at("3: typed") - 7, at("3: typed"), CODE, share=(0, .7)) + piece("three", 1, at("3: run") - 1.5, at("3: run") + .6, CODE, share=(.7, 1)), h=1010) + n1(60, "phone: remember the time", 0, "दिखा", 1, GRN, 42) + n1(190, f"no phone: {mono('None')}, empty", 0, "ख़ाली", 1, RED, 42) +
-    n1(60, f"{mono('now - start')}", 1, "घटा", None, YEL, 54) + n1(190, "= seconds in the hand", 1, "इतने", None, CYA, 44) + listing("3_seconds", g(1, d=round(LEN["three", 1] - .3, 2))) + pause("Pause and type", "z-index:13"), 3))
+S.append(scene("three", FL.here("py") + left("three", piece("three", 0, at("3: typing"), at("3: typed") - 7, CODE) + piece("three", 1, at("3: typed") - 7, at("3: typed"), CODE, share=(0, .7)) + piece("three", 1, at("3: run") - 1.5, at("3: run") + .6, CODE, share=(.7, 1)), h=1010) + n1(60, "phone: remember the time", 0, "दिखा", 1, GRN, 42) + n1(190, f"no phone: {mono('None')}, empty", 0, "ख़ाली", 1, RED, 42) + n1(320, f"at the top: {mono('import time')}", 0, "इम्पोर्ट", 1, CYA, 38) +
+    n1(60, f"{mono('now - start')}", 1, "घटा", None, YEL, 54) + n1(190, "= seconds in the hand", 1, "इतने", None, CYA, 44) + n1(320, "the window shows them", 1, "इतने", None, GRN, 42, 1) + listing("3_seconds", g(1, d=round(LEN["three", 1] - .3, 2))) + pause("Pause and type", "z-index:13"), 3))
 T3 = at("3: window")
 S.append(scene("why", F.show("why", 0, 0, 1240, 850, piece("why", 0, T3 + 7.4, T3 + 13.3, WIN) + piece("why", 1, T3 + 12.6, T3 + 13.35, WIN, "यहाँ", share=(0, .9)) + hold(2, T3 + 13.1, WIN)) + n1(60, "2 … 3 … 4 … <b style='color:#ff8f8f'>0!</b>", 0, "शून्य", 1, RED, 60) + n1(220, "The phone is still there", 0, "फ़ोन तो", 1, YEL, 44) +
     n1(60, "The hand moves:<br>a blurred picture", 1, "हाथ", 2, YEL, 46) + n1(250, "the model finds<br>no phone in it", 1, "मॉडल", 2, RED, 46) + n1(440, f"{mono('start = None')}", 1, "घड़ी", 2, CYA, 50) + n1(60, "5 seconds?<br>Never", 2, "कभी पूरे", None, RED, 64) + n1(300, "No message, and<br>no error on the screen", 2, "मैसेज", None, YEL, 42), 3))
 
 # ---- step 4
-S.append(scene("four", FL.here("py") + left("four", piece("four", 0, at("4: typing"), at("4: typed"), CODE)) + win("four", piece("four", 1, at("4: window") + 8.3, at("4: window") + 13.9, WIN), g(1, d=0)) + n1(60, f"{mono('last')}: when was it<br>seen the last time?", 0, "लास्ट", 1, CYA, 42) + n1(240, "gone for more than 2 s?<br>only then 0", 0, "दो सेकंड", 1, GRN, 42) +
+S.append(scene("four", FL.here("py") + left("four", piece("four", 0, at("4: typing"), at("4: typed"), CODE)) + win("four", piece("four", 1, at("4: window") + 8.3, at("4: window") + 13.9, WIN), g(1, d=0)) + n1(60, f"{mono('last')}: when was it<br>seen the last time?", 0, "लास्ट", 1, CYA, 42) + n1(240, "gone for more than 2 s?<br>only then 0", 0, "दो सेकंड", 1, GRN, 42) + n1(420, f"{mono('else:')} becomes<br>{mono('elif now - last > 2:')}", 0, "तभी", 1, YEL, 38) +
     n1(60, "blurred, and it goes on ✓", 1, "धुंधली", None, GRN, 42) + n1(190, "5, 6, 7 …", 1, "पाँच", None, YEL, 84) + listing("4_patience", g(1, d=round(LEN["four", 1] - .3, 2))) + pause("Pause and type", "z-index:13"), 4))
 
 # ---- step 5
-S.append(scene("five", FL.here("send", "phone") + left("five", piece("five", 0, at("5: typing"), at("5: typed"), CODE)) + full("five", piece("five", 1, at("5: phone") - 3.2, at("5: phone") + 4, ALL), g(1, d=0)) + n1(60, "more than 5 seconds", 0, "ज़्यादा", 1, CYA, 44) + n1(180, f"{mono('not told')}: not said yet", 0, "बताया", 1, YEL, 42) + n1(300, f"{mono('told = True')}<br>one message, not hundreds", 0, "ट्रू", 1, GRN, 40) +
+S.append(scene("five", FL.here("send", "phone") + left("five", piece("five", 0, at("5: typing"), at("5: typed"), CODE)) + full("five", piece("five", 1, at("5: phone") - 3.2, at("5: phone") + 4, ALL), g(1, d=0)) + n1(60, "more than 5 seconds", 0, "ज़्यादा", 1, CYA, 44) + n1(180, f"{mono('not told')}: not said yet", 0, "बताया", 1, YEL, 42) + n1(300, f"{mono('told = True')}<br>one message, not hundreds", 0, "ट्रू", 1, GRN, 40) + n1(480, "phone away: told = False,<br>ready for the next time", 0, "वरना", 1, "#7d93b5", 38) + n1(660, f"at the top:<br>{mono('from send import send')}", 0, "वरना", 1, CYA, 36, 1.2) +
     note(880, "Practice phone: a window. With a bot: real Telegram", pop(1, "प्रैक्टिस"), YEL, x=60, w=1120, size=38) + listing("5_send", g(1, d=round(LEN["five", 1] - .3, 2))) + pause("Pause and type", "z-index:13"), 5))
 
 S.append(scene("check", FL.here("py") + left("check", piece("check", 0, at("c: run") - .2, at("c: result") + .5, [0, 50, 1120]) + hold(1, at("c: result") + 3, None), h=1010) + n1(60, mono("python check_me.py"), 0, "चेक", None, YEL, 46) + n1(190, "an invented camera<br>and an invented clock", 0, "नक़ली", None, CYA, 42) +
     n1(400, "6 of 7: your coach<br>is right", 1, "छह", None, GRN, 50) + n1(620, "7 = your challenge", 1, "सातवाँ", None, YEL, 46), 5))
 
 # ---- step 6: the own camera
-S.append(scene("six", FL.here("cam") + left("six", piece("six", 0, at("6: typing"), at("6: typed") + 2.5, CODE, share=(0, .8)), h=1010) + n1(60, "sample.mp4 → 0", 0, "हटाइए", None, YEL, 56) + n1(210, "0 = the camera of<br>your laptop", 0, "शून्य यानी", None, CYA, 44) + n1(400, "A second camera? 1.<br>" + mono("python camera.py") + "<br>lists them", 0, "कैमरा", None, "#7d93b5", 38, 6.5) + n1(640, "Our test computer has no<br>camera. Yours has one", 1, None, None, GRN, 40) +
+S.append(scene("six", FL.here("cam") + left("six", piece("six", 0, at("6: typing"), at("6: typed") + 2.5, CODE, share=(0, .8)), h=1010) + n1(60, "sample.mp4 → 0", 0, "हटाइए", None, YEL, 56) + n1(210, "0 = the camera of<br>your laptop", 0, "शून्य यानी", None, CYA, 44) + n1(400, "A second camera? 1.<br>" + mono("python camera.py") + "<br>lists them", 0, "कैमरा", None, "#7d93b5", 38, 6.5) + n1(640, "No camera? Keep<br>sample.mp4, as we do here", 1, None, None, GRN, 40) +
     f'<div class="band" style="bottom:110px;right:700px;font-size:48px" {pop(1, "किताब")}>📖 Open a book. 📱 Phone next to it</div>' + pause("Try it now", "z-index:13"), 6))
 
 bug = lambda i, err, fix, a: f'<div class="bug" style="top:{235 + i * 146}px" {a}><b>{i + 1}</b><code>{err}</code><p>{fix}</p></div>'
@@ -90,13 +94,14 @@ S.append(scene("help", ch("IF IT DOES NOT WORK", "Five problems, five repairs") 
 S.append(scene("run", FL.run("run", [(0, "तस्वीर", "p", "picture 1", "person, cell phone"), (0, "सेल", "n", "a phone!", "start = now"), (1, "धुंधली", "p", "blurred", "no phone found"), (1, "सब्र", "n", "no phone", "only 0.6 s: go on"), (1, "पाँच", "n", "a phone", "5 seconds!"), (2, "सेंड", "m", "Put me down!", "told = True"), (2, "फ़ोन पर", "f", "Put me down!", "one message")], head="One catch, from the inside"), 6))
 
 card = lambda i, ic, t, p, a: f'<div class="sc" style="top:{270 + i * 210}px" {a}><em>{ic}</em><div><h3>{t}</h3><p>→ {p}</p></div></div>'
-S.append(scene("own", ch("NOT ONLY THE PHONE", "The model knows 80 things") + card(0, "🍶", "39 = bottle, 41 = cup, 73 = book", "change number and name. No bottle for an hour? Drink!", pop(0, "बोतल")) + card(1, "🙂", "Only for yourself", "or with a clear yes of the person in front of the camera", pop(1, "अपने")) + card(2, "🔒", "The pictures stay here", "nothing is saved. Only the text is sent", pop(1, "नज़र")), 6))
-S.append(scene("challenge", f'<div class="csv"><small>before the loop</small><pre>pickups = 0</pre></div><div class="csv" style="top:300px;border-color:{YEL}" {pop(0, "जब")}><small>a phone is there, and start is still None</small><pre><b>pickups + 1</b></pre></div>' +
-    f'<div class="csv" style="top:530px" {pop(0, "आख़िर")}><small>after the loop</small><pre>Pickups: 4</pre></div>' + pause("Your turn", "z-index:13;bottom:90px"), 6))
+S.append(scene("own", ch("NOT ONLY THE PHONE", "The model knows 80 things") + card(0, "🍶", "39 = bottle, 41 = cup, 73 = book", "change number and name: how long was the book there?", pop(0, "बोतल")) + card(1, "🙂", "Only for yourself", "or with a clear yes of the person in front of the camera", pop(1, "अपने")) + card(2, "🔒", "The pictures stay here", "nothing is saved, nothing is uploaded", pop(1, "नज़र")), 6))
+S.append(scene("challenge", f'<div class="csv"><small>before the loop</small><pre>pickups = 0</pre></div><div class="csv" style="top:300px;border-color:{YEL}" {pop(0, "जब")}><small>inside “if phone:”, ABOVE “start, last = …”</small><pre><b>if start is None: pickups = pickups + 1</b></pre></div>' +
+    f'<div class="csv" style="top:530px" {pop(0, "आख़िर")}><small>after the loop</small><pre>print("Pickups:", pickups)</pre></div>' + pause("Your turn", "z-index:13;bottom:90px"), 6))
 S.append(scene("outro", f'<div class="end1" {pop(0, u=1)}>One day you need no coach<small>Put the phone into another room</small></div>' +
     f'<div class="road" {pop(1)}><div class="stn ok"><b>📵</b><h3>Your coach</h3><p>it sees, counts and tells you</p></div><svg width="150" height="60" viewBox="0 0 150 60"><path d="M6 30H132M108 8L134 30L108 52" stroke="{YEL}" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="stn"><b>🌧️</b><h3>Rain alert</h3><p>a message before it rains</p></div></div>', 6))
 
 finish(f"""
+.whole.py .nw{{background:#58c17c2e;box-shadow:-14px 0 0 #58c17c,14px 0 0 #58c17c2e}}
 .pc{{position:absolute;left:60px;right:60px;top:760px;text-align:center;background:#10203af5;border:4px solid {GRN};border-radius:30px;padding:22px;font:700 48px Inter;z-index:12}}
 .office{{position:absolute;left:40px;bottom:96px;z-index:12;background:#10203af5;border:4px solid {GRN};border-radius:99px;padding:12px 34px;font:700 36px Inter}}
 .band{{position:absolute;left:160px;right:160px;bottom:70px;z-index:12;background:#10203af8;border:6px solid {YEL};border-radius:30px;padding:24px;text-align:center;font:700 54px/1.3 Inter}}.band b{{color:{YEL}}}

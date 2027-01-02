@@ -20,9 +20,10 @@ BUILD
 
 THE FIVE USUAL PROBLEMS
   1. No module named 'ultralytics'
-     Double-click start_here.bat again and read its last lines. Two Pythons on the computer? In VS Code: Ctrl+Shift+P, Python: Select Interpreter.
+     Double-click start_here.bat again and read its last lines. Two Pythons, or a folder .venv? In VS Code: Ctrl+Shift+P, Python: Select Interpreter.
   2. The camera does not open
      Close Zoom, Teams and the browser. Windows: Settings, Privacy and security, Camera, on. A second camera is Camera(1).
+     Mac: System Settings, Privacy and Security, Camera: allow Visual Studio Code, then start it again.
   3. The seconds start again and again
      The model misses the phone in some pictures. This is normal. Only the patience line repairs it: elif now - last > 2.
   4. A message in every picture
@@ -41,7 +42,8 @@ IT CAN BE WRONG
   A phone that only lies on the desk counts, too. Put it out of the picture: that is the better place for it anyway.
 
 ONLY FOR YOURSELF
-  Use it on yourself, or with the clear yes of the person in front of the camera. The pictures stay on your computer and are not saved. Only the text is sent.
+  Use it on yourself, or with the clear yes of the person in front of the camera. The pictures stay on your computer and are not saved. Only the text of your message is sent, and only when you use Telegram.
+  (The package ultralytics counts its users. start_here switches this off.)
 
 sample.mp4 is made from one photo: "Person looks down at phone" by James Sutton, Unsplash / Wikimedia Commons, CC0. The picture moves like a camera in a hand.
 Ultralytics YOLO has the licence AGPL-3.0, and so has this project.
