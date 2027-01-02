@@ -32,7 +32,7 @@ jobs:
         run: |
           mkdir hindi-ears; for f in config.json preprocessor_config.json tokenizer.json vocabulary.json model.bin; do curl -fsSL --retry 3 -o hindi-ears/$f "https://github.com/$GITHUB_REPOSITORY/releases/download/hindi-ears-v1/$f"; done; ls -la hindi-ears
       - name: Ollama and its model
-        if: ${{ inputs.video == 'jarvis' || startsWith(inputs.video, 'research') || inputs.video == 'lead_form' || inputs.video == 'whatsapp_bot' }}
+        if: ${{ inputs.video == 'jarvis' || startsWith(inputs.video, 'research') || inputs.video == 'lead_form' || inputs.video == 'whatsapp_bot' || inputs.video == 'quotation' }}
         shell: pwsh
         timeout-minutes: 12
         run: |

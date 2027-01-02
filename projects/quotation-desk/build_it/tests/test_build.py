@@ -31,7 +31,7 @@ def test_every_step_brings_more(tmp_path):
 
 @pytest.mark.parametrize("a, b, words", [
     ("import re\n", "", "name 're' is not defined"), ("from prices import PRICES\n", "", "name 'PRICES' is not defined"), (">= start", "<= start", "pieces >= start"), ("price(product, together)", "price(product, pieces)", "priced alone"),
-    (" if p == product", "", "if p == product"), ("if n not in said", "", "gives a warning"), ("* 2 == sum", "* 3 == sum", "biggest number"), ("def quote(items):", "def quote(items)", "SyntaxError"), ("    return each\n", "", "first price")])
+    (" if p == product", "", "if p == product"), ("if n not in said", "", "gives a warning"), ("said.count(n) > read.count(n)", "n not in read", "wrote 50 twice"), (" and n != total", "", "n != total"), ("in set(said)", "in said", "set(said)"), ("def quote(items):", "def quote(items)", "SyntaxError"), ("    return each\n", "", "first price")])
 def test_the_hint_names_the_mistake(tmp_path, a, b, words):
     assert a in STEP["4"]
     r = box(tmp_path, STEP["4"].replace(a, b, 1))
