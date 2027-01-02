@@ -1,0 +1,295 @@
+{
+ "when": "2027-01-02",
+ "events": [
+  {
+   "t": -1.0,
+   "name": "beep"
+  },
+  {
+   "t": 6.89,
+   "name": "0: folder"
+  },
+  {
+   "t": 11.97,
+   "name": "0: start"
+  },
+  {
+   "t": 24.97,
+   "name": "0: ready"
+  },
+  {
+   "t": 36.37,
+   "name": "0w: run"
+  },
+  {
+   "t": 38.97,
+   "name": "0w: seen"
+  },
+  {
+   "t": 48.42,
+   "name": "press",
+   "site": "shop",
+   "state": "For sale"
+  },
+  {
+   "t": 52.95,
+   "name": "a: run"
+  },
+  {
+   "t": 56.84,
+   "name": "a: sent"
+  },
+  {
+   "t": 59.35,
+   "name": "a: seen",
+   "messages": [
+    "Problem: Shop"
+   ]
+  },
+  {
+   "t": 67.75,
+   "name": "press",
+   "site": "shop",
+   "state": "Fine"
+  },
+  {
+   "t": 73.27,
+   "name": "1n: run"
+  },
+  {
+   "t": 79.63,
+   "name": "1: typing"
+  },
+  {
+   "t": 88.37,
+   "name": "saved",
+   "code": "import requests\n\npage = requests.get(\"http://127.0.0.1:8000/shop\", timeout=20)\nprint(page.status_code)"
+  },
+  {
+   "t": 88.37,
+   "name": "1: typed"
+  },
+  {
+   "t": 91.33,
+   "name": "1: run"
+  },
+  {
+   "t": 95.23,
+   "name": "1: seen",
+   "messages": []
+  },
+  {
+   "t": 100.25,
+   "name": "2: typing"
+  },
+  {
+   "t": 118.28,
+   "name": "saved",
+   "code": "import csv\n\nimport requests\n\nfor site in csv.DictReader(open(\"sites.csv\", encoding=\"utf-8\")):\n    page = requests.get(site[\"url\"], timeout=20)\n    print(site[\"name\"], page.status_code)"
+  },
+  {
+   "t": 118.28,
+   "name": "2: typed"
+  },
+  {
+   "t": 122.4,
+   "name": "2: run"
+  },
+  {
+   "t": 126.38,
+   "name": "2: seen",
+   "messages": []
+  },
+  {
+   "t": 131.68,
+   "name": "press",
+   "site": "shop",
+   "state": "For sale"
+  },
+  {
+   "t": 139.52,
+   "name": "2: page"
+  },
+  {
+   "t": 150.26,
+   "name": "2b: run"
+  },
+  {
+   "t": 154.15,
+   "name": "2b: seen",
+   "messages": []
+  },
+  {
+   "t": 161.2,
+   "name": "3: typing"
+  },
+  {
+   "t": 173.4,
+   "name": "saved",
+   "code": "import csv\n\nimport requests\n\nfor site in csv.DictReader(open(\"sites.csv\", encoding=\"utf-8\")):\n    page = requests.get(site[\"url\"], timeout=20)\n    fine = page.ok and site[\"words\"] in page.text\n    print(site[\"name\"], \"fine\" if fine else \"PROBLEM\")"
+  },
+  {
+   "t": 173.4,
+   "name": "3: typed"
+  },
+  {
+   "t": 177.53,
+   "name": "3: run"
+  },
+  {
+   "t": 181.42,
+   "name": "3: seen",
+   "messages": []
+  },
+  {
+   "t": 187.74,
+   "name": "press",
+   "site": "school",
+   "state": "No answer"
+  },
+  {
+   "t": 192.24,
+   "name": "3b: run"
+  },
+  {
+   "t": 196.21,
+   "name": "3b: seen",
+   "messages": []
+  },
+  {
+   "t": 205.23,
+   "name": "4: typing"
+  },
+  {
+   "t": 220.8,
+   "name": "saved",
+   "code": "import csv\n\nimport requests\n\nfor site in csv.DictReader(open(\"sites.csv\", encoding=\"utf-8\")):\n    try:\n        page = requests.get(site[\"url\"], timeout=20)\n        fine = page.ok and site[\"words\"] in page.text\n    except requests.RequestException:\n        fine = False\n    print(site[\"name\"], \"fine\" if fine else \"PROBLEM\")"
+  },
+  {
+   "t": 220.8,
+   "name": "4: typed"
+  },
+  {
+   "t": 225.0,
+   "name": "4: run"
+  },
+  {
+   "t": 228.9,
+   "name": "4: seen",
+   "messages": []
+  },
+  {
+   "t": 234.91,
+   "name": "5: typing"
+  },
+  {
+   "t": 265.9,
+   "name": "saved",
+   "code": "import csv\nfrom pathlib import Path\n\nimport requests\n\nfrom send import send\n\nmemory = Path(\"yesterday.txt\")\nbefore = memory.read_text().splitlines() if memory.exists() else []\nbad = []\n\nfor site in csv.DictReader(open(\"sites.csv\", encoding=\"utf-8\")):\n    try:\n        page = requests.get(site[\"url\"], timeout=20)\n        fine = page.ok and site[\"words\"] in page.text\n    except requests.RequestException:\n        fine = False\n    print(site[\"name\"], \"fine\" if fine else \"PROBLEM\")\n    if not fine:\n        bad.append(site[\"name\"])\n\nfor name in bad:\n    if name not in before:\n        send(f\"Problem: {name}\")\nmemory.write_text(\"\\n\".join(bad))"
+  },
+  {
+   "t": 265.9,
+   "name": "5: typed"
+  },
+  {
+   "t": 270.14,
+   "name": "5: run"
+  },
+  {
+   "t": 274.03,
+   "name": "5: sent"
+  },
+  {
+   "t": 276.54,
+   "name": "5: seen",
+   "messages": [
+    "Problem: Shop",
+    "Problem: School"
+   ]
+  },
+  {
+   "t": 286.75,
+   "name": "5b: run"
+  },
+  {
+   "t": 290.64,
+   "name": "5b: seen",
+   "messages": []
+  },
+  {
+   "t": 300.82,
+   "name": "c: run"
+  },
+  {
+   "t": 307.21,
+   "name": "c: result"
+  },
+  {
+   "t": 321.66,
+   "name": "6s: run"
+  },
+  {
+   "t": 327.02,
+   "name": "6: typing"
+  },
+  {
+   "t": 351.48,
+   "name": "saved",
+   "code": "name,url,words\nHome page,https://pythonforai.in/,Python for AI\nBlog,https://pythonforai.in/blog.html,Tips for Learners\nRoadmap,https://pythonforai.in/roadmap.html,Learning Roadmap Generator\nPrivacy,https://pythonforai.in/privacy.html,Privacy Policy\nPractice page,https://example.com/,Example Domain\n"
+  },
+  {
+   "t": 351.48,
+   "name": "6: typed"
+  },
+  {
+   "t": 354.36,
+   "name": "6: run"
+  },
+  {
+   "t": 358.25,
+   "name": "6: seen",
+   "messages": []
+  },
+  {
+   "t": 367.04,
+   "name": "6y: run"
+  },
+  {
+   "t": 371.51,
+   "name": "6: file"
+  },
+  {
+   "t": 386.08,
+   "name": "6r: run"
+  },
+  {
+   "t": 398.48,
+   "name": "6: rang"
+  },
+  {
+   "t": 415.78,
+   "name": "6: page"
+  },
+  {
+   "t": 448.92,
+   "name": "6: green"
+  },
+  {
+   "t": 457.46,
+   "name": "github",
+   "created": "2027-01-02T10:59:05Z",
+   "started": "2027-01-02T10:59:05Z",
+   "ended": "2027-01-02T10:59:33Z",
+   "result": "success"
+  },
+  {
+   "t": 460.16,
+   "name": "the end"
+  }
+ ],
+ "size": [
+  1920,
+  1080
+ ],
+ "final_code": "import csv\nfrom pathlib import Path\n\nimport requests\n\nfrom send import send\n\nmemory = Path(\"yesterday.txt\")\nbefore = memory.read_text().splitlines() if memory.exists() else []\nbad = []\n\nfor site in csv.DictReader(open(\"sites.csv\", encoding=\"utf-8\")):\n    try:\n        page = requests.get(site[\"url\"], timeout=20)\n        fine = page.ok and site[\"words\"] in page.text\n    except requests.RequestException:\n        fine = False\n    print(site[\"name\"], \"fine\" if fine else \"PROBLEM\")\n    if not fine:\n        bad.append(site[\"name\"])\n\nfor name in bad:\n    if name not in before:\n        send(f\"Problem: {name}\")\nmemory.write_text(\"\\n\".join(bad))"
+}
