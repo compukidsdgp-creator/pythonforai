@@ -9,6 +9,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+import film_free_website as site  # noqa: E402
 import win  # noqa: E402
 from win import command, edit_to, editor, event, goto, key, same, saved, shot, u, window, write  # noqa: E402
 
@@ -87,6 +88,19 @@ def close(part):
     u.EnumWindows(kind(one), 0)
 
 
+def window_of(part, timeout=30):
+    """Waits for the browser and makes it as large as the screen."""
+    begin = time.time()
+    while not site.find(part):
+        if time.time() - begin > timeout:
+            shot("problem")
+            raise SystemExit(f"no window: {part}")
+        time.sleep(.5)
+    time.sleep(3)
+    site.place(part, 0, 1920)
+    time.sleep(1)
+
+
 def start_here():
     env = {k: v for k, v in win.os.environ.items() if k != "CI"}
     subprocess.Popen(["explorer", str(win.WORK)])
@@ -151,12 +165,17 @@ def lesson():
     command("code rain.yml", "6")
     time.sleep(5)
     see("6: file", 9)
-    subprocess.Popen(["cmd", "/c", "start", "msedge", "--new-window", "--no-first-run", "https://github.com/compukidsdgp-creator/pythonforai/actions/workflows/project-rain-alert.yml"])
-    time.sleep(14)
+    subprocess.Popen([site.EDGE, "--new-window", PAGE])
+    window_of("Edge")
+    site.zoom(2)
+    time.sleep(6)
     see("6: page", 9)
-    close("Edge")
-    time.sleep(1)
+    site.close()
+
+
+PAGE = "https://github.com/compukidsdgp-creator/pythonforai/actions/workflows/project-rain-alert.yml"
 
 
 if __name__ == "__main__":
+    site.settings()
     win.film("pfa_weather_alert", KIT, r"C:\rain", lesson, FILE)

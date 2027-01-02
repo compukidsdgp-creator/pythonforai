@@ -250,7 +250,8 @@ def lesson():
     time.sleep(2)
 
 
-if __name__ == "__main__":
+def settings():
+    """The browser without its first questions. Other films use it, too."""
     import winreg
     win.VK.update(plus=0xBB, f5=0x74)
     for k in (r"Microsoft\Edge", r"Google\Chrome"):
@@ -262,4 +263,8 @@ if __name__ == "__main__":
         webbrowser.open("https://github.com/compukidsdgp-creator/pythonforai")
         time.sleep(12)
         close()
+
+
+if __name__ == "__main__":
+    settings()
     win.film("pfa_free_website", KIT, "C:/website", lesson, FILE)
