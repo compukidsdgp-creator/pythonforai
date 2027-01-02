@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt
-      - run: pytest -q
+      - run: pytest -q --ignore=build_it
   check:
     runs-on: ubuntu-latest
     steps:
@@ -29,12 +29,28 @@ jobs:
           python3 check_sites.py; cat report.md
           python3 check_sites.py --break; cat report.md
           python3 check_sites.py --break
-      - name: What does our own website answer to different visitors?
+  kit:
+    strategy:
+      matrix: {os: [ubuntu-latest, windows-latest]}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pytest requests && cd build_it && python -m pytest -q
+  reasons:                       # by hand: how reliable is the way from GitHub to a website?
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install -q requests
+        working-directory: /
+      - working-directory: /
         run: |
-          pip install -q requests
           python3 - <<'PY'
-          import requests
-          for h in ({}, {"Accept-Encoding": "identity"}, {"User-Agent": "my night watch"}):
-              p = requests.get("https://pythonforai.in/", headers=h, timeout=20)
-              print("TEST", h, p.status_code, len(p.text), p.encoding, "Python for AI" in p.text, p.headers.get("Content-Encoding"), p.headers.get("Server"), ascii(p.text[:300]))
+          import requests, time
+          for n in range(30):
+              t = time.time()
+              try: p = requests.get("https://pythonforai.in/" + ("", "blog.html", "roadmap.html")[n % 3], timeout=20); r = f"{p.status_code} {len(p.text)}"
+              except requests.RequestException as e: r = type(e).__name__ + " " + str(e)[:160]
+              print("TRY", n, round(time.time() - t, 1), r, flush=True); time.sleep(1)
           PY
