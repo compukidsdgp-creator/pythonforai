@@ -115,3 +115,13 @@ def test_files():
     for f in HERE.glob("*.py"):
         py_compile.compile(str(f), doraise=True)
     assert len([x for x in STEP["5"].splitlines() if x.strip()]) <= 25
+
+
+def test_a_photo_rings_the_phone(monkeypatch):
+    rung, sent = [], []
+    monkeypatch.setattr(whatsapp, "ring", rung.append)
+    m = json.loads(meta())
+    m["entry"][0]["changes"][0]["value"]["messages"][0].update(type="image", image={"id": "7"})
+    (job,) = whatsapp.read(m)
+    whatsapp.answer(*job[1:], out=lambda *a: sent.append(a))
+    assert not sent and len(rung) == 1 and "Asha" in rung[0]

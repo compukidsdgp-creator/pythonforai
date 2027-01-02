@@ -20,9 +20,9 @@ dict(n=1,kind="mistake",title="The polite bot that loses a customer 😬 #shorts
 dict(n=2,kind="hook",title="A bot that cannot invent a price 💡 #shorts",text="The AI never writes to the customer. It only picks one of the answers that the owner wrote.",tags=["python","ai","chatbot","ollama","automation"],
  say=["यह ए-आई ग्राहक को एक शब्द भी नहीं लिखता!","ग्राहक पूछता है, संडे को खुला है?","ए-आई सिर्फ़ चुनता है, जवाब नंबर एक।","और जवाब मालिक का लिखा हुआ जाता है।","इसलिए वो कोई दाम मन से नहीं बना सकता।","कुछ न मिले, तो इंसान जवाब देगा।","फ़्री, और आपके अपने कंप्यूटर पर।",END],
  screen=["It never writes a word","“Sunday ko khula hai?”","It only picks","The owner’s words","No invented price","Nothing fits? A person","Free, on your laptop","Full video + free code"],
- shots=[["answers"],["sunday"],["pick"],["sunday2"],["answers2"],["person"],["flow"],["live"]]),
-dict(n=3,gap=0.34,kind="trick",title="STOP means stop 🤫 #shorts",text="Five lines of Python give a bot the best manners: it can be silent.",tags=["python","chatbot","learnpython","coding","bot"],
+ shots=[["answers2"],["sunday"],["pick"],["sunday2"],["answers2"],["flow"],["free"],["live"]]),
+dict(n=3,gap=0.34,kind="trick",title="STOP means stop 🤫 #shorts",text="Six lines of Python give a bot the best manners: it can be silent.",tags=["python","chatbot","learnpython","coding","bot"],
  say=["आपका बॉट चुप रहना जानता है?","मीरा ने लिखा, स्टॉप।","पाइथन का सेट, हर नाम सिर्फ़ एक बार।","नाम क्वाइट में है, तो रिटर्न नन।","मीरा फिर कुछ पूछती है, और बॉट चुप।","बाक़ी ग्राहकों को जवाब मिलते रहेंगे।","भरोसा उसी पर, जो चुप रहना जानता हो।",END],
- screen=["Can your bot be silent?","“stop”","QUIET = set()","return None","Silence ✓","Only for Meera","Good manners in 5 lines","Full video + free code"],
- shots=[["quiet"],["stop"],["set"],["none"],["quiet2"],["flow"],["check"],["live"]])]
+ screen=["Can your bot be silent?","“stop”","QUIET = set()","return None","Silence ✓","Only for Meera","Good manners in 6 lines","Full video + free code"],
+ shots=[["quiet"],["stop"],["set"],["none"],["quiet2"],["sunday2"],["check"],["live"]])]
 json.dump(dict(id="pfa_whatsapp_bot",views=views,reels=rs),open(R/'studio/reels/pfa_whatsapp_bot.json','w'),ensure_ascii=False,indent=1)

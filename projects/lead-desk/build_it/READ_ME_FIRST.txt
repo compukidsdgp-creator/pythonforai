@@ -38,5 +38,5 @@ ANOTHER SHOP
 
 BEFORE A REAL SHOP USES IT
   This is a sample that runs on your computer. A real shop also needs: a phone number field, the customer's permission to contact him, a fixed address on the internet,
-  a login for the board, a check against robots, and a backup. The bigger program in the folder above (lead-desk) has the first two.
+  a login for the board, a check against robots, and a backup. The bigger program on GitHub (compukidsdgp-creator/pythonforai, projects/lead-desk) has the first two.
   The board shows what customers wrote. Never give its address to anybody.

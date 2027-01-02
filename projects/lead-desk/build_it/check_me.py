@@ -1,5 +1,5 @@
 """Is your enquiry desk right?   python check_me.py
-It fills in your own form with invented people, and looks at your board. The AI and the phone are pretended, your enquiries.csv is not touched."""
+It fills in your own form with invented people, and looks at your board. The AI and the phone are simulated, your enquiries.csv is not touched."""
 import json
 import subprocess
 import sys

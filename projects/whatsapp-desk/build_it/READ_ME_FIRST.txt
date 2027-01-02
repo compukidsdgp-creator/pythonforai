@@ -23,6 +23,14 @@ THE USUAL PROBLEMS
   4. The chat shows the old answer:     close the chat window and start it again
   5. IndentationError:                  lines inside def, if and for stand 4 spaces further in
 
+THE PHONE OF THE SHOP
+  send(...) writes on the practice phone, a window on this computer. For a real phone (Telegram): write /newbot to @BotFather and copy the token. Write one message to your new bot.
+  Open  https://api.telegram.org/bot<TOKEN>/getUpdates  and copy the number after "chat":{"id":   (empty? write once more, open again)
+  Make the file bot.txt here: line 1 the token, line 2 the number. Never give this file to anybody.
+
+YOUR OWN SHOP
+  Change ANSWERS and TROUBLE in my_bot.py, and SHOP in ai.py. A complaint with a word that is not in TROUBLE can be missed: add the words of your customers, also in Hindi letters ("फटा", "ख़राब").
+
 THE OFFICIAL DOOR TO WHATSAPP (needs a Meta account. We have tested it with messages in Meta's published format, not with a real business number)
   1. developers.facebook.com: make an app with the use case "Connect with customers through WhatsApp". Meta gives you a test number. It can write to up to 5 numbers that you add.
   2. Set four secrets in the terminal, never in the code: WA_TOKEN (access token), WA_PHONE_ID (phone number ID), WA_APP_SECRET (app secret), WA_VERIFY (a word that you invent).

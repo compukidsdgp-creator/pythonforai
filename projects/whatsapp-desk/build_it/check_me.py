@@ -1,5 +1,5 @@
 """Is your shop bot right?   python check_me.py
-It talks to your own reply(who, text). The AI and the phone are pretended, and nothing is sent."""
+It talks to your own reply(who, text). The AI and the phone are simulated, and nothing is sent."""
 import sys
 import traceback
 import types

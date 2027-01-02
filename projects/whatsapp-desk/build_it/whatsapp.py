@@ -14,6 +14,8 @@ from urllib.parse import parse_qs, urlparse
 
 import requests
 
+from send import send as ring                                  # the phone of the shop
+
 VERSION, NEEDED = "v25.0", ("WA_TOKEN", "WA_PHONE_ID", "WA_APP_SECRET", "WA_VERIFY")
 jobs, seen, lock = queue.Queue(), set(), threading.Lock()
 
@@ -25,14 +27,14 @@ def genuine(body, seal):
 
 
 def read(data):
-    """The text messages in one delivery: (id, number, name, text, time)"""
+    """The messages in one delivery: (id, number, name, text, time). A photo or a voice note has no text: None"""
     for entry in data.get("entry", []):
         for change in entry.get("changes", []):
             v = change.get("value", {})
             names = {c.get("wa_id"): c.get("profile", {}).get("name") for c in v.get("contacts", [])}
             for m in v.get("messages", []):
-                if m.get("type") == "text" and m.get("from"):
-                    yield m["id"], m["from"], names.get(m["from"]) or "Customer", m["text"]["body"], int(m["timestamp"])
+                if m.get("from") and m.get("type") != "reaction":
+                    yield m["id"], m["from"], names.get(m["from"]) or "Customer", m["text"]["body"] if m.get("type") == "text" else None, int(m["timestamp"])
 
 
 def send(number, words):
@@ -46,6 +48,8 @@ def answer(number, name, text, when, out=send):
     import my_bot
     if time.time() - when > 23 * 3600:
         return print("An old message, please answer it yourself:", name)
+    if text is None:
+        return ring(f"Call {name} {number}: a photo, a voice note or a file, which the bot cannot read")
     words = my_bot.reply(f"{name} {number}", text)
     if words:
         out(number, words)
