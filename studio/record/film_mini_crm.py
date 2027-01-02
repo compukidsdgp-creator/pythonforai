@@ -15,7 +15,7 @@ from win import click, command, edit_to, editor, event, key, same, shot, termina
 
 KIT, FILE = "mini-crm/build_it", "my_diary.py"
 STEP = {p.stem[4]: p.read_text(encoding="utf-8") for p in (win.ROOT / "projects" / KIT / "steps").glob("step*.py")}
-PAGE = "document.querySelector('section.stMain,section.main').innerText"
+PAGE = "(document.querySelector('[data-testid=stMain]')||document.body).innerText"
 
 
 def field(label, text):
@@ -66,7 +66,7 @@ def step(n):
 
 
 def need(text, there=True):
-    got = js(PAGE)
+    got = js(PAGE) or ""
     if (text in got) != there:
         shot("problem")
         raise SystemExit(f"another story: {text} {there}\n{got}")

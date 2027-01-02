@@ -227,7 +227,7 @@ def lesson():
     event("5: sorting")
     until("!document.querySelector('[data-testid=stStatusWidget]')&&[...document.querySelectorAll('h2')].length==3", 200, "the board")
     time.sleep(1)
-    see("5: board", 8, text=js("document.querySelector('section.stMain,section.main').innerText"))
+    see("5: board", 8, text=js("(document.querySelector('[data-testid=stMain]')||document.body).innerText"))
     # 6 you decide
     step("6", BOARD)
     reload()
@@ -242,7 +242,7 @@ def lesson():
     time.sleep(2.5)
     js("[...document.querySelectorAll('h2')].at(-1).scrollIntoView({block:'start',behavior:'smooth'});1")
     time.sleep(1.5)
-    see("6: moved", 6, text=js("document.querySelector('section.stMain,section.main').innerText"))
+    see("6: moved", 6, text=js("(document.querySelector('[data-testid=stMain]')||document.body).innerText"))
     web.close()
     terminal()
     key("ctrl+c", 1.5)
