@@ -45,11 +45,11 @@ def send(number, words):
 
 def answer(number, name, text, when, out=send):
     """One message. Free text only within 24 hours after the customer wrote: an old one waits for a person."""
-    import my_bot
     if time.time() - when > 23 * 3600:
         return print("An old message, please answer it yourself:", name)
     if text is None:
         return ring(f"Call {name} {number}: a photo, a voice note or a file, which the bot cannot read")
+    import my_bot
     words = my_bot.reply(f"{name} {number}", text)
     if words:
         out(number, words)

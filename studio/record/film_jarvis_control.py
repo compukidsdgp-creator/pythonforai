@@ -26,7 +26,7 @@ STEP = {p.stem[4]: p.read_text(encoding="utf-8") for p in (HOME / "steps").glob(
 JOINED = (HOME / "steps/my_jarvis_with_hands.py").read_text(encoding="utf-8")
 Q = {k: v["me"] for k, v in zip(("note", "not", "resume", "song", "calc", "bill", "paint", "mark", "time"), json.loads((win.ROOT / "studio/specs/pfa_jarvis_control_ask.json").read_text(encoding="utf-8"))["scenes"][0]["say"])}
 HELLO = "नमस्ते जार्विस, क्या तुम मुझे सुन सकते हो?"
-TALK, LEVEL = Path("C:/jarvis_talk.log"), []
+TALK = Path("C:/jarvis_talk.log")
 NOISE = ("System Properties", "Performance Options", "Virtual Memory", "My Jarvis", "Program Manager", "Windows Input Experience")
 
 
@@ -81,12 +81,6 @@ def put_away(before):
 
 
 # ---- the talk
-def monitor():
-    s = sd.InputStream(samplerate=16000, channels=1, blocksize=1600, dtype="float32", callback=lambda d, *_: LEVEL.append((time.time(), float(np.sqrt(np.mean(d ** 2))))))
-    s.start()
-    return s
-
-
 talk_log = lambda: [json.loads(x) for x in TALK.read_text(encoding="utf-8").splitlines()] if TALK.exists() else []
 states = lambda name: sum(x.get("state") == name for x in talk_log())
 
@@ -192,7 +186,6 @@ def start_here():
 def lesson():
     hands, talk = win.WORK / FILE, win.WORK / JAR
     small = talk.read_text(encoding="utf-8")
-    monitor()
     start_here()
     # the finished hands: the opening of the video
     hands.write_text(STEP["6"], encoding="utf-8")
