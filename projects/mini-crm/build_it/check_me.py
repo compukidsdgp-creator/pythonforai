@@ -19,7 +19,9 @@ def problem(at):
     e = at.exception[0]; line = re.findall(r'my_diary\.py", line (\d+)', "\n".join(e.stack_trace or []) + str(e.message))
     words = "Two buttons are the same. Give each one its own number: key=rowid" if "multiple" in e.message and "button" in e.message else e.message.strip().splitlines()[0]
     return words[:160] + (f"  (line {line[-1]})" if line else "")
-def rows(): return [list(r) for r in sqlite3.connect("diary.db").execute("SELECT * FROM orders")]
+def rows():
+    try: return [list(r) for r in sqlite3.connect("diary.db").execute("SELECT * FROM orders")]
+    except sqlite3.OperationalError: return []
 def text(at): return "\n".join(str(e.value) for e in at.main if e.type == "markdown")
 def start(): return AppTest.from_file("my_diary.py", default_timeout=20).run()
 def field(at, word): return next((t for t in at.text_input if word in t.label.lower()), None)
@@ -86,7 +88,7 @@ def results(here=HERE):
     gone = listed and bool(sold) and not sold["bad"] and "Mona" not in sold["text"] and any(x[0] == "Mona" for x in sold["rows"])
     return [
         (NAMES[0], True, ""),
-        (NAMES[1], saved, "Is db.commit() there? Without it nothing stays" if not row else "INSERT INTO orders VALUES (?, ?, ?, ?) with name, what, step and the day"),
+        (NAMES[1], saved, "Is the INSERT there (step 2), and db.commit() below it? Without them nothing stays" if not row else "INSERT INTO orders VALUES (?, ?, ?, ?) with name, what, step and the day"),
         (NAMES[2], listed, get("list").get("bad") or "TODAY = \"... day <= date('now', 'localtime')\" and the loop below it"),
         (NAMES[3], refused, "if step and day: save. else: st.error(...)"),
         (NAMES[4], listed and "Lost" in on, "An order without a day is never <= today. TODAY needs: day IS NULL OR ..."),
