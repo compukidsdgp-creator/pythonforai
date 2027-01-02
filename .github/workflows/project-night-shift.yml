@@ -29,3 +29,8 @@ jobs:
           python3 check_sites.py; cat report.md
           python3 check_sites.py --break; cat report.md
           python3 check_sites.py --break
+      - name: What does our own website answer to different visitors?
+        run: |
+          for a in "python-requests/2.32.5" "night-shift/1.0 (daily check)" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/142 Safari/537.36" "my-night-watch"; do
+            curl -s -o /tmp/p -w "%{http_code} %{size_download} %{time_total}s  $a\n" -A "$a" https://pythonforai.in/; head -c 200 /tmp/p | tr '\n' ' '; echo; sleep 2
+          done
