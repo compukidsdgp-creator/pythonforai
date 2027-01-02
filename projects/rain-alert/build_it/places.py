@@ -4,11 +4,14 @@ import requests
 
 
 def find(name):
-    try:
-        answer = requests.get("https://geocoding-api.open-meteo.com/v1/search", {"name": name, "count": 1}, timeout=20)
-        answer.raise_for_status()
-    except requests.RequestException:
-        raise SystemExit("No internet, or the weather service does not answer. Try again in a minute.") from None
+    for last in (False, False, True):                                        # the free service is slow now and then: three tries
+        try:
+            answer = requests.get("https://geocoding-api.open-meteo.com/v1/search", {"name": name, "count": 1}, timeout=12)
+            answer.raise_for_status()
+            break
+        except requests.RequestException:
+            if last:
+                raise SystemExit("No internet, or the weather service does not answer. Try again in a minute.") from None
     found = answer.json().get("results")
     if not found:
         raise SystemExit(f"There is no place with the name {name!r}. Write it in English, without the country.")

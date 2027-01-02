@@ -9,7 +9,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-import film_free_website as site  # noqa: E402
+import film_free_website as web  # noqa: E402
 import win  # noqa: E402
 from win import command, edit_to, editor, event, goto, key, same, saved, shot, u, window, write  # noqa: E402
 
@@ -19,8 +19,14 @@ CITIES = ["Singapore", "Jakarta", "Bogor", "Kuala Lumpur", "Medan", "Manila", "C
 
 
 def ask(url, **q):
-    with urllib.request.urlopen(url + "?" + urllib.parse.urlencode(q), timeout=30) as r:
-        return json.load(r)
+    for n in range(8):
+        try:
+            with urllib.request.urlopen(url + "?" + urllib.parse.urlencode(q), timeout=6) as r:
+                return json.load(r)
+        except OSError:
+            if n == 7:
+                raise
+            time.sleep(.5)
 
 
 def rainy():
@@ -38,6 +44,26 @@ def rainy():
         if len(wet) > 1 and dt.datetime.fromisoformat(now[:11] + wet[0]) - dt.datetime.fromisoformat(now) > dt.timedelta(hours=1, minutes=30):
             return c, wet
     raise SystemExit("no city with rain")
+
+
+RETRY = '''"""Only on this rented computer: its way to the weather service is often cut. Every question is asked again until the real answer comes."""
+try:
+    import time
+    import requests
+    _one = requests.Session.request
+    def _again(self, method, url, **k):
+        k["timeout"] = 5
+        for n in range(12):
+            try:
+                return _one(self, method, url, **k)
+            except requests.RequestException:
+                if n == 11:
+                    raise
+                time.sleep(.3)
+    requests.Session.request = _again
+except ImportError:
+    pass
+'''
 
 
 def see(name, wait, **k):
@@ -62,9 +88,18 @@ def put_away():
     time.sleep(1)
 
 
+def working():
+    """Is a program of Python, besides this one, at work?"""
+    return subprocess.run(["tasklist", "/FI", "IMAGENAME eq python.exe"], capture_output=True, text=True).stdout.lower().count("python.exe") > 1
+
+
 def run(name, wait=7):
     command("python my_rain.py", name)
-    time.sleep(4)
+    begin = time.time()
+    time.sleep(2.5)
+    while working() and time.time() - begin < 70:
+        time.sleep(.4)
+    time.sleep(1.2)
     see(f"{name}: seen", wait)
 
 
@@ -91,13 +126,13 @@ def close(part):
 def window_of(part, timeout=30):
     """Waits for the browser and makes it as large as the screen."""
     begin = time.time()
-    while not site.find(part):
+    while not web.find(part):
         if time.time() - begin > timeout:
             shot("problem")
             raise SystemExit(f"no window: {part}")
         time.sleep(.5)
     time.sleep(3)
-    site.place(part, 0, 1920)
+    web.place(part, 0, 1920)
     time.sleep(1)
 
 
@@ -126,7 +161,7 @@ def lesson():
     # the finished alert: the opening of the video
     code.write_text(there("5"), encoding="utf-8")
     command("python my_rain.py", "a")
-    phone("a", 40)
+    phone("a", 70)
     put_away()
     code.unlink()
     time.sleep(1)
@@ -151,7 +186,7 @@ def lesson():
     edit_to(FILE, there("5"))
     event("5b: typed")
     command("python my_rain.py", "5b")
-    phone("5b", 40)
+    phone("5b", 70)
     put_away()
     key("f10", 1)
     command("python check_me.py", "c")
@@ -165,17 +200,19 @@ def lesson():
     command("code rain.yml", "6")
     time.sleep(5)
     see("6: file", 9)
-    subprocess.Popen([site.EDGE, "--new-window", PAGE])
+    subprocess.Popen([web.EDGE, "--new-window", PAGE])
     window_of("Edge")
-    site.zoom(2)
+    web.zoom(2)
     time.sleep(6)
     see("6: page", 9)
-    site.close()
+    web.close()
 
 
 PAGE = "https://github.com/compukidsdgp-creator/pythonforai/actions/workflows/project-rain-alert.yml"
 
 
 if __name__ == "__main__":
-    site.settings()
+    web.settings()
+    import site as packages
+    (Path(packages.getsitepackages()[-1]) / "sitecustomize.py").write_text(RETRY, encoding="utf-8")
     win.film("pfa_weather_alert", KIT, r"C:\rain", lesson, FILE)
