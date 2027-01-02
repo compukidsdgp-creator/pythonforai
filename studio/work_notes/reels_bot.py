@@ -22,7 +22,7 @@ dict(n=2,kind="hook",title="A bot that cannot invent a price 💡 #shorts",text=
  screen=["It never writes a word","“Sunday ko khula hai?”","It only picks","The owner’s words","No invented price","Nothing fits? A person","Free, on your laptop","Full video + free code"],
  shots=[["answers2"],["sunday"],["pick"],["sunday2"],["answers2"],["flow"],["free"],["live"]]),
 dict(n=3,gap=0.34,kind="trick",title="STOP means stop 🤫 #shorts",text="Six lines of Python give a bot the best manners: it can be silent.",tags=["python","chatbot","learnpython","coding","bot"],
- say=["आपका बॉट चुप रहना जानता है?","मीरा ने लिखा, स्टॉप।","पाइथन का सेट, हर नाम सिर्फ़ एक बार।","नाम क्वाइट में है, तो रिटर्न नन।","मीरा फिर कुछ पूछती है, और बॉट चुप।","बाक़ी ग्राहकों को जवाब मिलते रहेंगे।","भरोसा उसी पर, जो चुप रहना जानता हो।",END],
+ say=["आपका बॉट चुप रहना जानता है?","मीरा ने मैसेज भेजा, स्टॉप।","पाइथन का सेट, हर नाम सिर्फ़ एक बार।","नाम क्वाइट में है, तो रिटर्न नन।","मीरा फिर कुछ पूछती है, और बॉट चुप।","बाक़ी ग्राहकों को जवाब मिलते रहेंगे।","भरोसा उसी पर, जो चुप रहना जानता हो।",END],
  screen=["Can your bot be silent?","“stop”","QUIET = set()","return None","Silence ✓","Only for Meera","Good manners in 6 lines","Full video + free code"],
  shots=[["quiet"],["stop"],["set"],["none"],["quiet2"],["sunday2"],["check"],["live"]])]
 json.dump(dict(id="pfa_whatsapp_bot",views=views,reels=rs),open(R/'studio/reels/pfa_whatsapp_bot.json','w'),ensure_ascii=False,indent=1)

@@ -11,7 +11,7 @@ START
 BUILD
   In VS Code: File, Open Folder, build_it. Make the empty file my_diary.py and follow the video.
   Run it:          streamlit run my_diary.py
-  Practice data:   python practice.py             (eight invented customers, the days are counted from today)
+  Practice data:   python practice.py             (invented customers, the days are counted from today)
   Test it:         python check_me.py             (6 of 7: your diary is right. 7 of 7: you solved the challenge, too)
   Stuck?           The finished file of every step is in the folder "steps".
   The first start of streamlit may ask for an email address: leave it empty and press Enter.
@@ -26,11 +26,11 @@ THE MORNING MESSAGE
 
 THE USUAL PROBLEMS
   1. 'streamlit' is not recognized:         python -m streamlit run my_diary.py
-  2. no such column, or has 2 columns but 4 values:   stop the page (Ctrl + C), delete diary.db, start again
+  2. no such column, or has 2 columns but 4 values:   stop the page (Ctrl + C), copy diary.db to a safe place, delete it, start again
   3. Saved, but gone after a restart:       db.commit() is missing
   4. database is locked:                    close the program that shows diary.db, and try again
   5. IndentationError:                      lines inside if, else and for stand 4 spaces further in
 
 BEFORE A REAL SHOP USES IT
   One computer, one person. There is no login, and no backup: copy diary.db to another disk every evening.
-  Write only what the work needs, and show the diary to nobody who does not need it. The bigger program in the folder above (mini-crm) can do more.
+  Write only what the work needs, and show the diary to nobody who does not need it. The bigger program on GitHub (compukidsdgp-creator/pythonforai, projects/mini-crm) can do more.

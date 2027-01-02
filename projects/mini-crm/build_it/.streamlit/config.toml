@@ -1,0 +1,6 @@
+# The page opens only on this computer, not for other people in the same Wi-Fi.
+[server]
+address = "localhost"
+
+[browser]
+gatherUsageStats = false
