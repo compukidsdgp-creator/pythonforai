@@ -26,6 +26,7 @@ Rules for every slot
 | xlookup | `projects/lookup-doctor/build_it`, 44 tests | take 2 (2 Jan, 1:10 AM), LibreOffice + VS Code, Windows | yes | yes, voice check fine | 2 Jan, about 2 AM, private Drive | yes | independent reviewer: 5 must-fix and 10 should-fix points, repaired. English and Bengali tracks. Waits for the owner |
 | excel_auto | `projects/morning-excel-report/build_it`, 49 tests | take 4 (2 Jan, 4:40 AM), Windows, real Task Scheduler | yes | yes, voice check fine | 2 Jan, 6 AM, private Drive, reels cut | yes | independent reviewer: 5 must-fix and 8 should-fix points, repaired, film taken again. English and Bengali tracks. Waits for the owner |
 | phone_distraction | `projects/phone-distraction/build_it`, 23 tests | take 1 (2 Jan, 6 AM), Windows; a sample video in the place of the webcam, the video says so | yes | yes, voice check fine | 2 Jan, 7:45 AM, private Drive | yes | independent reviewer: 5 must-fix and 10 should-fix points, repaired. English and Bengali tracks. Waits for the owner |
+| weather_alert | `projects/rain-alert/build_it`, 23 tests and the real service | take 5 (2 Jan, 8:36 AM), Windows, real forecast, Jakarta; real GitHub runs (`rain-kit.yml`) | yes | yes, voice check fine | 2 Jan, 10 AM, private Drive | yes | independent reviewer: 6 must-fix and 10 should-fix points, repaired, film taken again. English and Bengali tracks. Playlist moved from 8 Streamlit to 24 Everyday life automation. Waits for the owner |
 
 Usage (owner's picture, 1 Jan 9:03 AM): week 16% used on day 2, reset Wed 6 Jan 9:30 PM; double usage ends 3 Jan. Aim: at most about 80% by Mon 4 Jan 7 PM. Keep tool output short; heavy work (film, script, review) before 3 Jan ends.
 
@@ -42,6 +43,6 @@ Start the teacher's voice (myvoice.yml) first: it needs about 40 minutes.
 
 **App Pad is online since 1 Jan, 10:35 PM** (owner's yes, 10:28 PM): pythonforai.in/pad.
 
-**Open at 2 Jan, 8 AM:** phone_distraction is finished (render, reels, tracks good). weather_alert in work: kit and tests done, film running (`film_weather_alert.py`), spec, languages and page written (`spec_rain.py`, `lang_rain.py`, `make_weather_alert.py`); then pictures, review, voices, reels, guide, thumbnail (one line in `owner_thumbs.py` + cold viewer test), render. Next: person_alert, claude_cronjob, jarvis_control.
+**Open at 2 Jan, 10 AM:** look whether render, reels and tracks of weather_alert are good. Next: person_alert (kit `projects/person-alert/build_it`; the mistake is the flood of alerts, cure = a pause; a sample video in the place of the phone camera), then claude_cronjob, jarvis_control. Cold viewer test for the thumbnails of weather_alert and the next ones together.
 **Credit (owner, 2 Jan, 5:56 AM): 24%.** Pace: about 55% by Sunday night, 75 to 80% by Monday 7 PM, 95% by Wednesday 9:30 PM. More than one video in a slot.
 **Thumbnails:** with his picture in all finished videos (`studio/owner_thumbs.py`). Every new video: one line there, and the cold viewer test (plan/thumbnails.md).

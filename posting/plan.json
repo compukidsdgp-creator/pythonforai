@@ -62,7 +62,7 @@
     {"id": "pfa_digital_arrest", "title": "Digital arrest: how the scam works, and 5 signs", "playlist": "28 Scam Shield: spot it, stop it", "build_on": "2027-03-08"},
     {"id": "pfa_student_marks", "title": "Student marks analyser: ranks, toppers, weak subjects", "playlist": "1 Advanced Excel", "build_on": "2027-03-11"},
     {"id": "pfa_gully_score", "title": "Score your own gully cricket match, with charts", "playlist": "25 Trending India projects", "build_on": "2027-03-15"},
-    {"id": "pfa_weather_alert", "title": "Weather App in Python: Rain Alert with a Free API", "playlist": "8 Streamlit apps", "finished": "2027-01-02"},
+    {"id": "pfa_weather_alert", "title": "Weather App in Python: Rain Alert with a Free API", "playlist": "24 Everyday life automation", "finished": "2027-01-02"},
     {"id": "pfa_seo_checker", "title": "On-page SEO checker for a whole website", "playlist": "22 Digital marketing automation", "build_on": "2027-03-18"},
     {"id": "pfa_claude_code_app", "title": "Build a mini app by talking to Claude Code", "playlist": "13 AI agents and automation", "angle": "I built an app by talking to Claude Code", "build_on": "2027-03-22"},
     {"id": "pfa_langgraph", "title": "LangChain and LangGraph: an agent with steps you can see", "playlist": "13 AI agents and automation", "angle": "An AI agent whose every step you can see", "must_include": "Versions change fast: check on the build day", "build_on": "2027-03-25"},
