@@ -10,7 +10,7 @@
 
 **Our pattern:** dark side left with 2 to 4 very large words, one in a yellow box; one object; the owner right on yellow rays, face about 40% of the height; small brand top left; nothing important bottom right (there YouTube puts the length). Must be readable at 168 x 94. The words add something to the title and promise nothing that the video does not show.
 - **His picture:** only cut out, the face is never changed, no new expression, no other clothes. The silver play button in the background of his picture stays out (it is an award of YouTube). The cut-out is not in the repository (`studio/private/`, ignored); it is made again from his picture in the chat with rembg (isnet-general-use).
-- Sample: `studio/assets/thumbs/jarvis_v2_thumb.html`. **Waits for his yes. Then the same pattern for all videos**, and after the start "Test & compare" in YouTube Studio with the old one.
+- Sample: `studio/assets/thumbs/jarvis_v2_thumb.html`. **2 Jan, 5:55 AM: he wants his picture in the admin thumbnails, so all finished videos have it now (`python3 studio/owner_thumbs.py <video>`). Every new video gets one line there**, and after the start "Test & compare" in YouTube Studio with the old one.
 - Ask once for 3 or 4 more photos (pointing left, smiling, surprised): the same picture on every video becomes boring.
 
 ## The word Hindi (owner's question, 2 Jan, 5:52 AM)
