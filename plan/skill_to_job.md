@@ -36,3 +36,12 @@ Rule proposed: a role shows percentages only from 30 openings at 10 companies; b
 4. Career path and pay: path yes; pay last, only as range + source + date + number of salaries + link, after reading each source's terms. Never Indeed, Naukri, LinkedIn. PLFS is official but its groups of jobs are broad.
 Start not before 5 Jan 2027 (video marathon first).
 Build plan: Tue 5 Jan skill gap by role (engine counts per role, page, tests); Thu 7 Jan short skill check, 5 questions per skill, and one lesson, video and project per gap; Sat 9 Jan freelance matcher; Tue 12 Jan dashboard on the device; Fri 15 Jan career paths, pay only from sources whose terms allow it. After each part: checks, live page looked at, a short update to the owner (what is new, what he can try, what comes next). Pages per role after that.
+
+## 2 Jan 2027, midday: finder and two readers are live
+- Nights of 1 and 2 Jan: both good, 193 boards answered, 98 companies, 1,702 openings, 24 for beginners. No repair was needed.
+- `finder.py` (finder.yml, every night 4:10 AM IST, 60 sites; or one address by hand), list `seeds.json`: 200 companies by hand, those with beginner jobs first, then 3,270 from Wikidata. robots.txt before the first page, at most 7 pages, 2 s pauses, terms page read, refusal final. No answer: once more after a week, then every 90 days.
+- First 120 sites: 30 career pages to link, 22 closed doors, 7 terms say no, 3 robots.txt say no, 1 new company for the engine (Digitide, Oracle). eClerx (603 openings) waits: no terms page found, as with Birlasoft; until then a card with a link.
+- `readers.py`: JobPosting notes and Zoho Recruit. Tested with invented pages; no real company with them was met yet, so the Zoho reader is NOT proved on a real page. Look at the log line "zoho: another form of page".
+- 30 new cards in official.json (hotels, shops, hospitals, customer service, finance), links as the finder opened them.
+- Next readers worth building, by what was seen: Phenom (Conduent, IDFC FIRST), PeopleStrong (CARE, RBL), SuccessFactors (HGS, Firstsource).
+- Idea for the page (needs site-publish and the owner): in "Large employers" show those of the best sector first, because only 12 are shown.
