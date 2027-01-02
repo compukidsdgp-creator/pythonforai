@@ -1,5 +1,13 @@
 # Phone Distraction Detector: webcam → YOLO → Telegram nudge
 
+## Build it yourself: the kit of the video
+The folder [`build_it`](build_it) is for beginners: you type one file, 23 lines, step by step. No account, no key, and no camera at the beginning.
+```
+python my_focus.py      # your program: the camera, the phone, the seconds, the message
+python check_me.py      # is it right? Two minutes of invented study in a few seconds
+```
+Start with `build_it/READ_ME_FIRST.txt`. Below is the larger version with a dashboard and a focus score.
+
 Study in front of your laptop. If you use your phone for too long, that same phone gets a Telegram message: "Put me down!"
 At the end you see a focus score, your phone time and how many times you picked it up.
 Free tools only: Python, Ultralytics YOLO (`yolo26s`), OpenCV, Streamlit, and your own Telegram bot.

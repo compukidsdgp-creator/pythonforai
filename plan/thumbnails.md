@@ -12,3 +12,7 @@
 - **His picture:** only cut out, the face is never changed, no new expression, no other clothes. The silver play button in the background of his picture stays out (it is an award of YouTube). The cut-out is not in the repository (`studio/private/`, ignored); it is made again from his picture in the chat with rembg (isnet-general-use).
 - Sample: `studio/assets/thumbs/jarvis_v2_thumb.html`. **Waits for his yes. Then the same pattern for all videos**, and after the start "Test & compare" in YouTube Studio with the old one.
 - Ask once for 3 or 4 more photos (pointing left, smiling, surprised): the same picture on every video becomes boring.
+
+## The word Hindi (owner's question, 2 Jan, 5:52 AM)
+- No "Hindi" on the picture as a language label. It stays in the title, "(Hindi)". On the picture it stands only when Hindi is the topic (Jarvis understands Hindi).
+- A video with an English or Bengali track can get its own picture for each language (YouTube, localized thumbnails, needs access to multi-language audio). The main picture has English words already, so it also serves the English track. For Bengali: a second picture with Bengali words, after his yes to the new pattern.

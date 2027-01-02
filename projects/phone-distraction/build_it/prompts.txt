@@ -1,0 +1,16 @@
+THE PROMPTS                                      Python for AI
+
+The free chat on claude.ai is enough. Another AI chat works, too. Your answer will look different from ours.
+
+1  THE CAMERA (camera.py is an answer to a prompt like this)
+   Write one file camera.py with OpenCV, for beginners.
+   A class Camera(source): a number is a webcam, a text is a video file that runs by the clock and starts again at its end. read() gives the newest picture.
+   A function show(picture, text): one window, the text in large yellow letters above the picture. It gives False when I close the window or press Q.
+   When the camera does not open, say in one sentence what I must do.
+
+2  WHEN YOU ARE STUCK
+   I am a beginner. Here is my program and the red message. Explain the mistake in two short sentences.
+   Show me only the line that I must change, not a new program.
+   (paste my_focus.py and the last line of the message here)
+
+Never paste bot.txt into an AI chat.
