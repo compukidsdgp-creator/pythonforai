@@ -42,6 +42,6 @@ Start the teacher's voice (myvoice.yml) first: it needs about 40 minutes.
 
 **App Pad is online since 1 Jan, 10:35 PM** (owner's yes, 10:28 PM): pythonforai.in/pad.
 
-**Open at 2 Jan, 7:45 AM:** look whether render, reels and tracks of phone_distraction are good. Next: weather_alert (kit `projects/rain-alert/build_it`), then person_alert, claude_cronjob, jarvis_control.
+**Open at 2 Jan, 8 AM:** phone_distraction is finished (render, reels, tracks good). weather_alert in work: kit and tests done, film running (`film_weather_alert.py`), spec, languages and page written (`spec_rain.py`, `lang_rain.py`, `make_weather_alert.py`); then pictures, review, voices, reels, guide, thumbnail (one line in `owner_thumbs.py` + cold viewer test), render. Next: person_alert, claude_cronjob, jarvis_control.
 **Credit (owner, 2 Jan, 5:56 AM): 24%.** Pace: about 55% by Sunday night, 75 to 80% by Monday 7 PM, 95% by Wednesday 9:30 PM. More than one video in a slot.
 **Thumbnails:** with his picture in all finished videos (`studio/owner_thumbs.py`). Every new video: one line there, and the cold viewer test (plan/thumbnails.md).

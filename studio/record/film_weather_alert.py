@@ -213,6 +213,7 @@ PAGE = "https://github.com/compukidsdgp-creator/pythonforai/actions/workflows/pr
 
 if __name__ == "__main__":
     web.settings()
+    win.os.environ.pop("GITHUB_ACTIONS", None)                 # in the film this is a computer at home
     import site as packages
     (Path(packages.getsitepackages()[-1]) / "sitecustomize.py").write_text(RETRY, encoding="utf-8")
     win.film("pfa_weather_alert", KIT, r"C:\rain", lesson, FILE)

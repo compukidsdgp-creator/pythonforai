@@ -1,0 +1,72 @@
+{
+ "hook": [
+  "It's dry outside, and the phone says, take an umbrella!",
+  "Python asked the weather service when it will rain today. The message comes only on rainy days. You write this rain alert today, just twenty lines.",
+  "But one mistake makes it five and a half hours wrong, and there's no error at all."
+ ],
+ "intro": [],
+ "ready": [
+  "You need Python and VS Code. Get the ZIP from the description, extract it, and double click start here.",
+  "In VS Code open the folder build it, and make a new file, my rain dot P Y. No account and no key for the weather."
+ ],
+ "one": [
+  "Step one, ask the sky. Write the name of the city. Find turns it into two numbers on the map.",
+  "Then the question, the temperature right now. Requests get sends it over the internet, and brings the answer back.",
+  "Run it. This is the real temperature of Kolkata, at this moment. A service like this is called an API."
+ ],
+ "flow": [
+  "See the whole journey. Your Python asks the weather service, and the chance of rain for every hour comes back.",
+  "Rain? Then send brings a message to your phone. And every morning GitHub starts all this, even when your laptop is off."
+ ],
+ "two": [
+  "Step two. The answer has a time, too. Put it into now, and print it with the city and the temperature.",
+  "Run it. Wait! The clock of Windows says morning, and the program says, it's night!"
+ ],
+ "why": [
+  "That's the time of London, called GMT. India is five and a half hours ahead.",
+  "Imagine, it rains at half past two in the afternoon, and your program says nine in the morning. No error, just the wrong umbrella."
+ ],
+ "three": [
+  "Step three, the repair. One new line, time zone equals auto. But above the line with get, or the question goes out without it.",
+  "Run it. Now the program and the clock agree."
+ ],
+ "four": [
+  "Step four, when will it rain? One more thing in the question, the chance of rain for every hour. Then an empty list, wet.",
+  "Zip gives the hour and the chance together. Three conditions. The hour is after now, it's today, and the chance is sixty or more.",
+  "Run it. An empty list, so no rain in Kolkata today. It's January, so that's just right."
+ ],
+ "five": [
+  "Step five, the message. If something is in wet, send it with the first hour. If not, only a print. On a dry day the phone stays silent.",
+  "Now test it. Write a city where it really rains today, and run it.",
+  "And here's the umbrella! This is a practice phone, a window on your computer. Real Telegram works too."
+ ],
+ "check": [
+  "But it doesn't rain every day. So check me makes an invented sky, sometimes dry, sometimes wet.",
+  "The old rain of this morning must not count, and tomorrow's rain neither. Six of seven means, your alert is right! The seventh is your challenge."
+ ],
+ "six": [
+  "Step six, the laptop is off, and the alert still comes. For this you need a free GitHub account, and your own Telegram bot. Rain dot Y M L from the ZIP says when to start, and what.",
+  "Put this file into the folder dot GitHub, workflows. The token and the chat ID go only into the Secrets, never into a file. Then press run workflow. A green tick means, it works.",
+  "One thing. Here the time is London's, too. One seventeen there is six forty seven in the morning in India."
+ ],
+ "help": [
+  "It doesn't work? Look at these five things. And remember, a forecast is a chance, not a promise. And no message on a dry day is exactly right."
+ ],
+ "run": [
+  "One rainy morning, from the inside. It's six forty seven, and GitHub wakes your Python. Your laptop is off.",
+  "Python asked the weather service. The chance of every hour came back. The old hours and tomorrow's hours went out, and one wet hour was left.",
+  "Send sent the message. The phone rang, and the umbrella is in your hand."
+ ],
+ "own": [
+  "This service knows much more. Apparent temperature, how hot it feels. U V index, how strong the sun is. Just change the word and the condition.",
+  "For a farmer, for a shop, or for the clothes that dry outside. Who in your family needs this message?"
+ ],
+ "challenge": [
+  "Now it's your turn. Not only the first wet hour, all of them should be in the message. Join makes one text from the whole list.",
+  "If check me says seven of seven, tell us in the comments, your city, and does it rain there today?"
+ ],
+ "outro": [
+  "A good program isn't one that talks a lot. It's one that speaks at the right time, and is silent the rest of the day.",
+  "Next, a camera that sends you a message as soon as it sees a person. Subscribe, and see you in the next project."
+ ]
+}
