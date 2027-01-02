@@ -1,35 +1,17 @@
-class PhoneTimer:
-    def __init__(self, limit=5, grace=2):
-        self.limit, self.grace = limit, grace
-        self.start = self.last_seen = None
-        self.nudged = False
-        self.sessions = []
+# One second is two pictures. P = the model found the phone, . = it did not.
+pictures = "PPPPPP.PPPPPP..PPPPPPP" + "." * 12 + "PPPP"
+PATIENCE = 2                # try 0, then run it again
 
-    def update(self, seen, now):
-        if self.start is not None and now - self.last_seen > self.grace:
-            self.stop()
-        if seen:
-            if self.start is None:
-                self.start, self.nudged = now, False
-            self.last_seen = now
-            if not self.nudged and now - self.start >= self.limit:
-                self.nudged = True
-                return True
-        return False
-
-    def stop(self):
-        if self.start is not None:
-            self.sessions.append(self.last_seen - self.start)
-        self.start = self.last_seen = None
-
-
-# 1 = phone seen, 0 = not seen. Two frames per second.
-frames = "11101111001111110111" + "0" * 20 + "1111"
-timer = PhoneTimer(limit=5, grace=2)      # try grace=0.4, then run it again
-
-for i, f in enumerate(frames):
-    if timer.update(f == "1", i / 2):
-        print(f"{i / 2:.1f} s  nudge sent: put me down!")
-timer.stop()
-print("Pickups:", len(timer.sessions))
-print("Seconds each:", timer.sessions)
+start, last, told = None, -99, False
+for n, seen in enumerate(pictures):
+    now = n / 2
+    if seen == "P":
+        start, last = now if start is None else start, now
+    elif now - last > PATIENCE:
+        start, told = None, False
+    seconds = now - start if start is not None else 0
+    print(f"{now:5.1f} s  {seen}  clock: {seconds:.1f}", end="")
+    if seconds > 5 and not told:
+        print("   -> Put me down!", end="")
+        told = True
+    print()

@@ -1,443 +1,317 @@
 {
  "id": "pfa_phone_distraction",
  "views": {
-  "look": [
-   "hook+0.4",
+  "caught": [
+   "hook+2.9",
    [
-    410,
-    120,
-    900,
-    800
+    200,
+    0,
+    1060,
+    920
    ],
-   1.6
+   1.8
   ],
-  "msg": [
-   "hook+4.7",
+  "phone": [
+   "hook+7.1",
    [
-    675,
-    213,
-    600,
-    533
+    1380,
+    20,
+    520,
+    900
    ],
-   1.7
+   1.8
   ],
-  "allv": [
-   "hook+8.0",
+  "win": [
+   "hook+8.4",
    [
-    460,
-    56,
-    1000,
-    889
+    40,
+    30,
+    1300,
+    880
    ],
-   1.5
+   1.8
   ],
-  "web": [
-   "demo+8.4",
+  "zero": [
+   "why+3.9",
    [
-    620,
-    244,
-    620,
-    551
-   ]
+    0,
+    0,
+    1240,
+    830
+   ],
+   1.8
   ],
-  "det": [
-   "demo+16.6",
+  "blur": [
+   "why+10.6",
    [
-    640,
-    217,
-    660,
-    587
-   ]
+    0,
+    0,
+    1240,
+    830
+   ],
+   1.8
   ],
-  "det2": [
-   "demo+18.6",
+  "card0": [
+   "why+3.9",
    [
-    690,
-    261,
-    560,
-    498
-   ]
-  ],
-  "ring": [
-   "demo+23.0",
-   [
+    1240,
+    30,
     680,
-    230,
-    540,
-    480
-   ]
-  ],
-  "nud0": [
-   "demo+30.4",
-   [
-    685,
-    251,
-    560,
-    498
-   ]
-  ],
-  "nud": [
-   "demo+32.0",
-   [
-    700,
-    270,
-    540,
-    480
-   ]
-  ],
-  "boxes": [
-   "mistake+2.0",
-   [
-    95,
-    270,
-    640,
-    260
-   ]
-  ],
-  "boxes2": [
-   "mistake+6.5",
-   [
-    460,
-    270,
-    640,
-    260
-   ]
+    420
+   ],
+   1.8
   ],
   "never": [
-   "mistake+14.2",
+   "why+16.6",
    [
-    95,
-    270,
-    640,
-    300
-   ]
-  ],
-  "g1": [
-   "mistake+18.4",
-   [
-    95,
-    590,
+    1240,
+    30,
     680,
-    250
-   ]
-  ],
-  "g2": [
-   "mistake+21.4",
-   [
-    960,
-    590,
-    680,
-    250
-   ]
-  ],
-  "reach": [
-   "mistake+23.6",
-   [
-    95,
-    590,
-    690,
-    285
-   ]
-  ],
-  "tcode": [
-   "timer+13",
-   [
-    70,
-    230,
-    1130,
-    790
-   ]
-  ],
-  "gcard": [
-   "timer+9.6",
-   [
-    1295,
-    240,
-    580,
-    290
-   ]
-  ],
-  "b76": [
-   "model+6",
-   [
-    90,
-    285,
-    590,
-    375
-   ]
-  ],
-  "nano": [
-   "model+9.0",
-   [
-    690,
-    280,
-    980,
-    180
-   ]
-  ],
-  "small": [
-   "model+13.6",
-   [
-    690,
-    280,
-    980,
-    390
-   ]
-  ],
-  "bars": [
-   "model+17.0",
-   [
-    690,
-    280,
-    980,
     560
-   ]
+   ],
+   1.8
   ],
-  "pick": [
-   "model+20.8",
+  "code1": [
+   "one+10.6",
    [
-    690,
-    280,
-    980,
-    710
-   ]
+    0,
+    0,
+    1240,
+    700
+   ],
+   1.8
   ],
-  "use": [
-   "inuse+5",
+  "dog": [
+   "one+16.4",
    [
-    60,
-    250,
-    820,
-    510
-   ]
+    0,
+    0,
+    1240,
+    700
+   ],
+   1.8
   ],
-  "live": [
-   "app+17.6",
+  "dogcard": [
+   "one+18.0",
    [
-    1195,
-    338,
+    1240,
+    30,
     680,
-    604
-   ]
+    420
+   ],
+   1.8
   ],
-  "rep": [
-   "app+27.0",
+  "only": [
+   "two+8.0",
    [
-    1195,
-    338,
-    680,
-    604
-   ]
+    0,
+    0,
+    1240,
+    640
+   ],
+   1.8
   ],
-  "tog": [
-   "demo+4.4",
+  "yes": [
+   "two+12.1",
    [
-    950,
-    280,
-    900,
-    340
-   ]
+    0,
+    0,
+    1240,
+    830
+   ],
+   1.8
+  ],
+  "fix": [
+   "four+6.3",
+   [
+    0,
+    0,
+    1240,
+    820
+   ],
+   1.8
+  ],
+  "goes": [
+   "four+11.1",
+   [
+    0,
+    0,
+    1240,
+    830
+   ],
+   1.8
+  ],
+  "msg": [
+   "five+7.8",
+   [
+    0,
+    0,
+    1240,
+    820
+   ],
+   1.8
+  ],
+  "cam": [
+   "six+6.0",
+   [
+    0,
+    0,
+    1240,
+    720
+   ],
+   1.8
   ]
  },
  "reels": [
   {
    "n": 1,
    "kind": "hook",
-   "title": "My phone tells me to put it down 📵 Python + YOLO #shorts",
-   "text": "Pick up the phone while studying, and ten seconds later it gets a message: put me down. A laptop webcam, YOLO and a free Telegram bot do it.",
+   "title": "AI catches you with your phone 📵 #shorts",
+   "text": "23 lines of Python: YOLO finds the phone in your hand and a message says Put me down! Free code and every step in the full video.",
    "tags": [
     "python",
     "yolo",
-    "telegrambot",
-    "pythonprojects",
-    "studytips"
+    "ai",
+    "studytips",
+    "learnpython"
    ],
    "say": [
-    "फ़ोन उठाया? फ़ोन ही डाँट देगा!",
-    "पढ़ने बैठे, एक नोटिफ़िकेशन देखा, और आधा घंटा निकल गया?",
-    "यह प्रोजेक्ट इसी आदत को पकड़ता है।",
-    "वेबकैम देखता है, और योलो आपके हाथ का फ़ोन पहचान लेता है।",
-    "टाइमर चलने लगा — दस सेकंड।",
-    "और उसी फ़ोन पर मैसेज आया — मुझे नीचे रखो!",
-    "पर पहली कोशिश में यह टाइमर बार-बार ज़ीरो हो सकता है। क्यों?",
+    "पढ़ते समय फ़ोन? ए-आई ने पकड़ लिया!",
+    "कैमरा तस्वीर देता है, और योलो फ़ोन ढूँढ लेता है।",
+    "पाइथन सेकंड गिनता है। पाँच से ज़्यादा, और मैसेज आ गया।",
+    "सिर्फ़ तेईस लाइनें, और तस्वीर कंप्यूटर से बाहर नहीं जाती।",
+    "आप एक घंटे में कितनी बार फ़ोन उठाते हैं?",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "This phone scolds you",
-    "One look, 30 minutes gone?",
-    "This project catches the habit",
-    "YOLO spots the phone",
-    "A 10-second timer starts",
-    "“Put me down!”",
-    "But why does the timer reset?",
+    "Phone while studying? Caught!",
+    "AI finds the phone",
+    "5 seconds: Put me down!",
+    "23 lines of Python",
+    "How often do you pick it up?",
     "Full video + free code"
    ],
    "shots": [
     [
-     "msg",
-     "look"
+     "caught"
     ],
     [
-     "web",
-     "look"
+     "win"
     ],
     [
-     "allv",
-     "use"
+     "phone"
     ],
     [
-     "det",
-     "det2"
+     "code1"
     ],
     [
-     "ring"
+     "goes"
     ],
     [
-     "nud0",
-     "nud"
-    ],
-    [
-     "boxes",
-     "never"
-    ],
-    [
-     "nud",
-     "det"
+     "cam"
     ]
    ]
   },
   {
    "n": 2,
-   "kind": "value",
-   "title": "Why my YOLO timer kept going back to 0 #shorts",
-   "text": "The model misses the phone in some frames. If one missed frame resets the timer, the alert may never go out. Two seconds of grace time fixes it.",
+   "kind": "mistake",
+   "title": "Why does my AI timer go back to 0? 🤯 #shorts",
+   "text": "The phone is in the hand, and the clock says 0 again. One blurred picture is the reason, one line is the repair.",
    "tags": [
     "python",
     "yolo",
     "computervision",
-    "codingmistakes",
-    "pythonprojects"
+    "pythonmistakes",
+    "coding"
    ],
    "say": [
-    "टाइमर दस तक पहुँचता ही नहीं!",
-    "फ़ोन हाथ में है, फिर भी मैसेज नहीं आता।",
-    "वजह — योलो हर फ़्रेम में फ़ोन नहीं पकड़ता, और एक चूक पर गिनती ज़ीरो।",
-    "इलाज है ग्रेस टाइम — दो सेकंड की छूट।",
-    "फ़ोन एक-दो फ़्रेम ग़ायब हुआ, तो गिनती चलती रहेगी।",
-    "दो सेकंड से ज़्यादा ग़ायब, तभी टाइमर रुकेगा।",
-    "अब यही टाइमर आपके फ़ोन को मैसेज भेजेगा। पूरा सिस्टम देखना है?",
+    "फ़ोन हाथ में है, पर घड़ी फिर शून्य!",
+    "एक, दो, तीन, और फिर शून्य। बार-बार।",
+    "वजह यह है। हाथ हिला, और तस्वीर धुंधली हो गई।",
+    "एक पल के लिए मॉडल को फ़ोन नहीं दिखा।",
+    "इलाज है सब्र। दो सेकंड से ज़्यादा ग़ायब, तभी शून्य।",
+    "अब घड़ी रुकती नहीं।",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "This timer never reaches 10",
-    "Phone in hand, but no message",
-    "1 missed frame = back to 0",
-    "The fix: 2 s of grace time",
-    "Small gaps are ignored",
-    "Now it reaches 10",
-    "Want to see the full system?",
+    "Phone in hand. Clock: 0?",
+    "3 … 4 … 0 again",
+    "One blurred picture",
+    "The AI missed the phone",
+    "Wait 2 seconds first",
+    "Now the clock goes on",
     "Full video + free code"
    ],
    "shots": [
     [
-     "never",
-     "boxes2"
+     "zero"
     ],
     [
-     "look",
-     "det"
+     "card0"
     ],
     [
-     "boxes",
-     "boxes2",
+     "blur"
+    ],
+    [
      "never"
     ],
     [
-     "gcard",
-     "g1"
+     "fix"
     ],
     [
-     "g1",
-     "g2"
+     "goes"
     ],
     [
-     "reach",
-     "g2"
-    ],
-    [
-     "ring",
-     "nud",
-     "allv"
-    ],
-    [
-     "nud",
-     "det"
+     "msg"
     ]
    ]
   },
   {
    "n": 3,
-   "kind": "teaser",
-   "title": "YOLO nano, small or medium? We tested all three #shorts",
-   "text": "We ran three YOLO26 models on 76 photos with a person and a phone. Nano found the phone in 61%, small in 79% and medium in 83%.",
+   "kind": "trick",
+   "title": "AI thinks this hood is a dog 🐕 #shorts",
+   "text": "YOLO knows 80 things, and it can be wrong. Tell it what to look for: 0 is a person, 67 is a cell phone.",
    "tags": [
-    "yolo",
     "python",
-    "computervision",
-    "machinelearning",
-    "objectdetection"
+    "ai",
+    "yolo",
+    "objectdetection",
+    "learnpython"
    ],
    "say": [
-    "हर दस में से चार फ़ोन छूट गए!",
-    "यह योलो का नैनो मॉडल है। तेज़ है, पर चूकता है।",
-    "हमने अंदाज़ा नहीं लगाया, छिहत्तर फ़ोटो पर टेस्ट किया।",
-    "नैनो ने इकसठ प्रतिशत फ़ोटो में फ़ोन पकड़ा।",
-    "स्मॉल ने लगभग अस्सी, और मीडियम ने तिरासी प्रतिशत।",
-    "मीडियम धीमा है, इसलिए हमारी पसंद — स्मॉल।",
-    "अब इसी मॉडल से बनता है वो सिस्टम, जो फ़ोन उठाने पर टोकता है।",
+    "ए-आई को यहाँ कुत्ता दिखता है!",
+    "असल में वो जैकेट की टोपी है। ए-आई ग़लत भी होता है।",
+    "योलो अस्सी चीज़ें पहचानता है, पर हमें सिर्फ़ दो चाहिए।",
+    "शून्य इंसान है, और सड़सठ सेल फ़ोन। कुत्ता ग़ायब!",
+    "आपके ए-आई ने सबसे मज़ेदार ग़लती क्या की?",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "It missed 4 phones out of 10",
-    "YOLO nano: fast, but it misses",
-    "We tested on 76 photos",
-    "Nano: 61%",
-    "Small: 79%. Medium: 83%",
-    "Our pick: small (yolo26s)",
-    "Now build the phone catcher",
+    "AI sees a dog here?",
+    "It is the hood of a jacket",
+    "80 things. We need 2",
+    "0 = person, 67 = phone",
+    "Your funniest AI mistake?",
     "Full video + free code"
    ],
    "shots": [
     [
-     "web",
-     "nano"
+     "dog"
     ],
     [
-     "look",
-     "nano"
+     "dogcard"
     ],
     [
-     "b76",
-     "use"
+     "only"
     ],
     [
-     "nano"
+     "yes"
     ],
     [
-     "small",
-     "bars"
+     "caught"
     ],
     [
-     "pick"
-    ],
-    [
-     "det",
-     "ring",
-     "nud"
-    ],
-    [
-     "nud",
-     "det"
+     "msg"
     ]
    ]
   }

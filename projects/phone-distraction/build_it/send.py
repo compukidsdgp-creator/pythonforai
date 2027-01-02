@@ -12,7 +12,9 @@ HERE, OPEN = Path(__file__).resolve().parent, []
 
 def bot():
     f = HERE / "bot.txt"
-    lines = [x.strip() for x in f.read_text(encoding="utf-8").splitlines() if x.strip() and not x.startswith("#")] if f.exists() else []
+    lines = [x.strip() for x in f.read_text(encoding="utf-8-sig", errors="replace").splitlines() if x.strip() and not x.startswith("#")] if f.exists() else []
+    if f.exists() and len(lines) != 2:
+        print("bot.txt needs two lines: the token, then your chat id. Until then the practice phone is used.")
     return lines if len(lines) == 2 else None
 
 
@@ -26,8 +28,9 @@ def telegram(token, chat, text):
 
 
 def send(text):
-    if bot():
-        threading.Thread(target=telegram, args=(*bot(), str(text))).start()  # the camera does not wait for the internet
+    mine = bot()
+    if mine:
+        threading.Thread(target=telegram, args=(*mine, str(text))).start()  # the camera does not wait for the internet
         return "Telegram"
     for old in OPEN:                                                         # one phone is enough
         old.terminate()

@@ -1,17 +1,70 @@
-{"hook":["Pick up your phone, and that same phone tells you: put me down!","Today we're building exactly that: a phone distraction detector, with your laptop's webcam, a little Python, and a free Telegram bot."],
-"plan":["It won't cost you a cent. Every tool is free, and all the code is on GitHub. The link's in the description.","We'll build it in five parts: a Telegram bot, phone detection with YOLO, a smart timer, a Streamlit dashboard, and finally, automatic tests on GitHub."],
-"flow":["First, here's the whole system in one picture.","Your webcam watches you study. Python hands each frame to a YOLO model, and the model looks for just two things: a person, and a cell phone.","The moment a phone shows up near that person, a timer starts. Ten seconds later, the Telegram bot messages your phone.","And notice this: the video never leaves your laptop. Telegram only gets a text message, never a photo."],
-"install":["Make a new folder, open a terminal, and install these four libraries.","Ultralytics runs the YOLO model. OpenCV reads the webcam.","Streamlit draws the dashboard, and Requests sends the Telegram message."],
-"bot":["First, the Telegram bot. Open BotFather, type slash new bot, then give it a name, and a username that ends in bot. You'll get a token.","Send your bot any message, then open the get updates link in your browser. There's your chat ID.","Now make a folder called dot streamlit. Inside it, put the token and chat ID in secrets dot toml. Never in your code."],
-"detect":["Next, spotting the phone. Create a file called detector dot P Y.","In the COCO dataset, every object has a number. Zero is a person, sixty-seven is a cell phone. Those two are all we need.","The look function gives the model a frame, then sorts the boxes it finds into two lists: people, and phones."],
-"model":["Which model should you use? We didn't guess. We tested them on seventy-six photos, each with one person and one phone.","The nano model found the phone in sixty-one percent of them. The small model found it in seventy-nine.","Medium is a little better, but a lot slower. So we're going with the small one: YOLO twenty-six S."],
-"inuse":["But seeing a phone isn't the same as using one. A phone on the shelf behind you shouldn't count.","So here's a simple rule. Take the center of the phone's box, and check whether it's inside the person's box.","If it is, the phone's in use. It won't be right every time, but it's simple, and it's good enough to start with."],
-"mistake":["Now, the mistake that's easy to make here. The model won't catch the phone in every frame. Your hand gets in the way, or the phone turns.","If the timer drops to zero after one missed frame, you may never reach ten seconds, and the message never goes out.","The fix is grace time. Only when the phone's been gone for more than two seconds do we say it was really put down."],
-"timer":["That's the job of the Phone Timer class. Limit is how many seconds before it nudges you. Grace is how long a gap we forgive.","Update runs on every frame. See a phone, start a session. Pass the limit, and it returns True, but only once per session.","It also remembers how many times you picked it up, and the total time you lost."],
-"app":["Time to put it all together, in app dot P Y, with Streamlit.","Up top, a slider, a toggle to start studying, and three numbers: focus score, phone time, and pickups.","Zero in video capture means your laptop's own webcam. Then the loop: read a frame, look for a phone, update the timer, and send a message if it's time.","Switch it off, and you get a report: every pickup, and how long it lasted."],
-"ethics":["One important thing. Use this on yourself, or with the clear consent of whoever is in front of the camera.","It's a study buddy, not a spying tool. And it can be wrong, so please don't scold anyone over a score."],
-"demo":["Let's run it. In the terminal, type streamlit run app dot P Y, and switch the study session on.","Here's what happens inside. You pick up the phone, and the webcam hands that frame to Python.","YOLO draws a box around you, and one around the phone. The phone's center is inside your box.","The timer's running. A frame or two goes missing, but grace time keeps the session alive.","Ten seconds. And that same phone gets the message: put me down."],
-"repo":["Now let's put it on GitHub.","First, add secrets dot toml to your git ignore file, so your token never gets uploaded.","Create an empty repository on GitHub. In the terminal: git init, git add, git commit. Name the branch main, link the repository, and git push.","Now anyone can clone it, add their own secrets file, and run it."],
-"ghsecrets":["Next, GitHub Actions. On every push, GitHub runs six tests for you, and messages you on Telegram when they pass.","In your repository settings, open Secrets and variables, then Actions, and add the bot token and chat ID.","The most useful test checks grace time. Even if every other frame is missed, the message must go out at exactly ten seconds.","Push your code. The tests pass, and your phone gets the message."],
-"challenge":["Now it's your turn. Add one feature, like saving each day's focus score to a file, or a reminder to take a break every twenty-five minutes.","Build your own version, and drop the GitHub link in the comments."],
-"outro":["One last tip. Try leaving your phone in another room while you study. The best detector is the one you never need.","Next, I'm thinking of building a weather app that warns you before it rains. Subscribe, and I'll see you in the next project."]}
+{
+ "hook": [
+  "Phone in your hand? Five seconds, and a message. Put me down!",
+  "The camera takes the picture, AI finds the phone, and Python counts the seconds. You write this focus coach today, just twenty three lines.",
+  "But there's a funny fault on the way. The clock goes back to zero again and again, and the message never comes!"
+ ],
+ "intro": [],
+ "ready": [
+  "You need Python and VS Code. Get the ZIP from the description, extract it, and double click start here. The first time it takes five to ten minutes, because the AI model comes too.",
+  "In VS Code open the folder build it, and make a new file, my focus dot P Y. No account. And no camera yet, a sample video is in the kit."
+ ],
+ "one": [
+  "Step one, the eye of the AI. Load the YOLO model, and the camera. For now, a sample video takes its place.",
+  "Then a loop. Take a picture, give it to the model, and show the result in a window. Again and again.",
+  "Run it. It found the person! And look, it thinks the hood of the jacket is a dog. AI can be wrong."
+ ],
+ "flow": [
+  "See the whole journey. The camera gives a picture, and YOLO looks for a phone in it.",
+  "Your Python counts the seconds. More than five, and send sends the message to the practice phone. The picture never leaves your computer."
+ ],
+ "two": [
+  "Step two, only what we need. Classes zero, a person, and sixty seven, a cell phone. Then look, is cell phone in the names or not.",
+  "Run it. No phone, and as soon as it sees one, phone! And the dog is gone."
+ ],
+ "three": [
+  "Step three, the clock. Import time at the top. A phone is there, so start remembers the time. No phone, and start is empty.",
+  "The time now, minus the start. That's how long the phone is in your hand. Now run it."
+ ],
+ "why": [
+  "Two, three, four, and back to zero! But the phone is still in the hand. Two, three, and zero again.",
+  "Look here. The hand moved, the picture is blurred, and for a moment the model saw no phone. So the clock starts again.",
+  "Five seconds will never be full, and the message will never go out."
+ ],
+ "four": [
+  "Step four, a little patience. Last remembers when the phone was seen the last time. Only when it's gone for more than two seconds, zero.",
+  "Run it. The picture was blurred, but the clock went on. Five, six, seven!"
+ ],
+ "five": [
+  "Step five, the message. More than five seconds, and not told yet, then send. And set told to true, or a message comes for every single picture.",
+  "And here it is! This is a practice phone, a window on your computer. Real Telegram works too, the ZIP tells you how."
+ ],
+ "check": [
+  "Now the test. Check me brings an invented camera and an invented clock. Two minutes of study, in a few seconds.",
+  "The phone is picked up four times, and some pictures are blurred, too. Six of seven means, your coach is right! The seventh is your challenge."
+ ],
+ "six": [
+  "Step six, your own camera. Take the sample video out, and write zero. That's all. Zero is the camera of your laptop.",
+  "Then open a book, put the phone next to you, and see how fast you get caught."
+ ],
+ "help": [
+  "It doesn't work? Look at these five things. And remember, AI doesn't find every phone. In our test it found about eighty of a hundred. And a phone on the desk counts, too."
+ ],
+ "run": [
+  "One catch, from the inside. The camera gave a picture. YOLO saw a person, and a cell phone.",
+  "Python wrote down the time. The next picture was blurred, no phone. But it has two seconds of patience, so the clock went on, and passed five seconds.",
+  "Send sent the message, and told became true. Just one message on the phone, put me down."
+ ],
+ "own": [
+  "And not only the phone. A bottle is thirty nine, a cup forty one, a book seventy three. Change the number and the name, and the same program counts how long the book was there.",
+  "But use it on yourself, or ask the person in front of the camera. It's a study friend, not a tool to watch people."
+ ],
+ "challenge": [
+  "Now it's your turn. How often did you pick up the phone? A phone is there and start is still empty? Add one to pickups, above the line with start. And print it at the end.",
+  "If check me says seven of seven, tell us in the comments, how often did you pick up your phone in one hour?"
+ ],
+ "outro": [
+  "The best coach is one that you don't need any more one day. Try it, put your phone in another room while you study.",
+  "Next, a robot that sends you a message before it rains. Subscribe, and see you in the next project."
+ ]
+}

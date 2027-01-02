@@ -9,6 +9,9 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+if hasattr(cv2, "setLogLevel"):
+    cv2.setLogLevel(0)                                                       # our own message is easier to read
+
 HERE, NAME = Path(__file__).resolve().parent, "My focus coach"
 WIDE = 1280
 
@@ -37,6 +40,11 @@ class Camera:
                 self.at += 1
             self.at += 1
         ok, picture = self.video.read()
+        for _ in range(0 if self.file else 20):                              # some cameras need two seconds to wake up
+            if ok:
+                break
+            time.sleep(.1)
+            ok, picture = self.video.read()
         if not ok:
             raise SystemExit("No picture comes from the camera. Is another program using it?")
         return picture if self.file else cv2.flip(picture, 1)                # your own camera is a mirror
