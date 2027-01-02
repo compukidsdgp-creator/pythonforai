@@ -1,0 +1,332 @@
+{
+ "when": "2027-01-02",
+ "events": [
+  {
+   "t": -1.0,
+   "name": "beep"
+  },
+  {
+   "t": 6.89,
+   "name": "0: folder"
+  },
+  {
+   "t": 11.95,
+   "name": "0: start"
+  },
+  {
+   "t": 31.96,
+   "name": "0: ready"
+  },
+  {
+   "t": 43.19,
+   "name": "a: run"
+  },
+  {
+   "t": 46.49,
+   "name": "a: window"
+  },
+  {
+   "t": 53.64,
+   "name": "a: sent"
+  },
+  {
+   "t": 55.64,
+   "name": "a: phone",
+   "when": "10:59:44"
+  },
+  {
+   "t": 63.49,
+   "name": "a: seen",
+   "messages": 1,
+   "photos": 1
+  },
+  {
+   "t": 66.43,
+   "name": "a: closed"
+  },
+  {
+   "t": 74.99,
+   "name": "1n: run"
+  },
+  {
+   "t": 81.46,
+   "name": "1: typing"
+  },
+  {
+   "t": 104.76,
+   "name": "saved",
+   "code": "from ultralytics import YOLO\n\nfrom camera import Camera, show\n\nmodel = YOLO(\"yolo26s.pt\")\ncamera = Camera(\"door.mp4\")\n\nwhile True:\n    picture = camera.read()\n    result = model(picture, classes=[0], conf=0.5, verbose=False)[0]\n    people = len(result.boxes)\n    if not show(result.plot(), f\"{people} at the door\"):\n        break"
+  },
+  {
+   "t": 104.76,
+   "name": "1: typed"
+  },
+  {
+   "t": 107.74,
+   "name": "1: run"
+  },
+  {
+   "t": 110.95,
+   "name": "1: window"
+  },
+  {
+   "t": 124.95,
+   "name": "1: seen",
+   "messages": 0,
+   "photos": 0
+  },
+  {
+   "t": 128.03,
+   "name": "1: closed"
+  },
+  {
+   "t": 129.01,
+   "name": "2: typing"
+  },
+  {
+   "t": 142.74,
+   "name": "saved",
+   "code": "import time\n\nfrom ultralytics import YOLO\n\nfrom camera import Camera, show\n\nmodel = YOLO(\"yolo26s.pt\")\ncamera = Camera(\"door.mp4\")\n\nwhile True:\n    picture = camera.read()\n    result = model(picture, classes=[0], conf=0.5, verbose=False)[0]\n    people = len(result.boxes)\n    if people:\n        name = time.strftime(\"photos/%H-%M-%S.jpg\")\n        result.save(name)\n    if not show(result.plot(), f\"{people} at the door\"):\n        break"
+  },
+  {
+   "t": 142.74,
+   "name": "2: typed"
+  },
+  {
+   "t": 146.94,
+   "name": "2: run"
+  },
+  {
+   "t": 150.2,
+   "name": "2: window"
+  },
+  {
+   "t": 166.2,
+   "name": "2: seen",
+   "messages": 0,
+   "photos": 11
+  },
+  {
+   "t": 169.3,
+   "name": "2: closed"
+  },
+  {
+   "t": 172.0,
+   "name": "2d: run"
+  },
+  {
+   "t": 175.39,
+   "name": "2: files"
+  },
+  {
+   "t": 181.8,
+   "name": "2o: run"
+  },
+  {
+   "t": 186.21,
+   "name": "2: photo"
+  },
+  {
+   "t": 197.92,
+   "name": "3: typing"
+  },
+  {
+   "t": 209.65,
+   "name": "saved",
+   "code": "import time\n\nfrom ultralytics import YOLO\n\nfrom camera import Camera, show\nfrom send import send\n\nmodel = YOLO(\"yolo26s.pt\")\ncamera = Camera(\"door.mp4\")\n\nwhile True:\n    picture = camera.read()\n    result = model(picture, classes=[0], conf=0.5, verbose=False)[0]\n    people = len(result.boxes)\n    if people:\n        name = time.strftime(\"photos/%H-%M-%S.jpg\")\n        result.save(name)\n        send(f\"{people} at the door\", name)\n    if not show(result.plot(), f\"{people} at the door\"):\n        break"
+  },
+  {
+   "t": 209.65,
+   "name": "3: typed"
+  },
+  {
+   "t": 213.72,
+   "name": "3: run"
+  },
+  {
+   "t": 216.93,
+   "name": "3: window"
+  },
+  {
+   "t": 222.45,
+   "name": "3: sent"
+  },
+  {
+   "t": 224.46,
+   "name": "3: phone",
+   "when": "11:02:33"
+  },
+  {
+   "t": 235.93,
+   "name": "3: seen",
+   "messages": 65,
+   "photos": 14
+  },
+  {
+   "t": 239.2,
+   "name": "3: closed"
+  },
+  {
+   "t": 240.21,
+   "name": "3: flood",
+   "messages": 78
+  },
+  {
+   "t": 246.42,
+   "name": "4: typing"
+  },
+  {
+   "t": 260.83,
+   "name": "saved",
+   "code": "import time\n\nfrom ultralytics import YOLO\n\nfrom camera import Camera, show\nfrom send import send\n\nmodel = YOLO(\"yolo26s.pt\")\ncamera = Camera(\"door.mp4\")\nlast = 0\n\nwhile True:\n    picture = camera.read()\n    result = model(picture, classes=[0], conf=0.5, verbose=False)[0]\n    people = len(result.boxes)\n    now = time.time()\n    if people and now - last > 20:\n        name = time.strftime(\"photos/%H-%M-%S.jpg\")\n        result.save(name)\n        send(f\"{people} at the door\", name)\n        last = now\n    if not show(result.plot(), f\"{people} at the door\"):\n        break"
+  },
+  {
+   "t": 260.83,
+   "name": "4: typed"
+  },
+  {
+   "t": 265.03,
+   "name": "4: run"
+  },
+  {
+   "t": 268.85,
+   "name": "4: window"
+  },
+  {
+   "t": 274.46,
+   "name": "4: sent"
+  },
+  {
+   "t": 276.46,
+   "name": "4: phone",
+   "when": "11:03:25"
+  },
+  {
+   "t": 282.85,
+   "name": "4: seen",
+   "messages": 1,
+   "photos": 1
+  },
+  {
+   "t": 285.86,
+   "name": "4: closed"
+  },
+  {
+   "t": 285.86,
+   "name": "4: foot"
+  },
+  {
+   "t": 292.0,
+   "name": "5: typing"
+  },
+  {
+   "t": 308.03,
+   "name": "saved",
+   "code": "import time\n\nfrom ultralytics import YOLO\n\nfrom camera import Camera, show\nfrom send import send\n\nmodel = YOLO(\"yolo26s.pt\")\ncamera = Camera(\"door.mp4\")\nlast = 0\nseen = 0\n\nwhile True:\n    picture = camera.read()\n    result = model(picture, classes=[0], conf=0.5, verbose=False)[0]\n    people = len(result.boxes)\n    if people:\n        seen = seen + 1\n    else:\n        seen = 0\n    now = time.time()\n    if seen > 10 and now - last > 20:\n        name = time.strftime(\"photos/%H-%M-%S.jpg\")\n        result.save(name)\n        send(f\"{people} at the door\", name)\n        last = now\n    if not show(result.plot(), f\"{people} at the door\"):\n        break"
+  },
+  {
+   "t": 308.03,
+   "name": "5: typed"
+  },
+  {
+   "t": 312.2,
+   "name": "5: run"
+  },
+  {
+   "t": 315.31,
+   "name": "5: window"
+  },
+  {
+   "t": 322.43,
+   "name": "5: sent"
+  },
+  {
+   "t": 324.43,
+   "name": "5: phone",
+   "when": "11:04:13"
+  },
+  {
+   "t": 332.31,
+   "name": "5: seen",
+   "messages": 1,
+   "photos": 1
+  },
+  {
+   "t": 335.28,
+   "name": "5: closed"
+  },
+  {
+   "t": 335.28,
+   "name": "5: whole"
+  },
+  {
+   "t": 344.53,
+   "name": "c: run"
+  },
+  {
+   "t": 350.92,
+   "name": "c: result"
+  },
+  {
+   "t": 365.39,
+   "name": "6p: run"
+  },
+  {
+   "t": 370.78,
+   "name": "6: camera on"
+  },
+  {
+   "t": 376.89,
+   "name": "6: typing"
+  },
+  {
+   "t": 385.72,
+   "name": "saved",
+   "code": "import time\n\nfrom ultralytics import YOLO\n\nfrom camera import Camera, show\nfrom send import send\n\nmodel = YOLO(\"yolo26s.pt\")\ncamera = Camera(\"http://127.0.0.1:8080/video\")\nlast = 0\nseen = 0\n\nwhile True:\n    picture = camera.read()\n    result = model(picture, classes=[0], conf=0.5, verbose=False)[0]\n    people = len(result.boxes)\n    if people:\n        seen = seen + 1\n    else:\n        seen = 0\n    now = time.time()\n    if seen > 10 and now - last > 20:\n        name = time.strftime(\"photos/%H-%M-%S.jpg\")\n        result.save(name)\n        send(f\"{people} at the door\", name)\n        last = now\n    if not show(result.plot(), f\"{people} at the door\"):\n        break"
+  },
+  {
+   "t": 385.72,
+   "name": "6: typed"
+  },
+  {
+   "t": 390.87,
+   "name": "6: run"
+  },
+  {
+   "t": 394.07,
+   "name": "6: window"
+  },
+  {
+   "t": 401.37,
+   "name": "6: sent"
+  },
+  {
+   "t": 403.37,
+   "name": "6: phone",
+   "when": "11:05:32"
+  },
+  {
+   "t": 411.07,
+   "name": "6: seen",
+   "messages": 1,
+   "photos": 1
+  },
+  {
+   "t": 414.1,
+   "name": "6: closed"
+  },
+  {
+   "t": 414.1,
+   "name": "6: whole"
+  },
+  {
+   "t": 419.28,
+   "name": "the end"
+  }
+ ],
+ "size": [
+  1920,
+  1080
+ ],
+ "final_code": "import time\n\nfrom ultralytics import YOLO\n\nfrom camera import Camera, show\nfrom send import send\n\nmodel = YOLO(\"yolo26s.pt\")\ncamera = Camera(\"http://127.0.0.1:8080/video\")\nlast = 0\nseen = 0\n\nwhile True:\n    picture = camera.read()\n    result = model(picture, classes=[0], conf=0.5, verbose=False)[0]\n    people = len(result.boxes)\n    if people:\n        seen = seen + 1\n    else:\n        seen = 0\n    now = time.time()\n    if seen > 10 and now - last > 20:\n        name = time.strftime(\"photos/%H-%M-%S.jpg\")\n        result.save(name)\n        send(f\"{people} at the door\", name)\n        last = now\n    if not show(result.plot(), f\"{people} at the door\"):\n        break"
+}
