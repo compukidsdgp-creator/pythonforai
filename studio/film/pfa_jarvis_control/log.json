@@ -1,0 +1,706 @@
+{
+ "when": "2027-01-02",
+ "events": [
+  {
+   "t": -1.0,
+   "name": "beep"
+  },
+  {
+   "t": 6.87,
+   "name": "0: folder"
+  },
+  {
+   "t": 11.95,
+   "name": "0: start"
+  },
+  {
+   "t": 19.18,
+   "name": "0: hears"
+  },
+  {
+   "t": 26.16,
+   "name": "0: ready"
+  },
+  {
+   "t": 40.57,
+   "name": "a: run"
+  },
+  {
+   "t": 44.56,
+   "name": "a: listens"
+  },
+  {
+   "t": 44.56,
+   "name": "a1: question",
+   "text": "जार्विस, मेरा रिज़्यूमे खोलो।"
+  },
+  {
+   "t": 47.5,
+   "name": "a1: question ends"
+  },
+  {
+   "t": 53.62,
+   "name": "a1: window",
+   "titles": [
+    "Resume.pdf - Profile 1 - Microsoft​ Edge"
+   ]
+  },
+  {
+   "t": 53.84,
+   "name": "a1: answers"
+  },
+  {
+   "t": 56.13,
+   "name": "a1: answered",
+   "said": [
+    {
+     "who": "You",
+     "text": "जार्विस मेरा रिज़्यूमे खोलो"
+    },
+    {
+     "who": "Jarvis",
+     "text": "मिल गया, खोल रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "t": 56.13,
+   "name": "a1: seen"
+  },
+  {
+   "t": 63.31,
+   "name": "a2: question",
+   "text": "जार्विस, बारिश वाला गाना चलाओ।"
+  },
+  {
+   "t": 66.29,
+   "name": "a2: question ends"
+  },
+  {
+   "t": 73.68,
+   "name": "a2: window",
+   "titles": [
+    "Windows Media Player Legacy",
+    "Default IME"
+   ]
+  },
+  {
+   "t": 76.43,
+   "name": "a2: answers"
+  },
+  {
+   "t": 78.73,
+   "name": "a2: answered",
+   "said": [
+    {
+     "who": "You",
+     "text": "जार्विस बारिश वाला गाना चलाओ"
+    },
+    {
+     "who": "Jarvis",
+     "text": "मिल गया, खोल रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "t": 78.73,
+   "name": "a2: seen"
+  },
+  {
+   "t": 86.9,
+   "name": "a3: question",
+   "text": "जार्विस, कैलकुलेटर खोलो।"
+  },
+  {
+   "t": 89.37,
+   "name": "a3: question ends"
+  },
+  {
+   "t": 95.16,
+   "name": "a3: window",
+   "titles": [
+    "Calculator"
+   ]
+  },
+  {
+   "t": 95.17,
+   "name": "a3: answers"
+  },
+  {
+   "t": 97.35,
+   "name": "a3: answered",
+   "said": [
+    {
+     "who": "You",
+     "text": "जार्विस कैलकुलेटर खोलो"
+    },
+    {
+     "who": "Jarvis",
+     "text": "कैलकुलेटर खोल रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "t": 97.35,
+   "name": "a3: seen"
+  },
+  {
+   "t": 105.24,
+   "name": "jarvis closed"
+  },
+  {
+   "t": 112.73,
+   "name": "1n: run"
+  },
+  {
+   "t": 117.65,
+   "name": "1: typing"
+  },
+  {
+   "t": 122.51,
+   "name": "saved",
+   "code": "import os\n\nos.startfile(\"notepad.exe\")"
+  },
+  {
+   "t": 122.51,
+   "name": "1: typed"
+  },
+  {
+   "t": 125.47,
+   "name": "1: run"
+  },
+  {
+   "t": 127.06,
+   "name": "1: window",
+   "titles": [
+    "Untitled - Notepad"
+   ]
+  },
+  {
+   "t": 127.06,
+   "name": "1: seen"
+  },
+  {
+   "t": 136.18,
+   "name": "2: typing"
+  },
+  {
+   "t": 157.19,
+   "name": "saved",
+   "code": "import os\n\nAPPS = {\"नोटपैड\": \"notepad.exe\", \"कैलकुलेटर\": \"calc.exe\", \"पेंट\": \"mspaint.exe\"}\n\n\ndef do(text):\n    for name in APPS:\n        if name in text:\n            os.startfile(APPS[name])\n            return name + \" खोल रहा हूँ।\"\n\n\nprint(do(\"पेंट खोलो\"))"
+  },
+  {
+   "t": 157.19,
+   "name": "2: typed"
+  },
+  {
+   "t": 161.32,
+   "name": "2: run"
+  },
+  {
+   "t": 163.45,
+   "name": "2: window",
+   "titles": [
+    "Untitled - Paint"
+   ]
+  },
+  {
+   "t": 163.46,
+   "name": "2: seen"
+  },
+  {
+   "t": 172.65,
+   "name": "3: typing"
+  },
+  {
+   "t": 178.9,
+   "name": "saved",
+   "code": "import os\n\nAPPS = {\"नोटपैड\": \"notepad.exe\", \"कैलकुलेटर\": \"calc.exe\", \"पेंट\": \"mspaint.exe\"}\n\n\ndef do(text):\n    for name in APPS:\n        if name in text:\n            os.startfile(APPS[name])\n            return name + \" खोल रहा हूँ।\"\n"
+  },
+  {
+   "t": 178.9,
+   "name": "3: typed"
+  },
+  {
+   "t": 182.97,
+   "name": "3j: run"
+  },
+  {
+   "t": 187.83,
+   "name": "3j: typing"
+  },
+  {
+   "t": 205.6,
+   "name": "saved",
+   "code": "import ears\nimport face\nimport mouth\nimport my_hands\nimport webbrowser\nfrom datetime import datetime\n\nears.HINT = \"जार्विस, नोटपैड खोलो। रिज़्यूमे खोलो।\"\n\nwhile True:\n    text = ears.listen()\n    face.show(\"You\", text)\n\n    if \"समय\" in text or \"टाइम\" in text:\n        now = datetime.now()\n        answer = f\"अभी {now.hour} बजकर {now.minute} मिनट हुए हैं।\"\n    elif \"यूट्यूब\" in text:\n        webbrowser.open(\"https://www.youtube.com\")\n        answer = \"यूट्यूब खोल रहा हूँ।\"\n    else:\n        answer = my_hands.do(text) or \"यह मुझे अभी नहीं आता।\"\n\n    face.show(\"Jarvis\", answer)\n    mouth.say(answer)\n"
+  },
+  {
+   "t": 205.6,
+   "name": "3j: typed"
+  },
+  {
+   "t": 209.76,
+   "name": "3: run"
+  },
+  {
+   "t": 213.7,
+   "name": "3: listens"
+  },
+  {
+   "t": 213.7,
+   "name": "3a: question",
+   "text": "जार्विस, नोटपैड खोलो।"
+  },
+  {
+   "t": 215.85,
+   "name": "3a: question ends"
+  },
+  {
+   "t": 221.37,
+   "name": "3a: window",
+   "titles": [
+    "Untitled - Notepad"
+   ]
+  },
+  {
+   "t": 221.48,
+   "name": "3a: answers"
+  },
+  {
+   "t": 223.81,
+   "name": "3a: answered",
+   "said": [
+    {
+     "who": "You",
+     "text": "जार्विस नोटपैड खोलो"
+    },
+    {
+     "who": "Jarvis",
+     "text": "नोटपैड खोल रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "t": 223.81,
+   "name": "3a: seen"
+  },
+  {
+   "t": 230.98,
+   "name": "3b: question",
+   "text": "जार्विस, नोटपैड मत खोलो।"
+  },
+  {
+   "t": 233.39,
+   "name": "3b: question ends"
+  },
+  {
+   "t": 238.73,
+   "name": "3b: window",
+   "titles": [
+    "Untitled - Notepad"
+   ]
+  },
+  {
+   "t": 238.88,
+   "name": "3b: answers"
+  },
+  {
+   "t": 241.18,
+   "name": "3b: answered",
+   "said": [
+    {
+     "who": "You",
+     "text": "जार्विस नोटपैड मत खोलो"
+    },
+    {
+     "who": "Jarvis",
+     "text": "नोटपैड खोल रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "t": 241.18,
+   "name": "3b: seen"
+  },
+  {
+   "t": 251.05,
+   "name": "jarvis closed"
+  },
+  {
+   "t": 256.39,
+   "name": "4n: run"
+  },
+  {
+   "t": 261.24,
+   "name": "4: typing"
+  },
+  {
+   "t": 281.58,
+   "name": "saved",
+   "code": "import os\n\nAPPS = {\"नोटपैड\": \"notepad.exe\", \"कैलकुलेटर\": \"calc.exe\", \"पेंट\": \"mspaint.exe\"}\nOPEN = [\"खोलो\", \"खुलो\", \"दिखाओ\", \"चलाओ\"]\nNO = [\"मत\", \"नहीं\"]\n\n\ndef do(text):\n    if not any(word in text for word in OPEN):\n        return None\n    if any(word in text.split() for word in NO):\n        return \"ठीक है, नहीं खोलता।\"\n    for name in APPS:\n        if name in text:\n            os.startfile(APPS[name])\n            return name + \" खोल रहा हूँ।\"\n"
+  },
+  {
+   "t": 281.58,
+   "name": "4: typed"
+  },
+  {
+   "t": 285.71,
+   "name": "4: run"
+  },
+  {
+   "t": 289.77,
+   "name": "4: listens"
+  },
+  {
+   "t": 289.77,
+   "name": "4a: question",
+   "text": "जार्विस, नोटपैड मत खोलो।"
+  },
+  {
+   "t": 292.13,
+   "name": "4a: question ends"
+  },
+  {
+   "t": 298.91,
+   "name": "4a: answers"
+  },
+  {
+   "t": 301.26,
+   "name": "4a: answered",
+   "said": [
+    {
+     "who": "You",
+     "text": "जार्विस नोटपैड मत खोलो"
+    },
+    {
+     "who": "Jarvis",
+     "text": "ठीक है, नहीं खोलता।"
+    }
+   ]
+  },
+  {
+   "t": 301.26,
+   "name": "4a: seen"
+  },
+  {
+   "t": 306.35,
+   "name": "4b: question",
+   "text": "जार्विस, नोटपैड खोलो।"
+  },
+  {
+   "t": 308.44,
+   "name": "4b: question ends"
+  },
+  {
+   "t": 313.91,
+   "name": "4b: window",
+   "titles": [
+    "Untitled - Notepad"
+   ]
+  },
+  {
+   "t": 314.01,
+   "name": "4b: answers"
+  },
+  {
+   "t": 316.3,
+   "name": "4b: answered",
+   "said": [
+    {
+     "who": "You",
+     "text": "जार्विस नोटपैड खोलो"
+    },
+    {
+     "who": "Jarvis",
+     "text": "नोटपैड खोल रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "t": 316.3,
+   "name": "4b: seen"
+  },
+  {
+   "t": 324.18,
+   "name": "jarvis closed"
+  },
+  {
+   "t": 327.68,
+   "name": "5: typing"
+  },
+  {
+   "t": 344.2,
+   "name": "saved",
+   "code": "import os\nimport my_files\n\nAPPS = {\"नोटपैड\": \"notepad.exe\", \"कैलकुलेटर\": \"calc.exe\", \"पेंट\": \"mspaint.exe\"}\nOPEN = [\"खोलो\", \"खुलो\", \"दिखाओ\", \"चलाओ\"]\nNO = [\"मत\", \"नहीं\"]\n\n\ndef do(text):\n    if not any(word in text for word in OPEN):\n        return None\n    if any(word in text.split() for word in NO):\n        return \"ठीक है, नहीं खोलता।\"\n    for name in APPS:\n        if name in text:\n            os.startfile(APPS[name])\n            return name + \" खोल रहा हूँ।\"\n    for file in my_files.all_files():\n        if file.stem in text:\n            os.startfile(file)\n            return \"मिल गया, खोल रहा हूँ।\"\n"
+  },
+  {
+   "t": 344.2,
+   "name": "5: typed"
+  },
+  {
+   "t": 348.41,
+   "name": "5: run"
+  },
+  {
+   "t": 352.7,
+   "name": "5: listens"
+  },
+  {
+   "t": 352.7,
+   "name": "5a: question",
+   "text": "जार्विस, मेरा रिज़्यूमे खोलो।"
+  },
+  {
+   "t": 355.58,
+   "name": "5a: question ends"
+  },
+  {
+   "t": 363.71,
+   "name": "5a: answers"
+  },
+  {
+   "t": 366.31,
+   "name": "5a: answered",
+   "said": [
+    {
+     "who": "You",
+     "text": "जार्विस मेरा रिज़्यूमे खोलो"
+    },
+    {
+     "who": "Jarvis",
+     "text": "यह मुझे अभी नहीं आता।"
+    }
+   ]
+  },
+  {
+   "t": 366.31,
+   "name": "5a: seen"
+  },
+  {
+   "t": 374.11,
+   "name": "jarvis closed"
+  },
+  {
+   "t": 377.62,
+   "name": "6: typing"
+  },
+  {
+   "t": 392.12,
+   "name": "saved",
+   "code": "import os\nimport my_files\nimport sounds\n\nAPPS = {\"नोटपैड\": \"notepad.exe\", \"कैलकुलेटर\": \"calc.exe\", \"पेंट\": \"mspaint.exe\"}\nOPEN = [\"खोलो\", \"खुलो\", \"दिखाओ\", \"चलाओ\"]\nNO = [\"मत\", \"नहीं\"]\n\n\ndef do(text):\n    if not any(word in text for word in OPEN):\n        return None\n    if any(word in text.split() for word in NO):\n        return \"ठीक है, नहीं खोलता।\"\n    for name in APPS:\n        if sounds.same(text, name):\n            os.startfile(APPS[name])\n            return name + \" खोल रहा हूँ।\"\n    for file in my_files.all_files():\n        if sounds.same(text, file.stem):\n            os.startfile(file)\n            return \"मिल गया, खोल रहा हूँ।\"\n"
+  },
+  {
+   "t": 392.12,
+   "name": "6: typed"
+  },
+  {
+   "t": 396.3,
+   "name": "6: run"
+  },
+  {
+   "t": 400.32,
+   "name": "6: listens"
+  },
+  {
+   "t": 400.32,
+   "name": "6a: question",
+   "text": "जार्विस, मेरा रिज़्यूमे खोलो।"
+  },
+  {
+   "t": 403.19,
+   "name": "6a: question ends"
+  },
+  {
+   "t": 409.17,
+   "name": "6a: window",
+   "titles": [
+    "Resume.pdf - Profile 1 - Microsoft​ Edge"
+   ]
+  },
+  {
+   "t": 409.53,
+   "name": "6a: answers"
+  },
+  {
+   "t": 411.87,
+   "name": "6a: answered",
+   "said": [
+    {
+     "who": "You",
+     "text": "जार्विस मेरा रिज़्यूमे खोलो"
+    },
+    {
+     "who": "Jarvis",
+     "text": "मिल गया, खोल रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "t": 411.87,
+   "name": "6a: seen"
+  },
+  {
+   "t": 420.04,
+   "name": "6b: question",
+   "text": "जार्विस, बारिश वाला गाना चलाओ।"
+  },
+  {
+   "t": 422.97,
+   "name": "6b: question ends"
+  },
+  {
+   "t": 428.65,
+   "name": "6b: window",
+   "titles": [
+    "Windows Media Player Legacy",
+    "Windows Media Player Legacy",
+    "Windows Media Player Legacy",
+    "Windows Media Player Legacy",
+    "Default IME"
+   ]
+  },
+  {
+   "t": 430.17,
+   "name": "6b: answers"
+  },
+  {
+   "t": 432.48,
+   "name": "6b: answered",
+   "said": [
+    {
+     "who": "You",
+     "text": "जार्विस बारिश वाला गाना चलाओ"
+    },
+    {
+     "who": "Jarvis",
+     "text": "मिल गया, खोल रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "t": 432.48,
+   "name": "6b: seen"
+  },
+  {
+   "t": 441.91,
+   "name": "6c: question",
+   "text": "जार्विस, बिजली का बिल दिखाओ।"
+  },
+  {
+   "t": 444.67,
+   "name": "6c: question ends"
+  },
+  {
+   "t": 450.58,
+   "name": "6c: window",
+   "titles": [
+    "Bijli_Bill_January.pdf - Profile 1 - Microsoft​ Edge"
+   ]
+  },
+  {
+   "t": 450.84,
+   "name": "6c: answers"
+  },
+  {
+   "t": 453.14,
+   "name": "6c: answered",
+   "said": [
+    {
+     "who": "You",
+     "text": "जार्विस बिजली का बिल दिखाओ"
+    },
+    {
+     "who": "Jarvis",
+     "text": "मिल गया, खोल रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "t": 453.14,
+   "name": "6c: seen"
+  },
+  {
+   "t": 461.33,
+   "name": "6d: question",
+   "text": "जार्विस, अभी समय क्या हुआ है?"
+  },
+  {
+   "t": 464.06,
+   "name": "6d: question ends"
+  },
+  {
+   "t": 470.19,
+   "name": "6d: answers"
+  },
+  {
+   "t": 473.61,
+   "name": "6d: answered",
+   "said": [
+    {
+     "who": "You",
+     "text": "जार्विस अभी समय क्या हुआ है"
+    },
+    {
+     "who": "Jarvis",
+     "text": "अभी 22 बजकर 19 मिनट हुए हैं।"
+    }
+   ]
+  },
+  {
+   "t": 473.61,
+   "name": "6d: seen"
+  },
+  {
+   "t": 477.7,
+   "name": "6e: question",
+   "text": "जार्विस, मेरी मार्कशीट खोलो।"
+  },
+  {
+   "t": 480.53,
+   "name": "6e: question ends"
+  },
+  {
+   "t": 486.09,
+   "name": "6e: answers"
+  },
+  {
+   "t": 488.69,
+   "name": "6e: answered",
+   "said": [
+    {
+     "who": "You",
+     "text": "जार्विस मेरी मार्कशीट खोलो"
+    },
+    {
+     "who": "Jarvis",
+     "text": "यह मुझे अभी नहीं आता।"
+    }
+   ]
+  },
+  {
+   "t": 488.69,
+   "name": "6e: seen"
+  },
+  {
+   "t": 493.5,
+   "name": "jarvis closed"
+  },
+  {
+   "t": 500.17,
+   "name": "c: run"
+  },
+  {
+   "t": 505.56,
+   "name": "c: result"
+  },
+  {
+   "t": 515.81,
+   "name": "the end"
+  }
+ ],
+ "size": [
+  1920,
+  1080
+ ],
+ "final_code": "import os\nimport my_files\nimport sounds\n\nAPPS = {\"नोटपैड\": \"notepad.exe\", \"कैलकुलेटर\": \"calc.exe\", \"पेंट\": \"mspaint.exe\"}\nOPEN = [\"खोलो\", \"खुलो\", \"दिखाओ\", \"चलाओ\"]\nNO = [\"मत\", \"नहीं\"]\n\n\ndef do(text):\n    if not any(word in text for word in OPEN):\n        return None\n    if any(word in text.split() for word in NO):\n        return \"ठीक है, नहीं खोलता।\"\n    for name in APPS:\n        if sounds.same(text, name):\n            os.startfile(APPS[name])\n            return name + \" खोल रहा हूँ।\"\n    for file in my_files.all_files():\n        if sounds.same(text, file.stem):\n            os.startfile(file)\n            return \"मिल गया, खोल रहा हूँ।\"\n"
+}
