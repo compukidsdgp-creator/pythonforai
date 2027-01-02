@@ -112,18 +112,10 @@ def lesson():
     reload()
     see("2: still", 4, text=js(PAGE))
     need("3 cotton")
-    # 3 the next step and the day. The old file has only two columns
+    # 3 the next step and the day
     step("3")
     terminal()
     key("f12", 4)
-    db.exists() and command("del diary.db", "3d")
-    begin = time.time()
-    while db.exists():
-        if time.time() - begin > 8:
-            subprocess.run(["taskkill", "/F", "/IM", "streamlit.exe"], capture_output=True)
-            raise SystemExit("diary.db is locked")
-        time.sleep(.2)
-    time.sleep(1)
     command("python practice.py", "3p")
     time.sleep(2)
     reload()

@@ -14,7 +14,6 @@ BUILD
   Practice data:   python practice.py             (eight invented customers, the days are counted from today)
   Test it:         python check_me.py             (6 of 7: your diary is right. 7 of 7: you solved the challenge, too)
   Stuck?           The finished file of every step is in the folder "steps".
-  After step 2 the table gets two more columns. Delete diary.db once: the program makes a new one.
   The first start of streamlit may ask for an email address: leave it empty and press Enter.
 
 THE MORNING MESSAGE
@@ -27,7 +26,7 @@ THE MORNING MESSAGE
 
 THE USUAL PROBLEMS
   1. 'streamlit' is not recognized:         python -m streamlit run my_diary.py
-  2. table orders has 2 columns but 4 values were supplied, or no such column: step:   delete diary.db
+  2. no such column, or has 2 columns but 4 values:   stop the page (Ctrl + C), delete diary.db, start again
   3. Saved, but gone after a restart:       db.commit() is missing
   4. database is locked:                    close the program that shows diary.db, and try again
   5. IndentationError:                      lines inside if, else and for stand 4 spaces further in
