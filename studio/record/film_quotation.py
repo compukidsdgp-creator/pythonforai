@@ -71,9 +71,14 @@ def cell(row, text):
     q = js("devicePixelRatio")
     at = round(x + w * .8), round(y + (35 * row + 17) * q)
     click(*at)
+    time.sleep(.15)
+    click(*at)
     time.sleep(.8)
     event(f"cell {row}", text=text)
-    write(text, 2)
+    key("ctrl+a", .3)
+    for c in text:
+        write(c)
+        time.sleep(.3)
     key("enter", 2)
 
 
