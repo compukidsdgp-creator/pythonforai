@@ -87,71 +87,71 @@
    "The wrong answer, very polite"
   ],
   [
-   25,
+   26,
    "See it working"
   ],
   [
-   43,
+   45,
    "Get ready"
   ],
   [
-   62,
+   65,
    "Step 1: one answer"
   ],
   [
-   83,
+   87,
    "The complete flow"
   ],
   [
-   101,
+   105,
    "Step 2: your answers"
   ],
   [
-   134,
+   142,
    "Step 3: the AI picks"
   ],
   [
-   167,
+   175,
    "The torn kurta"
   ],
   [
-   191,
+   201,
    "Step 4: a person, first"
   ],
   [
-   223,
+   236,
    "Step 5: stop means stop"
   ],
   [
-   256,
+   270,
    "Is it really right?"
   ],
   [
-   271,
+   287,
    "Step 6: the official door"
   ],
   [
-   314,
+   332,
    "What does it cost?"
   ],
   [
-   338,
+   358,
    "If it does not work"
   ],
   [
-   352,
+   372,
    "Two messages from the inside"
   ],
   [
-   372,
+   392,
    "Another shop"
   ],
   [
-   397,
+   419,
    "Your turn"
   ],
   [
-   420,
+   444,
    "The next step"
   ]
  ],
@@ -162,5 +162,5 @@
  "turn": "START brings a silent customer back. Where must the new lines stand?",
  "share": "A shop bot that answers in the owner’s words and calls a person for a complaint: ",
  "needs": "VS Code, Python 3.12, Ollama (all free)",
- "seconds": 437
+ "seconds": 463
 }
