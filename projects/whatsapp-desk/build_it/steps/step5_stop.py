@@ -7,7 +7,7 @@ ANSWERS = {
     "delivery": "We deliver inside the city in 2 days, for 40.",
     "exchange": "You can exchange within 7 days, with the bill.",
 }
-TROUBLE = ["fata", "phata", "torn", "refund", "paise wapas", "complaint"]
+TROUBLE = ["fata", "phata", "torn", "refund", "paise wapas", "nahi aaya", "complaint"]
 QUIET = set()
 
 
