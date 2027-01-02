@@ -45,6 +45,6 @@ Start the teacher's voice (myvoice.yml) first: it needs about 40 minutes.
 
 **App Pad is online since 1 Jan, 10:35 PM** (owner's yes, 10:28 PM): pythonforai.in/pad.
 
-**Open at 2 Jan, 7 PM:** claude_cronjob is in the render. Next: jarvis_control (goes on with my_jarvis.py, the outro of claude_cronjob promises it), business remakes. Wishes for the owner: try person_alert once with an old Android phone; try the cron-job.org steps once with a free account.
+**Open at 2 Jan, 7 PM:** claude_cronjob is complete (render, reels, tracks, admin). Next: jarvis_control (goes on with my_jarvis.py, the outro of claude_cronjob promises it), business remakes. Wishes for the owner: try person_alert once with an old Android phone; try the cron-job.org steps once with a free account.
 **Credit (owner, 2 Jan, 5:56 AM): 24%.** Pace: about 55% by Sunday night, 75 to 80% by Monday 7 PM, 95% by Wednesday 9:30 PM. More than one video in a slot.
 **Thumbnails:** with his picture in all finished videos (`studio/owner_thumbs.py`). Every new video: one line there, and the cold viewer test (plan/thumbnails.md).
