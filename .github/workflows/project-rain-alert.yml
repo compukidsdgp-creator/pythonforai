@@ -18,7 +18,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt pytest
-      - run: pytest -q
+      - run: pytest -q --ignore=build_it
+      - run: sudo apt-get install -y -q xvfb python3-tk >/dev/null; cd build_it && REAL_WEATHER=1 xvfb-run -a python -m pytest -q -s -k "not seed"
       - name: Try the real weather service (sends nothing)
         run: |
           for c in Kolkata Mumbai Singapore London; do echo "== $c"; CITY="$c" python check.py --dry-run; done
@@ -35,6 +36,7 @@ jobs:
               print("SHIFT GMT", f"{h:02}:00", G[f"{day}T{h:02}:00"], "| IST", f"{h+5:02}:00", A[f"{day}T{h+5:02}:00"], f"{h+6:02}:00", A[f"{day}T{h+6:02}:00"])
           E
       - name: Tell me on Telegram
+        if: github.event_name == 'push'
         env:
           BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

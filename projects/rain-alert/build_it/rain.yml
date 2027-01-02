@@ -1,0 +1,18 @@
+# The clock on GitHub. In your repository this file must be here:  .github/workflows/rain.yml
+name: Rain alert
+on:
+  schedule:
+    - cron: "17 1 * * *"          # 1:17 in London is 6:47 AM in India
+  workflow_dispatch:              # the button "Run workflow"
+jobs:
+  rain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests
+      - run: python my_rain.py
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}

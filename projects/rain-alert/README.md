@@ -1,5 +1,13 @@
 # Rain Alert: Open-Meteo → GitHub Actions → Telegram
 
+## Build it yourself: the kit of the video
+The folder [`build_it`](build_it) is for beginners: you type one file, 20 lines, step by step. No account and no key until the last step.
+```
+python my_rain.py       # your program: the city, the hours, the message
+python check_me.py      # is it right? It brings an invented sky
+```
+Start with `build_it/READ_ME_FIRST.txt`. Below is the larger version with a dashboard.
+
 Every morning GitHub checks the forecast for your city. If rain is likely in the next 12 hours, your Telegram bot tells you when.
 Your laptop can stay off. There is also a small Streamlit dashboard.
 Free tools only: Python, the Open-Meteo weather API (no key), GitHub Actions and your own Telegram bot.

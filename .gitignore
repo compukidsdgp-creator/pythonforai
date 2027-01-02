@@ -14,3 +14,4 @@ studio/private/
 projects/morning-excel-report/build_it/my_report.py
 projects/morning-excel-report/build_it/report.xlsx
 projects/phone-distraction/build_it/my_focus.py
+projects/rain-alert/build_it/my_rain.py

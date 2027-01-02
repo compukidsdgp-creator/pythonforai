@@ -1,0 +1,18 @@
+THE PROMPTS                                      Python for AI
+
+The free chat on claude.ai is enough. Another AI chat works, too. Your answer will look different from ours.
+
+1  THE PLACES (places.py is an answer to a prompt like this)
+   Write one file places.py with one function find(name). It asks the free geocoding service of Open-Meteo and gives a dict with latitude and longitude.
+   No internet, or no such place: say in one sentence what I must do.
+
+2  ANOTHER QUESTION FOR THE SKY
+   I ask https://api.open-meteo.com/v1/forecast with Python requests. Which word do I write for hourly when I want to know the heat that people feel, the wind or the UV index?
+   Give me only the word, and one line of Python.
+
+3  WHEN YOU ARE STUCK
+   I am a beginner. Here is my program and the red message. Explain the mistake in two short sentences.
+   Show me only the line that I must change, not a new program.
+   (paste my_rain.py and the last line of the message here)
+
+Never paste a token into an AI chat.
