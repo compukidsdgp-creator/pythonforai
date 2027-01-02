@@ -1,0 +1,14 @@
+The Hindi words of this lesson, to copy (the file my_hands.py is made by you):
+
+नोटपैड
+कैलकुलेटर
+पेंट
+ खोल रहा हूँ।
+पेंट खोलो
+खोलो
+दिखाओ
+चलाओ
+मत
+नहीं
+ठीक है, नहीं खोलता।
+मिल गया, खोल रहा हूँ।
