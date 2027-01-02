@@ -47,7 +47,11 @@
       2,
       3
     ],
-    "pfa_claude_cronjob": [],
+    "pfa_claude_cronjob": [
+      1,
+      2,
+      3
+    ],
     "pfa_free_website": [
       1,
       2,
