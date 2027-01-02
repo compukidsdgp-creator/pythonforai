@@ -172,11 +172,11 @@
    1.8
   ],
   "refuse": [
-   "four+23.3",
+   "four+7.9",
    [
-    1200,
-    110,
-    720,
+    0,
+    0,
+    1240,
     820
    ],
    1.8
@@ -356,7 +356,7 @@
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "Who today?",
+    "Who do I call today?",
     "One next step",
     "No day? Not saved",
     "One question",

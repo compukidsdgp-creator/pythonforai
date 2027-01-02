@@ -41,10 +41,23 @@ def listing(file, a, old=None, first=0, last=99, more=""):
     lines = list(enumerate((KIT / file).read_text(encoding="utf-8").rstrip("\n").split("\n"), 1))[max(0, first - 1):last]
     was = (KIT / old).read_text(encoding="utf-8").split("\n") if old else None
     new = lambda x: ' class="nw"' if was is not None and x.strip() and x not in was else ""
-    return f'<div class="whole py{" small" if len(lines) > 22 else ""}" style="z-index:11;{more}" {a}><div class="ln">{"".join(f"{i}<br>" for i, _ in lines)}</div><div>{"".join(f"<div{new(x)}>{colour(x) or "&nbsp;"}</div>" for _, x in lines)}</div></div>'
+    small = len(lines) > 22
+    px = min(30 if small else 33, int(1700 / (.6 * max(len(x) for _, x in lines))))           # the longest line must fit
+    return f'<div class="whole py{" small" if small else ""}" style="z-index:11;--px:{px}px;{more}" {a}><div class="ln">{"".join(f"{i}<br>" for i, _ in lines)}</div><div>{"".join(f"<div{new(x)}>{colour(x) or "&nbsp;"}</div>" for _, x in lines)}</div></div>'
 
 
 typing = lambda sid, line, file, old=None, **k: listing(file, g(line, d=round(LEN[sid, line] - .3, 2)), old, more="width:1920px!important", **k)
+
+
+def PT_(file):
+    """The box "Pause and type" in the first corner on the right where no line of this step stands."""
+    x = (HERE.parent / KIT / file).read_text(encoding="utf-8").rstrip("\n").split("\n")
+    top, high, px = (18, 34, 30) if len(x) > 22 else (26, 39, 33)
+    px = min(px, int(1700 / (.6 * max(map(len, x)))))
+    for y in (770, 40, 180, 320, 460, 600):
+        if all(150 + .6 * px * len(t) < 1240 for i, t in enumerate(x) if y - high < top + i * high < y + 180):
+            return pause("Pause and type", f"z-index:13;bottom:auto;right:60px;top:{y}px")
+    return pause("Pause and type", "z-index:13")
 st = lambda n: "steps/" + next(p.name for p in (KIT / "steps").glob(f"step{n}_*.py"))
 PT = pause("Pause and type", "z-index:13")
 
@@ -65,14 +78,14 @@ S.append(scene("ready", full("ready", piece("ready", 0, at("0: folder") - .5, at
 
 # ---- step 1
 S.append(scene("one", left("one", piece("one", 0, at("1: typing"), at("1: typed"), CODE)) + full("one", piece("one", 1, at("1: run") - 1, at("1: window"), ALL, share=(0, .55)) + piece("one", 1, at("1: window"), at("1: seen") + 2, None, share=(.55, .95)), g(1, d=0)) + n1(60, f"{mono('import os')}<br>talks to the computer", 0, "इम्पोर्ट", 1, CYA) + n1(240, f"{mono('os.startfile')}<br>= a double click", 0, "डबल", 1, YEL) + n1(420, "Mac, Linux: READ_ME_FIRST", 0, "खोलो", 1, "#7d93b5", 36) + note(60, "Ctrl + S, then Terminal › New Terminal", pop(1, "सेव"), CYA, x=1000, w=860, size=40) +
-    note(60, mono("python my_hands.py"), pop(1, "पाइथन"), YEL, x=1130, w=740, size=44) + note(180, "Notepad is open ✓", pop(1, "खुल"), GRN, x=1130, w=740, size=52) + typing("one", 1, st(1)) + PT, 1))
+    note(60, mono("python my_hands.py"), pop(1, "पाइथन"), YEL, x=1130, w=740, size=44) + note(180, "Notepad is open ✓", pop(1, "खुल"), GRN, x=1130, w=740, size=52) + typing("one", 1, st(1)) + PT_(st(1)), 1))
 S.append(scene("flow", FL.map("flow", [(0, "आप", ["you"], []), (0, "कान", ["ears"], ["a"]), (0, "जार्विस", ["jar"], ["b"]), (0, "हाथों", ["hands"], ["c"]), (1, "सूची", ["apps"], ["d"]), (1, "फ़ाइलों", ["files"], ["e"]), (1, "मुँह", ["mouth"], ["f"])]), 1))
 
 # ---- step 2
 T2, T2E = at("2: typing"), at("2: typed")
 S.append(scene("two", FL.here("hands", "apps") + left("two", piece("two", 0, T2, T2 + (T2E - T2) * .42, CODE) + piece("two", 1, T2 + (T2E - T2) * .42, T2E, CODE)) + full("two", piece("two", 2, at("2: run") - 1, at("2: window"), ALL, share=(0, .5)) + piece("two", 2, at("2: window"), at("2: seen") + 2, None, share=(.5, .95)), g(2, d=0)) +
     n1(60, "left: the word you say", 0, "बाईं", 1, YEL, 42) + n1(170, "right: the real name of the app", 0, "दाईं", 1, CYA, 42) + n1(340, "copy Hindi from words.txt", 0, "कॉपी", 1, "#7d93b5", 38) + n1(60, f"{mono('def do(text):')}<br>the sentence goes in", 1, "डू", 2, GRN) + n1(240, f"{mono('if name in text:')}<br>is the word in it?", 1, "वाक्य में", 2, YEL) + n1(420, f"{mono('return')}<br>the answer comes back", 1, "रिटर्न", 2, CYA) +
-    note(60, "a test without a microphone", pop(2, "माइक"), YEL, x=1130, w=740, size=44) + note(180, "Paint is open ✓", pop(2, "पेंट खुल"), GRN, x=1130, w=740, size=52) + typing("two", 2, st(2), st(1)) + PT, 2))
+    note(60, "a test without a microphone", pop(2, "माइक"), YEL, x=1130, w=740, size=44) + note(180, "Paint is open ✓", pop(2, "पेंट खुल"), GRN, x=1130, w=740, size=52) + typing("two", 2, st(2), st(1)) + PT_(st(2)), 2))
 
 # ---- step 3
 S.append(scene("three", FL.here("ears", "jar", "hands") + left("three", piece("three", 0, at("3: typing"), at("3: typed"), CODE, share=(0, .4)) + piece("three", 0, at("3j: typing"), at("3j: typing") + (at("3j: typed") - at("3j: typing")) * .4, CODE, "ऊपर", share=(0, .28)) + piece("three", 1, at("3j: typing") + (at("3j: typed") - at("3j: typing")) * .4, at("3j: typed"), CODE, share=(0, .7))) +
@@ -87,7 +100,7 @@ S.append(scene("stuck", full("stuck", talk("stuck", 0, "3b") + hold(2, at("3b: a
 T4, T4E = at("4: typing"), at("4: typed")
 S.append(scene("four", FL.here("hands") + left("four", piece("four", 0, T4, T4 + (T4E - T4) * .33, CODE) + piece("four", 1, T4 + (T4E - T4) * .33, T4E, CODE, share=(0, .7))) + full("four", talk("four", 2, "4a") + hold(4, at("4a: answered") + 1.5, ALL), g(2, d=0)) +
     n1(60, f"{mono('OPEN')}<br>open, show, play", 0, "ओपन", 1, GRN) + n1(240, f"{mono('NO')}<br>मत, नहीं", 0, "नो,", 1, RED) + n1(60, "1. No opening word?<br>" + mono("return None"), 1, "खोलने", 2, GRN) + n1(240, "2. मत or नहीं?<br>Open nothing", 1, "मत या", 2, RED) + n1(420, f"{mono('text.split()')}<br>whole words: the मत in<br>क़िस्मत does not count", 1, "स्प्लिट", 2, CYA, 38) +
-    note(60, "He stops ✓", pop(3, d=LEAD), GRN, x=1130, w=740, size=56) + f'<div class="rule" {pop(4, "पहले")}><b>1</b> Is there a “no”? <b>2</b> Then the hands move</div>' + typing("four", 4, st(4), st(3)) + PT, 4))
+    note(60, "He stops ✓", pop(3, d=LEAD), GRN, x=1130, w=740, size=56) + f'<div class="rule" {pop(4, "पहले")}><b>1</b> Is there a “no”? <b>2</b> Then the hands move</div>' + typing("four", 4, st(4), st(3)) + PT_(st(4)), 4))
 
 # ---- step 5
 T5, T5E = at("5: typing"), at("5: typed")
@@ -99,7 +112,7 @@ S.append(scene("why", f'<div class="alph"><div class="al" {pop(0, "हिंद�
 
 # ---- step 6
 S.append(scene("six", FL.here("files") + left("six", piece("six", 0, at("6: typing"), at("6: typed"), CODE)) + full("six", talk("six", 1, "6a") + talk("six", 3, "6b", more=3.5) + hold(5, at("6b: answered") + 3, ALL), g(1, d=0)) + n1(60, f"{mono('import sounds')}<br>ready to use", 0, "साउंड्स", 1, CYA) + n1(240, "two lines with if change", 0, "दोनों इफ़", 1, YEL) + n1(360, f"{mono('sounds.same(')}<br>{mono('text, file.stem)')}<br>the same sound?", 0, "सेम", 1, GRN) +
-    note(60, "Resume.pdf ✓", pop(2, d=LEAD, u=3), GRN, x=1130, w=740, size=56) + note(60, "Barish.wav ✓ a song is a file, too", pop(4, d=LEAD), GRN, x=1130, w=740, size=46) + typing("six", 5, st(6), st(5)) + PT, 6))
+    note(60, "Resume.pdf ✓", pop(2, d=LEAD, u=3), GRN, x=1130, w=740, size=56) + note(60, "Barish.wav ✓ a song is a file, too", pop(4, d=LEAD), GRN, x=1130, w=740, size=46) + typing("six", 5, st(6), st(5)) + PT_(st(6)), 6))
 S.append(scene("check", FL.here("hands") + left("check", piece("check", 0, at("c: run") - .2, at("c: result") + .5, [0, 50, 980]) + hold(1, at("c: result") + 3, [0, 50, 980]), h=1010) + n1(60, mono("python check_me.py"), 0, "चेक", None, YEL, 46) + n1(190, "13 sentences.<br>Nothing is really opened", 0, "तेरह", None, CYA, 44) + n1(480, "6 of 7: your hands<br>are right", 1, "छह", None, GRN, 50) + n1(660, "7 = your challenge", 1, "सातवाँ", None, YEL, 46), 6))
 
 bug = lambda i, err, fix, a: f'<div class="bug" style="top:{235 + i * 146}px" {a}><b>{i + 1}</b><code>{err}</code><p>{fix}</p></div>'
@@ -116,7 +129,7 @@ S.append(scene("outro", f'<div class="end1" {pop(0, u=1)}>Giving hands is easy.<
     f'<div class="road" {pop(1)}><div class="stn ok"><b>✋</b><h3>Jarvis with hands</h3><p>apps, files, songs, and a stop</p></div><svg width="150" height="60" viewBox="0 0 150 60"><path d="M6 30H132M108 8L134 30L108 52" stroke="{YEL}" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="stn"><b>🏪</b><h3>A real shop</h3><p>Python sorts every enquiry</p></div></div>', 6))
 
 finish(f"""
-.note{{z-index:9}}.whole.py.small{{font-size:30px!important;line-height:34px!important;padding:18px 50px!important}}
+.note{{z-index:9}}.whole.py.small{{font-size:var(--px)!important;line-height:34px!important;padding:18px 50px!important}}
 .order{{position:absolute;left:60px;top:900px;z-index:12;background:#10203af8;border:6px solid {YEL};border-radius:28px;padding:16px 40px;font:800 50px Inter}}.order b{{color:{YEL}}}
 .stamp{{position:absolute;left:1180px;top:110px;z-index:12;background:{RED};color:#2a0c0c;font:900 84px 'Inter Display',Inter;border-radius:24px;padding:20px 50px;rotate:-4deg;box-shadow:0 24px 70px #000b}}
 .pair{{position:absolute;left:1120px;top:50px;width:760px;z-index:12;display:flex;align-items:center;gap:20px;background:#10203af8;border:5px solid {CYA};border-radius:28px;padding:22px 26px;box-sizing:border-box}}.pair span{{flex:1;font:600 32px Inter;color:#b7c7de}}.pair b{{display:block;font:800 40px/1.25 Inter,'Noto Sans Devanagari';color:#fff;margin-top:8px}}.pair i{{font:900 90px Inter;color:{YEL}}}
@@ -128,5 +141,5 @@ finish(f"""
 .shops{{position:absolute;left:120px;right:120px;top:640px;display:flex;gap:40px}}.shops span{{flex:1;background:#142746;border:5px solid #2c4570;border-radius:28px;padding:36px;text-align:center;font:800 56px Inter}}
 .aij{{position:absolute;inset:0 0 70px 0;background:#0b1424;z-index:10;padding:110px 160px}}.aij h3{{font:800 64px Inter}}.aij pre{{background:#181818;border-radius:28px;padding:50px;margin-top:50px;font:700 54px/1.7 JB;font-variant-ligatures:none}}.aij b{{color:{GRN}}}.aij pre small{{color:#7d93b5;font-size:40px}}.aij p{{font:700 48px JB;color:{YEL};margin-top:50px}}
 .chx{{position:absolute;left:60px;top:110px;width:1000px;box-sizing:border-box;z-index:12;background:#10203af8;border:6px solid {YEL};border-radius:34px;padding:40px 50px}}.chx h3{{font:900 66px Inter;color:{YEL}}}.chx p{{font:700 48px/1.4 Inter,'Noto Sans Devanagari';margin-top:26px;color:#dbe6f5}}.chx .ok{{color:{GRN}}}.chx small{{display:block;font:700 42px Inter;margin-top:30px;color:{CYA}}}
-.whole.py:not(.small){{font-size:33px!important;line-height:39px!important;padding:26px 50px!important}}.whole.py i{{font-style:normal}}.pS{{color:#ce9178}}.pK{{color:#c586c0}}.pN{{color:#b5cea8}}.whole.py .nw{{background:#58c17c2e;box-shadow:-14px 0 0 #58c17c,14px 0 0 #58c17c2e}}
+.whole.py:not(.small){{font-size:var(--px)!important;line-height:39px!important;padding:26px 50px!important}}.whole.py i{{font-style:normal}}.pS{{color:#ce9178}}.pK{{color:#c586c0}}.pN{{color:#b5cea8}}.whole.py .nw{{background:#58c17c2e;box-shadow:-14px 0 0 #58c17c,14px 0 0 #58c17c2e}}
 """)

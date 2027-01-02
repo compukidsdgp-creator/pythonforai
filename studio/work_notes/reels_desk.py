@@ -22,7 +22,7 @@ dict(n=2,kind="hook",title="The AI called a wrong number HOT 🔥 #shorts",text=
  screen=["AI: “hot customer!”","“Wrong number sorry”","hot?!","24 of 30 right","You decide","Not a buyer","Your click wins ✓","Full video + free code"],
  shots=[["hot"],["kabir"],["hot2"],["card"],["board"],["button"],["moved"],["phone"]]),
 dict(n=3,gap=.24,kind="trick",title="Which customer first? 📋 #shorts",text="A form, a file, a free AI on your own computer, and the phone of the shop rings for the right customer.",tags=["python","freelancing","ai","leadgeneration","streamlit"],
- say=["दस ग्राहक! पहले किसे फ़ोन करें?","यह फ़ॉर्म हर पूछताछ सेव करता है।","ग्राहक को जवाब उसी पल मिलता है।","फिर फ़्री ए-आई पढ़ता है, हॉट, वॉर्म या कोल्ड।","हॉट यानी, जल्दी ख़रीदना चाहता है। फ़ोन पर मैसेज।","और बोर्ड पर सब अपने क्रम से।","सब आपके कंप्यूटर पर, बिना किसी बिल के।",END],
+ say=["दस ग्राहक! पहले किसे फ़ोन करें?","फ़ॉर्म में लिखी हर बात सेव होती है।","ग्राहक को जवाब उसी पल मिलता है।","फिर फ़्री ए-आई पढ़ता है, हॉट, वॉर्म या कोल्ड।","हॉट यानी, जल्दी ख़रीदना चाहता है। फ़ोन पर मैसेज।","और बोर्ड पर सब अपने क्रम से।","सब आपके कंप्यूटर पर, बिना किसी बिल के।",END],
  screen=["Who comes first?","Every enquiry saved","Answered at once","hot, warm or cold","The phone rings","The board in order","Free, on your laptop","Full video + free code"],
  shots=[["board"],["form"],["fast"],["code3"],["phone"],["board2"],["flow"],["live"]])]
 json.dump(dict(id="pfa_lead_form",views=views,reels=rs),open(R/'studio/reels/pfa_lead_form.json','w'),ensure_ascii=False,indent=1)
