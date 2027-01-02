@@ -1,0 +1,28 @@
+import re
+
+from prices import PRICES
+
+
+def price(product, pieces):
+    for start, rupees in PRICES[product].items():
+        if pieces >= start:
+            each = rupees
+    return each
+
+
+def quote(items):
+    rows = []
+    for product, size, pieces in items:
+        together = sum(n for p, s, n in items if p == product)
+        each = price(product, together)
+        rows.append([product, size, pieces, each, pieces * each])
+    return rows, sum(row[4] for row in rows)
+
+
+def doubts(items, message):
+    said = [int(n) for n in re.findall(r"\d+", message)]
+    read = [pieces for product, size, pieces in items]
+    wrong = [f"{n} is not in the message" for n in read if n not in said]
+    if len(read) > 2 and max(read) * 2 == sum(read):
+        wrong.append(f"{max(read)}: is it the total? Then it is counted twice")
+    return wrong
