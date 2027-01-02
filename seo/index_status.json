@@ -11,7 +11,7 @@
   },
   "https://pythonforai.in/blog.html": {
    "checked": "2027-01-02",
-   "crawled": "2026-11-28",
+   "crawled": "2027-01-02",
    "ok": true,
    "state": "Submitted and indexed"
   },
@@ -83,7 +83,7 @@
   },
   "https://pythonforai.in/sandbox.html": {
    "checked": "2027-01-02",
-   "crawled": "2026-12-04",
+   "crawled": "2027-01-02",
    "ok": true,
    "state": "Submitted and indexed"
   },
@@ -101,7 +101,7 @@
   },
   "https://pythonforai.in/tools.html": {
    "checked": "2027-01-02",
-   "crawled": "2026-12-04",
+   "crawled": "2027-01-02",
    "ok": true,
    "state": "Submitted and indexed"
   }
