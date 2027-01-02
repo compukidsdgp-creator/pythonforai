@@ -328,5 +328,6 @@
   1920,
   1080
  ],
- "final_code": "import time\n\nfrom ultralytics import YOLO\n\nfrom camera import Camera, show\nfrom send import send\n\nmodel = YOLO(\"yolo26s.pt\")\ncamera = Camera(\"http://127.0.0.1:8080/video\")\nlast = 0\nseen = 0\n\nwhile True:\n    picture = camera.read()\n    result = model(picture, classes=[0], conf=0.5, verbose=False)[0]\n    people = len(result.boxes)\n    if people:\n        seen = seen + 1\n    else:\n        seen = 0\n    now = time.time()\n    if seen > 10 and now - last > 20:\n        name = time.strftime(\"photos/%H-%M-%S.jpg\")\n        result.save(name)\n        send(f\"{people} at the door\", name)\n        last = now\n    if not show(result.plot(), f\"{people} at the door\"):\n        break"
+ "final_code": "import time\n\nfrom ultralytics import YOLO\n\nfrom camera import Camera, show\nfrom send import send\n\nmodel = YOLO(\"yolo26s.pt\")\ncamera = Camera(\"http://127.0.0.1:8080/video\")\nlast = 0\nseen = 0\n\nwhile True:\n    picture = camera.read()\n    result = model(picture, classes=[0], conf=0.5, verbose=False)[0]\n    people = len(result.boxes)\n    if people:\n        seen = seen + 1\n    else:\n        seen = 0\n    now = time.time()\n    if seen > 10 and now - last > 20:\n        name = time.strftime(\"photos/%H-%M-%S.jpg\")\n        result.save(name)\n        send(f\"{people} at the door\", name)\n        last = now\n    if not show(result.plot(), f\"{people} at the door\"):\n        break",
+ "zero": 4.8
 }
