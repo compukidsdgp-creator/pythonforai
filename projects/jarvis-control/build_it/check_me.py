@@ -89,7 +89,7 @@ def results(here=HERE):
 
 
 def main(here=HERE):
-    print("\n  Checking my_hands.py with ten sentences. Nothing is really opened.\n")
+    print("\n  Checking my_hands.py with 13 sentences. Nothing is really opened.\n")
     done = []
     for what, ok, hint in results(here):
         done.append(bool(ok))
