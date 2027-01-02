@@ -25,6 +25,7 @@ Rules for every slot
 | excel_dash | kit + 34 tests | yes, take 5, Windows, LibreOffice | yes | yes, voice check fine | render started 2 Jan 12:00 AM, private Drive, reels follow by themselves | yes | independent reviewer: 5 must-fix and the should-fix points repaired. 7 steps and 30 lines (standard says 4 to 6 and 10 to 25): tell the owner on Monday |
 | xlookup | `projects/lookup-doctor/build_it`, 44 tests | take 2 (2 Jan, 1:10 AM), LibreOffice + VS Code, Windows | yes | yes, voice check fine | 2 Jan, about 2 AM, private Drive | yes | independent reviewer: 5 must-fix and 10 should-fix points, repaired. English and Bengali tracks. Waits for the owner |
 | excel_auto | `projects/morning-excel-report/build_it`, 49 tests | take 4 (2 Jan, 4:40 AM), Windows, real Task Scheduler | yes | yes, voice check fine | 2 Jan, 6 AM, private Drive, reels cut | yes | independent reviewer: 5 must-fix and 8 should-fix points, repaired, film taken again. English and Bengali tracks. Waits for the owner |
+| phone_distraction | `projects/phone-distraction/build_it`, 23 tests | take 1 (2 Jan, 6 AM), Windows; a sample video in the place of the webcam, the video says so | yes | yes, voice check fine | 2 Jan, 7:45 AM, private Drive | yes | independent reviewer: 5 must-fix and 10 should-fix points, repaired. English and Bengali tracks. Waits for the owner |
 
 Usage (owner's picture, 1 Jan 9:03 AM): week 16% used on day 2, reset Wed 6 Jan 9:30 PM; double usage ends 3 Jan. Aim: at most about 80% by Mon 4 Jan 7 PM. Keep tool output short; heavy work (film, script, review) before 3 Jan ends.
 
@@ -41,5 +42,6 @@ Start the teacher's voice (myvoice.yml) first: it needs about 40 minutes.
 
 **App Pad is online since 1 Jan, 10:35 PM** (owner's yes, 10:28 PM): pythonforai.in/pad.
 
-**Open at 2 Jan, 6:30 AM:** excel_auto is finished. Next: phone_distraction (new kit `projects/phone-distraction/build_it`; the Windows test computer has no webcam, so a sample video must take the place of the camera, and the video must say so).
-**Thumbnails:** plan/thumbnails.md. Sample shown; waits for his yes.
+**Open at 2 Jan, 7:45 AM:** look whether render, reels and tracks of phone_distraction are good. Next: weather_alert (kit `projects/rain-alert/build_it`), then person_alert, claude_cronjob, jarvis_control.
+**Credit (owner, 2 Jan, 5:56 AM): 24%.** Pace: about 55% by Sunday night, 75 to 80% by Monday 7 PM, 95% by Wednesday 9:30 PM. More than one video in a slot.
+**Thumbnails:** with his picture in all finished videos (`studio/owner_thumbs.py`). Every new video: one line there, and the cold viewer test (plan/thumbnails.md).
