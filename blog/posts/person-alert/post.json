@@ -6,7 +6,7 @@
  "dek": "Type 24 lines of Python. A model finds the person in the camera picture, waits for a good photo, and sends it to your phone, once.",
  "description": "Build a person detection alert in Python with YOLO: 24 lines find the person at your door and send one clear photo. An old Android phone is the camera.",
  "card": "24 lines of Python see who is at your door and send one clear photo.",
- "thumb_alt": "Thumbnail: Who is at my door? AI sends a photo. Build it in Python",
+ "thumb_alt": "Thumbnail: Someone at your door? AI sends a photo. Build it in Python",
  "category": "Deep Learning",
  "tech": "Computer vision",
  "stack": [
@@ -158,7 +158,7 @@
  "know": "<div><h3>Only your own door</h3><p>Tell the people who live there. Never hide the camera, and never point it at the street, a neighbour or a bathroom.</p></div><div><h3>It can be wrong</h3><p>It can miss a person in the dark or far away, and it works only while your computer runs. It is a learning project, not an alarm system.</p></div><div><h3>Where are the photos?</h3><p>In the folder photos on your computer. With your own Telegram bot they also go through Telegram's servers. The project is AGPL-3.0, the same licence as Ultralytics YOLO.</p></div>",
  "github": "The kit, the file of every step, the sample video, the checker and its tests. The larger version with a dashboard is there, too.",
  "turn": "Let the guard wake only at night. Then tell us: and, or or?",
- "share": "AI now tells me who is at my door, with 24 lines of Python: ",
+ "share": "AI now sends me a photo when someone is at my door, with 24 lines of Python: ",
  "needs": "VS Code and Python 3.9+. An old Android phone or a webcam later, if you want",
  "seconds": 404
 }

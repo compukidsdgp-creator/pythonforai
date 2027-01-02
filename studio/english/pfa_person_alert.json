@@ -7,7 +7,7 @@
  "intro": [],
  "ready": [
   "You need Python and VS Code. Get the ZIP from the description, extract it, and double click start here. The first time it takes five to ten minutes.",
-  "In VS Code open the folder build it, and make a new file, my guard dot P Y. No camera yet. A sample video of a door is in the kit, one photo, and the camera turns over it."
+  "In VS Code open the folder build it, and make a new file, my guard dot P Y. No camera yet. The kit has a sample video of a door, made from one photo."
  ],
  "one": [
   "Step one, the eye of the guard. Load the YOLO model, and the camera. For now, the sample video takes its place.",
@@ -40,7 +40,7 @@
  ],
  "five": [
   "Step five, wait for a good photo. Seen counts in how many pictures in a row the person is there. A person? Add one. Nobody? Back to zero. And in the if, instead of people, seen more than ten.",
-  "Run it. The same door, the same person, but now the whole person is in the photo! And when the model is wrong for a moment, no message comes."
+  "Run it. The same door, the same person, but now the whole person is in the photo! And one wrong picture sends nothing."
  ],
  "check": [
   "Now the test. Check me builds an invented door. Somebody comes twice, a dog in between, and a few wrong pictures, too.",

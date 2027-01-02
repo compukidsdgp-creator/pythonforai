@@ -7,7 +7,7 @@ V={"both":["hook",0,.55,[40,30,1860,900]],"msg":["hook",1,.2,[1390,20,500,500]],
 views={k:[f"{v[0]}+{at(*v[:3])}",v[3],1.8] for k,v in V.items()}
 END="पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
 rs=[
-dict(n=1,kind="hook",title="AI tells me who is at my door 🚪 #shorts",text="24 lines of Python: YOLO finds the person, and one clear photo arrives on the phone. Free code and every step in the full video.",tags=["python","yolo","ai","homeautomation","learnpython"],
+dict(n=1,kind="hook",title="AI sends a photo when someone is at my door 🚪 #shorts",text="24 lines of Python: YOLO finds the person, and one clear photo arrives on the phone. Free code and every step in the full video.",tags=["python","yolo","ai","homeautomation","learnpython"],
  say=["दरवाज़े पर कौन? फ़ोटो फ़ोन पर!","कैमरा दरवाज़े को देखता है, आप कुछ भी कर रहे हों।","योलो, एक फ़्री ए-आई मॉडल, उसमें इंसान ढूँढता है।","पाइथन एक साफ़ फ़ोटो का इंतज़ार करता है।","फिर एक मैसेज, सिर्फ़ एक।","कैमरा? पुराना एंड्रॉयड फ़ोन भी चलेगा।","आप किस दरवाज़े पर लगाएँगे?",END],
  screen=["Who is at the door?","The camera watches","AI finds the person","It waits for a good photo","One message","An old phone is enough","Where would you use it?","Full video + free code"],
  shots=[["msg"],["door"],["one"],["waitcode"],["msg"],["phonecam"],["both"],["whole"]]),
@@ -16,7 +16,7 @@ dict(n=2,kind="mistake",title="My Python robot sent 78 messages 😱 #shorts",te
  screen=["1 person, 78 messages!","It does not stop","Many pictures a second","Every picture: send","Remember the last one","20 seconds of quiet","One visit, one message","Full video + free code"],
  shots=[["floodphone"],["count"],["same"],["flood"],["pause"],["pausecard"],["quiet"],["whole"]]),
 dict(n=3,kind="trick",title="My AI camera only caught a foot 🦶 #shorts",text="The AI is right, and the photo is useless. Count how many pictures in a row show the person, then take the photo.",tags=["python","ai","yolo","computervision","learnpython"],
- say=["ए-आई ने भेजा, सिर्फ़ एक पैर!","बताइए, दरवाज़े पर कौन था? पता ही नहीं चलता।","किनारे पर पैर दिखा, और ए-आई बोला, इंसान।","पहचान तो सही थी, पर ऐसी फ़ोटो किसी काम की नहीं।","तो पाइथन गिनता है, कितनी तस्वीरों में वो लगातार दिखा।","दस से ज़्यादा हो गईं, तभी फ़ोटो भेजता है।","अब पूरा इंसान!",END],
+ say=["ए-आई ने भेजा, सिर्फ़ एक पैर!","बताइए, दरवाज़े पर कौन था? पता ही नहीं चलता।","किनारे पर पैर दिखा, और ए-आई बोला, इंसान।","पहचान तो सही थी, पर ऐसी फ़ोटो किसी काम की नहीं।","तो पाइथन गिनता है, कितनी तस्वीरों में वो लगातार दिखा।","दस से ज़्यादा हो गईं, तभी फ़ोटो भेजता है।","और अब, फ़ोटो में पूरा इंसान है।",END],
  screen=["AI sent me a foot","Who is this?","First picture: a foot","Right, but useless","Count the pictures","More than 10? Now!","The whole person","Full video + free code"],
  shots=[["footclose"],["foot"],["edge"],["why"],["waitcode"],["wait"],["whole"],["both"]])]
 json.dump(dict(id="pfa_person_alert",views=views,reels=rs),open(R/'studio/reels/pfa_person_alert.json','w'),ensure_ascii=False,indent=1)
