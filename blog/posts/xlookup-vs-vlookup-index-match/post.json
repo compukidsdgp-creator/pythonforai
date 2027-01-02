@@ -6,7 +6,7 @@
  "dek": "Type the same lookup in three ways. Add one column, and one bill is wrong. Then write 13 lines of Python that look for risky VLOOKUPs in a whole folder of Excel files.",
  "description": "XLOOKUP vs VLOOKUP vs INDEX-MATCH on one bill: type all three, see which one breaks, and find risky VLOOKUPs in every Excel file with 13 lines of Python.",
  "card": "Three formulas, one new column, one wrong bill. And 13 lines of Python that warn you.",
- "thumb_alt": "Thumbnail: XLOOKUP, wrong price? VLOOKUP 215 rupees, XLOOKUP 260 rupees, with the teacher of Python for AI",
+ "thumb_alt": "Thumbnail: XLOOKUP vs VLOOKUP, wrong price: 215 rupees and 260 rupees",
  "category": "Projects",
  "tech": "Excel and Python",
  "stack": [

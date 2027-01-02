@@ -16,3 +16,10 @@
 ## The word Hindi (owner's question, 2 Jan, 5:52 AM)
 - No "Hindi" on the picture as a language label. It stays in the title, "(Hindi)". On the picture it stands only when Hindi is the topic (Jarvis understands Hindi).
 - A video with an English or Bengali track can get its own picture for each language (YouTube, localized thumbnails, needs access to multi-language audio). The main picture has English words already, so it also serves the English track. For Bengali: a second picture with Bengali words, after his yes to the new pattern.
+
+## Self explanatory (owner, 2 Jan, 6:02 AM) - every thumbnail must pass this
+"please make the thumbnails self explanatory, one more check from your side. viewers should have a clear view or idea about the video."
+1. Two lines say what the viewer gets (not one mystery word). The yellow box says what is special. Below: a REAL picture of the result, and "in Python" or "Excel" when the topic does not say it.
+2. He stands smaller than in the first sample, so that the result has room. Neighbouring topics get another colour of the rays.
+3. **Second check, always:** a fresh reviewer sees only the small pictures (336 x 189), no titles. He says what the video is about and how sure he is. Below 8 of 10: change it. First round 7.5 on average, second 8.0, and the weakest points were then repaired again (agent: real answer with its source; phone: brighter picture; Excel report: orange and a large clock).
+

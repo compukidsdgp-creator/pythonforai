@@ -6,7 +6,7 @@
  "dek": "Type 16 lines of Python. Your agent searches Wikipedia, reads, keeps notes and writes a report, and every sentence names its proof. It runs on your own computer.",
  "description": "AI agent kaise banaye: build a free research agent in Python with Ollama and Gemma 4. Six steps, 16 lines, a memory, and a check for every sentence.",
  "card": "Type 16 lines and get an agent that proves every sentence.",
- "thumb_alt": "Thumbnail: AI agent in 16 lines, with the teacher of Python for AI",
+ "thumb_alt": "Thumbnail: Build an AI agent that finds the source",
  "category": "Projects",
  "tech": "AI agents",
  "stack": [

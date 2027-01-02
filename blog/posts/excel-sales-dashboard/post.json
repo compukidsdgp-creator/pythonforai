@@ -6,7 +6,7 @@
  "dek": "Type 30 lines of Python. They turn 144 raw sales into an Excel dashboard with living formulas, totals and a chart. On the way, one total says zero, and you find out why.",
  "description": "Build an Excel sales dashboard with Python and openpyxl: 30 lines, SUMIFS, totals, a chart, and the repair for numbers that arrive in Excel as text.",
  "card": "30 lines of Python, 144 raw sales, one living Excel dashboard.",
- "thumb_alt": "Thumbnail: Excel dashboard, with the teacher of Python for AI",
+ "thumb_alt": "Thumbnail: Excel dashboard with Python, total sales and a chart",
  "category": "Projects",
  "tech": "Excel and Python",
  "stack": [

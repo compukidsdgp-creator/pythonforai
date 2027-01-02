@@ -6,7 +6,7 @@
  "dek": "Start with an empty file. In six steps your Jarvis speaks, hears Hindi, tells the time, gets stuck, is repaired, opens YouTube and learns to think. It runs on your own laptop, even with the internet switched off: no API key, no bill and no daily limit.",
  "description": "Jarvis in Hindi with Python, step by step from an empty file: 24 lines, 100% local with Ollama and Gemma 4, Hindi ears from IISc. Free code, no API key.",
  "card": "24 lines from an empty file, and a mistake that you find yourself.",
- "thumb_alt": "Thumbnail: Jarvis, no internet, with the teacher of Python for AI",
+ "thumb_alt": "Thumbnail: Build your Jarvis, works offline, in Python",
  "category": "Projects",
  "tech": "AI assistants",
  "stack": [
