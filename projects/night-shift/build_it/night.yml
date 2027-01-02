@@ -1,0 +1,29 @@
+# The night watch on GitHub. In your repository this file must be here:  .github/workflows/night.yml
+name: Night watch
+on:
+  workflow_dispatch:              # the bell: the button "Run workflow", ring.py and cron-job.org all ring here
+permissions:
+  contents: write                 # to remember yesterday.txt
+concurrency:
+  group: night-watch              # two bells close together: one after the other
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install requests
+      - run: python my_watch.py
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+      - name: Remember for tomorrow
+        run: |
+          git config user.name "night watch"
+          git config user.email "night-watch@users.noreply.github.com"
+          git add yesterday.txt
+          git diff --cached --quiet && exit 0
+          git commit -q -m "What the night watch saw"
+          git pull -q --rebase && git push -q

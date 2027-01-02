@@ -1,0 +1,19 @@
+THE PROMPTS                                      Python for AI
+
+The free chat on claude.ai is enough. Another AI chat works, too. Your answer will look different from ours. Read it before you run it.
+
+1  THE FILE FOR GITHUB (night.yml is an answer to a prompt like this)
+   I have a Python program my_watch.py. It looks at the websites in sites.csv and remembers yesterday.txt.
+   Write a GitHub Actions workflow for it. It starts only by workflow_dispatch. It stops after 10 minutes.
+   Two runs never work at the same time. At the end it commits yesterday.txt, but only when it changed.
+   BOT_TOKEN and CHAT_ID come from the Secrets. Explain every line in simple words.
+
+2  THE QUESTION THAT SAVES YOU A BAD NIGHT
+   This program runs at night, when nobody is looking. What can go wrong? Give me the five most likely problems, and how I can test each of them today.
+   (paste my_watch.py here)
+
+3  THE BELL (ring.py is an answer to a prompt like this)
+   Write one file ring.py with requests. It starts my workflow by one POST to the GitHub API, and says how many seconds GitHub needed.
+   Ask for the token with getpass, never print it. For the errors 401, 403, 404 and 422 say in one sentence what I must repair.
+
+Never paste a token into an AI chat.

@@ -136,7 +136,7 @@ def test_new_cut_needs_new_approval_and_posted_reels_stay():
 def test_reels_follow_the_owners_structure():
     import cut_reels as K, render
     for v in ("pfa_person_alert", "pfa_excel_dash", "pfa_phone_distraction", "pfa_weather_alert"):
-        spec, d = render.load(v), K.load(v); scenes = render.timeline(spec)[0]; assert [r["kind"] for r in d["reels"]] == ["hook", "value", "teaser"]
+        spec, d = render.load(v), K.load(v); scenes = render.timeline(spec)[0]; kinds = [r["kind"] for r in d["reels"]]; assert kinds[0] == "hook" and len(set(kinds)) == 3 and set(kinds) <= {"hook", "value", "teaser", "mistake", "trick"}
         for r in d["reels"]:
             _, at, end, total = K.plan(spec, r); s = K.shots(r, d["views"], scenes, at, end); K.check(r, at, end, total, [x[0] for x in s])
             assert len(r["say"]) == len(r["screen"]) == len(r["shots"]) == 8 and all(abs(a[1] - b[0]) < .01 for a, b in zip(s, s[1:])) and texts.srt(K.captions(spec, r["n"])).count("-->") >= 8

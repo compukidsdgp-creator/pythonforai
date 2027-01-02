@@ -1,0 +1,18 @@
+# The last step of the night watch video, with the files of the kit: only the bell starts it, no schedule, no secrets, our own websites.
+name: Night watch
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: night-watch
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install requests
+      - run: cd projects/night-shift/build_it && cp steps/step5_news.py my_watch.py && cp ../sites_own.csv sites.csv && python my_watch.py

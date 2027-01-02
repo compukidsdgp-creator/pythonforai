@@ -1,0 +1,4 @@
+name,url,words
+Shop,http://127.0.0.1:8000/shop,Fresh mangoes
+School,http://127.0.0.1:8000/school,Admission is open
+Blog,http://127.0.0.1:8000/blog,My travel diary
