@@ -5,7 +5,7 @@ tl=json.load(open(R/'studio/build/pfa_person_alert/timeline.json')); spec={s['id
 ch=[[0,spec['hook']['label']]]+[[round(s['start']),spec[s['id']]['label']] for s in tl['scenes'] if s['id'] not in('hook','intro')]
 d=json.load(open(P)); st=lambda n,a,b,t,x:dict(file=n,lines=[a,b],title=t,text=x)
 d.update(title="Person detection in Python: a photo alert from your own door",h1="Who is at my door? AI sends one clear photo",
-dek="Type 24 lines of Python. A model finds the person in the camera picture, waits for a good photo, and sends it to your phone, once.",
+dek="Type 24 lines of Python. A model finds the person in the camera picture, waits for a good photo, and sends it to your phone, once. Every tool is free.",
 description="Build a person detection alert in Python with YOLO: 24 lines find the person at your door and send one clear photo. An old Android phone is the camera.",
 card="24 lines of Python see who is at your door and send one clear photo.",thumb_alt="Thumbnail: Someone at your door? AI sends a photo. Build it in Python",
 tech="Computer vision",stack=["Python","YOLO","OpenCV","Telegram, if you want"],level="For beginners. You type every line, the steps are explained. No account, no key, and no camera at the beginning.",project="projects/person-alert/build_it",

@@ -3,7 +3,7 @@
  "name": "Person Detection Alert",
  "title": "Person detection in Python: a photo alert from your own door",
  "h1": "Who is at my door? AI sends one clear photo",
- "dek": "Type 24 lines of Python. A model finds the person in the camera picture, waits for a good photo, and sends it to your phone, once.",
+ "dek": "Type 24 lines of Python. A model finds the person in the camera picture, waits for a good photo, and sends it to your phone, once. Every tool is free.",
  "description": "Build a person detection alert in Python with YOLO: 24 lines find the person at your door and send one clear photo. An old Android phone is the camera.",
  "card": "24 lines of Python see who is at your door and send one clear photo.",
  "thumb_alt": "Thumbnail: Someone at your door? AI sends a photo. Build it in Python",
