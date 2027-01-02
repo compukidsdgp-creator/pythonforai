@@ -58,11 +58,13 @@ def spot(css, text=""):
 
 
 def browser(port=8501):
-    subprocess.Popen([web.EDGE, f"--remote-debugging-port={PORT}", "--remote-allow-origins=*", r"--user-data-dir=C:\edge_film", "--no-first-run", "--new-window", f"http://localhost:{port}"])
+    subprocess.Popen([web.EDGE, f"--remote-debugging-port={PORT}", "--remote-allow-origins=*", r"--user-data-dir=C:\edge_film", "--no-first-run", "--disable-features=SpellcheckService,msSpellcheck", "--new-window", f"http://localhost:{port}"])
     until("document.querySelector('h1')&&1", 90, "the page")
     time.sleep(1)
     web.place("Edge", X, 1920 - X)
-    time.sleep(2)
+    time.sleep(1)
+    web.zoom(3)
+    time.sleep(1.5)
     event(f"page {port}", rect=js("[screenX,screenY,outerWidth,outerHeight,innerWidth,innerHeight,devicePixelRatio]"))
     shot(f"page_{port}")
 
@@ -106,7 +108,7 @@ def messages():
 def phone(name, count, wait=4):
     begin = time.time()
     while len(messages()) < count:
-        if time.time() - begin > 90:
+        if time.time() - begin > 150:
             shot("problem")
             raise SystemExit("no message came")
         time.sleep(.05)
@@ -260,4 +262,9 @@ if __name__ == "__main__":
     web.settings()
     os.environ.update(STREAMLIT_SERVER_HEADLESS="true", STREAMLIT_BROWSER_GATHER_USAGE_STATS="false", STREAMLIT_CLIENT_TOOLBAR_MODE="viewer")
     subprocess.run(["ollama", "run", "gemma4:e2b", "hello"], capture_output=True, timeout=600)        # the first answer of a model takes longer
+    t = time.time()
+    print(subprocess.run([sys.executable, "-c", "import ai,time; [print(ai.sort(x), round(time.time()-T,1)) for T in [time.time()] for x in ('one saree today', 'price of a shirt')]; ai.MEMORY.unlink()"], cwd=win.ROOT / "projects" / KIT, capture_output=True, text=True), round(time.time() - t, 1))
+    print(subprocess.run(["ollama", "ps"], capture_output=True, text=True, encoding="utf-8", errors="replace").stdout)
+    import threading
+    threading.Thread(target=win.helpers_first, daemon=True).start()
     win.film("pfa_lead_form", KIT, r"C:\desk", lesson, FORM)
