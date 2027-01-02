@@ -35,4 +35,4 @@ jobs:
           [[ "$MODELS" =~ ^[a-z0-9.:\ -]+$ ]]
           pip install -q requests; curl -fsSL https://ollama.com/install.sh | sh; sleep 5
           for m in $MODELS; do ollama pull $m >/dev/null 2>&1; done
-          python projects/lead-desk/tests/real_sort.py $MODELS
+          python projects/lead-desk/tests/real_sort.py $MODELS; python projects/whatsapp-desk/tests/real_pick.py $MODELS
