@@ -47,6 +47,11 @@ def fill(name, person, what, step=None, day=None):
         time.sleep(.5)
     key("tab", 1.2)
     x, y = spot("button p", "Save")
+    while True:                                                 # the page may still move: two equal places mean it stands
+        time.sleep(.5)
+        if (x, y) == (n := spot("button p", "Save")):
+            break
+        x, y = n
     u.SetCursorPos(x + 90, y + 30)
     time.sleep(.3)
     event(f"{name}: save")
@@ -146,6 +151,8 @@ def lesson():
     today_list()
     see("4: back", 6, text=js(PAGE))
     need("Neha")
+    js("document.querySelector('h1').scrollIntoView({block:'center',behavior:'smooth'});1")
+    time.sleep(1.6)
     fill("4", "Farhan", "a black kurta", "")
     see("4: refused", 5, text=js(PAGE))
     need("What is the next step")

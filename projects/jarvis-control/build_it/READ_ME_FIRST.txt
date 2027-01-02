@@ -31,7 +31,7 @@ BUILD
 THE USUAL PROBLEMS
   1. Jarvis says "यह मुझे अभी नहीं आता"
      Look into his window: what did he hear? Is that word in your list? Say खोलो, दिखाओ or चलाओ.
-     He wrote it wrongly? Put the word into ears.HINT in my_jarvis.py. In our test the ears wrote नोटपेट and रिजू में, and with the hint नोटपैड and रिज़्यूमे.
+     He wrote it wrongly? Put the word into ears.HINT in my_jarvis.py. In our test the ears wrote नोटपेट and रिजू में, and with the hint नोटपैड and रिज़्यूमे. For पेंट they once wrote पैंट (trousers): add "पेंट खोलो।" to the hint, too.
   2. ModuleNotFoundError: No module named 'my_hands'
      The file is not saved, has another name, or is in another folder.
   3. FileNotFoundError after an app

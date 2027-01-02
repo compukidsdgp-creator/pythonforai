@@ -17,7 +17,7 @@ dict(n=1,kind="mistake",title="Saved, but on no list 😱 #shorts",text="The ord
  say=["ऑर्डर सेव है, पर दिखता कहीं नहीं!","नेहा, शेरवानी, चौदह हज़ार पाँच सौ।","दुकानदार तारीख़ लिखना भूल गया।","ख़ाली तारीख़ आज से न छोटी है, न बड़ी।","हर शर्त उसे चुपचाप छोड़ देती है।","इलाज, शर्त में एक बात जोड़िए, डे इज़ नल।","और नेहा आज की लिस्ट में वापस आ गई!",END],
  screen=["Saved. But where?","Neha, 14,500","No date written","Empty is not ≤ today","Every list skips her","day IS NULL OR …","Neha is back ✓","Full video + free code"],
  shots=[["nolist"],["neha"],["nodate"],["sql"],["skip"],["fix"],["back"],["phone"]]),
-dict(n=2,gap=0.26,kind="hook",title="Your page forgets everything 🫥 #shorts",text="Save, reload, gone. A page only shows. A database remembers, and it comes with Python.",tags=["python","streamlit","sqlite","database","learnpython"],
+dict(n=2,gap=0.36,kind="hook",title="Your page forgets everything 🫥 #shorts",text="Save, reload, gone. A page only shows. A database remembers, and it comes with Python.",tags=["python","streamlit","sqlite","database","learnpython"],
  say=["सेव दबाया, और ग्राहक ग़ायब!","रवि, तीन साड़ियाँ। पेज पर दिख गया।","पेज ताज़ा किया, और रवि नहीं रहा।","पेज सिर्फ़ दिखाता है, याद नहीं रखता।","याद रखता है डेटाबेस, जो पाइथन में ही है।","इंसर्ट से जोड़िए, और कमिट मत भूलिए।","अब ताज़ा कीजिए। रवि यहीं है।",END],
  screen=["Save… and gone!","Ravi, 3 sarees","Reload: nobody","A page only shows","SQLite remembers","INSERT, then commit","Ravi stays ✓","Full video + free code"],
  shots=[["gone"],["ravi"],["gone2"],["page"],["db"],["insert"],["stays"],["phone"]]),

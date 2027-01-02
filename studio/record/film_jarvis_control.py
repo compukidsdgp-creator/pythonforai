@@ -235,7 +235,7 @@ def lesson():
     step("4")
     jarvis("4")
     ask("4a", "not", "नहीं खोलता", opens=False, wait=5)
-    ask("4b", "paint", "पेंट खोल", wait=4)
+    ask("4b", "note", "नोटपैड खोल", wait=4)               # and without the "not" he still opens it. (Paint: the ears write पैंट, trousers)
     stop()
     # 5 files, and the English name
     step("5")
