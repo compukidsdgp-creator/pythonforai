@@ -41,7 +41,7 @@ def mornings(r):
     """Six mornings: {name: what happens there}"""
     a, b, c, d, *rest = names = r.sample(SITES, 6)
     fine = dict.fromkeys(names, "fine")
-    return names, (a, b, c, d), [fine, {**fine, a: "sale"}, {**fine, a: "sale", b: r.choice(["dead", "slow"])}, {**fine, a: "sale", b: "dead", c: r.choice(["error", "gone"])}, {**fine, b: "dead", c: "error"}, {**fine, a: "sale", b: "dead", c: "error"}]
+    return names, (a, b, c, d), [fine, {**fine, a: "sale"}, {**fine, a: "sale", b: r.choice(["dead", "slow"])}, {**fine, b: "dead", c: r.choice(["error", "gone"])}, fine, {**fine, a: "sale", b: "dead", c: "error"}]
 
 
 def live(here, names, days):
@@ -81,13 +81,17 @@ def results(here=HERE, seed=None):
     crash = got[2][1] or got[3][1]
     wrong = not got[1][1] and says(1, a) == 1 and len(got[1][0]) == 1
     new = not crash and wrong and says(2, b) == 1 and says(3, c) == 1 and not any(says(x, n) for x in range(4) for n in rest(names, (a, b, c)))
-    quiet = new and says(2, a) == 0 and says(3, a) == says(3, b) == 0 and says(4, b) == says(4, c) == 0 and says(5, a) == 1
-    back = new and quiet and says(4, a) == 1 and len(got[4][0]) == 1
+    quiet = new and says(2, a) == says(3, b) == 0 and says(5, a) == says(5, b) == says(5, c) == 1
+    back = new and quiet and says(3, a) == says(4, b) == says(4, c) == 1 and len(got[4][0]) == 2
     any_message = any(m for m, _ in got)
-    none = "No message came at all. Is send(...) in the last loop?"
+    broke = next((w for _, w in got[1:] if w), "")
+    silent = any(w in broke for w in ("Connection", "Timeout", "timed out"))     # a website did not answer, and the program did not catch it
+    none = broke if broke and not silent else "No message came at all. bad = [] stands above the loop, bad.append(...) inside it, send(...) in the last loop"
+    first = got[1][0] or []
+    unnamed = first and not any(n in m for m in first for n in names)
     return [(NAMES[0], True, ""), (NAMES[1], got[0][0] == [] and any_message, none if not any_message else "if not fine: only then bad.append(...)"),
-            (NAMES[2], wrong, 'fine = page.ok and site["words"] in page.text' if any_message else none),
-            (NAMES[3], not crash, f'{crash}. Put try and except requests.RequestException around the request' if crash else ""),
+            (NAMES[2], wrong, none if not any_message else broke if got[1][1] else 'The message does not say the name. Is the f there?   f"Problem: {name}"' if unnamed else "A message came only later. Look at the last loop: if name not in before" if not first and says(2, a) + says(3, a) + says(4, a) else 'fine = page.ok and site["words"] in page.text'),
+            (NAMES[3], not crash, (f"{crash}. Put try and except requests.RequestException around the request" if silent else crash) if crash else ""),
             (NAMES[4], new, ("First repair the line above" if crash or not wrong else 'for name in bad: if name not in before: send(...)') if any_message else none),
             (NAMES[5], quiet, "before is read at the top, and memory.write_text(...) is the last line, with every problem of today" if new else "First repair the line above"),
             (NAMES[6], back, "Look at before: which of these names are not in bad any more?")]

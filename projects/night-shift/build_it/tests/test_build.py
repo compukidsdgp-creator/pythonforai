@@ -39,7 +39,7 @@ def test_steps_5_and_6_are_right(kit, seed):
 
 @pytest.mark.parametrize("a, b, box", [
     (' and site["words"] in page.text', "", 2), ("except requests.RequestException:", "except KeyError:", 3), ("    if name not in before:\n        send", "    if True:\n        send", 5),
-    ('memory.write_text("\\n".join(bad))', "", 5), ("if not fine:", "if True:", 1), ("    if name not in before:\n        send", "    if not before:\n        send", 4)])
+    ('memory.write_text("\\n".join(bad))', "", 5), ("if not fine:", "if True:", 1), ("memory.write_text", "    memory.write_text", 5), ("    if name not in before:\n        send", "    if not before:\n        send", 4)])
 def test_a_mistake_is_found(kit, a, b, box):
     assert a in FIVE
     for seed in range(3):
@@ -139,6 +139,12 @@ def test_github_file():
     for x in ("workflow_dispatch:", "timeout-minutes: 10", "contents: write", "group: night-watch", "python my_watch.py", "git add yesterday.txt"):
         assert x in y
     assert "schedule" not in y
+
+
+@pytest.mark.parametrize("a, b, box, words", [("from send import send\n", "", 1, "send"), ('f"Problem', '"Problem', 2, "Is the f there"), ("fine = False", "fine = false", 3, "false"), ("name not in before", "name in before", 2, "not in before"), ("except requests.RequestException:", "except KeyError:", 3, "Put try")])
+def test_the_hint_names_the_real_reason(kit, a, b, box, words):
+    bits(kit, FIVE.replace(a, b))
+    assert words in check_me.results(kit, 1)[box][2]
 
 
 def test_send_on_github_without_secrets_is_a_red_cross(kit):

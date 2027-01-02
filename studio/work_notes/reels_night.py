@@ -8,7 +8,7 @@ views={k:[f"{v[0]}+{at(*v[:3])}",v[3],1.8] for k,v in V.items()}
 END="पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
 rs=[
 dict(n=1,kind="hook",title="GitHub's alarm came 8 hours late ⏰ #shorts",text="We planned a daily job for 10:53 AM. It started at 7:20 PM. The repair is a bell from outside, and it is free.",tags=["github","python","automation","cronjob","githubactions"],
- say=["अलार्म आठ घंटे लेट!","लगाया सुबह दस तिरपन पर, बजा शाम सात बीस पर।","और यह एक दिन नहीं, हमारे यहाँ रोज़ हुआ।","गिटहब की अपनी घड़ी पर भरोसा मत कीजिए।","इलाज, बाहर की एक फ़्री घंटी, क्रॉन-जॉब डॉट ऑर्ग।","घंटी बजी, और गिटहब पाँच सेकंड में जाग गया।","अब आपका पाइथन समय पर चलता है, लैपटॉप बंद हो, तब भी।",END],
+ say=["अलार्म आठ घंटे लेट!","लगाया सुबह दस तिरपन पर, बजा शाम सात बीस पर।","और यह एक दिन नहीं, हमारे यहाँ रोज़ हुआ।","गिटहब की अपनी घड़ी पर भरोसा मत कीजिए।","इलाज है क्रॉन-जॉब डॉट ऑर्ग, बाहर की एक फ़्री घंटी।","घंटी बजी, और गिटहब पाँच सेकंड में जाग गया।","अब आपका पाइथन समय पर चलता है, लैपटॉप बंद हो, तब भी।",END],
  screen=["Alarm: 8 hours late!","10:53 AM → 7:20 PM","Every single day","GitHub's own clock","A free bell from outside","Awake after 5 seconds","On time, laptop off","Full video + free code"],
  shots=[["late"],["clock"],["bars"],["bars7"],["cron"],["ring"],["flow"],["green"]]),
 dict(n=2,kind="mistake",title="200 OK, but the shop is gone 😱 #shorts",text="Your program says 200, all fine. But the page is a For sale sign. Read the page, not only the number.",tags=["python","webdevelopment","requests","coding","pythonmistakes"],
