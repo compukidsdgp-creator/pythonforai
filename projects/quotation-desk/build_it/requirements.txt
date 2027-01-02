@@ -1,0 +1,4 @@
+streamlit
+requests
+fpdf2>=2.8
+uharfbuzz>=0.45

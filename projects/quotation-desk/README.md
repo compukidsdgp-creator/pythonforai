@@ -2,6 +2,20 @@
 
 Part 5 of the series "Business automation for freelancers". A customer of an invented clothing shop writes what he needs. The AI on your own computer reads it into a table, Python compares the table with the customer's words and takes the prices from the list, a person sends a clean PDF. When the customer says yes, one click makes the order.
 
+## Build it with the video
+
+The folder `build_it` is the small version that you type yourself: my_quote.py. You need Python 3.12, VS Code and Ollama (model `gemma4:e2b`). Start with `start_here.bat` (Windows) or `sh start_here.sh`; the file of every step is in `build_it/steps`.
+
+```
+python my_quote.py             # steps 1 to 3
+streamlit run page.py          # the page that asks your functions
+python check_me.py             # 7 checks, the last one is the challenge
+```
+
+How well does the AI read? 30 invented messages on 2 January 2027: 22 right, 8 wrong. `doubts` warned for 6 of the 8, and 9 times without a reason. Every line: `tests/real_read_gemma4_e2b.txt`.
+
+The rest of this page is about the bigger version in this folder.
+
 ## Try it without a mailbox, free
 
 You need Python 3.11 or newer and [Ollama](https://ollama.com) with `ollama pull qwen3.5:4b` (3.3 GB).
