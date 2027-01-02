@@ -3,87 +3,84 @@
  "name": "Jarvis with hands",
  "title": "Jarvis opens apps, files and songs by voice",
  "h1": "Say it, and your laptop opens it",
- "dek": "We give our Hindi voice assistant three hands: one for apps, one for files, one for songs. And one rule: he can never delete anything.",
- "description": "Voice control for your laptop in Python: open apps, find files with English names from Hindi words, and play songs. Free and safe.",
- "card": "Open apps, files and songs with your voice, in Python.",
- "thumb_alt": "Two string puppets, a file and a radio, hang from a ring of light with the name Jarvis",
+ "dek": "Type 22 lines of Python, and your Hindi voice assistant opens apps, files and songs. He finds a file with an English name from a Hindi word, and he stops when you say no. Every tool is free.",
+ "description": "Jarvis voice control in Python for beginners: open apps, files and songs in Hindi, find English file names by their sound. 22 lines, free, with a kit.",
+ "card": "Say it in Hindi, and Python opens the app, the file or the song.",
+ "thumb_alt": "Thumbnail: Jarvis opens apps, files and songs by voice, in Python",
  "category": "Projects",
  "tech": "AI agents",
  "stack": [
   "Python",
   "Whisper",
-  "pygame-ce"
+  "Kokoro"
  ],
- "level": "You know functions, lists and dictionaries in Python.",
- "project": "projects/jarvis-control",
+ "level": "For beginners. You type every line. Ears and voice are ready files, and a small Jarvis is in the kit.",
+ "project": "projects/jarvis-control/build_it",
  "files": [
-  "hands.py",
+  "steps/step1_one_app.py",
+  "steps/step2_list.py",
+  "steps/step3_voice.py",
+  "steps/my_jarvis_with_hands.py",
+  "steps/step4_no.py",
+  "steps/step5_files.py",
+  "steps/step6_sound.py",
   "sounds.py",
-  "jarvis_with_hands.py"
+  "my_files.py"
  ],
  "steps": [
   {
-   "file": "hands.py",
+   "file": "step1_one_app.py",
    "lines": [
-    "APPS = {",
-    "LOOK_IN ="
+    "import os",
+    "os.startfile"
    ],
-   "title": "The list of apps",
-   "text": "The left side is what you say, the right side is the command for Windows, Mac and Linux. Nothing else can be started."
+   "title": "1. Open one app",
+   "text": "<code>os.startfile</code> does what a double click does. It works for apps, files and websites."
   },
   {
-   "file": "hands.py",
+   "file": "step2_list.py",
    "lines": [
-    "NEVER = set",
-    "PAY, COMPUTER"
+    "for name in",
+    "return name"
    ],
-   "title": "What he never does",
-   "text": "These orders are refused at once. There is also no code in this project that could delete, send or switch off."
+   "title": "2. A list and one function",
+   "text": "Left the word that you say, right the real name of the app. The last line tests it without a microphone."
   },
   {
-   "file": "sounds.py",
+   "file": "my_jarvis_with_hands.py",
    "lines": [
-    "def skeleton",
-    "return re.sub(r\"([a-z])"
+    "ears.HINT",
+    "ears.HINT"
    ],
-   "title": "The sound of a word",
-   "text": "Take the vowels out and count close sounds as one. रिज़्यूमे and resume both become rsm."
+   "title": "3. A hint for the ears",
+   "text": "Write what you will often say. Without it our ears wrote नोटपेट instead of नोटपैड."
   },
   {
-   "file": "sounds.py",
+   "file": "step4_no.py",
    "lines": [
-    "def score",
-    "return max(each"
+    "if not any",
+    "return \"ठीक"
    ],
-   "title": "How well does a file fit?",
-   "text": "Every spoken word needs a partner in the name of the file, and a year must be exactly right. A wrong file is worse than no file."
+   "title": "4. He must hear “no”",
+   "text": "Jarvis opened Notepad although we said मत खोलो. Now he looks for the no before he moves a hand."
   },
   {
-   "file": "hands.py",
+   "file": "step5_files.py",
    "lines": [
-    "def best(",
-    "return max(good)"
+    "for file in",
+    "return \"मिल"
    ],
-   "title": "The best file",
-   "text": "If two names are equally good, the newest file is opened."
+   "title": "5. Your files",
+   "text": "The file is there, and he does not find it: his ears write Hindi letters, and the name is English."
   },
   {
-   "file": "hands.py",
+   "file": "step6_sound.py",
    "lines": [
-    "class Player",
-    "self.on = True"
+    "if sounds.same(text, file",
+    "os.startfile(file)"
    ],
-   "title": "Songs",
-   "text": "pygame plays songs from your own Music folder, quietly."
-  },
-  {
-   "file": "jarvis_with_hands.py",
-   "lines": [
-    "jarvis.answer = lambda",
-    "jarvis.called ="
-   ],
-   "title": "Join the hands to Jarvis",
-   "text": "Every sentence goes to the hands first. If it is not their job, the old Jarvis answers."
+   "title": "6. Compare the sound",
+   "text": "रिज़्यूमे and Resume have no letter in common, and the same sound: r, s, m."
   }
  ],
  "chapters": [
@@ -152,12 +149,12 @@
    "Your challenge"
   ]
  ],
- "run_lead": "The sound trick alone: four Hindi words, four English names. Nothing to install.",
- "setup": "<li><b>Try the hands alone, no microphone needed</b>On GitHub press Code, then Download ZIP. Unzip it and open a terminal in projects/jarvis-control. <code>sample_files.py</code> puts a few practice files and two tunes into your folders, and never replaces a file of yours.<div class=\"cmd\"><span>pip install -r requirements.txt</span><button>Copy</button></div><div class=\"cmd\"><span>python sample_files.py</span><button>Copy</button></div><div class=\"cmd\"><span>python hands.py</span><button>Copy</button></div></li>\n<li><b>Type a command</b>In Hindi letters: write <code>मेरा रिज़्यूमे खोलो</code>. Then try your own files.</li>\n<li><b>Give the hands to Jarvis</b>For your voice you need our first Jarvis project: ears, brain and voice, about 5 GB. Copy <code>hands.py</code>, <code>sounds.py</code> and <code>jarvis_with_hands.py</code> into the folder of the first Jarvis.<div class=\"cmd\"><span>pip install pygame-ce</span><button>Copy</button></div><div class=\"cmd\"><span>python jarvis_with_hands.py</span><button>Copy</button></div></li>\n<li><b>Add an app</b>Copy a line in <code>APPS</code> in <code>hands.py</code> and change it: your Hindi word, then the commands for Windows, Mac and Linux. Leave the ones you do not need as <code>[]</code>. Our example opens a website in Chrome: <code style=\"overflow-wrap:anywhere\">\"क्रोम\": ([\"cmd\", \"/c\", \"start\", \"chrome\", \"https://docs.python.org/3/\"], [], []),</code> Save the file and start the program again.</li>",
- "know": "<div><h3>Can he delete or send something by mistake?</h3><p>No. There is no code for it, and such orders are refused. He can open a wrong file or app, and that is the worst that can happen.</p></div><div><h3>Is it free? Does it need the internet?</h3><p>It is free, without a key. The models are downloaded once. After that, opening apps, files and songs works without the internet. The browser needs it, of course.</p></div><div><h3>He opens the wrong file, or none</h3><p>The terminal shows which file he opened. Say more words of the name, or rename the file. For words that sound different in English, add a pair to <code>MEANING</code>, such as रसीद and receipt.</p></div><div><h3>He does not hear me while a song plays</h3><p>Use headphones. Without them the microphone hears the song and not you.</p></div><div><h3>How fast is he?</h3><p>On a computer with 4 processor cores, Whisper needed about 2 to 3 seconds for one spoken order. Finding and opening took well under a second with our few practice files.</p></div><div><h3>Does it work on a Mac or Linux?</h3><p>The tests pass on Windows, Mac and Linux. The real run with open windows was on Windows. On Linux the app names are the ones of the Gnome desktop.</p></div><div><h3>Does it work on a phone?</h3><p>No. It opens programs on a computer.</p></div><div><h3>How was it tested?</h3><p>Two computer voices, recorded as files, said 26 orders: 24 were right the first time, and after two repairs all 26. On Windows we typed 12 orders, and all 12 did the right thing. Your voice and your room can give other results.</p></div>",
- "github": "The hands, 79 tests, the practice files and our real runs, under the MIT licence.",
- "turn": "Add your favourite app to the list. Which one was it, and did Jarvis hear it right the first time?",
- "share": "Open apps, files and songs with your voice, in Python: ",
- "needs": "The first Jarvis project, Python 3.10 to 3.13, a microphone (or type)",
+ "run_lead": "Match the sound, not the letters. Add your own words and run it here. Nothing to install.",
+ "setup": "<li><b>Get the kit</b><a href=\"files/jarvis-open-apps-files-songs-python.zip\">Download the ZIP</a> (small, only this project) and extract it. You need VS Code, Python 3.12 and a microphone. The first start downloads about 600 MB: ears and voice.</li>\n<li><b>Get ready</b>Double-click <code>start_here.bat</code>. On Mac and Linux: <code>sh start_here.sh</code>. It says what is missing, and what to do.</li>\n<li><b>Your Jarvis</b>You have built Jarvis in the first video? Copy your <code>my_jarvis.py</code> into <code>build_it</code>. If not, a small one is ready there.</li>\n<li><b>Type a step</b>Make the file <code>my_hands.py</code>, type step 1 and run it. Hindi words to copy are in <code>words.txt</code>.<div class=\"cmd\"><span>python my_hands.py</span><button>Copy</button></div></li>\n<li><b>With your voice</b>From step 3.<div class=\"cmd\"><span>python my_jarvis.py</span><button>Copy</button></div></li>\n<li><b>Check it</b>13 sentences, and nothing is really opened. 6 of 7 means right, 7 of 7 means that you solved the challenge too.<div class=\"cmd\"><span>python check_me.py</span><button>Copy</button></div></li>",
+ "know": "<div><h3>Can he delete something?</h3><p>No line in this code can delete, send or switch off anything. The worst that can happen is that a wrong file opens.</p></div><div><h3>Which files does he see?</h3><p>Documents, pictures and songs in Desktop, Documents, Downloads and Music. Never programs: only the apps in your list can start.</p></div><div><h3>He opens the wrong file?</h3><p>Say one more word of its name. He compares sounds, so बिल does not find a file called Receipt.</p></div><div><h3>Mac or Linux?</h3><p>Write <code>import mac_start</code> as the first line. We filmed and tested with Windows.</p></div><div><h3>What does it cost?</h3><p>Nothing. Python, the ears, the voice and the kit are free, and they work on your own computer.</p></div>",
+ "github": "The kit, the file of every step, the checker and its tests. The bigger version with folders and a music player is there, too.",
+ "turn": "He finds nothing? Then he should say so. One line, when both loops are over.",
+ "share": "My voice opens my apps, files and songs. 22 lines of Python: ",
+ "needs": "VS Code, Python 3.12, a microphone",
  "seconds": 399
 }

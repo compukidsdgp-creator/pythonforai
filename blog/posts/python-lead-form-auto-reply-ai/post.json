@@ -1,164 +1,166 @@
 {
  "video": "pfa_lead_form",
  "name": "Lead desk",
- "title": "Python lead form with auto reply and AI lead scoring",
- "h1": "Answer the customer first. Think later.",
- "dek": "A free Python form that saves every enquiry, answers at once, lets a small AI sort hot, warm and cold, and reminds the shop owner every morning. Part 1 of our series for freelancers.",
- "description": "Build a Python lead form with auto reply, AI lead scoring and follow-up reminders. Free code, tested: the reply left 0.1 seconds after the click.",
- "card": "A form that answers at night, an AI that finds the buyers, and a list for the morning.",
- "thumb_alt": "At night a lighthouse shines on a boat with a red sail. A mail symbol says 0.1 s",
+ "title": "Lead form in Python with auto reply and a free AI",
+ "h1": "Answer the customer first, then think",
+ "dek": "Type a web form and a board in Python. Every enquiry is saved, the customer gets an answer at once, and a free AI on your own computer tells the shop whom to call first. Every tool is free.",
+ "description": "Lead form in Python for beginners: Streamlit, an instant answer, and free AI lead scoring on your own computer. 26 lines, with a kit and a check.",
+ "card": "A form that answers at once, and a free AI that says whom to call first.",
+ "thumb_alt": "Thumbnail: an enquiry desk in Python answers the customer at once",
  "category": "Projects",
  "tech": "Streamlit",
  "stack": [
   "Python",
   "Streamlit",
-  "SQLite",
   "Ollama"
  ],
- "level": "You can install a Python package and run a command.",
- "project": "projects/lead-desk",
+ "level": "For beginners. You type every line, the steps are explained.",
+ "project": "projects/lead-desk/build_it",
  "files": [
-  "leads.py",
-  "form.py",
-  "client.toml"
+  "steps/step1_form.py",
+  "steps/step2_save.py",
+  "steps/step3_sort.py",
+  "steps/step4_reply_first.py",
+  "steps/step5_board.py",
+  "steps/step6_you_decide.py",
+  "ai.py"
  ],
  "steps": [
   {
-   "file": "form.py",
+   "file": "step1_form.py",
    "lines": [
-    "source = st.query_params",
-    "source = st.query_params"
+    "st.title",
+    "st.success"
    ],
-   "title": "One form, many links",
-   "text": "Put ?from=instagram at the end of the address. The enquiry remembers its way."
+   "title": "1. The form",
+   "text": "Streamlit turns Python lines into a web page. <code>if st.button</code> runs when somebody presses Send."
   },
   {
-   "file": "leads.py",
+   "file": "step2_save.py",
    "lines": [
-    "        if old := con.execute",
-    "            return old[\"id\"], False"
+    "with open",
+    "csv.writer"
    ],
-   "title": "A double click is one enquiry",
-   "text": "The same person with the same words on the same day has one key. The database refuses the second one."
+   "title": "2. Save it first",
+   "text": "The mode <code>\"a\"</code> adds a line at the end. Whatever fails later, the enquiry is there."
   },
   {
-   "file": "leads.py",
+   "file": "step3_sort.py",
    "lines": [
-    "        con.execute(\"INSERT INTO consents",
-    "        con.execute(\"INSERT INTO consents"
+    "heat =",
+    "st.success"
    ],
-   "title": "The permission is saved",
-   "text": "With the exact words and the date, so you can show it later."
+   "title": "3. The AI first: the customer waits",
+   "text": "No error, and still wrong. In our film the customer waited 4.3 seconds for an AI that she does not need."
   },
   {
-   "file": "leads.py",
+   "file": "step4_reply_first.py",
    "lines": [
-    "def reply_text(name):",
-    "    return shop.CLIENT"
+    "st.success",
+    "send(f"
    ],
-   "title": "The reply is a fixed text",
-   "text": "It stands in client.toml, and the owner has read it once. It never repeats the customer's message, so your form is a poor tool for spam."
+   "title": "4. Answer first",
+   "text": "One line moves up: save, answer, and only then think. Now the answer comes in 0.02 seconds."
   },
   {
-   "file": "leads.py",
+   "file": "step5_board.py",
    "lines": [
-    "        if con.execute(count, (today,))",
-    "            return \"limit of the day\""
+    "for heat in",
+    "st.write"
    ],
-   "title": "A limit for each day",
-   "text": "At most 3 instant replies to one address, and 200 in all."
+   "title": "5. Who comes first?",
+   "text": "The outer loop has three rounds: hot, warm, cold. The inner one shows every customer in his place."
   },
   {
-   "file": "leads.py",
+   "file": "step6_you_decide.py",
    "lines": [
-    "    r = requests.post(OLLAMA",
-    "        raise ValueError"
+    "if heat != ",
+    "st.rerun"
    ],
-   "title": "The AI fills in a form too",
-   "text": "It may only answer hot, warm or cold, with a short reason. A strange answer is left for a person."
-  },
-  {
-   "file": "leads.py",
-   "lines": [
-    "        done = con.execute(\"\"\"UPDATE enquiries SET heat",
-    "                              WHERE id = ?"
-   ],
-   "title": "A person wins",
-   "text": "The AI can never change what a person has chosen."
+   "title": "6. You have the last word",
+   "text": "The AI called “Wrong number sorry” a hot customer. Your click is kept, and the AI cannot change it."
   }
  ],
  "chapters": [
   [
    0,
-   "A light that never sleeps"
+   "Send, and then silence"
   ],
   [
-   25,
-   "See it work"
+   21,
+   "See it working"
   ],
   [
-   61,
-   "Four steps, and why this order"
+   41,
+   "Get ready"
   ],
   [
-   100,
-   "Set it up: two commands"
+   62,
+   "Step 1: the form"
   ],
   [
-   135,
-   "Start the board and the form"
+   88,
+   "The complete flow"
   ],
   [
-   167,
-   "The AI sorts the list"
+   105,
+   "Step 2: save it"
   ],
   [
-   199,
-   "The AI can be wrong"
+   132,
+   "Step 3: the AI reads"
   ],
   [
-   229,
-   "The morning list"
+   159,
+   "Who waits for whom?"
   ],
   [
-   254,
-   "A test link for a phone"
+   176,
+   "Step 4: answer first"
   ],
   [
-   290,
-   "A new client is one file"
+   206,
+   "Step 5: the board"
   ],
   [
-   324,
-   "A demo in five minutes"
+   237,
+   "The AI calls a wrong number hot"
   ],
   [
-   351,
-   "Agree on this in writing"
+   256,
+   "Step 6: you decide"
   ],
   [
-   379,
-   "One night at the harbour"
+   280,
+   "Is it really right?"
   ],
   [
-   391,
-   "What you can do now"
+   295,
+   "If it does not work"
   ],
   [
-   414,
-   "Take the code"
+   312,
+   "One enquiry from the inside"
   ],
   [
-   428,
-   "Your challenge"
+   332,
+   "Another shop"
+  ],
+  [
+   357,
+   "Your turn"
+  ],
+  [
+   378,
+   "The next step"
   ]
  ],
- "run_lead": "The idea without any AI: save, reply, then sort. Simple word rules stand in for the AI.",
- "setup": "<li><b>Get the project</b>Download it and open a terminal in its folder.<div class=\"cmd\"><span>pip install -r requirements.txt</span><button>Copy</button></div></li>\n<li><b>Install Ollama</b>It runs AI models on your own computer. The model is a download of 3.3 GB. Without it, everything except the sorting works.<div class=\"cmd\"><span>ollama pull qwen3.5:4b</span><button>Copy</button></div></li>\n<li><b>Fill it with practice data</b>30 invented enquiries. No email account is needed: every mail is written into the folder outbox.<div class=\"cmd\"><span>python practice.py</span><button>Copy</button></div></li>\n<li><b>Open the board</b>For the owner, only on this computer.<div class=\"cmd\"><span>streamlit run board.py --server.port 8502 --server.address localhost</span><button>Copy</button></div></li>\n<li><b>Open the form</b>In a second terminal, for the customer.<div class=\"cmd\"><span>streamlit run form.py</span><button>Copy</button></div></li>\n<li><b>Show it on a phone</b>Install cloudflared (the README has the link) and run this in a third terminal. You get a free test link. Send only the form, never the board.<div class=\"cmd\"><span>cloudflared tunnel --url http://localhost:8501</span><button>Copy</button></div></li>\n<li><b>Make it your own</b>Copy the clean folder for each shop, then change client.toml: the name, what the shop sells, the example and the reply. Start the programs again.</li>\n<li><b>Set the morning mail</b>Windows Task Scheduler or cron starts this file every day. The README has the exact lines.<div class=\"cmd\"><span>python remind.py</span><button>Copy</button></div></li>",
- "know": "<div><h3>Can customers from Instagram open it?</h3><p>For a demo, yes, with a free test link from cloudflared. It works only while your windows are open, and Cloudflare offers it for tests only. For real customers the form needs a permanent address with https and a computer where files stay. Do not use Streamlit's free Community Cloud with this database file: it does not promise to keep local files.</p></div><div><h3>What does hot, warm and cold mean?</h3><p>Hot: ready to buy, with a date, a quantity or an order. Warm: asks about price, size or delivery. Cold: does not want to buy, for example a job request.</p></div><div><h3>How good is the AI?</h3><p>A small free model, qwen3.5:4b, sorted 25 of our 30 invented enquiries as we would, and it found all 10 hot ones. We wrote the examples ourselves, so real ones can be harder.</p></div><div><h3>Is the reply really that fast?</h3><p>The mail left the program 0.05 to 0.1 seconds after the click, with a test mail server on the same computer. With a real mail account it takes some more seconds.</p></div><div><h3>Can I send from Gmail?</h3><p>Yes, with 2-Step Verification and an app password. Google advises app passwords only when a program cannot use Sign in with Google. A normal Gmail account can send up to 500 mails a day.</p></div><div><h3>Why a permission box?</h3><p>Contact people only about what they asked. Offers and news need a separate permission. For the law in your country, ask an expert.</p></div><div><h3>How do I show it to a client?</h3><p>Open the link on the client's phone, let him type a question that his customers often ask, with an invented name, and show the board on your laptop. It takes five minutes.</p></div><div><h3>What should we agree on in writing?</h3><p>Who pays the monthly cost, whose email account sends the reply, who sees the customers' data and when it is deleted, and who repairs it when something stops.</p></div><div><h3>What does a freelancer ask the shop?</h3><p>Where do enquiries come from? Who answers today, and when? How many are lost in a week? Write the answers down, and count again after two weeks.</p></div><div><h3>Is it ready for a real shop?</h3><p>It is a good start. A public form also needs https and a CAPTCHA, and the board needs a login before anyone else may open it.</p></div>",
- "github": "The form, the board, the morning list, 30 practice enquiries, 36 tests and our real run, under the MIT licence.",
- "turn": "Change one question and the reply for a shop you know. Then write ten enquiries. How many did the AI sort right?",
- "share": "A Python form that answers customers at night, free: ",
- "needs": "Python 3.11 or newer. For the sorting: Ollama",
- "seconds": 465
+ "run_lead": "The idea without any AI: save, reply, then sort. Change the enquiries and run it here. Nothing to install.",
+ "setup": "<li><b>Get the kit</b><a href=\"files/python-lead-form-auto-reply-ai.zip\">Download the ZIP</a> (small, only this project) and extract it. You need VS Code, Python 3.12 and <a href=\"https://ollama.com\">Ollama</a>, all free. The AI model is several GB, only once.</li>\n<li><b>Get ready</b>Double-click <code>start_here.bat</code>. On Mac and Linux: <code>sh start_here.sh</code>. It says what is missing, and what to do.</li>\n<li><b>Type a step</b>In VS Code: File, Open Folder, <code>build_it</code>. Make the file <code>my_form.py</code>, type step 1 and run it. After a change: save, then F5 in the browser.<div class=\"cmd\"><span>streamlit run my_form.py</span><button>Copy</button></div></li>\n<li><b>The board</b>Ten invented enquiries, then your second file in a second terminal.<div class=\"cmd\"><span>python practice.py</span><button>Copy</button></div><div class=\"cmd\"><span>streamlit run my_board.py</span><button>Copy</button></div></li>\n<li><b>Check it</b>6 of 7 means right, 7 of 7 means that you solved the challenge too.<div class=\"cmd\"><span>python check_me.py</span><button>Copy</button></div></li>",
+ "know": "<div><h3>How often is the AI right?</h3><p>We tested 30 invented messages on 2 January 2027: 24 times it said the same as we did. The 6 others were cold people that it called warm or hot. No buyer was missed.</p></div><div><h3>Is my customers’ data safe?</h3><p>The AI runs on your own computer, and the enquiries stay in one file there. Never give the address of the board to anybody: it shows what people wrote.</p></div><div><h3>What does a real shop still need?</h3><p>A phone number field, the customer’s permission, a fixed address on the internet, a login for the board, a check against robots, and a backup.</p></div><div><h3>What does it cost?</h3><p>Nothing. Python, Streamlit, Ollama and the AI model are free.</p></div>",
+ "github": "The kit, the file of every step, the checker and its tests. The bigger desk with mails, permission and reminders is there, too.",
+ "turn": "Somebody presses Send without a word. Do not save an empty message.",
+ "share": "A form that answers the customer first, and lets a free AI sort: ",
+ "needs": "VS Code, Python 3.12, Ollama (all free)",
+ "seconds": 394
 }
