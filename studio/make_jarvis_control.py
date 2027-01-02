@@ -54,7 +54,7 @@ def PT_(file):
     x = (HERE.parent / KIT / file).read_text(encoding="utf-8").rstrip("\n").split("\n")
     top, high, px = (18, 34, 30) if len(x) > 22 else (26, 39, 33)
     px = min(px, int(1700 / (.6 * max(map(len, x)))))
-    for y in (770, 40, 180, 320, 460, 600):
+    for y in range(780, 30, -10):
         if all(150 + .6 * px * len(t) < 1240 for i, t in enumerate(x) if y - high < top + i * high < y + 180):
             return pause("Pause and type", f"z-index:13;bottom:auto;right:60px;top:{y}px")
     return pause("Pause and type", "z-index:13")
@@ -66,7 +66,7 @@ FL = flow_.Flow(SAY, {"you": (200, 300, "🗣️", "You", "one sentence", YEL), 
 
 # ---- the opening: he does the opposite
 S.append(scene("hook", full("hook", talk("hook", 0, "3b") + piece("hook", 2, at("3b: answered"), at("3b: answered") + 5, ALL, share=(0, .3)) + piece("hook", 2, at("a3: question ends"), at("a3: answered"), ALL, "ऐप", share=(0, .4)), g(0, d=0)) +
-    f'<div class="order" {g(0, d=.1, until=2)}>“Do <b>NOT</b> open Notepad”</div><div class="stamp" {pop(1, d=LEAD)}>He opened it!</div>' + f'<div class="order" {pop(2, "हाथ")}>Today: hands for Jarvis, and <b>a stop</b></div>'))
+    f'<div class="order" {g(0, d=.1, until=2)}>“Do <b>NOT</b> open Notepad”</div><div class="stamp" {pop(1, d=LEAD, u=2)}>He opened it!</div>' + f'<div class="order" {pop(2, "हाथ")}>Today: hands for Jarvis, and <b>a stop</b></div>'))
 S.append(INTRO)
 S.append(scene("live", full("live", talk("live", 0, "a1") + hold(2, at("a1: answered") + 2, ALL), g(0, d=0)) + f'<div class="pair" {pop(2, "अंग्रेज़ी")}><span>the file<b>Resume.pdf</b></span><i>?</i><span>he heard<b>{[x["text"] for e in F.log["events"] if e["name"] == "a1: answered" for x in e["said"] if x["who"] == "You"][0]}</b></span></div>' + f'<div class="order" style="top:auto;bottom:100px" {pop(2, "बाईस")}>You type it: <b>22 lines</b></div>'))
 
@@ -74,10 +74,10 @@ need = lambda y, ic, t, p, a: f'<div class="need" style="top:{y}px;z-index:11" {
 S.append(scene("ready", full("ready", piece("ready", 0, at("0: folder") - .5, at("0: folder") + 3, ALL, "ज़िप", share=(0, .2)) + piece("ready", 0, at("0: start"), at("0: ready") + 1, ALL, "स्टार्ट", share=(0, .5)), g(0, w="ज़िप", until=1)) + need(90, "🐍", "Python 3.12 and VS Code", "free. In the Python setup tick “Add python.exe to PATH”", g(0, w="पाइथन", until=1, fx="pop")) +
     note(880, "ZIP: link in the description, then Extract All. First start: about 600 MB", g(0, w="ज़िप", until=1, fx="pop"), CYA, x=40, w=1400, size=36) +
     f'<div class="two7" {g(1, d=0, until=2)}><div {pop(1, "जार्विस")}><em>🤖</em><h3>You have built Jarvis?</h3><p>Copy your own <b>my_jarvis.py</b><br>into the folder build_it</p></div><div {pop(1, "छोटा")}><em>⏰</em><h3>Not yet?</h3><p>A small <b>my_jarvis.py</b> is there.<br>It knows the time, no AI</p></div></div>' +
-    full("ready", piece("ready", 2, at("1n: run") - 1.5, at("1n: run") + 3.5, ALL), g(2, d=0)) + note(90, "📂 File › Open Folder: build_it<br>(in our film it is called hands)", pop(2, "बिल्ड"), YEL, x=640, w=1180, size=44) + note(250, f"New File: {mono('my_hands.py')}", pop(2, "माय"), CYA, x=640, w=1180, size=44)))
+    full("ready", piece("ready", 2, at("1n: run") - 1.5, at("1n: run") + 3.5, ALL), g(2, d=0)) + note(90, "📂 File › Open Folder: build_it<br>(in this video it is called hands)", pop(2, "बिल्ड"), YEL, x=640, w=1180, size=44) + note(250, f"New File: {mono('my_hands.py')}", pop(2, "माय"), CYA, x=640, w=1180, size=44)))
 
 # ---- step 1
-S.append(scene("one", left("one", piece("one", 0, at("1: typing"), at("1: typed"), CODE)) + full("one", piece("one", 1, at("1: run") - 1, at("1: window"), ALL, share=(0, .55)) + piece("one", 1, at("1: window"), at("1: seen") + 2, None, share=(.55, .95)), g(1, d=0)) + n1(60, f"{mono('import os')}<br>talks to the computer", 0, "इम्पोर्ट", 1, CYA) + n1(240, f"{mono('os.startfile')}<br>= a double click", 0, "डबल", 1, YEL) + n1(420, "Mac, Linux: READ_ME_FIRST", 0, "खोलो", 1, "#7d93b5", 36) + note(60, "Ctrl + S, then Terminal › New Terminal", pop(1, "सेव"), CYA, x=1000, w=860, size=40) +
+S.append(scene("one", left("one", piece("one", 0, at("1: typing"), at("1: typed"), CODE)) + full("one", piece("one", 1, at("1: run") - 1, at("1: window"), ALL, share=(0, .55)) + piece("one", 1, at("1: window"), at("1: seen") + 2, None, share=(.55, .95)), g(1, d=0)) + n1(60, f"{mono('import os')}<br>talks to the computer", 0, "इम्पोर्ट", 1, CYA) + n1(240, f"{mono('os.startfile')}<br>= a double click", 0, "डबल", 1, YEL) + n1(420, "Mac, Linux: READ_ME_FIRST", 0, "खोलो", 1, "#7d93b5", 36) + note(330, "Ctrl + S, then Terminal › New Terminal", pop(1, "सेव"), CYA, x=1130, w=740, size=36) +
     note(60, mono("python my_hands.py"), pop(1, "पाइथन"), YEL, x=1130, w=740, size=44) + note(180, "Notepad is open ✓", pop(1, "खुल"), GRN, x=1130, w=740, size=52) + typing("one", 1, st(1)) + PT_(st(1)), 1))
 S.append(scene("flow", FL.map("flow", [(0, "आप", ["you"], []), (0, "कान", ["ears"], ["a"]), (0, "जार्विस", ["jar"], ["b"]), (0, "हाथों", ["hands"], ["c"]), (1, "सूची", ["apps"], ["d"]), (1, "फ़ाइलों", ["files"], ["e"]), (1, "मुँह", ["mouth"], ["f"])]), 1))
 
@@ -93,8 +93,8 @@ S.append(scene("three", FL.here("ears", "jar", "hands") + left("three", piece("t
     note(60, mono("python my_jarvis.py"), pop(2, d=.2, u=3), YEL, x=1130, w=740, size=42) + note(60, "By your own voice ✓", pop(5, d=.1), GRN, x=1130, w=740, size=52) + listing("steps/my_jarvis_with_hands.py", g(5, d=round(LEN["three", 5] - .3, 2)), "my_jarvis.py", more="width:1920px!important") + PT, 3))
 
 # ---- he does the opposite: why?
-S.append(scene("stuck", full("stuck", talk("stuck", 0, "3b") + hold(2, at("3b: answered") + 1, FACE) + hold(2, at("3b: answered") + 1, ALL, "पर हमारा", 0), g(0, d=0)) + f'<div class="order" {g(0, d=.1, until=2)}>“Do <b>NOT</b> open Notepad”</div>' + note(60, "He heard मत. The ears are fine", pop(2, "साफ़", 3), GRN, x=60, w=980, size=48) +
-    f'<div class="see" {pop(2, "कोड")}><p>जार्विस <u>नोटपैड</u> मत खोलो</p><code>if name in text:</code><small>Is “नोटपैड” in it? Yes! More he does not ask</small></div>' + pause("Pause and think", "z-index:13"), 3))
+S.append(scene("stuck", full("stuck", talk("stuck", 0, "3b") + hold(2, at("3b: answered") + 1, [1130, 600, 770]) + hold(2, at("3b: answered") + 1, ALL, "पर हमारा", 0), g(0, d=0)) + f'<div class="order" {g(0, d=.1, until=2)}>“Do <b>NOT</b> open Notepad”</div>' + note(60, "He heard मत. The ears are fine", pop(2, "साफ़", 3), GRN, x=60, w=980, size=48) +
+    f'<div class="see" {pop(2, "कोड")}><p>जार्विस <u>नोटपैड</u> मत खोलो</p><code>if name in text:</code><small>Is “नोटपैड” in it? Yes! That is all he asks</small></div>' + pause("Pause and think", "z-index:13"), 3))
 
 # ---- step 4
 T4, T4E = at("4: typing"), at("4: typed")
@@ -124,12 +124,12 @@ card = lambda i, ic, t, p, a: f'<div class="sc" style="top:{270 + i * 210}px" {a
 S.append(scene("safe", ch("HE ONLY OPENS", "What he can never do") + card(0, "🚫", "Delete, send, switch off", "there is no such line in the code", pop(0, "डिलीट")) + card(1, "📋", "Start any program", "only what stands in your list APPS", pop(0, "प्रोग्राम")) + card(2, "🎙️", "A wrong file? Say one more word", "and close his window: then the microphone is off", pop(1, "शब्द")), 6))
 S.append(scene("own", ch("MAKE IT YOURS", "One new word, one new thing") + f'<pre class="add" {pop(0, "स्कूल")}>APPS = {{<i>"नोटपैड"</i>: <i>"notepad.exe"</i>, …\n        <b>"स्कूल": "https://your-school.example"</b>}}</pre>' + f'<div class="shops"><span {pop(0, "दुकान")}>🏪 bill, rate list</span><span {pop(0, "दादी")}>👵 her bhajans</span></div>' +
     f'<div class="aij" {g(1, d=0)}><h3>In the Jarvis with AI, below else:</h3><pre>answer = <b>my_hands.do(text)</b>\n<b>if not answer:</b>\n    talk = [ … ]      <small># the AI, as before</small></pre><p>steps › my_ai_jarvis_with_hands.py</p></div>', 6))
-S.append(scene("challenge", full("challenge", piece("challenge", 0, at("6e: question") - 1.5, at("6e: question"), ALL) + talk("challenge", 1, "6e") + hold(3, at("6e: answered") + 1, ALL), g(0, d=0)) + f'<div class="chx" {pop(3, "बताता")}><h3>Your turn: the truth</h3><p>now: यह मुझे अभी नहीं आता।</p><p class="ok">better: “I did not find it”</p><small {pop(3, "इशारा")}>One line, when both loops are over</small></div>' + pause("Your turn", "z-index:13"), 6))
+S.append(scene("challenge", full("challenge", piece("challenge", 0, at("6e: question") - 1.5, at("6e: question"), ALL) + talk("challenge", 1, "6e") + hold(3, at("6e: answered") + 1, ALL), g(0, d=0)) + f'<div class="chx" {pop(3, "बताता")}><h3>Your turn: the truth</h3><p>now: यह मुझे अभी नहीं आता।</p><p class="ok">better: “I did not find it”</p><small {pop(3, "हिंट")}>One line, when both loops are over</small></div>' + pause("Your turn", "z-index:13;bottom:auto;right:60px;top:40px"), 6))
 S.append(scene("outro", f'<div class="end1" {pop(0, u=1)}>Giving hands is easy.<small>The real work: when must they stay still?</small></div>' +
     f'<div class="road" {pop(1)}><div class="stn ok"><b>✋</b><h3>Jarvis with hands</h3><p>apps, files, songs, and a stop</p></div><svg width="150" height="60" viewBox="0 0 150 60"><path d="M6 30H132M108 8L134 30L108 52" stroke="{YEL}" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="stn"><b>🏪</b><h3>A real shop</h3><p>Python sorts every enquiry</p></div></div>', 6))
 
 finish(f"""
-.note{{z-index:9}}.whole.py.small{{font-size:var(--px)!important;line-height:34px!important;padding:18px 50px!important}}
+.note{{z-index:9}}.sc{{position:absolute;left:120px;width:1680px;height:180px;box-sizing:border-box;background:#142746;border:4px solid #2c4570;border-radius:26px;display:flex;align-items:center;gap:36px;padding:0 40px}}.sc em{{font:normal 84px Inter}}.sc h3{{font:800 52px Inter}}.sc p{{font:600 44px Inter;color:#b7c7de}}.whole.py.small{{font-size:var(--px)!important;line-height:34px!important;padding:18px 50px!important}}
 .order{{position:absolute;left:60px;top:900px;z-index:12;background:#10203af8;border:6px solid {YEL};border-radius:28px;padding:16px 40px;font:800 50px Inter}}.order b{{color:{YEL}}}
 .stamp{{position:absolute;left:1180px;top:110px;z-index:12;background:{RED};color:#2a0c0c;font:900 84px 'Inter Display',Inter;border-radius:24px;padding:20px 50px;rotate:-4deg;box-shadow:0 24px 70px #000b}}
 .pair{{position:absolute;left:1120px;top:50px;width:760px;z-index:12;display:flex;align-items:center;gap:20px;background:#10203af8;border:5px solid {CYA};border-radius:28px;padding:22px 26px;box-sizing:border-box}}.pair span{{flex:1;font:600 32px Inter;color:#b7c7de}}.pair b{{display:block;font:800 40px/1.25 Inter,'Noto Sans Devanagari';color:#fff;margin-top:8px}}.pair i{{font:900 90px Inter;color:{YEL}}}

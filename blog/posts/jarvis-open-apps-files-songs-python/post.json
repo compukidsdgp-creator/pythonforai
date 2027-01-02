@@ -86,67 +86,79 @@
  "chapters": [
   [
    0,
-   "Jarvis gets hands"
+   "Jarvis does the opposite"
   ],
   [
-   29,
-   "See it work"
+   21,
+   "See it working"
   ],
   [
-   48,
-   "Try it now"
+   39,
+   "Get ready"
   ],
   [
-   79,
-   "Four steps, and why"
+   70,
+   "Step 1: open one app"
   ],
   [
-   104,
-   "One rule first"
+   93,
+   "The complete flow"
   ],
   [
-   127,
-   "Hand 1: apps"
+   111,
+   "Step 2: a list and one function"
   ],
   [
-   153,
-   "Hand 2: files"
+   145,
+   "Step 3: your voice"
   ],
   [
-   176,
-   "Match the sound, not the letters"
+   190,
+   "He does the opposite"
   ],
   [
-   215,
-   "The funny mistake"
+   214,
+   "Step 4: stop when I say no"
   ],
   [
-   241,
-   "Hand 3: songs"
+   257,
+   "Step 5: your files"
   ],
   [
-   266,
-   "Add your own app"
+   283,
+   "Two alphabets"
   ],
   [
-   292,
-   "Give Jarvis his hands"
+   304,
+   "Step 6: compare the sound"
   ],
   [
-   318,
-   "The real test on Windows"
+   346,
+   "Is it really right?"
   ],
   [
-   343,
-   "What you can do now"
+   360,
+   "If it does not work"
   ],
   [
-   356,
-   "Take the code"
+   378,
+   "One command from the inside"
   ],
   [
-   367,
-   "Your challenge"
+   400,
+   "What he can never do"
+  ],
+  [
+   424,
+   "Make it yours"
+  ],
+  [
+   449,
+   "Your turn"
+  ],
+  [
+   475,
+   "The next step"
   ]
  ],
  "run_lead": "Match the sound, not the letters. Add your own words and run it here. Nothing to install.",
@@ -156,5 +168,5 @@
  "turn": "He finds nothing? Then he should say so. One line, when both loops are over.",
  "share": "My voice opens my apps, files and songs. 22 lines of Python: ",
  "needs": "VS Code, Python 3.12, a microphone",
- "seconds": 399
+ "seconds": 491
 }
