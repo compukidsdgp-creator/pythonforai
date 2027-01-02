@@ -76,6 +76,9 @@ def look():
         if text is not None:
             bubble(False, text, "#8a2f3b" if kind == "problem" else None)
         print(f"{time.time() - state['since']:.1f} s", "|", "silent" if text is None else text, flush=True)
+        if "CHAT_LOG" in os.environ:                           # only for our film
+            with open(os.environ["CHAT_LOG"], "a", encoding="utf-8") as f:
+                f.write(f"{time.time() - state['since']:.1f}|{kind}|{text}\n")
     w.after(60, look)
 
 
