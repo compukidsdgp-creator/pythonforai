@@ -1,440 +1,183 @@
 {
  "id": "pfa_jarvis_control",
- "views": {
-  "open": [
-   "hook+0.3",
-   [
-    400,
-    0,
-    1100,
-    1000
-   ],
-   1.5
-  ],
-  "file": [
-   "hook+4.4",
-   [
-    420,
-    330,
-    960,
-    700
-   ],
-   1.2
-  ],
-  "song": [
-   "hook+11.2",
-   [
-    420,
-    330,
-    960,
-    740
-   ],
-   2.5
-  ],
-  "all": [
-   "hook+22.5",
-   [
-    330,
-    40,
-    1240,
-    1000
-   ],
-   2
-  ],
-  "hin": [
-   "files+18.9",
-   [
-    70,
-    545,
-    790,
-    300
-   ],
-   0.8
-  ],
-  "eng": [
-   "files+19.3",
-   [
-    1030,
-    545,
-    820,
-    300
-   ],
-   0.8
-  ],
-  "ne": [
-   "files+21.8",
-   [
-    60,
-    545,
-    860,
-    420
-   ],
-   0.5
-  ],
-  "r1": [
-   "sound+11.3",
-   [
-    70,
-    250,
-    860,
-    370
-   ],
-   1.2
-  ],
-  "r2": [
-   "sound+16.5",
-   [
-    990,
-    250,
-    860,
-    370
-   ],
-   2
-  ],
-  "krd": [
-   "mistake+13.5",
-   [
-    70,
-    470,
-    560,
-    350
-   ],
-   1.5
-  ],
-  "krd2": [
-   "mistake+13.5",
-   [
-    670,
-    470,
-    560,
-    350
-   ],
-   1.5
-  ],
-  "cart": [
-   "mistake+14.2",
-   [
-    1270,
-    470,
-    580,
-    350
-   ],
-   1
-  ],
-  "cmd": [
-   "mistake+6.0",
-   [
-    50,
-    235,
-    500,
-    215
-   ],
-   1
-  ],
-  "no": [
-   "mistake+7.4",
-   [
-    690,
-    235,
-    690,
-    215
-   ],
-   1
-  ],
-  "rule": [
-   "mistake+23.8",
-   [
-    70,
-    855,
-    860,
-    165
-   ],
-   1.2
-  ],
-  "calc": [
-   "recap+6.7",
-   [
-    68,
-    505,
-    575,
-    390
-   ],
-   1.4
-  ],
-  "win": [
-   "recap+6.7",
-   [
-    668,
-    505,
-    575,
-    390
-   ],
-   1.6
-  ],
-  "twelve": [
-   "real+4.7",
-   [
-    1285,
-    230,
-    570,
-    230
-   ],
-   2
-  ],
-  "never": [
-   "safe+8.7",
-   [
-    660,
-    250,
-    560,
-    380
-   ],
-   1.2
-  ],
-  "bin": [
-   "safe+8.7",
-   [
-    1290,
-    250,
-    560,
-    380
-   ],
-   1.2
-  ],
-  "done": [
-   "recap+6.7",
-   [
-    65,
-    230,
-    1200,
-    670
-   ],
-   1.8
-  ],
-  "docs": [
-   "install+24.5",
-   [
-    1035,
-    485,
-    820,
-    350
-   ],
-   1.6
-  ],
-  "repo": [
-   "repo+5.8",
-   [
-    70,
-    250,
-    1060,
-    440
-   ],
-   1.5
-  ]
- },
+ "views": {},
  "reels": [
   {
    "n": 1,
-   "kind": "hook",
-   "title": "My laptop listens to my voice now 🎙️ #shorts",
-   "text": "Say it in Hindi, and the laptop opens the app, the file or the song. Built in Python, free, and it can never delete anything.",
+   "kind": "mistake",
+   "title": "I said no. Jarvis did it anyway 😅 #shorts",
+   "text": "I told my own Jarvis not to open Notepad, and he opened it. The reason is one missing check.",
    "tags": [
-    "jarvis",
     "python",
+    "jarvis",
     "voiceassistant",
-    "pythonproject",
+    "pythonmistakes",
     "coding"
    ],
    "say": [
-    "बस बोला, और लैपटॉप ने फ़ाइल खोल दी!",
-    "न माउस छुआ, न कीबोर्ड।",
-    "कमांड था — मेरा रिज़्यूमे खोलो।",
-    "उसने फ़ाइल ख़ुद खोजी, और खोल दी।",
-    "कैलकुलेटर भी खुलता है, और गाना भी चलता है।",
-    "और यह सब आपके अपने लैपटॉप पर, फ़्री।",
-    "पर एक काम वो कभी नहीं करता। कौन-सा?",
+    "जार्विस ने उल्टा काम कर दिया!",
+    "मैंने कहा, नोटपैड मत खोलो। और उसने खोल दिया।",
+    "कान ठीक थे। उसने मत साफ़ सुना था।",
+    "पर कोड सिर्फ़ नोटपैड शब्द ढूँढ रहा था।",
+    "इलाज, पहले मना करने वाले शब्द देखो।",
+    "अब वो कहता है, ठीक है, नहीं खोलता।",
+    "हाथ देने से पहले, रुकना सिखाइए।",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "I said it. It opened!",
-    "No mouse. No keyboard",
-    "“Open my resume”",
-    "It found the file by itself",
-    "Calculator? Song? Yes",
-    "Free, on your own laptop",
-    "One thing it never does",
+    "Jarvis did the opposite!",
+    "“Do NOT open Notepad”",
+    "He heard it clearly",
+    "The code saw one word",
+    "First: look for “no”",
+    "“OK, I will not”",
+    "Teach him to stop first",
     "Full video + free code"
    ],
    "shots": [
     [
-     "open",
-     "win"
+     "bad"
     ],
     [
-     "calc",
-     "file"
+     "not"
     ],
     [
-     "open",
-     "win"
+     "heard"
     ],
     [
-     "docs",
-     "win"
+     "loop"
     ],
     [
-     "calc",
-     "song"
+     "no"
     ],
     [
-     "all",
-     "twelve"
+     "good"
     ],
     [
-     "bin",
-     "never"
+     "order"
     ],
     [
-     "done",
-     "repo"
+     "files"
     ]
-   ],
-   "gap": 0.24
+   ]
   },
   {
    "n": 2,
-   "kind": "value",
-   "title": "How to match Hindi with English names 🧠 #shorts",
-   "text": "Do not compare letters, compare sounds: take the vowels out, and both words become the same.",
+   "kind": "trick",
+   "title": "Hindi word, English file name 🤯 #shorts",
+   "text": "The file is called Resume, and Jarvis hears Hindi letters. So we compare the sound, not the letters.",
    "tags": [
     "python",
-    "pythontips",
     "hindi",
-    "coding",
-    "programming"
+    "jarvis",
+    "pythontricks",
+    "ai"
    ],
    "say": [
-    "बोला हिंदी में, नाम अंग्रेज़ी में!",
-    "पाइथन के लिए ये दो अलग शब्द हैं।",
-    "एक भी अक्षर एक जैसा नहीं।",
-    "तरकीब — अक्षर नहीं, आवाज़ मिलाइए।",
-    "मात्राएँ हटा दीजिए। हिंदी से बचा — आर, एस, एम।",
-    "अंग्रेज़ी से भी बचा — आर, एस, एम। मिल गया!",
-    "पर इसी तरकीब से एक मज़ेदार गड़बड़ भी हुई।",
+    "फ़ाइल वहीं है, पर पाइथन को मिलती नहीं!",
+    "मैंने हिंदी में कहा, मेरा रिज़्यूमे खोलो।",
+    "फ़ाइल का नाम अंग्रेज़ी में है।",
+    "पाइथन के लिए एक भी अक्षर एक जैसा नहीं।",
+    "पर बोलिए, तो दोनों की आवाज़ एक है।",
+    "तो अक्षर नहीं, आवाज़ मिलाइए।",
+    "मिल गई! और गाना भी ऐसे ही मिलता है।",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "रिज़्यूमे = resume ?",
-    "For Python: two different words",
+    "The file is there. Python?",
+    "“मेरा रिज़्यूमे खोलो”",
+    "Name: Resume.pdf",
     "Not one letter is the same",
-    "Match the sound, not the letters",
-    "No vowels: R S M",
-    "English too: R S M ✓",
-    "But then it went wrong …",
+    "But the same sound",
+    "Compare the sound",
+    "Found! Songs, too",
     "Full video + free code"
    ],
    "shots": [
     [
-     "hin",
-     "eng"
+     "miss"
     ],
     [
-     "eng",
-     "hin"
+     "ask"
     ],
     [
-     "ne",
-     "ne"
+     "two"
     ],
     [
-     "file",
-     "r1"
+     "two2"
     ],
     [
-     "r1",
-     "hin"
+     "same"
     ],
     [
-     "r2",
-     "win"
+     "code"
     ],
     [
-     "no",
-     "krd"
+     "files"
     ],
     [
-     "done",
-     "repo"
+     "song"
     ]
    ]
   },
   {
    "n": 3,
-   "kind": "teaser",
-   "title": "Jarvis refused to open my admit card 😂 #shorts",
-   "text": "Two Hindi words sound almost the same without their vowels. So the voice assistant thought that we wanted to buy something.",
+   "kind": "hook",
+   "title": "My voice opens my apps 🎙️ #shorts",
+   "text": "Twenty-one lines of Python: apps, files and songs open when you say so. Free, on your own computer.",
    "tags": [
-    "jarvis",
     "python",
-    "codingfunny",
-    "voiceassistant",
-    "debugging"
+    "jarvis",
+    "automation",
+    "learnpython",
+    "voicecontrol"
    ],
    "say": [
-    "जार्विस ने एडमिट कार्ड नहीं खोला!",
-    "कमांड बिल्कुल सही था।",
-    "फिर भी उसने साफ़ मना कर दिया।",
-    "वजह — कार्ड और ख़रीदो।",
-    "मात्राएँ हटाओ, तो दोनों बन जाते हैं — के, आर, डी।",
-    "उसे लगा, हम कुछ ख़रीदना चाहते हैं!",
-    "एक छोटे-से नियम ने इसे ठीक किया। वो नियम क्या है?",
+    "बोलिए, और लैपटॉप ख़ुद खोल देगा!",
+    "कैलकुलेटर खोलो। और खुल गया।",
+    "मेरा रिज़्यूमे खोलो। वो भी मिल गया।",
+    "बारिश वाला गाना चलाओ। और गाना बज गया।",
+    "एक सूची, एक फ़ंक्शन, और आपकी आवाज़।",
+    "और यह कुछ भी डिलीट नहीं कर सकता।",
+    "सिर्फ़ इक्कीस लाइनें, आप ख़ुद लिख सकते हैं।",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "Jarvis said NO to my admit card",
-    "The command was right",
-    "But it refused",
-    "कार्ड … ख़रीदो",
-    "Without vowels: K R D",
-    "It thought: we want to buy!",
-    "One small rule fixed it",
+    "Say it, and it opens",
+    "“Open the calculator”",
+    "“Open my resume”",
+    "“Play the rain song”",
+    "One list, one function",
+    "It can never delete",
+    "Only 21 lines",
     "Full video + free code"
    ],
    "shots": [
     [
-     "no",
-     "cmd"
-    ],
-    [
-     "cmd",
-     "file"
-    ],
-    [
-     "no",
-     "bin"
-    ],
-    [
-     "krd",
-     "krd2"
-    ],
-    [
-     "krd2",
-     "krd"
-    ],
-    [
-     "cart",
-     "song"
-    ],
-    [
-     "rule",
      "calc"
     ],
     [
-     "done",
-     "repo"
+     "calc2"
+    ],
+    [
+     "files"
+    ],
+    [
+     "song"
+    ],
+    [
+     "list"
+    ],
+    [
+     "safe"
+    ],
+    [
+     "code21"
+    ],
+    [
+     "files2"
     ]
-   ],
-   "gap": 0.34
+   ]
   }
  ]
 }

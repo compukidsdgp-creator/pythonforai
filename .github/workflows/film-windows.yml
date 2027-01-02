@@ -32,7 +32,7 @@ jobs:
           python -m venv conv && conv/Scripts/python -m pip install -q transformers ctranslate2 torch --extra-index-url https://download.pytorch.org/whl/cpu
           conv/Scripts/python tools/hindi_ears.py hindi-ears
       - name: Ollama and its model
-        if: ${{ startsWith(inputs.video, 'jarvis') || startsWith(inputs.video, 'research') }}
+        if: ${{ inputs.video == 'jarvis' || startsWith(inputs.video, 'research') }}
         shell: pwsh
         timeout-minutes: 12
         run: |
