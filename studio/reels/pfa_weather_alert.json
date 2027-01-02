@@ -1,438 +1,362 @@
 {
  "id": "pfa_weather_alert",
  "views": {
-  "msg": [
-   "hook+1.6",
+  "phone": [
+   "hook+6.8",
    [
-    655,
-    163,
-    600,
-    533
-   ]
-  ],
-  "msg2": [
-   "hook+3.6",
-   [
-    695,
-    199,
+    1380,
+    20,
     520,
-    462
-   ]
+    900
+   ],
+   1.8
   ],
-  "ch": [
-   "hook+7.6",
+  "both": [
+   "hook+8.8",
    [
-    560,
-    200,
-    720,
-    640
-   ]
+    0,
+    0,
+    1900,
+    900
+   ],
+   1.8
   ],
-  "srv": [
-   "hook+11.9",
+  "clocks": [
+   "why+13.2",
    [
-    670,
-    236,
-    640,
-    569
-   ]
+    80,
+    90,
+    1760,
+    680
+   ],
+   1.8
   ],
-  "gh": [
-   "demo+4.6",
+  "london": [
+   "why+4.3",
    [
-    620,
-    244,
-    620,
-    551
-   ]
-  ],
-  "cloud": [
-   "demo+10.2",
-   [
-    655,
-    234,
-    620,
-    551
-   ]
-  ],
-  "find": [
-   "demo+16.2",
-   [
-    560,
-    163,
-    780,
-    693
-   ]
-  ],
-  "find2": [
-   "demo+18.4",
-   [
-    760,
-    221,
-    560,
-    498
-   ]
-  ],
-  "note": [
-   "demo+24.0",
-   [
-    675,
-    253,
-    600,
-    533
-   ]
-  ],
-  "cards": [
-   "mistake+19",
-   [
-    [
-     100,
-     265,
-     550,
-     285
-    ],
-    [
-     1260,
-     265,
-     550,
-     285
-    ]
-   ]
-  ],
-  "rain": [
-   "mistake+17.5",
-   [
-    100,
-    265,
-    550,
-    285
-   ]
+    80,
+    90,
+    1760,
+    680
+   ],
+   1.8
   ],
   "wrong": [
-   "mistake+18.5",
+   "two+10.5",
    [
-    1260,
-    265,
-    550,
-    285
-   ]
-  ],
-  "gmt": [
-   "mistake+12.5",
-   [
+    0,
     690,
-    285,
-    540,
-    310
-   ]
+    560,
+    250
+   ],
+   1.8
   ],
-  "fix": [
-   "mistake+17.8",
+  "code1": [
+   "one+13.7",
    [
-    100,
-    590,
-    830,
-    370
-   ]
+    0,
+    0,
+    1240,
+    640
+   ],
+   1.8
   ],
-  "fix2": [
-   "mistake+20.2",
+  "ask": [
+   "one+19.1",
    [
-    100,
-    640,
-    780,
-    190
-   ]
+    0,
+    0,
+    1240,
+    1000
+   ],
+   1.8
   ],
-  "tag": [
-   "mistake+23.6",
+  "api": [
+   "one+20.9",
    [
-    100,
-    590,
-    830,
-    370
-   ]
+    1240,
+    30,
+    680,
+    560
+   ],
+   1.8
   ],
-  "utc": [
-   "mistake+30.5",
+  "auto": [
+   "three+8.3",
    [
-    980,
-    590,
-    860,
-    370
-   ]
+    0,
+    0,
+    1240,
+    660
+   ],
+   1.8
+  ],
+  "autocard": [
+   "three+8.3",
+   [
+    1240,
+    30,
+    680,
+    420
+   ],
+   1.8
+  ],
+  "agree": [
+   "three+11.1",
+   [
+    0,
+    690,
+    560,
+    250
+   ],
+   1.8
+  ],
+  "three": [
+   "four+15.4",
+   [
+    1240,
+    30,
+    680,
+    440
+   ],
+   1.8
+  ],
+  "empty": [
+   "four+20.9",
+   [
+    1240,
+    30,
+    680,
+    300
+   ],
+   1.8
+  ],
+  "rain": [
+   "four+15.4",
+   [
+    0,
+    0,
+    1240,
+    640
+   ],
+   1.8
+  ],
+  "sg": [
+   "five+13.2",
+   [
+    1240,
+    30,
+    680,
+    360
+   ],
+   1.8
   ],
   "cron": [
-   "schedule+10.2",
+   "six+31.3",
    [
-    60,
-    240,
-    900,
+    1240,
+    30,
+    680,
     440
-   ]
+   ],
+   1.8
   ],
-  "cron2": [
-   "schedule+13",
+  "git": [
+   "six+24.4",
    [
-    120,
-    350,
-    660,
-    170
-   ]
-  ],
-  "conv": [
-   "schedule+18.6",
-   [
-    1105,
-    245,
-    760,
-    330
-   ]
-  ],
-  "run": [
-   "schedule+35.6",
-   [
-    1100,
-    590,
-    560,
-    230
-   ]
+    1122,
+    10,
+    798,
+    760
+   ],
+   1.8
   ],
   "yml": [
-   "schedule+26",
+   "six+11.8",
    [
-    60,
-    240,
-    1020,
-    710
-   ]
-  ],
-  "appd": [
-   "app+25",
-   [
-    1185,
-    318,
-    680,
-    604
-   ]
-  ],
-  "win": [
-   "windows+28.6",
-   [
-    1010,
-    196,
-    820,
-    729
-   ]
-  ],
-  "laptop": [
-   "flow+27.6",
-   [
-    970,
-    725,
-    620,
-    140
-   ]
+    0,
+    0,
+    1120,
+    900
+   ],
+   1.8
   ]
  },
  "reels": [
   {
    "n": 1,
    "kind": "hook",
-   "title": "Python tells me when to take an umbrella ☔ #shorts",
-   "text": "Every morning GitHub runs the code, checks the next 12 hours, and a Telegram bot tells you when rain is likely. Your laptop can stay off.",
+   "title": "My phone tells me before it rains ☔ #shorts",
+   "text": "20 lines of Python ask a free weather API. The message comes only on rainy days. Free code and every step in the full video.",
    "tags": [
     "python",
-    "githubactions",
-    "telegrambot",
+    "weather",
+    "api",
     "automation",
-    "pythonprojects"
+    "learnpython"
    ],
    "say": [
-    "बारिश से पहले, फ़ोन पर मैसेज!",
-    "सुबह धूप थी, छाता घर पर रह गया, और दोपहर में भीग गए?",
-    "अब मौसम देखने का काम पाइथन करेगा।",
-    "हर सुबह गिटहब हमारा कोड चलाता है।",
-    "पाइथन अगले बारह घंटे की बारिश देखता है।",
-    "और संभावना साठ प्रतिशत हुई, तो टेलीग्राम पर मैसेज — छाता ले जाना!",
-    "और यह सब तब भी चलता है, जब आपका लैपटॉप बंद हो। कैसे?",
+    "फ़ोन ख़ुद कहता है, छाता ले लो!",
+    "सिर्फ़ बारिश वाले दिन। सूखे दिन फ़ोन चुप रहता है।",
+    "पाइथन एक फ़्री मौसम सेवा से पूछता है।",
+    "हर घंटे की संभावना आती है, साठ से ऊपर यानी बारिश।",
+    "तीन शर्तें, और सही घंटा मिल गया।",
+    "हर सुबह गिटहब इसे चलाता है, लैपटॉप बंद हो, तब भी।",
+    "आपके घर में यह मैसेज किसे चाहिए?",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "A message before the rain",
-    "Umbrella at home. Again?",
-    "Let Python check the weather",
-    "GitHub runs it every morning",
-    "It checks the next 12 hours",
-    "60% or more? You get a message",
-    "Even with your laptop off",
+    "Take an umbrella!",
+    "Only when it rains",
+    "A free weather API",
+    "60% or more = rain",
+    "After now, today, 60+",
+    "The laptop can be off",
+    "Who needs this message?",
     "Full video + free code"
    ],
    "shots": [
     [
-     "msg2",
-     "msg"
+     "phone"
     ],
     [
-     "ch",
-     "find"
+     "empty"
     ],
     [
-     "cloud",
-     "appd"
+     "code1"
     ],
     [
-     "gh",
-     "srv"
+     "rain"
     ],
     [
-     "cloud",
-     "find2"
+     "three"
     ],
     [
-     "find",
-     "note"
+     "git"
     ],
     [
-     "laptop",
-     "srv"
+     "phone"
     ],
     [
-     "msg2",
-     "note"
+     "both"
     ]
    ]
   },
   {
    "n": 2,
-   "kind": "value",
-   "title": "Rain at 2:30 PM, but the alert says 9 AM? #shorts",
-   "text": "The weather API answers in GMT unless you ask for a time zone. One small setting, timezone = auto, gives the city's own time.",
+   "kind": "mistake",
+   "title": "This Python app is 5 hours 30 minutes wrong 😳 #shorts",
+   "text": "No error, just the wrong time: the API answers in London time. One line repairs it.",
    "tags": [
     "python",
+    "pythonmistakes",
     "api",
-    "codingmistakes",
-    "pythontips",
-    "pythonprojects"
+    "timezone",
+    "coding"
    ],
    "say": [
-    "बारिश ढाई बजे, अलर्ट कहे नौ बजे!",
-    "कोड में कोई एरर नहीं, फिर भी हर समय ग़लत।",
-    "वजह — एपीआई जीएमटी में जवाब देता है, और भारत साढ़े पाँच घंटे आगे है।",
-    "इलाज सिर्फ़ एक लाइन है।",
-    "टाइमज़ोन बराबर ऑटो।",
-    "अब हर समय उसी शहर की घड़ी से आएगा।",
-    "पर यही ग़लती गिटहब के शेड्यूल में भी छुपी है।",
+    "साढ़े पाँच घंटे ग़लत, कोई एरर नहीं!",
+    "घड़ी में सुबह के आठ, और प्रोग्राम कहता है, रात के ढाई।",
+    "वजह यह है। जवाब लंदन के समय में आता है।",
+    "बारिश दोपहर ढाई बजे, और आपको पता चला सुबह नौ बजे।",
+    "इलाज सिर्फ़ एक लाइन। टाइमज़ोन बराबर ऑटो।",
+    "पर गेट वाली लाइन से पहले, वरना असर नहीं होगा।",
+    "अब दोनों घड़ियाँ साथ हैं।",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "Rain at 2:30. Alert says 9:00",
-    "No error, but every time is wrong",
-    "The API answers in GMT",
-    "The fix is one line",
+    "Wrong time, no error",
+    "8:00 AM or 2:30 AM?",
+    "It answers in London time",
+    "You get wet",
     "timezone = auto",
-    "Now it uses the city's own time",
-    "GitHub hides the same trap",
+    "Above requests.get",
+    "Both clocks agree",
     "Full video + free code"
    ],
    "shots": [
     [
-     "cards"
+     "clocks"
     ],
     [
-     "msg",
-     "cards"
+     "wrong"
     ],
     [
-     "gmt",
-     "cards"
+     "london"
     ],
     [
-     "fix2"
+     "clocks"
     ],
     [
-     "fix2",
-     "fix"
+     "auto"
     ],
     [
-     "tag",
-     "rain"
+     "autocard"
     ],
     [
-     "utc",
-     "yml"
+     "agree"
     ],
     [
-     "appd",
-     "msg2"
+     "both"
     ]
    ]
   },
   {
    "n": 3,
-   "kind": "teaser",
-   "title": "Run Python every morning with your laptop off #shorts",
-   "text": "One cron line in a GitHub Actions file runs your code every morning. Cron uses UTC, so 1:17 UTC is 6:47 AM in India.",
+   "kind": "trick",
+   "title": "What is an API? See it in 8 lines of Python 🌦️ #shorts",
+   "text": "Ask a question over the internet, get the real temperature of your city back. Free, no key.",
    "tags": [
-    "githubactions",
     "python",
-    "automation",
-    "cron",
-    "pythonprojects"
+    "api",
+    "whatisapi",
+    "learnpython",
+    "coding"
    ],
    "say": [
-    "लैपटॉप बंद, पर पाइथन चल रहा है!",
-    "रोज़ का काम रोज़ हाथ से चलाना पड़ता है?",
-    "गिटहब पर यह काम फ़्री में हो जाता है।",
-    "गिटहब ऐक्शन्स की फ़ाइल में एक क्रॉन लाइन लिखिए।",
-    "एक बजकर सत्रह मिनट यूटीसी, यानी भारत में सुबह छह सैंतालीस।",
-    "बस, अब कोड हर सुबह अपने आप चलेगा।",
-    "हमने इसी से बनाया वो अलर्ट, जो बारिश से पहले बताता है।",
+    "ए-पी-आई क्या है? आठ लाइनों में देखिए।",
+    "शहर का नाम लिखिए, और सवाल, अभी कितना तापमान है।",
+    "रिक्वेस्ट्स गेट सवाल भेजता है, और जवाब लाता है।",
+    "यह असली तापमान है, इसी समय का।",
+    "यानी एक प्रोग्राम दूसरे प्रोग्राम को जवाब देता है।",
+    "कोई अकाउंट नहीं, कोई चाबी नहीं।",
+    "आप मौसम से सबसे पहले क्या पूछेंगे?",
     "पूरा वीडियो और फ़्री कोड हमारे यूट्यूब चैनल पर है — पाइथन फ़ॉर ए-आई।"
    ],
    "screen": [
-    "Laptop off. Python still runs",
-    "Running it by hand every day?",
-    "GitHub can do it, free",
-    "Write one cron line",
-    "1:17 UTC = 6:47 AM in India",
-    "It now runs every morning",
-    "We built a rain alert with it",
+    "What is an API?",
+    "Your city, your question",
+    "Ask over the internet",
+    "Real, and from now",
+    "A program answers a program",
+    "No account, no key",
+    "What would you ask?",
     "Full video + free code"
    ],
    "shots": [
     [
-     "srv",
-     "gh"
+     "api"
     ],
     [
-     "yml",
-     "run"
+     "code1"
     ],
     [
-     "gh",
-     "laptop"
+     "code1"
     ],
     [
-     "cron",
-     "cron2"
+     "ask"
     ],
     [
-     "cron2",
-     "conv"
+     "api"
     ],
     [
-     "run",
-     "note"
+     "ask"
     ],
     [
-     "cloud",
-     "find",
-     "msg"
+     "sg"
     ],
     [
-     "note",
-     "msg2"
+     "both"
     ]
    ]
   }
