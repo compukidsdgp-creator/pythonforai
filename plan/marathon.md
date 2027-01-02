@@ -44,6 +44,6 @@ Start the teacher's voice (myvoice.yml) first: it needs about 40 minutes.
 
 **App Pad is online since 1 Jan, 10:35 PM** (owner's yes, 10:28 PM): pythonforai.in/pad.
 
-**Open at 2 Jan, 1 PM:** look whether render, reels and tracks of person_alert are good. Next: claude_cronjob, jarvis_control, business remakes. Wish for the owner: try person_alert once with his own old Android phone (app IP Webcam: is the menu called Local broadcasting, does the address end with /video?).
+**Open at 2 Jan, 2 PM:** person_alert is complete (render, reels, tracks, admin). Next: claude_cronjob, jarvis_control, business remakes. Wish for the owner: try person_alert once with his own old Android phone (app IP Webcam: is the menu called Local broadcasting, does the address end with /video?).
 **Credit (owner, 2 Jan, 5:56 AM): 24%.** Pace: about 55% by Sunday night, 75 to 80% by Monday 7 PM, 95% by Wednesday 9:30 PM. More than one video in a slot.
 **Thumbnails:** with his picture in all finished videos (`studio/owner_thumbs.py`). Every new video: one line there, and the cold viewer test (plan/thumbnails.md).

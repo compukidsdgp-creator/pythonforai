@@ -45,3 +45,4 @@ Build plan: Tue 5 Jan skill gap by role (engine counts per role, page, tests); T
 - 30 new cards in official.json (hotels, shops, hospitals, customer service, finance), links as the finder opened them.
 - Next readers worth building, by what was seen: Phenom (Conduent, IDFC FIRST), PeopleStrong (CARE, RBL), SuccessFactors (HGS, Firstsource).
 - Idea for the page (needs site-publish and the owner): in "Large employers" show those of the best sector first, because only 12 are shown.
+- After the run of 2 Jan, 1:44 PM: 194 boards, 99 companies, 1,874 openings, 31 for beginners, 115 without years. Digitide: 400 pages read in the first night, 171 different openings; the rest follows in the next four nights.
