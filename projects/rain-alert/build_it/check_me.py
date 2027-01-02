@@ -15,7 +15,7 @@ NAMES = ["Your program runs", "It knows the time of the city", "No rain, no mess
 STAGE = r'''
 import json, runpy, sys, types
 from datetime import datetime, timedelta
-SKY, OUT = json.load(open(sys.argv[2])), dict(sent=[], asked=[])
+SKY, OUT = json.load(open(sys.argv[2])), dict(sent=[], asked=[], names=[])
 class Answer:
     status_code, ok = 200, True
     def __init__(self, d): self.d = d
@@ -23,7 +23,10 @@ class Answer:
     def raise_for_status(self): pass
 def get(url, params=None, **k):
     from urllib.parse import urlparse, parse_qsl
-    q = {**dict(parse_qsl(urlparse(url).query)), **(params or {})}
+    at = urlparse(url)
+    if at.netloc != "api.open-meteo.com" or at.path.rstrip("/") != "/v1/forecast":
+        raise requests.ConnectionError(f"There is no weather at this address: {url}")
+    q = {**dict(parse_qsl(at.query)), **dict(params or {})}
     OUT["asked"].append({a: str(b) for a, b in q.items()})
     zone = str(q.get("timezone", "GMT"))
     shift = 0 if zone.upper() in ("GMT", "UTC") else SKY["offset"]
@@ -41,9 +44,14 @@ def get(url, params=None, **k):
 def send(text="", *a): OUT["sent"].append(str(text))
 import requests
 requests.get = get
-for name, parts in dict(places=dict(find=lambda n: {"latitude": 1.5, "longitude": 2.5}), send=dict(send=send)).items():
+requests.request = requests.Session.request = lambda *a, **k: get(a[-1] if isinstance(a[-1], str) and "//" in a[-1] else k.get("url", ""), k.get("params"))
+requests.Session.get = lambda self, url, params=None, **k: get(url, params)
+for name, parts in dict(places=dict(find=lambda n: OUT["names"].append(str(n)) or {"latitude": 1.5, "longitude": 2.5}), send=dict(send=send)).items():
     m = types.ModuleType(name); m.__dict__.update(parts); sys.modules[name] = m
-runpy.run_path(sys.argv[1], run_name="__main__")
+try:
+    runpy.run_path(sys.argv[1], run_name="__main__")
+except SystemExit:
+    pass                                                     # a program may end itself
 json.dump(OUT, open(sys.argv[3], "w"))
 '''
 
@@ -80,8 +88,9 @@ def run(here, one):
 
 
 def hours_in(text):
-    """15:00, 3 PM and 15 h are the same hour."""
-    found = {f"{int(h):02d}" for h in re.findall(r"\b([01]?\d|2[0-3]):\d\d(?!\s*[ap]m)", text, re.I)} | {f"{int(h):02d}" for h in re.findall(r"\b(\d{1,2})\s*h\b", text)}
+    """15:00, 3 PM, 3 p.m., 15 o'clock and 15 h are the same hour."""
+    text = re.sub(r"([ap])\.\s?m\.?", r"\1m", text, flags=re.I)
+    found = {f"{int(h):02d}" for h in re.findall(r"\b([01]?\d|2[0-3]):\d\d(?!\s*[ap]m)", text, re.I)} | {f"{int(h):02d}" for h in re.findall(r"\b(\d{1,2})\s*(?:h\b|o.clock|बजे)", text)}
     for h, _, half in re.findall(r"\b(\d{1,2})(:\d\d)?\s*([ap]m)", text, re.I):
         found.add(f"{int(h) % 12 + (12 if half.lower() == 'pm' else 0):02d}")
     return found
@@ -100,15 +109,20 @@ def results(here=HERE, seed=None):
             return [(n, False, why if i == 0 else "First repair the line above") for i, n in enumerate(NAMES)]
         got[kind] = (out["sent"], want, now, text, out["asked"])
     sent, want, now, text, asked = got["rain"]
-    zone = any(a.get("timezone", "GMT").upper() not in ("GMT", "UTC") for a in asked)
+    zone = any(a.get("timezone", "GMT").lower() in ("auto", "asia/kolkata", "asia/calcutta") for a in asked)
+    place = all(a.get("latitude") == "1.5" and a.get("longitude") == "2.5" for a in asked)
+
+    def hours(message, want, now):
+        """The hours of the message, without the time of now and without the beginning in "14:00 to 15:00"."""
+        return hours_in(message) - {f"{now.hour:02d}"} - {f"{int(h) - 1:02d}" for h in want if f"{int(h) - 1:02d}" not in want}
     one = len(sent) == 1
-    told = hours_in(sent[0]) if one else set()
+    told = hours(sent[0], want, now) if one else set()
     later = one and bool(told) and told <= set(want)
-    return [(NAMES[0], True, ""), (NAMES[1], zone, 'question["timezone"] = "auto", before the line with requests.get'),
+    return [(NAMES[0], place, "latitude and longitude come from find(city). Do not change them"), (NAMES[1], zone, 'question["timezone"] = "auto", before the line with requests.get'),
             (NAMES[2], bool(sent) and not got["dry"][0], "if wet: send(...). Only then" if got["dry"][0] else "No message came at all, also not for rain"),
             (NAMES[3], one and want[0] in told, 'send(f"... {wet[0]}"): the first rainy hour. And send stands outside of the loop'),
             (NAMES[4], later, "if hour > now and hour.startswith(today) and chance >= 60:"),
-            (NAMES[5], len(got["edge"][0]) == 1 and hours_in(got["edge"][0][0]) == set(got["edge"][1]), "chance >= 60, not > 60"),
+            (NAMES[5], len(got["edge"][0]) == 1 and hours(got["edge"][0][0], *got["edge"][1:3]) == set(got["edge"][1]), "chance >= 60, not > 60"),
             (NAMES[6], later and told == set(want), '", ".join(wet) makes one text from the whole list')]
 
 

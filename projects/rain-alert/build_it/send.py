@@ -24,9 +24,13 @@ def telegram(token, chat, text):
     import requests
     try:
         ok = requests.post(f"https://api.telegram.org/bot{token}/sendMessage", data={"chat_id": chat, "text": text}, timeout=20).ok
-        print("" if ok else "Telegram says no. Look at the two lines in bot.txt, and write one message to your bot first.", end="\n" if not ok else "")
+        problem = "" if ok else "Telegram says no. Check the token and the chat id, and write one message to your bot first."
     except requests.RequestException:                                        # the message of the error would show your token
-        print("No internet, or Telegram does not answer.")
+        problem = "No internet, or Telegram does not answer."
+    if problem and os.environ.get("GITHUB_ACTIONS"):
+        raise SystemExit(problem)                                            # a red cross on GitHub, not a green tick
+    if problem:
+        print(problem)
 
 
 def send(text):

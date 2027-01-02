@@ -19,7 +19,7 @@
   "Rain? Then send brings a message to your phone. And every morning GitHub starts all this, even when your laptop is off."
  ],
  "two": [
-  "Step two. The answer has a time, too. Put it into now, and print it with the city and the temperature.",
+  "Step two. The answer has a time, too. Take the old print out, put the time into now, and print it with the city and the temperature.",
   "Run it. Wait! The clock of Windows says morning, and the program says, it's night!"
  ],
  "why": [
@@ -36,7 +36,7 @@
   "Run it. An empty list, so no rain in Kolkata today. It's January, so that's just right."
  ],
  "five": [
-  "Step five, the message. If something is in wet, send it with the first hour. If not, only a print. On a dry day the phone stays silent.",
+  "Step five, the message. It takes the place of the last print. If something is in wet, send it with the first hour. If not, only a print. On a dry day the phone stays silent.",
   "Now test it. Write a city where it really rains today, and run it.",
   "And here's the umbrella! This is a practice phone, a window on your computer. Real Telegram works too."
  ],
@@ -45,9 +45,9 @@
   "The old rain of this morning must not count, and tomorrow's rain neither. Six of seven means, your alert is right! The seventh is your challenge."
  ],
  "six": [
-  "Step six, the laptop is off, and the alert still comes. For this you need a free GitHub account, and your own Telegram bot. Rain dot Y M L from the ZIP says when to start, and what.",
-  "Put this file into the folder dot GitHub, workflows. The token and the chat ID go only into the Secrets, never into a file. Then press run workflow. A green tick means, it works.",
-  "One thing. Here the time is London's, too. One seventeen there is six forty seven in the morning in India."
+  "Step six, the laptop is off, and the alert still comes. First write your own city again. Then you need a free GitHub account, and your own Telegram bot. Rain dot Y M L from the ZIP says when to start, and what.",
+  "Put this file into the folder dot GitHub, workflows. The token and the chat ID go only into the Secrets, never into a file. Then press run workflow. A green tick means, the program ran. To test the message, write a rainy city once.",
+  "One thing. Here the time is GMT, too. One seventeen there is six forty seven in the morning in India. And GitHub is a little late now and then."
  ],
  "help": [
   "It doesn't work? Look at these five things. And remember, a forecast is a chance, not a promise. And no message on a dry day is exactly right."
@@ -58,8 +58,8 @@
   "Send sent the message. The phone rang, and the umbrella is in your hand."
  ],
  "own": [
-  "This service knows much more. Apparent temperature, how hot it feels. U V index, how strong the sun is. Just change the word and the condition.",
-  "For a farmer, for a shop, or for the clothes that dry outside. Who in your family needs this message?"
+  "This service knows much more. Apparent temperature, how hot it feels. U V index, how strong the sun is. Change the word, the condition and the message.",
+  "For a farmer, for a day of sports, or before the clothes go outside. Who in your family needs this message?"
  ],
  "challenge": [
   "Now it's your turn. Not only the first wet hour, all of them should be in the message. Join makes one text from the whole list.",

@@ -33,14 +33,14 @@ THE FIVE USUAL PROBLEMS
 THE ALERT EVERY MORNING, WITH THE LAPTOP OFF
   1. Your Telegram bot: in Telegram open @BotFather (with the blue tick), send /newbot, and copy the token. Send any message to your new bot.
      Open https://api.telegram.org/bot<TOKEN>/getUpdates in the browser and copy the number after "chat":{"id":
-  2. On github.com: New repository. Add file, Upload files: my_rain.py, places.py, send.py.
+  2. Write your own city into my_rain.py again. On github.com: New repository. Add file, Upload files: my_rain.py, places.py, send.py.
   3. Add file, Create new file. Its name:  .github/workflows/rain.yml      Copy the text of rain.yml from this folder into it. Commit.
   4. Settings, Secrets and variables, Actions, New repository secret: BOT_TOKEN with the token, CHAT_ID with the number.
-  5. Actions, Rain alert, Run workflow. A green tick: it works. A red cross: click on it, the last line says why.
-  No message on a dry day is right. To test the message, write a city where it rains.
+  5. Actions, Rain alert, Run workflow. A green tick: the program ran. A red cross: click on it, then on rain. The reason stands above the last line.
+  On a dry day green does not test your bot. So once write a city where it rains today, press Run workflow, and look at your phone. Then your own city again.
   GitHub can start a planned run late. In a public repository it pauses the plan after 60 days without a change.
   Who has the token can use your bot. It belongs into the Secrets, never into a file that you upload. On your own computer you can use bot.txt: the token in line 1, the number in line 2.
 
 THE NUMBERS
   60 means: in 60 of 100 such hours it rains. The number at 15:00 is for the hour before, from 14:00 to 15:00. A forecast is a chance, not a promise.
-  Weather data by Open-Meteo.com, CC BY 4.0. The free service is for private use, less than 10,000 questions a day.
+  Weather data by Open-Meteo.com, CC BY 4.0. The free service is only for private use, not for a shop or a firm, and for less than 10,000 questions a day.

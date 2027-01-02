@@ -1,0 +1,13 @@
+# The last step of the rain alert video, with the files of the kit: started by hand, no schedule, no secrets, Kolkata.
+name: Rain alert
+on:
+  workflow_dispatch:
+jobs:
+  rain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install requests
+      - run: cd projects/rain-alert/build_it && cp steps/step5_send.py my_rain.py && python my_rain.py

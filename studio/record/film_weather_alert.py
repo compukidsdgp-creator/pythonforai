@@ -42,7 +42,7 @@ def rainy():
         wet = [h[11:] for h, p in zip(d["hourly"]["time"], d["hourly"]["precipitation_probability"]) if h > now and h[:10] == now[:10] and (p or 0) >= 70]
         print(c, now, wet, flush=True)
         if len(wet) > 1 and dt.datetime.fromisoformat(now[:11] + wet[0]) - dt.datetime.fromisoformat(now) > dt.timedelta(hours=1, minutes=30):
-            return c, wet
+            return c, wet, [[h[11:], p] for h, p in zip(d["hourly"]["time"], d["hourly"]["precipitation_probability"]) if h > now and h[:10] == now[:10] and (p or 0) >= 60]
     raise SystemExit("no city with rain")
 
 
@@ -100,7 +100,7 @@ def run(name, wait=7):
     while working() and time.time() - begin < 70:
         time.sleep(.4)
     time.sleep(1.2)
-    see(f"{name}: seen", wait)
+    see(f"{name}: seen", wait, clock=dt.datetime.now().strftime("%H:%M"))
 
 
 def step(n):
@@ -153,8 +153,8 @@ def start_here():
 
 
 def lesson():
-    city, wet = rainy()
-    event("city", city=city, wet=wet)
+    city, _, wet = rainy()
+    event("city", city=city, wet=[h for h, _ in wet], chances=[p for _, p in wet])
     code = win.WORK / FILE
     there = lambda n: STEP[n].replace('"Kolkata"', f'"{city}"')
     start_here()
@@ -197,6 +197,12 @@ def lesson():
         raise SystemExit("the work of this take is not right:\n" + r.stdout)
     key("f10", 1)
     # the clock on GitHub: the file of the kit, then our own public page with real runs
+    step_back = STEP["5"]                                       # the own city again, before the file goes to GitHub
+    editor()
+    event("6a: typing")
+    edit_to(FILE, step_back)
+    event("6a: typed")
+    time.sleep(1)
     command("code rain.yml", "6")
     time.sleep(5)
     see("6: file", 9)
@@ -208,7 +214,7 @@ def lesson():
     web.close()
 
 
-PAGE = "https://github.com/compukidsdgp-creator/pythonforai/actions/workflows/project-rain-alert.yml"
+PAGE = "https://github.com/compukidsdgp-creator/pythonforai/actions/workflows/rain-kit.yml"
 
 
 if __name__ == "__main__":
