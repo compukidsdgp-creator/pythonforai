@@ -1,0 +1,367 @@
+{
+ "when": "2027-01-02",
+ "events": [
+  {
+   "t": -1.0,
+   "name": "beep"
+  },
+  {
+   "t": 6.93,
+   "name": "0: folder"
+  },
+  {
+   "t": 12.01,
+   "name": "0: start"
+  },
+  {
+   "t": 26.01,
+   "name": "0: ready"
+  },
+  {
+   "t": 65.12,
+   "name": "a: run"
+  },
+  {
+   "t": 68.38,
+   "name": "a1: types",
+   "text": "Sunday ko khula hai?"
+  },
+  {
+   "t": 69.63,
+   "name": "a1: asks"
+  },
+  {
+   "t": 73.86,
+   "name": "a1: answer",
+   "seconds": 4.2,
+   "got": "We are open every day from 10 am to 8 pm, also on Sunday."
+  },
+  {
+   "t": 73.86,
+   "name": "a1: seen",
+   "messages": []
+  },
+  {
+   "t": 78.36,
+   "name": "a2: types",
+   "text": "Kal wala kurta fata hua nikla"
+  },
+  {
+   "t": 80.03,
+   "name": "a2: asks"
+  },
+  {
+   "t": 80.17,
+   "name": "a2: answer",
+   "seconds": 0.0,
+   "got": "I am sorry. A person from the shop will call you now."
+  },
+  {
+   "t": 80.67,
+   "name": "a2: seen",
+   "messages": [
+    "Call Asha now: Kal wala kurta fata hua nikla"
+   ]
+  },
+  {
+   "t": 88.3,
+   "name": "chat closed"
+  },
+  {
+   "t": 93.24,
+   "name": "1n: run"
+  },
+  {
+   "t": 98.61,
+   "name": "1: typing"
+  },
+  {
+   "t": 104.84,
+   "name": "saved",
+   "code": "def reply(who, text):\n    return \"Namaste! This is Demo Kapda Ghar.\""
+  },
+  {
+   "t": 104.84,
+   "name": "1: typed"
+  },
+  {
+   "t": 108.03,
+   "name": "1: run"
+  },
+  {
+   "t": 110.72,
+   "name": "1a: types",
+   "text": "Hello"
+  },
+  {
+   "t": 111.35,
+   "name": "1a: asks"
+  },
+  {
+   "t": 111.49,
+   "name": "1a: answer",
+   "seconds": 0.1,
+   "got": "Namaste! This is Demo Kapda Ghar."
+  },
+  {
+   "t": 111.49,
+   "name": "1a: seen",
+   "messages": []
+  },
+  {
+   "t": 116.02,
+   "name": "chat closed"
+  },
+  {
+   "t": 119.24,
+   "name": "2: typing"
+  },
+  {
+   "t": 153.16,
+   "name": "saved",
+   "code": "ANSWERS = {\n    \"time\": \"We are open every day from 10 am to 8 pm, also on Sunday.\",\n    \"price\": \"Cotton kurta: 490 each. 5 or more: 450 each.\",\n    \"delivery\": \"We deliver inside the city in 2 days, for 40.\",\n    \"exchange\": \"You can exchange within 7 days, with the bill.\",\n}\n\n\ndef reply(who, text):\n    for word in ANSWERS:\n        if word in text.lower():\n            return ANSWERS[word]\n    return \"A person from the shop will answer you soon.\""
+  },
+  {
+   "t": 153.16,
+   "name": "2: typed"
+  },
+  {
+   "t": 157.33,
+   "name": "2: run"
+  },
+  {
+   "t": 160.02,
+   "name": "2a: types",
+   "text": "delivery hai?"
+  },
+  {
+   "t": 160.83,
+   "name": "2a: asks"
+  },
+  {
+   "t": 160.97,
+   "name": "2a: answer",
+   "seconds": 0.1,
+   "got": "We deliver inside the city in 2 days, for 40."
+  },
+  {
+   "t": 160.97,
+   "name": "2a: seen",
+   "messages": []
+  },
+  {
+   "t": 165.46,
+   "name": "2b: types",
+   "text": "Sunday ko khula hai?"
+  },
+  {
+   "t": 166.63,
+   "name": "2b: asks"
+  },
+  {
+   "t": 166.77,
+   "name": "2b: answer",
+   "seconds": 0.0,
+   "got": "A person from the shop will answer you soon."
+  },
+  {
+   "t": 166.77,
+   "name": "2b: seen",
+   "messages": []
+  },
+  {
+   "t": 173.3,
+   "name": "chat closed"
+  },
+  {
+   "t": 176.5,
+   "name": "3: typing"
+  },
+  {
+   "t": 200.9,
+   "name": "saved",
+   "code": "import ai\n\nANSWERS = {\n    \"opening hours\": \"We are open every day from 10 am to 8 pm, also on Sunday.\",\n    \"price of a kurta\": \"Cotton kurta: 490 each. 5 or more: 450 each.\",\n    \"delivery\": \"We deliver inside the city in 2 days, for 40.\",\n    \"exchange\": \"You can exchange within 7 days, with the bill.\",\n}\n\n\ndef reply(who, text):\n    title = ai.pick(text, ANSWERS)\n    if title:\n        return ANSWERS[title]\n    return \"A person from the shop will answer you soon.\""
+  },
+  {
+   "t": 200.9,
+   "name": "3: typed"
+  },
+  {
+   "t": 205.23,
+   "name": "3: run"
+  },
+  {
+   "t": 207.92,
+   "name": "3a: types",
+   "text": "Sunday ko khula hai?"
+  },
+  {
+   "t": 209.19,
+   "name": "3a: asks"
+  },
+  {
+   "t": 212.54,
+   "name": "3a: answer",
+   "seconds": 3.3,
+   "got": "We are open every day from 10 am to 8 pm, also on Sunday."
+  },
+  {
+   "t": 212.54,
+   "name": "3a: seen",
+   "messages": []
+  },
+  {
+   "t": 218.05,
+   "name": "3b: types",
+   "text": "Kal wala kurta fata hua nikla"
+  },
+  {
+   "t": 219.69,
+   "name": "3b: asks"
+  },
+  {
+   "t": 224.88,
+   "name": "3b: answer",
+   "seconds": 5.1,
+   "got": "You can exchange within 7 days, with the bill."
+  },
+  {
+   "t": 224.88,
+   "name": "3b: seen",
+   "messages": []
+  },
+  {
+   "t": 232.41,
+   "name": "chat closed"
+  },
+  {
+   "t": 235.61,
+   "name": "4: typing"
+  },
+  {
+   "t": 262.05,
+   "name": "saved",
+   "code": "import ai\nfrom send import send\n\nANSWERS = {\n    \"opening hours\": \"We are open every day from 10 am to 8 pm, also on Sunday.\",\n    \"price of a kurta\": \"Cotton kurta: 490 each. 5 or more: 450 each.\",\n    \"delivery\": \"We deliver inside the city in 2 days, for 40.\",\n    \"exchange\": \"You can exchange within 7 days, with the bill.\",\n}\nTROUBLE = [\"fata\", \"phata\", \"torn\", \"refund\", \"paise wapas\", \"nahi aaya\", \"complaint\"]\n\n\ndef reply(who, text):\n    if any(word in text.lower() for word in TROUBLE):\n        send(f\"Call {who} now: {text}\")\n        return \"I am sorry. A person from the shop will call you now.\"\n    title = ai.pick(text, ANSWERS)\n    if title:\n        return ANSWERS[title]\n    return \"A person from the shop will answer you soon.\""
+  },
+  {
+   "t": 262.05,
+   "name": "4: typed"
+  },
+  {
+   "t": 266.61,
+   "name": "4: run"
+  },
+  {
+   "t": 269.42,
+   "name": "4a: types",
+   "text": "Kal wala kurta fata hua nikla"
+  },
+  {
+   "t": 271.06,
+   "name": "4a: asks"
+  },
+  {
+   "t": 271.2,
+   "name": "4a: answer",
+   "seconds": 0.0,
+   "got": "I am sorry. A person from the shop will call you now."
+  },
+  {
+   "t": 271.71,
+   "name": "4a: seen",
+   "messages": [
+    "Call Ravi now: Kal wala kurta fata hua nikla"
+   ]
+  },
+  {
+   "t": 280.37,
+   "name": "chat closed"
+  },
+  {
+   "t": 283.61,
+   "name": "5: typing"
+  },
+  {
+   "t": 301.31,
+   "name": "saved",
+   "code": "import ai\nfrom send import send\n\nANSWERS = {\n    \"opening hours\": \"We are open every day from 10 am to 8 pm, also on Sunday.\",\n    \"price of a kurta\": \"Cotton kurta: 490 each. 5 or more: 450 each.\",\n    \"delivery\": \"We deliver inside the city in 2 days, for 40.\",\n    \"exchange\": \"You can exchange within 7 days, with the bill.\",\n}\nTROUBLE = [\"fata\", \"phata\", \"torn\", \"refund\", \"paise wapas\", \"nahi aaya\", \"complaint\"]\nQUIET = set()\n\n\ndef reply(who, text):\n    if text.strip().lower() == \"stop\":\n        QUIET.add(who)\n        return \"OK. You get no more messages from us.\"\n    if who in QUIET:\n        return None\n    if any(word in text.lower() for word in TROUBLE):\n        send(f\"Call {who} now: {text}\")\n        return \"I am sorry. A person from the shop will call you now.\"\n    title = ai.pick(text, ANSWERS)\n    if title:\n        return ANSWERS[title]\n    return \"A person from the shop will answer you soon.\""
+  },
+  {
+   "t": 301.31,
+   "name": "5: typed"
+  },
+  {
+   "t": 305.83,
+   "name": "5: run"
+  },
+  {
+   "t": 308.57,
+   "name": "5a: types",
+   "text": "stop"
+  },
+  {
+   "t": 309.14,
+   "name": "5a: asks"
+  },
+  {
+   "t": 309.28,
+   "name": "5a: answer",
+   "seconds": 0.0,
+   "got": "OK. You get no more messages from us."
+  },
+  {
+   "t": 309.28,
+   "name": "5a: seen",
+   "messages": []
+  },
+  {
+   "t": 312.78,
+   "name": "5b: types",
+   "text": "Sunday ko khula hai?"
+  },
+  {
+   "t": 313.95,
+   "name": "5b: asks"
+  },
+  {
+   "t": 314.1,
+   "name": "5b: answer",
+   "seconds": 0.0,
+   "got": "None"
+  },
+  {
+   "t": 314.1,
+   "name": "5b: seen",
+   "messages": []
+  },
+  {
+   "t": 320.62,
+   "name": "chat closed"
+  },
+  {
+   "t": 326.98,
+   "name": "c: run"
+  },
+  {
+   "t": 331.37,
+   "name": "c: result"
+  },
+  {
+   "t": 344.46,
+   "name": "6: run"
+  },
+  {
+   "t": 348.85,
+   "name": "6: file"
+  },
+  {
+   "t": 356.92,
+   "name": "the end"
+  }
+ ],
+ "size": [
+  1920,
+  1080
+ ],
+ "final_code": "import ai\nfrom send import send\n\nANSWERS = {\n    \"opening hours\": \"We are open every day from 10 am to 8 pm, also on Sunday.\",\n    \"price of a kurta\": \"Cotton kurta: 490 each. 5 or more: 450 each.\",\n    \"delivery\": \"We deliver inside the city in 2 days, for 40.\",\n    \"exchange\": \"You can exchange within 7 days, with the bill.\",\n}\nTROUBLE = [\"fata\", \"phata\", \"torn\", \"refund\", \"paise wapas\", \"nahi aaya\", \"complaint\"]\nQUIET = set()\n\n\ndef reply(who, text):\n    if text.strip().lower() == \"stop\":\n        QUIET.add(who)\n        return \"OK. You get no more messages from us.\"\n    if who in QUIET:\n        return None\n    if any(word in text.lower() for word in TROUBLE):\n        send(f\"Call {who} now: {text}\")\n        return \"I am sorry. A person from the shop will call you now.\"\n    title = ai.pick(text, ANSWERS)\n    if title:\n        return ANSWERS[title]\n    return \"A person from the shop will answer you soon.\""
+}
