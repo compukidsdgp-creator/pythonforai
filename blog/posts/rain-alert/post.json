@@ -45,7 +45,7 @@
     "print(city"
    ],
    "title": "2. Look at the time in the answer",
-   "text": "In the video the clock says 8:00 in the morning, and the program says 2:30 at night. There is no error. The service answers in London time."
+   "text": "In the video the clock says 8:30 in the morning, and the program says 3:00 at night. There is no error. The service answers in London time."
   },
   {
    "file": "step3_time.py",
@@ -81,7 +81,7 @@
     "workflow_dispatch"
    ],
    "title": "6. Every morning, with the laptop off",
-   "text": "GitHub starts your program. Its clock is the clock of London: 1:17 there is 6:47 in the morning in India. READ_ME_FIRST.txt has every click."
+   "text": "GitHub starts your program. Its clock is GMT: 1:17 there is 6:47 in the morning in India. READ_ME_FIRST.txt has every click."
   }
  ],
  "chapters": [
@@ -98,55 +98,55 @@
    "Step 1: ask the sky"
   ],
   [
-   70,
+   71,
    "The complete flow"
   ],
   [
-   87,
+   88,
    "Step 2: what time is it there?"
   ],
   [
-   107,
+   111,
    "Five and a half hours wrong"
   ],
   [
-   123,
+   127,
    "Step 3: the repair"
   ],
   [
-   141,
+   146,
    "Step 4: when will it rain?"
   ],
   [
-   170,
+   176,
    "Step 5: the message"
   ],
   [
-   197,
+   206,
    "Is it really right?"
   ],
   [
-   218,
+   228,
    "Step 6: with the laptop off"
   ],
   [
-   257,
+   275,
    "If it does not work"
   ],
   [
-   274,
+   292,
    "One rainy morning from the inside"
   ],
   [
-   297,
+   314,
    "Not only rain"
   ],
   [
-   319,
+   337,
    "Your turn"
   ],
   [
-   340,
+   358,
    "The next step"
   ]
  ],
@@ -157,5 +157,5 @@
  "turn": "Put all rainy hours into the message, then share your city.",
  "share": "My phone now tells me to take an umbrella before it rains, with 20 lines of Python: ",
  "needs": "VS Code, Python 3.9+ and internet",
- "seconds": 358
+ "seconds": 376
 }
