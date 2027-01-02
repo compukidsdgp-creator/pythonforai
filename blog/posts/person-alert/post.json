@@ -97,59 +97,59 @@
    "Step 1: the eye"
   ],
   [
-   86,
+   87,
    "The complete flow"
   ],
   [
-   103,
+   104,
    "Step 2: keep the photo"
   ],
   [
-   127,
+   128,
    "Step 3: send it"
   ],
   [
-   146,
+   154,
    "The flood of messages"
   ],
   [
-   167,
+   175,
    "Step 4: one message, then quiet"
   ],
   [
-   192,
+   199,
    "Who is this?"
   ],
   [
-   208,
+   216,
    "Step 5: a good photo"
   ],
   [
-   237,
+   245,
    "Is it really right?"
   ],
   [
-   254,
+   263,
    "Step 6: an old phone is the camera"
   ],
   [
-   289,
+   297,
    "If it does not work"
   ],
   [
-   307,
+   316,
    "One visit from the inside"
   ],
   [
-   331,
+   340,
    "Your own guard"
   ],
   [
-   352,
+   362,
    "Your turn"
   ],
   [
-   376,
+   386,
    "The next step"
   ]
  ],
@@ -160,5 +160,5 @@
  "turn": "Let the guard wake only at night. Then tell us: and, or or?",
  "share": "AI now tells me who is at my door, with 24 lines of Python: ",
  "needs": "VS Code and Python 3.9+. An old Android phone or a webcam later, if you want",
- "seconds": 393
+ "seconds": 404
 }
